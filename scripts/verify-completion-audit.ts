@@ -25,8 +25,13 @@ const fileExists = (relativePath: string) => existsSync(path.join(process.cwd(),
 const fileIsRegularFile = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).isFile();
 const fileHasContent = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).size > 0;
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath));
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
 const TEXT_ARTIFACT_EXTENSIONS = new Set([".md", ".ts", ".tsx"]);
+const isWebpArtifact = (relativePath: string) => {
+  const bytes = readBytes(relativePath);
+  return bytes.length >= 12 && bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP";
+};
 const commandAvailable = (name: string) =>
   spawnSync("bash", ["-lc", `command -v ${name}`], { encoding: "utf8" }).status === 0;
 
@@ -2323,6 +2328,9 @@ for (const item of checklist) {
     }
     if (TEXT_ARTIFACT_EXTENSIONS.has(path.extname(artifact))) {
       assert(readText(artifact).trim().length > 0, `${item.requirement} checklist text artifact must not be blank: ${artifact}`);
+    }
+    if (path.extname(artifact) === ".webp") {
+      assert(isWebpArtifact(artifact), `${item.requirement} checklist WebP artifact must have a valid RIFF/WEBP signature: ${artifact}`);
     }
   }
   for (const command of item.commands) {
