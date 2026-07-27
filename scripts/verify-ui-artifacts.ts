@@ -284,6 +284,61 @@ const accessibilityStateCoverage = [
   },
 ] as const;
 
+const fileTaskResponsivenessCoverage = [
+  {
+    id: "excel-parse",
+    operation: "Excel import parses workbook after yielding from busy UI",
+    sourceFile: "App.tsx",
+    sourceChecks: ["parseExcelDeltasBase64Responsive(browserFile.base64)", "parseExcelDeltas(file.assets[0].uri)"],
+  },
+  {
+    id: "browser-download",
+    operation: "browser export base64 conversion yields during large downloads",
+    sourceFile: "src/lib/files.ts",
+    sourceChecks: [
+      "const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));",
+      "index % 65536 === 0",
+      "await waitForFileTaskYield();",
+    ],
+  },
+  {
+    id: "workbook-export",
+    operation: "inventory and pattern workbook exports yield around synchronous XLSX generation",
+    sourceFile: "src/lib/files.ts",
+    sourceChecks: [
+      "export const exportInventoryExcel = async",
+      "const base64 = createInventoryWorkbook(data);",
+      "export const exportPatternExcel = async",
+      "const base64 = createPatternWorkbook(pattern);",
+      "await waitForFileTaskYield();",
+    ],
+  },
+  {
+    id: "backup-zip",
+    operation: "backup zip creation and parsing yield between heavy zip steps",
+    sourceFile: "src/lib/files.ts",
+    sourceChecks: [
+      "export const createBackupZipBase64 = async",
+      "for (const pattern of data.patterns)",
+      "return zip.generateAsync({ type: \"base64\" });",
+      "export const parseBackupZipBase64 = async",
+      "const zip = await JSZip.loadAsync(base64, { base64: true });",
+      "await waitForFileTaskYield();",
+    ],
+  },
+  {
+    id: "backup-restore",
+    operation: "backup import restores pattern images sequentially with a UI yield between patterns",
+    sourceFile: "App.tsx",
+    sourceChecks: [
+      "const restoredPatterns: Pattern[] = [];",
+      "for (const pattern of imported.patterns)",
+      "await waitForUiPaint();",
+      "restoredPatterns.push({ ...pattern, id: createEntityId('pattern'), imageUri });",
+    ],
+  },
+] as const;
+
 const featureEntryCoverage = [
   {
     id: "inventory-view",
@@ -317,6 +372,7 @@ const featureEntryCoverage = [
 
 const readJson = (filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as Report;
 const appSource = readFileSync(APP_SOURCE_PATH, "utf8");
+const fileSource = readFileSync(path.join(process.cwd(), "src/lib/files.ts"), "utf8");
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = () =>
@@ -398,6 +454,12 @@ const summary = {
       requirement: string;
       sourceCheckCount: number;
     }>,
+    fileTaskResponsiveness: [] as Array<{
+      id: string;
+      operation: string;
+      sourceFile: string;
+      sourceCheckCount: number;
+    }>,
     featureEntries: [] as Array<{
       id: string;
       requirement: string;
@@ -418,6 +480,7 @@ const summary = {
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
+    "heavy file import/export work is pinned to cooperative UI-yield source checks",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
@@ -512,6 +575,19 @@ for (const item of accessibilityStateCoverage) {
   summary.interactionEvidence.accessibilityStates.push({
     id: item.id,
     requirement: item.requirement,
+    sourceCheckCount: item.sourceChecks.length,
+  });
+}
+
+for (const item of fileTaskResponsivenessCoverage) {
+  const source = item.sourceFile === "App.tsx" ? appSource : fileSource;
+  for (const sourceCheck of item.sourceChecks) {
+    assert(source.includes(sourceCheck), `${item.id} file-task responsiveness source check is missing: ${sourceCheck}`);
+  }
+  summary.interactionEvidence.fileTaskResponsiveness.push({
+    id: item.id,
+    operation: item.operation,
+    sourceFile: item.sourceFile,
     sourceCheckCount: item.sourceChecks.length,
   });
 }

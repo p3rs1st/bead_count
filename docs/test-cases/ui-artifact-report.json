@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T22:48:00.907Z",
+  "generatedAt": "2026-07-27T22:54:15.239Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "8d49f4f034f4df32af96856f5f8c1ea0bac36431740d777cb7125be99c2c9cb4"
+      "sha256": "2707d83204f2de352d9a145ea86584705d8f9b8a0412ace37be7eb9cfc50191e"
     },
     {
       "file": "App.tsx",
-      "sha256": "02ba3cc017fb5e0660aec560076cf1e61274dd5568361ca7f455e7ecfcb5fc6a"
+      "sha256": "f11ceaa5527ea58c32002c2ef7f3d27d35a07e33555d189c6708d6678aec963d"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "dcc04a2bd32f813e65e8b1556f183036391188872ba57ac8c4be0b965a865360"
+      "sha256": "baa20005981f43c14d63f1c1d5e5b0241cfcb2d7fdae4d2d3b1c307189dd1e94"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -491,6 +491,38 @@
         "sourceCheckCount": 4
       }
     ],
+    "fileTaskResponsiveness": [
+      {
+        "id": "excel-parse",
+        "operation": "Excel import parses workbook after yielding from busy UI",
+        "sourceFile": "App.tsx",
+        "sourceCheckCount": 2
+      },
+      {
+        "id": "browser-download",
+        "operation": "browser export base64 conversion yields during large downloads",
+        "sourceFile": "src/lib/files.ts",
+        "sourceCheckCount": 3
+      },
+      {
+        "id": "workbook-export",
+        "operation": "inventory and pattern workbook exports yield around synchronous XLSX generation",
+        "sourceFile": "src/lib/files.ts",
+        "sourceCheckCount": 5
+      },
+      {
+        "id": "backup-zip",
+        "operation": "backup zip creation and parsing yield between heavy zip steps",
+        "sourceFile": "src/lib/files.ts",
+        "sourceCheckCount": 6
+      },
+      {
+        "id": "backup-restore",
+        "operation": "backup import restores pattern images sequentially with a UI yield between patterns",
+        "sourceFile": "App.tsx",
+        "sourceCheckCount": 4
+      }
+    ],
     "featureEntries": [
       {
         "id": "inventory-view",
@@ -591,6 +623,7 @@
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
+    "heavy file import/export work is pinned to cooperative UI-yield source checks",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty"

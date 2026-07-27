@@ -302,6 +302,38 @@ const expectedAccessibilityStateEvidence = [
     sourceCheckCount: 4,
   },
 ];
+const expectedFileTaskResponsivenessEvidence = [
+  {
+    id: "excel-parse",
+    operation: "Excel import parses workbook after yielding from busy UI",
+    sourceFile: "App.tsx",
+    sourceCheckCount: 2,
+  },
+  {
+    id: "browser-download",
+    operation: "browser export base64 conversion yields during large downloads",
+    sourceFile: "src/lib/files.ts",
+    sourceCheckCount: 3,
+  },
+  {
+    id: "workbook-export",
+    operation: "inventory and pattern workbook exports yield around synchronous XLSX generation",
+    sourceFile: "src/lib/files.ts",
+    sourceCheckCount: 5,
+  },
+  {
+    id: "backup-zip",
+    operation: "backup zip creation and parsing yield between heavy zip steps",
+    sourceFile: "src/lib/files.ts",
+    sourceCheckCount: 6,
+  },
+  {
+    id: "backup-restore",
+    operation: "backup import restores pattern images sequentially with a UI yield between patterns",
+    sourceFile: "App.tsx",
+    sourceCheckCount: 4,
+  },
+];
 const expectedFeatureEntryEvidence = [
   {
     id: "inventory-view",
@@ -494,6 +526,12 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
     accessibilityStates: Array<{
       id: string;
       requirement: string;
+      sourceCheckCount: number;
+    }>;
+    fileTaskResponsiveness: Array<{
+      id: string;
+      operation: string;
+      sourceFile: string;
       sourceCheckCount: number;
     }>;
     featureEntries: Array<{
@@ -1499,6 +1537,11 @@ assert.deepEqual(
   "UI accessible state evidence matrix changed unexpectedly",
 );
 assert.deepEqual(
+  uiArtifactReport.interactionEvidence.fileTaskResponsiveness,
+  expectedFileTaskResponsivenessEvidence,
+  "UI file-task responsiveness evidence matrix changed unexpectedly",
+);
+assert.deepEqual(
   uiArtifactReport.interactionEvidence.featureEntries,
   expectedFeatureEntryEvidence,
   "UI feature-entry evidence matrix changed unexpectedly",
@@ -1507,6 +1550,7 @@ assert(
   uiArtifactReport.assertions.includes("completion notice coverage is pinned for mutating and long-running Web UI actions") &&
     uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
+    uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
     uiArtifactReport.assertions.includes(
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     ),
@@ -1532,7 +1576,7 @@ assert(
   /does not replace native screen review/.test(webVisualReviewReport.limitation),
   "web visual review limitation must keep native review gap explicit",
 );
-assert.equal(nativeContractReport.checkedCount, 13, "native contract check count changed unexpectedly");
+assert.equal(nativeContractReport.checkedCount, 14, "native contract check count changed unexpectedly");
 assert.deepEqual(
   nativeContractReport.checks.filter((check) => !check.pass),
   [],
@@ -1545,6 +1589,10 @@ assert(
 assert(
   nativeContractReport.checks.some((check) => check.name === "startup defers Expo FileSystem" && check.pass),
   "native contract report must verify Expo FileSystem is deferred from account-state startup",
+);
+assert(
+  nativeContractReport.checks.some((check) => check.name === "file operations yield during heavy import and export work" && check.pass),
+  "native contract report must verify file operations yield during long import/export work",
 );
 assert(
   /does not replace simulator or real-device/.test(nativeContractReport.limitation),
@@ -3245,6 +3293,8 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
       "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
       "src/lib/patternRecognition.ts yields during long recognition loops",
+      "src/lib/files.ts yields around Excel parsing, workbook export, browser download conversion, backup ZIP generation, and backup ZIP parsing",
+      "docs/test-cases/ui-artifact-report.json pins heavy file import/export UI-yield source checks",
       "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
       "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 emulator launch crashed before runtime observation",
@@ -3264,6 +3314,8 @@ const checklist: ChecklistItem[] = [
     artifacts: [
       "App.tsx",
       "src/lib/patternRecognition.ts",
+      "src/lib/files.ts",
+      "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/native-contract-report.json",
       "docs/test-cases/native-launch-attempt-report.json",
       "docs/test-cases/manual-native-plan-report.json",

@@ -4,6 +4,7 @@ import { applyDeltas, buildBeadDelta } from "./inventory";
 import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./types";
 
 const loadStorage = () => import("./storage");
+const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const mimeTypeForFile = (fileName: string) => {
   const lowerName = fileName.toLowerCase();
@@ -16,7 +17,7 @@ const mimeTypeForFile = (fileName: string) => {
   return "application/octet-stream";
 };
 
-const downloadBase64InBrowser = (fileName: string, base64: string) => {
+const downloadBase64InBrowser = async (fileName: string, base64: string) => {
   if (
     typeof document === "undefined" ||
     typeof Blob === "undefined" ||
@@ -28,6 +29,9 @@ const downloadBase64InBrowser = (fileName: string, base64: string) => {
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let index = 0; index < binary.length; index += 1) {
+    if (index > 0 && index % 65536 === 0) {
+      await waitForFileTaskYield();
+    }
     bytes[index] = binary.charCodeAt(index);
   }
   const blob = new Blob([bytes], { type: mimeTypeForFile(fileName) });
@@ -79,12 +83,19 @@ export const parseExcelDeltasBase64 = (base64: string): BeadDelta[] => {
     .filter((item): item is BeadDelta => Boolean(item));
 };
 
+export const parseExcelDeltasBase64Responsive = async (base64: string): Promise<BeadDelta[]> => {
+  await waitForFileTaskYield();
+  const deltas = parseExcelDeltasBase64(base64);
+  await waitForFileTaskYield();
+  return deltas;
+};
+
 export const parseExcelDeltasFromReader = async (
   uri: string,
   readFileAsBase64: (uri: string) => Promise<string>,
 ): Promise<BeadDelta[]> => {
   const base64 = await readFileAsBase64(uri);
-  return parseExcelDeltasBase64(base64);
+  return parseExcelDeltasBase64Responsive(base64);
 };
 
 export const parseExcelDeltas = async (uri: string): Promise<BeadDelta[]> => {
@@ -104,9 +115,11 @@ export const createInventoryWorkbook = (data: AccountData) => {
 };
 
 export const exportInventoryExcel = async (data: AccountData) => {
+  await waitForFileTaskYield();
   const base64 = createInventoryWorkbook(data);
+  await waitForFileTaskYield();
   const fileName = `bead_inventory_${Date.now()}.xlsx`;
-  const browserUri = downloadBase64InBrowser(fileName, base64);
+  const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;
   }
@@ -130,9 +143,11 @@ export const createPatternWorkbook = (pattern: Pattern) => {
 
 export const exportPatternExcel = async (pattern: Pattern) => {
   const safeName = pattern.name.replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
+  await waitForFileTaskYield();
   const base64 = createPatternWorkbook(pattern);
+  await waitForFileTaskYield();
   const fileName = `pattern_${safeName || pattern.id}.xlsx`;
-  const browserUri = downloadBase64InBrowser(fileName, base64);
+  const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;
   }
@@ -150,6 +165,7 @@ export const createBackupZipBase64 = async (
   const zip = new JSZip();
   const patternImages: Record<string, string> = {};
   for (const pattern of data.patterns) {
+    await waitForFileTaskYield();
     if (!pattern.imageUri && !readPatternImageBase64) {
       continue;
     }
@@ -187,13 +203,15 @@ export const createBackupZipBase64 = async (
     patternImages,
   };
   zip.file("bead-count-backup.json", JSON.stringify(payload, null, 2));
+  await waitForFileTaskYield();
   return zip.generateAsync({ type: "base64" });
 };
 
 export const buildBackupZip = async (account: Account, data: AccountData) => {
   const base64 = await createBackupZipBase64(account, data);
+  await waitForFileTaskYield();
   const fileName = `bead_count_backup_${Date.now()}.zip`;
-  const browserUri = downloadBase64InBrowser(fileName, base64);
+  const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;
   }
@@ -204,7 +222,9 @@ export const buildBackupZip = async (account: Account, data: AccountData) => {
 };
 
 export const parseBackupZipBase64 = async (base64: string) => {
+  await waitForFileTaskYield();
   const zip = await JSZip.loadAsync(base64, { base64: true });
+  await waitForFileTaskYield();
   const manifestRaw = await zip.file("bead-count-backup.json")?.async("string");
   if (!manifestRaw) {
     throw new Error("备份文件缺少 bead-count-backup.json");
@@ -213,6 +233,7 @@ export const parseBackupZipBase64 = async (base64: string) => {
   if (manifest.schema !== "bead-count-backup" || manifest.version !== 1) {
     throw new Error("备份文件格式不兼容");
   }
+  await waitForFileTaskYield();
   return { manifest, zip };
 };
 

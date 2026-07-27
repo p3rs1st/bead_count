@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-27T22:48:02.416Z",
-  "checkedCount": 13,
+  "generatedAt": "2026-07-27T22:54:16.774Z",
+  "checkedCount": 14,
   "checks": [
     {
       "name": "startup defers file and recognition tools",
@@ -23,7 +23,7 @@
     {
       "name": "web Excel import bypasses Expo FileSystem",
       "file": "App.tsx",
-      "assertion": "Web Excel import reads browser base64 and calls parseExcelDeltasBase64",
+      "assertion": "Web Excel import reads browser base64 and calls parseExcelDeltasBase64Responsive",
       "pass": true
     },
     {
@@ -72,6 +72,12 @@
       "name": "recognition yields during heavy loops",
       "file": "src/lib/patternRecognition.ts",
       "assertion": "Recognition code contains cooperative yieldToUI helper",
+      "pass": true
+    },
+    {
+      "name": "file operations yield during heavy import and export work",
+      "file": "src/lib/files.ts",
+      "assertion": "Excel parsing, workbook export, browser download conversion, and backup ZIP work include cooperative file-task yields",
       "pass": true
     },
     {

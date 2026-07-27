@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T22:47:57.499Z",
+  "generatedAt": "2026-07-27T22:55:25.792Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -194,6 +194,8 @@
         "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
         "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
         "src/lib/patternRecognition.ts yields during long recognition loops",
+        "src/lib/files.ts yields around Excel parsing, workbook export, browser download conversion, backup ZIP generation, and backup ZIP parsing",
+        "docs/test-cases/ui-artifact-report.json pins heavy file import/export UI-yield source checks",
         "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
         "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",
         "docs/test-cases/native-launch-attempt-report.json records that API 30 emulator launch crashed before runtime observation",
@@ -213,6 +215,8 @@
       "artifacts": [
         "App.tsx",
         "src/lib/patternRecognition.ts",
+        "src/lib/files.ts",
+        "docs/test-cases/ui-artifact-report.json",
         "docs/test-cases/native-contract-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/manual-native-plan-report.json"
@@ -529,7 +533,7 @@
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "dcc04a2bd32f813e65e8b1556f183036391188872ba57ac8c4be0b965a865360"
+          "sha256": "baa20005981f43c14d63f1c1d5e5b0241cfcb2d7fdae4d2d3b1c307189dd1e94"
         },
         {
           "file": "src/lib/patternRecognition.ts",
@@ -547,11 +551,11 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "8d49f4f034f4df32af96856f5f8c1ea0bac36431740d777cb7125be99c2c9cb4"
+          "sha256": "2707d83204f2de352d9a145ea86584705d8f9b8a0412ace37be7eb9cfc50191e"
         },
         {
           "file": "App.tsx",
-          "sha256": "02ba3cc017fb5e0660aec560076cf1e61274dd5568361ca7f455e7ecfcb5fc6a"
+          "sha256": "f11ceaa5527ea58c32002c2ef7f3d27d35a07e33555d189c6708d6678aec963d"
         },
         {
           "file": "tests/web-ui.spec.ts",
@@ -559,7 +563,7 @@
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "dcc04a2bd32f813e65e8b1556f183036391188872ba57ac8c4be0b965a865360"
+          "sha256": "baa20005981f43c14d63f1c1d5e5b0241cfcb2d7fdae4d2d3b1c307189dd1e94"
         },
         {
           "file": "src/lib/patternRecognition.ts",
@@ -617,19 +621,19 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "9dd15ee9ccfbddf67ca0dc7cfd084041f043ac0c555db43f02560256e7b57482"
+          "sha256": "2f7621e0c3bc5e080968b0f43676e2eb98a386d6728974765847fbc368882806"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "1bfb162bfd76596700437a50443c88f62e569a4c7c8b8abbc5a85de8f71b80d1"
+          "sha256": "1398c41e872f684f59d30fa4c6a875ed69621ef2cbbb3258dcb57fe887291f3b"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "4406ee3c24d9fc0a309c3ec955ac544c8c12c373ed444e751d000116f19102e3"
+          "sha256": "13462803c96061817dcd33d2bfcb6b92269bc739ba4a439daf73e131f3890831"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "fc89fa972ac0456400283daf1c9fe26dba1d7714da902cd070bd58a7ee306fe2"
+          "sha256": "a23bf883495941e0142608640027a827a3cb136c502bedae7ef56cdafdfd7d43"
         }
       ],
       "nativeManualResultDraft": [
@@ -649,7 +653,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "5e7b56b1a66bfc3c68349a916314e4c9787c846a1ee72117536efed559c60167"
+          "sha256": "f02ae4ee063192bb6e1d05e12eafe0ca8ac96e37d7843e6a5ff44ffb2c98eda4"
         }
       ],
       "nativeDeviceEvidence": [
@@ -671,7 +675,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "e722e915a439860c2cfe9d287e06b0faa3aaed0c3685fd5bbb8f8883303a9da5"
+          "sha256": "fc75a535069a338c8465575b9768355071b4a2579b57f39ded16bdede42918fd"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -879,6 +883,7 @@
       "completion notice coverage is pinned for mutating and long-running Web UI actions",
       "busy-protected long action controls are pinned to App.tsx source checks",
       "busy and notice accessible live-region states are pinned to App.tsx source checks",
+      "heavy file import/export work is pinned to cooperative UI-yield source checks",
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
       "web Excel import fixture exists and is non-empty",
       "web backup import ZIP fixture exists and is non-empty"
@@ -914,7 +919,7 @@
     "visualReviewLimitation": "This automated visual review checks saved screenshot substance and variation. It does not replace final human visual judgment on aesthetics.",
     "webVisualReviewScreenshots": 18,
     "webVisualReviewLimitation": "This is a Web-only visual review based on saved screenshots and layout reports. It does not replace native screen review, touch gesture review, or real-device visual judgment.",
-    "nativeContractChecks": 13,
+    "nativeContractChecks": 14,
     "nativeContractLimitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
     "nativeReadinessLimitation": "This readiness report only checks whether this machine can launch or support native validation. It does not execute picker, share-sheet, gesture, or responsiveness cases.",
     "nativeFileHelperChecks": 4,

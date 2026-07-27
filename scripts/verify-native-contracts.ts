@@ -38,8 +38,8 @@ const checks = [
   {
     name: "web Excel import bypasses Expo FileSystem",
     file: "App.tsx",
-    assertion: "Web Excel import reads browser base64 and calls parseExcelDeltasBase64",
-    pass: /pickBrowserFileAsBase64\('\.xlsx,[\s\S]*?parseExcelDeltasBase64\(browserFile\.base64\)/.test(appSource),
+    assertion: "Web Excel import reads browser base64 and calls parseExcelDeltasBase64Responsive",
+    pass: /pickBrowserFileAsBase64\('\.xlsx,[\s\S]*?parseExcelDeltasBase64Responsive\(browserFile\.base64\)/.test(appSource),
   },
   {
     name: "native pattern import uses ImagePicker",
@@ -88,6 +88,17 @@ const checks = [
     file: "src/lib/patternRecognition.ts",
     assertion: "Recognition code contains cooperative yieldToUI helper",
     pass: /const yieldToUI = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(readSource("src/lib/patternRecognition.ts")),
+  },
+  {
+    name: "file operations yield during heavy import and export work",
+    file: "src/lib/files.ts",
+    assertion: "Excel parsing, workbook export, browser download conversion, and backup ZIP work include cooperative file-task yields",
+    pass: /const waitForFileTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(filesSource) &&
+      /parseExcelDeltasBase64Responsive[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
+      /downloadBase64InBrowser[\s\S]*?index % 65536 === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
+      /exportInventoryExcel[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?createInventoryWorkbook/.test(filesSource) &&
+      /createBackupZipBase64[\s\S]*?for \(const pattern of data\.patterns\)[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?zip\.generateAsync/.test(filesSource) &&
+      /parseBackupZipBase64[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?JSZip\.loadAsync/.test(filesSource),
   },
   {
     name: "manual native verification remains documented",

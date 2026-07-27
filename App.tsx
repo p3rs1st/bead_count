@@ -512,11 +512,11 @@ export default function App() {
 
   const onImportExcel = async () => {
     await runBusy('导入 Excel', async () => {
-      const { parseExcelDeltas, parseExcelDeltasBase64 } = await loadFileTools();
+      const { parseExcelDeltas, parseExcelDeltasBase64Responsive } = await loadFileTools();
       const deltas = isWeb
         ? await (async () => {
           const browserFile = await pickBrowserFileAsBase64('.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv');
-          return browserFile ? parseExcelDeltasBase64(browserFile.base64) : null;
+          return browserFile ? parseExcelDeltasBase64Responsive(browserFile.base64) : null;
         })()
         : await (async () => {
           const file = await DocumentPicker.getDocumentAsync({
@@ -761,14 +761,18 @@ export default function App() {
       }
       const { manifest, zip } = parsedBackup;
       const imported = manifest.data;
-      const restoredPatterns = await Promise.all(imported.patterns.map(async (pattern) => {
+      const restoredPatterns: Pattern[] = [];
+      for (const pattern of imported.patterns) {
+        await waitForUiPaint();
         const zipPath = manifest.patternImages?.[pattern.id];
         if (!zipPath) {
-          return pattern;
+          restoredPatterns.push(pattern);
+          continue;
         }
         const base64 = await zip.file(zipPath)?.async('base64');
         if (!base64) {
-          return pattern;
+          restoredPatterns.push(pattern);
+          continue;
         }
         const fileName = zipPath.split('/').pop() || `${pattern.id}.jpg`;
         const imageUri = isWeb
@@ -777,8 +781,8 @@ export default function App() {
             const { writePatternImageBase64 } = await loadPatternStorageTools();
             return writePatternImageBase64(fileName, base64);
           })();
-        return { ...pattern, id: createEntityId('pattern'), imageUri };
-      }));
+        restoredPatterns.push({ ...pattern, id: createEntityId('pattern'), imageUri });
+      }
       await updateActiveData((data) => ({
         inventory: applyDeltas(
           data.inventory,
