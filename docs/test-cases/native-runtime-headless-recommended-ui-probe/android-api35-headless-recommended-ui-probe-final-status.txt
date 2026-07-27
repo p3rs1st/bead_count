@@ -1,0 +1,12 @@
+result=recommended_port_probe_boot_incomplete
+serial=emulator-5582
+port=5582
+apk=/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk
+apk_bytes=28519447
+adb_wait=wait_exit_code=0
+boot_observations=state=device with empty sys.boot_completed and empty bootanim
+install_attempted=no
+activity_start_attempted=no
+ui_evidence_captured=no
+cleanup=emulator process killed after probe stopped progressing
+blocker=native runtime/manual picker share gesture and visual validation remain incomplete
