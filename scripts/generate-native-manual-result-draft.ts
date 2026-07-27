@@ -1,0 +1,177 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type ManualCase = {
+  id: string;
+  category: string;
+  title: string;
+  required: boolean;
+  fixtures: string[];
+  requiredEvidence: string[];
+};
+
+type ManualPlan = {
+  schemaVersion: number;
+  updatedAt: string;
+  fixtures: Array<{ id: string; path: string; required: boolean; purpose: string }>;
+  cases: ManualCase[];
+};
+
+type ManualResult = {
+  caseId: string;
+  status: "pending";
+  tester: string;
+  executedAt: string;
+  environment: string;
+  evidence: string[];
+  observations: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
+const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
+const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
+
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
+const unique = (values: string[]) => Array.from(new Set(values));
+
+const suggestedEvidenceByCase: Record<string, string[]> = {
+  "native-pattern-generated-grid": [
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-busy.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-detail.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-notes.txt`,
+  ],
+  "native-pattern-downloaded-webp": [
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-picker.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-result.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-notes.txt`,
+  ],
+  "native-backup-import": [
+    `${DEVICE_EVIDENCE_DIR}/native-backup-import-before.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-backup-import-after.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-backup-import-notes.txt`,
+  ],
+  "native-export-share-sheets": [
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheet.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-completion.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-notes.txt`,
+  ],
+  "native-runtime-responsiveness": [
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness.mp4`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-notes.txt`,
+  ],
+  "native-zoom-gesture": [
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-notes.txt`,
+  ],
+  "human-visual-review": [
+    "docs/test-cases/visual-review-report.json",
+    "docs/test-cases/web-visual-review-report.json",
+    `${DEVICE_EVIDENCE_DIR}/human-visual-review-notes.txt`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-screens.png`,
+  ],
+};
+
+const baseDeviceEvidence = [
+  `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
+  `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+];
+
+const buildEvidence = (manualCase: ManualCase) =>
+  unique([...(manualCase.id === "human-visual-review" ? [] : baseDeviceEvidence), ...suggestedEvidenceByCase[manualCase.id]]);
+
+assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
+const plan = readJson<ManualPlan>(PLAN_PATH);
+assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
+assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
+
+const fixtureIds = new Set(plan.fixtures.map((fixture) => fixture.id));
+for (const fixture of plan.fixtures) {
+  if (fixture.required) {
+    assert(existsInRepo(fixture.path), `required fixture is missing: ${fixture.path}`);
+  }
+}
+
+const results: ManualResult[] = plan.cases.map((manualCase) => {
+  assert.equal(manualCase.required, true, `${manualCase.id} must remain required until final completion`);
+  assert(suggestedEvidenceByCase[manualCase.id], `${manualCase.id} is missing suggested draft evidence`);
+  for (const fixtureId of manualCase.fixtures) {
+    assert(fixtureIds.has(fixtureId), `${manualCase.id} references missing fixture ${fixtureId}`);
+  }
+  const evidence = buildEvidence(manualCase);
+  assert(
+    evidence.length >= manualCase.requiredEvidence.length,
+    `${manualCase.id} draft evidence does not cover the required evidence count`,
+  );
+
+  return {
+    caseId: manualCase.id,
+    status: "pending",
+    tester: "TODO: tester name after real-device execution",
+    executedAt: "TODO: ISO timestamp after real-device execution",
+    environment: "TODO: device or stable simulator model, OS version, app build, and package state",
+    evidence,
+    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist.`,
+  };
+});
+
+const draft = {
+  schemaVersion: 1,
+  updatedAt: new Date().toISOString().slice(0, 10),
+  summary: {
+    overallStatus: "pending",
+    completionClaim:
+      "Draft only. This file is generated from manual-native-plan.json to make future real-device result entry less error-prone. It is not execution evidence and does not satisfy completion.",
+    testedBy: "TODO: tester name after real-device execution",
+    executionWindow: "TODO: execution window after real-device execution",
+    environments: [
+      "TODO: real Android device or stable emulator details",
+      "TODO: app package com.anonymous.bead_count and build/source revision",
+    ],
+  },
+  results,
+};
+
+assert.equal(draft.results.length, plan.cases.length, "draft result count must match plan case count");
+assert.deepEqual(
+  draft.results.map((result) => result.status),
+  plan.cases.map(() => "pending"),
+  "draft must keep every case pending",
+);
+assert(
+  /Draft only/.test(draft.summary.completionClaim),
+  "draft summary must not look like completed execution evidence",
+);
+assert(
+  !existsSync(path.join(process.cwd(), "docs/test-cases/manual-native-results.device-draft.json")) ||
+    DRAFT_PATH.endsWith("manual-native-results.device-draft.json"),
+  "draft generator must not target the live manual-native-results.json file",
+);
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  passed: true,
+  draft: path.relative(process.cwd(), DRAFT_PATH),
+  plan: path.relative(process.cwd(), PLAN_PATH),
+  caseCount: plan.cases.length,
+  resultStatus: {
+    overallStatus: draft.summary.overallStatus,
+    passed: 0,
+    pending: draft.results.length,
+    blocked: 0,
+    failed: 0,
+  },
+  evidenceCounts: Object.fromEntries(draft.results.map((result) => [result.caseId, result.evidence.length])),
+  limitation:
+    "This generated draft is a result-entry aid only. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(DRAFT_PATH, `${JSON.stringify(draft, null, 2)}\n`);
+writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual result draft generated: ${draft.results.length} pending cases.`);

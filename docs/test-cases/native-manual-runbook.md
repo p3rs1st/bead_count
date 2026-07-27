@@ -14,6 +14,11 @@ Result file to update:
 
 - `docs/test-cases/manual-native-results.json`
 
+Generated draft for result entry:
+
+- `docs/test-cases/manual-native-results.device-draft.json`
+- `docs/test-cases/native-manual-result-draft-report.json`
+
 Evidence directory for device/runtime artifacts:
 
 - `docs/test-cases/native-device-evidence/`
@@ -48,6 +53,14 @@ npm run test:native-device-evidence
 ```
 
 This collector records adb, device, package, foreground, screenshot, and logcat artifacts when a device is online. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself.
+
+5. Regenerate the pending result-entry draft:
+
+```bash
+npm run test:native-result-draft
+```
+
+The draft pre-fills case ids, suggested evidence paths, and TODO fields in `manual-native-results.device-draft.json`. It is not the live result file and must not be treated as execution evidence.
 
 ## Evidence Naming
 
@@ -126,6 +139,8 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 Use `docs/test-cases/manual-native-results.template.json` for shape reference, but update `docs/test-cases/manual-native-results.json` directly.
 
+`docs/test-cases/manual-native-results.device-draft.json` can be used as a safer starting point after device execution because it already includes the required case ids and suggested evidence paths. Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester, timestamp, environment, evidence, and observations.
+
 For every executed case:
 
 - Set `status` to `passed`, `failed`, or `blocked`.
@@ -148,6 +163,8 @@ Run these after updating results and adding evidence files:
 ```bash
 npm run typecheck
 npm run test:native-device-evidence
+npm run test:native-result-draft
+npm run test:native-manual-runbook
 npm run test:manual-plan
 npm run test:completion-audit
 git diff --check

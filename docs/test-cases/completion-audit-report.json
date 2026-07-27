@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T19:55:04.647Z",
+  "generatedAt": "2026-07-27T20:06:27.394Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -381,7 +381,7 @@
     ]
   },
   "verifiedArtifacts": {
-    "localAuditSteps": 16,
+    "localAuditSteps": 17,
     "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
     "uiScreenshots": 18,
     "uiReports": 18,
@@ -422,6 +422,14 @@
     "nativeUnblockerLimitation": "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation.",
     "nativeDeviceEvidenceResult": "no_adb_device_online_for_native_device_evidence",
     "nativeDeviceEvidenceLimitation": "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself.",
+    "nativeManualResultDraftStatus": {
+      "overallStatus": "pending",
+      "passed": 0,
+      "pending": 7,
+      "blocked": 0,
+      "failed": 0
+    },
+    "nativeManualResultDraftLimitation": "This generated draft is a result-entry aid only. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
     "nativeDirectBuildAttemptResult": "apk_built_with_mirrors",
     "nativeDirectBuildAttemptLimitation": "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
     "androidEmulatorProbeResult": "adb_online_without_system_boot",

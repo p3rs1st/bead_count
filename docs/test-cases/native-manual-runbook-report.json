@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T19:50:35.450Z",
+  "generatedAt": "2026-07-27T20:01:56.312Z",
   "passed": true,
   "runbook": "docs/test-cases/native-manual-runbook.md",
   "plan": "docs/test-cases/manual-native-plan.json",
@@ -69,6 +69,8 @@
       "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/manual-native-results.json",
       "docs/test-cases/manual-native-results.template.json",
+      "docs/test-cases/manual-native-results.device-draft.json",
+      "docs/test-cases/native-manual-result-draft-report.json",
       "docs/test-cases/native-device-evidence/",
       "docs/test-cases/native-unblocker-report.json",
       "docs/test-cases/native-device-evidence-report.json",
@@ -84,11 +86,26 @@
     "commands": [
       "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
       "npm run test:native-device-evidence",
+      "npm run test:native-result-draft",
       "npm run typecheck",
       "npm run test:manual-plan",
       "npm run test:completion-audit",
       "git diff --check"
     ]
+  },
+  "draft": {
+    "file": "docs/test-cases/manual-native-results.device-draft.json",
+    "report": "docs/test-cases/native-manual-result-draft-report.json",
+    "pending": 7,
+    "evidenceCounts": {
+      "native-pattern-generated-grid": 6,
+      "native-pattern-downloaded-webp": 6,
+      "native-backup-import": 6,
+      "native-export-share-sheets": 6,
+      "native-runtime-responsiveness": 6,
+      "native-zoom-gesture": 5,
+      "human-visual-review": 4
+    }
   },
   "limitation": "This verifier checks that the real-device manual runbook stays synchronized with the manual/native plan and preserves the manual execution boundary. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases."
 }

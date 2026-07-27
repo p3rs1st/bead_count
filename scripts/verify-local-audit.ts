@@ -89,6 +89,15 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-device-evidence-report.json"],
   },
   {
+    id: "native-result-draft",
+    command: "npm run test:native-result-draft",
+    purpose: "Generate the pending real-device manual result draft from the manual/native plan.",
+    requiredArtifacts: [
+      "docs/test-cases/manual-native-results.device-draft.json",
+      "docs/test-cases/native-manual-result-draft-report.json",
+    ],
+  },
+  {
     id: "native-manual-runbook",
     command: "npm run test:native-manual-runbook",
     purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",

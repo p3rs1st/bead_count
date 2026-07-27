@@ -35,6 +35,7 @@ const requiredFiles = [
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/verify-native-manual-runbook.ts",
+  "scripts/generate-native-manual-result-draft.ts",
   "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-manual-plan.ts",
@@ -54,6 +55,8 @@ const requiredFiles = [
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-runbook-report.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/manual-native-plan.json",
@@ -600,6 +603,21 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     fixturePaths: string[];
     commands: string[];
   };
+  limitation: string;
+};
+const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
+  passed: boolean;
+  draft: string;
+  plan: string;
+  caseCount: number;
+  resultStatus: {
+    overallStatus: string;
+    passed: number;
+    pending: number;
+    blocked: number;
+    failed: number;
+  };
+  evidenceCounts: Record<string, number>;
   limitation: string;
 };
 const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
@@ -1634,6 +1652,44 @@ assert(
   ),
   "native manual runbook limitation must keep manual execution gap explicit",
 );
+assert.equal(nativeManualDraftReport.passed, true, "native manual result draft report must pass");
+assert.equal(
+  nativeManualDraftReport.draft,
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "native manual result draft path changed unexpectedly",
+);
+assert.equal(
+  nativeManualDraftReport.plan,
+  "docs/test-cases/manual-native-plan.json",
+  "native manual result draft plan path changed unexpectedly",
+);
+assert.equal(
+  nativeManualDraftReport.caseCount,
+  manualPlanReport.plan.caseCount,
+  "native manual result draft case count must match manual plan report",
+);
+assert.equal(
+  nativeManualDraftReport.resultStatus.overallStatus,
+  "pending",
+  "native manual result draft must keep overall status pending",
+);
+assert.equal(nativeManualDraftReport.resultStatus.passed, 0, "native manual result draft must not pass cases");
+assert.equal(
+  nativeManualDraftReport.resultStatus.pending,
+  manualPlanReport.plan.requiredCaseCount,
+  "native manual result draft must keep every required case pending",
+);
+assert.equal(nativeManualDraftReport.resultStatus.blocked, 0, "native manual result draft must not block cases");
+assert.equal(nativeManualDraftReport.resultStatus.failed, 0, "native manual result draft must not fail cases");
+assert.equal(
+  Object.keys(nativeManualDraftReport.evidenceCounts).length,
+  manualPlanReport.plan.requiredCaseCount,
+  "native manual result draft must include evidence counts for every required case",
+);
+assert(
+  /must not be treated as completion evidence/.test(nativeManualDraftReport.limitation),
+  "native manual result draft limitation must keep completion boundary explicit",
+);
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
 assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.androidDirPresent, true, "native direct build must record generated android project");
 assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.wrapperPresent, true, "native direct build must record Gradle wrapper");
@@ -2064,6 +2120,8 @@ const report = {
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
+    nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
+    nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
     nativeDirectBuildAttemptResult: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,
     nativeDirectBuildAttemptLimitation: nativeDirectBuildAttemptReport.limitation,
     androidEmulatorProbeResult: androidEmulatorProbeReport.bootProbe.result,
