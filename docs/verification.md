@@ -32,6 +32,7 @@ npm run web -- --port 8082
 npm run test:web
 npm run test:ui-artifacts
 npm run test:native-contracts
+npm run test:completion-audit
 ```
 
 `npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting the UI test.
@@ -83,6 +84,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/web-import-backup.zip`
 - `docs/test-cases/ui-artifact-report.json`
 - `docs/test-cases/native-contract-report.json`
+- `docs/test-cases/completion-audit-report.json`
 
 Generated cases in `scripts/verify-core.ts`:
 
@@ -201,6 +203,12 @@ Generated cases in `scripts/verify-core.ts`:
    - Statically verifies the full-screen image viewer keeps native `ScrollView` pinch-zoom settings.
    - Statically verifies Web import/export branches bypass Expo FileSystem where browser file APIs are required.
    - Saves `docs/test-cases/native-contract-report.json`.
+
+15. Completion audit:
+   - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
+   - Verifies the current UI artifact manifest and native contract report before relying on them.
+   - Records remaining blocker groups for native runtime execution and manual visual/gesture review.
+   - Saves `docs/test-cases/completion-audit-report.json`.
 
 ## Manual/UI Test Plan
 

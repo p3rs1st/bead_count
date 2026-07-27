@@ -1,0 +1,234 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type ChecklistItem = {
+  requirement: string;
+  evidence: string[];
+  status: "covered" | "partial" | "blocked";
+  gap?: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-report.json");
+
+const fileExists = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
+const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const commandAvailable = (name: string) =>
+  spawnSync("bash", ["-lc", `command -v ${name}`], { encoding: "utf8" }).status === 0;
+
+const requiredFiles = [
+  "App.tsx",
+  "src/lib/patternRecognition.ts",
+  "src/lib/files.ts",
+  "tests/web-ui.spec.ts",
+  "scripts/verify-core.ts",
+  "scripts/verify-ui-artifacts.ts",
+  "scripts/verify-native-contracts.ts",
+  "docs/verification.md",
+  "docs/test-cases/core-report.json",
+  "docs/test-cases/ui-artifact-report.json",
+  "docs/test-cases/native-contract-report.json",
+  "docs/test-cases/ui/desktop-real-pattern-import-report.json",
+  "docs/test-cases/ui/mobile-real-pattern-import-report.json",
+  "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+  "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+];
+
+requiredFiles.forEach((relativePath) => {
+  assert(fileExists(relativePath), `${relativePath} is missing`);
+});
+
+const appSource = readText("App.tsx");
+const webTestSource = readText("tests/web-ui.spec.ts");
+const verificationDoc = readText("docs/verification.md");
+const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
+  screenshots: unknown[];
+  reports: unknown[];
+  assertions: string[];
+};
+const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
+  checkedCount: number;
+  checks: Array<{ name: string; pass: boolean }>;
+  limitation: string;
+};
+
+assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
+assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
+assert.equal(nativeContractReport.checkedCount, 11, "native contract check count changed unexpectedly");
+assert.deepEqual(
+  nativeContractReport.checks.filter((check) => !check.pass),
+  [],
+  "native contract report has failed checks",
+);
+assert(
+  /does not replace simulator or real-device/.test(nativeContractReport.limitation),
+  "native contract limitation must stay explicit",
+);
+
+const nativeTooling = {
+  adb: commandAvailable("adb"),
+  emulator: commandAvailable("emulator"),
+  xcrun: commandAvailable("xcrun"),
+};
+
+const checklist: ChecklistItem[] = [
+  {
+    requirement: "查看库存数量",
+    evidence: [
+      "App.tsx renders account subtitle totals and inventory cells",
+      "tests/web-ui.spec.ts verifies seeded inventory summaries on desktop and mobile",
+      "docs/test-cases/ui-artifact-report.json validates saved inventory screenshots",
+    ],
+    status: "covered",
+  },
+  {
+    requirement: "单色/批量增删库存数量",
+    evidence: [
+      "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
+      "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit, and Excel deltas",
+    ],
+    status: "covered",
+  },
+  {
+    requirement: "查询指定颜色库存数量",
+    evidence: [
+      "tests/web-ui.spec.ts verifies MARD query in the smoke flow and COCO query in the direct-actions flow",
+    ],
+    status: "covered",
+  },
+  {
+    requirement: "导入拼豆图纸并自动识别数量",
+    evidence: [
+      "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
+      "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
+      "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
+    ],
+    status: "partial",
+    gap: "Native ImagePicker import still needs a simulator or real-device run.",
+  },
+  {
+    requirement: "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
+    evidence: [
+      "scripts/verify-core.ts verifies legend-usage wins over a conflicting grid fixture",
+      "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
+      "tests/web-ui.spec.ts verifies fallback grid-color recognition note on the downloaded WebP fixture",
+    ],
+    status: "covered",
+  },
+  {
+    requirement: "显示识别方式",
+    evidence: [
+      "App.tsx renders recognition method explanation and pattern detail recognition notes",
+      "tests/web-ui.spec.ts verifies legend-usage and grid-color recognition notes in detail views",
+    ],
+    status: "covered",
+  },
+  {
+    requirement: "支持切换账号、重命名和安全删除账号",
+    evidence: [
+      "tests/web-ui.spec.ts verifies account switching, account creation, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
+      "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
+    ],
+    status: "covered",
+  },
+  {
+    requirement: "支持导入导出账号内容",
+    evidence: [
+      "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
+      "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
+      "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
+    ],
+    status: "partial",
+    gap: "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution.",
+  },
+  {
+    requirement: "使用功能按钮时不能无提示卡住，长操作完成时提示",
+    evidence: [
+      "App.tsx uses busy labels and disables long-action buttons while busy",
+      "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
+      "src/lib/patternRecognition.ts yields during long recognition loops",
+    ],
+    status: "partial",
+    gap: "Native runtime responsiveness still needs device or simulator observation.",
+  },
+  {
+    requirement: "UI 符合现代审美且可读",
+    evidence: [
+      "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
+      "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
+      "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
+    ],
+    status: "partial",
+    gap: "Saved screenshots still need human visual review beyond automated layout and contrast checks.",
+  },
+  {
+    requirement: "自行生成并保存测试用例、方式和结果",
+    evidence: [
+      "scripts/verify-core.ts generates local pattern fixtures",
+      "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
+      "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
+      "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
+    ],
+    status: "covered",
+  },
+  {
+    requirement: "部分图纸测试用例来自网上下载",
+    evidence: [
+      "docs/test-cases/patterns/pixelbeads-cute-cat.webp is a downloaded Pixelbeads fixture",
+      "docs/test-cases/patterns/pixelbeads-cute-cat.json stores source page, source image, and expected source summary",
+      "tests/web-ui.spec.ts imports the real WebP fixture through the Web UI",
+    ],
+    status: "covered",
+  },
+];
+
+const blockers = checklist
+  .filter((item) => item.status !== "covered")
+  .map((item) => ({
+    requirement: item.requirement,
+    status: item.status,
+    gap: item.gap,
+  }));
+
+assert(
+  /These items still need a device, simulator, or direct manual run before final completion/.test(verificationDoc),
+  "verification doc must keep explicit unfinished native/manual plan",
+);
+assert(/native picker device test pending/.test(verificationDoc), "native picker pending status is missing");
+assert(/manual visual review still recommended/.test(verificationDoc), "manual visual review status is missing");
+assert(/busy/.test(appSource), "App busy labels are not discoverable in source");
+assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP Web UI test is missing");
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  completionAchieved: blockers.length === 0,
+  objective: {
+    summary: "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
+    concreteDeliverables: [
+      "Inventory viewing, single and batch edit, query, pattern import, recognition, account switching, and account import/export",
+      "Visible busy and completion feedback for long or mutating operations",
+      "Saved generated/manual test cases, reports, screenshots, downloaded public pattern fixture, and verification commands",
+      "Automated UI checks for layout, touch targets, overlap, text contrast, and saved artifacts",
+      "Native picker, share-sheet, and gesture execution on a simulator or real device before final completion",
+    ],
+  },
+  checklist,
+  blockers,
+  nativeTooling,
+  verifiedArtifacts: {
+    uiScreenshots: uiArtifactReport.screenshots.length,
+    uiReports: uiArtifactReport.reports.length,
+    uiArtifactAssertions: uiArtifactReport.assertions,
+    nativeContractChecks: nativeContractReport.checkedCount,
+    nativeContractLimitation: nativeContractReport.limitation,
+  },
+  conclusion: blockers.length
+    ? "The goal is not complete yet. Automated Web/core/static coverage is strong, but native runtime and manual visual/gesture validation remain unfinished."
+    : "All objective requirements are covered by current evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Completion audit generated: ${blockers.length} blocker groups remain.`);
