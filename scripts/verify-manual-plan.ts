@@ -61,6 +61,21 @@ const TEXT_EVIDENCE_EXTENSIONS = new Set([".csv", ".log", ".md", ".txt", ".ts", 
 const MIN_BINARY_EVIDENCE_BYTES = 1024;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
+const hasTodoPlaceholder = (value: string) => /\bTODO\b|待填写|after real-device execution/i.test(value);
+const assertNoTodoPlaceholder = (label: string, value: string) => {
+  assert(!hasTodoPlaceholder(value), `${label} still contains a TODO placeholder`);
+};
+const assertIsoTimestamp = (label: string, value: string) => {
+  assert(!Number.isNaN(Date.parse(value)), `${label} is not a parseable timestamp: ${value}`);
+  assert(/\d{4}-\d{2}-\d{2}T/.test(value), `${label} should be recorded as an ISO-like timestamp: ${value}`);
+};
+const assertExecutionWindow = (value: string) => {
+  const [start, end] = value.split("/");
+  assert(start && end, `manual summary executionWindow must be a timestamp range: ${value}`);
+  assertIsoTimestamp("manual summary executionWindow start", start);
+  assertIsoTimestamp("manual summary executionWindow end", end);
+};
+
 const assertPngEvidence = (caseId: string, evidencePath: string, bytes: Buffer) => {
   assert(bytes.length >= 24, `${caseId} PNG evidence is too small to contain dimensions: ${evidencePath}`);
   assert(bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE), `${caseId} PNG evidence has invalid signature: ${evidencePath}`);
@@ -174,6 +189,7 @@ for (const manualCase of plan.cases) {
 
 assert.equal(results.schemaVersion, 1, "manual results schema version changed unexpectedly");
 assert(["pending", "blocked", "failed", "passed"].includes(results.summary.overallStatus), "invalid manual overall status");
+assert(results.summary.completionClaim.trim().length > 0, "manual summary completionClaim must explain current status");
 
 const resultByCase = new Map(results.results.map((result) => [result.caseId, result]));
 assert.equal(resultByCase.size, results.results.length, "duplicate manual result case ids");
@@ -193,6 +209,7 @@ for (const result of results.results) {
   if (["passed", "blocked", "failed"].includes(result.status)) {
     assert(result.tester.trim().length > 0, `${result.caseId} ${result.status} without tester`);
     assert(result.executedAt.trim().length > 0, `${result.caseId} ${result.status} without executedAt`);
+    assertIsoTimestamp(`${result.caseId} executedAt`, result.executedAt);
     assert(result.environment.trim().length > 0, `${result.caseId} ${result.status} without environment`);
     assert(result.evidence.length > 0, `${result.caseId} ${result.status} without evidence`);
     assert.equal(unique(result.evidence).length, result.evidence.length, `${result.caseId} has duplicate evidence entries`);
@@ -203,6 +220,10 @@ for (const result of results.results) {
       }
     }
     assert(result.observations.trim().length > 0, `${result.caseId} ${result.status} without observations`);
+    assertNoTodoPlaceholder(`${result.caseId} tester`, result.tester);
+    assertNoTodoPlaceholder(`${result.caseId} executedAt`, result.executedAt);
+    assertNoTodoPlaceholder(`${result.caseId} environment`, result.environment);
+    assertNoTodoPlaceholder(`${result.caseId} observations`, result.observations);
     if (result.status === "passed") {
       assert(
         result.evidence.length >= plannedCase.requiredEvidence.length,
@@ -231,6 +252,32 @@ for (const result of results.results) {
 }
 
 const requiredResults = plan.cases.map((manualCase) => resultByCase.get(manualCase.id) as ManualResult);
+const statusCounts = {
+  passed: requiredResults.filter((result) => result.status === "passed").length,
+  pending: requiredResults.filter((result) => result.status === "pending").length,
+  blocked: requiredResults.filter((result) => result.status === "blocked").length,
+  failed: requiredResults.filter((result) => result.status === "failed").length,
+};
+const derivedOverallStatus =
+  statusCounts.blocked > 0 ? "blocked" : statusCounts.failed > 0 ? "failed" : statusCounts.pending > 0 ? "pending" : "passed";
+assert.equal(
+  results.summary.overallStatus,
+  derivedOverallStatus,
+  "manual summary overallStatus must match required case result statuses",
+);
+if (results.summary.overallStatus !== "pending") {
+  assert(results.summary.testedBy.trim().length > 0, "manual summary testedBy must be filled for executed results");
+  assert(results.summary.executionWindow.trim().length > 0, "manual summary executionWindow must be filled for executed results");
+  assertExecutionWindow(results.summary.executionWindow);
+  assert(results.summary.environments.length > 0, "manual summary environments must be filled for executed results");
+  assertNoTodoPlaceholder("manual summary completionClaim", results.summary.completionClaim);
+  assertNoTodoPlaceholder("manual summary testedBy", results.summary.testedBy);
+  assertNoTodoPlaceholder("manual summary executionWindow", results.summary.executionWindow);
+  for (const environment of results.summary.environments) {
+    assert(environment.trim().length > 0, "manual summary environments must not contain blank entries");
+    assertNoTodoPlaceholder("manual summary environment", environment);
+  }
+}
 const blockers = requiredResults
   .filter((result) => result.status !== "passed")
   .map((result) => ({
@@ -262,10 +309,10 @@ const report = {
   results: {
     file: path.relative(process.cwd(), resultSource),
     overallStatus: results.summary.overallStatus,
-    passed: requiredResults.filter((result) => result.status === "passed").length,
-    pending: requiredResults.filter((result) => result.status === "pending").length,
-    blocked: requiredResults.filter((result) => result.status === "blocked").length,
-    failed: requiredResults.filter((result) => result.status === "failed").length,
+    passed: statusCounts.passed,
+    pending: statusCounts.pending,
+    blocked: statusCounts.blocked,
+    failed: statusCounts.failed,
     evidenceCounts: Object.fromEntries(requiredResults.map((result) => [result.caseId, result.evidence.length])),
   },
   blockers,
