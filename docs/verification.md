@@ -52,6 +52,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/desktop-pattern-import-report.json`
 - `docs/test-cases/ui/desktop-backup-import.png`
 - `docs/test-cases/ui/desktop-backup-import-report.json`
+- `docs/test-cases/ui/desktop-layout-audit-report.json`
 - `docs/test-cases/ui/mobile-inventory.png`
 - `docs/test-cases/ui/mobile-accounts.png`
 - `docs/test-cases/ui/mobile-report.json`
@@ -63,6 +64,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-pattern-import-report.json`
 - `docs/test-cases/ui/mobile-backup-import.png`
 - `docs/test-cases/ui/mobile-backup-import-report.json`
+- `docs/test-cases/ui/mobile-layout-audit-report.json`
 - `docs/test-cases/ui/web-import-backup.zip`
 - `docs/test-cases/ui-artifact-report.json`
 
@@ -141,6 +143,14 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies each report records a coverage checklist and has no console errors or unexpected dialogs.
    - Verifies the Web backup-import ZIP fixture exists and is non-empty.
 
+10. Web UI layout audit test:
+   - Runs against desktop and mobile projects.
+   - Traverses inventory, patterns, pattern action dialog, pattern detail modal, data, and accounts states.
+   - Verifies visible text nodes do not overflow their rendered boxes.
+   - Verifies visible interactive controls meet minimum touch-target size expectations.
+   - Verifies sibling interactive controls do not substantially overlap.
+   - Saves layout audit reports with empty `issues` arrays under `docs/test-cases/ui/`.
+
 ## Manual/UI Test Plan
 
 These items still need a device, simulator, or direct manual run before final completion:
@@ -157,8 +167,8 @@ These items still need a device, simulator, or direct manual run before final co
    - Delete or rename accounts if those controls are added later.
 
 4. UI review:
-   - Review saved screenshots for visual polish beyond smoke-test assertions.
-   - Verify text does not overlap in buttons, cards, tabs, modals, and inventory cells.
+   - Review saved screenshots for visual polish beyond automated assertions.
+   - Automated layout audit verifies no detected text overflow, undersized visible controls, or substantial interactive overlap on key Web screens.
    - Verify native pinch-zoom and drag gesture feel on a real device; Web automation verifies the full-screen viewer opens and closes.
    - Verify native/mobile file picker and share sheets complete cleanly; Web automation verifies downloads and app-level completion notifications for export actions.
 

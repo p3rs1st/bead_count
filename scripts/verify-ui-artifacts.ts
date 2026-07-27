@@ -7,6 +7,7 @@ type Report = {
   checked?: string[];
   consoleErrors?: string[];
   dialogMessages?: string[];
+  issues?: unknown[];
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -28,6 +29,7 @@ const requiredReports = [
   "pattern-actions-report",
   "pattern-import-report",
   "backup-import-report",
+  "layout-audit-report",
 ] as const;
 
 const readJson = (filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as Report;
@@ -57,10 +59,14 @@ const validateReport = (filePath: string, expectedProject: string) => {
   if (report.dialogMessages) {
     assert.deepEqual(report.dialogMessages, [], `${filePath} has unexpected dialogs`);
   }
+  if (report.issues) {
+    assert.deepEqual(report.issues, [], `${filePath} has layout issues`);
+  }
   return {
     checkedCount: report.checked.length,
     hasConsoleErrorsField: Array.isArray(report.consoleErrors),
     hasDialogMessagesField: Array.isArray(report.dialogMessages),
+    hasIssuesField: Array.isArray(report.issues),
   };
 };
 
@@ -76,6 +82,7 @@ const summary = {
     checkedCount: number;
     hasConsoleErrorsField: boolean;
     hasDialogMessagesField: boolean;
+    hasIssuesField: boolean;
   }>,
   fixtures: [] as Array<{ file: string; bytes: number }>,
   assertions: [
@@ -84,6 +91,7 @@ const summary = {
     "all expected JSON reports exist and contain checked coverage lists",
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
+    "layout audit reports have no text overflow, small touch target, or overlap issues",
     "web backup import ZIP fixture exists and is non-empty",
   ],
 };

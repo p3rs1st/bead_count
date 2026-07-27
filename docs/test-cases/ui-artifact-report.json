@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T10:47:51.084Z",
+  "generatedAt": "2026-07-27T10:53:40.881Z",
   "screenshots": [
     {
       "file": "docs/test-cases/ui/desktop-inventory.png",
@@ -13,7 +13,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 25167,
+      "bytes": 24283,
       "width": 1280,
       "height": 900
     },
@@ -105,7 +105,8 @@
       "kind": "report",
       "checkedCount": 9,
       "hasConsoleErrorsField": true,
-      "hasDialogMessagesField": false
+      "hasDialogMessagesField": false,
+      "hasIssuesField": false
     },
     {
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
@@ -113,7 +114,8 @@
       "kind": "direct-actions-report",
       "checkedCount": 7,
       "hasConsoleErrorsField": false,
-      "hasDialogMessagesField": true
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
     },
     {
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
@@ -121,7 +123,8 @@
       "kind": "pattern-actions-report",
       "checkedCount": 8,
       "hasConsoleErrorsField": false,
-      "hasDialogMessagesField": true
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
     },
     {
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
@@ -129,7 +132,8 @@
       "kind": "pattern-import-report",
       "checkedCount": 6,
       "hasConsoleErrorsField": false,
-      "hasDialogMessagesField": true
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
     },
     {
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
@@ -137,7 +141,17 @@
       "kind": "backup-import-report",
       "checkedCount": 6,
       "hasConsoleErrorsField": false,
-      "hasDialogMessagesField": true
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
+      "project": "desktop",
+      "kind": "layout-audit-report",
+      "checkedCount": 9,
+      "hasConsoleErrorsField": true,
+      "hasDialogMessagesField": false,
+      "hasIssuesField": true
     },
     {
       "file": "docs/test-cases/ui/mobile-report.json",
@@ -145,7 +159,8 @@
       "kind": "report",
       "checkedCount": 9,
       "hasConsoleErrorsField": true,
-      "hasDialogMessagesField": false
+      "hasDialogMessagesField": false,
+      "hasIssuesField": false
     },
     {
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
@@ -153,7 +168,8 @@
       "kind": "direct-actions-report",
       "checkedCount": 7,
       "hasConsoleErrorsField": false,
-      "hasDialogMessagesField": true
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
     },
     {
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
@@ -161,7 +177,8 @@
       "kind": "pattern-actions-report",
       "checkedCount": 8,
       "hasConsoleErrorsField": false,
-      "hasDialogMessagesField": true
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
     },
     {
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
@@ -169,7 +186,8 @@
       "kind": "pattern-import-report",
       "checkedCount": 6,
       "hasConsoleErrorsField": false,
-      "hasDialogMessagesField": true
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
     },
     {
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
@@ -177,7 +195,17 @@
       "kind": "backup-import-report",
       "checkedCount": 6,
       "hasConsoleErrorsField": false,
-      "hasDialogMessagesField": true
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-layout-audit-report.json",
+      "project": "mobile",
+      "kind": "layout-audit-report",
+      "checkedCount": 9,
+      "hasConsoleErrorsField": true,
+      "hasDialogMessagesField": false,
+      "hasIssuesField": true
     }
   ],
   "fixtures": [
@@ -192,6 +220,7 @@
     "all expected JSON reports exist and contain checked coverage lists",
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
+    "layout audit reports have no text overflow, small touch target, or overlap issues",
     "web backup import ZIP fixture exists and is non-empty"
   ]
 }

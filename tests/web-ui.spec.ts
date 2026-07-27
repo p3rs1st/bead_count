@@ -139,6 +139,137 @@ const seedPageState = async (page: Page, state: typeof seededState | typeof empt
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
 
+type LayoutAuditIssue = {
+  kind: "text-overflow" | "small-touch-target" | "interactive-overlap";
+  text?: string;
+  role?: string;
+  width?: number;
+  height?: number;
+  detail?: string;
+};
+
+const runLayoutAudit = async (page: Page, label: string) =>
+  page.evaluate(({ auditLabel }) => {
+    const visible = (element: Element) => {
+      const style = window.getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return (
+        style.display !== "none" &&
+        style.visibility !== "hidden" &&
+        Number(style.opacity) !== 0 &&
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.right > 0 &&
+        rect.bottom > 0 &&
+        rect.left < window.innerWidth &&
+        rect.top < window.innerHeight
+      );
+    };
+    const textOf = (element: Element) => (element.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
+    const centerPoint = (rect: DOMRect) => ({
+      x: Math.min(window.innerWidth - 1, Math.max(0, rect.left + rect.width / 2)),
+      y: Math.min(window.innerHeight - 1, Math.max(0, rect.top + rect.height / 2)),
+    });
+    const isTopmostAtCenter = (element: Element, rect: DOMRect) => {
+      const point = centerPoint(rect);
+      const topElements = document.elementsFromPoint(point.x, point.y);
+      return topElements.some((topElement) => element === topElement || element.contains(topElement));
+    };
+    const isBottomTab = (item: { text: string; rect: DOMRect }) =>
+      ["库存", "图纸", "数据", "账号"].includes(item.text) && item.rect.bottom > window.innerHeight - 90;
+    const issues: Array<LayoutAuditIssue & { label: string }> = [];
+
+    document.querySelectorAll("span, div, p, h1, h2, h3, button, a").forEach((element) => {
+      if (!visible(element) || !textOf(element)) {
+        return;
+      }
+      const hasTextChild = Array.from(element.children).some((child) => textOf(child));
+      if (hasTextChild) {
+        return;
+      }
+      const htmlElement = element as HTMLElement;
+      const style = window.getComputedStyle(htmlElement);
+      const allowsHorizontalScroll = style.overflowX === "scroll" || style.overflowX === "auto";
+      const allowsVerticalScroll = style.overflowY === "scroll" || style.overflowY === "auto";
+      if (!allowsHorizontalScroll && htmlElement.scrollWidth > Math.ceil(htmlElement.clientWidth) + 2) {
+        issues.push({
+          label: auditLabel,
+          kind: "text-overflow",
+          text: textOf(htmlElement),
+          width: htmlElement.clientWidth,
+          height: htmlElement.clientHeight,
+          detail: `scrollWidth=${htmlElement.scrollWidth}`,
+        });
+      }
+      if (!allowsVerticalScroll && htmlElement.scrollHeight > Math.ceil(htmlElement.clientHeight) + 3) {
+        issues.push({
+          label: auditLabel,
+          kind: "text-overflow",
+          text: textOf(htmlElement),
+          width: htmlElement.clientWidth,
+          height: htmlElement.clientHeight,
+          detail: `scrollHeight=${htmlElement.scrollHeight}`,
+        });
+      }
+    });
+
+    const interactiveElements = Array.from(document.querySelectorAll("button, a, input, textarea, [role='button'], [tabindex]"))
+      .filter((element) => visible(element))
+      .map((element) => ({
+        element,
+        rect: element.getBoundingClientRect(),
+        text: textOf(element),
+        role: element.getAttribute("role") ?? element.tagName.toLowerCase(),
+      }))
+      .filter((item) => item.rect.width > 0 && item.rect.height > 0)
+      .filter((item) => isTopmostAtCenter(item.element, item.rect));
+
+    interactiveElements.forEach((item) => {
+      const isTextInput = item.role === "input" || item.role === "textarea";
+      const minSize = isTextInput ? 32 : 34;
+      if (Math.round(item.rect.width) < minSize || Math.round(item.rect.height) < minSize) {
+        issues.push({
+          label: auditLabel,
+          kind: "small-touch-target",
+          text: item.text,
+          role: item.role,
+          width: Math.round(item.rect.width),
+          height: Math.round(item.rect.height),
+        });
+      }
+    });
+
+    for (let leftIndex = 0; leftIndex < interactiveElements.length; leftIndex += 1) {
+      for (let rightIndex = leftIndex + 1; rightIndex < interactiveElements.length; rightIndex += 1) {
+        const left = interactiveElements[leftIndex];
+        const right = interactiveElements[rightIndex];
+        if (left.element.contains(right.element) || right.element.contains(left.element)) {
+          continue;
+        }
+        if (isBottomTab(left) !== isBottomTab(right)) {
+          continue;
+        }
+        const overlapWidth = Math.min(left.rect.right, right.rect.right) - Math.max(left.rect.left, right.rect.left);
+        const overlapHeight = Math.min(left.rect.bottom, right.rect.bottom) - Math.max(left.rect.top, right.rect.top);
+        if (overlapWidth <= 1 || overlapHeight <= 1) {
+          continue;
+        }
+        const overlapArea = overlapWidth * overlapHeight;
+        const smallerArea = Math.min(left.rect.width * left.rect.height, right.rect.width * right.rect.height);
+        if (overlapArea / smallerArea > 0.25) {
+          issues.push({
+            label: auditLabel,
+            kind: "interactive-overlap",
+            text: `${left.text || left.role} / ${right.text || right.role}`.slice(0, 80),
+            detail: `overlap=${Math.round(overlapArea)} smaller=${Math.round(smallerArea)}`,
+          });
+        }
+      }
+    }
+
+    return issues;
+  }, { auditLabel: label });
+
 test.beforeAll(() => {
   mkdirSync(UI_ARTIFACT_DIR, { recursive: true });
 });
@@ -446,6 +577,73 @@ test("full backup import merges inventory and patterns into the active web accou
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
     }, null, 2)}\n`,
   );
+});
+
+test("key screens pass automated layout quality checks", async ({ page }, testInfo) => {
+  await seedPageState(page, patternActionState);
+  const consoleErrors: string[] = [];
+  const issues: LayoutAuditIssue[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      consoleErrors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    consoleErrors.push(error.message);
+  });
+
+  await page.goto("/");
+  await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+  issues.push(...await runLayoutAudit(page, "inventory"));
+
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("库存充足图纸")).toBeVisible();
+  issues.push(...await runLayoutAudit(page, "patterns"));
+
+  await page.getByLabel("库存不足图纸 选择").click();
+  await expect(page.getByText("库存不足 1 种，可强制扣减到 0。")).toBeVisible();
+  issues.push(...await runLayoutAudit(page, "pattern-action-dialog"));
+  await page.getByText("取消", { exact: true }).click();
+
+  await page.getByLabel("库存充足图纸 明细").click();
+  await expect(page.getByText("库存充足图纸识别成功。")).toBeVisible();
+  issues.push(...await runLayoutAudit(page, "pattern-detail"));
+  await page.getByLabel("关闭图纸明细").click();
+
+  await page.getByText("数据", { exact: true }).click();
+  await expect(page.getByText("导出完整数据备份")).toBeVisible();
+  issues.push(...await runLayoutAudit(page, "data"));
+
+  const closeNotice = page.getByLabel("关闭操作通知");
+  if (await closeNotice.isVisible()) {
+    await closeNotice.click();
+  }
+  await page.getByText("账号", { exact: true }).click();
+  await expect(page.getByText("图纸账号", { exact: true })).toBeVisible();
+  issues.push(...await runLayoutAudit(page, "accounts"));
+
+  const report = {
+    project: testInfo.project.name,
+    checked: [
+      "inventory screen text overflow",
+      "patterns screen text overflow",
+      "pattern action dialog layout",
+      "pattern detail modal layout",
+      "data screen action layout",
+      "accounts screen action layout",
+      "visible interactive touch target sizes",
+      "interactive element overlap",
+      "console errors during layout audit",
+    ],
+    consoleErrors,
+    issues,
+  };
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-layout-audit-report.json`),
+    `${JSON.stringify(report, null, 2)}\n`,
+  );
+  expect(consoleErrors).toEqual([]);
+  expect(issues).toEqual([]);
 });
 
 test("pattern deduct, rollback, force deduct, and delete work from UI controls", async ({ page }, testInfo) => {
