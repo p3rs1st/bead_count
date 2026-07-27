@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type ManualCase = {
@@ -57,6 +57,61 @@ const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(
 const unique = (values: string[]) => Array.from(new Set(values));
 const isRepoEvidencePath = (value: string) =>
   value === "App.tsx" || value.startsWith("docs/") || value.startsWith("src/") || value.startsWith("scripts/");
+const TEXT_EVIDENCE_EXTENSIONS = new Set([".csv", ".log", ".md", ".txt", ".ts", ".tsx", ".xml"]);
+const MIN_BINARY_EVIDENCE_BYTES = 1024;
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+const assertPngEvidence = (caseId: string, evidencePath: string, bytes: Buffer) => {
+  assert(bytes.length >= 24, `${caseId} PNG evidence is too small to contain dimensions: ${evidencePath}`);
+  assert(bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE), `${caseId} PNG evidence has invalid signature: ${evidencePath}`);
+  assert.equal(bytes.subarray(12, 16).toString("ascii"), "IHDR", `${caseId} PNG evidence is missing IHDR: ${evidencePath}`);
+
+  const width = bytes.readUInt32BE(16);
+  const height = bytes.readUInt32BE(20);
+  assert(width > 0, `${caseId} PNG evidence has invalid width: ${evidencePath}`);
+  assert(height > 0, `${caseId} PNG evidence has invalid height: ${evidencePath}`);
+};
+
+const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => {
+  const absolutePath = path.join(process.cwd(), evidencePath);
+  const stats = statSync(absolutePath);
+  assert(stats.isFile(), `${caseId} evidence must be a file: ${evidencePath}`);
+  assert(stats.size > 0, `${caseId} evidence file is empty: ${evidencePath}`);
+
+  const extension = path.extname(evidencePath).toLowerCase();
+  const bytes = readFileSync(absolutePath);
+
+  if (extension === ".png") {
+    assertPngEvidence(caseId, evidencePath, bytes);
+    return;
+  }
+
+  if (extension === ".json") {
+    assert.doesNotThrow(
+      () => JSON.parse(bytes.toString("utf8")),
+      `${caseId} JSON evidence must be parseable: ${evidencePath}`,
+    );
+    return;
+  }
+
+  if (TEXT_EVIDENCE_EXTENSIONS.has(extension)) {
+    assert(bytes.toString("utf8").trim().length > 0, `${caseId} text evidence is blank: ${evidencePath}`);
+    return;
+  }
+
+  if (extension === ".mp4") {
+    assert(
+      bytes.length >= MIN_BINARY_EVIDENCE_BYTES,
+      `${caseId} MP4 evidence is too small to be substantive: ${evidencePath}`,
+    );
+    return;
+  }
+
+  assert(
+    bytes.length >= MIN_BINARY_EVIDENCE_BYTES,
+    `${caseId} binary evidence is too small to be substantive: ${evidencePath}`,
+  );
+};
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
@@ -153,6 +208,11 @@ for (const result of results.results) {
         result.evidence.length >= plannedCase.requiredEvidence.length,
         `${result.caseId} passed without enough evidence entries for the plan`,
       );
+      for (const evidencePath of result.evidence) {
+        if (isRepoEvidencePath(evidencePath)) {
+          assertSubstantiveRepoEvidence(result.caseId, evidencePath);
+        }
+      }
       assert(
         !/blocked|pending|cannot execute|could not execute|仍.*阻塞|无法执行|未完成/i.test(result.observations),
         `${result.caseId} passed observations still describe a blocker`,
