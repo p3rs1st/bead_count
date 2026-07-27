@@ -34,6 +34,7 @@ const requiredFiles = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-device-evidence.ts",
+  "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-manual-plan.ts",
@@ -51,6 +52,8 @@ const requiredFiles = [
   "docs/test-cases/native-launch-attempt-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
+  "docs/test-cases/native-manual-runbook.md",
+  "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/manual-native-plan.json",
@@ -576,6 +579,27 @@ const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-d
     reason: string;
   };
   manualCasesStillRequired: boolean;
+  limitation: string;
+};
+const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-manual-runbook-report.json")) as {
+  passed: boolean;
+  runbook: string;
+  plan: string;
+  caseCount: number;
+  fixtureCount: number;
+  categories: string[];
+  caseCoverage: Array<{
+    id: string;
+    category: string;
+    fixtureCount: number;
+    requiredEvidenceCount: number;
+    runbookOccurrences: number;
+  }>;
+  verifiedReferences: {
+    files: string[];
+    fixturePaths: string[];
+    commands: string[];
+  };
   limitation: string;
 };
 const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
@@ -1557,6 +1581,58 @@ if (nativeDeviceEvidenceReport.status === "evidence_collected") {
 assert(
   /does not execute the manual native picker/.test(nativeDeviceEvidenceReport.limitation),
   "native device evidence limitation must keep manual execution gap explicit",
+);
+assert.equal(nativeManualRunbookReport.passed, true, "native manual runbook report must pass");
+assert.equal(
+  nativeManualRunbookReport.runbook,
+  "docs/test-cases/native-manual-runbook.md",
+  "native manual runbook path changed unexpectedly",
+);
+assert.equal(
+  nativeManualRunbookReport.plan,
+  "docs/test-cases/manual-native-plan.json",
+  "native manual runbook plan path changed unexpectedly",
+);
+assert.equal(
+  nativeManualRunbookReport.caseCount,
+  manualPlanReport.plan.caseCount,
+  "native manual runbook case count must match manual plan report",
+);
+assert.equal(
+  nativeManualRunbookReport.fixtureCount,
+  manualPlanReport.plan.fixtureCount,
+  "native manual runbook fixture count must match manual plan report",
+);
+assert.deepEqual(
+  nativeManualRunbookReport.categories,
+  manualPlanReport.plan.categories,
+  "native manual runbook categories must match manual plan report",
+);
+assert.equal(
+  nativeManualRunbookReport.caseCoverage.length,
+  manualPlanReport.plan.requiredCaseCount,
+  "native manual runbook must include every required manual case",
+);
+for (const manualCase of nativeManualRunbookReport.caseCoverage) {
+  assert(manualCase.runbookOccurrences >= 2, `${manualCase.id} must be documented in runbook table and checklist`);
+  assert(manualCase.requiredEvidenceCount >= 3, `${manualCase.id} must keep concrete evidence requirements`);
+}
+assert(
+  nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-device-evidence") &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:completion-audit") &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes("git diff --check"),
+  "native manual runbook must include required final verification commands",
+);
+assert(
+  nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/manual-native-results.json") &&
+    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-device-evidence/"),
+  "native manual runbook must reference result and evidence locations",
+);
+assert(
+  /does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases/.test(
+    nativeManualRunbookReport.limitation,
+  ),
+  "native manual runbook limitation must keep manual execution gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
 assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.androidDirPresent, true, "native direct build must record generated android project");

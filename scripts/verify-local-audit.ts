@@ -89,6 +89,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-device-evidence-report.json"],
   },
   {
+    id: "native-manual-runbook",
+    command: "npm run test:native-manual-runbook",
+    purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",
+    requiredArtifacts: ["docs/test-cases/native-manual-runbook-report.json"],
+  },
+  {
     id: "native-direct-build-attempt",
     command: "npm run test:native-direct-build-attempt",
     purpose: "Record direct Android prebuild and APK build feasibility.",

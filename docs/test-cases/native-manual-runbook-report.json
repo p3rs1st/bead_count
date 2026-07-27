@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-07-27T19:50:35.450Z",
+  "passed": true,
+  "runbook": "docs/test-cases/native-manual-runbook.md",
+  "plan": "docs/test-cases/manual-native-plan.json",
+  "caseCount": 7,
+  "fixtureCount": 4,
+  "categories": [
+    "manual-visual-review",
+    "native-backup",
+    "native-export",
+    "native-gesture",
+    "native-pattern-import",
+    "native-responsiveness"
+  ],
+  "caseCoverage": [
+    {
+      "id": "native-pattern-generated-grid",
+      "category": "native-pattern-import",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 4,
+      "runbookOccurrences": 8
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "category": "native-pattern-import",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 4,
+      "runbookOccurrences": 5
+    },
+    {
+      "id": "native-backup-import",
+      "category": "native-backup",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 4,
+      "runbookOccurrences": 5
+    },
+    {
+      "id": "native-export-share-sheets",
+      "category": "native-export",
+      "fixtureCount": 0,
+      "requiredEvidenceCount": 4,
+      "runbookOccurrences": 3
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "category": "native-responsiveness",
+      "fixtureCount": 2,
+      "requiredEvidenceCount": 4,
+      "runbookOccurrences": 5
+    },
+    {
+      "id": "native-zoom-gesture",
+      "category": "native-gesture",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 3,
+      "runbookOccurrences": 4
+    },
+    {
+      "id": "human-visual-review",
+      "category": "manual-visual-review",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 4,
+      "runbookOccurrences": 3
+    }
+  ],
+  "verifiedReferences": {
+    "files": [
+      "docs/test-cases/manual-native-plan.json",
+      "docs/test-cases/manual-native-results.json",
+      "docs/test-cases/manual-native-results.template.json",
+      "docs/test-cases/native-device-evidence/",
+      "docs/test-cases/native-unblocker-report.json",
+      "docs/test-cases/native-device-evidence-report.json",
+      "docs/test-cases/manual-native-plan-report.json",
+      "docs/test-cases/completion-audit-report.json"
+    ],
+    "fixturePaths": [
+      "docs/test-cases/patterns/generated-grid-pattern.jpg",
+      "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "docs/test-cases/ui/web-import-backup.zip",
+      "docs/test-cases/ui"
+    ],
+    "commands": [
+      "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+      "npm run test:native-device-evidence",
+      "npm run typecheck",
+      "npm run test:manual-plan",
+      "npm run test:completion-audit",
+      "git diff --check"
+    ]
+  },
+  "limitation": "This verifier checks that the real-device manual runbook stays synchronized with the manual/native plan and preserves the manual execution boundary. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases."
+}
