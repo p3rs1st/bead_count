@@ -8,16 +8,16 @@ Updated: 2026-07-27
 | --- | --- | --- |
 | View inventory count | `App.tsx` renders inventory grid and total count; `scripts/verify-core.ts` verifies inventory delta results. | Covered by code + core test |
 | Single-color add/delete inventory | `buildBeadDelta` + `applyDeltas`; core test checks add, decrement, and lower bound at zero. | Covered by core test |
-| Batch add/delete inventory | `App.tsx` parses multi-line entries through `parseBatchDeltas`; `applyDeltas` is covered. | Partially covered; parser UI path still needs end-to-end UI test |
-| Query a specific color | `App.tsx` query fields complete MARD/COCO and render count. | Code-inspected; UI test pending |
+| Batch add/delete inventory | `App.tsx` parses multi-line entries through `parseBatchDeltas`; `applyDeltas` is covered. | Partially covered; batch parser UI path still needs direct entry test |
+| Query a specific color | `tests/web-ui.spec.ts` fills the MARD query field and verifies F2 / C02 count is visible. | Covered by web UI test |
 | Import pattern image | `App.tsx` uses `ImagePicker`, stores image, inserts recognizing pattern. | Code-inspected; device UI test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid and verifies `grid-color-count` returns F2=40, B2=30, C5=15. | Covered by core test |
-| Show recognition method | `App.tsx` shows recognition status and recognition note; info panel documents the priority. | Code-inspected; UI screenshot pending |
-| Switch accounts | `App.tsx` account tab updates `activeAccountId`; storage model keeps `dataByAccount`. | Code-inspected; UI test pending |
+| Show recognition method | `tests/web-ui.spec.ts` opens pattern detail and verifies the legend-priority recognition note is visible. | Covered by web UI test |
+| Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge. | Covered by core test |
 | No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; recognition loops yield with `setTimeout(0)`. | Code-inspected; runtime performance test pending |
-| Modern UI | Current UI uses restrained bottom tabs, compact controls, color swatches, safe areas, and readable contrast for inventory swatches. | Code-inspected; visual screenshot review pending |
+| Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors. | Covered by web UI smoke test; manual visual review still recommended |
 
 ## Automated Core Test
 
@@ -26,7 +26,11 @@ Command:
 ```bash
 npm run typecheck
 npm run test:core
+npm run web -- --port 8082
+npm run test:web
 ```
+
+`npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting the UI test.
 
 Artifacts written by `npm run test:core`:
 
@@ -35,6 +39,12 @@ Artifacts written by `npm run test:core`:
 - `docs/test-cases/patterns/generated-legend-priority-pattern.jpg`
 - `docs/test-cases/patterns/pixelbeads-cute-cat.webp`
 - `docs/test-cases/patterns/pixelbeads-cute-cat.json`
+- `docs/test-cases/ui/desktop-inventory.png`
+- `docs/test-cases/ui/desktop-accounts.png`
+- `docs/test-cases/ui/desktop-report.json`
+- `docs/test-cases/ui/mobile-inventory.png`
+- `docs/test-cases/ui/mobile-accounts.png`
+- `docs/test-cases/ui/mobile-report.json`
 
 Generated cases in `scripts/verify-core.ts`:
 
@@ -60,16 +70,22 @@ Generated cases in `scripts/verify-core.ts`:
    - Passes a conflicting grid image as fallback input and verifies the legend wins.
    - Expected priority method: `legend-usage`.
 
+4. Web UI smoke test:
+   - Runs against desktop viewport 1280 x 900 and mobile viewport 393 x 727.
+   - Seeds Web AsyncStorage with two accounts, three inventory colors, and one recognized pattern.
+   - Verifies inventory summary, color query, pattern detail modal, recognition note, data import/export controls, and account switching.
+   - Saves screenshots and JSON reports under `docs/test-cases/ui/`.
+
 ## Manual/UI Test Plan
 
-These items still need a device, simulator, or browser run before final completion:
+These items still need a device, simulator, or direct manual run before final completion:
 
 1. Inventory tab:
    - Create stock with one MARD code.
    - Create stock with one COCO code.
    - Apply a negative quantity and verify the count does not go below zero.
    - Paste a multi-line batch and verify every row changes.
-   - Search by MARD and COCO and compare the displayed count.
+   - Search by COCO and compare the displayed count.
 
 2. Patterns tab:
    - Import a clean grid pattern image.
@@ -84,12 +100,17 @@ These items still need a device, simulator, or browser run before final completi
 
 4. Accounts tab:
    - Create a second account.
-   - Switch between accounts and verify inventories do not bleed across accounts.
 
 5. UI review:
-   - Check common phone viewport sizes.
+   - Review saved screenshots for visual polish beyond smoke-test assertions.
    - Verify text does not overlap in buttons, cards, tabs, modals, and inventory cells.
    - Verify long operations never leave the screen without feedback.
+
+## Environment Notes
+
+- Playwright Chromium initially failed because `libgbm.so.1` was missing. Installed system package `libgbm1` on 2026-07-27, which also resolved the earlier React Native DevTools shared-library error path for browser startup.
+- Expo Web is currently started outside Playwright and reused by `npm run test:web`; Playwright `webServer` mode was avoided because Expo exited early in this shell mode.
+- `test-results/` and `playwright-report/` are ignored; stable screenshots and JSON reports are saved under `docs/test-cases/ui/`.
 
 ## External Pattern Cases
 

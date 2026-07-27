@@ -21,6 +21,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.0",
     "@types/react": "~19.2.2",
     "tsx": "^4.23.1",
     "typescript": "~6.0.3"
@@ -31,7 +32,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test:core": "tsx scripts/verify-core.ts"
+    "test:core": "tsx scripts/verify-core.ts",
+    "test:web": "APP_URL=${APP_URL:-http://localhost:8082} playwright test"
   },
   "private": true
 }
