@@ -2236,7 +2236,7 @@ const checklist: ChecklistItem[] = [
   },
 ];
 
-const localAuditCommands = new Set(localAuditReport.steps.map((step) => step.command));
+const localAuditStepByCommand = new Map(localAuditReport.steps.map((step) => [step.command, step]));
 const wrapperCommands = new Set(["npm run test:local-audit", "npm run test:completion-audit"]);
 for (const item of checklist) {
   assert(item.evidence.length > 0, `${item.requirement} checklist item must include evidence descriptions`);
@@ -2249,7 +2249,9 @@ for (const item of checklist) {
     if (wrapperCommands.has(command)) {
       continue;
     }
-    assert(localAuditCommands.has(command), `${item.requirement} checklist command was not run by local audit: ${command}`);
+    const step = localAuditStepByCommand.get(command);
+    assert(step, `${item.requirement} checklist command was not run by local audit: ${command}`);
+    assert.equal(step.passed, true, `${item.requirement} checklist command did not pass in local audit: ${command}`);
   }
 }
 
