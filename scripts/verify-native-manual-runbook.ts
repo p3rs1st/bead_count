@@ -240,6 +240,8 @@ const requiredLiterals = [
   "Do not mark a case as `passed` from collector output alone",
   "the generated draft must include the base device evidence paths",
   "plus at least one case-specific evidence path and one case-specific notes file",
+  "Evidence paths must be supported repo-relative paths under `docs/`, `src/`, or `scripts/`, or the root `App.tsx`",
+  "absolute paths and ad-hoc relative paths are rejected",
   "valid PNG signature and positive width and height",
   "must not be visually flat, mostly blank white, or mostly blank dark",
   "parseable JSON",

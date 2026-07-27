@@ -241,6 +241,20 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "absolute-evidence-path",
+    expectedError: /evidence must be a supported repo-relative path/,
+    mutate: (results) => {
+      results.results[0].evidence = [path.join(process.cwd(), "docs/test-cases/manual-native-plan.json")];
+    },
+  },
+  {
+    id: "unsupported-relative-evidence-path",
+    expectedError: /evidence must be a supported repo-relative path/,
+    mutate: (results) => {
+      results.results[0].evidence = ["manual-native-plan.json"];
+    },
+  },
+  {
     id: "blocked-blank-text-evidence",
     expectedError: /text evidence is blank/,
     mutate: (results) => {

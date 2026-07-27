@@ -79,6 +79,8 @@ const buildSourceSnapshots = (resultSourcePath: string) =>
   }));
 const isRepoEvidencePath = (value: string) =>
   value === "App.tsx" || value.startsWith("docs/") || value.startsWith("src/") || value.startsWith("scripts/");
+const isSupportedRepoEvidencePath = (value: string) =>
+  value.trim() === value && !path.isAbsolute(value) && !value.split(/[\\/]+/).includes("..") && isRepoEvidencePath(value);
 const TEXT_EVIDENCE_EXTENSIONS = new Set([".csv", ".log", ".md", ".txt", ".ts", ".tsx", ".xml"]);
 const MIN_BINARY_EVIDENCE_BYTES = 1024;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -499,11 +501,13 @@ for (const result of results.results) {
     assert.equal(unique(result.evidence).length, result.evidence.length, `${result.caseId} has duplicate evidence entries`);
     for (const evidencePath of result.evidence) {
       assert(evidencePath.trim().length > 0, `${result.caseId} has blank evidence entry`);
+      assert(
+        isSupportedRepoEvidencePath(evidencePath),
+        `${result.caseId} evidence must be a supported repo-relative path: ${evidencePath}`,
+      );
       assert(!isTemplateEvidencePath(evidencePath), `${result.caseId} must not list template files as execution evidence`);
-      if (isRepoEvidencePath(evidencePath)) {
-        assert(existsInRepo(evidencePath), `${result.caseId} references missing evidence: ${evidencePath}`);
-        assertStructurallyValidRepoEvidence(result.caseId, evidencePath);
-      }
+      assert(existsInRepo(evidencePath), `${result.caseId} references missing evidence: ${evidencePath}`);
+      assertStructurallyValidRepoEvidence(result.caseId, evidencePath);
     }
     assert(result.observations.trim().length > 0, `${result.caseId} ${result.status} without observations`);
     assertNoTodoPlaceholder(`${result.caseId} tester`, result.tester);
@@ -517,9 +521,7 @@ for (const result of results.results) {
       );
       assertPassedCaseEvidenceCoverage(result);
       for (const evidencePath of result.evidence) {
-        if (isRepoEvidencePath(evidencePath)) {
-          assertSubstantiveRepoEvidence(result.caseId, evidencePath);
-        }
+        assertSubstantiveRepoEvidence(result.caseId, evidencePath);
       }
       assert(
         !/blocked|pending|cannot execute|could not execute|仍.*阻塞|无法执行|未完成/i.test(result.observations),

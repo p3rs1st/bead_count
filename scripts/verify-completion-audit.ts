@@ -3200,6 +3200,8 @@ const requiredManualNegativeCases = [
   "executed-at-not-iso",
   "todo-placeholder-in-executed-result",
   "duplicate-evidence",
+  "absolute-evidence-path",
+  "unsupported-relative-evidence-path",
   "blocked-blank-text-evidence",
   "blocked-invalid-json-evidence",
   "blocked-invalid-png-evidence",

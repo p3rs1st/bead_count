@@ -113,7 +113,7 @@ Suggested names:
 | `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
 | `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-screens.png`, plus any other native screenshots or videos that show reviewed screens |
 
-Every `passed` result must include at least as many evidence entries as the `requiredEvidence` list for that case in `manual-native-plan.json`. Evidence paths should be repo-relative, for example:
+Every `passed` result must include at least as many evidence entries as the `requiredEvidence` list for that case in `manual-native-plan.json`. Evidence paths must be supported repo-relative paths under `docs/`, `src/`, or `scripts/`, or the root `App.tsx`; absolute paths and ad-hoc relative paths are rejected. For example:
 
 ```json
 "evidence": [

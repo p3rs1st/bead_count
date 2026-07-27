@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T23:47:32.147Z",
+  "generatedAt": "2026-07-27T23:51:39.410Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "773037c242a6a4958d6c108a7273b51db77bd7af13e20aff2a87e701e863ef2a"
+      "sha256": "c32186ef5c35500d171ddc47061d56fe588bb5329a777894df2f8945195955cf"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "aa6342771f37190dd9d25d290fdc2de5065c3e90fd087cdee466b12593c92d7f"
+      "sha256": "c33fe16bfae148b97b16a98af614b33ddc7e6ab2abac37c0a8882d1317cc52e7"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 17,
+  "caseCount": 19,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -107,6 +107,50 @@
       "passed": true
     },
     {
+      "id": "absolute-evidence-path",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "evidence must be a supported repo-relative path",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "unsupported-relative-evidence-path",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "evidence must be a supported repo-relative path",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "blocked-blank-text-evidence",
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
@@ -139,7 +183,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:620:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:622:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
