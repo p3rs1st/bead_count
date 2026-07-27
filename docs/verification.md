@@ -10,13 +10,13 @@ Updated: 2026-07-27
 | Single-color add/delete inventory | Core test checks add/decrement/lower bound; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, and negative single-color edits and verifies the inventory summary/query results. | Covered by core + web UI test |
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
-| Import pattern image | `App.tsx` uses `ImagePicker`, stores image, inserts recognizing pattern; generated and real fixtures are saved for manual/device import. | Code-inspected; device UI test pending |
+| Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid and verifies `grid-color-count` returns F2=40, B2=30, C5=15. | Covered by core test |
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
-| Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel and full backup from the Data tab. | Covered by core + web UI test |
+| Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel/full backup and imports a backup ZIP into another Web account. | Covered by core + web UI test |
 | No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; completion/errors are mirrored into an in-app notification bar; recognition loops yield with `setTimeout(0)`. | Covered by code + web UI notice tests; native runtime performance still recommended |
 | Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors. | Covered by web UI smoke test; manual visual review still recommended |
 
@@ -47,6 +47,10 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/desktop-direct-actions-report.json`
 - `docs/test-cases/ui/desktop-pattern-actions.png`
 - `docs/test-cases/ui/desktop-pattern-actions-report.json`
+- `docs/test-cases/ui/desktop-pattern-import.png`
+- `docs/test-cases/ui/desktop-pattern-import-report.json`
+- `docs/test-cases/ui/desktop-backup-import.png`
+- `docs/test-cases/ui/desktop-backup-import-report.json`
 - `docs/test-cases/ui/mobile-inventory.png`
 - `docs/test-cases/ui/mobile-accounts.png`
 - `docs/test-cases/ui/mobile-report.json`
@@ -54,6 +58,11 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-direct-actions-report.json`
 - `docs/test-cases/ui/mobile-pattern-actions.png`
 - `docs/test-cases/ui/mobile-pattern-actions-report.json`
+- `docs/test-cases/ui/mobile-pattern-import.png`
+- `docs/test-cases/ui/mobile-pattern-import-report.json`
+- `docs/test-cases/ui/mobile-backup-import.png`
+- `docs/test-cases/ui/mobile-backup-import-report.json`
+- `docs/test-cases/ui/web-import-backup.zip`
 
 Generated cases in `scripts/verify-core.ts`:
 
@@ -106,17 +115,33 @@ Generated cases in `scripts/verify-core.ts`:
    - Confirms pattern deletion through the in-app confirmation panel.
    - Verifies visible completion notifications after pattern operations.
 
+7. Web UI pattern-import test:
+   - Starts from an empty default account.
+   - Opens the browser file picker from the Patterns tab.
+   - Imports `generated-legend-priority-pattern.jpg`.
+   - Verifies the imported pattern reaches `识别成功 · 5 色 · 未扣减`.
+   - Opens pattern detail and verifies the `legend-usage` note plus F2 and H7 recognized rows.
+   - Verifies the visible completion notification after import.
+
+8. Web UI backup-import test:
+   - Generates `docs/test-cases/ui/web-import-backup.zip` from a seeded account with inventory, a recognized pattern, and a pattern image.
+   - Switches to the backup account before importing.
+   - Opens the browser file picker from the Data tab.
+   - Imports the ZIP and verifies inventory merges into the active account.
+   - Verifies the imported pattern appears in pattern management and detail.
+   - Switches back to the primary account and verifies its inventory remains isolated.
+
 ## Manual/UI Test Plan
 
 These items still need a device, simulator, or direct manual run before final completion:
 
 1. Patterns tab:
-   - Import a clean grid pattern image.
+   - Import a clean grid pattern image on a native device or simulator.
    - Confirm the busy label appears during recognition.
    - Confirm result method/note is shown and recognized counts match the test image.
 
 2. Data tab:
-   - Import full backup into another account and verify inventory + patterns merge.
+   - Import full backup into another account on a native device or simulator and verify inventory + patterns merge.
 
 3. Accounts tab:
    - Delete or rename accounts if those controls are added later.

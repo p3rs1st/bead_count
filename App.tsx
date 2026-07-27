@@ -20,9 +20,9 @@ import {
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { applyDeltas, buildBeadDelta, displayCode, getPatternShortage, patternToDeltas } from './src/lib/inventory';
-import { exportInventoryExcel, exportPatternExcel, buildBackupZip, parseBackupZip, parseExcelDeltas } from './src/lib/files';
+import { exportInventoryExcel, exportPatternExcel, buildBackupZip, parseBackupZip, parseBackupZipBase64, parseExcelDeltas } from './src/lib/files';
 import { copyPatternImage, createAccount, createEntityId, emptyAccountData, loadState, saveState, writePatternImageBase64 } from './src/lib/storage';
-import { recognizePatternImage } from './src/lib/patternRecognition';
+import { recognizePatternImage, recognizePatternImageBase64 } from './src/lib/patternRecognition';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
 
@@ -32,6 +32,12 @@ type Notice = {
   title: string;
   message?: string;
 } | null;
+type BrowserFile = {
+  base64: string;
+  dataUri: string;
+  fileName: string;
+  mimeType: string;
+};
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'inventory', label: '库存' },
@@ -81,6 +87,104 @@ const readableTextColor = (hex?: string) => {
 
 const uniqueSorted = (values: string[]) =>
   Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+
+const isWeb = Platform.OS === 'web';
+
+const extensionFromFileName = (fileName: string, fallback = 'jpg') =>
+  fileName.split('.').pop()?.split('?')[0]?.replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || fallback;
+
+const imageMimeFromFileName = (fileName: string) => {
+  const extension = extensionFromFileName(fileName);
+  if (extension === 'png') {
+    return 'image/png';
+  }
+  if (extension === 'webp') {
+    return 'image/webp';
+  }
+  return 'image/jpeg';
+};
+
+const pickBrowserFileAsBase64 = (accept: string) =>
+  new Promise<BrowserFile | null>((resolve, reject) => {
+    if (typeof document === 'undefined' || typeof FileReader === 'undefined') {
+      reject(new Error('当前环境不支持浏览器文件导入'));
+      return;
+    }
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = accept;
+    input.style.display = 'none';
+    document.body.appendChild(input);
+    let settled = false;
+    const settle = (value: BrowserFile | null) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      input.remove();
+      resolve(value);
+    };
+    input.addEventListener('cancel', () => settle(null));
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (!file) {
+        settle(null);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => {
+        input.remove();
+        reject(new Error('读取文件失败'));
+      };
+      reader.onload = () => {
+        const dataUri = String(reader.result ?? '');
+        const match = dataUri.match(/^data:(.*?);base64,(.+)$/);
+        if (!match) {
+          input.remove();
+          reject(new Error('文件格式不支持'));
+          return;
+        }
+        settle({
+          base64: match[2],
+          dataUri,
+          fileName: file.name,
+          mimeType: match[1] || file.type || 'application/octet-stream',
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+    input.click();
+  });
+
+const browserImageToJpeg = (dataUri: string) =>
+  new Promise<{ base64: string; dataUri: string }>((resolve, reject) => {
+    const BrowserImage = globalThis.Image;
+    if (typeof BrowserImage === 'undefined' || typeof document === 'undefined') {
+      reject(new Error('当前环境不支持浏览器图片识别'));
+      return;
+    }
+    const image = new BrowserImage();
+    image.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth || image.width;
+      canvas.height = image.naturalHeight || image.height;
+      const context = canvas.getContext('2d');
+      if (!context) {
+        reject(new Error('无法读取图片内容'));
+        return;
+      }
+      context.drawImage(image, 0, 0);
+      const jpegDataUri = canvas.toDataURL('image/jpeg', 0.95);
+      const match = jpegDataUri.match(/^data:image\/jpeg;base64,(.+)$/);
+      if (!match) {
+        reject(new Error('图片转换失败'));
+        return;
+      }
+      resolve({ base64: match[1], dataUri: jpegDataUri });
+    };
+    image.onerror = () => reject(new Error('图片加载失败'));
+    image.src = dataUri;
+  });
 
 type ColorCodeInputProps = {
   label: 'mard' | 'coco';
@@ -421,25 +525,42 @@ export default function App() {
     let importedPatternId = '';
     try {
       setBusy('选择图纸');
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        allowsEditing: false,
-        quality: 1,
-      });
-      setBusy('');
-      if (result.canceled) {
-        return;
+      let imageUri = '';
+      let assetFileName = '';
+      let recognitionBase64 = '';
+      if (isWeb) {
+        const browserFile = await pickBrowserFileAsBase64('image/*');
+        if (!browserFile) {
+          return;
+        }
+        setBusy('准备图纸');
+        const jpegImage = browserFile.mimeType === 'image/jpeg'
+          ? { base64: browserFile.base64, dataUri: browserFile.dataUri }
+          : await browserImageToJpeg(browserFile.dataUri);
+        imageUri = jpegImage.dataUri;
+        assetFileName = browserFile.fileName;
+        recognitionBase64 = jpegImage.base64;
+      } else {
+        const result = await ImagePicker.launchImageLibraryAsync({
+          mediaTypes: ImagePicker.MediaTypeOptions.Images,
+          allowsEditing: false,
+          quality: 1,
+        });
+        if (result.canceled) {
+          return;
+        }
+        const asset = result.assets[0];
+        const ext = extensionFromFileName(asset.uri, 'jpg');
+        imageUri = await copyPatternImage(asset.uri, ext);
+        assetFileName = asset.fileName ?? '';
       }
-      const asset = result.assets[0];
       const accountId = state?.activeAccountId;
       if (!accountId) {
         return;
       }
-      const ext = asset.uri.split('.').pop() || 'jpg';
-      const imageUri = await copyPatternImage(asset.uri, ext);
       const patternId = createEntityId('pattern');
       importedPatternId = patternId;
-      const patternDisplayName = patternName.trim() || asset.fileName || `图纸 ${activeData.patterns.length + 1}`;
+      const patternDisplayName = patternName.trim() || assetFileName || `图纸 ${activeData.patterns.length + 1}`;
       const pendingPattern: Pattern = {
         id: patternId,
         name: patternDisplayName,
@@ -459,7 +580,9 @@ export default function App() {
       }));
       setPatternName('');
       setBusy('识别图纸');
-      const recognition = await recognizePatternImage(imageUri);
+      const recognition = recognitionBase64
+        ? await recognizePatternImageBase64(recognitionBase64)
+        : await recognizePatternImage(imageUri);
       await updateState((current) => {
         const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
         return {
@@ -586,14 +709,28 @@ export default function App() {
 
   const onImportBackup = async () => {
     await runBusy('导入数据', async () => {
-      const file = await DocumentPicker.getDocumentAsync({
-        type: ['application/zip', 'application/x-zip-compressed', '*/*'],
-        copyToCacheDirectory: true,
-      });
-      if (file.canceled) {
+      const backupFile = isWeb
+        ? await pickBrowserFileAsBase64('.zip,application/zip,application/x-zip-compressed')
+        : null;
+      if (isWeb && !backupFile) {
         return;
       }
-      const { manifest, zip } = await parseBackupZip(file.assets[0].uri);
+      const parsedBackup = backupFile
+        ? await parseBackupZipBase64(backupFile.base64)
+        : await (async () => {
+          const file = await DocumentPicker.getDocumentAsync({
+            type: ['application/zip', 'application/x-zip-compressed', '*/*'],
+            copyToCacheDirectory: true,
+          });
+          if (file.canceled) {
+            return null;
+          }
+          return parseBackupZip(file.assets[0].uri);
+        })();
+      if (!parsedBackup) {
+        return;
+      }
+      const { manifest, zip } = parsedBackup;
       const imported = manifest.data;
       const restoredPatterns = await Promise.all(imported.patterns.map(async (pattern) => {
         const zipPath = manifest.patternImages?.[pattern.id];
@@ -605,7 +742,9 @@ export default function App() {
           return pattern;
         }
         const fileName = zipPath.split('/').pop() || `${pattern.id}.jpg`;
-        const imageUri = await writePatternImageBase64(fileName, base64);
+        const imageUri = isWeb
+          ? `data:${imageMimeFromFileName(fileName)};base64,${base64}`
+          : await writePatternImageBase64(fileName, base64);
         return { ...pattern, id: createEntityId('pattern'), imageUri };
       }));
       await updateActiveData((data) => ({

@@ -2,13 +2,30 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { createBackupZipBase64 } from "../src/lib/files";
 
 const STORAGE_KEY = "bead-count/state/v1";
 const UI_ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases", "ui");
+const GENERATED_LEGEND_PATTERN_PATH = path.join(
+  process.cwd(),
+  "docs",
+  "test-cases",
+  "patterns",
+  "generated-legend-priority-pattern.jpg",
+);
+const GENERATED_GRID_PATTERN_PATH = path.join(
+  process.cwd(),
+  "docs",
+  "test-cases",
+  "patterns",
+  "generated-grid-pattern.jpg",
+);
+const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
-  path.join(process.cwd(), "docs", "test-cases", "patterns", "generated-legend-priority-pattern.jpg"),
+  GENERATED_LEGEND_PATTERN_PATH,
   "base64",
 )}`;
+const TEST_GRID_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(GENERATED_GRID_PATTERN_PATH, "base64")}`;
 
 const seededState = {
   activeAccountId: "acct_a",
@@ -124,6 +141,38 @@ const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact:
 
 test.beforeAll(() => {
   mkdirSync(UI_ARTIFACT_DIR, { recursive: true });
+});
+
+test.beforeAll(async () => {
+  const base64 = await createBackupZipBase64(
+    { id: "acct_exported", name: "导入源账号", createdAt: "2026-07-27T00:00:00.000Z" },
+    {
+      inventory: [
+        { id: "F2", mard: "F2", coco: "C02", count: 12, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "B2", mard: "B2", coco: "F08", count: 8, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [
+        {
+          id: "pattern_backup",
+          name: "备份导入图纸",
+          imageUri: TEST_GRID_PATTERN_IMAGE_URI,
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [
+            { key: "F2::C02", mard: "F2", coco: "C02", count: 4, colorHex: "#F73D48" },
+            { key: "B2::F08", mard: "B2", coco: "F08", count: 3, colorHex: "#64F343" },
+          ],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "grid-color-count",
+            confidence: "medium",
+            note: "备份导入测试图纸。",
+          },
+        },
+      ],
+    },
+  );
+  writeFileSync(WEB_IMPORT_BACKUP_PATH, Buffer.from(base64, "base64"));
 });
 
 test("inventory, query, patterns, data, and accounts render without layout regressions", async ({ page }, testInfo) => {
@@ -284,6 +333,115 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation and switch through UI",
       ],
       dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
+test("pattern image import recognizes a local file from the web picker", async ({ page }, testInfo) => {
+  await seedPageState(page, emptyState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByPlaceholder("图纸名称").fill("Web 导入图纸");
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("选择图片并识别", { exact: true }).click();
+  const fileChooser = await fileChooserPromise;
+  await fileChooser.setFiles(GENERATED_LEGEND_PATTERN_PATH);
+
+  await expect(page.getByText("Web 导入图纸")).toBeVisible();
+  await expect(page.getByText("识别成功 · 5 色 · 未扣减")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("Web 导入图纸 识别成功");
+  await page.getByLabel("Web 导入图纸 明细").click();
+  await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
+  await expect(page.getByText("M F2 / C C02")).toBeVisible();
+  await expect(page.getByText("12", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("M H7 / C B09")).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "web file picker opens from the pattern import button",
+        "generated JPEG pattern imports into pattern management",
+        "browser base64 recognition completes through the UI",
+        "legend-usage recognition note is shown after import",
+        "recognized bead counts are visible in pattern detail",
+        "visible completion notice after pattern image import",
+      ],
+      dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
+test("full backup import merges inventory and patterns into the active web account", async ({ page }, testInfo) => {
+  await seedPageState(page, seededState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByText("备用账号", { exact: true }).click();
+  await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
+
+  await page.getByText("数据", { exact: true }).click();
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  const fileChooser = await fileChooserPromise;
+  await fileChooser.setFiles(WEB_IMPORT_BACKUP_PATH);
+
+  await expect(operationNotice(page)).toContainText("数据已导入");
+  await expect(page.getByText("备用账号 · 3 色 · 27 个")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("H7", { exact: true })).toBeVisible();
+  await expect(page.getByText("F2", { exact: true })).toBeVisible();
+  await expect(page.getByText("B2", { exact: true })).toBeVisible();
+
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("备份导入图纸")).toBeVisible();
+  await expect(page.getByText("识别成功 · 2 色 · 未扣减")).toBeVisible();
+  await page.getByLabel("备份导入图纸 明细").click();
+  await expect(page.getByText("备份导入测试图纸。")).toBeVisible();
+  await expect(page.getByText("M F2 / C C02")).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByText("主账号", { exact: true }).click();
+  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "web file picker opens from the backup import button",
+        "backup zip fixture imports into the active account",
+        "imported inventory merges with existing active-account inventory",
+        "imported pattern and image record appear in pattern management",
+        "source account remains isolated after importing into the backup account",
+        "visible completion notice after backup import",
+      ],
+      dialogMessages,
+      backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
     }, null, 2)}\n`,
   );
 });
