@@ -1,10 +1,14 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
 const STORAGE_KEY = "bead-count/state/v1";
 const UI_ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases", "ui");
+const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
+  path.join(process.cwd(), "docs", "test-cases", "patterns", "generated-legend-priority-pattern.jpg"),
+  "base64",
+)}`;
 
 const seededState = {
   activeAccountId: "acct_a",
@@ -23,6 +27,7 @@ const seededState = {
         {
           id: "pattern_legend",
           name: "优先级测试图纸",
+          imageUri: TEST_PATTERN_IMAGE_URI,
           importedAt: "2026-07-27T00:00:00.000Z",
           beads: [
             { key: "F2::C02", mard: "F2", coco: "C02", count: 12, colorHex: "#F73D48" },
@@ -153,7 +158,12 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByText("明细", { exact: true }).click();
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
-  await page.getByText("关闭", { exact: true }).click();
+  await page.getByLabel("优先级测试图纸 打开全屏").click();
+  const zoomModal = page.getByLabel("全屏图纸", { exact: true });
+  await expect(zoomModal).toBeVisible();
+  await expect(zoomModal.getByText("优先级测试图纸")).toBeVisible();
+  await page.getByLabel("关闭全屏图纸").click();
+  await page.getByLabel("关闭图纸明细").click();
 
   await page.getByText("数据", { exact: true }).click();
   await expect(page.getByText("导出库存 Excel")).toBeVisible();
@@ -184,6 +194,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "inventory summary and swatches",
         "query by MARD",
         "pattern list and detail modal",
+        "pattern full-screen zoom modal",
         "recognition method note",
         "data import/export controls",
         "account switching",

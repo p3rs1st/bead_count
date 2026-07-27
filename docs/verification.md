@@ -13,7 +13,7 @@ Updated: 2026-07-27
 | Import pattern image | `App.tsx` uses `ImagePicker`, stores image, inserts recognizing pattern; generated and real fixtures are saved for manual/device import. | Code-inspected; device UI test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid and verifies `grid-color-count` returns F2=40, B2=30, C5=15. | Covered by core test |
-| Show recognition method | `tests/web-ui.spec.ts` opens pattern detail and verifies the legend-priority recognition note is visible. | Covered by web UI test |
+| Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge. | Covered by core test |
@@ -82,7 +82,7 @@ Generated cases in `scripts/verify-core.ts`:
 4. Web UI smoke test:
    - Runs against desktop viewport 1280 x 900 and mobile viewport 393 x 727.
    - Seeds Web AsyncStorage with two accounts, three inventory colors, and one recognized pattern.
-   - Verifies inventory summary, color query, pattern detail modal, recognition note, data import/export controls, and account switching.
+   - Verifies inventory summary, color query, pattern detail modal, recognition note, full-screen pattern image viewer, data import/export controls, and account switching.
    - Saves screenshots and JSON reports under `docs/test-cases/ui/`.
 
 5. Web UI direct-actions test:
@@ -110,7 +110,7 @@ These items still need a device, simulator, or direct manual run before final co
    - Import a clean grid pattern image.
    - Confirm the busy label appears during recognition.
    - Confirm result method/note is shown and recognized counts match the test image.
-   - Open full-screen zoom and export pattern Excel.
+   - Export pattern Excel.
 
 2. Data tab:
    - Export inventory Excel.
@@ -123,6 +123,7 @@ These items still need a device, simulator, or direct manual run before final co
 4. UI review:
    - Review saved screenshots for visual polish beyond smoke-test assertions.
    - Verify text does not overlap in buttons, cards, tabs, modals, and inventory cells.
+   - Verify native pinch-zoom and drag gesture feel on a real device; Web automation verifies the full-screen viewer opens and closes.
    - Verify native/mobile `Alert.alert` completion prompts for long actions are visible; React Native Web did not expose them as browser dialogs in Playwright.
 
 ## Environment Notes

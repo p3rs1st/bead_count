@@ -880,7 +880,7 @@ export default function App() {
         <SafeAreaView style={styles.modal}>
           <View style={styles.header}>
             <Text style={styles.title}>{selectedPattern?.name}</Text>
-            <Pressable style={styles.smallButton} onPress={() => setSelectedPattern(null)}>
+            <Pressable style={styles.smallButton} accessibilityLabel="关闭图纸明细" onPress={() => setSelectedPattern(null)}>
               <Text style={styles.smallButtonText}>关闭</Text>
             </Pressable>
           </View>
@@ -898,7 +898,11 @@ export default function App() {
                   width={Math.max(280, windowSize.width - 32)}
                   height={260}
                 />
-                <Pressable style={styles.imageHintButton} onPress={() => setZoomedPattern(selectedPattern)}>
+                <Pressable
+                  style={styles.imageHintButton}
+                  accessibilityLabel={`${selectedPattern.name} 打开全屏`}
+                  onPress={() => setZoomedPattern(selectedPattern)}
+                >
                   <Text style={styles.imageHint}>打开全屏</Text>
                 </Pressable>
               </View>
@@ -983,10 +987,10 @@ export default function App() {
       </Modal>
 
       <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={() => setZoomedPattern(null)}>
-        <SafeAreaView style={styles.zoomModal}>
+        <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸">
           <View style={styles.zoomHeader}>
             <Text style={styles.zoomTitle}>{zoomedPattern?.name}</Text>
-            <Pressable style={styles.smallButton} onPress={() => setZoomedPattern(null)}>
+            <Pressable style={styles.smallButton} accessibilityLabel="关闭全屏图纸" onPress={() => setZoomedPattern(null)}>
               <Text style={styles.smallButtonText}>关闭</Text>
             </Pressable>
           </View>
