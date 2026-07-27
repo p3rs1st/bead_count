@@ -40,6 +40,15 @@ const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(
 const countMatches = (text: string, needle: string) => text.split(needle).length - 1;
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const draftOutcomePromptPatterns: Record<string, RegExp[]> = {
+  "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
+  "native-pattern-downloaded-webp": [/WebP/, /picker/i, /success or failure/i, /no silent hang/i, /responsiveness/i],
+  "native-backup-import": [/target account/i, /completion notice/i, /inventory or pattern/i, /isolated/i],
+  "native-export-share-sheets": [/inventory export/i, /backup export/i, /pattern export/i, /native share sheet/i, /completion notice/i],
+  "native-runtime-responsiveness": [/recognition/i, /backup import/i, /backup export/i, /busy state/i, /disabled/i, /delay|duration/i],
+  "native-zoom-gesture": [/pinch zoom/i, /drag/i, /close control/i, /clipping or overlap/i],
+  "human-visual-review": [/reviewer identity/i, /review date/i, /saved Web screenshots/i, /native screens/i, /clipping/i, /long-action state clarity/i],
+};
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-manual-runbook.ts",
@@ -325,6 +334,10 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     result.requiredOutcomeNotes.length >= 2,
     `${manualCase.id} draft must include required outcome note prompts`,
   );
+  const promptText = result.requiredOutcomeNotes.join("\n");
+  for (const pattern of draftOutcomePromptPatterns[manualCase.id] ?? []) {
+    assert(pattern.test(promptText), `${manualCase.id} draft required outcome prompts are missing ${pattern}`);
+  }
   for (const note of result.requiredOutcomeNotes) {
     assert(note.length > 20, `${manualCase.id} required outcome note is too thin`);
   }
@@ -380,6 +393,10 @@ for (const manualCase of plan.cases) {
     draftReport.requiredOutcomeNotes[manualCase.id]?.length >= 2,
     `${manualCase.id} draft report must expose required outcome note prompts`,
   );
+  const promptText = draftReport.requiredOutcomeNotes[manualCase.id].join("\n");
+  for (const pattern of draftOutcomePromptPatterns[manualCase.id] ?? []) {
+    assert(pattern.test(promptText), `${manualCase.id} draft report required outcome prompts are missing ${pattern}`);
+  }
 }
 assert(
   /requiredOutcomeNotes are prompts for the human tester, not execution evidence/.test(draftReport.limitation) &&

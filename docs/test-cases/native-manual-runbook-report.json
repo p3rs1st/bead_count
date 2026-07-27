@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-27T23:42:27.429Z",
+  "generatedAt": "2026-07-27T23:47:24.747Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "3d2ae2a55ec43337073b96b68ad3eb8da86a64a234663a425d84df5cf6c294fa"
+      "sha256": "956e4f96c4c134d3fa035c690e84015cabdbc2453e0eec163fd074ca814404fd"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "deb67b3205b6b287af03495973df547dfe04e18ddd6bd364d7dccd112d9c9bb0"
+      "sha256": "9322611042ba3b10aa724c290ec4e858c2b7aa4346c05113ee3db2062d37c6f2"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "0875ddcb5b618274365034bd20e16e52c086340c770a826187cb2463f907a142"
+      "sha256": "4b4f3ca84cf406dedebce6891113495157cbe2e06caf622fa5196b9b68458b59"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "e1592f54ec392f189c4bdcb66c8ce3fac06aa114a41c46953beec766da0d6a30"
+      "sha256": "a6ce326c94156c1f4de5b1537b9602d81a56765b8c7c837ad5758da36803463b"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "16f866e176472b114ce015197a7c9aa5389bb817dad3cb4160b9fd5a71547bd5"
+      "sha256": "3fb3d50cff1b3c12a4e4a33bf5898ab2337e655b316b0c04a901248fe8574215"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "f80f8f47d1c94441052b5e207a94b8d50fae0575422c2c6811daf937c17274f3"
+      "sha256": "146e07cc01d76cf62398bd910fad80f919608c3dd63cd416a973c977633c14e7"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "ef13cfba3ebd927f036d706b1078182870806c17e3e3a7b6c81d18a3e58c81cd"
+      "sha256": "a70e3305d2cd37d3ef46230bd6a40c68f1225318f11bc5f7ccdab7a59ce0a69c"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "c40483d6fd8f78740f9fddf69a9589d9a50b756a96402a4380208bb43631f5e9"
+      "sha256": "9e4e3dd9034572e837a82158f8ca789a6b1354597d60f5f0d5e7e5f3fd4c0367"
     }
   ],
   "passed": true,
@@ -199,15 +199,19 @@
     },
     "requiredOutcomeNotes": {
       "native-pattern-generated-grid": [
-        "Mention grid-color-count as the recognized method.",
-        "Record the expected counts exactly as F2=40, B2=30, and C5=15."
+        "Record the observed recognition method, including grid-color-count if the case passed.",
+        "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+        "Record the busy state, or explain why recognition completed too quickly to capture it.",
+        "Record responsiveness notes during recognition."
       ],
       "native-pattern-downloaded-webp": [
         "Describe the native picker WebP behavior.",
         "Record the user-visible success or failure state.",
-        "State that no silent hang occurred, or mark the case failed/blocked."
+        "State that no silent hang occurred, or mark the case failed/blocked.",
+        "Record responsiveness notes during image normalization or recognition."
       ],
       "native-backup-import": [
+        "Record the target account before import.",
         "Record the backup import completion notice.",
         "Describe the imported inventory or pattern merge result.",
         "State whether other accounts remained isolated."
@@ -225,12 +229,13 @@
       "native-zoom-gesture": [
         "Confirm pinch zoom changed image scale.",
         "Confirm drag worked while zoomed.",
-        "Confirm the close control remained usable."
+        "Confirm the close control remained usable.",
+        "Record any native viewer clipping or overlap."
       ],
       "human-visual-review": [
-        "Record reviewer identity.",
+        "Record reviewer identity and review date.",
         "List saved Web screenshots and native screens reviewed.",
-        "State the pass/fail visual criteria, including clipping, overlap, and hidden controls."
+        "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ]
     },
     "evidenceCoverage": [

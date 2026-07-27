@@ -96,15 +96,19 @@ const baseDeviceEvidence = [
 
 const requiredOutcomeNotesByCase: Record<string, string[]> = {
   "native-pattern-generated-grid": [
-    "Mention grid-color-count as the recognized method.",
+    "Record the observed recognition method, including grid-color-count if the case passed.",
     "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+    "Record the busy state, or explain why recognition completed too quickly to capture it.",
+    "Record responsiveness notes during recognition.",
   ],
   "native-pattern-downloaded-webp": [
     "Describe the native picker WebP behavior.",
     "Record the user-visible success or failure state.",
     "State that no silent hang occurred, or mark the case failed/blocked.",
+    "Record responsiveness notes during image normalization or recognition.",
   ],
   "native-backup-import": [
+    "Record the target account before import.",
     "Record the backup import completion notice.",
     "Describe the imported inventory or pattern merge result.",
     "State whether other accounts remained isolated.",
@@ -123,11 +127,12 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
     "Confirm pinch zoom changed image scale.",
     "Confirm drag worked while zoomed.",
     "Confirm the close control remained usable.",
+    "Record any native viewer clipping or overlap.",
   ],
   "human-visual-review": [
-    "Record reviewer identity.",
+    "Record reviewer identity and review date.",
     "List saved Web screenshots and native screens reviewed.",
-    "State the pass/fail visual criteria, including clipping, overlap, and hidden controls.",
+    "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity.",
   ],
 };
 

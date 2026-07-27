@@ -27,8 +27,10 @@
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
       ],
       "requiredOutcomeNotes": [
-        "Mention grid-color-count as the recognized method.",
-        "Record the expected counts exactly as F2=40, B2=30, and C5=15."
+        "Record the observed recognition method, including grid-color-count if the case passed.",
+        "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+        "Record the busy state, or explain why recognition completed too quickly to capture it.",
+        "Record responsiveness notes during recognition."
       ],
       "observations": "TODO: execute 'Native import of generated grid JPEG' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
@@ -49,7 +51,8 @@
       "requiredOutcomeNotes": [
         "Describe the native picker WebP behavior.",
         "Record the user-visible success or failure state.",
-        "State that no silent hang occurred, or mark the case failed/blocked."
+        "State that no silent hang occurred, or mark the case failed/blocked.",
+        "Record responsiveness notes during image normalization or recognition."
       ],
       "observations": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
@@ -68,6 +71,7 @@
         "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
       ],
       "requiredOutcomeNotes": [
+        "Record the target account before import.",
         "Record the backup import completion notice.",
         "Describe the imported inventory or pattern merge result.",
         "State whether other accounts remained isolated."
@@ -132,7 +136,8 @@
       "requiredOutcomeNotes": [
         "Confirm pinch zoom changed image scale.",
         "Confirm drag worked while zoomed.",
-        "Confirm the close control remained usable."
+        "Confirm the close control remained usable.",
+        "Record any native viewer clipping or overlap."
       ],
       "observations": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
@@ -149,9 +154,9 @@
         "docs/test-cases/native-device-evidence/native-visual-review-screens.png"
       ],
       "requiredOutcomeNotes": [
-        "Record reviewer identity.",
+        "Record reviewer identity and review date.",
         "List saved Web screenshots and native screens reviewed.",
-        "State the pass/fail visual criteria, including clipping, overlap, and hidden controls."
+        "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ],
       "observations": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     }

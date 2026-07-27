@@ -200,6 +200,15 @@ const expectedNativeDeviceCaseIds = [
   "native-zoom-gesture",
   "human-visual-review",
 ] as const;
+const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDeviceCaseIds)[number], RegExp[]> = {
+  "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
+  "native-pattern-downloaded-webp": [/WebP/, /picker/i, /success or failure/i, /no silent hang/i, /responsiveness/i],
+  "native-backup-import": [/target account/i, /completion notice/i, /inventory or pattern/i, /isolated/i],
+  "native-export-share-sheets": [/inventory export/i, /backup export/i, /pattern export/i, /native share sheet/i, /completion notice/i],
+  "native-runtime-responsiveness": [/recognition/i, /backup import/i, /backup export/i, /busy state/i, /disabled/i, /delay|duration/i],
+  "native-zoom-gesture": [/pinch zoom/i, /drag/i, /close control/i, /clipping or overlap/i],
+  "human-visual-review": [/reviewer identity/i, /review date/i, /saved Web screenshots/i, /native screens/i, /clipping/i, /long-action state clarity/i],
+};
 const expectedNativeReadinessSourceSnapshotFiles = [
   "scripts/verify-native-readiness.ts",
   "package.json",
@@ -1268,6 +1277,7 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
     failed: number;
   };
   evidenceCounts: Record<string, number>;
+  requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 };
 const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
@@ -2920,6 +2930,14 @@ assert.equal(
   manualPlanReport.plan.requiredCaseCount,
   "native manual result draft must include evidence counts for every required case",
 );
+for (const caseId of expectedNativeDeviceCaseIds) {
+  const prompts = nativeManualDraftReport.requiredOutcomeNotes[caseId];
+  assert(prompts?.length >= 2, `${caseId} native manual result draft must expose required outcome prompts`);
+  const promptText = prompts.join("\n");
+  for (const pattern of expectedNativeDraftOutcomePromptPatterns[caseId]) {
+    assert(pattern.test(promptText), `${caseId} native manual result draft prompts are missing ${pattern}`);
+  }
+}
 assert(
   /must not be treated as completion evidence/.test(nativeManualDraftReport.limitation),
   "native manual result draft limitation must keep completion boundary explicit",
