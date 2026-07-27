@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -14,6 +15,19 @@ type Step = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "local-audit-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-local-audit.ts",
+  "package.json",
+] as const;
+
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 const steps: Step[] = [
   {
@@ -193,6 +207,7 @@ assert.deepEqual(
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   passed: failedSteps.length === 0,
   steps: stepResults,
   intentionallyExcluded: [

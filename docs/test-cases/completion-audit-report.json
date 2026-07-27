@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T21:42:05.478Z",
+  "generatedAt": "2026-07-27T21:44:46.469Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -503,6 +503,66 @@
   "verifiedArtifacts": {
     "localAuditSteps": 18,
     "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
+    "sourceSnapshots": {
+      "localAudit": [
+        {
+          "file": "scripts/verify-local-audit.ts",
+          "sha256": "bf66bc9b4446f22299af9920a3e7e4ced3cd0c7390194a51d27cf7de325eb6d4"
+        },
+        {
+          "file": "package.json",
+          "sha256": "68de1c462e23af99eb752c3aee33087a27d71b2b38193b0f5e41652c8cf14805"
+        }
+      ],
+      "core": [
+        {
+          "file": "scripts/verify-core.ts",
+          "sha256": "b1973a5ec798cfd01e6726b75177f9ba93353f724467c9ee30f1a1ce5237d49e"
+        },
+        {
+          "file": "src/lib/inventory.ts",
+          "sha256": "ac505c7f8fdc7d3bbc378fae76f91bfc4f9c37d431152b8c8325b6e5f9732628"
+        },
+        {
+          "file": "src/lib/files.ts",
+          "sha256": "dcc04a2bd32f813e65e8b1556f183036391188872ba57ac8c4be0b965a865360"
+        },
+        {
+          "file": "src/lib/patternRecognition.ts",
+          "sha256": "62ac2cc5b22fb11d350cf5d0b8e09b9eabb3814b7c80c36e8c01a7f4b0c5b3e4"
+        },
+        {
+          "file": "src/lib/palette.ts",
+          "sha256": "893e9bc532c0e331298cc1bf1df2c3f7ae9be92594b6d8ef2bd8d15e4093d204"
+        },
+        {
+          "file": "src/lib/types.ts",
+          "sha256": "4db9ba1af8e52c235a05903ad9d710f6b9e318a6ca6c1e811372abc35b0ac30c"
+        }
+      ],
+      "uiArtifacts": [
+        {
+          "file": "scripts/verify-ui-artifacts.ts",
+          "sha256": "35f8737693e99961fad5957db98e15e95597975f3f382c32cfa317de1ff3a112"
+        },
+        {
+          "file": "App.tsx",
+          "sha256": "c0f2d6698aaddfee9c8830b9f82cce762b5c7762c1a75f31d4a9210ad8f26e7a"
+        },
+        {
+          "file": "tests/web-ui.spec.ts",
+          "sha256": "e9bf3a2cd75a4de1a66ae9ea5a328184f17a6ae8ade6831ce5c6f261ba4e9267"
+        },
+        {
+          "file": "src/lib/files.ts",
+          "sha256": "dcc04a2bd32f813e65e8b1556f183036391188872ba57ac8c4be0b965a865360"
+        },
+        {
+          "file": "src/lib/patternRecognition.ts",
+          "sha256": "62ac2cc5b22fb11d350cf5d0b8e09b9eabb3814b7c80c36e8c01a7f4b0c5b3e4"
+        }
+      ]
+    },
     "core": {
       "inventory": {
         "acceptedDeltaCount": 3,

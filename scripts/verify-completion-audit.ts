@@ -127,6 +127,10 @@ const expectedUiArtifactSourceSnapshotFiles = [
   "src/lib/files.ts",
   "src/lib/patternRecognition.ts",
 ] as const;
+const expectedLocalAuditSourceSnapshotFiles = [
+  "scripts/verify-local-audit.ts",
+  "package.json",
+] as const;
 const expectedCompletionNoticeEvidence = [
   {
     id: "inventory-edit",
@@ -328,6 +332,7 @@ const webTestSource = readText("tests/web-ui.spec.ts");
 const verificationDoc = readText("docs/verification.md");
 const packageJson = JSON.parse(readText("package.json")) as PackageJson;
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   steps: Array<{ id: string; command: string; passed: boolean; reusedExistingArtifacts?: boolean }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
@@ -1102,6 +1107,11 @@ const expectedPixelbeadsCounts = [
 ];
 
 assert.equal(localAuditReport.passed, true, "local audit report must pass");
+assertSourceSnapshotsCurrent(
+  "local audit report",
+  localAuditReport.sourceSnapshots,
+  expectedLocalAuditSourceSnapshotFiles,
+);
 assert(localAuditReport.steps.length >= 11, "local audit must include all locally executable prerequisite steps");
 assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),
@@ -3003,6 +3013,11 @@ const report = {
   verifiedArtifacts: {
     localAuditSteps: localAuditReport.steps.length,
     localAuditLimitation: localAuditReport.limitation,
+    sourceSnapshots: {
+      localAudit: localAuditReport.sourceSnapshots,
+      core: coreReport.sourceSnapshots,
+      uiArtifacts: uiArtifactReport.sourceSnapshots,
+    },
     core: {
       inventory: coreReport.inventoryResults,
       files: coreReport.fileResults,
