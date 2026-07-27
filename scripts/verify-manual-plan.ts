@@ -320,6 +320,84 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   );
 };
 
+const passedOutcomeRequirements: Record<string, Array<{ label: string; pattern: RegExp }>> = {
+  "native-pattern-generated-grid": [
+    { label: "grid-color-count recognition method", pattern: /grid-color-count/i },
+    { label: "F2=40 count", pattern: /\bF2\s*=\s*40\b/i },
+    { label: "B2=30 count", pattern: /\bB2\s*=\s*30\b/i },
+    { label: "C5=15 count", pattern: /\bC5\s*=\s*15\b/i },
+  ],
+  "native-pattern-downloaded-webp": [
+    { label: "native picker WebP behavior", pattern: /WebP/i },
+    { label: "picker result", pattern: /picker/i },
+    { label: "user-visible success or failure", pattern: /success|succeeded|failure|failed|user-visible/i },
+    { label: "no silent hang", pattern: /no silent hang|without a silent hang|没有无提示卡住/i },
+  ],
+  "native-backup-import": [
+    { label: "backup import completion notice", pattern: /completion notice|数据已导入|import complete/i },
+    { label: "inventory or pattern merge", pattern: /inventory|pattern|库存|图纸/i },
+    { label: "account isolation", pattern: /account isolation|other accounts remained isolated|账号隔离/i },
+  ],
+  "native-export-share-sheets": [
+    { label: "inventory export", pattern: /inventory export|库存.*导出/i },
+    { label: "backup export", pattern: /backup export|备份.*导出/i },
+    { label: "pattern export", pattern: /pattern export|图纸.*导出/i },
+    { label: "native share sheet", pattern: /share sheet|分享面板/i },
+    { label: "completion notice", pattern: /completion notice|完成提示/i },
+  ],
+  "native-runtime-responsiveness": [
+    { label: "recognition responsiveness", pattern: /recognition|识别/i },
+    { label: "backup import responsiveness", pattern: /backup import|备份.*导入/i },
+    { label: "backup export responsiveness", pattern: /backup export|备份.*导出/i },
+    { label: "busy state", pattern: /busy|忙态|处理中/i },
+    { label: "disabled conflicting buttons", pattern: /disabled|禁用/i },
+    { label: "completion or failure feedback", pattern: /completion|failure|完成|失败/i },
+    { label: "observed delay", pattern: /delay|duration|耗时|秒|ms/i },
+  ],
+  "native-zoom-gesture": [
+    { label: "pinch zoom", pattern: /pinch|缩放/i },
+    { label: "drag while zoomed", pattern: /drag|拖动/i },
+    { label: "viewer close control", pattern: /close|关闭/i },
+  ],
+  "human-visual-review": [
+    { label: "reviewer", pattern: /reviewer|reviewed by|Reviewer|评审/i },
+    { label: "saved Web screenshots", pattern: /Web screenshots|saved Web|网页截图/i },
+    { label: "native screens", pattern: /native screens|原生屏幕/i },
+    { label: "visual pass criteria", pattern: /no material clipping|no clipping|no overlap|no hidden controls|无.*遮挡|无.*重叠/i },
+  ],
+};
+
+const readCaseNotesEvidence = (caseId: string, evidencePath: string) => {
+  if (!evidencePath.endsWith(`${caseId}-notes.txt`)) {
+    return "";
+  }
+  if (!isRepoEvidencePath(evidencePath)) {
+    return "";
+  }
+  const extension = path.extname(evidencePath).toLowerCase();
+  if (!TEXT_EVIDENCE_EXTENSIONS.has(extension)) {
+    return "";
+  }
+  const absolutePath = path.join(process.cwd(), evidencePath);
+  if (!existsSync(absolutePath)) {
+    return "";
+  }
+  return readFileSync(absolutePath, "utf8");
+};
+
+const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
+  const requirements = passedOutcomeRequirements[result.caseId];
+  assert(requirements, `${result.caseId} passed case is missing semantic outcome requirements`);
+  const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
+  const searchableText = `${result.observations}\n${notesText}`;
+  for (const requirement of requirements) {
+    assert(
+      requirement.pattern.test(searchableText),
+      `${result.caseId} passed outcome must mention ${requirement.label}`,
+    );
+  }
+};
+
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
 
@@ -441,6 +519,7 @@ for (const result of results.results) {
         !/no real-device evidence|no adb device|FallbackHome|ANR|not usable/i.test(result.environment),
         `${result.caseId} passed environment still describes blocked runtime evidence`,
       );
+      assertPassedCaseOutcomeCoverage(result);
     }
   } else {
     assert(

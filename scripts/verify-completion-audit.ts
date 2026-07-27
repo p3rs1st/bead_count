@@ -2566,6 +2566,7 @@ const requiredManualNegativeCases = [
   "passed-missing-base-device-evidence",
   "passed-only-notes-case-specific-evidence",
   "passed-human-review-without-native-screen",
+  "passed-missing-semantic-outcome",
 ];
 assert.equal(
   manualPlanNegativeReport.caseCount,
@@ -2585,7 +2586,7 @@ for (const requiredCase of requiredManualNegativeCases) {
   );
 }
 assert(
-  /rejects inconsistent or placeholder native\/manual results/.test(manualPlanNegativeReport.limitation),
+  /rejects inconsistent, placeholder, or semantically incomplete native\/manual results/.test(manualPlanNegativeReport.limitation),
   "manual negative verification limitation must describe rejected result shapes",
 );
 assert.equal(

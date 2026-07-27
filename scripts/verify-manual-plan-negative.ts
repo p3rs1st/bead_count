@@ -123,6 +123,7 @@ const makeRepoRelativeTempEvidence = (fileName: string, content: string | Buffer
 };
 
 const createdBaseEvidencePaths: string[] = [];
+const createdTemporaryDeviceEvidencePaths: string[] = [];
 const writeIfMissing = (filePath: string, write: () => void) => {
   if (!existsSync(filePath)) {
     write();
@@ -138,14 +139,39 @@ const ensureTemporaryBaseDeviceEvidence = () => {
     writeSubstantivePng(path.join(DEVICE_EVIDENCE_DIR, "current-screen.png"));
   });
 };
-const makeCaseNotesEvidence = (caseId: string) => {
+const passedNotesByCase: Record<string, string> = {
+  "native-pattern-generated-grid":
+    "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible and the detail screen matched expected totals.\n",
+  "native-pattern-downloaded-webp":
+    "WebP picker result was user-visible success. The native picker accepted or normalized the WebP fixture, recognition returned a visible result, and there was no silent hang.\n",
+  "native-backup-import":
+    "Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.\n",
+  "native-export-share-sheets":
+    "Inventory export, backup export, and pattern export each opened a native share sheet. After returning, the app showed a completion notice for the export flow.\n",
+  "native-runtime-responsiveness":
+    "Recognition, backup import, and backup export responsiveness were observed. Busy state appeared, conflicting buttons were disabled, completion feedback appeared, and the observed delay duration was under 2 seconds for each action.\n",
+  "native-zoom-gesture":
+    "Pinch zoom changed the image scale, drag worked while zoomed, and the close control remained usable in the native viewer.\n",
+  "human-visual-review":
+    "Reviewer: negative verifier. Saved Web screenshots and native screens were reviewed. Visual pass criteria met: no material clipping, no overlap, and no hidden controls.\n",
+};
+
+const makeCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId]) => {
   const notesPath = path.join(TEMP_DIR, `${caseId}-notes.txt`);
-  writeFileSync(notesPath, `Temporary notes for ${caseId} negative coverage case.\n`);
+  assert(content, `${caseId} is missing passed-note fixture text`);
+  writeFileSync(notesPath, content);
   return path.relative(process.cwd(), notesPath);
 };
 const makeCaseSpecificImageEvidence = (caseId: string) => {
   const imagePath = path.join(TEMP_DIR, `${caseId}-detail.png`);
   writeSubstantivePng(imagePath);
+  return path.relative(process.cwd(), imagePath);
+};
+const makeNativeDeviceImageEvidence = (caseId: string) => {
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp.png`);
+  writeSubstantivePng(imagePath);
+  createdTemporaryDeviceEvidencePaths.push(imagePath);
   return path.relative(process.cwd(), imagePath);
 };
 const makeCleanPassedEvidenceFor = (caseId: string) => {
@@ -156,6 +182,7 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
       "docs/test-cases/visual-review-report.json",
       "docs/test-cases/web-visual-review-report.json",
       notesEvidence,
+      makeNativeDeviceImageEvidence(caseId),
     ];
   }
   ensureTemporaryBaseDeviceEvidence();
@@ -309,6 +336,30 @@ const negativeCases: NegativeCase[] = [
       }
     },
   },
+  {
+    id: "passed-missing-semantic-outcome",
+    expectedError: /passed outcome must mention F2=40 count/,
+    mutate: (results) => {
+      results.summary.overallStatus = "passed";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.\n",
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
 ];
 
 mkdirSync(TEMP_DIR, { recursive: true });
@@ -340,7 +391,10 @@ try {
     });
     const output = `${result.stdout}\n${result.stderr}`;
     const failedAsExpected = result.status !== 0 && negativeCase.expectedError.test(output);
-    assert(failedAsExpected, `${negativeCase.id} did not fail with expected verifier error`);
+    assert(
+      failedAsExpected,
+      `${negativeCase.id} did not fail with expected verifier error. exit=${result.status} stdout=${result.stdout} stderr=${result.stderr}`,
+    );
 
     return {
       id: negativeCase.id,
@@ -358,6 +412,9 @@ try {
   for (const createdPath of createdBaseEvidencePaths) {
     rmSync(createdPath, { force: true });
   }
+  for (const createdPath of createdTemporaryDeviceEvidencePaths) {
+    rmSync(createdPath, { force: true });
+  }
 }
 
 const report = {
@@ -371,7 +428,7 @@ const report = {
     fixture: "removed after verifier rejection",
   })),
   limitation:
-    "This negative verifier mutates temporary copies of manual-native-results.json and confirms the manual plan verifier rejects inconsistent or placeholder native/manual results.",
+    "This negative verifier mutates temporary copies of manual-native-results.json and confirms the manual plan verifier rejects inconsistent, placeholder, or semantically incomplete native/manual results.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

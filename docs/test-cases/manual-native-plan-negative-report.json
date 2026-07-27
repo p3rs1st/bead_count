@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T21:55:23.073Z",
+  "generatedAt": "2026-07-27T22:04:19.646Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "939c0d109c1c22c2d42173809ff020ab8d2ae1bce66e469b73e6f8e7040613dd"
+      "sha256": "3627d5e082712a47ed059eea2386d3bfe9b2644ab6c55d344c007486184c5b54"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "39673dc55f07ba111ddc5c52d631ecbcaaff94be6fb6cd1a3d242976f327fcae"
+      "sha256": "fa2aee3404b37801c2f178da1566139202962768db27d3024d06bf279ae6e6d8"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 13,
+  "caseCount": 14,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -139,7 +139,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:528:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:607:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -303,7 +303,29 @@
         "Node.js v22.16.0"
       ],
       "passed": true
+    },
+    {
+      "id": "passed-missing-semantic-outcome",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed outcome must mention F2=40 count",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
     }
   ],
-  "limitation": "This negative verifier mutates temporary copies of manual-native-results.json and confirms the manual plan verifier rejects inconsistent or placeholder native/manual results."
+  "limitation": "This negative verifier mutates temporary copies of manual-native-results.json and confirms the manual plan verifier rejects inconsistent, placeholder, or semantically incomplete native/manual results."
 }
