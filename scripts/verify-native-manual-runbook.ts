@@ -108,6 +108,7 @@ const requiredLiterals = [
   "does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself",
   "Do not mark a case as `passed` from collector output alone",
   "valid PNG signature and positive width and height",
+  "must not be visually flat, mostly blank white, or mostly blank dark",
   "parseable JSON",
   "nonblank text",
   "at least 1024 bytes",

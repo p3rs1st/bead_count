@@ -1892,7 +1892,7 @@ for (const [caseId, evidenceCount] of Object.entries(manualPlanReport.results.ev
   assert(evidenceCount >= 3, `${caseId} must retain saved evidence paths`);
 }
 assert.equal(manualPlanNegativeReport.passed, true, "manual negative verification report must pass");
-assert(manualPlanNegativeReport.caseCount >= 5, "manual negative verification must cover multiple invalid result shapes");
+assert(manualPlanNegativeReport.caseCount >= 6, "manual negative verification must cover multiple invalid result shapes");
 assert.deepEqual(
   manualPlanNegativeReport.cases.filter((negativeCase) => !negativeCase.passed),
   [],
@@ -1901,8 +1901,9 @@ assert.deepEqual(
 assert(
   manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "summary-status-mismatch") &&
     manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "passed-still-blocked") &&
-    manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "duplicate-evidence"),
-  "manual negative verification must cover summary mismatch, bad passed blockers, and duplicate evidence",
+    manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "duplicate-evidence") &&
+    manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "passed-flat-png-evidence"),
+  "manual negative verification must cover summary mismatch, bad passed blockers, duplicate evidence, and flat PNG evidence",
 );
 assert(
   /rejects inconsistent or placeholder native\/manual results/.test(manualPlanNegativeReport.limitation),

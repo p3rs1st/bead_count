@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { deflateSync } from "node:zlib";
 
 type ManualResult = {
   caseId: string;
@@ -42,6 +43,47 @@ const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
 const baseResults = readJson<ManualResults>(LIVE_RESULTS_PATH);
 assert(baseResults.results[0], "manual native results must include at least one result");
+const cleanPassedEvidence = [
+  "docs/test-cases/native-readiness-report.json",
+  "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-device-evidence-report.json",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/completion-audit-report.json",
+];
+
+const crcTable = Array.from({ length: 256 }, (_, index) => {
+  let value = index;
+  for (let bit = 0; bit < 8; bit += 1) {
+    value = value & 1 ? 0xedb88320 ^ (value >>> 1) : value >>> 1;
+  }
+  return value >>> 0;
+});
+const crc32 = (buffer: Buffer) => {
+  let crc = 0xffffffff;
+  for (const byte of buffer) {
+    crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+};
+const pngChunk = (type: string, data: Buffer) => {
+  const typeBytes = Buffer.from(type, "ascii");
+  const length = Buffer.alloc(4);
+  length.writeUInt32BE(data.length, 0);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([typeBytes, data])), 0);
+  return Buffer.concat([length, typeBytes, data, crc]);
+};
+const writeFlatPng = (filePath: string) => {
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(8, 0);
+  ihdr.writeUInt32BE(8, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  const row = Buffer.concat([Buffer.from([0]), Buffer.alloc(8 * 4, 255)]);
+  const idat = deflateSync(Buffer.concat(Array.from({ length: 8 }, () => row)));
+  writeFileSync(filePath, Buffer.concat([signature, pngChunk("IHDR", ihdr), pngChunk("IDAT", idat), pngChunk("IEND", Buffer.alloc(0))]));
+};
 
 const negativeCases: NegativeCase[] = [
   {
@@ -81,6 +123,8 @@ const negativeCases: NegativeCase[] = [
       results.summary.overallStatus = "passed";
       for (const result of results.results) {
         result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.evidence = cleanPassedEvidence;
         result.observations = "Passed with real-device evidence.";
       }
       results.results[0] = {
@@ -88,6 +132,21 @@ const negativeCases: NegativeCase[] = [
         status: "passed",
         observations: "Still blocked because no real-device evidence was recorded.",
       };
+    },
+  },
+  {
+    id: "passed-flat-png-evidence",
+    expectedError: /PNG evidence is visually too flat/,
+    mutate: (results) => {
+      const flatPngPath = path.join(TEMP_DIR, "flat-evidence.png");
+      writeFlatPng(flatPngPath);
+      results.summary.overallStatus = "passed";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = [path.relative(process.cwd(), flatPngPath), ...cleanPassedEvidence];
+      }
     },
   },
 ];

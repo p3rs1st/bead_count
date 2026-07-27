@@ -93,6 +93,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 
 - Repo-relative evidence must be a file, not a directory.
 - `.png` evidence must have a valid PNG signature and positive width and height.
+- `.png` evidence must not be visually flat, mostly blank white, or mostly blank dark.
 - `.json` evidence must be parseable JSON.
 - `.txt`, `.md`, `.csv`, `.log`, `.xml`, `.ts`, and `.tsx` evidence must contain nonblank text.
 - `.mp4` and other binary evidence must be at least 1024 bytes.

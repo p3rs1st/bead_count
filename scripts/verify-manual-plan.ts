@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { inflateSync } from "node:zlib";
 
 type ManualCase = {
   id: string;
@@ -62,6 +63,12 @@ const TEXT_EVIDENCE_EXTENSIONS = new Set([".csv", ".log", ".md", ".txt", ".ts", 
 const MIN_BINARY_EVIDENCE_BYTES = 1024;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
+type PngImage = {
+  width: number;
+  height: number;
+  pixels: Buffer;
+};
+
 const hasTodoPlaceholder = (value: string) => /\bTODO\b|待填写|after real-device execution/i.test(value);
 const assertNoTodoPlaceholder = (label: string, value: string) => {
   assert(!hasTodoPlaceholder(value), `${label} still contains a TODO placeholder`);
@@ -77,15 +84,134 @@ const assertExecutionWindow = (value: string) => {
   assertIsoTimestamp("manual summary executionWindow end", end);
 };
 
-const assertPngEvidence = (caseId: string, evidencePath: string, bytes: Buffer) => {
+const pngChannels = (colorType: number) => {
+  if (colorType === 2) {
+    return 3;
+  }
+  if (colorType === 6) {
+    return 4;
+  }
+  throw new Error(`Unsupported PNG color type ${colorType}`);
+};
+
+const decodePng = (caseId: string, evidencePath: string, bytes: Buffer): PngImage => {
   assert(bytes.length >= 24, `${caseId} PNG evidence is too small to contain dimensions: ${evidencePath}`);
   assert(bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE), `${caseId} PNG evidence has invalid signature: ${evidencePath}`);
   assert.equal(bytes.subarray(12, 16).toString("ascii"), "IHDR", `${caseId} PNG evidence is missing IHDR: ${evidencePath}`);
 
-  const width = bytes.readUInt32BE(16);
-  const height = bytes.readUInt32BE(20);
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = 0;
+  const idatChunks: Buffer[] = [];
+  while (offset < bytes.length) {
+    const length = bytes.readUInt32BE(offset);
+    const type = bytes.toString("ascii", offset + 4, offset + 8);
+    const dataStart = offset + 8;
+    const dataEnd = dataStart + length;
+    const data = bytes.subarray(dataStart, dataEnd);
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      bitDepth = data[8];
+      colorType = data[9];
+    } else if (type === "IDAT") {
+      idatChunks.push(data);
+    } else if (type === "IEND") {
+      break;
+    }
+    offset = dataEnd + 4;
+  }
+
   assert(width > 0, `${caseId} PNG evidence has invalid width: ${evidencePath}`);
   assert(height > 0, `${caseId} PNG evidence has invalid height: ${evidencePath}`);
+  assert.equal(bitDepth, 8, `${caseId} PNG evidence must use 8-bit channels: ${evidencePath}`);
+  assert(idatChunks.length > 0, `${caseId} PNG evidence has no image data: ${evidencePath}`);
+
+  const channels = pngChannels(colorType);
+  const rowBytes = width * channels;
+  const inflated = inflateSync(Buffer.concat(idatChunks));
+  const pixels = Buffer.alloc(width * height * 4);
+  let sourceOffset = 0;
+  let previousRow = Buffer.alloc(rowBytes);
+  for (let y = 0; y < height; y += 1) {
+    const filter = inflated[sourceOffset];
+    sourceOffset += 1;
+    const row = Buffer.from(inflated.subarray(sourceOffset, sourceOffset + rowBytes));
+    sourceOffset += rowBytes;
+    const recon = Buffer.alloc(rowBytes);
+
+    for (let x = 0; x < rowBytes; x += 1) {
+      const left = x >= channels ? recon[x - channels] : 0;
+      const up = previousRow[x] ?? 0;
+      const upLeft = x >= channels ? previousRow[x - channels] : 0;
+      let predictor = 0;
+      if (filter === 1) {
+        predictor = left;
+      } else if (filter === 2) {
+        predictor = up;
+      } else if (filter === 3) {
+        predictor = Math.floor((left + up) / 2);
+      } else if (filter === 4) {
+        const p = left + up - upLeft;
+        const pa = Math.abs(p - left);
+        const pb = Math.abs(p - up);
+        const pc = Math.abs(p - upLeft);
+        predictor = pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft;
+      } else if (filter !== 0) {
+        throw new Error(`${caseId} PNG evidence uses unsupported PNG filter ${filter}: ${evidencePath}`);
+      }
+      recon[x] = (row[x] + predictor) & 0xff;
+    }
+
+    for (let x = 0; x < width; x += 1) {
+      const sourceIndex = x * channels;
+      const targetIndex = (y * width + x) * 4;
+      pixels[targetIndex] = recon[sourceIndex];
+      pixels[targetIndex + 1] = recon[sourceIndex + 1];
+      pixels[targetIndex + 2] = recon[sourceIndex + 2];
+      pixels[targetIndex + 3] = channels === 4 ? recon[sourceIndex + 3] : 255;
+    }
+    previousRow = recon;
+  }
+
+  return { width, height, pixels };
+};
+
+const assertPngEvidence = (caseId: string, evidencePath: string, bytes: Buffer) => {
+  const image = decodePng(caseId, evidencePath, bytes);
+  const sampleStep = Math.max(1, Math.floor(Math.sqrt((image.width * image.height) / 12000)));
+  const colorBuckets = new Set<string>();
+  let sampledPixels = 0;
+  let nonWhitePixels = 0;
+  let nonDarkPixels = 0;
+
+  for (let y = 0; y < image.height; y += sampleStep) {
+    for (let x = 0; x < image.width; x += sampleStep) {
+      const index = (y * image.width + x) * 4;
+      const r = image.pixels[index];
+      const g = image.pixels[index + 1];
+      const b = image.pixels[index + 2];
+      const alpha = image.pixels[index + 3];
+      if (alpha < 10) {
+        continue;
+      }
+      sampledPixels += 1;
+      colorBuckets.add(`${Math.floor(r / 32)}:${Math.floor(g / 32)}:${Math.floor(b / 32)}`);
+      if (!(r > 248 && g > 248 && b > 248)) {
+        nonWhitePixels += 1;
+      }
+      if (r > 18 || g > 18 || b > 18) {
+        nonDarkPixels += 1;
+      }
+    }
+  }
+
+  assert(sampledPixels > 0, `${caseId} PNG evidence has no visible pixels: ${evidencePath}`);
+  assert(colorBuckets.size >= 2, `${caseId} PNG evidence is visually too flat: ${evidencePath}`);
+  assert(nonWhitePixels / sampledPixels >= 0.01, `${caseId} PNG evidence is mostly blank white: ${evidencePath}`);
+  assert(nonDarkPixels / sampledPixels >= 0.01, `${caseId} PNG evidence is mostly blank dark: ${evidencePath}`);
 };
 
 const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => {
