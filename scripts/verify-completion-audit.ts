@@ -150,6 +150,62 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
 };
+const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
+  commands: string[];
+  cases: {
+    inventory: string[];
+    files: string[];
+    recognition: string[];
+  };
+  artifacts: {
+    generatedGridPattern: string;
+    generatedLegendPriorityPattern: string;
+  };
+  inventoryResults: {
+    acceptedDeltaCount: number;
+    ignoredInvalidDelta: boolean;
+    afterInitialDeltas: Record<string, number>;
+    afterUpdateDeltas: Record<string, number>;
+    shortage: Array<{ mard: string; coco: string; available: number; missing: number }>;
+  };
+  fileResults: {
+    inventoryWorkbook: {
+      rowCount: number;
+      firstRow: { mard: string; coco: string; count: number };
+    };
+    patternWorkbook: {
+      rowCount: number;
+      secondRow: { mard: string; coco: string; count: number; color: string };
+    };
+    backup: {
+      schema: string;
+      version: number;
+      accountName: string;
+      inventoryCount: number;
+      patternCount: number;
+      patternImagePath: string;
+      patternImagePresent: boolean;
+    };
+    merge: {
+      inventoryCount: number;
+      patternCount: number;
+    };
+  };
+  recognitionResults: {
+    grid: {
+      beads: Array<{ mard: string; coco: string; count: number; colorHex: string }>;
+      method: string;
+      confidence: string;
+      note: string;
+    };
+    legendPriority: {
+      beads: Array<{ mard: string; coco: string; count: number; colorHex: string }>;
+      method: string;
+      confidence: string;
+      note: string;
+    };
+  };
+};
 const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
   screenshots: Array<{ file: string; project: string; view: string }>;
   reports: Array<{ file: string; project: string; kind: string }>;
@@ -862,6 +918,125 @@ assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
     localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
   "local audit must explicitly list excluded Web server and native/manual execution",
+);
+assert.deepEqual(coreReport.commands, ["npm run typecheck", "npm run test:core"], "core report commands changed unexpectedly");
+assert.deepEqual(
+  coreReport.cases.inventory,
+  [
+    "F2 +120 by MARD",
+    "F08 +80 by COCO completion",
+    "A5 -15 clamps at zero",
+    "F2 -20 decrements existing stock",
+    "B2 shortage is detected",
+  ],
+  "core inventory case list changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.cases.files,
+  ["inventory workbook rows", "pattern workbook rows", "backup zip manifest", "backup zip pattern image", "import merge"],
+  "core file case list changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.cases.recognition,
+  [
+    "generated 10x10 JPEG grid",
+    "grid-color-count method",
+    "F2=40, B2=30, C5=15",
+    "white cells ignored",
+    "generated complete legend usage labels",
+    "legend-usage priority over conflicting grid counts",
+    "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
+  ],
+  "core recognition case list changed unexpectedly",
+);
+assert.equal(
+  coreReport.artifacts.generatedGridPattern,
+  "docs/test-cases/patterns/generated-grid-pattern.jpg",
+  "core generated grid artifact path changed unexpectedly",
+);
+assert.equal(
+  coreReport.artifacts.generatedLegendPriorityPattern,
+  "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
+  "core generated legend artifact path changed unexpectedly",
+);
+assert(fileExists(coreReport.artifacts.generatedGridPattern), "core generated grid artifact is missing");
+assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core generated legend artifact is missing");
+assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory accepted delta count changed unexpectedly");
+assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
+assert.deepEqual(
+  coreReport.inventoryResults.afterInitialDeltas,
+  { F2: 120, B2: 80, A5: 0 },
+  "core initial inventory counts changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.inventoryResults.afterUpdateDeltas,
+  { F2: 100, B2: 80, A5: 42 },
+  "core updated inventory counts changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.inventoryResults.shortage,
+  [{ mard: "B2", coco: "F08", available: 80, missing: 20 }],
+  "core shortage result changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.fileResults.inventoryWorkbook,
+  { rowCount: 2, firstRow: { mard: "F2", coco: "C02", count: 100 } },
+  "core inventory workbook result changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.fileResults.patternWorkbook,
+  { rowCount: 2, secondRow: { mard: "B2", coco: "F08", count: 8, color: "#64F343" } },
+  "core pattern workbook result changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.fileResults.backup,
+  {
+    schema: "bead-count-backup",
+    version: 1,
+    accountName: "测试账号",
+    inventoryCount: 2,
+    patternCount: 1,
+    patternImagePath: "patterns/pattern_test.jpg",
+    patternImagePresent: true,
+  },
+  "core backup result changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.fileResults.merge,
+  { inventoryCount: 2, patternCount: 1 },
+  "core import merge result changed unexpectedly",
+);
+assert.equal(coreReport.recognitionResults.grid.method, "grid-color-count", "core grid recognition method changed unexpectedly");
+assert.equal(coreReport.recognitionResults.grid.confidence, "medium", "core grid recognition confidence changed unexpectedly");
+assert.deepEqual(
+  coreReport.recognitionResults.grid.beads.map((bead) => [bead.mard, bead.coco, bead.count, bead.colorHex]),
+  [
+    ["F2", "C02", 40, "#F73D48"],
+    ["B2", "F08", 30, "#64F343"],
+    ["C5", "H07", 15, "#06ABE3"],
+  ],
+  "core grid recognition counts changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.legendPriority.method,
+  "legend-usage",
+  "core legend recognition method changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.legendPriority.confidence,
+  "high",
+  "core legend recognition confidence changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.recognitionResults.legendPriority.beads.map((bead) => [bead.mard, bead.coco, bead.count, bead.colorHex]),
+  [
+    ["F2", "C02", 12, "#F73D48"],
+    ["F3", "C03", 8, "#EF4D3E"],
+    ["F4", "C06", 6, "#F92B40"],
+    ["G1", "Z02", 4, "#FFE4D3"],
+    ["H7", "B09", 2, "#010101"],
+  ],
+  "core legend recognition counts changed unexpectedly",
 );
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
@@ -2588,6 +2763,20 @@ const report = {
   verifiedArtifacts: {
     localAuditSteps: localAuditReport.steps.length,
     localAuditLimitation: localAuditReport.limitation,
+    core: {
+      inventory: coreReport.inventoryResults,
+      files: coreReport.fileResults,
+      gridRecognition: {
+        method: coreReport.recognitionResults.grid.method,
+        confidence: coreReport.recognitionResults.grid.confidence,
+        beads: coreReport.recognitionResults.grid.beads,
+      },
+      legendPriorityRecognition: {
+        method: coreReport.recognitionResults.legendPriority.method,
+        confidence: coreReport.recognitionResults.legendPriority.confidence,
+        beads: coreReport.recognitionResults.legendPriority.beads,
+      },
+    },
     uiScreenshots: uiArtifactReport.screenshots.length,
     uiReports: uiArtifactReport.reports.length,
     uiScreenshotMatrix: actualUiScreenshotIds,

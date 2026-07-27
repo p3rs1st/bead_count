@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T21:27:05.579Z",
+  "generatedAt": "2026-07-27T21:31:08.820Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -503,6 +503,130 @@
   "verifiedArtifacts": {
     "localAuditSteps": 18,
     "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
+    "core": {
+      "inventory": {
+        "acceptedDeltaCount": 3,
+        "ignoredInvalidDelta": true,
+        "afterInitialDeltas": {
+          "F2": 120,
+          "B2": 80,
+          "A5": 0
+        },
+        "afterUpdateDeltas": {
+          "F2": 100,
+          "B2": 80,
+          "A5": 42
+        },
+        "shortage": [
+          {
+            "mard": "B2",
+            "coco": "F08",
+            "available": 80,
+            "missing": 20
+          }
+        ]
+      },
+      "files": {
+        "inventoryWorkbook": {
+          "rowCount": 2,
+          "firstRow": {
+            "mard": "F2",
+            "coco": "C02",
+            "count": 100
+          }
+        },
+        "patternWorkbook": {
+          "rowCount": 2,
+          "secondRow": {
+            "mard": "B2",
+            "coco": "F08",
+            "count": 8,
+            "color": "#64F343"
+          }
+        },
+        "backup": {
+          "schema": "bead-count-backup",
+          "version": 1,
+          "accountName": "测试账号",
+          "inventoryCount": 2,
+          "patternCount": 1,
+          "patternImagePath": "patterns/pattern_test.jpg",
+          "patternImagePresent": true
+        },
+        "merge": {
+          "inventoryCount": 2,
+          "patternCount": 1
+        }
+      },
+      "gridRecognition": {
+        "method": "grid-color-count",
+        "confidence": "medium",
+        "beads": [
+          {
+            "key": "F2::C02",
+            "mard": "F2",
+            "coco": "C02",
+            "count": 40,
+            "colorHex": "#F73D48"
+          },
+          {
+            "key": "B2::F08",
+            "mard": "B2",
+            "coco": "F08",
+            "count": 30,
+            "colorHex": "#64F343"
+          },
+          {
+            "key": "C5::H07",
+            "mard": "C5",
+            "coco": "H07",
+            "count": 15,
+            "colorHex": "#06ABE3"
+          }
+        ]
+      },
+      "legendPriorityRecognition": {
+        "method": "legend-usage",
+        "confidence": "high",
+        "beads": [
+          {
+            "key": "F2::C02",
+            "mard": "F2",
+            "coco": "C02",
+            "count": 12,
+            "colorHex": "#F73D48"
+          },
+          {
+            "key": "F3::C03",
+            "mard": "F3",
+            "coco": "C03",
+            "count": 8,
+            "colorHex": "#EF4D3E"
+          },
+          {
+            "key": "F4::C06",
+            "mard": "F4",
+            "coco": "C06",
+            "count": 6,
+            "colorHex": "#F92B40"
+          },
+          {
+            "key": "G1::Z02",
+            "mard": "G1",
+            "coco": "Z02",
+            "count": 4,
+            "colorHex": "#FFE4D3"
+          },
+          {
+            "key": "H7::B09",
+            "mard": "H7",
+            "coco": "B09",
+            "count": 2,
+            "colorHex": "#010101"
+          }
+        ]
+      }
+    },
     "uiScreenshots": 18,
     "uiReports": 18,
     "uiScreenshotMatrix": [

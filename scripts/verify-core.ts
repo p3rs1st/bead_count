@@ -330,6 +330,27 @@ const runInventoryChecks = () => {
     { key: "B2::F08", mard: "B2", coco: "F08", count: 100, colorHex: "#64F343" },
   ]);
   assert.deepEqual(shortage.map((item) => [item.bead.mard, item.missing]), [["B2", 20]], "shortage is calculated per color");
+
+  return {
+    acceptedDeltaCount: deltas.length,
+    ignoredInvalidDelta: true,
+    afterInitialDeltas: {
+      F2: inventoryCount(inventory, "F2"),
+      B2: inventoryCount(inventory, "B2"),
+      A5: inventoryCount(inventory, "A5"),
+    },
+    afterUpdateDeltas: {
+      F2: inventoryCount(updated, "F2"),
+      B2: inventoryCount(updated, "B2"),
+      A5: inventoryCount(updated, "A5"),
+    },
+    shortage: shortage.map((item) => ({
+      mard: item.bead.mard,
+      coco: item.bead.coco,
+      available: item.available,
+      missing: item.missing,
+    })),
+  };
 };
 
 const readWorkbookRows = (base64: string) => {
@@ -391,6 +412,39 @@ const runFileChecks = async () => {
   const merged = mergeImportedData({ inventory: [], patterns: [] }, data);
   assert.equal(merged.inventory.length, 2, "import merge adds inventory");
   assert.equal(merged.patterns.length, 1, "import merge adds patterns");
+
+  return {
+    inventoryWorkbook: {
+      rowCount: inventoryRows.length,
+      firstRow: {
+        mard: inventoryRows[0].mard,
+        coco: inventoryRows[0].coco,
+        count: inventoryRows[0].数量,
+      },
+    },
+    patternWorkbook: {
+      rowCount: patternRows.length,
+      secondRow: {
+        mard: patternRows[1].mard,
+        coco: patternRows[1].coco,
+        count: patternRows[1].数量,
+        color: patternRows[1].color,
+      },
+    },
+    backup: {
+      schema: manifest.schema,
+      version: manifest.version,
+      accountName: manifest.account.name,
+      inventoryCount: manifest.data.inventory.length,
+      patternCount: manifest.data.patterns.length,
+      patternImagePath: manifest.patternImages?.pattern_test,
+      patternImagePresent: Boolean(await zip.file(manifest.patternImages?.pattern_test ?? "")?.async("base64")),
+    },
+    merge: {
+      inventoryCount: merged.inventory.length,
+      patternCount: merged.patterns.length,
+    },
+  };
 };
 
 const runRecognitionChecks = async () => {
@@ -419,6 +473,8 @@ const runRecognitionChecks = async () => {
 };
 
 const saveArtifacts = (
+  inventory: ReturnType<typeof runInventoryChecks>,
+  files: Awaited<ReturnType<typeof runFileChecks>>,
   recognition: Awaited<ReturnType<typeof runRecognitionChecks>>,
 ) => {
   mkdirSync(PATTERN_DIR, { recursive: true });
@@ -461,6 +517,8 @@ const saveArtifacts = (
         generatedGridPattern: "docs/test-cases/patterns/generated-grid-pattern.jpg",
         generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
       },
+      inventoryResults: inventory,
+      fileResults: files,
       recognitionResults: {
         grid: recognition.gridResult,
         legendPriority: recognition.legendResult,
@@ -470,10 +528,10 @@ const saveArtifacts = (
 };
 
 const main = async () => {
-  runInventoryChecks();
-  await runFileChecks();
+  const inventory = runInventoryChecks();
+  const files = await runFileChecks();
   const recognition = await runRecognitionChecks();
-  saveArtifacts(recognition);
+  saveArtifacts(inventory, files, recognition);
   console.log("Core verification passed: inventory, workbook export, backup zip, import merge, grid recognition, and legend priority.");
 };
 
