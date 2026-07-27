@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-27T23:26:44.958Z",
+  "generatedAt": "2026-07-27T23:32:09.110Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "8d379dcddcccc9bb59c74fa71cd054149595beb877688fef6cec80110bf20736"
+      "sha256": "637c488721b76ffab434647bff8f2f419be83f35ac0e9bf0e186fc8aac66951c"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -29,6 +29,7 @@
   "target": "docs/test-cases/manual-native-results.json",
   "validationCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+  "rolledBack": false,
   "validationStdoutTail": [],
   "validationStderrTail": [],
   "postApplyStdoutTail": [],

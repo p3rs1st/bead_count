@@ -2828,7 +2828,7 @@ assert.equal(
   "docs/test-cases/native-manual-result-apply-negative-report.json",
   "native manual runbook must expose result apply negative report",
 );
-assert(nativeManualRunbookReport.apply.negativeCaseCount >= 7, "native manual runbook must expose result apply negative case coverage");
+assert(nativeManualRunbookReport.apply.negativeCaseCount >= 8, "native manual runbook must expose result apply negative and rollback coverage");
 assert.equal(nativeManualRunbookReport.apply.status, nativeManualResultApplyReport.status, "native manual runbook apply status mismatch");
 assert.equal(
   nativeManualRunbookReport.apply.applied,
@@ -2934,7 +2934,7 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualApplyNegativeSourceSnapshotFiles,
 );
 assert.equal(nativeManualResultApplyNegativeReport.passed, true, "native manual result apply negative report must pass");
-assert(nativeManualResultApplyNegativeReport.caseCount >= 7, "native manual result apply negative report must cover invalid candidates");
+assert(nativeManualResultApplyNegativeReport.caseCount >= 8, "native manual result apply negative report must cover invalid candidates and rollback");
 assert.deepEqual(
   nativeManualResultApplyNegativeReport.cases.filter((caseResult) => !caseResult.passed),
   [],
@@ -2948,7 +2948,9 @@ assert.equal(
 assert(
   /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
-  ) && /without modifying manual-native-results\.json/.test(nativeManualResultApplyNegativeReport.limitation),
+  ) &&
+    /rolls back post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&
+    /without modifying manual-native-results\.json/.test(nativeManualResultApplyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");

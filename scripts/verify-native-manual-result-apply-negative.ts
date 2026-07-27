@@ -9,6 +9,8 @@ type NegativeCase = {
   candidatePath: string;
   expectedError: RegExp;
   prepare?: () => void;
+  forcePostcheckFailure?: boolean;
+  expectRolledBackReport?: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -44,6 +46,7 @@ mkdirSync(TEMP_DIR, { recursive: true });
 const copiedDraftPath = path.join(TEMP_DIR, "copied-device-draft.json");
 const copiedTemplatePath = path.join(TEMP_DIR, "copied-template.json");
 const invalidJsonCandidatePath = path.join(TEMP_DIR, "invalid-candidate.json");
+const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 
 const negativeCases: NegativeCase[] = [
@@ -87,6 +90,16 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "rollback-after-postcheck-failure",
+    candidatePath: rollbackCandidatePath,
+    expectedError: /applied manual native results failed verification and were rolled back/,
+    forcePostcheckFailure: true,
+    expectRolledBackReport: true,
+    prepare: () => {
+      writeFileSync(rollbackCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+    },
+  },
+  {
     id: "reject-missing-candidate",
     candidatePath: missingCandidatePath,
     expectedError: /manual native result candidate is missing/,
@@ -114,6 +127,7 @@ try {
       env: {
         ...process.env,
         MANUAL_NATIVE_RESULTS_PATH: negativeCase.candidatePath,
+        ...(negativeCase.forcePostcheckFailure ? { MANUAL_NATIVE_RESULT_APPLY_FORCE_POSTCHECK_FAILURE: "1" } : {}),
       },
       timeout: 120000,
     });
@@ -128,6 +142,16 @@ try {
       liveResultShaBefore,
       `${negativeCase.id} must not modify manual-native-results.json`,
     );
+    if (negativeCase.expectRolledBackReport) {
+      const applyReport = JSON.parse(readFileSync(APPLY_REPORT_PATH, "utf8")) as {
+        status: string;
+        rolledBack: boolean;
+        rejectionReason: string;
+      };
+      assert.equal(applyReport.status, "rejected", `${negativeCase.id} must leave a rejected apply report before reset`);
+      assert.equal(applyReport.rolledBack, true, `${negativeCase.id} must record rollback`);
+      assert(/rolled back/.test(applyReport.rejectionReason), `${negativeCase.id} must record rollback rejection reason`);
+    }
 
     return {
       id: negativeCase.id,
@@ -169,7 +193,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

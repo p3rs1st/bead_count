@@ -12,6 +12,7 @@ const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.js
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
+const FORCE_POSTCHECK_FAILURE = process.env.MANUAL_NATIVE_RESULT_APPLY_FORCE_POSTCHECK_FAILURE === "1";
 const validationCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan";
 const applyCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply";
 
@@ -36,6 +37,7 @@ const writeReport = (
     passed: boolean;
     candidate?: string;
     rejectionReason?: string;
+    rolledBack?: boolean;
     validationExitCode?: number | null;
     validationStdout?: string;
     validationStderr?: string;
@@ -57,6 +59,7 @@ const writeReport = (
     validationCommand,
     applyCommand,
     rejectionReason: fields.rejectionReason,
+    rolledBack: fields.rolledBack ?? false,
     validationExitCode: fields.validationExitCode,
     validationStdoutTail: fields.validationStdout ? commandTail(fields.validationStdout) : [],
     validationStderrTail: fields.validationStderr ? commandTail(fields.validationStderr) : [],
@@ -158,6 +161,7 @@ if (validation.status !== 0) {
   throw new Error(`manual native result candidate failed verification: ${candidate}`);
 }
 
+const previousResultsText = readFileSync(RESULTS_PATH, "utf8");
 const tempPath = `${RESULTS_PATH}.tmp-${process.pid}`;
 writeFileSync(tempPath, `${JSON.stringify(candidateResults, null, 2)}\n`);
 renameSync(tempPath, RESULTS_PATH);
@@ -167,7 +171,26 @@ const postApply = spawnSync("npm", ["run", "test:manual-plan"], {
   encoding: "utf8",
   timeout: 120000,
 });
-assert.equal(postApply.status, 0, `applied manual native results failed verification: ${postApply.stderr}`);
+if (postApply.status !== 0 || FORCE_POSTCHECK_FAILURE) {
+  writeFileSync(RESULTS_PATH, previousResultsText);
+  const postApplyExitCode = FORCE_POSTCHECK_FAILURE ? 1 : postApply.status;
+  const postApplyStderr = FORCE_POSTCHECK_FAILURE
+    ? `${postApply.stderr}\nforced post-apply verification failure for rollback coverage`
+    : postApply.stderr;
+  writeReport("rejected", {
+    passed: false,
+    candidate,
+    rejectionReason: "applied manual native results failed verification and were rolled back",
+    rolledBack: true,
+    validationExitCode: validation.status,
+    validationStdout: validation.stdout,
+    validationStderr: validation.stderr,
+    postApplyExitCode,
+    postApplyStdout: postApply.stdout,
+    postApplyStderr,
+  });
+  throw new Error(`applied manual native results failed verification and were rolled back: ${candidate}`);
+}
 
 writeReport("applied", {
   passed: true,
