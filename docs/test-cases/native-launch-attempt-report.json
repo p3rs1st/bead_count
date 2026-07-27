@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T17:05:58.331Z",
+  "generatedAt": "2026-07-27T17:31:58.083Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -230,6 +230,7 @@
     "packageName": "com.anonymous.bead_count",
     "apk": {
       "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+      "note": "Recorded universal release APK attempt. The temporary app-release.apk path was later overwritten by the smaller x86_64-only rebuild.",
       "presentAtGeneration": true,
       "bytes": 70643370
     },
@@ -348,6 +349,7 @@
     "packageName": "com.anonymous.bead_count",
     "apk": {
       "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+      "note": "Recorded universal release APK attempt. The temporary app-release.apk path was later overwritten by the smaller x86_64-only rebuild.",
       "presentAtGeneration": true,
       "bytes": 70643370
     },
@@ -425,6 +427,196 @@
       "No API 30 release APK launch, picker, share-sheet, gesture, native visual review, or responsiveness validation could be executed"
     ]
   },
+  "x86OnlyReleaseAttempt": {
+    "observedAt": "2026-07-28",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5584",
+    "packageName": "com.anonymous.bead_count",
+    "apk": {
+      "path": "/tmp/bead_count_apks/app-release-x86_64.apk",
+      "presentAtGeneration": true,
+      "bytes": 28516931,
+      "recordedSizeLine": "-rw-r--r-- 1 liucaiyu liucaiyu 28M Jul 28 01:08 /tmp/bead_count_apks/app-release-x86_64.apk"
+    },
+    "buildEvidence": {
+      "command": "./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace --console=plain --info --max-workers=4",
+      "buildSuccessful": true,
+      "abiFilterChanged": true,
+      "taskGraphIncludesX86OnlyNativeBuild": true
+    },
+    "deviceEvidenceAfterInstall": {
+      "androidRelease": "15",
+      "abi": "x86_64",
+      "adbState": "device",
+      "sysBootCompleted": "1",
+      "settingsPackagePath": "package:/system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk",
+      "dataAvailableLine": "/data/user/0"
+    },
+    "installEvidence": {
+      "command": "adb -s emulator-5584 install --no-streaming -r -t /tmp/bead_count_apks/app-release-x86_64.apk",
+      "pushedApk": true,
+      "pushedBytes": 28516931,
+      "exitCode": 124,
+      "result": "timed_out_after_push",
+      "packagePath": "package:/data/app/~~ITztk4fJcTMiFWJNjO6UrQ==/com.anonymous.bead_count-7hjkQ5qThsPqszG_3sfdtg==/base.apk",
+      "packagePathPresent": true,
+      "packageDumpPresent": true,
+      "versionCodeTargetSdk": "versionCode=1 minSdk=24 targetSdk=36",
+      "firstInstallTime": "2026-07-28 00:23:24",
+      "postInstallSystemAnrSeen": true
+    },
+    "launchEvidence": {
+      "command": "adb -s emulator-5584 shell monkey -p com.anonymous.bead_count -c android.intent.category.LAUNCHER 1",
+      "monkeyExitCode": 0,
+      "monkeyEventsInjected": 1,
+      "focusedApp": "ActivityRecord{3719c53 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t8}",
+      "currentFocus": "Window{852cb7b u0 Application Not Responding: com.google.android.apps.nexuslauncher}",
+      "obscuringWindow": "Window{21218f u0 com.android.systemui.wallpapers.ImageWallpaper}",
+      "mainActivityVisible": false,
+      "appProcessPresent": false,
+      "appRelatedDexLoaded": true
+    },
+    "responsivenessEvidence": {
+      "systemUiMarkedNotResponding": true,
+      "launcherMarkedNotResponding": true,
+      "launcherAnrDialogFocused": true,
+      "systemUiAnrDialogPresent": true,
+      "appGfxinfoResult": "No process found for: com.anonymous.bead_count",
+      "screencapExitCode": 0,
+      "platformAnrLogPresent": true,
+      "result": "x86_release_installed_but_launcher_system_anr_prevented_app_foreground_validation"
+    },
+    "artifacts": {
+      "buildObservedAt": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-x86-release-attempt-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 26
+      },
+      "apkPath": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-x86-release-apk-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 44
+      },
+      "apkSize": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-x86-release-apk-size.txt",
+        "presentAtGeneration": true,
+        "bytes": 92
+      },
+      "outputMetadata": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-x86-release-output-metadata.json",
+        "presentAtGeneration": true,
+        "bytes": 714
+      },
+      "buildLogPath": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-x86-release-build-log-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 55
+      },
+      "buildLogEvidence": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-x86-release-build-log-evidence.txt",
+        "presentAtGeneration": true,
+        "bytes": 19876
+      },
+      "api35ObservedAt": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-attempt-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 25
+      },
+      "api35InstallAttempt": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-install-attempt.txt",
+        "presentAtGeneration": true,
+        "bytes": 275
+      },
+      "api35AdbStateAfterInstall": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-adb-state-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 20
+      },
+      "api35PmAppAfterInstall": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-pm-app-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 117
+      },
+      "api35PmSettingsAfterInstall": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-pm-settings-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 76
+      },
+      "api35SysBootCompletedAfterInstall": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-sys-boot-completed-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 15
+      },
+      "api35DataDfAfterInstall": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-data-df-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 113
+      },
+      "api35LogcatAfterInstall": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-logcat-tail-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 58028
+      },
+      "api35MonkeyLaunch": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-monkey-launch.txt",
+        "presentAtGeneration": true,
+        "bytes": 655
+      },
+      "api35LaunchAfter45sScreenshot": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-launch-after-45s.png",
+        "presentAtGeneration": true,
+        "bytes": 697365
+      },
+      "api35ScreencapStatus": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-screencap-after-45s-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 23
+      },
+      "api35Window": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
+        "presentAtGeneration": true,
+        "bytes": 51417
+      },
+      "api35Activity": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-activity.txt",
+        "presentAtGeneration": true,
+        "bytes": 24628
+      },
+      "api35Processes": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-processes.txt",
+        "presentAtGeneration": true,
+        "bytes": 144691
+      },
+      "api35Gfxinfo": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
+        "presentAtGeneration": true,
+        "bytes": 60
+      },
+      "api35Package": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-package.txt",
+        "presentAtGeneration": true,
+        "bytes": 9291
+      },
+      "api35Logcat": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-logcat-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 76930
+      },
+      "api35AppRelatedLogcat": {
+        "path": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-logcat-app-related.txt",
+        "presentAtGeneration": true,
+        "bytes": 2137
+      }
+    },
+    "checks": [
+      "x86_64-only release build succeeded and reduced the APK to about 28M",
+      "API 35 adb install --no-streaming pushed the smaller APK but timed out before printing Success",
+      "Package manager nevertheless recorded com.anonymous.bead_count under /data/app with versionCode=1 minSdk=24 targetSdk=36",
+      "monkey injected one launcher event for com.anonymous.bead_count",
+      "The foreground window remained an ANR dialog for Nexus Launcher, and systemui was also marked not responding",
+      "No com.anonymous.bead_count process or gfxinfo frames were available, so picker/share/gesture/native visual validation still did not run"
+    ]
+  },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
     "presentAtGeneration": true,
@@ -500,7 +692,8 @@
     "The direct APK launch produced native Activity evidence, but the app/runtime became non-responsive before picker, share-sheet, gesture, or visual validation could be executed",
     "A direct release APK built with embedded JS installed and launched on bead_count_api35_light",
     "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation",
-    "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch"
+    "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch",
+    "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation"
   ],
-  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
 }

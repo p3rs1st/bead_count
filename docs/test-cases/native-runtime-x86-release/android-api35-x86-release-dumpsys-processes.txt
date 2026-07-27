@@ -1,0 +1,1997 @@
+ACTIVITY MANAGER RUNNING PROCESSES (dumpsys activity processes)
+  All known processes:
+  *APP* UID 10201 ProcessRecord{f73c2f3 1173:com.google.android.ext.services/u0a201}
+    user #0 uid=10201 gids={50201, 20201, 9997}
+    processInfo:
+      deny: android.permission.INTERNET
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    class=android.ext.services.ExtServicesApplication
+    dir=/apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk publicDir=/apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk data=/data/user/0/com.google.android.ext.services
+    packageList={com.google.android.ext.services}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@102d316
+    pid=1173
+    lastActivityTime=-1m8s390ms    startUpTime=-7m17s397ms    startElapsedTime=-7m17s397ms
+    startSeq=8
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-7m17s717ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s404ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-7m14s83ms lastLowMemory=-7m14s83ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x200
+    adjSeq=188 lruSeq=184
+    oom adj: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-1m8s353ms
+    curCapability=------- setCapability=-------
+
+    cached=true empty=true
+    whenUnimportant=-1m8s388ms
+    scheduleServiceTimeoutPending=false
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->1173:com.google.android.ext.services/u0a201 s1/1 u0/0 +6m45s764ms
+    lastCompactTime=596842 lastCompactProfile=FULL
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=true isFrozen=false
+    earliestFreezableTimeMs=+8s13ms
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 10144 ProcessRecord{828a6a9 2454:com.google.android.gms.persistent/u0a144}
+    user #0 uid=10144 gids={2001, 1005, 3002, 3003, 3001, 3007, 1007, 3006, 50144, 20144, 9997}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    class=co.g.App
+    manageSpaceActivityName=co.g.Space
+    dir=/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk publicDir=/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk data=/data/user/0/com.google.android.gms
+    packageList={com.google.android.gms}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@ebe684
+    pid=2454
+    lastActivityTime=-79ms    startUpTime=-5s410ms    startElapsedTime=-5s410ms
+    startSeq=47
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-5s459ms rssProcState=20 rssStatType=0 nextRssTime=+19m3s705ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-37ms lastLowMemory=-37ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x0
+    adjSeq=234 lruSeq=240
+    oom adj: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-79ms
+    curCapability=------- setCapability=-------
+
+    cached=false empty=true
+    whenUnimportant=-10m53s754ms
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.google.android.gms.auth.account.be.accountstate.AccountStateContentProvider
+        -> ContentProviderRecord{2c58e6d u0 com.google.android.gms/.auth.account.be.accountstate.AccountStateContentProvider}
+      - com.google.android.gms.drivingmode.DrivingModeProvider
+        -> ContentProviderRecord{4d10aa2 u0 com.google.android.gms/.drivingmode.DrivingModeProvider}
+      - com.google.android.gms.security.provider.SecurityProvider
+        -> ContentProviderRecord{98b1333 u0 com.google.android.gms/.security.provider.SecurityProvider}
+      - com.google.android.gms.gservices.provider.GservicesProvider
+        -> ContentProviderRecord{c82e6f0 u0 com.google.android.gms/.gservices.provider.GservicesProvider}
+      - com.google.android.gms.fitness.sync.FitnessContentProvider
+        -> ContentProviderRecord{3b9a469 u0 com.google.android.gms/.fitness.sync.FitnessContentProvider}
+      - com.google.android.gms.instantapps.routing.InstantAppsContentProvider
+        -> ContentProviderRecord{8592eee u0 com.google.android.gms/.instantapps.routing.InstantAppsContentProvider}
+      - com.google.android.gms.fonts.provider.FontsProvider
+        -> ContentProviderRecord{459af8f u0 com.google.android.gms/.fonts.provider.FontsProvider}
+      - com.google.android.gms.auth.account.be.accountstate.CredentialStateContentProvider
+        -> ContentProviderRecord{547821c u0 com.google.android.gms/.auth.account.be.accountstate.CredentialStateContentProvider}
+      - com.google.android.gms.findmydevice.spot.localstorage.DebugStateProvider
+        -> ContentProviderRecord{6bf1e25 u0 com.google.android.gms/.findmydevice.spot.localstorage.DebugStateProvider}
+      - com.google.android.gms.chimera.container.router.PersistentComponentRouterProvider
+        -> ContentProviderRecord{2d4bfa u0 com.google.android.gms/.chimera.container.router.PersistentComponentRouterProvider}
+      - com.google.android.gms.phenotype.provider.ConfigurationProvider
+        -> ContentProviderRecord{dcbb5ab u0 com.google.android.gms/.phenotype.provider.ConfigurationProvider}
+      - com.google.android.gms.auth.account.be.legacy.AccountContentProvider
+        -> ContentProviderRecord{e58a408 u0 com.google.android.gms/.auth.account.be.legacy.AccountContentProvider}
+      - com.google.android.gms.chimera.container.GmsModuleProvider
+        -> ContentProviderRecord{39f8a30 u0 com.google.android.gms/.chimera.container.GmsModuleProvider}
+      - com.google.android.location.reporting.service.utils.ReportingContentProvider
+        -> ContentProviderRecord{3e877a1 u0 com.google.android.gms/com.google.android.location.reporting.service.utils.ReportingContentProvider}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1232) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1232) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 10184 ProcessRecord{d8e720a 2239:com.google.android.providers.media.module/u0a184}
+    user #0 uid=10184 gids={3007, 50184, 20184, 9997, 1015, 1078, 1079, 1023, 1077}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    class=com.android.providers.media.MediaApplication
+    dir=/apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@350820300/MediaProviderGoogle.apk publicDir=/apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@350820300/MediaProviderGoogle.apk data=/data/user/0/com.google.android.providers.media.module
+    packageList={com.google.android.providers.media.module}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@5f42dc6
+    pid=2239
+    lastActivityTime=-30s665ms    startUpTime=-50s693ms    startElapsedTime=-50s693ms
+    startSeq=40
+    mountMode=PASS_THROUGH
+    lastRssTime=-50s726ms rssProcState=20 rssStatType=0 nextRssTime=+19m3s680ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-49s55ms lastLowMemory=-49s55ms reportLowMemory=false
+    currentHostingComponentTypes=0x200 historicalHostingComponentTypes=0x220
+    reportedInteraction=true time=-30s720ms
+    adjSeq=215 lruSeq=209
+    oom adj: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=false
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-30s718ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    lastTopTime=-32s874ms
+    Services:
+      - ServiceRecord{6ed6ab9 u0 com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl c:android}
+      - ServiceRecord{d93d275 u0 com.google.android.providers.media.module/com.android.providers.media.MediaService c:android}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.android.providers.media.photopicker.PhotoPickerProvider
+        -> ContentProviderRecord{c0e0187 u0 com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerProvider}
+      - com.android.providers.media.MediaDocumentsProvider
+        -> ContentProviderRecord{bd7f8b4 u0 com.google.android.providers.media.module/com.android.providers.media.MediaDocumentsProvider}
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{7f3ecdd u0 com.google.android.providers.media.module/androidx.startup.InitializationProvider}
+      - com.android.providers.media.MediaProvider
+        -> ContentProviderRecord{4f56052 u0 com.google.android.providers.media.module/com.android.providers.media.MediaProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->2239:com.google.android.providers.media.module/u0a184 s1/1 u0/0 +42s782ms
+    mReceivers:
+      - ReceiverList{bd078bf 2239 com.google.android.providers.media.module/10184/u0 remote:8959ede}
+      - ReceiverList{f58caea 2239 com.google.android.providers.media.module/10184/u0 remote:bde82d5}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *PERS* UID 1000 ProcessRecord{83f0104 588:system/1000}
+    user #0 uid=1000 gids={}
+    mRequiredAbi=null instructionSet=null
+    dir=/system/framework/framework-res.apk publicDir=/system/framework/framework-res.apk data=/data/system
+    packageList={android, com.android.providers.settings, com.android.server.telecom, com.android.location.fused}
+    compat=null
+    thread=android.app.ActivityThread$ApplicationThread@c81d42d
+    pid=588
+    lastActivityTime=-5s353ms    startUpTime=--    startElapsedTime=--
+    persistent=true removed=false
+    startSeq=0
+    mountMode=NONE
+    lastRssTime=-8m28s891ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s348ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-7m40s945ms lastLowMemory=-7m46s176ms reportLowMemory=false
+    currentHostingComponentTypes=0x241 historicalHostingComponentTypes=0x241
+    reportedInteraction=true time=-8m24s336ms
+    adjSeq=174 lruSeq=1
+    oom adj: max=-900 curRaw=-900 setRaw=-900 cur=-900 set=-900
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-8m28s789ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{66af9c0 u0 android/.hardware.location.GeofenceHardwareService c:android}
+      - ServiceRecord{c53d397 u0 com.android.server.telecom/.components.TelecomService c:android}
+    mConnections:
+      - ConnectionRecord{468ff1 u0 CR IMP com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService:@199ab98 flags=0x41}
+      - ConnectionRecord{ef6e5d u0 CR FGS com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService:@c729034 flags=0x5000001}
+      - ConnectionRecord{1906c6a u0 CR com.google.android.gms/.backup.BackupTransportService:@291ba55 flags=0x1}
+      - ConnectionRecord{199d00f u0 CR FGS CAPS com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSearchUiService:@cfb816e flags=0x4001001}
+      - ConnectionRecord{1af5dde u0 CR !FG !VIS com.google.android.gms/com.google.android.location.network.NetworkLocationService:@b407919 flags=0x40000005}
+      - ConnectionRecord{2733724 u0 CR !FG !VIS com.google.android.gms/.geotimezone.GeoTimeZoneService:@88e73b7 flags=0x40000005}
+      - ConnectionRecord{27d83bb u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@c0c484a flags=0x22001001}
+      - ConnectionRecord{3497dee u0 CR IMP com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService:@199ab98 flags=0x41}
+      - ConnectionRecord{35fdb78 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.fused.FusedLocationService:@97864db flags=0x40000005}
+      - ConnectionRecord{3667293 u0 CR IMP com.google.android.networkstack.tethering/com.android.networkstack.tethering.TetheringService:@54acb82 flags=0x41}
+      - ConnectionRecord{3af6f43 u0 CR android/.hardware.location.GeofenceHardwareService:@d3c0cf2 flags=0x1}
+      - ConnectionRecord{444da89 u0 CR !FG !VIS com.google.android.gms/.location.geocode.GeocodeService:@b3ea190 flags=0x40000005}
+      - ConnectionRecord{4979645 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService:@11446bc flags=0x40000005}
+      - ConnectionRecord{499a8f4 u0 CR !FG !VIS com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService:@8f5cee1 flags=0x40000005}
+      - ConnectionRecord{5d904c9 u0 CR FGS !PRCP com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener:@5bc0cd0 flags=0x5000101}
+      - ConnectionRecord{68815ac u0 CR !FG !PRCP com.google.android.providers.media.module/com.android.providers.media.MediaService:@d59175f flags=0x8105}
+      - ConnectionRecord{6b28d36 u0 CR FGS com.google.android.gms/.chimera.PersistentBoundBrokerService:@88feed1 flags=0x4000001}
+      - ConnectionRecord{6cb9480 u0 CR IMP com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl:@c9abd03 flags=0x41}
+      - ConnectionRecord{6cec153 u0 CR FGS CAPS com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService:@67c1d42 flags=0x4001001}
+      - ConnectionRecord{6e4be16 u0 CR IMP FGS com.android.server.telecom/.components.TelecomService:@ae774a flags=0x4000041}
+      - ConnectionRecord{73444ad u0 CR com.android.systemui/.keyguard.KeyguardService:@6268dc4 flags=0x1}
+      - ConnectionRecord{7d022e0 u0 CR FGS CAPS com.google.android.as/com.google.android.apps.miphone.aiai.captions.SystemCaptionsManagerService:@57908e3 flags=0x4001001}
+      - ConnectionRecord{a0d75b4 u0 CR !FG !PRCP com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService:@5e75287 flags=0x8105}
+      - ConnectionRecord{a939982 u0 CR FGS CAPS com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService:@18f8ccd flags=0x4101001}
+      - ConnectionRecord{b09336d u0 CR FGS !PRCP com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService:@912ff84 flags=0x5000101}
+      - ConnectionRecord{b12aa7f u0 CR com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiAugmentedAutofillService:@51e7f9e flags=0x1}
+      - ConnectionRecord{d45b9e5 u0 CR FGS CAPS com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService:@71c34dc flags=0x4001001}
+      - ConnectionRecord{d6b38ed u0 CR FGSA UI CAPS com.android.systemui/.wallpapers.ImageWallpaper:@e4bab04 flags=0x22001001}
+      - ConnectionRecord{e3c1f21 u0 CR IMP com.google.android.networkstack/com.android.server.NetworkStackService:@79c3988 flags=0x41}
+      - ConnectionRecord{f1952fe u0 CR !FG IMPB SLTA !VIS com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME:@e328eb9 flags=0x40880005}
+      - ConnectionRecord{f9c3a31 u0 CR FGS CAPS com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService:@9ee96d8 flags=0x4001001}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.android.providers.settings.SettingsProvider
+        -> ContentProviderRecord{388c497 u0 com.android.providers.settings/.SettingsProvider}
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{13f2f23 u0 com.android.server.telecom/androidx.startup.InitializationProvider}
+      - com.android.server.textclassifier.IconsContentProvider
+        -> ContentProviderRecord{55ec20 u0 android/com.android.server.textclassifier.IconsContentProvider}
+    Connected Providers:
+      - e4c8a0/com.android.providers.contacts/.ContactsProvider2->588:system/1000 s0/0 u2/2 DEAD +3m55s257ms
+    mReceivers:
+      - ReceiverList{a1b5d 588 system/1000/u0 local:3c7d134}
+      - ReceiverList{13988d 588 system/1000/u0 local:5214524}
+      - ReceiverList{1536e5 588 system/1000/u0 local:fb785dc}
+      - ReceiverList{2b1364 588 system/1000/u0 local:38718f7}
+      - ReceiverList{2b447d 588 system/1000/u0 local:9bd6ad4}
+      - ReceiverList{2f2ba8 588 system/1000/u0 local:88f17cb}
+      - ReceiverList{31ea8f 588 system/1000/u0 local:5d175ee}
+      - ReceiverList{32aa72 588 system/1000/u-1 local:b4d8b7d}
+      - ReceiverList{391fce 588 system/1000/u0 local:3114cc9}
+      - ReceiverList{51d46e 588 system/1000/u0 local:23f6fe9}
+      - ReceiverList{5ac512 588 system/1000/u0 local:930ec9d}
+      - ReceiverList{5e2acd 588 system/1000/u-1 local:70db864}
+      - ReceiverList{68befd 588 system/1000/u-1 local:7f23f54}
+      - ReceiverList{7490f5 588 system/1000/u0 local:292be2c}
+      - ReceiverList{98d3c5 588 system/1000/u0 local:2860a3c}
+      - ReceiverList{a12f75 588 system/1000/u-1 local:42cc6ac}
+      - ReceiverList{be940d 588 system/1000/u0 local:cf4fea4}
+      - ReceiverList{d793f0 588 system/1000/u0 local:ec25433}
+      - ReceiverList{f4a917 588 system/1000/u-1 local:7d57996}
+      - ReceiverList{105a629 588 system/1000/u-1 local:4dad7b0}
+      - ReceiverList{10be324 588 system/1000/u0 local:cae4fb7}
+      - ReceiverList{11c992e 588 system/1000/u0 local:39b4fa9}
+      - ReceiverList{135ebe8 588 system/1000/u-1 local:f3b10b}
+      - ReceiverList{13dea59 588 system/1000/u0 local:855cea0}
+      - ReceiverList{143c649 588 system/1000/u0 local:bfae450}
+      - ReceiverList{14a3978 588 system/1000/u-1 local:9397adb}
+      - ReceiverList{1556aac 588 system/1000/u-1 local:a62a05f}
+      - ReceiverList{15d726d 588 system/1000/u0 local:524da84}
+      - ReceiverList{15db7d0 588 system/1000/u0 local:37d1b93}
+      - ReceiverList{1604c05 588 system/1000/u-1 local:2db3b7c}
+      - ReceiverList{161658d 588 system/1000/u-1 local:9022624}
+      - ReceiverList{180339c 588 system/1000/u0 local:728370f}
+      - ReceiverList{19c57ab 588 system/1000/u0 local:83335fa}
+      - ReceiverList{1b412fd 588 system/1000/u-1 local:4c66354}
+      - ReceiverList{1ba61d8 588 system/1000/u0 local:7e988bb}
+      - ReceiverList{1c45492 588 system/1000/u-1 local:2110a1d}
+      - ReceiverList{1d4ce90 588 system/1000/u0 local:51b5553}
+      - ReceiverList{1d6e422 588 system/1000/u0 local:23cdded}
+      - ReceiverList{1d723b2 588 system/1000/u0 local:bbf21bd}
+      - ReceiverList{1f61efa 588 system/1000/u0 local:fab5d25}
+      - ReceiverList{20aac27 588 system/1000/u0 local:e45ee6}
+      - ReceiverList{20dd3b9 588 system/1000/u0 local:bf80180}
+      - ReceiverList{20e7d23 588 system/1000/u0 local:1592652}
+      - ReceiverList{20ed5d7 588 system/1000/u0 local:4fd6156}
+      - ReceiverList{223d13f 588 system/1000/u-1 local:e35095e}
+      - ReceiverList{224caf6 588 system/1000/u-1 local:b118b91}
+      - ReceiverList{23021ee 588 system/1000/u0 local:1988369}
+      - ReceiverList{24035a4 588 system/1000/u0 local:c8e5c37}
+      - ReceiverList{2475903 588 system/1000/u-1 local:e7e85b2}
+      - ReceiverList{25c825f 588 system/1000/u-1 local:f4b4afe}
+      - ReceiverList{2650646 588 system/1000/u0 local:7ab6221}
+      - ReceiverList{270b04e 588 system/1000/u0 local:122cf49}
+      - ReceiverList{2860de8 588 system/1000/u-1 local:6c71b0b}
+      - ReceiverList{28fc8fe 588 system/1000/u-1 local:411cb9}
+      - ReceiverList{2939cf1 588 system/1000/u-1 local:9eecc98}
+      - ReceiverList{297dae3 588 system/1000/u-1 local:5a6312}
+      - ReceiverList{2a38ffd 588 system/1000/u0 local:1b454}
+      - ReceiverList{2a3ea7e 588 system/1000/u0 local:872d439}
+      - ReceiverList{2ee0763 588 system/1000/u-1 local:5b37192}
+      - ReceiverList{2f5ee6b 588 system/1000/u0 local:eadefba}
+      - ReceiverList{3023997 588 system/1000/u-1 local:754fc16}
+      - ReceiverList{30b8070 588 system/1000/u-1 local:fd822b3}
+      - ReceiverList{336ec59 588 system/1000/u0 local:66998a0}
+      - ReceiverList{336ffcf 588 system/1000/u-1 local:c94982e}
+      - ReceiverList{3378200 588 system/1000/u0 local:7b3f083}
+      - ReceiverList{34bbf19 588 system/1000/u0 local:8d6fe60}
+      - ReceiverList{36ffac0 588 system/1000/u0 local:793d443}
+      - ReceiverList{370e57b 588 system/1000/u0 local:a8d190a}
+      - ReceiverList{372b8be 588 system/1000/u-1 local:d9ef379}
+      - ReceiverList{37b4e88 588 system/1000/u-1 local:d7c7a2b}
+      - ReceiverList{385179f 588 system/1000/u-1 local:8fed3e}
+      - ReceiverList{38d6e1e 588 system/1000/u-1 local:f07a259}
+      - ReceiverList{399200d 588 system/1000/u0 local:7b23aa4}
+      - ReceiverList{39a6a53 588 system/1000/u0 local:7f8ca42}
+      - ReceiverList{3a066f4 588 system/1000/u0 local:79640c7}
+      - ReceiverList{3a9c7b3 588 system/1000/u0 local:31fc122}
+      - ReceiverList{3c0fbb2 588 system/1000/u-1 local:e4959bd}
+      - ReceiverList{3c1dafd 588 system/1000/u-1 local:2ce4b54}
+      - ReceiverList{3c3762b 588 system/1000/u0 local:521be7a}
+      - ReceiverList{3deb6cc 588 system/1000/u-1 local:68f08ff}
+      - ReceiverList{40499cc 588 system/1000/u0 local:7e297ff}
+      - ReceiverList{4091d45 588 system/1000/u-1 local:ecb89bc}
+      - ReceiverList{42cd4dd 588 system/1000/u0 local:34380b4}
+      - ReceiverList{444f2e0 588 system/1000/u0 local:a7f18e3}
+      - ReceiverList{446db20 588 system/1000/u-1 local:1b27a23}
+      - ReceiverList{45d1a3a 588 system/1000/u0 local:c303d65}
+      - ReceiverList{45dd238 588 system/1000/u-1 local:fecfe9b}
+      - ReceiverList{493ecc1 588 system/1000/u0 local:aa239a8}
+      - ReceiverList{4a5b691 588 system/1000/u-1 local:d38c8b8}
+      - ReceiverList{4b384bd 588 system/1000/u-1 local:4b98414}
+      - ReceiverList{4b65d0c 588 system/1000/u0 local:580603f}
+      - ReceiverList{4c59e33 588 system/1000/u0 local:382e1a2}
+      - ReceiverList{4d8fc03 588 system/1000/u0 local:d94d4b2}
+      - ReceiverList{4db15e6 588 system/1000/u-1 local:b376c41}
+      - ReceiverList{4f2189a 588 system/1000/u-1 local:fdab945}
+      - ReceiverList{4f23df8 588 system/1000/u0 local:724c15b}
+      - ReceiverList{4faa550 588 system/1000/u0 local:feb4f13}
+      - ReceiverList{4fba989 588 system/1000/u-1 local:a634c90}
+      - ReceiverList{50ed158 588 system/1000/u-1 local:e14063b}
+      - ReceiverList{51aa7c8 588 system/1000/u-1 local:788706b}
+      - ReceiverList{5258f9f 588 system/1000/u-1 local:b07453e}
+      - ReceiverList{53009bf 588 system/1000/u-1 local:e64d3de}
+      - ReceiverList{53b3f20 588 system/1000/u0 local:de9ee23}
+      - ReceiverList{55180b6 588 system/1000/u-1 local:e4c8051}
+      - ReceiverList{55fc384 588 system/1000/u0 local:61df597}
+      - ReceiverList{57b9541 588 system/1000/u-1 local:2353428}
+      - ReceiverList{57da90b 588 system/1000/u0 local:42b70da}
+      - ReceiverList{589db3c 588 system/1000/u0 local:e77392f}
+      - ReceiverList{58d2aee 588 system/1000/u0 local:d901069}
+      - ReceiverList{593588a 588 system/1000/u-1 local:99a42f5}
+      - ReceiverList{5962738 588 system/1000/u0 local:e2d879b}
+      - ReceiverList{5a09f97 588 system/1000/u-1 local:d753a16}
+      - ReceiverList{5a673b8 588 system/1000/u-1 local:355361b}
+      - ReceiverList{5aca6c4 588 system/1000/u0 local:24f5dd7}
+      - ReceiverList{5b545d8 588 system/1000/u0 local:d317cbb}
+      - ReceiverList{5b592bb 588 system/1000/u0 local:def334a}
+      - ReceiverList{5c3d6cd 588 system/1000/u-1 local:90e9464}
+      - ReceiverList{5db5066 588 system/1000/u-1 local:c8200c1}
+      - ReceiverList{5dc849c 588 system/1000/u0 local:6ef2c0f}
+      - ReceiverList{601c75b 588 system/1000/u0 local:7eed66a}
+      - ReceiverList{60ae555 588 system/1000/u-1 local:fb6280c}
+      - ReceiverList{61c91e6 588 system/1000/u-1 local:2e15841}
+      - ReceiverList{61e82d6 588 system/1000/u-1 local:941b6f1}
+      - ReceiverList{62831fe 588 system/1000/u0 local:4c589b9}
+      - ReceiverList{62cd94e 588 system/1000/u-1 local:501fc49}
+      - ReceiverList{64097fc 588 system/1000/u-1 local:c93f0ef}
+      - ReceiverList{6466951 588 system/1000/u0 local:2758e78}
+      - ReceiverList{64854d5 588 system/1000/u0 local:cda58c}
+      - ReceiverList{64afc8c 588 system/1000/u-1 local:70dcdbf}
+      - ReceiverList{66411ba 588 system/1000/u0 local:9a262e5}
+      - ReceiverList{66b46c8 588 system/1000/u0 local:54c2b6b}
+      - ReceiverList{66f48e6 588 system/1000/u0 local:808b41}
+      - ReceiverList{6870318 588 system/1000/u-1 local:beae6fb}
+      - ReceiverList{68bcd89 588 system/1000/u-1 local:d4d8090}
+      - ReceiverList{69c613d 588 system/1000/u-1 local:820294}
+      - ReceiverList{6abc851 588 system/1000/u0 local:fa90978}
+      - ReceiverList{6b320f2 588 system/1000/u-1 local:b43cbfd}
+      - ReceiverList{6bb7b76 588 system/1000/u-1 local:b0aae11}
+      - ReceiverList{6c346c6 588 system/1000/u0 local:29054a1}
+      - ReceiverList{6ca4273 588 system/1000/u-1 local:45e6ee2}
+      - ReceiverList{6cdc9eb 588 system/1000/u-1 local:8d6093a}
+      - ReceiverList{6ce01db 588 system/1000/u0 local:8b56aea}
+      - ReceiverList{6d4d2e3 588 system/1000/u-1 local:c103b12}
+      - ReceiverList{6db5f1d 588 system/1000/u0 local:348cbf4}
+      - ReceiverList{6e13d79 588 system/1000/u0 local:133fa40}
+      - ReceiverList{6fcfbbe 588 system/1000/u-1 local:9ac6279}
+      - ReceiverList{7019671 588 system/1000/u-1 local:adabc18}
+      - ReceiverList{707db04 588 system/1000/u0 local:681bb17}
+      - ReceiverList{70ad326 588 system/1000/u0 local:e06d681}
+      - ReceiverList{71d395a 588 system/1000/u0 local:caee505}
+      - ReceiverList{7290cfc 588 system/1000/u0 local:8b119ef}
+      - ReceiverList{72e1386 588 system/1000/u0 local:d675c61}
+      - ReceiverList{730b5a3 588 system/1000/u-1 local:636f0d2}
+      - ReceiverList{74db3aa 588 system/1000/u0 local:3e69695}
+      - ReceiverList{74ecdee 588 system/1000/u0 local:a965f69}
+      - ReceiverList{7543b69 588 system/1000/u-1 local:1d79f0}
+      - ReceiverList{75f79be 588 system/1000/u0 local:8321879}
+      - ReceiverList{764bd8c 588 system/1000/u-1 local:361f2bf}
+      - ReceiverList{76640b9 588 system/1000/u-1 local:8ea0280}
+      - ReceiverList{771f7be 588 system/1000/u-1 local:727ce79}
+      - ReceiverList{793d5c7 588 system/1000/u0 local:dd7ab06}
+      - ReceiverList{797059c 588 system/1000/u0 local:2ef110f}
+      - ReceiverList{79faaa3 588 system/1000/u0 local:9e499d2}
+      - ReceiverList{7ae7b10 588 system/1000/u0 local:dd5e3d3}
+      - ReceiverList{7b5fea8 588 system/1000/u0 local:f7156cb}
+      - ReceiverList{7c8c686 588 system/1000/u0 local:7c0fb61}
+      - ReceiverList{7d47ffa 588 system/1000/u-1 local:c72a225}
+      - ReceiverList{7d6dcda 588 system/1000/u-1 local:682e685}
+      - ReceiverList{7f78145 588 system/1000/u0 local:5a4fdbc}
+      - ReceiverList{8133224 588 system/1000/u-1 local:f157ab7}
+      - ReceiverList{813f0dd 588 system/1000/u-1 local:258cb4}
+      - ReceiverList{8212cef 588 system/1000/u-1 local:84c5ce}
+      - ReceiverList{8297be5 588 system/1000/u0 local:80dbedc}
+      - ReceiverList{83717cc 588 system/1000/u-1 local:7784dff}
+      - ReceiverList{8419411 588 system/1000/u0 local:f8bac38}
+      - ReceiverList{84ef28c 588 system/1000/u-1 local:b6fdbbf}
+      - ReceiverList{8565d92 588 system/1000/u-1 local:8f1971d}
+      - ReceiverList{8581797 588 system/1000/u-1 local:2ff9216}
+      - ReceiverList{8582a37 588 system/1000/u0 local:9bfcb36}
+      - ReceiverList{858ac93 588 system/1000/u0 local:e19ad82}
+      - ReceiverList{861ea94 588 system/1000/u-1 local:a630ee7}
+      - ReceiverList{87e9d3e 588 system/1000/u-1 local:69199f9}
+      - ReceiverList{87f2a63 588 system/1000/u-1 local:e174092}
+      - ReceiverList{892e4b0 588 system/1000/u-1 local:9896ff3}
+      - ReceiverList{8b60d90 588 system/1000/u0 local:7ce3053}
+      - ReceiverList{8c7524d 588 system/1000/u-1 local:b4ccde4}
+      - ReceiverList{8cc085f 588 system/1000/u0 local:f4d28fe}
+      - ReceiverList{8ce9f16 588 system/1000/u0 local:ceb9c31}
+      - ReceiverList{8debc6a 588 system/1000/u0 local:7e74a55}
+      - ReceiverList{8e650e2 588 system/1000/u-1 local:ae705ad}
+      - ReceiverList{8e961c0 588 system/1000/u-1 local:1067743}
+      - ReceiverList{8e982a2 588 system/1000/u0 local:e94e66d}
+      - ReceiverList{900e3a9 588 system/1000/u0 local:dee9b30}
+      - ReceiverList{90984a4 588 system/1000/u0 local:c7f8737}
+      - ReceiverList{91240e1 588 system/1000/u-1 local:2d2ca48}
+      - ReceiverList{9210ca8 588 system/1000/u-1 local:287dccb}
+      - ReceiverList{939d9e4 588 system/1000/u-1 local:912e977}
+      - ReceiverList{946c387 588 system/1000/u0 local:96eb7c6}
+      - ReceiverList{9592e09 588 system/1000/u-1 local:c6a1310}
+      - ReceiverList{95d1a19 588 system/1000/u-1 local:f38e560}
+      - ReceiverList{960b11b 588 system/1000/u0 local:8b44f2a}
+      - ReceiverList{99cc9dc 588 system/1000/u0 local:c9c3e4f}
+      - ReceiverList{9a3a064 588 system/1000/u-1 local:e85b9f7}
+      - ReceiverList{9a41858 588 system/1000/u0 local:426093b}
+      - ReceiverList{9ae3089 588 system/1000/u0 local:5bf8f90}
+      - ReceiverList{9af1b16 588 system/1000/u0 local:3508831}
+      - ReceiverList{9b5f9b3 588 system/1000/u0 local:9d57b22}
+      - ReceiverList{9c3e17d 588 system/1000/u0 local:125bd4}
+      - ReceiverList{9dfc45c 588 system/1000/u-1 local:97c92cf}
+      - ReceiverList{9ff5329 588 system/1000/u0 local:62b18b0}
+      - ReceiverList{a07fddb 588 system/1000/u0 local:4e9d6ea}
+      - ReceiverList{a0d1c39 588 system/1000/u-1 local:fbd1c00}
+      - ReceiverList{a1171ce 588 system/1000/u-1 local:aafa6c9}
+      - ReceiverList{a16dd03 588 system/1000/u0 local:58999b2}
+      - ReceiverList{a1fa249 588 system/1000/u0 local:9acb050}
+      - ReceiverList{a430513 588 system/1000/u0 local:34c1802}
+      - ReceiverList{a46bde6 588 system/1000/u-1 local:9e8b441}
+      - ReceiverList{a4895c0 588 system/1000/u0 local:451fb43}
+      - ReceiverList{a70c5eb 588 system/1000/u-1 local:177753a}
+      - ReceiverList{a7ea048 588 system/1000/u0 local:196faeb}
+      - ReceiverList{a7fedfb 588 system/1000/u0 local:4c8f38a}
+      - ReceiverList{a9d9987 588 system/1000/u0 local:d2325c6}
+      - ReceiverList{a9ffb68 588 system/1000/u0 local:7864e8b}
+      - ReceiverList{aa6ba2a 588 system/1000/u-1 local:17da715}
+      - ReceiverList{ac05d54 588 system/1000/u0 local:9bc94a7}
+      - ReceiverList{ac5c3d5 588 system/1000/u0 local:22f708c}
+      - ReceiverList{ad43810 588 system/1000/u0 local:53874d3}
+      - ReceiverList{ad91176 588 system/1000/u-1 local:968dc11}
+      - ReceiverList{adbcae7 588 system/1000/u0 local:b5fc0a6}
+      - ReceiverList{ade5ae2 588 system/1000/u-1 local:cf0f7ad}
+      - ReceiverList{ae181d1 588 system/1000/u-1 local:7a3b8f8}
+      - ReceiverList{ae87a11 588 system/1000/u0 local:6866a38}
+      - ReceiverList{ae9be4c 588 system/1000/u-1 local:94b7e7f}
+      - ReceiverList{aec4f77 588 system/1000/u0 local:7a43d76}
+      - ReceiverList{afc2007 588 system/1000/u0 local:a65b646}
+      - ReceiverList{b04318f 588 system/1000/u0 local:f478ee}
+      - ReceiverList{b070642 588 system/1000/u-1 local:aadb48d}
+      - ReceiverList{b078610 588 system/1000/u0 local:103ad3}
+      - ReceiverList{b1aa355 588 system/1000/u0 local:561e0c}
+      - ReceiverList{b1bd990 588 system/1000/u-1 local:83bac53}
+      - ReceiverList{b32f02a 588 system/1000/u0 local:460f515}
+      - ReceiverList{b3ccf02 588 system/1000/u-1 local:1ee284d}
+      - ReceiverList{b473d01 588 system/1000/u-1 local:84ba2e8}
+      - ReceiverList{b47d8a7 588 system/1000/u0 local:6606d66}
+      - ReceiverList{b5d869c 588 system/1000/u0 local:1aaf60f}
+      - ReceiverList{b67fca5 588 system/1000/u-1 local:aa6ca9c}
+      - ReceiverList{b6aefc4 588 system/1000/u0 local:4652ad7}
+      - ReceiverList{b6c5545 588 system/1000/u-1 local:558a1bc}
+      - ReceiverList{b70a9a7 588 system/1000/u0 local:755e266}
+      - ReceiverList{b73af0c 588 system/1000/u0 local:a77ba3f}
+      - ReceiverList{b7a8bc8 588 system/1000/u0 local:5a9646b}
+      - ReceiverList{b8afcb2 588 system/1000/u0 local:8e6bebd}
+      - ReceiverList{b956914 588 system/1000/u-1 local:d537767}
+      - ReceiverList{b9c7bc1 588 system/1000/u-1 local:347a4a8}
+      - ReceiverList{baa8d5d 588 system/1000/u-1 local:4bacb34}
+      - ReceiverList{bc2e5e5 588 system/1000/u0 local:1e290dc}
+      - ReceiverList{bc53184 588 system/1000/u-1 local:61c5b97}
+      - ReceiverList{bc828ad 588 system/1000/u-1 local:acb81c4}
+      - ReceiverList{be00766 588 system/1000/u0 local:f5b33c1}
+      - ReceiverList{bea0a1c 588 system/1000/u0 local:d51578f}
+      - ReceiverList{bf2dc86 588 system/1000/u-1 local:48da961}
+      - ReceiverList{c006efa 588 system/1000/u0 local:d2ced25}
+      - ReceiverList{c084f19 588 system/1000/u0 local:36bce60}
+      - ReceiverList{c1bd852 588 system/1000/u0 local:24944dd}
+      - ReceiverList{c2879a5 588 system/1000/u-1 local:e571b9c}
+      - ReceiverList{c32eb7b 588 system/1000/u-1 local:9b770a}
+      - ReceiverList{c331bce 588 system/1000/u-1 local:305b8c9}
+      - ReceiverList{c42441e 588 system/1000/u-1 local:4d21059}
+      - ReceiverList{c60f42d 588 system/1000/u0 local:9624b44}
+      - ReceiverList{c8e7b26 588 system/1000/u0 local:e301e81}
+      - ReceiverList{c9672bc 588 system/1000/u0 local:1017eaf}
+      - ReceiverList{c9c2451 588 system/1000/u-1 local:7f15578}
+      - ReceiverList{caa2c02 588 system/1000/u0 local:b72d94d}
+      - ReceiverList{caf1358 588 system/1000/u-1 local:ee4103b}
+      - ReceiverList{cc6c48b 588 system/1000/u-1 local:fc1ca5a}
+      - ReceiverList{ccd6409 588 system/1000/u0 local:cd56110}
+      - ReceiverList{ccedf6f 588 system/1000/u0 local:a67b24e}
+      - ReceiverList{ce82b76 588 system/1000/u0 local:3c1e11}
+      - ReceiverList{cfbdc17 588 system/1000/u-1 local:d7d9896}
+      - ReceiverList{d014a07 588 system/1000/u0 local:dfd4846}
+      - ReceiverList{d1c926d 588 system/1000/u-1 local:9ec7a84}
+      - ReceiverList{d231c26 588 system/1000/u-1 local:19ea381}
+      - ReceiverList{d2b835a 588 system/1000/u0 local:8401705}
+      - ReceiverList{d3ab357 588 system/1000/u0 local:32044d6}
+      - ReceiverList{d55a5c3 588 system/1000/u-1 local:2570d72}
+      - ReceiverList{d5ab67d 588 system/1000/u0 local:d1b64d4}
+      - ReceiverList{d61c431 588 system/1000/u0 local:88c08d8}
+      - ReceiverList{d66b334 588 system/1000/u-1 local:d8c555d}
+      - ReceiverList{d6a830f 588 system/1000/u0 local:5a3206e}
+      - ReceiverList{d740c3b 588 system/1000/u0 local:31da2ca}
+      - ReceiverList{d7b421b 588 system/1000/u-1 local:34a842a}
+      - ReceiverList{d7bca50 588 system/1000/u-1 local:4d5e813}
+      - ReceiverList{d7dce68 588 system/1000/u0 local:4bb8d8b}
+      - ReceiverList{d881099 588 system/1000/u0 local:6f3a5e0}
+      - ReceiverList{d93f43b 588 system/1000/u0 local:1ac2aca}
+      - ReceiverList{d9ba4af 588 system/1000/u-1 local:f83448e}
+      - ReceiverList{d9e2ef9 588 system/1000/u0 local:efc1c0}
+      - ReceiverList{da3e4b8 588 system/1000/u-1 local:a0dcb1b}
+      - ReceiverList{db2c065 588 system/1000/u-1 local:997455c}
+      - ReceiverList{dd56ed7 588 system/1000/u0 local:9cabe56}
+      - ReceiverList{dded3a4 588 system/1000/u0 local:b2cb237}
+      - ReceiverList{dee67b9 588 system/1000/u0 local:76e6580}
+      - ReceiverList{e00c7ba 588 system/1000/u-1 local:b8830e5}
+      - ReceiverList{e0d7ebb 588 system/1000/u0 local:a434f4a}
+      - ReceiverList{e1fb42f 588 system/1000/u0 local:157e20e}
+      - ReceiverList{e236611 588 system/1000/u-1 local:f698638}
+      - ReceiverList{e26e1d9 588 system/1000/u0 local:6f1f420}
+      - ReceiverList{e2ba9c6 588 system/1000/u0 local:ca063a1}
+      - ReceiverList{e2f6b30 588 system/1000/u0 local:2420073}
+      - ReceiverList{e318f86 588 system/1000/u0 local:9b4861}
+      - ReceiverList{e37e741 588 system/1000/u0 local:5c78e28}
+      - ReceiverList{e3e480a 588 system/1000/u0 local:2654075}
+      - ReceiverList{e401d55 588 system/1000/u0 local:f1d400c}
+      - ReceiverList{e652d4c 588 system/1000/u0 local:ee3497f}
+      - ReceiverList{e6ca0ab 588 system/1000/u0 local:a6302fa}
+      - ReceiverList{e8da765 588 system/1000/u0 local:101685c}
+      - ReceiverList{e998366 588 system/1000/u0 local:35d1fc1}
+      - ReceiverList{eb4454c 588 system/1000/u0 local:11fc17f}
+      - ReceiverList{eb9ff1c 588 system/1000/u0 local:c44008f}
+      - ReceiverList{eba02ec 588 system/1000/u0 local:115719f}
+      - ReceiverList{ebf94c0 588 system/1000/u0 local:a599643}
+      - ReceiverList{ec412c9 588 system/1000/u-1 local:e5292d0}
+      - ReceiverList{ed9d315 588 system/1000/u-1 local:d5934cc}
+      - ReceiverList{eec2525 588 system/1000/u0 local:378451c}
+      - ReceiverList{ef14e15 588 system/1000/u-1 local:785bbcc}
+      - ReceiverList{f2fc8c2 588 system/1000/u0 local:7cdf10d}
+      - ReceiverList{f317533 588 system/1000/u0 local:d6bb4a2}
+      - ReceiverList{f43b559 588 system/1000/u-1 local:4f7e5a0}
+      - ReceiverList{f47f7b4 588 system/1000/u-1 local:d529c87}
+      - ReceiverList{f5eeea1 588 system/1000/u0 local:2529708}
+      - ReceiverList{f64f64b 588 system/1000/u0 local:396ab1a}
+      - ReceiverList{f801374 588 system/1000/u0 local:2aecf47}
+      - ReceiverList{f8c46f3 588 system/1000/u0 local:38bb562}
+      - ReceiverList{f9e05f5 588 system/1000/u0 local:954e72c}
+      - ReceiverList{fa1ae1a 588 system/1000/u-1 local:edd34c5}
+      - ReceiverList{fa27aca 588 system/1000/u-1 local:6438635}
+      - ReceiverList{fa6d833 588 system/1000/u-1 local:89cc3a2}
+      - ReceiverList{fbe073b 588 system/1000/u-1 local:6b6a9ca}
+      - ReceiverList{fc00ecd 588 system/1000/u-1 local:8f8ac64}
+      - ReceiverList{fc61db9 588 system/1000/u0 local:b9b3380}
+      - ReceiverList{fc664be 588 system/1000/u0 local:585cf79}
+      - ReceiverList{fd1700a 588 system/1000/u0 local:f2c0875}
+      - ReceiverList{fd3d019 588 system/1000/u0 local:b20b360}
+      - ReceiverList{fd9649e 588 system/1000/u-1 local:6c762d9}
+      - ReceiverList{fdc86b4 588 system/1000/u0 local:e340787}
+      - ReceiverList{fe91030 588 system/1000/u0 local:7f71973}
+      - ReceiverList{ff9d2a2 588 system/1000/u-1 local:174766d}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.1 s.7 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} as.1 ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.1 s.7 fontWeightAdjustment=0}
+  *APP* UID 10207 ProcessRecord{ecc4cf7 1878:com.google.android.permissioncontroller/u0a207}
+    user #0 uid=10207 gids={50207, 20207, 9997}
+    mRequiredAbi=x86_64 instructionSet=null
+    class=com.android.permissioncontroller.PermissionControllerApplication
+    dir=/apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk publicDir=/apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk data=/data/user_de/0/com.google.android.permissioncontroller
+    packageList={com.google.android.permissioncontroller}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@34779d9
+    pid=1878
+    lastActivityTime=-58s700ms    startUpTime=-2m45s540ms    startElapsedTime=-2m45s540ms
+    startSeq=28
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-2m47s186ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s260ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-2m31s916ms lastLowMemory=-2m31s916ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x220
+    adjSeq=195 lruSeq=194
+    oom adj: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-58s657ms
+    curCapability=------- setCapability=-------
+
+    cached=true empty=true
+    whenUnimportant=-58s699ms
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{3652f9e u0 com.google.android.permissioncontroller/androidx.startup.InitializationProvider}
+      - com.android.permissioncontroller.safetycenter.service.SafetyCenterSearchIndexablesProvider
+        -> ContentProviderRecord{8cb9a7f u0 com.google.android.permissioncontroller/com.android.permissioncontroller.safetycenter.service.SafetyCenterSearchIndexablesProvider}
+      - com.android.car.ui.core.SearchResultsProvider
+        -> ContentProviderRecord{4fdaa4c u0 com.google.android.permissioncontroller/com.android.car.ui.core.SearchResultsProvider}
+      - com.android.car.ui.core.CarUiInstaller
+        -> ContentProviderRecord{cacda95 u0 com.google.android.permissioncontroller/com.android.car.ui.core.CarUiInstaller}
+      - com.android.permissioncontroller.role.service.RoleSearchIndexablesProvider
+        -> ContentProviderRecord{470a7aa u0 com.google.android.permissioncontroller/com.android.permissioncontroller.role.service.RoleSearchIndexablesProvider}
+      - com.android.permissioncontroller.permission.service.PermissionSearchIndexablesProvider
+        -> ContentProviderRecord{e895f9b u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionSearchIndexablesProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->1878:com.google.android.permissioncontroller/u0a207 s1/1 u0/0 +2m14s248ms
+    lastCompactTime=609899 lastCompactProfile=FULL
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=true isFrozen=false
+    earliestFreezableTimeMs=+7s873ms
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 1002 ProcessRecord{173b750 2322:com.google.android.bluetooth/1002}
+    user #0 uid=1002 gids={3002, 3003, 3001, 3007, 1002, 3010, 3011, 3005, 1016, 1091, 1002, 9997}
+    mRequiredAbi=x86_64 instructionSet=null
+    class=com.android.bluetooth.btservice.AdapterApp
+    dir=/apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk publicDir=/apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk data=/data/user_de/0/com.google.android.bluetooth
+    packageList={com.google.android.bluetooth}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@8811f38
+    pid=2322
+    lastActivityTime=-5s671ms    startUpTime=-31s922ms    startElapsedTime=-31s922ms
+    startSeq=42
+    mountMode=DEFAULT
+    lastRssTime=-31s986ms rssProcState=20 rssStatType=0 nextRssTime=+19m3s577ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-30s620ms lastLowMemory=-30s620ms reportLowMemory=false
+    currentHostingComponentTypes=0x220 historicalHostingComponentTypes=0x220
+    reportedInteraction=true time=-29s191ms
+    adjSeq=233 lruSeq=236
+    oom adj: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=false
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-29s190ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{34ce7d6 u0 com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService c:android}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{3cd8b11 u0 com.google.android.bluetooth/androidx.startup.InitializationProvider}
+      - com.android.bluetooth.opp.BluetoothOppProvider
+        -> ContentProviderRecord{f099476 u0 com.google.android.bluetooth/com.android.bluetooth.opp.BluetoothOppProvider}
+      - com.android.bluetooth.map.MmsFileProvider
+        -> ContentProviderRecord{b945a77 u0 com.google.android.bluetooth/com.android.bluetooth.map.MmsFileProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->2322:com.google.android.bluetooth/1002 s1/1 u0/0 +17s695ms
+    mReceivers:
+      - ReceiverList{3045f85 2322 com.google.android.bluetooth/1002/u0 remote:dfd6cfc}
+      - ReceiverList{4fb562b 2322 com.google.android.bluetooth/1002/u0 remote:acd1e7a}
+      - ReceiverList{6445f94 2322 com.google.android.bluetooth/1002/u0 remote:32237e7}
+      - ReceiverList{9f65e47 2322 com.google.android.bluetooth/1002/u0 remote:6850586}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1232) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1232) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 10127 ProcessRecord{6048cda 1590:com.android.printspooler/u0a127}
+    user #0 uid=10127 gids={50127, 20127, 9997}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    dir=/system/app/PrintSpooler/PrintSpooler.apk publicDir=/system/app/PrintSpooler/PrintSpooler.apk data=/data/user/0/com.android.printspooler
+    packageList={com.android.printspooler}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@c4f6e4
+    pid=1590
+    lastActivityTime=-3m43s89ms    startUpTime=-4m29s852ms    startElapsedTime=-4m29s852ms
+    startSeq=19
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-4m30s193ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s238ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-4m17s709ms lastLowMemory=-4m17s709ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x200
+    adjSeq=174 lruSeq=94
+    oom adj: max=1001 curRaw=935 setRaw=935 cur=935 set=935
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-3m29s777ms
+    curCapability=------- setCapability=-------
+
+    cached=true empty=true
+    whenUnimportant=-3m43s86ms
+    scheduleServiceTimeoutPending=false
+    lastCompactTime=469172 lastCompactProfile=FULL
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=true isFrozen=false
+    earliestFreezableTimeMs=+7s758ms
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *PERS* UID 1073 ProcessRecord{a20b507 1024:com.android.networkstack.process/1073}
+    user #0 uid=1073 gids={3002, 3003, 3007, 3006, 3005, 3004, 1073, 9997}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    dir=/system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk publicDir=/system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk data=/data/user_de/0/com.google.android.networkstack
+    packageList={com.google.android.networkstack.tethering, com.google.android.cellbroadcastservice, com.google.android.networkstack}
+    packageDependencies={com.google.android.cellbroadcastservice}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@f6ec74d
+    pid=1024
+    lastActivityTime=-6m32s409ms    startUpTime=-7m41s818ms    startElapsedTime=-7m41s818ms
+    persistent=true removed=false
+    startSeq=3
+    mountMode=DEFAULT
+    lastRssTime=-7m41s829ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s236ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-7m40s597ms lastLowMemory=-7m40s597ms reportLowMemory=false
+    currentHostingComponentTypes=0x202 historicalHostingComponentTypes=0x202
+    reportedInteraction=true time=-7m40s641ms
+    adjSeq=174 lruSeq=17
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-7m40s640ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{59b7f46 u0 com.google.android.networkstack/com.android.server.NetworkStackService c:android}
+      - ServiceRecord{a39c2d0 u0 com.google.android.networkstack.tethering/com.android.networkstack.tethering.TetheringService c:android}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.android.cellbroadcastservice.CellBroadcastProvider
+        -> ContentProviderRecord{5728202 u0 com.google.android.cellbroadcastservice/com.android.cellbroadcastservice.CellBroadcastProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->1024:com.android.networkstack.process/1073 s1/1 u0/0 +7m38s632ms
+    mReceivers:
+      - ReceiverList{7c90a9 1024 com.android.networkstack.process/1073/u0 remote:e88dc30}
+      - ReceiverList{24552e9 1024 com.android.networkstack.process/1073/u0 remote:d4e3f70}
+      - ReceiverList{b23e1fb 1024 com.android.networkstack.process/1073/u0 remote:a74378a}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *PERS* UID 1068 ProcessRecord{25b8405 1121:com.android.se/1068}
+    user #0 uid=1068 gids={1068, 9997}
+    mRequiredAbi=x86_64 instructionSet=null
+    class=com.android.se.SEApplication
+    dir=/system/app/SecureElement/SecureElement.apk publicDir=/system/app/SecureElement/SecureElement.apk data=/data/user/0/com.android.se
+    packageList={com.android.se}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@4ea2713
+    pid=1121
+    lastActivityTime=-7m18s243ms    startUpTime=-7m24s116ms    startElapsedTime=-7m24s116ms
+    persistent=true removed=false
+    startSeq=5
+    mountMode=DEFAULT
+    lastRssTime=-7m24s182ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s215ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-7m22s330ms lastLowMemory=-7m22s330ms reportLowMemory=false
+    currentHostingComponentTypes=0x2 historicalHostingComponentTypes=0x2
+    reportedInteraction=true time=-7m22s376ms
+    adjSeq=174 lruSeq=22
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-7m22s374ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{f759914 u0 com.android.se/.SecureElementService c:com.android.se}
+    scheduleServiceTimeoutPending=false
+    mReceivers:
+      - ReceiverList{4a1f63f 1121 com.android.se/1068/u0 remote:2f0a25e}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 10142 ProcessRecord{aa33de8 2137:com.google.android.apps.wellbeing/u0a142}
+    user #0 uid=10142 gids={3003, 50142, 20142, 9997}
+    mRequiredAbi=x86_64 instructionSet=null
+    class=com.google.android.apps.wellbeing.Wellbeing_Application
+    dir=/product/priv-app/WellbeingPrebuilt/WellbeingPrebuilt.apk publicDir=/product/priv-app/WellbeingPrebuilt/WellbeingPrebuilt.apk data=/data/user/0/com.google.android.apps.wellbeing
+    packageList={com.google.android.apps.wellbeing}
+    packageDependencies={com.google.android.gms}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@b4c9d50
+    pid=2137
+    lastActivityTime=-12s267ms    startUpTime=-1m13s813ms    startElapsedTime=-1m13s813ms
+    startSeq=36
+    mountMode=DEFAULT
+    lastRssTime=-1m14s475ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s201ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=2 highest=2 1.0x
+    lastRequestedGc=-1m9s281ms lastLowMemory=-1m9s281ms reportLowMemory=false
+    currentHostingComponentTypes=0x240 historicalHostingComponentTypes=0x240
+    reportedInteraction=true time=-1m1s613ms
+    adjSeq=227 lruSeq=222
+    oom adj: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=false
+    curProcState=3 mRepProcState=3 setProcState=3 lastStateTime=-1m1s612ms
+    curCapability=----F-- setCapability=----F--
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{ed025dd u0 com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService c:android}
+    mConnections:
+      - ConnectionRecord{17bb5e2 u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentDirectBootAwareApiService:@e8edead flags=0x1081}
+      - ConnectionRecord{86882a3 u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentApiService:@f69d1d2 flags=0x1081}
+      - ConnectionRecord{9239441 u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentDirectBootAwareApiService:@191cf28 flags=0x1081}
+      - ConnectionRecord{cb086b3 u0 CR WACT CAPS com.google.android.gms/.chimera.PersistentApiService:@b1e1c22 flags=0x1081}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.google.android.apps.wellbeing.autodnd.ui.SettingsContentProvider
+        -> ContentProviderRecord{36d8b49 u0 com.google.android.apps.wellbeing/.autodnd.ui.SettingsContentProvider}
+      - com.google.android.apps.wellbeing.slices.impl.WellbeingSliceProvider
+        -> ContentProviderRecord{98abc4e u0 com.google.android.apps.wellbeing/.slices.impl.WellbeingSliceProvider}
+      - com.google.android.apps.wellbeing.searchindexables.impl.WellbeingSearchIndexablesProvider
+        -> ContentProviderRecord{7c6216f u0 com.google.android.apps.wellbeing/.searchindexables.impl.WellbeingSearchIndexablesProvider}
+      - com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider
+        -> ContentProviderRecord{56bcfce u0 com.google.android.apps.wellbeing/.api.impl.WellbeingSettingsProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->2137:com.google.android.apps.wellbeing/u0a142 s1/1 u0/0 +1m0s73ms
+      - 4f01f50/com.google.android.gms/.chimera.container.GmsModuleProvider->2137:com.google.android.apps.wellbeing/u0a142 s0/0 u1/1 DEAD +52s102ms
+      - b5d4a56/com.google.android.gms/.chimera.container.GmsModuleProvider->2137:com.google.android.apps.wellbeing/u0a142 s0/0 u1/1 DEAD +40s370ms
+      - eb83b09/com.google.android.gms/.chimera.container.GmsModuleProvider->2137:com.google.android.apps.wellbeing/u0a142 s0/0 u1/1 DEAD +29s49ms
+      - 39f8a30/com.google.android.gms/.chimera.container.GmsModuleProvider->2137:com.google.android.apps.wellbeing/u0a142 s0/0 u1/1 WAITING +5s531ms
+    mReceivers:
+      - ReceiverList{b5a4e10 2137 com.google.android.apps.wellbeing/10142/u0 remote:65122d3}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1232) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1232) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 10203 ProcessRecord{d0d6adf 1663:com.google.android.devicelockcontroller/u0a203}
+    user #0 uid=10203 gids={3003, 50203, 20203, 9997}
+    mRequiredAbi=x86_64 instructionSet=null
+    class=com.android.devicelockcontroller.DeviceLockControllerApplicationGoogle
+    dir=/apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.043/DeviceLockControllerGoogle.apk publicDir=/apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.043/DeviceLockControllerGoogle.apk data=/data/user/0/com.google.android.devicelockcontroller
+    packageList={com.google.android.devicelockcontroller}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@8663e7c
+    pid=1663
+    lastActivityTime=-2m54s771ms    startUpTime=-3m54s94ms    startElapsedTime=-3m54s94ms
+    startSeq=22
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-3m54s613ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s189ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-3m41s49ms lastLowMemory=-3m41s49ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x220
+    adjSeq=174 lruSeq=122
+    oom adj: max=1001 curRaw=925 setRaw=925 cur=925 set=925
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-2m54s712ms
+    curCapability=------- setCapability=-------
+
+    cached=true empty=true
+    whenUnimportant=-2m54s760ms
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.google.firebase.provider.FirebaseInitProvider
+        -> ContentProviderRecord{a7a9305 u0 com.google.android.devicelockcontroller/com.google.firebase.provider.FirebaseInitProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->1663:com.google.android.devicelockcontroller/u0a203 s1/1 u0/0 +3m12s825ms
+    mReceivers:
+      - ReceiverList{388251f 1663 com.google.android.devicelockcontroller/10203/u0 remote:a8c0be}
+    lastCompactTime=527387 lastCompactProfile=FULL
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=true isFrozen=false
+    earliestFreezableTimeMs=+7s798ms
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 1000 ProcessRecord{4346d9b 1707:com.android.keychain/1000}
+    user #0 uid=1000 gids={1065, 3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    dir=/system/app/KeyChain/KeyChain.apk publicDir=/system/app/KeyChain/KeyChain.apk data=/data/user/0/com.android.keychain
+    packageList={com.android.keychain}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@9da4f5a
+    pid=1707
+    lastActivityTime=-1m10s517ms    startUpTime=-3m40s309ms    startElapsedTime=-3m40s309ms
+    startSeq=23
+    mountMode=INSTALLER
+    lastCpuTime=0
+    lastRssTime=-3m40s832ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s181ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-3m31s73ms lastLowMemory=-3m31s73ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x280
+    adjSeq=228 lruSeq=180
+    oom adj: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-1m10s416ms
+    curCapability=------- setCapability=-------
+
+    cached=true empty=true
+    whenUnimportant=-2m51s230ms
+    scheduleServiceTimeoutPending=false
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->1707:com.android.keychain/1000 s1/1 u0/0 +1m10s972ms
+    lastCompactTime=618978 lastCompactProfile=FULL
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=-36s709ms
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 1000 ProcessRecord{e7faf3c 2023:com.android.localtransport/1000}
+    user #0 uid=1000 gids={1065, 3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    dir=/system/priv-app/LocalTransport/LocalTransport.apk publicDir=/system/priv-app/LocalTransport/LocalTransport.apk data=/data/user/0/com.android.localtransport
+    packageList={com.android.localtransport}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@fbd658b
+    pid=2023
+    lastActivityTime=-1m19s257ms    startUpTime=-1m55s768ms    startElapsedTime=-1m55s768ms
+    startSeq=33
+    mountMode=INSTALLER
+    lastCpuTime=0
+    lastRssTime=-1m55s795ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s175ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-1m49s680ms lastLowMemory=-1m49s680ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x200
+    adjSeq=228 lruSeq=163
+    oom adj: max=1001 curRaw=915 setRaw=915 cur=915 set=915
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-1m19s181ms
+    curCapability=------- setCapability=-------
+
+    cached=true empty=true
+    whenUnimportant=-1m19s256ms
+    scheduleServiceTimeoutPending=false
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->2023:com.android.localtransport/1000 s1/1 u0/0 +1m33s225ms
+    lastCompactTime=621221 lastCompactProfile=FULL
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=-36s546ms
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 10178 ProcessRecord{4448793 1520:com.google.android.apps.nexuslauncher/u0a178}
+    user #0 uid=10178 gids={50178, 20178, 9997}
+    mRequiredAbi=x86_64 instructionSet=null
+    class=com.android.launcher3.LauncherApplication
+    dir=/system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk publicDir=/system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk data=/data/user/0/com.google.android.apps.nexuslauncher
+    packageList={com.google.android.apps.nexuslauncher}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@d16c668
+    pid=1520
+    lastActivityTime=-1m22s638ms    startUpTime=-5m18s906ms    startElapsedTime=-5m18s906ms
+    startSeq=16
+    mountMode=DEFAULT
+    lastRssTime=-5m19s678ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s135ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=1 highest=1 1.0x
+    lastRequestedGc=-4m31s80ms lastLowMemory=-4m31s80ms reportLowMemory=false
+    currentHostingComponentTypes=0x200 historicalHostingComponentTypes=0x200
+    reportedInteraction=true time=-4m9s733ms
+    adjSeq=225 lruSeq=111
+    oom adj: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+    mCurSchedGroup=3 setSchedGroup=3 systemNoUi=false
+    curProcState=2 mRepProcState=2 setProcState=2 lastStateTime=-3m10s748ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    hasShownUi=true pendingUiClean=true
+    cached=false empty=false
+    foregroundActivities=true (rep=true)
+     mCrashing=false null mNotResponding=true [com.android.server.am.AppNotRespondingDialog@f965a81] bad=false
+    allowlistManager=true
+    Services:
+      - ServiceRecord{3b1f92e u0 com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService c:com.android.systemui}
+      - ServiceRecord{95277ce u0 com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener c:android}
+    mConnections:
+      - ConnectionRecord{1c7e5ad u0 com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService:@3425752 flags=0x0}
+      - ConnectionRecord{5465a23 u0 DEAD com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService:@3425752 flags=0x0}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.android.launcher3.LauncherProvider
+        -> ContentProviderRecord{35e0726 u0 com.google.android.apps.nexuslauncher/com.android.launcher3.LauncherProvider}
+      - com.android.quickstep.LauncherSearchIndexablesProvider
+        -> ContentProviderRecord{29acf67 u0 com.google.android.apps.nexuslauncher/com.android.quickstep.LauncherSearchIndexablesProvider}
+      - androidx.core.content.FileProvider
+        -> ContentProviderRecord{7c5e114 u0 com.google.android.apps.nexuslauncher/androidx.core.content.FileProvider}
+      - com.android.launcher3.graphics.GridCustomizationsProvider
+        -> ContentProviderRecord{34d1dbd u0 com.google.android.apps.nexuslauncher/com.android.launcher3.graphics.GridCustomizationsProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->1520:com.google.android.apps.nexuslauncher/u0a178 s1/1 u0/0 +4m7s285ms
+      - 5bfe07c/com.google.android.apps.wallpaper/.provider.RecentWallpapersProvider->1520:com.google.android.apps.nexuslauncher/u0a178 s0/0 u1/1 DEAD +2m27s486ms
+      - f2afaa0/com.google.android.apps.wellbeing/.api.impl.WellbeingSettingsProvider->1520:com.google.android.apps.nexuslauncher/u0a178 s0/0 u1/1 DEAD +2m14s476ms
+      - b1d79ce/com.google.android.apps.wellbeing/.api.impl.WellbeingSettingsProvider->1520:com.google.android.apps.nexuslauncher/u0a178 s0/0 u1/1 DEAD +1m50s647ms
+      - 56bcfce/com.google.android.apps.wellbeing/.api.impl.WellbeingSettingsProvider->1520:com.google.android.apps.nexuslauncher/u0a178 s0/0 u1/1 +1m13s683ms
+    mReceivers:
+      - ReceiverList{4b689 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:8e46d90}
+      - ReceiverList{d49344 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:7a92c57}
+      - ReceiverList{d7814d 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:bd458e4}
+      - ReceiverList{14ad2bc 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:4b5eaf}
+      - ReceiverList{1b3aa2d 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:6161944}
+      - ReceiverList{3b18847 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:6ea9786}
+      - ReceiverList{42076f9 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:26e29c0}
+      - ReceiverList{5427a76 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:9624911}
+      - ReceiverList{60d416d 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:8868584}
+      - ReceiverList{67dacc3 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:c8ed072}
+      - ReceiverList{6cad37b 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:881ff0a}
+      - ReceiverList{80b53f9 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:bf65ac0}
+      - ReceiverList{8eb4ef0 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:e341b33}
+      - ReceiverList{9144324 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:81c2fb7}
+      - ReceiverList{9718820 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:d57bb23}
+      - ReceiverList{a91a835 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:1a4aa6c}
+      - ReceiverList{cae9a7c 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:c66d6f}
+      - ReceiverList{d009dd4 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:4cb8727}
+      - ReceiverList{f31baa1 1520 com.google.android.apps.nexuslauncher/10178/u0 remote:dc11308}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+    Activities:
+      - ActivityRecord{3719c53 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t8}
+    Recent Tasks:
+      - Task{330990 #8 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 fontWeightAdjustment=0}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     mActivityStateFlags=W|V|R|VT|taskLayer=1
+  *PERS* UID 1000 ProcessRecord{dc42305 1562:com.android.emulator.multidisplay/1000}
+    user #0 uid=1000 gids={1065, 3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    dir=/system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk publicDir=/system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk data=/data/user/0/com.android.emulator.multidisplay
+    packageList={com.android.emulator.multidisplay}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@4136fb2
+    pid=1562
+    lastActivityTime=-3m48s545ms    startUpTime=-5m6s974ms    startElapsedTime=-5m6s974ms
+    persistent=true removed=false
+    startSeq=18
+    mountMode=INSTALLER
+    lastRssTime=-5m7s294ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s117ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-4m21s779ms lastLowMemory=-4m21s779ms reportLowMemory=false
+    currentHostingComponentTypes=0x2 historicalHostingComponentTypes=0x2
+    reportedInteraction=true time=-4m21s996ms
+    adjSeq=174 lruSeq=78
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-4m21s995ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    Services:
+      - ServiceRecord{4bfc2c1 u0 com.android.emulator.multidisplay/.MultiDisplayService c:com.android.emulator.multidisplay}
+    scheduleServiceTimeoutPending=false
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 1000 ProcessRecord{24d577e 1145:com.android.settings/1000}
+    user #0 uid=1000 gids={1065, 3002, 3003, 3001, 3007, 1007, 1000, 9997, 1079, 1077}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    class=com.google.android.settings.generalaccess.SettingsGoogleGeneralAccessApplication
+    dir=/system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk publicDir=/system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk data=/data/user_de/0/com.android.settings
+    packageList={com.android.settings}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@dfafb03
+    pid=1145
+    lastActivityTime=-2m59s210ms    startUpTime=-7m22s392ms    startElapsedTime=-7m22s392ms
+    startSeq=7
+    mountMode=INSTALLER
+    lastCpuTime=0
+    lastRssTime=-7m22s392ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s115ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-7m21s479ms lastLowMemory=-7m21s479ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x10
+    adjSeq=228 lruSeq=116
+    oom adj: max=1001 curRaw=925 setRaw=925 cur=925 set=925
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-3m5s872ms
+    curCapability=------- setCapability=-------
+
+    hasShownUi=true pendingUiClean=true
+    cached=true empty=true
+    whenUnimportant=-3m5s872ms
+    lastTopTime=-3m5s872ms
+    lastInvisibleTime=2026-07-27 17:22:57.076 (-3m5s794ms)
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.android.settingslib.spa.search.SpaSearchProvider
+        -> ContentProviderRecord{3a9fa80 u0 com.android.settings/com.android.settingslib.spa.search.SpaSearchProvider}
+      - com.android.settings.biometrics.BiometricSettingsProvider
+        -> ContentProviderRecord{8b2d8b9 u0 com.android.settings/.biometrics.BiometricSettingsProvider}
+      - com.google.android.settings.vpn2.AdvancedVpnContentProvider
+        -> ContentProviderRecord{a44d4fe u0 com.android.settings/com.google.android.settings.vpn2.AdvancedVpnContentProvider}
+      - com.google.android.settings.fuelgauge.CommandContentProvider
+        -> ContentProviderRecord{2a8445f u0 com.android.settings/com.google.android.settings.fuelgauge.CommandContentProvider}
+      - com.android.settings.fuelgauge.batteryusage.bugreport.BugReportContentProvider
+        -> ContentProviderRecord{6f43eac u0 com.android.settings/.fuelgauge.batteryusage.bugreport.BugReportContentProvider}
+      - com.google.android.settings.accessibility.AdaptiveVibrationContentProvider
+        -> ContentProviderRecord{61f4775 u0 com.android.settings/com.google.android.settings.accessibility.AdaptiveVibrationContentProvider}
+      - com.google.android.settings.bugreport.DumpDataContentProvider
+        -> ContentProviderRecord{c95430a u0 com.android.settings/com.google.android.settings.bugreport.DumpDataContentProvider}
+      - com.google.android.settings.external.ExternalSettingsProvider
+        -> ContentProviderRecord{9b6c77b u0 com.android.settings/com.google.android.settings.external.ExternalSettingsProvider}
+      - com.android.settings.search.SettingsSearchIndexablesProvider
+        -> ContentProviderRecord{7bc9998 u0 com.android.settings/.search.SettingsSearchIndexablesProvider}
+      - androidx.core.content.FileProvider
+        -> ContentProviderRecord{5a9e5f1 u0 com.android.settings/androidx.core.content.FileProvider}
+      - com.android.settings.homepage.contextualcards.CardContentProvider
+        -> ContentProviderRecord{6cc85d6 u0 com.android.settings/.homepage.contextualcards.CardContentProvider}
+      - com.google.android.settings.fuelgauge.BatteryUsageContentProvider
+        -> ContentProviderRecord{f606057 u0 com.android.settings/com.google.android.settings.fuelgauge.BatteryUsageContentProvider}
+      - com.android.settings.homepage.contextualcards.SettingsContextualCardProvider
+        -> ContentProviderRecord{3adb744 u0 com.android.settings/.homepage.contextualcards.SettingsContextualCardProvider}
+      - com.android.settings.emergency.EmergencyActionContentProvider
+        -> ContentProviderRecord{165f02d u0 com.android.settings/.emergency.EmergencyActionContentProvider}
+      - com.google.android.settings.fuelgauge.EnterpriseContentProvider
+        -> ContentProviderRecord{7632962 u0 com.android.settings/com.google.android.settings.fuelgauge.EnterpriseContentProvider}
+      - com.android.settings.slices.SettingsSliceProvider
+        -> ContentProviderRecord{fa0aaf3 u0 com.android.settings/.slices.SettingsSliceProvider}
+      - com.android.settings.dashboard.suggestions.SuggestionStateProvider
+        -> ContentProviderRecord{67103b0 u0 com.android.settings/.dashboard.suggestions.SuggestionStateProvider}
+      - com.google.android.settings.fuelgauge.AdaptiveChargingContentProvider
+        -> ContentProviderRecord{75e6229 u0 com.android.settings/com.google.android.settings.fuelgauge.AdaptiveChargingContentProvider}
+      - com.android.settings.fuelgauge.batteryusage.BatteryUsageContentProvider
+        -> ContentProviderRecord{9ce79ae u0 com.android.settings/.fuelgauge.batteryusage.BatteryUsageContentProvider}
+      - com.android.settings.deviceinfo.legal.ModuleLicenseProvider
+        -> ContentProviderRecord{91034f u0 com.android.settings/.deviceinfo.legal.ModuleLicenseProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->1145:com.android.settings/1000 s1/1 u0/0 +7m20s715ms
+    lastCompactTime=495550 lastCompactProfile=FULL
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=-36s606ms
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *PERS* UID 1001 ProcessRecord{993de0 2413:com.android.phone/1001}
+    user #0 uid=1001 gids={1065, 3003, 3007, 3006, 1001, 9997}
+    mRequiredAbi=x86_64 instructionSet=null
+    class=com.android.phone.PhoneApp
+    dir=/system/priv-app/TeleService/TeleService.apk publicDir=/system/priv-app/TeleService/TeleService.apk data=/data/user_de/0/com.android.phone
+    packageList={com.android.providers.telephony, com.android.stk, com.android.phone}
+    packageDependencies={com.android.providers.telephony, com.android.stk}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@adaaadc
+    pid=2413
+    lastActivityTime=-8s838ms    startUpTime=-10s83ms    startElapsedTime=-10s83ms
+    persistent=true removed=false
+    startSeq=45
+    mountMode=DEFAULT
+    lastRssTime=-7m24s202ms rssProcState=20 rssStatType=0 nextRssTime=+19m3s417ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-8s611ms lastLowMemory=-8s611ms reportLowMemory=false
+    currentHostingComponentTypes=0x0 historicalHostingComponentTypes=0x0
+    reportedInteraction=true time=-7m21s167ms
+    adjSeq=229 lruSeq=25
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-8s837ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - com.android.ims.rcs.uce.eab.EabProvider
+        -> ContentProviderRecord{151f7e5 u0 com.android.phone/com.android.ims.rcs.uce.eab.EabProvider}
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{98c82ba u0 com.android.phone/androidx.startup.InitializationProvider}
+      - com.android.providers.telephony.CarrierIdProvider
+        -> ContentProviderRecord{684856b u0 com.android.providers.telephony/.CarrierIdProvider}
+      - com.android.providers.telephony.SmsProvider
+        -> ContentProviderRecord{2d598c8 u0 com.android.providers.telephony/.SmsProvider}
+      - com.android.providers.telephony.CarrierProvider
+        -> ContentProviderRecord{c2f2d61 u0 com.android.providers.telephony/.CarrierProvider}
+      - com.android.phone.SimPhonebookProvider
+        -> ContentProviderRecord{9f01086 u0 com.android.phone/.SimPhonebookProvider}
+      - com.android.phone.IccProvider
+        -> ContentProviderRecord{de40d47 u0 com.android.phone/.IccProvider}
+      - com.android.phone.ServiceStateProvider
+        -> ContentProviderRecord{20f7974 u0 com.android.phone/.ServiceStateProvider}
+      - com.android.providers.telephony.MmsSmsProvider
+        -> ContentProviderRecord{b503e9d u0 com.android.providers.telephony/.MmsSmsProvider}
+      - com.android.providers.telephony.HbpcdLookupProvider
+        -> ContentProviderRecord{eacaf12 u0 com.android.providers.telephony/.HbpcdLookupProvider}
+      - com.android.providers.telephony.MmsProvider
+        -> ContentProviderRecord{6ca36e3 u0 com.android.providers.telephony/.MmsProvider}
+      - com.android.providers.telephony.TelephonyProvider
+        -> ContentProviderRecord{764b8e0 u0 com.android.providers.telephony/.TelephonyProvider}
+      - com.android.providers.telephony.SatelliteProvider
+        -> ContentProviderRecord{3772799 u0 com.android.providers.telephony/.SatelliteProvider}
+      - com.android.providers.telephony.SmsChangesProvider
+        -> ContentProviderRecord{122aa5e u0 com.android.providers.telephony/.SmsChangesProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->2413:com.android.phone/1001 s1/1 u0/0 +5s959ms
+    mReceivers:
+      - ReceiverList{d321a71 2413 com.android.phone/1001/u0 remote:92ad018}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *PERS* UID 10181 ProcessRecord{50f01b3 927:com.android.systemui/u0a181}
+    user #0 uid=10181 gids={1065, 3002, 3001, 3006, 50181, 20181, 9997, 1077}
+    mRequiredAbi=x86_64 instructionSet=x86_64
+    class=com.android.systemui.SystemUIApplication
+    dir=/system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk publicDir=/system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk data=/data/user_de/0/com.android.systemui
+    packageList={com.android.systemui}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@e5f5e3f
+    pid=927
+    lastActivityTime=-2s834ms    startUpTime=-7m55s936ms    startElapsedTime=-7m55s936ms
+    persistent=true removed=false
+    startSeq=1
+    mountMode=DEFAULT
+    lastRssTime=-7m55s951ms rssProcState=20 rssStatType=0 nextRssTime=+11m8s74ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=0 highest=0 1.0x
+    lastRequestedGc=-7m54s580ms lastLowMemory=-7m54s580ms reportLowMemory=false
+    currentHostingComponentTypes=0x202 historicalHostingComponentTypes=0x202
+    reportedInteraction=true time=-7m54s656ms
+    adjSeq=222 lruSeq=9
+    oom adj: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=true
+    curProcState=0 mRepProcState=0 setProcState=0 lastStateTime=-7m54s655ms
+    curCapability=LCMNFUA setCapability=LCMNFUA
+
+    cached=false empty=false
+     mCrashing=false null mNotResponding=true [com.android.server.am.AppNotRespondingDialog@10c830c] bad=false
+    Services:
+      - ServiceRecord{170a067 u0 com.android.systemui/com.google.android.systemui.power.batteryevent.domain.BatteryEventService c:com.android.systemui}
+      - ServiceRecord{64da322 u0 com.android.systemui/.wallpapers.ImageWallpaper c:android}
+      - ServiceRecord{77436a6 u0 com.android.systemui/.dump.SystemUIAuxiliaryDumpService c:com.android.systemui}
+      - ServiceRecord{8fc23e2 u0 com.android.systemui/.keyguard.KeyguardService c:android}
+      - ServiceRecord{ce36d8a u0 com.android.systemui/.SystemUIService c:android}
+    Executing Services (fg=true)
+      - ServiceRecord{170a067 u0 com.android.systemui/com.google.android.systemui.power.batteryevent.domain.BatteryEventService c:com.android.systemui}
+      - ServiceRecord{77436a6 u0 com.android.systemui/.dump.SystemUIAuxiliaryDumpService c:com.android.systemui}
+    mConnections:
+      - ConnectionRecord{7aa2fa9 u0 CR FGSA com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService:@b7d9730 flags=0x2000001}
+      - ConnectionRecord{d947c26 u0 CR com.android.systemui/com.google.android.systemui.power.batteryevent.domain.BatteryEventService:@1798381 flags=0x1}
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{989a455 u0 com.android.systemui/androidx.startup.InitializationProvider}
+      - androidx.core.content.FileProvider
+        -> ContentProviderRecord{e6b0e6a u0 com.android.systemui/androidx.core.content.FileProvider}
+      - com.android.systemui.people.PeopleProvider
+        -> ContentProviderRecord{1f59f5b u0 com.android.systemui/.people.PeopleProvider}
+      - com.android.systemui.keyguard.KeyguardSliceProvider
+        -> ContentProviderRecord{784c3f8 u0 com.android.systemui/.keyguard.KeyguardSliceProvider}
+      - com.android.systemui.keyguard.CustomizationProvider
+        -> ContentProviderRecord{10d30d1 u0 com.android.systemui/.keyguard.CustomizationProvider}
+    Connected Providers:
+      - 388c497/com.android.providers.settings/.SettingsProvider->927:com.android.systemui/u0a181 s1/1 u0/0 +7m51s987ms
+      - 324af47/com.android.providers.contacts/.ContactsProvider2->927:com.android.systemui/u0a181 s0/0 u1/1 DEAD +30s97ms
+    mReceivers:
+      - ReceiverList{19a31b 927 com.android.systemui/10181/u-1 remote:7d1c92a}
+      - ReceiverList{200df0 927 com.android.systemui/10181/u0 remote:8587633}
+      - ReceiverList{256626 927 com.android.systemui/10181/u0 remote:573d581}
+      - ReceiverList{57ccba 927 com.android.systemui/10181/u0 remote:67429e5}
+      - ReceiverList{8152ff 927 com.android.systemui/10181/u-1 remote:2f47a1e}
+      - ReceiverList{be3e95 927 com.android.systemui/10181/u0 remote:aa61e4c}
+      - ReceiverList{dca387 927 com.android.systemui/10181/u-1 remote:c3017c6}
+      - ReceiverList{def444 927 com.android.systemui/10181/u-1 remote:bcc7157}
+      - ReceiverList{edf353 927 com.android.systemui/10181/u0 remote:9b0d742}
+      - ReceiverList{12027dd 927 com.android.systemui/10181/u-1 remote:7743fb4}
+      - ReceiverList{1330a63 927 com.android.systemui/10181/u0 remote:baea092}
+      - ReceiverList{1548481 927 com.android.systemui/10181/u-1 remote:7ab5868}
+      - ReceiverList{171aec1 927 com.android.systemui/10181/u0 remote:135c3a8}
+      - ReceiverList{18c5994 927 com.android.systemui/10181/u-1 remote:305d9e7}
+      - ReceiverList{1b5bee6 927 com.android.systemui/10181/u-1 remote:79f1941}
+      - ReceiverList{1ea1a2a 927 com.android.systemui/10181/u-1 remote:8328715}
+      - ReceiverList{1ef39ec 927 com.android.systemui/10181/u-1 remote:d91249f}
+      - ReceiverList{211cae3 927 com.android.systemui/10181/u0 remote:ac61312}
+      - ReceiverList{253efd6 927 com.android.systemui/10181/u0 remote:a64b7f1}
+      - ReceiverList{270f975 927 com.android.systemui/10181/u0 remote:39578ac}
+      - ReceiverList{29c01c6 927 com.android.systemui/10181/u-1 remote:5bb1ba1}
+      - ReceiverList{2db64a2 927 com.android.systemui/10181/u0 remote:779106d}
+      - ReceiverList{2fea846 927 com.android.systemui/10181/u-1 remote:dfe4c21}
+      - ReceiverList{3088a22 927 com.android.systemui/10181/u-1 remote:4355bed}
+      - ReceiverList{328e013 927 com.android.systemui/10181/u0 remote:9047f02}
+      - ReceiverList{3325ce8 927 com.android.systemui/10181/u-1 remote:e47460b}
+      - ReceiverList{3349d84 927 com.android.systemui/10181/u0 remote:935f797}
+      - ReceiverList{33a4bca 927 com.android.systemui/10181/u-1 remote:703fb35}
+      - ReceiverList{3417f91 927 com.android.systemui/10181/u-1 remote:33215b8}
+      - ReceiverList{345d161 927 com.android.systemui/10181/u0 remote:b504cc8}
+      - ReceiverList{346dad1 927 com.android.systemui/10181/u-1 remote:152d5f8}
+      - ReceiverList{35eb33d 927 com.android.systemui/10181/u-1 remote:c725c94}
+      - ReceiverList{39a1f3a 927 com.android.systemui/10181/u-1 remote:fda3665}
+      - ReceiverList{3bc34b2 927 com.android.systemui/10181/u-1 remote:ab9d6bd}
+      - ReceiverList{3c8fba3 927 com.android.systemui/10181/u-1 remote:c8c8ed2}
+      - ReceiverList{3d9aaba 927 com.android.systemui/10181/u0 remote:d7abfe5}
+      - ReceiverList{405ea52 927 com.android.systemui/10181/u-1 remote:2285edd}
+      - ReceiverList{4125b5a 927 com.android.systemui/10181/u-1 remote:19b4f05}
+      - ReceiverList{42078ea 927 com.android.systemui/10181/u0 remote:96028d5}
+      - ReceiverList{435de4d 927 com.android.systemui/10181/u0 remote:46e09e4}
+      - ReceiverList{438c61c 927 com.android.systemui/10181/u0 remote:6f5838f}
+      - ReceiverList{45e24fc 927 com.android.systemui/10181/u-1 remote:3ab91ef}
+      - ReceiverList{46aae48 927 com.android.systemui/10181/u0 remote:a9280eb}
+      - ReceiverList{4bb0837 927 com.android.systemui/10181/u0 remote:c8b6136}
+      - ReceiverList{4cee490 927 com.android.systemui/10181/u0 remote:9f80353}
+      - ReceiverList{506197d 927 com.android.systemui/10181/u-1 remote:29a73d4}
+      - ReceiverList{553ba85 927 com.android.systemui/10181/u0 remote:2d553fc}
+      - ReceiverList{587b8d4 927 com.android.systemui/10181/u0 remote:ae22e27}
+      - ReceiverList{59f0fc6 927 com.android.systemui/10181/u-1 remote:1c9a1a1}
+      - ReceiverList{5db8fc9 927 com.android.systemui/10181/u-1 remote:f55e3d0}
+      - ReceiverList{5dcc72f 927 com.android.systemui/10181/u0 remote:a61610e}
+      - ReceiverList{6071aea 927 com.android.systemui/10181/u0 remote:21412d5}
+      - ReceiverList{618e535 927 com.android.systemui/10181/u0 remote:7febb6c}
+      - ReceiverList{6427f61 927 com.android.systemui/10181/u0 remote:abaf2c8}
+      - ReceiverList{64b5f7e 927 com.android.systemui/10181/u-1 remote:eeafd39}
+      - ReceiverList{654d83f 927 com.android.systemui/10181/u0 remote:5f9cc5e}
+      - ReceiverList{6573912 927 com.android.systemui/10181/u0 remote:846b09d}
+      - ReceiverList{672faab 927 com.android.systemui/10181/u0 remote:38284fa}
+      - ReceiverList{692506a 927 com.android.systemui/10181/u-1 remote:c9cae55}
+      - ReceiverList{6c4e474 927 com.android.systemui/10181/u0 remote:5b04447}
+      - ReceiverList{6d06b83 927 com.android.systemui/10181/u-1 remote:b0e5232}
+      - ReceiverList{6d46e9c 927 com.android.systemui/10181/u0 remote:68c7e0f}
+      - ReceiverList{6e8f879 927 com.android.systemui/10181/u-1 remote:fe9c140}
+      - ReceiverList{71a4fab 927 com.android.systemui/10181/u0 remote:d8e0dfa}
+      - ReceiverList{7236c7e 927 com.android.systemui/10181/u-1 remote:d171e39}
+      - ReceiverList{725f510 927 com.android.systemui/10181/u0 remote:ef705d3}
+      - ReceiverList{72a74c7 927 com.android.systemui/10181/u-1 remote:f396606}
+      - ReceiverList{77878d6 927 com.android.systemui/10181/u0 remote:c91c4f1}
+      - ReceiverList{79aa710 927 com.android.systemui/10181/u-1 remote:e673fd3}
+      - ReceiverList{7c8cdef 927 com.android.systemui/10181/u0 remote:7724ace}
+      - ReceiverList{7ced564 927 com.android.systemui/10181/u-1 remote:c38a2f7}
+      - ReceiverList{7f533e6 927 com.android.systemui/10181/u-1 remote:c0f4241}
+      - ReceiverList{81bf412 927 com.android.systemui/10181/u-1 remote:58d779d}
+      - ReceiverList{84cda6b 927 com.android.systemui/10181/u0 remote:9d0bba}
+      - ReceiverList{8650783 927 com.android.systemui/10181/u-1 remote:1e3de32}
+      - ReceiverList{8749df8 927 com.android.systemui/10181/u-1 remote:7b4a15b}
+      - ReceiverList{8853a9a 927 com.android.systemui/10181/u0 remote:b1d2345}
+      - ReceiverList{88f8f32 927 com.android.systemui/10181/u-1 remote:cb00b3d}
+      - ReceiverList{8b6439f 927 com.android.systemui/10181/u0 remote:c5a493e}
+      - ReceiverList{8db59a4 927 com.android.systemui/10181/u0 remote:5cf9037}
+      - ReceiverList{8f63290 927 com.android.systemui/10181/u0 remote:13c953}
+      - ReceiverList{90edbac 927 com.android.systemui/10181/u-1 remote:a47355f}
+      - ReceiverList{93c6fb4 927 com.android.systemui/10181/u0 remote:cedf487}
+      - ReceiverList{93eca1a 927 com.android.systemui/10181/u0 remote:e8d40c5}
+      - ReceiverList{95e7e12 927 com.android.systemui/10181/u0 remote:37be99d}
+      - ReceiverList{966c204 927 com.android.systemui/10181/u0 remote:2ffde17}
+      - ReceiverList{96f0047 927 com.android.systemui/10181/u0 remote:fd2ef86}
+      - ReceiverList{981af49 927 com.android.systemui/10181/u0 remote:24ad150}
+      - ReceiverList{985d3e0 927 com.android.systemui/10181/u0 remote:4a2dde3}
+      - ReceiverList{989758b 927 com.android.systemui/10181/u0 remote:a0c9f5a}
+      - ReceiverList{99c58b7 927 com.android.systemui/10181/u0 remote:ad5a3b6}
+      - ReceiverList{9a7654f 927 com.android.systemui/10181/u0 remote:d9923ae}
+      - ReceiverList{9ad6737 927 com.android.systemui/10181/u-1 remote:45fdc36}
+      - ReceiverList{9aecafb 927 com.android.systemui/10181/u0 remote:c25248a}
+      - ReceiverList{9b70aab 927 com.android.systemui/10181/u0 remote:80cd4fa}
+      - ReceiverList{a2d1db0 927 com.android.systemui/10181/u0 remote:eb4ecf3}
+      - ReceiverList{a730c04 927 com.android.systemui/10181/u0 remote:ec71017}
+      - ReceiverList{a7d7643 927 com.android.systemui/10181/u0 remote:bf1cff2}
+      - ReceiverList{a87a7af 927 com.android.systemui/10181/u0 remote:a61738e}
+      - ReceiverList{a8ee372 927 com.android.systemui/10181/u-1 remote:b03087d}
+      - ReceiverList{ab96b6d 927 com.android.systemui/10181/u0 remote:5011784}
+      - ReceiverList{ab9a00c 927 com.android.systemui/10181/u-1 remote:e4acf3f}
+      - ReceiverList{aeb243c 927 com.android.systemui/10181/u-1 remote:cdc062f}
+      - ReceiverList{af5dc92 927 com.android.systemui/10181/u-1 remote:273b21d}
+      - ReceiverList{affe9bc 927 com.android.systemui/10181/u-1 remote:fda71af}
+      - ReceiverList{b2bcbf7 927 com.android.systemui/10181/u-1 remote:79dbf6}
+      - ReceiverList{b2d70f3 927 com.android.systemui/10181/u0 remote:5af4762}
+      - ReceiverList{b92351e 927 com.android.systemui/10181/u-1 remote:a972559}
+      - ReceiverList{b93cdae 927 com.android.systemui/10181/u0 remote:2548629}
+      - ReceiverList{baedad5 927 com.android.systemui/10181/u0 remote:542838c}
+      - ReceiverList{bb245c8 927 com.android.systemui/10181/u-1 remote:d63c66b}
+      - ReceiverList{bc40b94 927 com.android.systemui/10181/u0 remote:d6513e7}
+      - ReceiverList{bcf8012 927 com.android.systemui/10181/u-1 remote:8e7b39d}
+      - ReceiverList{be4b759 927 com.android.systemui/10181/u0 remote:f53afa0}
+      - ReceiverList{bfbe22d 927 com.android.systemui/10181/u0 remote:7fc3144}
+      - ReceiverList{bfc7f1f 927 com.android.systemui/10181/u0 remote:f2e42be}
+      - ReceiverList{c025ec0 927 com.android.systemui/10181/u0 remote:f214843}
+      - ReceiverList{c2dc9c4 927 com.android.systemui/10181/u-1 remote:9632cd7}
+      - ReceiverList{c5a4c78 927 com.android.systemui/10181/u0 remote:301f9db}
+      - ReceiverList{c5bed46 927 com.android.systemui/10181/u0 remote:b218521}
+      - ReceiverList{c7d0a3e 927 com.android.systemui/10181/u0 remote:d019af9}
+      - ReceiverList{cad3feb 927 com.android.systemui/10181/u-1 remote:151973a}
+      - ReceiverList{cb221b9 927 com.android.systemui/10181/u-1 remote:64c780}
+      - ReceiverList{cb617a0 927 com.android.systemui/10181/u-1 remote:a9ed8a3}
+      - ReceiverList{cff9fb1 927 com.android.systemui/10181/u0 remote:9d22258}
+      - ReceiverList{cffc163 927 com.android.systemui/10181/u0 remote:e6fd392}
+      - ReceiverList{d296925 927 com.android.systemui/10181/u0 remote:310191c}
+      - ReceiverList{d63c4be 927 com.android.systemui/10181/u-1 remote:bbcaf79}
+      - ReceiverList{d82fb5d 927 com.android.systemui/10181/u-1 remote:a183134}
+      - ReceiverList{d951bd7 927 com.android.systemui/10181/u0 remote:938ff56}
+      - ReceiverList{deee78b 927 com.android.systemui/10181/u0 remote:7b8995a}
+      - ReceiverList{df96e16 927 com.android.systemui/10181/u0 remote:9d44731}
+      - ReceiverList{e31ed06 927 com.android.systemui/10181/u-1 remote:814abe1}
+      - ReceiverList{e78324d 927 com.android.systemui/10181/u0 remote:7b52de4}
+      - ReceiverList{eaa095f 927 com.android.systemui/10181/u0 remote:3ce8dfe}
+      - ReceiverList{edab019 927 com.android.systemui/10181/u0 remote:8771360}
+      - ReceiverList{f2cd64b 927 com.android.systemui/10181/u-1 remote:8120b1a}
+      - ReceiverList{f300144 927 com.android.systemui/10181/u0 remote:db59257}
+      - ReceiverList{f82c4c0 927 com.android.systemui/10181/u0 remote:46b8643}
+      - ReceiverList{fc871aa 927 com.android.systemui/10181/u-1 remote:6bd8c95}
+      - ReceiverList{fdd7001 927 com.android.systemui/10181/u-1 remote:35ec1e8}
+      - ReceiverList{ff7a335 927 com.android.systemui/10181/u0 remote:349b16c}
+      - ReceiverList{ff87549 927 com.android.systemui/10181/u-1 remote:ce8ef50}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  *APP* UID 10122 ProcessRecord{343e83b 2433:com.android.traceur/u0a122}
+    user #0 uid=10122 gids={50122, 20122, 9997}
+    mRequiredAbi=x86_64 instructionSet=null
+    dir=/system/app/Traceur/Traceur.apk publicDir=/system/app/Traceur/Traceur.apk data=/data/user/0/com.android.traceur
+    packageList={com.android.traceur}
+    compat={320dpi}
+    thread=android.app.IApplicationThread$Stub$Proxy@a23a736
+    pid=2433
+    lastActivityTime=-6s818ms    startUpTime=-7s475ms    startElapsedTime=-7s475ms
+    startSeq=46
+    mountMode=DEFAULT
+    lastCpuTime=0
+    lastRssTime=-7s544ms rssProcState=20 rssStatType=0 nextRssTime=+19m3s368ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-6s806ms lastLowMemory=-6s806ms reportLowMemory=false
+    currentHostingComponentTypes=0x20 historicalHostingComponentTypes=0x20
+    adjSeq=232 lruSeq=231
+    oom adj: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+    mCurSchedGroup=2 setSchedGroup=2 systemNoUi=false
+    curProcState=19 mRepProcState=19 setProcState=19 lastStateTime=-6s818ms
+    curCapability=------- setCapability=-------
+
+    cached=false empty=true
+    whenUnimportant=-10m54s91ms
+    scheduleServiceTimeoutPending=false
+    Published Providers:
+      - androidx.startup.InitializationProvider
+        -> ContentProviderRecord{7e4d637 u0 com.android.traceur/androidx.startup.InitializationProvider}
+      - androidx.core.content.FileProvider
+        -> ContentProviderRecord{b3e27a4 u0 com.android.traceur/androidx.core.content.FileProvider}
+      - com.android.traceur.SearchProvider
+        -> ContentProviderRecord{663090d u0 com.android.traceur/.SearchProvider}
+    lastCompactTime=0 lastCompactProfile=null
+    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=false
+    earliestFreezableTimeMs=--
+     Configuration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1232) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+     mLastReportedConfiguration={1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1232) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+
+  OOM levels:
+    -900: SYSTEM_ADJ (   73,728K)
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+      0: FOREGROUND_APP_ADJ (   73,728K)
+     100: VISIBLE_APP_ADJ (   92,160K)
+     200: PERCEPTIBLE_APP_ADJ (  110,592K)
+     225: PERCEPTIBLE_MEDIUM_APP_ADJ (  129,024K)
+     250: PERCEPTIBLE_LOW_APP_ADJ (  129,024K)
+     300: BACKUP_APP_ADJ (  221,184K)
+     400: HEAVY_WEIGHT_APP_ADJ (  221,184K)
+     500: SERVICE_ADJ (  221,184K)
+     600: HOME_APP_ADJ (  221,184K)
+     700: PREVIOUS_APP_ADJ (  221,184K)
+     800: SERVICE_B_ADJ (  221,184K)
+     900: CACHED_APP_MIN_ADJ (  221,184K)
+     999: CACHED_APP_MAX_ADJ (  322,560K)
+
+  Process OOM control (19 total, non-act at 1, non-svc at 1):
+    PERS #18: sys    F/ /PER  LCMNFUA  t: 0 588:system/1000 (fixed)
+        oom: max=-900 curRaw=-900 setRaw=-900 cur=-900 set=-900
+        state: cur=PER  set=PER  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    PERS #17: pers   F/ /PER  LCMNFUA  t: 0 927:com.android.systemui/u0a181 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    PERS #16: pers   F/ /PER  LCMNFUA  t: 0 1024:com.android.networkstack.process/1073 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    PERS #15: pers   F/ /PER  LCMNFUA  t: 0 1121:com.android.se/1068 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    PERS #14: pers   F/ /PER  LCMNFUA  t: 0 2413:com.android.phone/1001 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    PERS #13: pers   F/ /PER  LCMNFUA  t: 0 1562:com.android.emulator.multidisplay/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800
+        state: cur=PER  set=PER  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    Proc # 5: psvc   F/ /PER  LCMNFUA  t: 0 2239:com.google.android.providers.media.module/u0a184 (service)
+        com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl<=Proc{588:system/1000}
+        oom: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700
+        state: cur=PER  set=PER  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    Proc # 2: psvc   F/ /PER  LCMNFUA  t: 0 2322:com.google.android.bluetooth/1002 (service)
+        com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService<=Proc{588:system/1000}
+        oom: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700
+        state: cur=PER  set=PER  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    Proc # 0: fg     T/A/TOP  LCMNFUA  t: 0 1520:com.google.android.apps.nexuslauncher/u0a178 (top-activity)
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=TOP  set=TOP  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    Proc # 4: fg     F/ /BTOP ----F--  t: 0 2137:com.google.android.apps.wellbeing/u0a142 (provider)
+        com.google.android.apps.wellbeing/.api.impl.WellbeingSettingsProvider<=Proc{1520:com.google.android.apps.nexuslauncher/u0a178}
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=BTOP set=BTOP lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false
+    Proc # 3: fg     F/ /CEM  -------  t: 0 2433:com.android.traceur/u0a122 (broadcast)
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=true hasAboveClient=false
+    Proc # 1: fg     F/ /CEM  -------  t: 0 2454:com.google.android.gms.persistent/u0a144 (cch-empty)
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=true hasAboveClient=false
+    Proc # 8: cch+ 5 b/ /CEM  -------  t: 0 1707:com.android.keychain/1000 (cch-empty)
+        oom: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=true empty=true hasAboveClient=false
+    Proc # 7: cch+ 5 b/ /CEM  -------  t: 0 1173:com.google.android.ext.services/u0a201 (cch-empty)
+        oom: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=true empty=true hasAboveClient=false
+    Proc # 6: cch+ 5 b/ /CEM  -------  t: 0 1878:com.google.android.permissioncontroller/u0a207 (cch-empty)
+        oom: max=1001 curRaw=905 setRaw=905 cur=905 set=905
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=true empty=true hasAboveClient=false
+    Proc # 9: cch+15 b/ /CEM  -------  t: 0 2023:com.android.localtransport/1000 (cch-empty)
+        oom: max=1001 curRaw=915 setRaw=915 cur=915 set=915
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=true empty=true hasAboveClient=false
+    Proc #11: cch+25 b/ /CEM  -------  t: 0 1145:com.android.settings/1000 (cch-empty)
+        oom: max=1001 curRaw=925 setRaw=925 cur=925 set=925
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=true empty=true hasAboveClient=false
+    Proc #10: cch+25 b/ /CEM  -------  t: 0 1663:com.google.android.devicelockcontroller/u0a203 (cch-empty)
+        oom: max=1001 curRaw=925 setRaw=925 cur=925 set=925
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=true empty=true hasAboveClient=false
+    Proc #12: cch+35 b/ /CEM  -------  t: 0 1590:com.android.printspooler/u0a127 (cch-empty)
+        oom: max=1001 curRaw=935 setRaw=935 cur=935 set=935
+        state: cur=CEM  set=CEM  lastRss=0.00 lastCachedRss=0.00
+        cached=true empty=true hasAboveClient=false
+
+  mHomeProcess: ProcessRecord{4448793 1520:com.google.android.apps.nexuslauncher/u0a178}
+  mPreviousProcess: null
+
+  UID states:
+    UID 1000: UidRecord{1fb00c2 1000 PER  allowlist change:procadj procs:0 seq(415,16)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{e7faf3c 2023:com.android.localtransport/1000}
+      proc=ProcessRecord{dc42305 1562:com.android.emulator.multidisplay/1000}
+      proc=ProcessRecord{83f0104 588:system/1000}
+      proc=ProcessRecord{4346d9b 1707:com.android.keychain/1000}
+      proc=ProcessRecord{24d577e 1145:com.android.settings/1000}
+    UID 1001: UidRecord{a269ed3 1001 PER  change:active|uncached|procstate|procadj procs:0 seq(416,416)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{993de0 2413:com.android.phone/1001}
+    UID 1002: UidRecord{1081a10 1002 PER  allowlist change:active|uncached|procstate|procadj procs:0 seq(420,402)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{173b750 2322:com.google.android.bluetooth/1002}
+    UID 1068: UidRecord{c42909 1068 PER  change:active|uncached|procstate|procadj procs:0 seq(356,10)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{25b8405 1121:com.android.se/1068}
+    UID 1073: UidRecord{dfc670e 1073 PER  change:active|uncached|procstate|procadj procs:0 seq(355,5)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{a20b507 1024:com.android.networkstack.process/1073}
+    UID u0a122: UidRecord{eb2552f u0a122 CEM  bg:+6s872ms idle change:idle|cached|procstate|procadj procs:0 seq(419,419)} caps=-------
+      curProcState=19 curCapability=-------
+      proc=ProcessRecord{343e83b 2433:com.android.traceur/u0a122}
+    UID u0a127: UidRecord{93cc73c u0a127 CEM  bg:+3m43s339ms idle change:procadj procs:0 seq(354,133)} caps=-------
+      curProcState=19 curCapability=-------
+      proc=ProcessRecord{6048cda 1590:com.android.printspooler/u0a127}
+    UID u0a142: UidRecord{7fd4cc5 u0a142 BTOP change:active|uncached|procstate procs:0 seq(414,378)} caps=----F--
+      curProcState=3 curCapability=----F--
+      proc=ProcessRecord{aa33de8 2137:com.google.android.apps.wellbeing/u0a142}
+    UID u0a144: UidRecord{99be61a u0a144 CEM  bg:+470ms idle change:idle|cached|procstate|procadj procs:0 seq(421,421)} caps=-------
+      curProcState=19 curCapability=-------
+      proc=ProcessRecord{828a6a9 2454:com.google.android.gms.persistent/u0a144}
+    UID u0a178: UidRecord{999154b u0a178 TOP  change:procstate procs:0 seq(411,289)} caps=LCMNFUA
+      curProcState=2 curCapability=LCMNFUA
+      proc=ProcessRecord{4448793 1520:com.google.android.apps.nexuslauncher/u0a178}
+    UID u0a181: UidRecord{dad1b28 u0a181 PER  allowlist change:active|uncached|procstate|procadj procs:0 seq(406,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{50f01b3 927:com.android.systemui/u0a181}
+    UID u0a184: UidRecord{9eaf041 u0a184 PER  change:procstateprocadj procs:0 seq(399,398)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+      proc=ProcessRecord{d8e720a 2239:com.google.android.providers.media.module/u0a184}
+    UID u0a201: UidRecord{18249e6 u0a201 CEM  bg:+1m8s808ms idle change:idle|procstate procs:0 seq(373,373)} caps=-------
+      curProcState=19 curCapability=-------
+      proc=ProcessRecord{f73c2f3 1173:com.google.android.ext.services/u0a201}
+    UID u0a203: UidRecord{4e1bb27 u0a203 CEM  bg:+2m44s921ms idle change:procadj procs:0 seq(345,178)} caps=-------
+      curProcState=19 curCapability=-------
+      proc=ProcessRecord{d0d6adf 1663:com.google.android.devicelockcontroller/u0a203}
+    UID u0a207: UidRecord{24cc1d4 u0a207 CEM  bg:+58s975ms change:cached|procstate|procadj procs:0 seq(380,380)} caps=-------
+      curProcState=19 curCapability=-------
+      proc=ProcessRecord{ecc4cf7 1878:com.google.android.permissioncontroller/u0a207}
+
+  UID validation:
+    UID 1000: UidRecord{bb54f7d 1000 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID 1001: UidRecord{2191e72 1001 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID 1002: UidRecord{a24e2c3 1002 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID 1068: UidRecord{49e2740 1068 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID 1073: UidRecord{2cc6679 1073 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID u0a122: UidRecord{2d6afbe u0a122 CEM  idle procs:0 seq(0,0)} caps=-------
+      curProcState=19 curCapability=-------
+    UID u0a127: UidRecord{9e8e81f u0a127 CEM  idle procs:0 seq(0,0)} caps=-------
+      curProcState=19 curCapability=-------
+    UID u0a142: UidRecord{5de776c u0a142 BTOP procs:0 seq(0,0)} caps=----F--
+      curProcState=3 curCapability=----F--
+    UID u0a144: UidRecord{1a3f135 u0a144 CEM  idle procs:0 seq(0,0)} caps=-------
+      curProcState=19 curCapability=-------
+    UID u0a178: UidRecord{a4a09ca u0a178 TOP  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=2 curCapability=LCMNFUA
+    UID u0a181: UidRecord{cbde73b u0a181 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID u0a184: UidRecord{bf19e58 u0a184 PER  procs:0 seq(0,0)} caps=LCMNFUA
+      curProcState=0 curCapability=LCMNFUA
+    UID u0a201: UidRecord{42f6bb1 u0a201 CEM  idle procs:0 seq(0,0)} caps=-------
+      curProcState=19 curCapability=-------
+    UID u0a203: UidRecord{6e6f896 u0a203 CEM  idle procs:0 seq(0,0)} caps=-------
+      curProcState=19 curCapability=-------
+    UID u0a207: UidRecord{a19bc17 u0a207 CEM  procs:0 seq(0,0)} caps=-------
+      curProcState=19 curCapability=-------
+
+  Raw LRU list (dumpsys activity lru):
+    Activities:
+    #18: fg     TOP  LCMNFUA 1520:com.google.android.apps.nexuslauncher/u0a178 act:activities|recents
+    Other:
+    #17: fg     CEM  ------- 2454:com.google.android.gms.persistent/u0a144
+    #16: psvc   PER  LCMNFUA 2322:com.google.android.bluetooth/1002
+    #15: fg     CEM  ------- 2433:com.android.traceur/u0a122
+    #14: fg     BTOP ----F-- 2137:com.google.android.apps.wellbeing/u0a142
+    #13: psvc   PER  LCMNFUA 2239:com.google.android.providers.media.module/u0a184
+    #12: cch+ 5 CEM  ------- 1878:com.google.android.permissioncontroller/u0a207
+    #11: cch+ 5 CEM  ------- 1173:com.google.android.ext.services/u0a201
+    #10: cch+ 5 CEM  ------- 1707:com.android.keychain/1000
+    # 9: cch+15 CEM  ------- 2023:com.android.localtransport/1000
+    # 8: cch+25 CEM  ------- 1663:com.google.android.devicelockcontroller/u0a203
+    # 7: cch+25 CEM  ------- 1145:com.android.settings/1000
+    # 6: cch+35 CEM  ------- 1590:com.android.printspooler/u0a127
+    # 5: pers   PER  LCMNFUA 1562:com.android.emulator.multidisplay/1000
+    # 4: pers   PER  LCMNFUA 2413:com.android.phone/1001
+    # 3: pers   PER  LCMNFUA 1121:com.android.se/1068
+    # 2: pers   PER  LCMNFUA 1024:com.android.networkstack.process/1073
+    # 1: pers   PER  LCMNFUA 927:com.android.systemui/u0a181
+    # 0: sys    PER  LCMNFUA 588:system/1000
+
+  Process LRU list (sorted by oom_adj, 19 total, non-act at 1, non-svc at 1):
+    PERS #18: sys    F/ /PER  LCMNFUA  t: 0 588:system/1000 (fixed)
+    PERS #17: pers   F/ /PER  LCMNFUA  t: 0 927:com.android.systemui/u0a181 (fixed)
+    PERS #16: pers   F/ /PER  LCMNFUA  t: 0 1024:com.android.networkstack.process/1073 (fixed)
+    PERS #15: pers   F/ /PER  LCMNFUA  t: 0 1121:com.android.se/1068 (fixed)
+    PERS #14: pers   F/ /PER  LCMNFUA  t: 0 2413:com.android.phone/1001 (fixed)
+    PERS #13: pers   F/ /PER  LCMNFUA  t: 0 1562:com.android.emulator.multidisplay/1000 (fixed)
+    Proc # 5: psvc   F/ /PER  LCMNFUA  t: 0 2239:com.google.android.providers.media.module/u0a184 (service)
+        com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl<=Proc{588:system/1000}
+    Proc # 2: psvc   F/ /PER  LCMNFUA  t: 0 2322:com.google.android.bluetooth/1002 (service)
+        com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService<=Proc{588:system/1000}
+    Proc # 0: fg     T/A/TOP  LCMNFUA  t: 0 1520:com.google.android.apps.nexuslauncher/u0a178 (top-activity)
+    Proc # 4: fg     F/ /BTOP ----F--  t: 0 2137:com.google.android.apps.wellbeing/u0a142 (provider)
+        com.google.android.apps.wellbeing/.api.impl.WellbeingSettingsProvider<=Proc{1520:com.google.android.apps.nexuslauncher/u0a178}
+    Proc # 3: fg     F/ /CEM  -------  t: 0 2433:com.android.traceur/u0a122 (broadcast)
+    Proc # 1: fg     F/ /CEM  -------  t: 0 2454:com.google.android.gms.persistent/u0a144 (cch-empty)
+    Proc # 8: cch+ 5 b/ /CEM  -------  t: 0 1707:com.android.keychain/1000 (cch-empty)
+    Proc # 7: cch+ 5 b/ /CEM  -------  t: 0 1173:com.google.android.ext.services/u0a201 (cch-empty)
+    Proc # 6: cch+ 5 b/ /CEM  -------  t: 0 1878:com.google.android.permissioncontroller/u0a207 (cch-empty)
+    Proc # 9: cch+15 b/ /CEM  -------  t: 0 2023:com.android.localtransport/1000 (cch-empty)
+    Proc #11: cch+25 b/ /CEM  -------  t: 0 1145:com.android.settings/1000 (cch-empty)
+    Proc #10: cch+25 b/ /CEM  -------  t: 0 1663:com.google.android.devicelockcontroller/u0a203 (cch-empty)
+    Proc #12: cch+35 b/ /CEM  -------  t: 0 1590:com.android.printspooler/u0a127 (cch-empty)
+
+  PID mappings:
+    PID #588: ProcessRecord{83f0104 588:system/1000}
+    PID #927: ProcessRecord{50f01b3 927:com.android.systemui/u0a181}
+    PID #1024: ProcessRecord{a20b507 1024:com.android.networkstack.process/1073}
+    PID #1121: ProcessRecord{25b8405 1121:com.android.se/1068}
+    PID #1145: ProcessRecord{24d577e 1145:com.android.settings/1000}
+    PID #1173: ProcessRecord{f73c2f3 1173:com.google.android.ext.services/u0a201}
+    PID #1520: ProcessRecord{4448793 1520:com.google.android.apps.nexuslauncher/u0a178}
+    PID #1562: ProcessRecord{dc42305 1562:com.android.emulator.multidisplay/1000}
+    PID #1590: ProcessRecord{6048cda 1590:com.android.printspooler/u0a127}
+    PID #1663: ProcessRecord{d0d6adf 1663:com.google.android.devicelockcontroller/u0a203}
+    PID #1707: ProcessRecord{4346d9b 1707:com.android.keychain/1000}
+    PID #1878: ProcessRecord{ecc4cf7 1878:com.google.android.permissioncontroller/u0a207}
+    PID #2023: ProcessRecord{e7faf3c 2023:com.android.localtransport/1000}
+    PID #2137: ProcessRecord{aa33de8 2137:com.google.android.apps.wellbeing/u0a142}
+    PID #2239: ProcessRecord{d8e720a 2239:com.google.android.providers.media.module/u0a184}
+    PID #2322: ProcessRecord{173b750 2322:com.google.android.bluetooth/1002}
+    PID #2413: ProcessRecord{993de0 2413:com.android.phone/1001}
+    PID #2433: ProcessRecord{343e83b 2433:com.android.traceur/u0a122}
+    PID #2454: ProcessRecord{828a6a9 2454:com.google.android.gms.persistent/u0a144}
+
+  Active process infos:
+    Pinfo PID #1173:
+      name=com.google.android.ext.services
+      deny: android.permission.INTERNET
+
+  mHomeProcess: ProcessRecord{4448793 1520:com.google.android.apps.nexuslauncher/u0a178}
+  mPreviousProcessVisibleTime: 0
+  mGlobalConfiguration: {1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  Display override configurations:
+    0: {1.0 ?mcc0mnc [en_US] ldltr sw360dp w360dp h640dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0}
+  mConfigWillChange: false
+  mWakefulness=Awake
+  mSleepTokens={}
+  mSleeping=false
+  mShuttingDown=false mTestPssMode=false
+  mVrController=[VrState=0x0,VrRenderThreadTid=0]
+  mAllowAppSwitchUids:
+    User 0: Type VoiceInteractionManager = u0a143
+  mGoingToSleepWakeLock=WakeLock{50e4804 held=false, refCount=0}
+  mLaunchingActivityWakeLock=WakeLock{81e11ed held=false, refCount=0}
+  mUidObservers:
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=4)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 3
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 null com.android.server.usage.UsageStatsService$3: GONE STATE (cut=-1)
+    1000 null com.android.server.power.hint.HintManagerService$MyUidObserver: GONE STATE (cut=-1)
+    1000 null com.android.server.job.controllers.QuotaController$QcUidObserver: STATE (cut=2)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 19
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 null com.android.server.app.GameManagerService$MyUidObserver: GONE STATE (cut=-1)
+    1000 null com.android.server.job.controllers.QuotaController$QcUidObserver: STATE (cut=4)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 3
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 android android.app.IUidObserver$Stub$Proxy: IDLE ACT GONE
+    1000 null com.android.server.AppStateTrackerImpl$UidObserver: IDLE ACT GONE
+    1041 audioserver android.app.IUidObserver$Stub$Proxy: IDLE ACT GONE STATE (cut=-1)
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=4)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 3
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 null com.android.server.vibrator.VibrationSettings$VibrationUidObserver: GONE STATE (cut=-1)
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=4)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 3
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=14)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 19
+      Last u0a142: 3
+      Last u0a144: 19
+      Last u0a178: 5
+      Last u0a181: 0
+      Last u0a184: 8
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 null com.android.server.pm.ShortcutService$4: GONE STATE (cut=-1)
+    1002 com.google.android.bluetooth android.app.IUidObserver$Stub$Proxy: GONE STATE (cut=4)
+      Last u0a144: 19
+    1000 android com.android.server.am.BroadcastQueueModernImpl$1: STATE (cut=2)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 19
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=2)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 19
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=2)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 19
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 android com.android.server.am.AppRestrictionController$5: IDLE ACT GONE STATE (cut=4)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 3
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 null com.android.server.job.JobSchedulerService$4: IDLE ACT GONE STATE (cut=-1)
+    1000 android com.android.server.net.NetworkPolicyManagerService$4: GONE CAP STATE (cut=-1)
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=2)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 19
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1000 null com.android.server.PinnerService$4: ACT GONE
+    1000 android android.app.ActivityManager$MyUidObserver: GONE STATE (cut=2)
+      Last 1001: 0
+      Last 1002: 0
+      Last 1068: 0
+      Last 1073: 0
+      Last u0a122: 19
+      Last u0a127: 10
+      Last u0a142: 19
+      Last u0a144: 19
+      Last u0a178: 2
+      Last u0a181: 0
+      Last u0a184: 0
+      Last u0a201: 19
+      Last u0a203: 19
+      Last u0a207: 19
+    1047 cameraserver android.app.IUidObserver$Stub$Proxy: IDLE ACT GONE STATE (cut=-1)
+    1013 mediaserver android.app.IUidObserver$Stub$Proxy: GONE
+
+  mUidChangeDispatchCount=161
+  Slow UID dispatches:
+    android.app.ActivityManager$MyUidObserver: 0 / Max 1ms
+    com.android.server.usage.UsageStatsService$3: 6 / Max 124ms
+    com.android.server.power.hint.HintManagerService$MyUidObserver: 5 / Max 60ms
+    com.android.server.job.controllers.QuotaController$QcUidObserver: 0 / Max 2ms
+    com.android.server.app.GameManagerService$MyUidObserver: 0 / Max 6ms
+    com.android.server.job.controllers.QuotaController$QcUidObserver: 0 / Max 1ms
+    android.app.IUidObserver$Stub$Proxy: 4 / Max 85ms
+    com.android.server.AppStateTrackerImpl$UidObserver: 0 / Max 16ms
+    android.app.IUidObserver$Stub$Proxy: 12 / Max 106ms
+    android.app.ActivityManager$MyUidObserver: 5 / Max 137ms
+    com.android.server.vibrator.VibrationSettings$VibrationUidObserver: 0 / Max 3ms
+    android.app.ActivityManager$MyUidObserver: 0 / Max 3ms
+    android.app.ActivityManager$MyUidObserver: 6 / Max 1783ms
+    com.android.server.pm.ShortcutService$4: 1 / Max 30ms
+    android.app.IUidObserver$Stub$Proxy: 0 / Max 1ms
+    com.android.server.am.BroadcastQueueModernImpl$1: 2 / Max 49ms
+    android.app.ActivityManager$MyUidObserver: 7 / Max 80ms
+    android.app.ActivityManager$MyUidObserver: 4 / Max 35ms
+    com.android.server.am.AppRestrictionController$5: 7 / Max 214ms
+    com.android.server.job.JobSchedulerService$4: 1 / Max 71ms
+    com.android.server.net.NetworkPolicyManagerService$4: 1 / Max 127ms
+    android.app.ActivityManager$MyUidObserver: 3 / Max 135ms
+    com.android.server.PinnerService$4: 1 / Max 53ms
+    android.app.ActivityManager$MyUidObserver: 0 / Max 2ms
+    android.app.IUidObserver$Stub$Proxy: 0 / Max 17ms
+    android.app.IUidObserver$Stub$Proxy: 2 / Max 166ms
+  mDeviceIdleAllowlist=[2000, 10093, 10101, 10108, 10130, 10144, 10183, 10202, 10203]
+  mDeviceIdleExceptIdleAllowlist=[2000, 10091, 10092, 10093, 10101, 10108, 10130, 10137, 10144, 10153, 10183, 10202, 10203]
+  mDeviceIdleTempAllowlist=[1000, 1002, 10181]
+  mFgsStartTempAllowList:
+    1000:  duration=20000 callingUid=1002 reasonCode=BLUETOOTH_BROADCAST reason=4f533f5 android.bluetooth.adapter.action.LOCAL_NAME_CHANGED/u-1 expiration=2026-07-27 17:26:16.790 (+13s747ms)
+    1002:  duration=10000 callingUid=1000 reasonCode=BLUETOOTH_BROADCAST reason=61babe2 android.bluetooth.adapter.action.STATE_CHANGED/u-1 expiration=2026-07-27 17:26:07.105 (+4s62ms)
+    u0a181:  duration=10000 callingUid=1000 reasonCode=BLUETOOTH_BROADCAST reason=61babe2 android.bluetooth.adapter.action.STATE_CHANGED/u-1 expiration=2026-07-27 17:26:07.107 (+4s64ms)
+  mAllowSpecifiedFifoScheduling=true
+  Total persistent processes: 6
+  mProcessesReady=true mSystemReady=true mBooted=true mFactoryTest=0
+  mBooting=false mCallFinishBooting=false mBootAnimationComplete=true
+  mLastPowerCheckUptime=+9m25s251ms
+  mAdjSeq=234 mLruSeq=240
+  mNumNonCachedProcs=9 (19 total) mNumCachedHiddenProcs=0 mNumServiceProcs=0 mNewNumServiceProcs=0
+  mAllowLowerMemLevel=false mLastMemoryLevel=0 mLastNumProcesses=19
+  mLastIdleTime=+8m52s81ms mLowRamSinceLastIdle=0
+
+  ServiceManager statistics:
+    Stats:
+      getService(): count=1295, total=30284.0ms, avg=23.385ms, max calls/s=243 max dur/s=1690.5ms max time=1690.5ms
+
+  mForceBackgroundCheck=false
+exit_code: 0

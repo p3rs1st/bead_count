@@ -1,0 +1,17 @@
+command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell monkey -p com.anonymous.bead_count -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.anonymous.bead_count
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.anonymous.bead_count, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.anonymous.bead_count"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.anonymous.bead_count"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=7219ms (0ms mobile, 0ms wifi, 7219ms not connected)
+exit_code: 0

@@ -3,7 +3,7 @@
   "updatedAt": "2026-07-28",
   "summary": {
     "overallStatus": "blocked",
-    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the API 30 Expo Go path crashes, the API 30 direct release APK install breaks package service before launch, the API 35 debug APK reaches MainActivity but becomes non-responsive with an app ANR, the API 35 release APK reaches ReactNativeJS main but is blocked by system UI ANR in the no-KVM emulator, and no real-device evidence has been recorded.",
+    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the API 30 Expo Go path crashes, the API 30 direct release APK install breaks package service before launch, the API 35 debug APK reaches MainActivity but becomes non-responsive with an app ANR, the API 35 release APK reaches ReactNativeJS main but is blocked by system UI ANR in the no-KVM emulator, the smaller x86_64-only release APK still cannot reach usable app foreground validation because launcher/SystemUI ANRs take focus, and no real-device evidence has been recorded.",
     "testedBy": "TRAE CLI",
     "executionWindow": "2026-07-27T11:38:50Z/2026-07-28T00:28:30Z",
     "environments": [
@@ -15,6 +15,7 @@
       "direct Android prebuild, assembleDebug, and assembleRelease succeeded in /tmp with a Tencent Gradle mirror, Tencent/Aliyun Maven mirrors, and user-local JDK 17",
       "bead_count_api35_light installed app-debug.apk and launched com.anonymous.bead_count/.MainActivity, then focused an Application Not Responding dialog with 100% janky frames in gfxinfo",
       "bead_count_api35_light installed app-release.apk with adb install --no-streaming, launched com.anonymous.bead_count/.MainActivity, reached ReactNativeJS main and hasShownUi=true, but systemui ANR and 100% janky frames blocked UIAutomator and native interaction",
+      "bead_count_api35_light accepted the smaller x86_64-only app-release.apk in package manager after adb install timed out, but monkey launch left the foreground on Nexus Launcher/SystemUI ANR and no bead_count process frames were available",
       "xcrun unavailable"
     ]
   },
@@ -24,7 +25,7 @@
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -34,17 +35,19 @@
         "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/completion-audit-report.json"
       ],
-      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened. The direct APK build produced debug and release APKs. The debug APK became non-responsive before picker interaction. The release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker interaction."
+      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened. The direct APK build produced debug and release APKs. The debug APK became non-responsive before picker interaction. The release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker interaction. The smaller x86_64-only release APK registered with package manager, but launcher/SystemUI ANR prevented app foreground validation."
     },
     {
       "caseId": "native-pattern-downloaded-webp",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -54,17 +57,19 @@
         "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/patterns/pixelbeads-cute-cat.webp"
       ],
-      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. The Expo Go route crashed, the debug APK route reached MainActivity but immediately became non-responsive, and the release APK route reached ReactNativeJS main but systemui ANR blocked native picker use, so platform picker behavior remains unverified."
+      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. The Expo Go route crashed, the debug APK route reached MainActivity but immediately became non-responsive, the release APK route reached ReactNativeJS main but systemui ANR blocked native picker use, and the x86_64-only release route stayed behind launcher/SystemUI ANR, so platform picker behavior remains unverified."
     },
     {
       "caseId": "native-backup-import",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -74,17 +79,19 @@
         "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/ui/web-import-backup.zip"
       ],
-      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, and direct debug/release APK install succeeded, but the debug APK became non-responsive and the release APK was blocked by systemui ANR before native picker interaction."
+      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, and direct debug/release APK install succeeded, but the debug APK became non-responsive, the release APK was blocked by systemui ANR, and the x86_64-only release APK stayed behind launcher/SystemUI ANR before native picker interaction."
     },
     {
       "caseId": "native-export-share-sheets",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -94,17 +101,19 @@
         "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "src/lib/files.ts"
       ],
-      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, and direct debug/release APK build/install succeeded, but the debug APK became non-responsive and the release APK was blocked by systemui ANR before share-sheet actions could be triggered."
+      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, and direct debug/release APK build/install succeeded, but the debug APK became non-responsive, the release APK was blocked by systemui ANR, and the x86_64-only release APK stayed behind launcher/SystemUI ANR before share-sheet actions could be triggered."
     },
     {
       "caseId": "native-runtime-responsiveness",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -114,17 +123,19 @@
         "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-processes.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-processes.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "src/lib/patternRecognition.ts"
       ],
-      "observations": "Native runtime responsiveness was probed on API 35 after direct APK install. The debug APK reached MainActivity, but dumpsys marked com.anonymous.bead_count mNotResponding=true and gfxinfo recorded Janky frames: 6 (100.00%). The release APK reached ReactNativeJS main and hasShownUi=true with no bead_count mNotResponding flag in the captured process dump, but systemui was marked mNotResponding=true and gfxinfo recorded Janky frames: 7 (100.00%), so long-action responsiveness remains blocked rather than passed."
+      "observations": "Native runtime responsiveness was probed on API 35 after direct APK install. The debug APK reached MainActivity, but dumpsys marked com.anonymous.bead_count mNotResponding=true and gfxinfo recorded Janky frames: 6 (100.00%). The release APK reached ReactNativeJS main and hasShownUi=true with no bead_count mNotResponding flag in the captured process dump, but systemui was marked mNotResponding=true and gfxinfo recorded Janky frames: 7 (100.00%). The x86_64-only release APK reduced install size but did not reach bead_count foreground process evidence; launcher and systemui were marked not responding and gfxinfo found no bead_count process. Long-action responsiveness remains blocked rather than passed."
     },
     {
       "caseId": "native-zoom-gesture",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -134,17 +145,19 @@
         "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
         "docs/test-cases/native-runtime-release/android-api35-release-launch-after-45s.png",
         "docs/test-cases/native-runtime-release/android-api35-release-after-wait.png",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-launch-after-45s.png",
         "docs/test-cases/manual-native-plan.json",
         "App.tsx"
       ],
-      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but the debug APK runtime became non-responsive and the release APK run was blocked by systemui ANR before touch gesture behavior could be tested."
+      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but the debug APK runtime became non-responsive, the release APK run was blocked by systemui ANR, and the x86_64-only release run stayed behind launcher/SystemUI ANR before touch gesture behavior could be tested."
     },
     {
       "caseId": "human-visual-review",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with saved Web screenshots plus API 35 direct debug/release APK launch screenshots available, but native review cannot pass because ANR dialogs blocked usable native interaction and no real-device run was completed.",
+      "environment": "Workstation with saved Web screenshots plus API 35 direct debug/release/x86_64 release APK launch screenshots available, but native review cannot pass because ANR dialogs blocked usable native interaction and no real-device run was completed.",
       "evidence": [
         "docs/test-cases/visual-review-report.json",
         "docs/test-cases/ui-artifact-report.json",
@@ -154,9 +167,11 @@
         "docs/test-cases/native-runtime/android-api35-launch.png",
         "docs/test-cases/native-runtime/android-api35-launch-after-60s.png",
         "docs/test-cases/native-runtime-release/android-api35-release-launch-after-45s.png",
-        "docs/test-cases/native-runtime-release/android-api35-release-after-wait.png"
+        "docs/test-cases/native-runtime-release/android-api35-release-after-wait.png",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-launch-after-45s.png",
+        "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt"
       ],
-      "observations": "Automated screenshot-substance and layout audits exist for Web. API 35 debug and release native launch screenshots were captured, but ANR dialogs blocked usable native interaction, so final human visual review including usable native screens cannot be completed until stable native execution is available."
+      "observations": "Automated screenshot-substance and layout audits exist for Web. API 35 debug, release, and x86_64-only release native launch screenshots were captured, but ANR dialogs blocked usable native interaction, so final human visual review including usable native screens cannot be completed until stable native execution is available."
     }
   ]
 }

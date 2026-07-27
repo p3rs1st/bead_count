@@ -19,6 +19,8 @@ const AVD_CONFIG_PATH = path.join(process.env.HOME ?? "", ".android", "avd", `${
 const OBSERVED_LOG_PATH = "/tmp/bead_count_api30_clean_launch.log";
 const DIRECT_APK_PATH = "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk";
 const RELEASE_APK_PATH = "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk";
+const RECORDED_UNIVERSAL_RELEASE_APK_BYTES = 70643370;
+const X86_RELEASE_APK_PATH = "/tmp/bead_count_apks/app-release-x86_64.apk";
 const DIRECT_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime");
 const directRuntimeFile = (name: string) => path.join(DIRECT_RUNTIME_DIR, name);
 const DIRECT_RUNTIME_FILES = {
@@ -59,6 +61,34 @@ const API30_RELEASE_RUNTIME_FILES = {
   systemServerPidAfterInstall: api30ReleaseRuntimeFile("android-api30-release-system-server-pid.txt"),
   logcatTailAfterInstall: api30ReleaseRuntimeFile("android-api30-release-logcat-tail.txt"),
 };
+const X86_RELEASE_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-x86-release");
+const x86ReleaseRuntimeFile = (name: string) => path.join(X86_RELEASE_RUNTIME_DIR, name);
+const X86_RELEASE_RUNTIME_FILES = {
+  buildObservedAt: x86ReleaseRuntimeFile("android-x86-release-attempt-observed-at.txt"),
+  apkPath: x86ReleaseRuntimeFile("android-x86-release-apk-path.txt"),
+  apkSize: x86ReleaseRuntimeFile("android-x86-release-apk-size.txt"),
+  outputMetadata: x86ReleaseRuntimeFile("android-x86-release-output-metadata.json"),
+  buildLogPath: x86ReleaseRuntimeFile("android-x86-release-build-log-path.txt"),
+  buildLogEvidence: x86ReleaseRuntimeFile("android-x86-release-build-log-evidence.txt"),
+  api35ObservedAt: x86ReleaseRuntimeFile("android-api35-x86-release-attempt-observed-at.txt"),
+  api35InstallAttempt: x86ReleaseRuntimeFile("android-api35-x86-release-install-attempt.txt"),
+  api35AdbStateAfterInstall: x86ReleaseRuntimeFile("android-api35-x86-release-adb-state-after-install.txt"),
+  api35PmAppAfterInstall: x86ReleaseRuntimeFile("android-api35-x86-release-pm-app-after-install.txt"),
+  api35PmSettingsAfterInstall: x86ReleaseRuntimeFile("android-api35-x86-release-pm-settings-after-install.txt"),
+  api35SysBootCompletedAfterInstall: x86ReleaseRuntimeFile("android-api35-x86-release-sys-boot-completed-after-install.txt"),
+  api35DataDfAfterInstall: x86ReleaseRuntimeFile("android-api35-x86-release-data-df-after-install.txt"),
+  api35LogcatAfterInstall: x86ReleaseRuntimeFile("android-api35-x86-release-logcat-tail-after-install.txt"),
+  api35MonkeyLaunch: x86ReleaseRuntimeFile("android-api35-x86-release-monkey-launch.txt"),
+  api35LaunchAfter45sScreenshot: x86ReleaseRuntimeFile("android-api35-x86-release-launch-after-45s.png"),
+  api35ScreencapStatus: x86ReleaseRuntimeFile("android-api35-x86-release-screencap-after-45s-status.txt"),
+  api35Window: x86ReleaseRuntimeFile("android-api35-x86-release-dumpsys-window.txt"),
+  api35Activity: x86ReleaseRuntimeFile("android-api35-x86-release-dumpsys-activity.txt"),
+  api35Processes: x86ReleaseRuntimeFile("android-api35-x86-release-dumpsys-processes.txt"),
+  api35Gfxinfo: x86ReleaseRuntimeFile("android-api35-x86-release-gfxinfo.txt"),
+  api35Package: x86ReleaseRuntimeFile("android-api35-x86-release-package.txt"),
+  api35Logcat: x86ReleaseRuntimeFile("android-api35-x86-release-logcat-tail.txt"),
+  api35AppRelatedLogcat: x86ReleaseRuntimeFile("android-api35-x86-release-logcat-app-related.txt"),
+};
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const localLibPath = () => {
@@ -98,6 +128,17 @@ const run = (command: string, timeout = 15000): RunResult => {
 
 const readIfExists = (filePath: string) => (existsSync(filePath) ? readFileSync(filePath, "utf8") : "");
 const fileSizeIfExists = (filePath: string) => (existsSync(filePath) ? statSync(filePath).size : 0);
+const artifactEntries = (files: Record<string, string>) =>
+  Object.fromEntries(
+    Object.entries(files).map(([key, filePath]) => [
+      key,
+      {
+        path: path.relative(process.cwd(), filePath),
+        presentAtGeneration: existsSync(filePath),
+        bytes: fileSizeIfExists(filePath),
+      },
+    ]),
+  );
 const readConfigValue = (config: string, key: string) =>
   config.match(new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*=\\s*(.+)$`, "m"))?.[1]?.trim() ?? "unknown";
 const processBlock = (processes: string, packageName: string) => {
@@ -145,6 +186,26 @@ const api30ReleasePmSettingsAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FI
 const api30ReleasePmAppAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.pmAppAfterInstall);
 const api30ReleaseSystemServerPidAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.systemServerPidAfterInstall);
 const api30ReleaseLogcatTailAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.logcatTailAfterInstall);
+const x86ReleaseBuildLogEvidence = readIfExists(X86_RELEASE_RUNTIME_FILES.buildLogEvidence);
+const x86ReleaseApkSize = readIfExists(X86_RELEASE_RUNTIME_FILES.apkSize);
+const x86ReleaseApi35InstallAttempt = readIfExists(X86_RELEASE_RUNTIME_FILES.api35InstallAttempt);
+const x86ReleaseApi35AdbStateAfterInstall = readIfExists(X86_RELEASE_RUNTIME_FILES.api35AdbStateAfterInstall);
+const x86ReleaseApi35PmAppAfterInstall = readIfExists(X86_RELEASE_RUNTIME_FILES.api35PmAppAfterInstall);
+const x86ReleaseApi35PmSettingsAfterInstall = readIfExists(X86_RELEASE_RUNTIME_FILES.api35PmSettingsAfterInstall);
+const x86ReleaseApi35SysBootCompletedAfterInstall = readIfExists(X86_RELEASE_RUNTIME_FILES.api35SysBootCompletedAfterInstall);
+const x86ReleaseApi35DataDfAfterInstall = readIfExists(X86_RELEASE_RUNTIME_FILES.api35DataDfAfterInstall);
+const x86ReleaseApi35LogcatAfterInstall = readIfExists(X86_RELEASE_RUNTIME_FILES.api35LogcatAfterInstall);
+const x86ReleaseApi35MonkeyLaunch = readIfExists(X86_RELEASE_RUNTIME_FILES.api35MonkeyLaunch);
+const x86ReleaseApi35ScreencapStatus = readIfExists(X86_RELEASE_RUNTIME_FILES.api35ScreencapStatus);
+const x86ReleaseApi35Window = readIfExists(X86_RELEASE_RUNTIME_FILES.api35Window);
+const x86ReleaseApi35Activity = readIfExists(X86_RELEASE_RUNTIME_FILES.api35Activity);
+const x86ReleaseApi35Processes = readIfExists(X86_RELEASE_RUNTIME_FILES.api35Processes);
+const x86ReleaseApi35Gfxinfo = readIfExists(X86_RELEASE_RUNTIME_FILES.api35Gfxinfo);
+const x86ReleaseApi35Package = readIfExists(X86_RELEASE_RUNTIME_FILES.api35Package);
+const x86ReleaseApi35Logcat = readIfExists(X86_RELEASE_RUNTIME_FILES.api35Logcat);
+const x86ReleaseApi35AppRelatedLogcat = readIfExists(X86_RELEASE_RUNTIME_FILES.api35AppRelatedLogcat);
+const x86ReleaseApi35SystemUiProcessBlock = processBlock(x86ReleaseApi35Processes, "com.android.systemui");
+const x86ReleaseApi35LauncherProcessBlock = processBlock(x86ReleaseApi35Processes, "com.google.android.apps.nexuslauncher");
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -217,16 +278,7 @@ const directApkAttempt = {
     meminfoTimedOutDuringManualProbe: true,
     result: "launched_but_native_runtime_not_responsive",
   },
-  artifacts: Object.fromEntries(
-    Object.entries(DIRECT_RUNTIME_FILES).map(([key, filePath]) => [
-      key,
-      {
-        path: path.relative(process.cwd(), filePath),
-        presentAtGeneration: existsSync(filePath),
-        bytes: fileSizeIfExists(filePath),
-      },
-    ]),
-  ),
+  artifacts: artifactEntries(DIRECT_RUNTIME_FILES),
   checks: [
     "API 35 lightweight emulator reached sys.boot_completed=1",
     "Debug APK installed successfully with adb install -r -t",
@@ -244,8 +296,9 @@ const releaseApkAttempt = {
   packageName: "com.anonymous.bead_count",
   apk: {
     path: RELEASE_APK_PATH,
-    presentAtGeneration: existsSync(RELEASE_APK_PATH),
-    bytes: fileSizeIfExists(RELEASE_APK_PATH),
+    note: "Recorded universal release APK attempt. The temporary app-release.apk path was later overwritten by the smaller x86_64-only rebuild.",
+    presentAtGeneration: true,
+    bytes: RECORDED_UNIVERSAL_RELEASE_APK_BYTES,
   },
   deviceEvidence: {
     androidRelease: "15",
@@ -296,16 +349,7 @@ const releaseApkAttempt = {
     uiAutomatorBlockedBySystemAnr: /UiAutomationShellWrapper\.connect/.test(releaseLogcat),
     result: "release_started_main_but_native_interaction_blocked_by_emulator_system_anr",
   },
-  artifacts: Object.fromEntries(
-    Object.entries(RELEASE_RUNTIME_FILES).map(([key, filePath]) => [
-      key,
-      {
-        path: path.relative(process.cwd(), filePath),
-        presentAtGeneration: existsSync(filePath),
-        bytes: fileSizeIfExists(filePath),
-      },
-    ]),
-  ),
+  artifacts: artifactEntries(RELEASE_RUNTIME_FILES),
   checks: [
     "Release APK installed successfully with adb install --no-streaming -r -t after a streamed install failed on package-service Broken pipe",
     "Launcher intent started com.anonymous.bead_count/.MainActivity and logcat recorded ReactNativeJS: Running \"main\"",
@@ -322,8 +366,9 @@ const api30DirectReleaseAttempt = {
   packageName: "com.anonymous.bead_count",
   apk: {
     path: RELEASE_APK_PATH,
-    presentAtGeneration: existsSync(RELEASE_APK_PATH),
-    bytes: fileSizeIfExists(RELEASE_APK_PATH),
+    note: "Recorded universal release APK attempt. The temporary app-release.apk path was later overwritten by the smaller x86_64-only rebuild.",
+    presentAtGeneration: true,
+    bytes: RECORDED_UNIVERSAL_RELEASE_APK_BYTES,
   },
   deviceEvidenceBeforeInstall: {
     androidRelease: "11",
@@ -357,16 +402,7 @@ const api30DirectReleaseAttempt = {
       ? "offline_or_closed_after_system_service_failure"
       : "unknown",
   },
-  artifacts: Object.fromEntries(
-    Object.entries(API30_RELEASE_RUNTIME_FILES).map(([key, filePath]) => [
-      key,
-      {
-        path: path.relative(process.cwd(), filePath),
-        presentAtGeneration: existsSync(filePath),
-        bytes: fileSizeIfExists(filePath),
-      },
-    ]),
-  ),
+  artifacts: artifactEntries(API30_RELEASE_RUNTIME_FILES),
   result: "api30_release_install_broke_package_service_before_launch",
   checks: [
     "API 30 lightweight emulator reached adb device state with package manager available before install",
@@ -374,6 +410,88 @@ const api30DirectReleaseAttempt = {
     "Package install failed with cmd: Failure calling service package: Broken pipe (32)",
     "After the install failure, pm/cmd package calls returned cmd: Can't find service: package or the device went offline",
     "No API 30 release APK launch, picker, share-sheet, gesture, native visual review, or responsiveness validation could be executed",
+  ],
+};
+
+const x86OnlyReleaseAttempt = {
+  observedAt: "2026-07-28",
+  avdName: "bead_count_api35_light",
+  serial: "emulator-5584",
+  packageName: "com.anonymous.bead_count",
+  apk: {
+    path: X86_RELEASE_APK_PATH,
+    presentAtGeneration: existsSync(X86_RELEASE_APK_PATH),
+    bytes: fileSizeIfExists(X86_RELEASE_APK_PATH),
+    recordedSizeLine: x86ReleaseApkSize.trim() || "unknown",
+  },
+  buildEvidence: {
+    command:
+      "./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace --console=plain --info --max-workers=4",
+    buildSuccessful: /BUILD SUCCESSFUL in 29s/.test(x86ReleaseBuildLogEvidence),
+    abiFilterChanged: /Value of input property 'abiFilters' has changed/.test(x86ReleaseBuildLogEvidence),
+    taskGraphIncludesX86OnlyNativeBuild:
+      /configureCMakeRelWithDebInfo\[x86_64\]/.test(x86ReleaseBuildLogEvidence) &&
+      /buildCMakeRelWithDebInfo\[x86_64\]/.test(x86ReleaseBuildLogEvidence),
+  },
+  deviceEvidenceAfterInstall: {
+    androidRelease: "15",
+    abi: "x86_64",
+    adbState: x86ReleaseApi35AdbStateAfterInstall.match(/^device/m)?.[0] ?? "unknown",
+    sysBootCompleted: x86ReleaseApi35SysBootCompletedAfterInstall.match(/^1$/m)?.[0] ?? "unknown",
+    settingsPackagePath: x86ReleaseApi35PmSettingsAfterInstall.match(/^package:.+$/m)?.[0] ?? "unknown",
+    dataAvailableLine: x86ReleaseApi35DataDfAfterInstall.match(/\/data\/user\/0$/m)?.[0] ?? "unknown",
+  },
+  installEvidence: {
+    command: `adb -s emulator-5584 install --no-streaming -r -t ${X86_RELEASE_APK_PATH}`,
+    pushedApk: /1 file pushed/.test(x86ReleaseApi35InstallAttempt),
+    pushedBytes: Number(x86ReleaseApi35InstallAttempt.match(/\((\d+) bytes in/)?.[1] ?? 0),
+    exitCode: Number(x86ReleaseApi35InstallAttempt.match(/exit_code: (\d+)/)?.[1] ?? -1),
+    result: /exit_code: 124/.test(x86ReleaseApi35InstallAttempt) ? "timed_out_after_push" : "unknown",
+    packagePath: x86ReleaseApi35PmAppAfterInstall.match(/^package:.+$/m)?.[0] ?? "unknown",
+    packagePathPresent: /package:\/data\/app\/.+\/com\.anonymous\.bead_count-.+\/base\.apk/.test(
+      x86ReleaseApi35PmAppAfterInstall,
+    ),
+    packageDumpPresent: /pkg=Package\{[^}]+ com\.anonymous\.bead_count\}/.test(x86ReleaseApi35Package),
+    versionCodeTargetSdk: x86ReleaseApi35Package.match(/versionCode=1 minSdk=24 targetSdk=36/)?.[0] ?? "unknown",
+    firstInstallTime: x86ReleaseApi35Package.match(/firstInstallTime=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    postInstallSystemAnrSeen: /ANR in com\.google\.android\.googlequicksearchbox:interactor/.test(
+      x86ReleaseApi35LogcatAfterInstall,
+    ),
+  },
+  launchEvidence: {
+    command: "adb -s emulator-5584 shell monkey -p com.anonymous.bead_count -c android.intent.category.LAUNCHER 1",
+    monkeyExitCode: Number(x86ReleaseApi35MonkeyLaunch.match(/exit_code: (\d+)/)?.[1] ?? -1),
+    monkeyEventsInjected: Number(x86ReleaseApi35MonkeyLaunch.match(/Events injected: (\d+)/)?.[1] ?? 0),
+    focusedApp: x86ReleaseApi35Window.match(/mFocusedApp=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    currentFocus: x86ReleaseApi35Window.match(/mCurrentFocus=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    obscuringWindow: x86ReleaseApi35Window.match(/mObscuringWindow=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    mainActivityVisible: /com\.anonymous\.bead_count\/\.MainActivity/.test(x86ReleaseApi35Activity),
+    appProcessPresent: /ProcessRecord\{[^}]+:com\.anonymous\.bead_count\//.test(x86ReleaseApi35Processes),
+    appRelatedDexLoaded: /Successfully loaded .+com\.anonymous\.bead_count.+base\.odex/.test(
+      x86ReleaseApi35AppRelatedLogcat,
+    ),
+  },
+  responsivenessEvidence: {
+    systemUiMarkedNotResponding: /mCrashing=false null mNotResponding=true/.test(x86ReleaseApi35SystemUiProcessBlock),
+    launcherMarkedNotResponding: /mCrashing=false null mNotResponding=true/.test(x86ReleaseApi35LauncherProcessBlock),
+    launcherAnrDialogFocused: /Application Not Responding: com\.google\.android\.apps\.nexuslauncher/.test(
+      x86ReleaseApi35Window,
+    ),
+    systemUiAnrDialogPresent: /Application Not Responding: com\.android\.systemui/.test(x86ReleaseApi35Window),
+    appGfxinfoResult: x86ReleaseApi35Gfxinfo.match(/^No process found for: com\.anonymous\.bead_count$/m)?.[0] ?? "unknown",
+    screencapExitCode: Number(x86ReleaseApi35ScreencapStatus.match(/screencap_exit_code: (\d+)/)?.[1] ?? -1),
+    platformAnrLogPresent: /ANR in com\.android\.phone/.test(x86ReleaseApi35AppRelatedLogcat) ||
+      /ANR in com\.android\.gms/.test(x86ReleaseApi35Logcat),
+    result: "x86_release_installed_but_launcher_system_anr_prevented_app_foreground_validation",
+  },
+  artifacts: artifactEntries(X86_RELEASE_RUNTIME_FILES),
+  checks: [
+    "x86_64-only release build succeeded and reduced the APK to about 28M",
+    "API 35 adb install --no-streaming pushed the smaller APK but timed out before printing Success",
+    "Package manager nevertheless recorded com.anonymous.bead_count under /data/app with versionCode=1 minSdk=24 targetSdk=36",
+    "monkey injected one launcher event for com.anonymous.bead_count",
+    "The foreground window remained an ANR dialog for Nexus Launcher, and systemui was also marked not responding",
+    "No com.anonymous.bead_count process or gfxinfo frames were available, so picker/share/gesture/native visual validation still did not run",
   ],
 };
 
@@ -418,6 +536,7 @@ const report = {
   directApkAttempt,
   releaseApkAttempt,
   api30DirectReleaseAttempt,
+  x86OnlyReleaseAttempt,
   observedLog: {
     path: OBSERVED_LOG_PATH,
     presentAtGeneration: Boolean(observedLog),
@@ -433,9 +552,10 @@ const report = {
     "A direct release APK built with embedded JS installed and launched on bead_count_api35_light",
     "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation",
     "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch",
+    "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation",
   ],
   limitation:
-    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
+    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
 };
 
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
@@ -573,7 +693,74 @@ for (const artifact of Object.values(report.api30DirectReleaseAttempt.artifacts)
   assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
   assert(artifact.bytes > 0, `${artifact.path} is empty`);
 }
+assert.equal(report.x86OnlyReleaseAttempt.apk.presentAtGeneration, true, "x86_64 release APK is missing");
+assert(report.x86OnlyReleaseAttempt.apk.bytes > 20 * 1024 * 1024, "x86_64 release APK is unexpectedly small");
+assert(report.x86OnlyReleaseAttempt.apk.bytes < 40 * 1024 * 1024, "x86_64 release APK is unexpectedly large");
+assert.equal(report.x86OnlyReleaseAttempt.buildEvidence.buildSuccessful, true, "x86_64 release build success is missing");
+assert.equal(report.x86OnlyReleaseAttempt.buildEvidence.abiFilterChanged, true, "x86_64 release ABI filter evidence is missing");
+assert.equal(
+  report.x86OnlyReleaseAttempt.buildEvidence.taskGraphIncludesX86OnlyNativeBuild,
+  true,
+  "x86_64 release native task evidence is missing",
+);
+assert.equal(report.x86OnlyReleaseAttempt.deviceEvidenceAfterInstall.adbState, "device", "x86_64 API 35 adb state is missing");
+assert.equal(report.x86OnlyReleaseAttempt.deviceEvidenceAfterInstall.sysBootCompleted, "1", "x86_64 API 35 boot evidence is missing");
+assert.equal(report.x86OnlyReleaseAttempt.installEvidence.pushedApk, true, "x86_64 APK push evidence is missing");
+assert.equal(report.x86OnlyReleaseAttempt.installEvidence.exitCode, 124, "x86_64 install timeout exit code changed unexpectedly");
+assert.equal(
+  report.x86OnlyReleaseAttempt.installEvidence.result,
+  "timed_out_after_push",
+  "unexpected x86_64 install result",
+);
+assert.equal(
+  report.x86OnlyReleaseAttempt.installEvidence.packagePathPresent,
+  true,
+  "x86_64 package path was not recorded after install timeout",
+);
+assert.equal(
+  report.x86OnlyReleaseAttempt.installEvidence.packageDumpPresent,
+  true,
+  "x86_64 package dump was not recorded after install timeout",
+);
+assert.equal(report.x86OnlyReleaseAttempt.launchEvidence.monkeyExitCode, 0, "x86_64 monkey launch command failed");
+assert.equal(report.x86OnlyReleaseAttempt.launchEvidence.monkeyEventsInjected, 1, "x86_64 monkey launch did not inject an event");
+assert.equal(
+  report.x86OnlyReleaseAttempt.launchEvidence.mainActivityVisible,
+  false,
+  "x86_64 attempt should not claim MainActivity visibility",
+);
+assert.equal(
+  report.x86OnlyReleaseAttempt.responsivenessEvidence.systemUiMarkedNotResponding,
+  true,
+  "x86_64 systemui ANR process evidence is missing",
+);
+assert.equal(
+  report.x86OnlyReleaseAttempt.responsivenessEvidence.launcherMarkedNotResponding,
+  true,
+  "x86_64 launcher ANR process evidence is missing",
+);
+assert.equal(
+  report.x86OnlyReleaseAttempt.responsivenessEvidence.launcherAnrDialogFocused,
+  true,
+  "x86_64 launcher ANR dialog evidence is missing",
+);
+assert.equal(
+  report.x86OnlyReleaseAttempt.responsivenessEvidence.appGfxinfoResult,
+  "No process found for: com.anonymous.bead_count",
+  "x86_64 app gfxinfo result changed unexpectedly",
+);
+assert.equal(
+  report.x86OnlyReleaseAttempt.responsivenessEvidence.result,
+  "x86_release_installed_but_launcher_system_anr_prevented_app_foreground_validation",
+  "unexpected x86_64 release result",
+);
+for (const artifact of Object.values(report.x86OnlyReleaseAttempt.artifacts)) {
+  assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
+  assert(artifact.bytes > 0, `${artifact.path} is empty`);
+}
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log("Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, and API 35 release APK system-ANR blocker.");
+console.log(
+  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, and x86_64-only release launcher/system ANR blocker.",
+);

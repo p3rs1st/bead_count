@@ -283,6 +283,40 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
     };
     result: string;
   };
+  x86OnlyReleaseAttempt: {
+    apk: {
+      presentAtGeneration: boolean;
+      bytes: number;
+    };
+    buildEvidence: {
+      buildSuccessful: boolean;
+      abiFilterChanged: boolean;
+      taskGraphIncludesX86OnlyNativeBuild: boolean;
+    };
+    deviceEvidenceAfterInstall: {
+      adbState: string;
+      sysBootCompleted: string;
+    };
+    installEvidence: {
+      pushedApk: boolean;
+      exitCode: number;
+      result: string;
+      packagePathPresent: boolean;
+      packageDumpPresent: boolean;
+    };
+    launchEvidence: {
+      monkeyExitCode: number;
+      monkeyEventsInjected: number;
+      mainActivityVisible: boolean;
+    };
+    responsivenessEvidence: {
+      systemUiMarkedNotResponding: boolean;
+      launcherMarkedNotResponding: boolean;
+      launcherAnrDialogFocused: boolean;
+      appGfxinfoResult: string;
+      result: string;
+    };
+  };
   checks: string[];
   limitation: string;
 };
@@ -605,8 +639,91 @@ assert.equal(
   "api30_release_install_broke_package_service_before_launch",
   "API 30 direct release result changed unexpectedly",
 );
+assert.equal(nativeLaunchAttemptReport.x86OnlyReleaseAttempt.apk.presentAtGeneration, true, "x86_64 release report must record generated APK");
+assert(nativeLaunchAttemptReport.x86OnlyReleaseAttempt.apk.bytes > 20 * 1024 * 1024, "x86_64 release APK is unexpectedly small");
+assert(nativeLaunchAttemptReport.x86OnlyReleaseAttempt.apk.bytes < 40 * 1024 * 1024, "x86_64 release APK is unexpectedly large");
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.buildEvidence.buildSuccessful,
+  true,
+  "x86_64 release build success must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.buildEvidence.abiFilterChanged,
+  true,
+  "x86_64 release ABI filter evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.buildEvidence.taskGraphIncludesX86OnlyNativeBuild,
+  true,
+  "x86_64 release native build task evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.deviceEvidenceAfterInstall.adbState,
+  "device",
+  "x86_64 release API 35 adb state must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.deviceEvidenceAfterInstall.sysBootCompleted,
+  "1",
+  "x86_64 release API 35 boot evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.installEvidence.pushedApk,
+  true,
+  "x86_64 release APK push evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.installEvidence.result,
+  "timed_out_after_push",
+  "x86_64 release install result changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.installEvidence.packagePathPresent,
+  true,
+  "x86_64 release package path must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.installEvidence.packageDumpPresent,
+  true,
+  "x86_64 release package dump must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.launchEvidence.monkeyExitCode,
+  0,
+  "x86_64 release monkey launch command must return successfully",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.launchEvidence.monkeyEventsInjected,
+  1,
+  "x86_64 release monkey launch event must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.launchEvidence.mainActivityVisible,
+  false,
+  "x86_64 release attempt must not claim MainActivity visibility",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.responsivenessEvidence.systemUiMarkedNotResponding,
+  true,
+  "x86_64 release systemui ANR process evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.responsivenessEvidence.launcherMarkedNotResponding,
+  true,
+  "x86_64 release launcher ANR process evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.responsivenessEvidence.launcherAnrDialogFocused,
+  true,
+  "x86_64 release launcher ANR dialog evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.x86OnlyReleaseAttempt.responsivenessEvidence.result,
+  "x86_release_installed_but_launcher_system_anr_prevented_app_foreground_validation",
+  "x86_64 release runtime result changed unexpectedly",
+);
 assert(
-  /API 30 direct release APK install pushed the APK but broke the package service/.test(nativeLaunchAttemptReport.limitation),
+  /x86_64-only release APK reduced package size/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
