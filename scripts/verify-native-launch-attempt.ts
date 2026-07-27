@@ -46,6 +46,19 @@ const RELEASE_RUNTIME_FILES = {
   appStartupLogcat: releaseRuntimeFile("android-api35-release-logcat-app-startup.txt"),
   logcat: releaseRuntimeFile("android-api35-release-logcat-tail.txt"),
 };
+const API30_RELEASE_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-api30-release");
+const api30ReleaseRuntimeFile = (name: string) => path.join(API30_RELEASE_RUNTIME_DIR, name);
+const API30_RELEASE_RUNTIME_FILES = {
+  observedAt: api30ReleaseRuntimeFile("android-api30-release-attempt-observed-at.txt"),
+  installAttempt: api30ReleaseRuntimeFile("android-api30-release-install-attempt.txt"),
+  versionAfterInstall: api30ReleaseRuntimeFile("android-api30-release-version.txt"),
+  bootanimAfterInstall: api30ReleaseRuntimeFile("android-api30-release-bootanim.txt"),
+  sysBootCompletedAfterInstall: api30ReleaseRuntimeFile("android-api30-release-sys-boot-completed.txt"),
+  pmSettingsAfterInstall: api30ReleaseRuntimeFile("android-api30-release-pm-settings-after-install.txt"),
+  pmAppAfterInstall: api30ReleaseRuntimeFile("android-api30-release-pm-app-after-install.txt"),
+  systemServerPidAfterInstall: api30ReleaseRuntimeFile("android-api30-release-system-server-pid.txt"),
+  logcatTailAfterInstall: api30ReleaseRuntimeFile("android-api30-release-logcat-tail.txt"),
+};
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const localLibPath = () => {
@@ -124,6 +137,14 @@ const releaseAppStartupLogcat = readIfExists(RELEASE_RUNTIME_FILES.appStartupLog
 const releaseLogcat = readIfExists(RELEASE_RUNTIME_FILES.logcat);
 const releaseAppProcessBlock = processBlock(releaseProcesses, "com.anonymous.bead_count");
 const releaseSystemUiProcessBlock = processBlock(releaseProcesses, "com.android.systemui");
+const api30ReleaseInstallAttempt = readIfExists(API30_RELEASE_RUNTIME_FILES.installAttempt);
+const api30ReleaseVersionAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.versionAfterInstall);
+const api30ReleaseBootanimAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.bootanimAfterInstall);
+const api30ReleaseSysBootCompletedAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.sysBootCompletedAfterInstall);
+const api30ReleasePmSettingsAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.pmSettingsAfterInstall);
+const api30ReleasePmAppAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.pmAppAfterInstall);
+const api30ReleaseSystemServerPidAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.systemServerPidAfterInstall);
+const api30ReleaseLogcatTailAfterInstall = readIfExists(API30_RELEASE_RUNTIME_FILES.logcatTailAfterInstall);
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -294,6 +315,68 @@ const releaseApkAttempt = {
   ],
 };
 
+const api30DirectReleaseAttempt = {
+  observedAt: "2026-07-28",
+  avdName: "bead_count_api30_light",
+  serial: "emulator-5584",
+  packageName: "com.anonymous.bead_count",
+  apk: {
+    path: RELEASE_APK_PATH,
+    presentAtGeneration: existsSync(RELEASE_APK_PATH),
+    bytes: fileSizeIfExists(RELEASE_APK_PATH),
+  },
+  deviceEvidenceBeforeInstall: {
+    androidRelease: "11",
+    abi: "x86_64",
+    wmSize: "720x1280",
+    wmDensity: "320",
+    bootAnimationState: "stopped",
+    packageManagerPreflight: "package:/system_ext/priv-app/Settings/Settings.apk",
+    sysBootCompleted: "empty_after_repeated_polling",
+  },
+  installEvidence: {
+    command: `adb -s emulator-5584 install --no-streaming -r -t ${RELEASE_APK_PATH}`,
+    pushedApk: /1 file pushed/.test(api30ReleaseInstallAttempt),
+    result: api30ReleaseInstallAttempt.match(/cmd: Failure calling service package: Broken pipe \(32\)/)?.[0] ?? "unknown",
+    packageServiceAfterInstall: /cmd: Can't find service: package/.test(
+      [api30ReleaseInstallAttempt, api30ReleasePmSettingsAfterInstall, api30ReleasePmAppAfterInstall].join("\n"),
+    )
+      ? "missing"
+      : "unknown",
+    appPackagePathAfterInstall: api30ReleasePmAppAfterInstall.trim() || "unknown",
+    settingsPackagePathAfterInstall: api30ReleasePmSettingsAfterInstall.trim() || "unknown",
+    deviceStateAfterInstall: /offline|closed|- waiting for device -/.test(
+      [
+        api30ReleaseVersionAfterInstall,
+        api30ReleaseBootanimAfterInstall,
+        api30ReleaseSysBootCompletedAfterInstall,
+        api30ReleaseSystemServerPidAfterInstall,
+        api30ReleaseLogcatTailAfterInstall,
+      ].join("\n"),
+    )
+      ? "offline_or_closed_after_system_service_failure"
+      : "unknown",
+  },
+  artifacts: Object.fromEntries(
+    Object.entries(API30_RELEASE_RUNTIME_FILES).map(([key, filePath]) => [
+      key,
+      {
+        path: path.relative(process.cwd(), filePath),
+        presentAtGeneration: existsSync(filePath),
+        bytes: fileSizeIfExists(filePath),
+      },
+    ]),
+  ),
+  result: "api30_release_install_broke_package_service_before_launch",
+  checks: [
+    "API 30 lightweight emulator reached adb device state with package manager available before install",
+    "Release APK push completed through adb install --no-streaming",
+    "Package install failed with cmd: Failure calling service package: Broken pipe (32)",
+    "After the install failure, pm/cmd package calls returned cmd: Can't find service: package or the device went offline",
+    "No API 30 release APK launch, picker, share-sheet, gesture, native visual review, or responsiveness validation could be executed",
+  ],
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -334,6 +417,7 @@ const report = {
   observedAttempt,
   directApkAttempt,
   releaseApkAttempt,
+  api30DirectReleaseAttempt,
   observedLog: {
     path: OBSERVED_LOG_PATH,
     presentAtGeneration: Boolean(observedLog),
@@ -348,9 +432,10 @@ const report = {
     "The direct APK launch produced native Activity evidence, but the app/runtime became non-responsive before picker, share-sheet, gesture, or visual validation could be executed",
     "A direct release APK built with embedded JS installed and launched on bead_count_api35_light",
     "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation",
+    "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch",
   ],
   limitation:
-    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
+    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
 };
 
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
@@ -454,6 +539,37 @@ assert.equal(
   "unexpected release APK launch result",
 );
 for (const artifact of Object.values(report.releaseApkAttempt.artifacts)) {
+  assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
+  assert(artifact.bytes > 0, `${artifact.path} is empty`);
+}
+assert.equal(report.api30DirectReleaseAttempt.apk.presentAtGeneration, true, "API 30 release APK is missing");
+assert(report.api30DirectReleaseAttempt.apk.bytes > 50 * 1024 * 1024, "API 30 release APK is unexpectedly small");
+assert.equal(
+  report.api30DirectReleaseAttempt.installEvidence.pushedApk,
+  true,
+  "API 30 release APK push evidence is missing",
+);
+assert.equal(
+  report.api30DirectReleaseAttempt.installEvidence.result,
+  "cmd: Failure calling service package: Broken pipe (32)",
+  "API 30 release install failure evidence changed unexpectedly",
+);
+assert.equal(
+  report.api30DirectReleaseAttempt.installEvidence.packageServiceAfterInstall,
+  "missing",
+  "API 30 package service disappearance was not recorded",
+);
+assert.equal(
+  report.api30DirectReleaseAttempt.installEvidence.deviceStateAfterInstall,
+  "offline_or_closed_after_system_service_failure",
+  "API 30 post-install device failure state was not recorded",
+);
+assert.equal(
+  report.api30DirectReleaseAttempt.result,
+  "api30_release_install_broke_package_service_before_launch",
+  "unexpected API 30 direct release result",
+);
+for (const artifact of Object.values(report.api30DirectReleaseAttempt.artifacts)) {
   assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
   assert(artifact.bytes > 0, `${artifact.path} is empty`);
 }

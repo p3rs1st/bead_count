@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T16:52:12.828Z",
+  "generatedAt": "2026-07-27T17:05:58.331Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -96,8 +96,7 @@
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
-        "List of devices attached",
-        "emulator-5584          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:9"
+        "List of devices attached"
       ],
       "stderrTail": []
     }
@@ -342,6 +341,90 @@
       "The no-KVM emulator still blocked interaction with a systemui ANR dialog and 100% janky frames, so picker/share/gesture/native visual validation did not pass"
     ]
   },
+  "api30DirectReleaseAttempt": {
+    "observedAt": "2026-07-28",
+    "avdName": "bead_count_api30_light",
+    "serial": "emulator-5584",
+    "packageName": "com.anonymous.bead_count",
+    "apk": {
+      "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+      "presentAtGeneration": true,
+      "bytes": 70643370
+    },
+    "deviceEvidenceBeforeInstall": {
+      "androidRelease": "11",
+      "abi": "x86_64",
+      "wmSize": "720x1280",
+      "wmDensity": "320",
+      "bootAnimationState": "stopped",
+      "packageManagerPreflight": "package:/system_ext/priv-app/Settings/Settings.apk",
+      "sysBootCompleted": "empty_after_repeated_polling"
+    },
+    "installEvidence": {
+      "command": "adb -s emulator-5584 install --no-streaming -r -t /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+      "pushedApk": true,
+      "result": "cmd: Failure calling service package: Broken pipe (32)",
+      "packageServiceAfterInstall": "missing",
+      "appPackagePathAfterInstall": "adb: device offline",
+      "settingsPackagePathAfterInstall": "adb: device offline",
+      "deviceStateAfterInstall": "offline_or_closed_after_system_service_failure"
+    },
+    "artifacts": {
+      "observedAt": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-attempt-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 26
+      },
+      "installAttempt": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-install-attempt.txt",
+        "presentAtGeneration": true,
+        "bytes": 1412
+      },
+      "versionAfterInstall": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-version.txt",
+        "presentAtGeneration": true,
+        "bytes": 14
+      },
+      "bootanimAfterInstall": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-bootanim.txt",
+        "presentAtGeneration": true,
+        "bytes": 20
+      },
+      "sysBootCompletedAfterInstall": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-sys-boot-completed.txt",
+        "presentAtGeneration": true,
+        "bytes": 20
+      },
+      "pmSettingsAfterInstall": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-pm-settings-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 20
+      },
+      "pmAppAfterInstall": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-pm-app-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 20
+      },
+      "systemServerPidAfterInstall": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-system-server-pid.txt",
+        "presentAtGeneration": true,
+        "bytes": 20
+      },
+      "logcatTailAfterInstall": {
+        "path": "docs/test-cases/native-runtime-api30-release/android-api30-release-logcat-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 23
+      }
+    },
+    "result": "api30_release_install_broke_package_service_before_launch",
+    "checks": [
+      "API 30 lightweight emulator reached adb device state with package manager available before install",
+      "Release APK push completed through adb install --no-streaming",
+      "Package install failed with cmd: Failure calling service package: Broken pipe (32)",
+      "After the install failure, pm/cmd package calls returned cmd: Can't find service: package or the device went offline",
+      "No API 30 release APK launch, picker, share-sheet, gesture, native visual review, or responsiveness validation could be executed"
+    ]
+  },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
     "presentAtGeneration": true,
@@ -416,7 +499,8 @@
     "A direct debug APK later installed and launched on bead_count_api35_light",
     "The direct APK launch produced native Activity evidence, but the app/runtime became non-responsive before picker, share-sheet, gesture, or visual validation could be executed",
     "A direct release APK built with embedded JS installed and launched on bead_count_api35_light",
-    "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation"
+    "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation",
+    "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch"
   ],
-  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
 }

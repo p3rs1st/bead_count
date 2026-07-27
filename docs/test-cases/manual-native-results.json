@@ -3,7 +3,7 @@
   "updatedAt": "2026-07-28",
   "summary": {
     "overallStatus": "blocked",
-    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the API 30 Expo Go path crashes, the API 35 debug APK reaches MainActivity but becomes non-responsive with an app ANR, the API 35 release APK reaches ReactNativeJS main but is blocked by system UI ANR in the no-KVM emulator, and no real-device evidence has been recorded.",
+    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the API 30 Expo Go path crashes, the API 30 direct release APK install breaks package service before launch, the API 35 debug APK reaches MainActivity but becomes non-responsive with an app ANR, the API 35 release APK reaches ReactNativeJS main but is blocked by system UI ANR in the no-KVM emulator, and no real-device evidence has been recorded.",
     "testedBy": "TRAE CLI",
     "executionWindow": "2026-07-27T11:38:50Z/2026-07-28T00:28:30Z",
     "environments": [
@@ -11,6 +11,7 @@
       "npx expo available",
       "Android SDK adb/emulator available under /data00/home/liucaiyu/Android/Sdk",
       "bead_count_api30_light reached sys.boot_completed=1 but crashed during Expo Go fetch",
+      "bead_count_api30_light direct app-release.apk install pushed the APK but failed with cmd: Failure calling service package: Broken pipe (32), after which package service was unavailable",
       "direct Android prebuild, assembleDebug, and assembleRelease succeeded in /tmp with a Tencent Gradle mirror, Tencent/Aliyun Maven mirrors, and user-local JDK 17",
       "bead_count_api35_light installed app-debug.apk and launched com.anonymous.bead_count/.MainActivity, then focused an Application Not Responding dialog with 100% janky frames in gfxinfo",
       "bead_count_api35_light installed app-release.apk with adb install --no-streaming, launched com.anonymous.bead_count/.MainActivity, reached ReactNativeJS main and hasShownUi=true, but systemui ANR and 100% janky frames blocked UIAutomator and native interaction",

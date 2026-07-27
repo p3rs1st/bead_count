@@ -270,6 +270,19 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
       result: string;
     };
   };
+  api30DirectReleaseAttempt: {
+    apk: {
+      presentAtGeneration: boolean;
+      bytes: number;
+    };
+    installEvidence: {
+      pushedApk: boolean;
+      result: string;
+      packageServiceAfterInstall: string;
+      deviceStateAfterInstall: string;
+    };
+    result: string;
+  };
   checks: string[];
   limitation: string;
 };
@@ -570,8 +583,30 @@ assert.equal(
   "release_started_main_but_native_interaction_blocked_by_emulator_system_anr",
   "release APK runtime result changed unexpectedly",
 );
+assert.equal(nativeLaunchAttemptReport.api30DirectReleaseAttempt.apk.presentAtGeneration, true, "API 30 direct release report must record generated APK");
+assert(nativeLaunchAttemptReport.api30DirectReleaseAttempt.apk.bytes > 50 * 1024 * 1024, "API 30 direct release APK is unexpectedly small");
+assert.equal(
+  nativeLaunchAttemptReport.api30DirectReleaseAttempt.installEvidence.pushedApk,
+  true,
+  "API 30 direct release APK push evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.api30DirectReleaseAttempt.installEvidence.result,
+  "cmd: Failure calling service package: Broken pipe (32)",
+  "API 30 direct release install failure changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.api30DirectReleaseAttempt.installEvidence.packageServiceAfterInstall,
+  "missing",
+  "API 30 package service failure must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.api30DirectReleaseAttempt.result,
+  "api30_release_install_broke_package_service_before_launch",
+  "API 30 direct release result changed unexpectedly",
+);
 assert(
-  /API 35 direct release APK reached ReactNativeJS main/.test(nativeLaunchAttemptReport.limitation),
+  /API 30 direct release APK install pushed the APK but broke the package service/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
@@ -775,6 +810,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-direct-build-attempt-report.json records that direct debug and release APK builds succeed with mirror/JDK workarounds",
       "docs/test-cases/native-launch-attempt-report.json records that API 35 debug APK install and MainActivity launch reached an ANR before picker execution",
       "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker execution",
+      "docs/test-cases/native-launch-attempt-report.json records that API 30 direct release APK install broke package service before app launch",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -818,6 +854,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced debug and release APKs",
       "docs/test-cases/native-launch-attempt-report.json records that debug APK install and launch reached ANR before native backup or share-sheet execution",
       "docs/test-cases/native-launch-attempt-report.json records that release APK install and launch reached ReactNativeJS main but systemui ANR blocked native backup/share-sheet interaction",
+      "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK direct install failed before backup/share-sheet execution because package service died",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -840,6 +877,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-direct-build-attempt-report.json records that direct debug and release APK builds succeeded",
       "docs/test-cases/native-launch-attempt-report.json records that API 35 debug APK launch reached MainActivity but was marked not responding with 100% janky frames",
       "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK launch reached ReactNativeJS main and hasShownUi=true, but the emulator still showed a systemui ANR with 100% janky frames",
+      "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not be launched because install broke package service",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -857,6 +895,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
       "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced app-debug.apk and app-release.apk",
       "docs/test-cases/native-launch-attempt-report.json records saved API 35 debug and release native launch screenshots, but focused ANR dialogs prevent visual approval",
+      "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not produce native screenshots because install failed before launch",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -878,7 +917,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
-      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 35 debug APK ANR evidence, and API 35 release APK system-ANR blocker evidence",
+      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, and API 35 release APK system-ANR blocker evidence",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],

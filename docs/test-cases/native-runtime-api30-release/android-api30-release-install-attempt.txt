@@ -1,0 +1,27 @@
+Command:
+/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 install --no-streaming -r -t /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk
+
+Observed environment:
+- AVD: bead_count_api30_light
+- Serial: emulator-5584
+- Android release: 11
+- ABI: x86_64
+- Package service preflight before install: package:/system_ext/priv-app/Settings/Settings.apk
+- wm size: Physical size: 720x1280
+- wm density: Physical density: 320
+- boot animation state before install: stopped
+- sys.boot_completed before install: empty after repeated polling
+
+Output:
+/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk: 1 file pushed, 0 skipped. 0.5 MB/s (70643370 bytes in 123.010s)
+Performing Push Install
+cmd: Failure calling service package: Broken pipe (32)
+
+Post-install service checks:
+- adb shell pm path com.anonymous.bead_count: cmd: Can't find service: package
+- adb shell pm path com.android.settings: cmd: Can't find service: package
+- adb shell cmd package list packages android: cmd: Can't find service: package
+- adb get-state: device before final shutdown, then offline after system death and emulator kill
+
+Conclusion:
+The API 30 direct release APK path did not reach app launch. The package manager service died during install, matching the system-service instability already seen on API 35 after package-service failures.

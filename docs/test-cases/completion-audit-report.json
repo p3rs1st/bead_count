@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T16:52:57.198Z",
+  "generatedAt": "2026-07-27T17:05:56.226Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -47,6 +47,7 @@
         "docs/test-cases/native-direct-build-attempt-report.json records that direct debug and release APK builds succeed with mirror/JDK workarounds",
         "docs/test-cases/native-launch-attempt-report.json records that API 35 debug APK install and MainActivity launch reached an ANR before picker execution",
         "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker execution",
+        "docs/test-cases/native-launch-attempt-report.json records that API 30 direct release APK install broke package service before app launch",
         "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
         "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
         "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases"
@@ -90,6 +91,7 @@
         "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced debug and release APKs",
         "docs/test-cases/native-launch-attempt-report.json records that debug APK install and launch reached ANR before native backup or share-sheet execution",
         "docs/test-cases/native-launch-attempt-report.json records that release APK install and launch reached ReactNativeJS main but systemui ANR blocked native backup/share-sheet interaction",
+        "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK direct install failed before backup/share-sheet execution because package service died",
         "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
         "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
         "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -110,6 +112,7 @@
         "docs/test-cases/native-direct-build-attempt-report.json records that direct debug and release APK builds succeeded",
         "docs/test-cases/native-launch-attempt-report.json records that API 35 debug APK launch reached MainActivity but was marked not responding with 100% janky frames",
         "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK launch reached ReactNativeJS main and hasShownUi=true, but the emulator still showed a systemui ANR with 100% janky frames",
+        "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not be launched because install broke package service",
         "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
         "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations"
       ],
@@ -127,6 +130,7 @@
         "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
         "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced app-debug.apk and app-release.apk",
         "docs/test-cases/native-launch-attempt-report.json records saved API 35 debug and release native launch screenshots, but focused ANR dialogs prevent visual approval",
+        "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not produce native screenshots because install failed before launch",
         "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
         "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence"
       ],
@@ -146,7 +150,7 @@
         "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
         "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
         "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
-        "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 35 debug APK ANR evidence, and API 35 release APK system-ANR blocker evidence",
+        "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, and API 35 release APK system-ANR blocker evidence",
         "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
         "docs/verification.md lists commands, generated cases, manual plan, and environment notes"
       ],
@@ -377,7 +381,7 @@
     ],
     "nativeBundleLimitation": "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device.",
     "nativeLaunchAttemptResult": "emulator_crashed_during_expo_go_fetch",
-    "nativeLaunchAttemptLimitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
+    "nativeLaunchAttemptLimitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
     "nativeDirectBuildAttemptResult": "apk_built_with_mirrors",
     "nativeDirectBuildAttemptLimitation": "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
     "androidEmulatorProbeResult": "adb_online_without_system_boot",
