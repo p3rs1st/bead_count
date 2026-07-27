@@ -1,0 +1,1443 @@
+import { StatusBar } from 'expo-status-bar';
+import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
+import {
+  Alert,
+  Image,
+  Modal,
+  Platform,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  StatusBar as NativeStatusBar,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  View,
+  type ImageStyle,
+  type KeyboardTypeOptions,
+} from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { applyDeltas, buildBeadDelta, displayCode, getPatternShortage, patternToDeltas } from './src/lib/inventory';
+import { exportInventoryExcel, exportPatternExcel, buildBackupZip, parseBackupZip, parseExcelDeltas } from './src/lib/files';
+import { copyPatternImage, createAccount, createEntityId, emptyAccountData, loadState, saveState, writePatternImageBase64 } from './src/lib/storage';
+import { recognizePatternImage } from './src/lib/patternRecognition';
+import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
+import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
+
+type Tab = 'inventory' | 'patterns' | 'data' | 'accounts';
+
+const TABS: { key: Tab; label: string }[] = [
+  { key: 'inventory', label: '库存' },
+  { key: 'patterns', label: '图纸' },
+  { key: 'data', label: '数据' },
+  { key: 'accounts', label: '账号' },
+];
+
+const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
+const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.currentHeight ?? 0 : 0;
+const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
+const bottomTabsHeight = 66 + bottomSafeInset;
+
+const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
+  if (status === 'success') {
+    return '识别成功';
+  }
+  if (status === 'failed') {
+    return '识别失败';
+  }
+  if (status === 'recognizing') {
+    return '识别中';
+  }
+  return '未识别';
+};
+
+const hexToRgb = (hex?: string) => {
+  const normalized = hex?.replace('#', '') ?? '';
+  if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) {
+    return null;
+  }
+  return {
+    r: Number.parseInt(normalized.slice(0, 2), 16),
+    g: Number.parseInt(normalized.slice(2, 4), 16),
+    b: Number.parseInt(normalized.slice(4, 6), 16),
+  };
+};
+
+const readableTextColor = (hex?: string) => {
+  const rgb = hexToRgb(hex);
+  if (!rgb) {
+    return '#1C242C';
+  }
+  const luminance = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000;
+  return luminance > 145 ? '#1C242C' : '#FFFFFF';
+};
+
+const uniqueSorted = (values: string[]) =>
+  Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+
+type ColorCodeInputProps = {
+  label: 'mard' | 'coco';
+  value: string;
+  options: string[];
+  focused: boolean;
+  onChangeText: (value: string) => void;
+  onFocus: () => void;
+  onBlur: () => void;
+};
+
+function ColorCodeInput({ label, value, options, focused, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
+  const searchValue = (label === 'coco' ? normalizeCocoCode(value) : value.trim()).toLowerCase();
+  const rawSearchValue = value.trim().toLowerCase();
+  const suggestions = options
+    .filter((option) => {
+      const optionValue = option.toLowerCase();
+      return !rawSearchValue || optionValue.includes(rawSearchValue) || optionValue.includes(searchValue);
+    })
+    .slice(0, 80);
+
+  return (
+    <View style={styles.comboBox}>
+      <TextInput
+        style={styles.input}
+        placeholder={label}
+        value={value}
+        onChangeText={onChangeText}
+        onFocus={onFocus}
+        onBlur={onBlur}
+        autoCorrect={false}
+        autoCapitalize="characters"
+      />
+      <Modal visible={focused} transparent animationType="fade" onRequestClose={onBlur}>
+        <Pressable style={styles.dropdownBackdrop} onPress={onBlur}>
+          <Pressable style={styles.dropdownPanel}>
+            <Text style={styles.dropdownTitle}>{label} 色号</Text>
+            <TextInput
+              style={styles.dropdownInput}
+              placeholder={`输入或搜索 ${label}`}
+              value={value}
+              onChangeText={onChangeText}
+              autoFocus
+              autoCorrect={false}
+              autoCapitalize="characters"
+            />
+            <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
+              {suggestions.length ? suggestions.map((option) => (
+                <Pressable
+                  key={option}
+                  style={styles.suggestionItem}
+                  onPress={() => {
+                    onChangeText(option);
+                    onBlur();
+                  }}
+                >
+                  <Text style={styles.suggestionText}>{option}</Text>
+                </Pressable>
+              )) : (
+                <View style={styles.suggestionItem}>
+                  <Text style={styles.suggestionMutedText}>无匹配色号，可继续手动输入</Text>
+                </View>
+              )}
+            </ScrollView>
+          </Pressable>
+        </Pressable>
+      </Modal>
+    </View>
+  );
+}
+
+function ZoomableImage({
+  uri,
+  width,
+  height,
+  dark = false,
+}: {
+  uri: string;
+  width: number;
+  height: number;
+  dark?: boolean;
+}) {
+  return (
+    <ScrollView
+      style={[styles.zoomableImageFrame, dark && styles.zoomableImageFrameDark, { width, height }]}
+      contentContainerStyle={[styles.zoomableImageContent, { width, height }]}
+      maximumZoomScale={5}
+      minimumZoomScale={1}
+      centerContent
+      bouncesZoom
+      showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
+    >
+      <Image
+        source={{ uri }}
+        style={[styles.zoomableImage, { width, height }] as ImageStyle}
+        resizeMode="contain"
+      />
+    </ScrollView>
+  );
+}
+
+export default function App() {
+  const windowSize = useWindowDimensions();
+  const [state, setState] = useState<AppState | null>(null);
+  const stateRef = useRef<AppState | null>(null);
+  const [tab, setTab] = useState<Tab>('inventory');
+  const [busy, setBusy] = useState('');
+  const [singleMard, setSingleMard] = useState('');
+  const [singleCoco, setSingleCoco] = useState('');
+  const [focusedColorField, setFocusedColorField] = useState<'mard' | 'coco' | 'queryMard' | 'queryCoco' | null>(null);
+  const [singleDelta, setSingleDelta] = useState('');
+  const [queryMard, setQueryMard] = useState('');
+  const [queryCoco, setQueryCoco] = useState('');
+  const [batchCodes, setBatchCodes] = useState('');
+  const [batchDelta, setBatchDelta] = useState('');
+  const [patternName, setPatternName] = useState('');
+  const [patternError, setPatternError] = useState('');
+  const [accountName, setAccountName] = useState('');
+  const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
+  const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
+
+  useEffect(() => {
+    loadState().then(setState).catch((error) => {
+      Alert.alert('加载失败', String(error));
+    });
+  }, []);
+
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
+  const activeAccount = state?.accounts.find((account) => account.id === state.activeAccountId);
+  const activeData = state ? state.dataByAccount[state.activeAccountId] ?? emptyAccountData() : emptyAccountData();
+  const totalBeads = useMemo(
+    () => activeData.inventory.reduce((sum, item) => sum + item.count, 0),
+    [activeData.inventory],
+  );
+  const mardOptions = useMemo(
+    () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard)),
+    [],
+  );
+  const cocoOptions = useMemo(
+    () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.coco)),
+    [],
+  );
+
+  const onSingleMardChange = (value: string) => {
+    const matchedColor = findPaletteColorByMard(value);
+    setSingleMard(matchedColor?.mard ?? value);
+    if (matchedColor) {
+      setSingleCoco(matchedColor.coco);
+    }
+  };
+
+  const onSingleCocoChange = (value: string) => {
+    const matchedColor = findPaletteColorByCoco(value);
+    setSingleCoco(matchedColor?.coco ?? value);
+    if (matchedColor) {
+      setSingleMard(matchedColor.mard);
+    }
+  };
+
+  const onQueryMardChange = (value: string) => {
+    const matchedColor = findPaletteColorByMard(value);
+    setQueryMard(matchedColor?.mard ?? value);
+    if (matchedColor) {
+      setQueryCoco(matchedColor.coco);
+    }
+  };
+
+  const onQueryCocoChange = (value: string) => {
+    const matchedColor = findPaletteColorByCoco(value);
+    setQueryCoco(matchedColor?.coco ?? value);
+    if (matchedColor) {
+      setQueryMard(matchedColor.mard);
+    }
+  };
+
+  const queryColor = findPaletteColorByMard(queryMard) ?? findPaletteColorByCoco(queryCoco);
+  const queryInventoryItem = queryColor
+    ? activeData.inventory.find((item) =>
+      normalizeMardCode(item.mard) === queryColor.mard || normalizeCocoCode(item.coco) === queryColor.coco,
+    )
+    : null;
+
+  const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
+    const current = stateRef.current;
+    if (!current) {
+      return;
+    }
+    const next: AppState = {
+      ...current,
+      dataByAccount: {
+        ...current.dataByAccount,
+        [current.activeAccountId]: updater(current.dataByAccount[current.activeAccountId] ?? emptyAccountData()),
+      },
+    };
+    stateRef.current = next;
+    setState(next);
+    await saveState(next);
+  };
+
+  const updateState = async (updater: (current: AppState) => AppState) => {
+    const current = stateRef.current;
+    if (!current) {
+      return;
+    }
+    const next = updater(current);
+    stateRef.current = next;
+    setState(next);
+    await saveState(next);
+  };
+
+  const runBusy = async (label: string, action: () => Promise<void>) => {
+    try {
+      setBusy(label);
+      await action();
+    } catch (error) {
+      Alert.alert(label, error instanceof Error ? error.message : String(error));
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const applyInventoryDeltas = async (deltas: BeadDelta[], title = '库存已更新') => {
+    if (!deltas.length) {
+      Alert.alert('没有可导入的记录', '请确认 mard 和 coco 至少有一列不为空。');
+      return;
+    }
+    await updateActiveData((data) => ({
+      ...data,
+      inventory: applyDeltas(data.inventory, deltas),
+    }));
+    Alert.alert(title, `已处理 ${deltas.length} 种拼豆。`);
+  };
+
+  const onSingleApply = async () => {
+    const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
+    if (!delta) {
+      Alert.alert('无法操作', '请填写 mard 或 coco，并填写有效数量。');
+      return;
+    }
+    await applyInventoryDeltas([delta]);
+    setSingleDelta('');
+  };
+
+  const parseBatchDeltas = () => {
+    const amount = Number(batchDelta);
+    if (!Number.isFinite(amount)) {
+      return [];
+    }
+    return batchCodes
+      .split(/\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const [mard = '', coco = ''] = line.split(/[,\s]+/);
+        return buildBeadDelta(mard, coco, amount);
+      })
+      .filter((item): item is BeadDelta => Boolean(item));
+  };
+
+  const onBatchApply = async () => {
+    await applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新');
+    setBatchDelta('');
+  };
+
+  const resetBatchInput = () => {
+    setBatchCodes('');
+    setBatchDelta('');
+  };
+
+  const fillCollectionToBatch = (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {
+    const collection = COLOR_COLLECTIONS.find((item) => item.id === collectionId);
+    if (!collection) {
+      return;
+    }
+    setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\n'));
+  };
+
+  const onImportExcel = async () => {
+    await runBusy('导入 Excel', async () => {
+      const file = await DocumentPicker.getDocumentAsync({
+        type: [
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          'application/vnd.ms-excel',
+          'text/csv',
+          '*/*',
+        ],
+        copyToCacheDirectory: true,
+      });
+      if (file.canceled) {
+        return;
+      }
+      const deltas = await parseExcelDeltas(file.assets[0].uri);
+      await applyInventoryDeltas(deltas, 'Excel 已导入');
+    });
+  };
+
+  const onImportPattern = async () => {
+    setPatternError('');
+    let importedPatternId = '';
+    try {
+      setBusy('选择图纸');
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        allowsEditing: false,
+        quality: 1,
+      });
+      setBusy('');
+      if (result.canceled) {
+        return;
+      }
+      const asset = result.assets[0];
+      const accountId = state?.activeAccountId;
+      if (!accountId) {
+        return;
+      }
+      const ext = asset.uri.split('.').pop() || 'jpg';
+      const imageUri = await copyPatternImage(asset.uri, ext);
+      const patternId = createEntityId('pattern');
+      importedPatternId = patternId;
+      const patternDisplayName = patternName.trim() || asset.fileName || `图纸 ${activeData.patterns.length + 1}`;
+      const pendingPattern: Pattern = {
+        id: patternId,
+        name: patternDisplayName,
+        imageUri,
+        importedAt: new Date().toISOString(),
+        beads: [],
+        status: 'available',
+        recognitionStatus: 'recognizing',
+        recognition: {
+          confidence: 'low',
+          note: '图纸已加入管理，正在识别色号用量。',
+        },
+      };
+      await updateActiveData((data) => ({
+        ...data,
+        patterns: [pendingPattern, ...data.patterns],
+      }));
+      setPatternName('');
+      setBusy('识别图纸');
+      const recognition = await recognizePatternImage(imageUri);
+      await updateState((current) => {
+        const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
+        return {
+          ...current,
+          dataByAccount: {
+            ...current.dataByAccount,
+            [accountId]: {
+              ...accountData,
+              patterns: accountData.patterns.map((item) =>
+                item.id === patternId
+                  ? {
+                    ...item,
+                    beads: recognition.beads,
+                    recognitionStatus: 'success',
+                    recognition: {
+                      method: recognition.method,
+                      confidence: recognition.confidence,
+                      note: `${item.name} 识别成功。${recognition.note}`,
+                    },
+                  }
+                  : item,
+              ),
+            },
+          },
+        };
+      });
+      Alert.alert(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setPatternError(message);
+      if (importedPatternId) {
+        await updateActiveData((data) => ({
+          ...data,
+          patterns: data.patterns.map((item) =>
+            item.id === importedPatternId
+              ? {
+                ...item,
+                recognitionStatus: 'failed',
+                recognition: {
+                  ...item.recognition,
+                  note: `${item.name} 识别失败。${message}`,
+                },
+              }
+              : item,
+          ),
+        }));
+      }
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const deductPattern = async (pattern: Pattern, force: boolean) => {
+    const shortage = getPatternShortage(activeData.inventory, pattern.beads);
+    if (shortage.length && !force) {
+      Alert.alert(
+        '库存不足',
+        shortage.slice(0, 5).map((item) => `${displayCode(item.bead.mard, item.bead.coco)} 缺 ${item.missing}`).join('\n'),
+      );
+      return;
+    }
+    await updateActiveData((data) => ({
+      inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, -1)),
+      patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'deducted' } : item),
+    }));
+    setSelectedPattern(null);
+    Alert.alert(force ? '已强制扣减' : '已扣减', '库存已经更新。');
+  };
+
+  const onPatternUsePress = (pattern: Pattern) => {
+    const shortage = getPatternShortage(activeData.inventory, pattern.beads);
+    const message = shortage.length
+      ? `库存不足 ${shortage.length} 种。可取消，或强制扣减至 0。`
+      : '当前库存满足该图纸。';
+    const actions: Parameters<typeof Alert.alert>[2] = [
+      { text: '取消', style: 'cancel' },
+      { text: '数量扣减', onPress: () => deductPattern(pattern, false) },
+    ];
+    if (shortage.length) {
+      actions.push({ text: '数量强制扣减', style: 'destructive', onPress: () => deductPattern(pattern, true) });
+    }
+    Alert.alert('选择图纸操作', message, actions);
+  };
+
+  const rollbackPattern = async (pattern: Pattern) => {
+    await updateActiveData((data) => ({
+      inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, 1)),
+      patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'available' } : item),
+    }));
+    Alert.alert('已回退图纸', '图纸用量已经加回库存。');
+  };
+
+  const deletePattern = (pattern: Pattern) => {
+    Alert.alert('删除图纸', `确认删除「${pattern.name}」？`, [
+      { text: '取消', style: 'cancel' },
+      {
+        text: '删除',
+        style: 'destructive',
+        onPress: async () => {
+          await updateActiveData((data) => ({
+            ...data,
+            patterns: data.patterns.filter((item) => item.id !== pattern.id),
+          }));
+          setSelectedPattern((current) => current?.id === pattern.id ? null : current);
+          setZoomedPattern((current) => current?.id === pattern.id ? null : current);
+        },
+      },
+    ]);
+  };
+
+  const onExportBackup = async () => {
+    if (!activeAccount) {
+      return;
+    }
+    await runBusy('导出数据', async () => {
+      await buildBackupZip(activeAccount, activeData);
+    });
+  };
+
+  const onImportBackup = async () => {
+    await runBusy('导入数据', async () => {
+      const file = await DocumentPicker.getDocumentAsync({
+        type: ['application/zip', 'application/x-zip-compressed', '*/*'],
+        copyToCacheDirectory: true,
+      });
+      if (file.canceled) {
+        return;
+      }
+      const { manifest, zip } = await parseBackupZip(file.assets[0].uri);
+      const imported = manifest.data;
+      const restoredPatterns = await Promise.all(imported.patterns.map(async (pattern) => {
+        const zipPath = manifest.patternImages?.[pattern.id];
+        if (!zipPath) {
+          return pattern;
+        }
+        const base64 = await zip.file(zipPath)?.async('base64');
+        if (!base64) {
+          return pattern;
+        }
+        const fileName = zipPath.split('/').pop() || `${pattern.id}.jpg`;
+        const imageUri = await writePatternImageBase64(fileName, base64);
+        return { ...pattern, id: createEntityId('pattern'), imageUri };
+      }));
+      await updateActiveData((data) => ({
+        inventory: applyDeltas(
+          data.inventory,
+          imported.inventory.map((item) => ({ mard: item.mard, coco: item.coco, delta: item.count })),
+        ),
+        patterns: [...restoredPatterns, ...data.patterns],
+      }));
+      Alert.alert('数据已导入', '库存已合并到当前账号，图纸已加入图纸管理。');
+    });
+  };
+
+  const addAccount = async () => {
+    const account = createAccount(accountName);
+    await updateState((current) => ({
+      activeAccountId: account.id,
+      accounts: [...current.accounts, account],
+      dataByAccount: {
+        ...current.dataByAccount,
+        [account.id]: emptyAccountData(),
+      },
+    }));
+    setAccountName('');
+    setTab('inventory');
+  };
+
+  if (!state) {
+    return (
+      <SafeAreaView style={styles.loading}>
+        <Text style={styles.loadingText}>正在加载本地库存</Text>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar style="dark" />
+      <NativeStatusBar backgroundColor="#FFFFFF" translucent={false} barStyle="dark-content" />
+      <View style={styles.header}>
+        <View>
+          <Text style={styles.title}>拼豆库存</Text>
+          <Text style={styles.subtitle}>{activeAccount?.name} · {activeData.inventory.length} 色 · {totalBeads} 个</Text>
+        </View>
+        {busy ? <Text style={styles.busy}>{busy}</Text> : null}
+      </View>
+
+      <ScrollView style={styles.content} contentContainerStyle={styles.contentInner}>
+        {tab === 'inventory' ? (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>单色增删</Text>
+            <View style={[styles.row, styles.comboRow]}>
+              <ColorCodeInput
+                label="mard"
+                value={singleMard}
+                options={mardOptions}
+                focused={focusedColorField === 'mard'}
+                onChangeText={onSingleMardChange}
+                onFocus={() => setFocusedColorField('mard')}
+                onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'mard' ? null : current), 120)}
+              />
+              <ColorCodeInput
+                label="coco"
+                value={singleCoco}
+                options={cocoOptions}
+                focused={focusedColorField === 'coco'}
+                onChangeText={onSingleCocoChange}
+                onFocus={() => setFocusedColorField('coco')}
+                onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'coco' ? null : current), 120)}
+              />
+            </View>
+            <View style={styles.row}>
+              <TextInput
+                style={styles.input}
+                placeholder="数量，负数为删"
+                value={singleDelta}
+                onChangeText={setSingleDelta}
+                keyboardType={numericKeyboard}
+              />
+              <Pressable style={styles.primaryButton} onPress={onSingleApply}>
+                <Text style={styles.primaryButtonText}>应用</Text>
+              </Pressable>
+            </View>
+
+            <Text style={styles.sectionTitle}>查询颜色数量</Text>
+            <View style={[styles.row, styles.comboRow]}>
+              <ColorCodeInput
+                label="mard"
+                value={queryMard}
+                options={mardOptions}
+                focused={focusedColorField === 'queryMard'}
+                onChangeText={onQueryMardChange}
+                onFocus={() => setFocusedColorField('queryMard')}
+                onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'queryMard' ? null : current), 120)}
+              />
+              <ColorCodeInput
+                label="coco"
+                value={queryCoco}
+                options={cocoOptions}
+                focused={focusedColorField === 'queryCoco'}
+                onChangeText={onQueryCocoChange}
+                onFocus={() => setFocusedColorField('queryCoco')}
+                onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'queryCoco' ? null : current), 120)}
+              />
+            </View>
+            <View style={styles.queryResultCard}>
+              <Text style={styles.queryResultLabel}>
+                {queryColor ? `${queryColor.mard} / ${queryColor.coco}` : '请选择或输入 MARD/COCO 色号'}
+              </Text>
+              <Text style={styles.queryResultCount}>{queryColor ? (queryInventoryItem?.count ?? 0) : '-'}</Text>
+            </View>
+
+            <Text style={styles.sectionTitle}>批量增删</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectionChips}>
+              {COLOR_COLLECTIONS.map((collection) => (
+                <Pressable key={collection.id} style={styles.collectionChip} onPress={() => fillCollectionToBatch(collection.id)}>
+                  <Text style={styles.collectionChipText}>{collection.label}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+            <TextInput
+              style={styles.textarea}
+              placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02'}
+              value={batchCodes}
+              onChangeText={setBatchCodes}
+              multiline
+              scrollEnabled
+            />
+            <View style={styles.row}>
+              <TextInput
+                style={styles.input}
+                placeholder="每种同增删数量"
+                value={batchDelta}
+                onChangeText={setBatchDelta}
+                keyboardType={numericKeyboard}
+              />
+              <Pressable style={styles.primaryButton} onPress={onBatchApply}>
+                <Text style={styles.primaryButtonText}>批量应用</Text>
+              </Pressable>
+              <Pressable style={styles.compactSecondaryButton} onPress={resetBatchInput}>
+                <Text style={styles.compactSecondaryButtonText}>重置</Text>
+              </Pressable>
+            </View>
+            <Pressable style={styles.secondaryButton} onPress={onImportExcel}>
+              <Text style={styles.secondaryButtonText}>从 Excel 导入增删记录</Text>
+            </Pressable>
+
+            <Text style={styles.sectionTitle}>当前库存</Text>
+            {activeData.inventory.length ? (
+              <View style={styles.inventoryGrid}>
+                {activeData.inventory.map((item) => {
+                  const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);
+                  const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
+                  const textColor = readableTextColor(backgroundColor);
+                  return (
+                    <View key={item.id} style={[styles.inventoryCell, { backgroundColor }]}>
+                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                        {normalizeMardCode(item.mard) || '-'}
+                      </Text>
+                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                        {normalizeCocoCode(item.coco) || '-'}
+                      </Text>
+                      <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                        {item.count}
+                      </Text>
+                    </View>
+                  );
+                })}
+              </View>
+            ) : <Text style={styles.emptyText}>还没有库存记录。</Text>}
+          </View>
+        ) : null}
+
+        {tab === 'patterns' ? (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>导入图纸</Text>
+            <TextInput style={styles.inputFull} placeholder="图纸名称" value={patternName} onChangeText={setPatternName} />
+            <Pressable style={styles.primaryButtonWide} onPress={onImportPattern}>
+              <Text style={styles.primaryButtonText}>选择图片并识别</Text>
+            </Pressable>
+            {patternError ? (
+              <View style={styles.errorPanel}>
+                <Text style={styles.errorText}>{patternError}</Text>
+              </View>
+            ) : null}
+            <View style={styles.infoPanel}>
+              <Text style={styles.infoTitle}>识别方式</Text>
+              <Text style={styles.note}>a. 优先读取图纸中的色号用量栏，识别常见“色号 + 数量”标签。</Text>
+              <Text style={styles.note}>b. 未读取到可信色号栏时，按图纸主体豆子格颜色统计。</Text>
+              <Text style={styles.note}>c. 仍无法按格统计时，按主体颜色聚类估算并提示低置信度。</Text>
+            </View>
+
+            <Text style={styles.sectionTitle}>图纸管理</Text>
+            {activeData.patterns.length ? activeData.patterns.map((pattern) => {
+              const canUsePattern = pattern.recognitionStatus === 'success' && pattern.beads.length > 0;
+              return (
+                <View key={pattern.id} style={styles.patternCard}>
+                  {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
+                  <View style={styles.patternBody}>
+                    <Text style={styles.itemTitle}>{pattern.name}</Text>
+                    <Text style={styles.itemMeta}>
+                      {recognitionStatusLabel(pattern.recognitionStatus)} · {pattern.beads.length} 色 · {pattern.status === 'deducted' ? '已扣减' : '未扣减'}
+                    </Text>
+                    {pattern.recognitionStatus === 'failed' ? (
+                      <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
+                    ) : null}
+                    <View style={styles.patternActions}>
+                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => setSelectedPattern(pattern)}>
+                        <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>明细</Text>
+                      </Pressable>
+                      <Pressable style={styles.smallButton} onPress={() => setZoomedPattern(pattern)}>
+                        <Text style={styles.smallButtonText}>放大</Text>
+                      </Pressable>
+                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => onPatternUsePress(pattern)}>
+                        <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>选择</Text>
+                      </Pressable>
+                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => rollbackPattern(pattern)}>
+                        <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>回退</Text>
+                      </Pressable>
+                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => exportPatternExcel(pattern)}>
+                        <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>导出</Text>
+                      </Pressable>
+                      <Pressable style={styles.dangerSmallButton} onPress={() => deletePattern(pattern)}>
+                        <Text style={styles.dangerSmallButtonText}>删除</Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                </View>
+              );
+            }) : <Text style={styles.emptyText}>还没有导入图纸。</Text>}
+          </View>
+        ) : null}
+
+        {tab === 'data' ? (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>导入导出</Text>
+            <Pressable style={styles.secondaryButton} onPress={() => exportInventoryExcel(activeData)}>
+              <Text style={styles.secondaryButtonText}>导出库存 Excel</Text>
+            </Pressable>
+            <Pressable style={styles.secondaryButton} onPress={onExportBackup}>
+              <Text style={styles.secondaryButtonText}>导出完整数据备份</Text>
+            </Pressable>
+            <Pressable style={styles.secondaryButton} onPress={onImportBackup}>
+              <Text style={styles.secondaryButtonText}>导入完整数据到当前账号</Text>
+            </Pressable>
+            <Text style={styles.note}>完整备份包含当前账号库存、图纸记录和图纸图片，导入时会合并到当前账号。</Text>
+          </View>
+        ) : null}
+
+        {tab === 'accounts' ? (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>账号切换</Text>
+            {state.accounts.map((account) => (
+              <Pressable
+                key={account.id}
+                style={[styles.accountRow, account.id === state.activeAccountId && styles.accountRowActive]}
+                onPress={() => updateState((current) => ({ ...current, activeAccountId: account.id }))}
+              >
+                <Text style={styles.itemTitle}>{account.name}</Text>
+                <Text style={styles.itemMeta}>{state.dataByAccount[account.id]?.inventory.length ?? 0} 色</Text>
+              </Pressable>
+            ))}
+            <TextInput style={styles.inputFull} placeholder="新账号名称" value={accountName} onChangeText={setAccountName} />
+            <Pressable style={styles.primaryButtonWide} onPress={addAccount}>
+              <Text style={styles.primaryButtonText}>创建并切换</Text>
+            </Pressable>
+          </View>
+        ) : null}
+      </ScrollView>
+
+      <View style={styles.tabs}>
+        {TABS.map((item) => (
+          <Pressable key={item.key} style={[styles.tab, tab === item.key && styles.tabActive]} onPress={() => setTab(item.key)}>
+            <Text style={[styles.tabText, tab === item.key && styles.tabTextActive]}>{item.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+
+      <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={() => setSelectedPattern(null)}>
+        <SafeAreaView style={styles.modal}>
+          <View style={styles.header}>
+            <Text style={styles.title}>{selectedPattern?.name}</Text>
+            <Pressable style={styles.smallButton} onPress={() => setSelectedPattern(null)}>
+              <Text style={styles.smallButtonText}>关闭</Text>
+            </Pressable>
+          </View>
+          <ScrollView style={styles.content} contentContainerStyle={styles.contentInner}>
+            {selectedPattern ? (
+              <Text style={styles.itemMeta}>
+                {recognitionStatusLabel(selectedPattern.recognitionStatus)} · {selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}
+              </Text>
+            ) : null}
+            <Text style={styles.note}>{selectedPattern?.recognition.note}</Text>
+            {selectedPattern?.imageUri ? (
+              <View style={styles.detailImageWrap}>
+                <ZoomableImage
+                  uri={selectedPattern.imageUri}
+                  width={Math.max(280, windowSize.width - 32)}
+                  height={260}
+                />
+                <Pressable style={styles.imageHintButton} onPress={() => setZoomedPattern(selectedPattern)}>
+                  <Text style={styles.imageHint}>打开全屏</Text>
+                </Pressable>
+              </View>
+            ) : null}
+            {selectedPattern?.beads.map((bead) => (
+              <View key={`${bead.key}_${bead.count}`} style={styles.listItem}>
+                <View style={styles.colorName}>
+                  <View style={[styles.swatch, { backgroundColor: bead.colorHex }]} />
+                  <Text style={styles.itemTitle}>{displayCode(bead.mard, bead.coco)}</Text>
+                </View>
+                <Text style={styles.count}>{bead.count}</Text>
+              </View>
+            ))}
+            {selectedPattern && !selectedPattern.beads.length ? (
+              <Text style={styles.emptyText}>还没有识别到图纸用量。</Text>
+            ) : null}
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
+
+      <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={() => setZoomedPattern(null)}>
+        <SafeAreaView style={styles.zoomModal}>
+          <View style={styles.zoomHeader}>
+            <Text style={styles.zoomTitle}>{zoomedPattern?.name}</Text>
+            <Pressable style={styles.smallButton} onPress={() => setZoomedPattern(null)}>
+              <Text style={styles.smallButtonText}>关闭</Text>
+            </Pressable>
+          </View>
+          <View style={styles.zoomCanvas}>
+            {zoomedPattern?.imageUri ? (
+              <ZoomableImage
+                uri={zoomedPattern.imageUri}
+                width={windowSize.width}
+                height={Math.max(320, windowSize.height - 80)}
+                dark
+              />
+            ) : null}
+          </View>
+        </SafeAreaView>
+      </Modal>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F7F8FA',
+  },
+  loading: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F7F8FA',
+  },
+  loadingText: {
+    color: '#263238',
+    fontSize: 16,
+  },
+  header: {
+    paddingHorizontal: 18,
+    paddingTop: 12 + androidStatusBarInset,
+    paddingBottom: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderBottomColor: '#E1E5EA',
+    borderBottomWidth: 1,
+  },
+  title: {
+    color: '#1C242C',
+    fontSize: 24,
+    fontWeight: '700',
+  },
+  subtitle: {
+    marginTop: 4,
+    color: '#62707D',
+    fontSize: 13,
+  },
+  busy: {
+    color: '#0F766E',
+    fontSize: 13,
+  },
+  content: {
+    flex: 1,
+  },
+  contentInner: {
+    padding: 16,
+    paddingBottom: bottomTabsHeight + 24,
+  },
+  section: {
+    gap: 12,
+  },
+  sectionTitle: {
+    marginTop: 6,
+    color: '#1C242C',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  comboRow: {
+    alignItems: 'flex-start',
+  },
+  comboBox: {
+    flex: 1,
+  },
+  dropdownBackdrop: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    backgroundColor: 'rgba(12, 18, 24, 0.18)',
+    paddingHorizontal: 18,
+    paddingTop: 126,
+  },
+  dropdownPanel: {
+    maxHeight: 420,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#B9C2CC',
+    backgroundColor: '#FFFFFF',
+    padding: 12,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.18,
+    shadowRadius: 14,
+    elevation: 10,
+  },
+  dropdownTitle: {
+    color: '#1C242C',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  dropdownInput: {
+    minHeight: 42,
+    marginTop: 10,
+    borderWidth: 1,
+    borderColor: '#D5DBE3',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    backgroundColor: '#FFFFFF',
+    color: '#1C242C',
+  },
+  input: {
+    flex: 1,
+    minHeight: 44,
+    borderWidth: 1,
+    borderColor: '#D5DBE3',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    backgroundColor: '#FFFFFF',
+    color: '#1C242C',
+  },
+  suggestionMenu: {
+    marginTop: 6,
+    maxHeight: 300,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#B9C2CC',
+    backgroundColor: '#FFFFFF',
+    overflow: 'hidden',
+  },
+  suggestionItem: {
+    minHeight: 40,
+    justifyContent: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: '#EDF1F5',
+    paddingHorizontal: 12,
+  },
+  suggestionText: {
+    color: '#1C242C',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  suggestionMutedText: {
+    color: '#7A8794',
+    fontSize: 14,
+  },
+  collectionChips: {
+    gap: 8,
+    paddingRight: 12,
+  },
+  collectionChip: {
+    minHeight: 36,
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#A9B4C0',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+  },
+  collectionChipText: {
+    color: '#263238',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  inputFull: {
+    minHeight: 44,
+    borderWidth: 1,
+    borderColor: '#D5DBE3',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    backgroundColor: '#FFFFFF',
+    color: '#1C242C',
+  },
+  textarea: {
+    height: 132,
+    maxHeight: 132,
+    borderWidth: 1,
+    borderColor: '#D5DBE3',
+    borderRadius: 8,
+    padding: 12,
+    backgroundColor: '#FFFFFF',
+    color: '#1C242C',
+    textAlignVertical: 'top',
+  },
+  primaryButton: {
+    minWidth: 96,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: '#1565C0',
+    paddingHorizontal: 14,
+  },
+  primaryButtonWide: {
+    minHeight: 46,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: '#1565C0',
+    paddingHorizontal: 14,
+  },
+  primaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  secondaryButton: {
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#A9B4C0',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 14,
+  },
+  secondaryButtonText: {
+    color: '#263238',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  compactSecondaryButton: {
+    minWidth: 68,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#A9B4C0',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+  },
+  compactSecondaryButtonText: {
+    color: '#263238',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  inventoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  inventoryCell: {
+    width: '23%',
+    minWidth: 74,
+    aspectRatio: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#A9B4C0',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 6,
+    paddingVertical: 8,
+  },
+  inventoryCodeText: {
+    width: '100%',
+    textAlign: 'center',
+    color: '#1C242C',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  inventoryCountText: {
+    width: '100%',
+    marginTop: 4,
+    textAlign: 'center',
+    color: '#1B5E20',
+    fontSize: 18,
+    fontWeight: '800',
+  },
+  queryResultCard: {
+    minHeight: 62,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#D9E0E8',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  queryResultLabel: {
+    flex: 1,
+    color: '#52616F',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  queryResultCount: {
+    minWidth: 72,
+    textAlign: 'right',
+    color: '#1C242C',
+    fontSize: 28,
+    fontWeight: '800',
+  },
+  listItem: {
+    minHeight: 62,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E1E5EA',
+    backgroundColor: '#FFFFFF',
+    padding: 12,
+  },
+  itemTitle: {
+    color: '#1C242C',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  itemMeta: {
+    marginTop: 3,
+    color: '#687684',
+    fontSize: 12,
+  },
+  count: {
+    minWidth: 54,
+    textAlign: 'right',
+    color: '#1B5E20',
+    fontSize: 20,
+    fontWeight: '800',
+  },
+  emptyText: {
+    color: '#687684',
+    fontSize: 14,
+  },
+  patternCard: {
+    flexDirection: 'row',
+    gap: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E1E5EA',
+    backgroundColor: '#FFFFFF',
+    padding: 10,
+  },
+  patternImage: {
+    width: 76,
+    height: 76,
+    borderRadius: 6,
+    backgroundColor: '#E9EDF2',
+  },
+  patternBody: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  patternActions: {
+    marginTop: 10,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  smallButton: {
+    minHeight: 34,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#B9C2CC',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 10,
+  },
+  smallButtonText: {
+    color: '#263238',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  disabledButton: {
+    borderColor: '#D9E0E8',
+    backgroundColor: '#F4F6F8',
+  },
+  disabledButtonText: {
+    color: '#9AA5B1',
+  },
+  patternErrorText: {
+    marginTop: 6,
+    color: '#B42318',
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  dangerSmallButton: {
+    minHeight: 34,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#C62828',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 10,
+  },
+  dangerSmallButtonText: {
+    color: '#C62828',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  note: {
+    color: '#52616F',
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  infoPanel: {
+    gap: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#D9E0E8',
+    backgroundColor: '#FFFFFF',
+    padding: 12,
+  },
+  errorPanel: {
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#F2B8B5',
+    backgroundColor: '#FFF4F3',
+    padding: 10,
+  },
+  errorText: {
+    color: '#B42318',
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  infoTitle: {
+    color: '#1C242C',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  accountRow: {
+    minHeight: 58,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E1E5EA',
+    backgroundColor: '#FFFFFF',
+    padding: 12,
+  },
+  accountRowActive: {
+    borderColor: '#1565C0',
+    backgroundColor: '#EAF3FF',
+  },
+  tabs: {
+    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingTop: 10,
+    paddingBottom: 14 + bottomSafeInset,
+    backgroundColor: '#FFFFFF',
+    borderTopColor: '#E1E5EA',
+    borderTopWidth: 1,
+  },
+  tab: {
+    flex: 1,
+    minHeight: 42,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: '#EEF2F5',
+  },
+  tabActive: {
+    backgroundColor: '#1565C0',
+  },
+  tabText: {
+    color: '#42505E',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  tabTextActive: {
+    color: '#FFFFFF',
+  },
+  modal: {
+    flex: 1,
+    backgroundColor: '#F7F8FA',
+  },
+  detailImageWrap: {
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#D9E0E8',
+    backgroundColor: '#FFFFFF',
+    overflow: 'hidden',
+  },
+  imageHintButton: {
+    minHeight: 34,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopWidth: 1,
+    borderTopColor: '#E1E5EA',
+  },
+  imageHint: {
+    padding: 8,
+    color: '#52616F',
+    fontSize: 12,
+    textAlign: 'center',
+  },
+  zoomModal: {
+    flex: 1,
+    backgroundColor: '#111820',
+  },
+  zoomHeader: {
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingTop: androidStatusBarInset,
+    borderBottomWidth: 1,
+    borderBottomColor: '#263442',
+  },
+  zoomTitle: {
+    flex: 1,
+    color: '#FFFFFF',
+    fontSize: 17,
+    fontWeight: '700',
+  },
+  zoomCanvas: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  zoomableImageFrame: {
+    backgroundColor: '#E9EDF2',
+  },
+  zoomableImageFrameDark: {
+    backgroundColor: '#111820',
+  },
+  zoomableImageContent: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  zoomableImage: {
+    backgroundColor: 'transparent',
+  },
+  colorName: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  swatch: {
+    width: 24,
+    height: 24,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: '#9AA6B2',
+  },
+});

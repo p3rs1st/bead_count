@@ -1,0 +1,162 @@
+import { BeadDelta, BeadItem, PatternBead } from "./types";
+import { completePaletteCodes, isKnownPalettePair, normalizeCocoCode, normalizeMardCode } from "./palette";
+
+export const normalizeCode = (value: unknown) => String(value ?? "").trim().toUpperCase();
+
+export const beadKey = (mard: string, coco: string) =>
+  `${normalizeMardCode(mard).toLowerCase()}::${normalizeCocoCode(coco).toLowerCase()}`;
+
+export const beadId = (mard: string, coco: string) =>
+  encodeURIComponent(beadKey(mard, coco));
+
+export const displayCode = (mard: string, coco: string) => {
+  const mardText = normalizeMardCode(mard);
+  const cocoText = normalizeCocoCode(coco);
+  if (mardText && cocoText) {
+    return `M ${mardText} / C ${cocoText}`;
+  }
+  if (mardText) {
+    return `M ${mardText}`;
+  }
+  if (cocoText) {
+    return `C ${cocoText}`;
+  }
+  return "未标记";
+};
+
+const splitMardCode = (mard: string) => {
+  const normalized = normalizeMardCode(mard);
+  const match = normalized.match(/^([A-Z]+)(\d+)$/);
+  if (!match) {
+    return { prefix: normalized, number: Number.POSITIVE_INFINITY };
+  }
+  return {
+    prefix: match[1],
+    number: Number.parseInt(match[2], 10),
+  };
+};
+
+export const compareInventoryByMard = (a: Pick<BeadItem, "mard" | "coco">, b: Pick<BeadItem, "mard" | "coco">) => {
+  const left = splitMardCode(a.mard);
+  const right = splitMardCode(b.mard);
+  const prefixCompare = left.prefix.localeCompare(right.prefix);
+  if (prefixCompare !== 0) {
+    return prefixCompare;
+  }
+  if (left.number !== right.number) {
+    return left.number - right.number;
+  }
+  return normalizeCocoCode(a.coco).localeCompare(normalizeCocoCode(b.coco));
+};
+
+export const buildBeadDelta = (
+  mard: unknown,
+  coco: unknown,
+  delta: unknown,
+): BeadDelta | null => {
+  if (!isKnownPalettePair(mard, coco)) {
+    return null;
+  }
+  const { mard: mardText, coco: cocoText } = completePaletteCodes(mard, coco);
+  if (!mardText && !cocoText) {
+    return null;
+  }
+  const numericDelta =
+    delta === "" || delta === null || delta === undefined
+      ? 0
+      : Number(delta);
+  if (!Number.isFinite(numericDelta)) {
+    return null;
+  }
+  return {
+    mard: normalizeMardCode(mardText),
+    coco: normalizeCocoCode(cocoText),
+    delta: Math.trunc(numericDelta),
+  };
+};
+
+export const sanitizeInventory = (inventory: BeadItem[]) => {
+  const map = new Map<string, BeadItem>();
+
+  inventory.forEach((item) => {
+    if (!isKnownPalettePair(item.mard, item.coco) || !Number.isFinite(item.count)) {
+      return;
+    }
+    const completed = completePaletteCodes(item.mard, item.coco);
+    if (!completed.mard || !completed.coco) {
+      return;
+    }
+    const count = Math.max(0, Math.trunc(item.count));
+    const key = beadKey(completed.mard, completed.coco);
+    const existing = map.get(key);
+    map.set(key, {
+      id: existing?.id ?? beadId(completed.mard, completed.coco),
+      mard: completed.mard,
+      coco: completed.coco,
+      count: (existing?.count ?? 0) + count,
+      updatedAt: existing?.updatedAt ?? item.updatedAt ?? new Date().toISOString(),
+    });
+  });
+
+  return Array.from(map.values()).sort(compareInventoryByMard);
+};
+
+export const applyDeltas = (inventory: BeadItem[], deltas: BeadDelta[]) => {
+  const map = new Map<string, BeadItem>();
+  const now = new Date().toISOString();
+
+  sanitizeInventory(inventory).forEach((item) => {
+    map.set(beadKey(item.mard, item.coco), { ...item });
+  });
+
+  deltas.forEach((delta) => {
+    if (!isKnownPalettePair(delta.mard, delta.coco)) {
+      return;
+    }
+    const completed = completePaletteCodes(delta.mard, delta.coco);
+    const key = beadKey(completed.mard, completed.coco);
+    const existing = map.get(key);
+    const nextCount = Math.max(0, (existing?.count ?? 0) + delta.delta);
+    map.set(key, {
+      id: existing?.id ?? beadId(completed.mard, completed.coco),
+      mard: normalizeMardCode(existing?.mard || completed.mard),
+      coco: normalizeCocoCode(existing?.coco || completed.coco),
+      count: nextCount,
+      updatedAt: now,
+    });
+  });
+
+  return Array.from(map.values()).sort(compareInventoryByMard);
+};
+
+export const patternToDeltas = (
+  beads: PatternBead[],
+  multiplier: 1 | -1,
+): BeadDelta[] =>
+  beads.map((bead) => ({
+    mard: bead.mard,
+    coco: bead.coco,
+    delta: bead.count * multiplier,
+  }));
+
+export const getInventoryCount = (
+  inventory: BeadItem[],
+  bead: Pick<BeadItem, "mard" | "coco">,
+) =>
+  inventory.find((item) => beadKey(item.mard, item.coco) === beadKey(bead.mard, bead.coco))
+    ?.count ?? 0;
+
+export const getPatternShortage = (
+  inventory: BeadItem[],
+  beads: PatternBead[],
+) =>
+  beads
+    .map((bead) => {
+      const available = getInventoryCount(inventory, bead);
+      return {
+        bead,
+        available,
+        missing: Math.max(0, bead.count - available),
+      };
+    })
+    .filter((item) => item.missing > 0);

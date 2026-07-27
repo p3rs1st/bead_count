@@ -1,0 +1,101 @@
+export type BeadPaletteColor = {
+  mard: string;
+  coco: string;
+  collection: "mard-coco-221" | "mard-coco-all";
+  hex?: string;
+};
+
+// Source: dehumaker.cn inventory color chart API, fetched 2026-07-23.
+// COCO codes are normalized to two digit numeric suffixes, e.g. E2 -> E02.
+const BASE_221_MAPPINGS = [
+  "A1=E02=#FAF5CD|A2=E01=#FCFED6|A3=E05=#FCFF92|A4=E07=#F7EC5C|A5=D03=#FFE44B|A6=D05=#FDA951|A7=D08=#FA8C4F|A8=E08=#F9E045|A9=D06=#F99C5F|A10=D07=#F47E36|A11=D01=#FEDB99|A12=K09=#FDA276|A13=D04=#FEC667|A14=C05=#F85842|A15=E04=#FBF65E|A16=E03=#FEFF97|A17=E06=#FDE173|A18=D02=#FCBF80|A19=K10=#FD7E77|A20=E09=#F9D66E|A21=E10=#FAE393|A22=E11=#EDF878|A23=E12=#E1C9BD|A24=E13=#F3F6A9|A25=E14=#FFD785|A26=E15=#FEC832|B1=F05=#DFF139|B2=F08=#64F343|B3=F04=#9FF685|B4=F09=#5FDF34|B5=F10=#39E158|B6=G04=#64E0A4",
+  "B7=G05=#3FAE7C|B8=F11=#1D9E54|B9=F16=#2A5037|B10=G03=#9AD1BA|B11=F14=#627032|B12=F12=#1A6E3D|B13=F02=#C8E87D|B14=F06=#ACE84C|B15=F15=#305335|B16=F03=#C0ED9C|B17=F13=#9EB33E|B18=F07=#E6ED4F|B19=G06=#26B78E|B20=G02=#CAEDCF|B21=G07=#176268|B22=G08=#0A4241|B23=F17=#343B1A|B24=F01=#E8FAA6|B25=F18=#4E846D|B26=F19=#907C35|B27=F20=#D0E0AF|B28=F21=#9EE5BB|B29=F22=#C6DF5F|B30=F23=#E3FBB1|B31=F24=#B2E694|B32=F25=#92AD60|C1=G01=#FFFEE4|C2=H03=#ABF8FE|C3=H04=#9EE0F8|C4=H05=#44CDFB|C5=H07=#06ABE3|C6=H08=#54A7E9",
+  "C7=H13=#3977CC|C8=H14=#0F52BD|C9=H16=#3349C3|C10=H09=#3DBBE3|C11=H10=#2ADED3|C12=H23=#1E334E|C13=H01=#CDE7FE|C14=H02=#D6FDFC|C15=H11=#21C5C4|C16=H18=#1858A2|C17=H19=#02D1F3|C18=H24=#213244|C19=H12=#188690|C20=H17=#1A70A9|C21=H06=#BEDDFC|C22=H25=#6BB1BB|C23=H26=#C8E2F9|C24=H27=#7EC5F9|C25=H28=#A9E8E0|C26=H29=#42ADD1|C27=H30=#D0DEEF|C28=H31=#BDCEED|C29=H32=#364A89|D1=J07=#ACB7EF|D2=J08=#868DD3|D3=H15=#3653AF|D4=H20=#162C7E|D5=J12=#B34EC6|D6=J11=#B37BDC|D7=J15=#8758A9|D8=J03=#E3D2FE|D9=J04=#D6BAF5",
+  "D10=J19=#301A49|D11=J06=#BCBAE2|D12=J10=#DC99CE|D13=J14=#B5038F|D14=J16=#882893|D15=H22=#2F1E8E|D16=J01=#E2E4F0|D17=J05=#C7D3F9|D18=J13=#9A64B8|D19=J09=#D8C2D9|D20=J17=#9C34AD|D21=J18=#940595|D22=H21=#383995|D23=J02=#FADBF8|D24=J20=#768AE1|D25=J21=#4950C2|D26=J22=#D6C6EB|E1=K03=#F6D4CB|E2=K15=#FCC1DD|E3=K17=#F6BDE8|E4=K21=#E9639E|E5=K19=#F1559F|E6=K22=#EC4072|E7=K25=#C63674|E8=K12=#FDDBE9|E9=K18=#E575C7|E10=K23=#D33997|E11=K02=#F7DAD4|E12=K16=#F893BF|E13=K24=#B5026A|E14=K05=#FAD4BF|E15=K04=#F5C9CA",
+  "E16=K01=#FBF4EC|E17=K11=#F7E3EC|E18=K13=#FBCBDB|E19=K14=#F6BBD1|E20=K26=#D7C6CE|E21=K27=#C09DA4|E22=K28=#B58B9F|E23=K29=#937D8A|E24=K30=#DEBEE5|F1=K08=#FF9280|F2=C02=#F73D48|F3=C03=#EF4D3E|F4=C06=#F92B40|F5=C07=#E30328|F6=Z21=#913635|F7=C10=#911932|F8=C09=#BB0126|F9=K20=#E0677A|F10=Z20=#874628|F11=Z23=#6F321D|F12=C01=#F8516D|F13=C04=#F45C45|F14=K07=#FCADB2|F15=C08=#D50527|F16=K06=#F8C0A9|F17=K31=#E89B7D|F18=K32=#D07E4A|F19=K33=#BE454A|F20=K34=#C69495|F21=K35=#F2BBC6|F22=K36=#F7C3D0|F23=K37=#EC806D",
+  "F24=K38=#E09DAF|F25=K39=#E84854|G1=Z02=#FFE4D3|G2=Z05=#FCC6AC|G3=Z06=#F1C4A5|G4=Z08=#DCB387|G5=Z10=#E7B34E|G6=Z11=#F3A014|G7=Z18=#98503A|G8=Z22=#4B2B1C|G9=Z09=#E4B685|G10=Z15=#DA8C42|G11=Z07=#DAC898|G12=Z13=#FEC993|G13=Z14=#B2714B|G14=Z17=#8B684C|G15=Z03=#F6F8E3|G16=Z04=#F2D8C1|G17=Z16=#79544E|G18=Z01=#FFE4D6|G19=Z12=#DD7D41|G20=Z19=#A5452F|G21=Z24=#B38561|H1=A02=#FBFBFB|H2=A01=#FFFFFF|H3=B03=#B4B4B4|H4=B05=#878787|H5=B06=#464648|H6=B07=#2C2C2C|H7=B09=#010101|H8=A09=#E7D6DC|H9=A08=#EFEDEE",
+  "H10=A10=#ECEAEB|H11=B01=#CDCDCD|H12=A04=#FDF6EE|H13=A06=#F4EFD1|H14=B02=#CED7D4|H15=B04=#98A6A6|H16=B08=#1B1213|H17=A07=#F0EEEF|H18=A03=#FCFFF8|H19=A05=#F2EEE5|H20=B10=#96A09F|H21=A11=#F8FBE6|H22=A12=#CACADA|H23=B11=#9B9C94|M1=Y01=#BBC6B6|M2=Y02=#909994|M3=Y03=#697E80|M4=Y04=#E0D4BC|M5=Y05=#D0CBAE|M6=Y06=#B0AA86|M7=Y07=#B0A796|M8=Y08=#AE8082|M9=Y09=#A88764|M10=Y10=#C6B2BB|M11=Y11=#9D7693|M12=Y12=#644B51|M13=Y13=#C79266|M14=Y14=#C37463|M15=Y15=#747D7A",
+].join("|");
+
+const EXTRA_MAPPINGS = [
+  "P1=M01=#F9F9F9|P2=M02=#ABABAB|P3=M03=#B6DBAF|P4=M04=#FEA2A3|P5=M05=#EB903F|P6=M06=#63CEA2|P7=M07=#E79273|P8=M08=#ECDB59|P9=M09=#DBD9DA|P10=M10=#DBC7EA|P11=M11=#F1E9D4|P12=M12=#E9EDEE|P13=M13=#ADCBF1|P14=M14=#337BAD|P15=M15=#668575|P16=M16=#FDC24E|P17=M17=#FDA42E|P18=M18=#FEBDA7|P19=M19=#FFDEE9|P20=M21=#FCBFD1|P21=M20=#E8BEC2|P22=M22=#DFAAA4|P23=M23=#A3656A|Q1=W03=#F2A5E8|Q2=W04=#E9EC91|Q3=W01=#FFFF00|Q4=W02=#FFEBFA|Q5=W05=#76CEDE|R1=L01=#D40E1F|R2=L02=#F13484|R3=L03=#FB852B|R4=L04=#F8ED33",
+  "R5=L05=#32C958|R6=L06=#1EBA93|R7=L07=#1D779C|R8=L08=#1960C8|R9=L09=#945AB1|R10=L10=#F8DA54|R11=L11=#FCECF7|R12=L12=#D8D4D3|R13=L13=#56534E|R14=S01=#A3E7DC|R15=S02=#78CEE7|R16=S03=#3FCDCE|R17=S04=#4E8379|R18=S05=#7DCA9C|R19=S06=#C8E664|R20=S07=#E3CCBA|R21=S08=#A17140|R22=S09=#6B372C|R23=S10=#F6BB6F|R24=S11=#F3C6C0|R25=S12=#C76A62|R26=S13=#D093BC|R27=S14=#E58EAE|R28=S15=#9F85CF|T1=L14=#FCFDFF|Y1=N01=#FF6FB7|Y2=N02=#FDB583|Y3=N03=#D8FCA4|Y4=N04=#91DAFB|Y5=N05=#E987EA|Y6==#F7D4B8|Y7==#F1FA7D",
+  "Y8==#5EE88C|Y9==#F8F5FE|ZG1=GB01=#DAABB3|ZG2=GB02=#D6AA87|ZG3=GB03=#C1BD8D|ZG4=GB04=#96B69F|ZG5=GB05=#849DC6|ZG6=GB06=#94BFE2|ZG7=GB07=#E2A9D2|ZG8=GB08=#AB91C0",
+].join("|");
+
+const parsePaletteMap = (
+  value: string,
+  collection: BeadPaletteColor["collection"],
+): BeadPaletteColor[] => value.split("|").map((pair) => {
+  const [mard, coco = "", hex = ""] = pair.split("=");
+  return { mard, coco, hex, collection };
+});
+
+const normalizeForLookup = (value: string) => value.trim().toUpperCase();
+
+export const normalizeMardCode = (value: unknown) => normalizeForLookup(String(value ?? ""));
+
+export const normalizeCocoCode = (value: unknown) =>
+  normalizeForLookup(String(value ?? "")).replace(
+    /^([A-Z]+)(\d)$/,
+    (_match, prefix: string, digit: string) => `${prefix}0${digit}`,
+  );
+
+export const MARD_COCO_221_COLORS: BeadPaletteColor[] = parsePaletteMap(
+  BASE_221_MAPPINGS,
+  "mard-coco-221",
+);
+
+const EXTRA_COLORS = parsePaletteMap(EXTRA_MAPPINGS, "mard-coco-all");
+
+export const MARD_COCO_ALL_COLORS: BeadPaletteColor[] = [
+  ...MARD_COCO_221_COLORS.map((item) => ({ ...item, collection: "mard-coco-all" as const })),
+  ...EXTRA_COLORS,
+];
+
+const mardLookup = new Map(MARD_COCO_ALL_COLORS.map((item) => [normalizeMardCode(item.mard), item]));
+const cocoLookup = new Map(
+  MARD_COCO_ALL_COLORS
+    .filter((item) => item.coco)
+    .map((item) => [normalizeCocoCode(item.coco), item]),
+);
+
+export const findPaletteColorByMard = (mard: string) => mardLookup.get(normalizeMardCode(mard));
+
+export const findPaletteColorByCoco = (coco: string) => cocoLookup.get(normalizeCocoCode(coco));
+
+export const isKnownPalettePair = (mard: unknown, coco: unknown) => {
+  const mardText = normalizeMardCode(mard);
+  const cocoText = normalizeCocoCode(coco);
+  if (!mardText && !cocoText) {
+    return false;
+  }
+  const byMard = mardText ? findPaletteColorByMard(mardText) : undefined;
+  const byCoco = cocoText ? findPaletteColorByCoco(cocoText) : undefined;
+  if (mardText && cocoText) {
+    return Boolean(byMard && byMard.coco === cocoText);
+  }
+  return Boolean(byMard || byCoco);
+};
+
+export const completePaletteCodes = (mard: unknown, coco: unknown) => {
+  const mardText = normalizeMardCode(mard);
+  const cocoText = normalizeCocoCode(coco);
+  const byMard = mardText ? findPaletteColorByMard(mardText) : undefined;
+  const byCoco = cocoText ? findPaletteColorByCoco(cocoText) : undefined;
+  return {
+    mard: mardText || byCoco?.mard || "",
+    coco: cocoText || byMard?.coco || "",
+  };
+};
+
+export const COLOR_COLLECTIONS = [
+  {
+    id: "mard-coco-221" as const,
+    label: "MARD/COCO 221色",
+    description: "基础 221 色真实 MARD/COCO 对照",
+    colors: MARD_COCO_221_COLORS,
+  },
+];
+
+export const ALL_PALETTE_COLORS = MARD_COCO_ALL_COLORS;
