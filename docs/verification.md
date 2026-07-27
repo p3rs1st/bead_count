@@ -17,7 +17,7 @@ Updated: 2026-07-27
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel/full backup and imports a backup ZIP into another Web account. | Covered by core + web UI test |
-| No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; completion/errors are mirrored into an in-app notification bar; recognition loops yield with `setTimeout(0)`. | Covered by code + web UI notice tests; native runtime performance still recommended |
+| No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; long-action buttons are disabled while busy; completion/errors are mirrored into an in-app notification bar; recognition loops yield with `setTimeout(0)`. | Covered by code + web UI notice tests; native runtime performance still recommended |
 | Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors. | Covered by web UI smoke test; manual visual review still recommended |
 
 ## Automated Core Test
@@ -29,6 +29,7 @@ npm run typecheck
 npm run test:core
 npm run web -- --port 8082
 npm run test:web
+npm run test:ui-artifacts
 ```
 
 `npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting the UI test.
@@ -63,6 +64,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-backup-import.png`
 - `docs/test-cases/ui/mobile-backup-import-report.json`
 - `docs/test-cases/ui/web-import-backup.zip`
+- `docs/test-cases/ui-artifact-report.json`
 
 Generated cases in `scripts/verify-core.ts`:
 
@@ -130,6 +132,13 @@ Generated cases in `scripts/verify-core.ts`:
    - Imports the ZIP and verifies inventory merges into the active account.
    - Verifies the imported pattern appears in pattern management and detail.
    - Switches back to the primary account and verifies its inventory remains isolated.
+
+9. UI artifact verification:
+   - Reads every saved desktop and mobile screenshot listed above.
+   - Verifies screenshots are non-empty PNG files with valid dimensions.
+   - Reads every saved Web UI JSON report.
+   - Verifies each report records a coverage checklist and has no console errors or unexpected dialogs.
+   - Verifies the Web backup-import ZIP fixture exists and is non-empty.
 
 ## Manual/UI Test Plan
 

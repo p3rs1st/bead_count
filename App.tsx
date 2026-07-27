@@ -309,6 +309,7 @@ export default function App() {
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
   const [deletePatternId, setDeletePatternId] = useState<string | null>(null);
+  const isBusy = Boolean(busy);
 
   const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
     setNotice({ kind, title, message });
@@ -905,8 +906,12 @@ export default function App() {
                 <Text style={styles.compactSecondaryButtonText}>重置</Text>
               </Pressable>
             </View>
-            <Pressable style={styles.secondaryButton} onPress={onImportExcel}>
-              <Text style={styles.secondaryButtonText}>从 Excel 导入增删记录</Text>
+            <Pressable
+              style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+              disabled={isBusy}
+              onPress={onImportExcel}
+            >
+              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>从 Excel 导入增删记录</Text>
             </Pressable>
 
             <Text style={styles.sectionTitle}>当前库存</Text>
@@ -939,8 +944,12 @@ export default function App() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>导入图纸</Text>
             <TextInput style={styles.inputFull} placeholder="图纸名称" value={patternName} onChangeText={setPatternName} />
-            <Pressable style={styles.primaryButtonWide} onPress={onImportPattern}>
-              <Text style={styles.primaryButtonText}>选择图片并识别</Text>
+            <Pressable
+              style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
+              disabled={isBusy}
+              onPress={onImportPattern}
+            >
+              <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>选择图片并识别</Text>
             </Pressable>
             {patternError ? (
               <View style={styles.errorPanel}>
@@ -997,12 +1006,12 @@ export default function App() {
                         <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>回退</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, !canUsePattern && styles.disabledButton]}
-                        disabled={!canUsePattern}
+                        style={[styles.smallButton, (!canUsePattern || isBusy) && styles.disabledButton]}
+                        disabled={!canUsePattern || isBusy}
                         accessibilityLabel={`${pattern.name} 导出`}
                         onPress={() => onExportPattern(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>导出</Text>
+                        <Text style={[styles.smallButtonText, (!canUsePattern || isBusy) && styles.disabledButtonText]}>导出</Text>
                       </Pressable>
                       <Pressable style={styles.dangerSmallButton} accessibilityLabel={`${pattern.name} 删除`} onPress={() => setDeletePatternId(pattern.id)}>
                         <Text style={styles.dangerSmallButtonText}>删除</Text>
@@ -1018,14 +1027,26 @@ export default function App() {
         {tab === 'data' ? (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>导入导出</Text>
-            <Pressable style={styles.secondaryButton} onPress={onExportInventory}>
-              <Text style={styles.secondaryButtonText}>导出库存 Excel</Text>
+            <Pressable
+              style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+              disabled={isBusy}
+              onPress={onExportInventory}
+            >
+              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导出库存 Excel</Text>
             </Pressable>
-            <Pressable style={styles.secondaryButton} onPress={onExportBackup}>
-              <Text style={styles.secondaryButtonText}>导出完整数据备份</Text>
+            <Pressable
+              style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+              disabled={isBusy}
+              onPress={onExportBackup}
+            >
+              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导出完整数据备份</Text>
             </Pressable>
-            <Pressable style={styles.secondaryButton} onPress={onImportBackup}>
-              <Text style={styles.secondaryButtonText}>导入完整数据到当前账号</Text>
+            <Pressable
+              style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+              disabled={isBusy}
+              onPress={onImportBackup}
+            >
+              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导入完整数据到当前账号</Text>
             </Pressable>
             <Text style={styles.note}>完整备份包含当前账号库存、图纸记录和图纸图片，导入时会合并到当前账号。</Text>
           </View>

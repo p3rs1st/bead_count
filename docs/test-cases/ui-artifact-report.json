@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-07-27T10:46:03.216Z",
+  "screenshots": [
+    {
+      "file": "docs/test-cases/ui/desktop-inventory.png",
+      "project": "desktop",
+      "view": "inventory",
+      "bytes": 32860,
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-accounts.png",
+      "project": "desktop",
+      "view": "accounts",
+      "bytes": 25261,
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-direct-actions.png",
+      "project": "desktop",
+      "view": "direct-actions",
+      "bytes": 24232,
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-actions.png",
+      "project": "desktop",
+      "view": "pattern-actions",
+      "bytes": 17941,
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-import.png",
+      "project": "desktop",
+      "view": "pattern-import",
+      "bytes": 6187,
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-backup-import.png",
+      "project": "desktop",
+      "view": "backup-import",
+      "bytes": 9539,
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-inventory.png",
+      "project": "mobile",
+      "view": "inventory",
+      "bytes": 82446,
+      "width": 1081,
+      "height": 1999
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-accounts.png",
+      "project": "mobile",
+      "view": "accounts",
+      "bytes": 59933,
+      "width": 1081,
+      "height": 1999
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-direct-actions.png",
+      "project": "mobile",
+      "view": "direct-actions",
+      "bytes": 58213,
+      "width": 1081,
+      "height": 1999
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-actions.png",
+      "project": "mobile",
+      "view": "pattern-actions",
+      "bytes": 49890,
+      "width": 1081,
+      "height": 1999
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-import.png",
+      "project": "mobile",
+      "view": "pattern-import",
+      "bytes": 13281,
+      "width": 1081,
+      "height": 1999
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-backup-import.png",
+      "project": "mobile",
+      "view": "backup-import",
+      "bytes": 21926,
+      "width": 1081,
+      "height": 1999
+    }
+  ],
+  "reports": [
+    {
+      "file": "docs/test-cases/ui/desktop-report.json",
+      "project": "desktop",
+      "kind": "report",
+      "checkedCount": 9,
+      "hasConsoleErrorsField": true,
+      "hasDialogMessagesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
+      "project": "desktop",
+      "kind": "direct-actions-report",
+      "checkedCount": 7,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
+      "project": "desktop",
+      "kind": "pattern-actions-report",
+      "checkedCount": 8,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
+      "project": "desktop",
+      "kind": "pattern-import-report",
+      "checkedCount": 6,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-backup-import-report.json",
+      "project": "desktop",
+      "kind": "backup-import-report",
+      "checkedCount": 6,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-report.json",
+      "project": "mobile",
+      "kind": "report",
+      "checkedCount": 9,
+      "hasConsoleErrorsField": true,
+      "hasDialogMessagesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
+      "project": "mobile",
+      "kind": "direct-actions-report",
+      "checkedCount": 7,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
+      "project": "mobile",
+      "kind": "pattern-actions-report",
+      "checkedCount": 8,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
+      "project": "mobile",
+      "kind": "pattern-import-report",
+      "checkedCount": 6,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-backup-import-report.json",
+      "project": "mobile",
+      "kind": "backup-import-report",
+      "checkedCount": 6,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true
+    }
+  ],
+  "fixtures": [
+    {
+      "file": "docs/test-cases/ui/web-import-backup.zip",
+      "bytes": 112594
+    }
+  ],
+  "assertions": [
+    "all expected desktop and mobile screenshots exist",
+    "all screenshots are valid non-empty PNG files",
+    "all expected JSON reports exist and contain checked coverage lists",
+    "reports with consoleErrors have no errors",
+    "reports with dialogMessages have no unexpected dialogs",
+    "web backup import ZIP fixture exists and is non-empty"
+  ]
+}
