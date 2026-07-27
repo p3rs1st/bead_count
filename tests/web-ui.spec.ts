@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
 const STORAGE_KEY = "bead-count/state/v1";
 const UI_ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases", "ui");
@@ -46,17 +47,31 @@ const seededState = {
   },
 };
 
+const emptyState = {
+  activeAccountId: "acct_default",
+  accounts: [
+    { id: "acct_default", name: "默认账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_default: {
+      inventory: [],
+      patterns: [],
+    },
+  },
+};
+
+const seedPageState = async (page: Page, state: typeof seededState | typeof emptyState) => {
+  await page.addInitScript(({ key, value }) => {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  }, { key: STORAGE_KEY, value: state });
+};
+
 test.beforeAll(() => {
   mkdirSync(UI_ARTIFACT_DIR, { recursive: true });
 });
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(({ key, value }) => {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  }, { key: STORAGE_KEY, value: seededState });
-});
-
 test("inventory, query, patterns, data, and accounts render without layout regressions", async ({ page }, testInfo) => {
+  await seedPageState(page, seededState);
   const consoleErrors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") {
@@ -128,4 +143,54 @@ test("inventory, query, patterns, data, and accounts render without layout regre
     }, null, 2)}\n`,
   );
   expect(consoleErrors).toEqual([]);
+});
+
+test("single and batch inventory edits plus account creation work from UI controls", async ({ page }, testInfo) => {
+  await seedPageState(page, emptyState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+
+  await page.getByPlaceholder("mard").first().fill("F2");
+  await page.getByPlaceholder("数量，负数为删").fill("25");
+  await page.getByText("应用", { exact: true }).click();
+  await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
+
+  await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("B2 F08\nC5 H07");
+  await page.getByPlaceholder("每种同增删数量").fill("10");
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+
+  await page.getByPlaceholder("coco").nth(1).fill("F08");
+  await expect(page.getByText("B2 / F08")).toBeVisible();
+  await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
+
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByPlaceholder("新账号名称").fill("新账号");
+  await page.getByText("创建并切换", { exact: true }).click();
+  await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-direct-actions.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-direct-actions-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "single inventory add through UI",
+        "batch inventory add through UI",
+        "COCO query through UI",
+        "account creation and switch through UI",
+      ],
+      dialogMessages,
+    }, null, 2)}\n`,
+  );
 });

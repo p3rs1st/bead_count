@@ -7,14 +7,14 @@ Updated: 2026-07-27
 | Requirement | Current evidence | Status |
 | --- | --- | --- |
 | View inventory count | `App.tsx` renders inventory grid and total count; `scripts/verify-core.ts` verifies inventory delta results. | Covered by code + core test |
-| Single-color add/delete inventory | `buildBeadDelta` + `applyDeltas`; core test checks add, decrement, and lower bound at zero. | Covered by core test |
-| Batch add/delete inventory | `App.tsx` parses multi-line entries through `parseBatchDeltas`; `applyDeltas` is covered. | Partially covered; batch parser UI path still needs direct entry test |
-| Query a specific color | `tests/web-ui.spec.ts` fills the MARD query field and verifies F2 / C02 count is visible. | Covered by web UI test |
+| Single-color add/delete inventory | Core test checks add/decrement/lower bound; `tests/web-ui.spec.ts` fills the single-color form and verifies the inventory summary changes. | Covered by core + web UI test |
+| Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and verifies the inventory summary changes. | Covered by web UI test |
+| Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
 | Import pattern image | `App.tsx` uses `ImagePicker`, stores image, inserts recognizing pattern. | Code-inspected; device UI test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid and verifies `grid-color-count` returns F2=40, B2=30, C5=15. | Covered by core test |
 | Show recognition method | `tests/web-ui.spec.ts` opens pattern detail and verifies the legend-priority recognition note is visible. | Covered by web UI test |
-| Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count. | Covered by web UI test |
+| Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge. | Covered by core test |
 | No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; recognition loops yield with `setTimeout(0)`. | Code-inspected; runtime performance test pending |
 | Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors. | Covered by web UI smoke test; manual visual review still recommended |
@@ -42,9 +42,13 @@ Artifacts written by `npm run test:core`:
 - `docs/test-cases/ui/desktop-inventory.png`
 - `docs/test-cases/ui/desktop-accounts.png`
 - `docs/test-cases/ui/desktop-report.json`
+- `docs/test-cases/ui/desktop-direct-actions.png`
+- `docs/test-cases/ui/desktop-direct-actions-report.json`
 - `docs/test-cases/ui/mobile-inventory.png`
 - `docs/test-cases/ui/mobile-accounts.png`
 - `docs/test-cases/ui/mobile-report.json`
+- `docs/test-cases/ui/mobile-direct-actions.png`
+- `docs/test-cases/ui/mobile-direct-actions-report.json`
 
 Generated cases in `scripts/verify-core.ts`:
 
@@ -76,16 +80,20 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies inventory summary, color query, pattern detail modal, recognition note, data import/export controls, and account switching.
    - Saves screenshots and JSON reports under `docs/test-cases/ui/`.
 
+5. Web UI direct-actions test:
+   - Starts from an empty default account.
+   - Adds F2 +25 through the single-color form.
+   - Adds B2 and C5 through the batch form.
+   - Queries B2 by COCO code F08.
+   - Creates and switches to a new account.
+
 ## Manual/UI Test Plan
 
 These items still need a device, simulator, or direct manual run before final completion:
 
 1. Inventory tab:
-   - Create stock with one MARD code.
-   - Create stock with one COCO code.
    - Apply a negative quantity and verify the count does not go below zero.
-   - Paste a multi-line batch and verify every row changes.
-   - Search by COCO and compare the displayed count.
+   - Create stock with one COCO-only single-color input.
 
 2. Patterns tab:
    - Import a clean grid pattern image.
@@ -99,12 +107,12 @@ These items still need a device, simulator, or direct manual run before final co
    - Import full backup into another account and verify inventory + patterns merge.
 
 4. Accounts tab:
-   - Create a second account.
+   - Delete or rename accounts if those controls are added later.
 
 5. UI review:
    - Review saved screenshots for visual polish beyond smoke-test assertions.
    - Verify text does not overlap in buttons, cards, tabs, modals, and inventory cells.
-   - Verify long operations never leave the screen without feedback.
+   - Verify native/mobile `Alert.alert` completion prompts are visible; React Native Web did not expose them as browser dialogs in Playwright.
 
 ## Environment Notes
 
