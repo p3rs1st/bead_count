@@ -161,6 +161,20 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
 
+  await page.getByPlaceholder("mard").first().fill("");
+  await page.getByPlaceholder("coco").first().fill("F08");
+  await page.getByPlaceholder("数量，负数为删").fill("5");
+  await page.getByText("应用", { exact: true }).click();
+  await expect(page.getByText("默认账号 · 2 色 · 30 个")).toBeVisible();
+
+  await page.getByPlaceholder("coco").first().fill("F08");
+  await page.getByPlaceholder("数量，负数为删").fill("-50");
+  await page.getByText("应用", { exact: true }).click();
+  await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
+  await page.getByPlaceholder("coco").nth(1).fill("F08");
+  await expect(page.getByText("B2 / F08")).toBeVisible();
+  await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
+
   await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("B2 F08\nC5 H07");
   await page.getByPlaceholder("每种同增删数量").fill("10");
   await page.getByText("批量应用", { exact: true }).click();
@@ -186,6 +200,8 @@ test("single and batch inventory edits plus account creation work from UI contro
       project: testInfo.project.name,
       checked: [
         "single inventory add through UI",
+        "COCO-only single inventory add through UI",
+        "negative inventory edit clamps through UI",
         "batch inventory add through UI",
         "COCO query through UI",
         "account creation and switch through UI",

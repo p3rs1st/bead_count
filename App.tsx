@@ -224,6 +224,11 @@ export default function App() {
   );
 
   const onSingleMardChange = (value: string) => {
+    if (!value.trim()) {
+      setSingleMard('');
+      setSingleCoco('');
+      return;
+    }
     const matchedColor = findPaletteColorByMard(value);
     setSingleMard(matchedColor?.mard ?? value);
     if (matchedColor) {
@@ -232,6 +237,11 @@ export default function App() {
   };
 
   const onSingleCocoChange = (value: string) => {
+    if (!value.trim()) {
+      setSingleCoco('');
+      setSingleMard('');
+      return;
+    }
     const matchedColor = findPaletteColorByCoco(value);
     setSingleCoco(matchedColor?.coco ?? value);
     if (matchedColor) {
@@ -240,6 +250,11 @@ export default function App() {
   };
 
   const onQueryMardChange = (value: string) => {
+    if (!value.trim()) {
+      setQueryMard('');
+      setQueryCoco('');
+      return;
+    }
     const matchedColor = findPaletteColorByMard(value);
     setQueryMard(matchedColor?.mard ?? value);
     if (matchedColor) {
@@ -248,6 +263,11 @@ export default function App() {
   };
 
   const onQueryCocoChange = (value: string) => {
+    if (!value.trim()) {
+      setQueryCoco('');
+      setQueryMard('');
+      return;
+    }
     const matchedColor = findPaletteColorByCoco(value);
     setQueryCoco(matchedColor?.coco ?? value);
     if (matchedColor) {

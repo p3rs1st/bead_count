@@ -7,7 +7,7 @@ Updated: 2026-07-27
 | Requirement | Current evidence | Status |
 | --- | --- | --- |
 | View inventory count | `App.tsx` renders inventory grid and total count; `scripts/verify-core.ts` verifies inventory delta results. | Covered by code + core test |
-| Single-color add/delete inventory | Core test checks add/decrement/lower bound; `tests/web-ui.spec.ts` fills the single-color form and verifies the inventory summary changes. | Covered by core + web UI test |
+| Single-color add/delete inventory | Core test checks add/decrement/lower bound; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, and negative single-color edits and verifies the inventory summary/query results. | Covered by core + web UI test |
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
 | Import pattern image | `App.tsx` uses `ImagePicker`, stores image, inserts recognizing pattern. | Code-inspected; device UI test pending |
@@ -83,6 +83,8 @@ Generated cases in `scripts/verify-core.ts`:
 5. Web UI direct-actions test:
    - Starts from an empty default account.
    - Adds F2 +25 through the single-color form.
+   - Clears the paired single-color fields, adds B2 by COCO-only input F08 +5, and verifies the summary.
+   - Applies F08 -50 and verifies the B2 count clamps to 0 instead of going below zero.
    - Adds B2 and C5 through the batch form.
    - Queries B2 by COCO code F08.
    - Creates and switches to a new account.
@@ -91,25 +93,21 @@ Generated cases in `scripts/verify-core.ts`:
 
 These items still need a device, simulator, or direct manual run before final completion:
 
-1. Inventory tab:
-   - Apply a negative quantity and verify the count does not go below zero.
-   - Create stock with one COCO-only single-color input.
-
-2. Patterns tab:
+1. Patterns tab:
    - Import a clean grid pattern image.
    - Confirm the busy label appears during recognition.
    - Confirm result method/note is shown and recognized counts match the test image.
    - Open detail modal, full-screen zoom, export pattern Excel, deduct, force deduct, rollback, and delete.
 
-3. Data tab:
+2. Data tab:
    - Export inventory Excel.
    - Export full backup.
    - Import full backup into another account and verify inventory + patterns merge.
 
-4. Accounts tab:
+3. Accounts tab:
    - Delete or rename accounts if those controls are added later.
 
-5. UI review:
+4. UI review:
    - Review saved screenshots for visual polish beyond smoke-test assertions.
    - Verify text does not overlap in buttons, cards, tabs, modals, and inventory cells.
    - Verify native/mobile `Alert.alert` completion prompts are visible; React Native Web did not expose them as browser dialogs in Playwright.
