@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T20:49:13.642Z",
+  "generatedAt": "2026-07-27T20:52:57.882Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -19,6 +19,14 @@
         "tests/web-ui.spec.ts verifies seeded inventory summaries on desktop and mobile",
         "docs/test-cases/ui-artifact-report.json validates saved inventory screenshots"
       ],
+      "artifacts": [
+        "App.tsx",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/ui-artifact-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts"
+      ],
       "status": "covered"
     },
     {
@@ -27,12 +35,27 @@
         "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
         "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit, and Excel deltas"
       ],
+      "artifacts": [
+        "scripts/verify-core.ts",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/core-report.json"
+      ],
+      "commands": [
+        "npm run test:core"
+      ],
       "status": "covered"
     },
     {
       "requirement": "查询指定颜色库存数量",
       "evidence": [
         "tests/web-ui.spec.ts verifies MARD query in the smoke flow and COCO query in the direct-actions flow"
+      ],
+      "artifacts": [
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/ui/desktop-direct-actions-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts"
       ],
       "status": "covered"
     },
@@ -58,6 +81,20 @@
         "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
         "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases"
       ],
+      "artifacts": [
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/ui/desktop-real-pattern-import-report.json",
+        "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/native-device-evidence-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts",
+        "npm run test:native-launch-attempt",
+        "npm run test:native-device-evidence",
+        "npm run test:manual-plan"
+      ],
       "status": "partial",
       "gap": "Native ImagePicker import still needs a simulator or real-device run."
     },
@@ -68,6 +105,14 @@
         "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
         "tests/web-ui.spec.ts verifies fallback grid-color recognition note on the downloaded WebP fixture"
       ],
+      "artifacts": [
+        "scripts/verify-core.ts",
+        "src/lib/patternRecognition.ts",
+        "docs/test-cases/core-report.json"
+      ],
+      "commands": [
+        "npm run test:core"
+      ],
       "status": "covered"
     },
     {
@@ -76,6 +121,14 @@
         "App.tsx renders recognition method explanation and pattern detail recognition notes",
         "tests/web-ui.spec.ts verifies legend-usage and grid-color recognition notes in detail views"
       ],
+      "artifacts": [
+        "App.tsx",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/ui/desktop-pattern-import-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts"
+      ],
       "status": "covered"
     },
     {
@@ -83,6 +136,14 @@
       "evidence": [
         "tests/web-ui.spec.ts verifies account switching, account creation, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
         "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method"
+      ],
+      "artifacts": [
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/ui/desktop-account-management-report.json",
+        "docs/test-cases/ui/mobile-account-management-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts"
       ],
       "status": "covered"
     },
@@ -108,6 +169,20 @@
         "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
         "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
         "docs/test-cases/manual-native-plan-report.json enumerates required native backup import and export share-sheet cases"
+      ],
+      "artifacts": [
+        "scripts/verify-core.ts",
+        "src/lib/files.ts",
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/native-file-helper-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:core",
+        "npm run test:native-file-helpers",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
       ],
       "status": "partial",
       "gap": "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution."
@@ -135,6 +210,18 @@
         "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
         "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations"
       ],
+      "artifacts": [
+        "App.tsx",
+        "src/lib/patternRecognition.ts",
+        "docs/test-cases/native-contract-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:native-contracts",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
+      ],
       "status": "partial",
       "gap": "Native runtime responsiveness still needs device or simulator observation."
     },
@@ -159,6 +246,20 @@
         "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
         "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence"
       ],
+      "artifacts": [
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/visual-review-report.json",
+        "docs/test-cases/web-visual-review-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts",
+        "npm run test:visual-review",
+        "npm run test:web-visual-review",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
+      ],
       "status": "partial",
       "gap": "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence."
     },
@@ -181,6 +282,17 @@
         "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
         "docs/verification.md lists commands, generated cases, manual plan, and environment notes"
       ],
+      "artifacts": [
+        "docs/test-cases/local-audit-report.json",
+        "docs/test-cases/manual-native-plan.json",
+        "docs/test-cases/native-manual-runbook.md",
+        "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/verification.md"
+      ],
+      "commands": [
+        "npm run test:local-audit",
+        "npm run test:completion-audit"
+      ],
       "status": "covered"
     },
     {
@@ -189,6 +301,14 @@
         "docs/test-cases/patterns/pixelbeads-cute-cat.webp is a downloaded Pixelbeads fixture",
         "docs/test-cases/patterns/pixelbeads-cute-cat.json stores source page, source image, and expected source summary",
         "tests/web-ui.spec.ts imports the real WebP fixture through the Web UI"
+      ],
+      "artifacts": [
+        "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+        "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+        "tests/web-ui.spec.ts"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts"
       ],
       "status": "covered"
     }

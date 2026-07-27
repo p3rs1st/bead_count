@@ -6,6 +6,8 @@ import { spawnSync } from "node:child_process";
 type ChecklistItem = {
   requirement: string;
   evidence: string[];
+  artifacts: string[];
+  commands: string[];
   status: "covered" | "partial" | "blocked";
   gap?: string;
 };
@@ -79,7 +81,7 @@ const webTestSource = readText("tests/web-ui.spec.ts");
 const verificationDoc = readText("docs/verification.md");
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   passed: boolean;
-  steps: Array<{ id: string; passed: boolean; reusedExistingArtifacts?: boolean }>;
+  steps: Array<{ id: string; command: string; passed: boolean; reusedExistingArtifacts?: boolean }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
 };
@@ -1975,6 +1977,8 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts verifies seeded inventory summaries on desktop and mobile",
       "docs/test-cases/ui-artifact-report.json validates saved inventory screenshots",
     ],
+    artifacts: ["App.tsx", "tests/web-ui.spec.ts", "docs/test-cases/ui-artifact-report.json"],
+    commands: ["npm run test:ui-artifacts"],
     status: "covered",
   },
   {
@@ -1983,6 +1987,8 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
       "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit, and Excel deltas",
     ],
+    artifacts: ["scripts/verify-core.ts", "tests/web-ui.spec.ts", "docs/test-cases/core-report.json"],
+    commands: ["npm run test:core"],
     status: "covered",
   },
   {
@@ -1990,6 +1996,8 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "tests/web-ui.spec.ts verifies MARD query in the smoke flow and COCO query in the direct-actions flow",
     ],
+    artifacts: ["tests/web-ui.spec.ts", "docs/test-cases/ui/desktop-direct-actions-report.json"],
+    commands: ["npm run test:ui-artifacts"],
     status: "covered",
   },
   {
@@ -2014,6 +2022,20 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
     ],
+    artifacts: [
+      "tests/web-ui.spec.ts",
+      "docs/test-cases/ui/desktop-real-pattern-import-report.json",
+      "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "docs/test-cases/native-launch-attempt-report.json",
+      "docs/test-cases/native-device-evidence-report.json",
+      "docs/test-cases/manual-native-plan-report.json",
+    ],
+    commands: [
+      "npm run test:ui-artifacts",
+      "npm run test:native-launch-attempt",
+      "npm run test:native-device-evidence",
+      "npm run test:manual-plan",
+    ],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered ? undefined : "Native ImagePicker import still needs a simulator or real-device run.",
   },
@@ -2024,6 +2046,8 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
       "tests/web-ui.spec.ts verifies fallback grid-color recognition note on the downloaded WebP fixture",
     ],
+    artifacts: ["scripts/verify-core.ts", "src/lib/patternRecognition.ts", "docs/test-cases/core-report.json"],
+    commands: ["npm run test:core"],
     status: "covered",
   },
   {
@@ -2032,6 +2056,8 @@ const checklist: ChecklistItem[] = [
       "App.tsx renders recognition method explanation and pattern detail recognition notes",
       "tests/web-ui.spec.ts verifies legend-usage and grid-color recognition notes in detail views",
     ],
+    artifacts: ["App.tsx", "tests/web-ui.spec.ts", "docs/test-cases/ui/desktop-pattern-import-report.json"],
+    commands: ["npm run test:ui-artifacts"],
     status: "covered",
   },
   {
@@ -2040,6 +2066,12 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts verifies account switching, account creation, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
     ],
+    artifacts: [
+      "tests/web-ui.spec.ts",
+      "docs/test-cases/ui/desktop-account-management-report.json",
+      "docs/test-cases/ui/mobile-account-management-report.json",
+    ],
+    commands: ["npm run test:ui-artifacts"],
     status: "covered",
   },
   {
@@ -2064,6 +2096,20 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native backup import and export share-sheet cases",
+    ],
+    artifacts: [
+      "scripts/verify-core.ts",
+      "src/lib/files.ts",
+      "docs/test-cases/core-report.json",
+      "docs/test-cases/native-file-helper-report.json",
+      "docs/test-cases/native-launch-attempt-report.json",
+      "docs/test-cases/manual-native-plan-report.json",
+    ],
+    commands: [
+      "npm run test:core",
+      "npm run test:native-file-helpers",
+      "npm run test:native-launch-attempt",
+      "npm run test:manual-plan",
     ],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered
@@ -2093,6 +2139,14 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
+    artifacts: [
+      "App.tsx",
+      "src/lib/patternRecognition.ts",
+      "docs/test-cases/native-contract-report.json",
+      "docs/test-cases/native-launch-attempt-report.json",
+      "docs/test-cases/manual-native-plan-report.json",
+    ],
+    commands: ["npm run test:native-contracts", "npm run test:native-launch-attempt", "npm run test:manual-plan"],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered ? undefined : "Native runtime responsiveness still needs device or simulator observation.",
   },
@@ -2116,6 +2170,20 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base screenshot and foreground artifacts for native visual/gesture review",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
+    ],
+    artifacts: [
+      "docs/test-cases/ui-artifact-report.json",
+      "docs/test-cases/visual-review-report.json",
+      "docs/test-cases/web-visual-review-report.json",
+      "docs/test-cases/native-launch-attempt-report.json",
+      "docs/test-cases/manual-native-plan-report.json",
+    ],
+    commands: [
+      "npm run test:ui-artifacts",
+      "npm run test:visual-review",
+      "npm run test:web-visual-review",
+      "npm run test:native-launch-attempt",
+      "npm run test:manual-plan",
     ],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered
@@ -2141,6 +2209,14 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
+    artifacts: [
+      "docs/test-cases/local-audit-report.json",
+      "docs/test-cases/manual-native-plan.json",
+      "docs/test-cases/native-manual-runbook.md",
+      "docs/test-cases/native-direct-build-attempt-report.json",
+      "docs/verification.md",
+    ],
+    commands: ["npm run test:local-audit", "npm run test:completion-audit"],
     status: "covered",
   },
   {
@@ -2150,9 +2226,32 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/patterns/pixelbeads-cute-cat.json stores source page, source image, and expected source summary",
       "tests/web-ui.spec.ts imports the real WebP fixture through the Web UI",
     ],
+    artifacts: [
+      "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+      "tests/web-ui.spec.ts",
+    ],
+    commands: ["npm run test:ui-artifacts"],
     status: "covered",
   },
 ];
+
+const localAuditCommands = new Set(localAuditReport.steps.map((step) => step.command));
+const wrapperCommands = new Set(["npm run test:local-audit", "npm run test:completion-audit"]);
+for (const item of checklist) {
+  assert(item.evidence.length > 0, `${item.requirement} checklist item must include evidence descriptions`);
+  assert(item.artifacts.length > 0, `${item.requirement} checklist item must map to concrete artifacts`);
+  assert(item.commands.length > 0, `${item.requirement} checklist item must map to verification commands`);
+  for (const artifact of item.artifacts) {
+    assert(fileExists(artifact), `${item.requirement} checklist artifact is missing: ${artifact}`);
+  }
+  for (const command of item.commands) {
+    if (wrapperCommands.has(command)) {
+      continue;
+    }
+    assert(localAuditCommands.has(command), `${item.requirement} checklist command was not run by local audit: ${command}`);
+  }
+}
 
 const blockers = checklist
   .filter((item) => item.status !== "covered")
