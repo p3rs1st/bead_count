@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T11:24:56.798Z",
+  "generatedAt": "2026-07-27T11:31:56.700Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -41,7 +41,8 @@
       "evidence": [
         "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
         "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
-        "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch"
+        "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
+        "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases"
       ],
       "status": "partial",
       "gap": "Native ImagePicker import still needs a simulator or real-device run."
@@ -76,7 +77,8 @@
       "evidence": [
         "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
         "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
-        "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches"
+        "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
+        "docs/test-cases/manual-native-plan-report.json enumerates required native backup import and export share-sheet cases"
       ],
       "status": "partial",
       "gap": "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution."
@@ -86,7 +88,8 @@
       "evidence": [
         "App.tsx uses busy labels and disables long-action buttons while busy",
         "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
-        "src/lib/patternRecognition.ts yields during long recognition loops"
+        "src/lib/patternRecognition.ts yields during long recognition loops",
+        "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations"
       ],
       "status": "partial",
       "gap": "Native runtime responsiveness still needs device or simulator observation."
@@ -97,7 +100,8 @@
         "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
         "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
         "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
-        "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied"
+        "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
+        "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence"
       ],
       "status": "partial",
       "gap": "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks."
@@ -108,6 +112,7 @@
         "scripts/verify-core.ts generates local pattern fixtures",
         "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
         "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
+        "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
         "docs/verification.md lists commands, generated cases, manual plan, and environment notes"
       ],
       "status": "covered"
@@ -149,6 +154,54 @@
     "emulator": false,
     "xcrun": false
   },
+  "manualNativePlan": {
+    "completionAchieved": false,
+    "resultStatus": {
+      "file": "docs/test-cases/manual-native-results.template.json",
+      "overallStatus": "pending",
+      "passed": 0,
+      "pending": 7,
+      "blocked": 0,
+      "failed": 0
+    },
+    "blockers": [
+      {
+        "caseId": "native-pattern-generated-grid",
+        "status": "pending",
+        "observations": "Pending native simulator or real-device execution."
+      },
+      {
+        "caseId": "native-pattern-downloaded-webp",
+        "status": "pending",
+        "observations": "Pending native simulator or real-device execution."
+      },
+      {
+        "caseId": "native-backup-import",
+        "status": "pending",
+        "observations": "Pending native simulator or real-device execution."
+      },
+      {
+        "caseId": "native-export-share-sheets",
+        "status": "pending",
+        "observations": "Pending native simulator or real-device execution."
+      },
+      {
+        "caseId": "native-runtime-responsiveness",
+        "status": "pending",
+        "observations": "Pending native simulator or real-device execution."
+      },
+      {
+        "caseId": "native-zoom-gesture",
+        "status": "pending",
+        "observations": "Pending native simulator or real-device execution."
+      },
+      {
+        "caseId": "human-visual-review",
+        "status": "pending",
+        "observations": "Pending human review of saved Web screenshots and native screens."
+      }
+    ]
+  },
   "verifiedArtifacts": {
     "uiScreenshots": 18,
     "uiReports": 18,
@@ -172,7 +225,10 @@
     ],
     "visualReviewLimitation": "This automated visual review checks saved screenshot substance and variation. It does not replace final human visual judgment on aesthetics.",
     "nativeContractChecks": 11,
-    "nativeContractLimitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation."
+    "nativeContractLimitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
+    "manualPlanCases": 7,
+    "manualPlanRequiredCases": 7,
+    "manualPlanLimitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending template results intentionally keep final completion blocked."
   },
   "conclusion": "The goal is not complete yet. Automated Web/core/static coverage is strong, but native runtime and manual visual/gesture validation remain unfinished."
 }

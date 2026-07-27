@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-07-27T11:31:52.744Z",
+  "resultSource": "docs/test-cases/manual-native-results.template.json",
+  "resultKind": "template",
+  "manualCompletionAchieved": false,
+  "plan": {
+    "file": "docs/test-cases/manual-native-plan.json",
+    "caseCount": 7,
+    "requiredCaseCount": 7,
+    "fixtureCount": 4,
+    "categories": [
+      "manual-visual-review",
+      "native-backup",
+      "native-export",
+      "native-gesture",
+      "native-pattern-import",
+      "native-responsiveness"
+    ]
+  },
+  "results": {
+    "file": "docs/test-cases/manual-native-results.template.json",
+    "overallStatus": "pending",
+    "passed": 0,
+    "pending": 7,
+    "blocked": 0,
+    "failed": 0
+  },
+  "blockers": [
+    {
+      "caseId": "native-pattern-generated-grid",
+      "status": "pending",
+      "observations": "Pending native simulator or real-device execution."
+    },
+    {
+      "caseId": "native-pattern-downloaded-webp",
+      "status": "pending",
+      "observations": "Pending native simulator or real-device execution."
+    },
+    {
+      "caseId": "native-backup-import",
+      "status": "pending",
+      "observations": "Pending native simulator or real-device execution."
+    },
+    {
+      "caseId": "native-export-share-sheets",
+      "status": "pending",
+      "observations": "Pending native simulator or real-device execution."
+    },
+    {
+      "caseId": "native-runtime-responsiveness",
+      "status": "pending",
+      "observations": "Pending native simulator or real-device execution."
+    },
+    {
+      "caseId": "native-zoom-gesture",
+      "status": "pending",
+      "observations": "Pending native simulator or real-device execution."
+    },
+    {
+      "caseId": "human-visual-review",
+      "status": "pending",
+      "observations": "Pending human review of saved Web screenshots and native screens."
+    }
+  ],
+  "limitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending template results intentionally keep final completion blocked."
+}

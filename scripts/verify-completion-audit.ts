@@ -26,11 +26,15 @@ const requiredFiles = [
   "scripts/verify-core.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-native-contracts.ts",
+  "scripts/verify-manual-plan.ts",
   "docs/verification.md",
   "docs/test-cases/core-report.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
   "docs/test-cases/native-contract-report.json",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.template.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/ui/desktop-real-pattern-import-report.json",
   "docs/test-cases/ui/mobile-real-pattern-import-report.json",
   "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
@@ -59,6 +63,24 @@ const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contrac
   checks: Array<{ name: string; pass: boolean }>;
   limitation: string;
 };
+const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan-report.json")) as {
+  manualCompletionAchieved: boolean;
+  plan: {
+    caseCount: number;
+    requiredCaseCount: number;
+    fixtureCount: number;
+    categories: string[];
+  };
+  results: {
+    overallStatus: string;
+    passed: number;
+    pending: number;
+    blocked: number;
+    failed: number;
+  };
+  blockers: Array<{ caseId: string; status: string; observations: string }>;
+  limitation: string;
+};
 
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
@@ -77,12 +99,38 @@ assert(
   /does not replace simulator or real-device/.test(nativeContractReport.limitation),
   "native contract limitation must stay explicit",
 );
+assert(manualPlanReport.plan.caseCount >= 7, "manual/native plan must include all required cases");
+assert.equal(
+  manualPlanReport.plan.caseCount,
+  manualPlanReport.plan.requiredCaseCount,
+  "manual/native plan should keep all cases required until final completion",
+);
+assert(manualPlanReport.plan.fixtureCount >= 4, "manual/native plan must list required fixtures");
+assert(
+  manualPlanReport.plan.categories.includes("native-pattern-import") &&
+    manualPlanReport.plan.categories.includes("manual-visual-review"),
+  "manual/native plan must cover native import and visual review categories",
+);
+if (manualPlanReport.manualCompletionAchieved) {
+  assert.equal(manualPlanReport.blockers.length, 0, "passed manual/native plan cannot have blockers");
+  assert.equal(
+    manualPlanReport.results.passed,
+    manualPlanReport.plan.requiredCaseCount,
+    "passed manual/native plan must pass every required case",
+  );
+} else {
+  assert(
+    /Pending template results intentionally keep final completion blocked/.test(manualPlanReport.limitation),
+    "manual/native plan limitation must keep pending template status explicit",
+  );
+}
 
 const nativeTooling = {
   adb: commandAvailable("adb"),
   emulator: commandAvailable("emulator"),
   xcrun: commandAvailable("xcrun"),
 };
+const manualNativeCovered = manualPlanReport.manualCompletionAchieved;
 
 const checklist: ChecklistItem[] = [
   {
@@ -115,9 +163,10 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
       "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
+      "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
     ],
-    status: "partial",
-    gap: "Native ImagePicker import still needs a simulator or real-device run.",
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered ? undefined : "Native ImagePicker import still needs a simulator or real-device run.",
   },
   {
     requirement: "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
@@ -150,9 +199,12 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
       "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
+      "docs/test-cases/manual-native-plan-report.json enumerates required native backup import and export share-sheet cases",
     ],
-    status: "partial",
-    gap: "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution.",
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered
+      ? undefined
+      : "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution.",
   },
   {
     requirement: "使用功能按钮时不能无提示卡住，长操作完成时提示",
@@ -160,9 +212,10 @@ const checklist: ChecklistItem[] = [
       "App.tsx uses busy labels and disables long-action buttons while busy",
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
       "src/lib/patternRecognition.ts yields during long recognition loops",
+      "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
-    status: "partial",
-    gap: "Native runtime responsiveness still needs device or simulator observation.",
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered ? undefined : "Native runtime responsiveness still needs device or simulator observation.",
   },
   {
     requirement: "UI 符合现代审美且可读",
@@ -171,9 +224,12 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
       "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
+      "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
-    status: "partial",
-    gap: "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks.",
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered
+      ? undefined
+      : "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks.",
   },
   {
     requirement: "自行生成并保存测试用例、方式和结果",
@@ -181,6 +237,7 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts generates local pattern fixtures",
       "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
       "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
+      "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
     status: "covered",
@@ -229,6 +286,11 @@ const report = {
   checklist,
   blockers,
   nativeTooling,
+  manualNativePlan: {
+    completionAchieved: manualPlanReport.manualCompletionAchieved,
+    resultStatus: manualPlanReport.results,
+    blockers: manualPlanReport.blockers,
+  },
   verifiedArtifacts: {
     uiScreenshots: uiArtifactReport.screenshots.length,
     uiReports: uiArtifactReport.reports.length,
@@ -238,6 +300,9 @@ const report = {
     visualReviewLimitation: visualReviewReport.limitation,
     nativeContractChecks: nativeContractReport.checkedCount,
     nativeContractLimitation: nativeContractReport.limitation,
+    manualPlanCases: manualPlanReport.plan.caseCount,
+    manualPlanRequiredCases: manualPlanReport.plan.requiredCaseCount,
+    manualPlanLimitation: manualPlanReport.limitation,
   },
   conclusion: blockers.length
     ? "The goal is not complete yet. Automated Web/core/static coverage is strong, but native runtime and manual visual/gesture validation remain unfinished."

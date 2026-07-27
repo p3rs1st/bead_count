@@ -1,0 +1,195 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type ManualCase = {
+  id: string;
+  category: string;
+  title: string;
+  required: boolean;
+  fixtures: string[];
+  codePaths: string[];
+  steps: string[];
+  expectedResults: string[];
+  requiredEvidence: string[];
+};
+
+type ManualPlan = {
+  schemaVersion: number;
+  updatedAt: string;
+  objective: string;
+  statusPolicy: Record<string, string>;
+  fixtures: Array<{ id: string; path: string; required: boolean; purpose: string }>;
+  cases: ManualCase[];
+};
+
+type ManualResult = {
+  caseId: string;
+  status: "pending" | "blocked" | "failed" | "passed";
+  tester: string;
+  executedAt: string;
+  environment: string;
+  evidence: string[];
+  observations: string;
+};
+
+type ManualResults = {
+  schemaVersion: number;
+  updatedAt: string;
+  summary: {
+    overallStatus: "pending" | "blocked" | "failed" | "passed";
+    completionClaim: string;
+    testedBy: string;
+    executionWindow: string;
+    environments: string[];
+  };
+  results: ManualResult[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
+const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
+
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
+const unique = (values: string[]) => Array.from(new Set(values));
+
+assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
+assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
+
+const plan = readJson<ManualPlan>(PLAN_PATH);
+const resultSource = existsSync(RESULTS_PATH) ? RESULTS_PATH : TEMPLATE_PATH;
+const resultKind = existsSync(RESULTS_PATH) ? "actual-results" : "template";
+const results = readJson<ManualResults>(resultSource);
+
+assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
+assert(plan.objective.includes("native picker"), "manual plan objective must mention native picker validation");
+assert(plan.objective.includes("visual review"), "manual plan objective must mention visual review");
+assert.deepEqual(
+  Object.keys(plan.statusPolicy).sort(),
+  ["blocked", "failed", "passed", "pending"].sort(),
+  "manual plan status policy must define every supported status",
+);
+
+assert(plan.fixtures.length >= 4, "manual plan must list native/manual fixtures");
+const fixtureIds = new Set<string>();
+for (const fixture of plan.fixtures) {
+  assert(fixture.id, "manual plan fixture is missing id");
+  assert(!fixtureIds.has(fixture.id), `duplicate fixture id: ${fixture.id}`);
+  fixtureIds.add(fixture.id);
+  assert(fixture.path, `${fixture.id} fixture is missing path`);
+  assert(fixture.purpose.length > 20, `${fixture.id} fixture purpose is too thin`);
+  if (fixture.required) {
+    assert(existsInRepo(fixture.path), `required fixture does not exist: ${fixture.path}`);
+  }
+}
+
+const requiredCategories = [
+  "native-pattern-import",
+  "native-backup",
+  "native-export",
+  "native-responsiveness",
+  "native-gesture",
+  "manual-visual-review",
+];
+const categories = new Set(plan.cases.map((manualCase) => manualCase.category));
+for (const category of requiredCategories) {
+  assert(categories.has(category), `manual plan is missing category: ${category}`);
+}
+
+assert(plan.cases.length >= 7, "manual plan must cover all native/manual blocker cases");
+assert.equal(unique(plan.cases.map((manualCase) => manualCase.id)).length, plan.cases.length, "duplicate manual case ids");
+
+for (const manualCase of plan.cases) {
+  assert(manualCase.id, "manual case is missing id");
+  assert(manualCase.title.length > 10, `${manualCase.id} title is too thin`);
+  assert.equal(manualCase.required, true, `${manualCase.id} must be required until final completion`);
+  assert(manualCase.codePaths.length > 0, `${manualCase.id} must record code paths`);
+  assert(manualCase.steps.length >= 3, `${manualCase.id} must have executable steps`);
+  assert(manualCase.expectedResults.length >= 3, `${manualCase.id} must have expected results`);
+  assert(manualCase.requiredEvidence.length >= 3, `${manualCase.id} must require concrete evidence`);
+  for (const fixtureId of manualCase.fixtures) {
+    assert(fixtureIds.has(fixtureId), `${manualCase.id} references missing fixture ${fixtureId}`);
+  }
+}
+
+assert.equal(results.schemaVersion, 1, "manual results schema version changed unexpectedly");
+assert(["pending", "blocked", "failed", "passed"].includes(results.summary.overallStatus), "invalid manual overall status");
+
+const resultByCase = new Map(results.results.map((result) => [result.caseId, result]));
+assert.equal(resultByCase.size, results.results.length, "duplicate manual result case ids");
+const plannedCaseIds = new Set(plan.cases.map((manualCase) => manualCase.id));
+
+for (const manualCase of plan.cases) {
+  assert(resultByCase.has(manualCase.id), `missing manual result entry for ${manualCase.id}`);
+}
+
+for (const result of results.results) {
+  assert(plannedCaseIds.has(result.caseId), `${result.caseId} result is not linked to a known plan case`);
+  assert(["pending", "blocked", "failed", "passed"].includes(result.status), `${result.caseId} has invalid status`);
+  assert.equal(typeof result.observations, "string", `${result.caseId} observations must be a string`);
+
+  if (result.status === "passed") {
+    assert(result.tester.trim().length > 0, `${result.caseId} passed without tester`);
+    assert(result.executedAt.trim().length > 0, `${result.caseId} passed without executedAt`);
+    assert(result.environment.trim().length > 0, `${result.caseId} passed without environment`);
+    assert(result.evidence.length > 0, `${result.caseId} passed without evidence`);
+    assert(result.observations.trim().length > 0, `${result.caseId} passed without observations`);
+  } else {
+    assert(
+      result.observations.trim().length > 0,
+      `${result.caseId} must explicitly explain pending, blocked, or failed status`,
+    );
+  }
+}
+
+const requiredResults = plan.cases.map((manualCase) => resultByCase.get(manualCase.id) as ManualResult);
+const blockers = requiredResults
+  .filter((result) => result.status !== "passed")
+  .map((result) => ({
+    caseId: result.caseId,
+    status: result.status,
+    observations: result.observations,
+  }));
+const manualCompletionAchieved = blockers.length === 0;
+
+if (results.summary.overallStatus === "passed") {
+  assert(manualCompletionAchieved, "manual summary cannot be passed while required cases remain unpassed");
+}
+if (manualCompletionAchieved) {
+  assert(resultKind === "actual-results", "manual completion cannot be claimed from the template file");
+}
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  resultSource: path.relative(process.cwd(), resultSource),
+  resultKind,
+  manualCompletionAchieved,
+  plan: {
+    file: path.relative(process.cwd(), PLAN_PATH),
+    caseCount: plan.cases.length,
+    requiredCaseCount: plan.cases.filter((manualCase) => manualCase.required).length,
+    fixtureCount: plan.fixtures.length,
+    categories: Array.from(categories).sort(),
+  },
+  results: {
+    file: path.relative(process.cwd(), resultSource),
+    overallStatus: results.summary.overallStatus,
+    passed: requiredResults.filter((result) => result.status === "passed").length,
+    pending: requiredResults.filter((result) => result.status === "pending").length,
+    blocked: requiredResults.filter((result) => result.status === "blocked").length,
+    failed: requiredResults.filter((result) => result.status === "failed").length,
+  },
+  blockers,
+  limitation: manualCompletionAchieved
+    ? "This verifier validates that every required manual/native case has passed with result evidence."
+    : "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending template results intentionally keep final completion blocked.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(
+  `Manual/native plan verification passed: ${plan.cases.length} cases, ${blockers.length} unfinished result entries.`,
+);

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-07-27",
+  "objective": "Device/manual verification for native picker, share-sheet, gesture, responsiveness, and final visual review gaps that Web automation cannot prove.",
+  "statusPolicy": {
+    "pending": "Accepted only as an explicit unfinished state. It does not satisfy final completion.",
+    "blocked": "Accepted only with a reason and notes. It does not satisfy final completion.",
+    "failed": "Requires reproduction notes. It does not satisfy final completion.",
+    "passed": "Requires tester, execution time, concrete environment, and evidence."
+  },
+  "fixtures": [
+    {
+      "id": "generated-grid-pattern",
+      "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+      "required": true,
+      "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+    },
+    {
+      "id": "pixelbeads-cute-cat-webp",
+      "path": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "required": true,
+      "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
+    },
+    {
+      "id": "web-import-backup",
+      "path": "docs/test-cases/ui/web-import-backup.zip",
+      "required": true,
+      "purpose": "Generated backup ZIP fixture for native restore into another account."
+    },
+    {
+      "id": "saved-web-screenshots",
+      "path": "docs/test-cases/ui",
+      "required": true,
+      "purpose": "Saved desktop and mobile screenshots for human visual review."
+    }
+  ],
+  "cases": [
+    {
+      "id": "native-pattern-generated-grid",
+      "category": "native-pattern-import",
+      "title": "Native import of generated grid JPEG",
+      "required": true,
+      "fixtures": ["generated-grid-pattern"],
+      "codePaths": [
+        "App.tsx:onImportPattern",
+        "src/lib/patternRecognition.ts:recognizePatternImage",
+        "src/lib/patternRecognition.ts:recognizePatternImageBase64"
+      ],
+      "steps": [
+        "Run the Expo app on a native simulator or real device.",
+        "Open Patterns and choose the generated grid JPEG from the image picker.",
+        "Watch the import while recognition is running.",
+        "Open the imported pattern detail after success."
+      ],
+      "expectedResults": [
+        "A visible busy label appears while selecting or recognizing the image.",
+        "Recognition completes without an app freeze or native crash.",
+        "The result shows success with method or note for grid-color-count.",
+        "Recognized counts include F2=40, B2=30, and C5=15."
+      ],
+      "requiredEvidence": [
+        "Device or simulator platform and OS version",
+        "Screenshot of busy/import state or note explaining why it was too fast to capture",
+        "Screenshot of pattern detail counts",
+        "Tester notes on responsiveness"
+      ]
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "category": "native-pattern-import",
+      "title": "Native import of downloaded Pixelbeads WebP",
+      "required": true,
+      "fixtures": ["pixelbeads-cute-cat-webp"],
+      "codePaths": [
+        "App.tsx:onImportPattern",
+        "src/lib/patternRecognition.ts:recognizePatternImage",
+        "expo-image-picker",
+        "expo-image-manipulator"
+      ],
+      "steps": [
+        "Run the Expo app on a native simulator or real device.",
+        "Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
+        "Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
+        "Open the imported pattern detail if recognition succeeds."
+      ],
+      "expectedResults": [
+        "The picker path either imports successfully or produces a documented, user-visible failure.",
+        "If imported, recognition completes and the detail view shows the recognition method or note.",
+        "No silent hang occurs during native image normalization."
+      ],
+      "requiredEvidence": [
+        "Device or simulator platform and OS version",
+        "Screenshot of success or user-visible failure",
+        "Notes on picker WebP behavior",
+        "Tester notes on responsiveness"
+      ]
+    },
+    {
+      "id": "native-backup-import",
+      "category": "native-backup",
+      "title": "Native backup ZIP import into another account",
+      "required": true,
+      "fixtures": ["web-import-backup"],
+      "codePaths": [
+        "App.tsx:onImportBackup",
+        "src/lib/files.ts:parseBackupZip",
+        "src/lib/files.ts:mergeImportedData",
+        "expo-document-picker"
+      ],
+      "steps": [
+        "Run the Expo app on a native simulator or real device.",
+        "Create or switch to an account that does not already contain the backup data.",
+        "Open Data and import the backup ZIP fixture through the document picker.",
+        "Inspect inventory and imported pattern detail after merge."
+      ],
+      "expectedResults": [
+        "A visible busy label appears while importing.",
+        "The backup import completes with a visible completion notice.",
+        "Inventory and patterns from the ZIP merge into the active account.",
+        "Other accounts remain isolated."
+      ],
+      "requiredEvidence": [
+        "Device or simulator platform and OS version",
+        "Screenshot before import showing target account",
+        "Screenshot after import showing inventory or pattern merge",
+        "Tester notes on picker and responsiveness"
+      ]
+    },
+    {
+      "id": "native-export-share-sheets",
+      "category": "native-export",
+      "title": "Native inventory, backup, and pattern export share sheets",
+      "required": true,
+      "fixtures": [],
+      "codePaths": [
+        "App.tsx:onExportInventory",
+        "App.tsx:onExportBackup",
+        "App.tsx:onExportPattern",
+        "src/lib/files.ts:shareFile"
+      ],
+      "steps": [
+        "Run the Expo app on a native simulator or real device with at least one recognized pattern.",
+        "Export inventory Excel from Data.",
+        "Export full backup ZIP from Data.",
+        "Export a pattern workbook from the pattern action panel.",
+        "Dismiss or complete each native share sheet."
+      ],
+      "expectedResults": [
+        "Each export opens a native share sheet when sharing is available.",
+        "Each export returns to the app without a crash.",
+        "The app shows a visible completion notice after the export action."
+      ],
+      "requiredEvidence": [
+        "Device or simulator platform and OS version",
+        "Screenshot of at least one native share sheet",
+        "Screenshot of app completion notice after export",
+        "Notes listing all three export actions"
+      ]
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "category": "native-responsiveness",
+      "title": "Native long-action responsiveness",
+      "required": true,
+      "fixtures": ["generated-grid-pattern", "web-import-backup"],
+      "codePaths": [
+        "App.tsx busy state",
+        "src/lib/patternRecognition.ts:yieldToUI",
+        "src/lib/files.ts backup import/export helpers"
+      ],
+      "steps": [
+        "Run pattern recognition using the generated grid fixture.",
+        "Run backup import using the ZIP fixture.",
+        "Run backup export on a populated account.",
+        "During each operation, try switching tabs or tapping a disabled long-action button only after observing the busy state."
+      ],
+      "expectedResults": [
+        "Long actions show clear busy text and do not appear silently stuck.",
+        "The UI remains observably alive while work is pending.",
+        "Buttons that would conflict with the running action are disabled.",
+        "Completion or failure is surfaced in the app."
+      ],
+      "requiredEvidence": [
+        "Device or simulator platform and OS version",
+        "Notes for recognition, import, and export responsiveness",
+        "Screenshot or short video of a busy state",
+        "Any observed delay duration"
+      ]
+    },
+    {
+      "id": "native-zoom-gesture",
+      "category": "native-gesture",
+      "title": "Native full-screen pattern image pinch zoom and drag",
+      "required": true,
+      "fixtures": ["generated-grid-pattern"],
+      "codePaths": [
+        "App.tsx:ZoomableImage",
+        "React Native ScrollView maximumZoomScale/minimumZoomScale"
+      ],
+      "steps": [
+        "Run the Expo app on a touch-capable native device or simulator.",
+        "Open a recognized pattern detail.",
+        "Open the full-screen image viewer.",
+        "Pinch zoom in and out, then drag the zoomed image.",
+        "Close the viewer."
+      ],
+      "expectedResults": [
+        "Pinch zoom changes image scale.",
+        "Dragging works while zoomed.",
+        "The close control remains usable and text does not overlap it."
+      ],
+      "requiredEvidence": [
+        "Device or simulator platform and OS version",
+        "Screenshot of full-screen viewer",
+        "Tester notes confirming pinch and drag behavior"
+      ]
+    },
+    {
+      "id": "human-visual-review",
+      "category": "manual-visual-review",
+      "title": "Human review of saved Web screenshots and native screens",
+      "required": true,
+      "fixtures": ["saved-web-screenshots"],
+      "codePaths": [
+        "docs/test-cases/ui/*.png",
+        "docs/test-cases/visual-review-report.json",
+        "docs/test-cases/ui/*layout-audit-report.json"
+      ],
+      "steps": [
+        "Open saved desktop and mobile screenshots under docs/test-cases/ui.",
+        "Inspect native screens used in the cases above.",
+        "Check for modern visual polish, readable hierarchy, obvious controls, and no incoherent overlap.",
+        "Record any UI issues that automation would not catch."
+      ],
+      "expectedResults": [
+        "Saved Web screenshots look polished and readable.",
+        "Native screens remain readable on the tested device or simulator.",
+        "No material text clipping, overlap, hidden controls, or confusing long-action state is observed."
+      ],
+      "requiredEvidence": [
+        "Reviewer name",
+        "Review date",
+        "List of screenshot groups reviewed",
+        "Notes for pass or each visual issue"
+      ]
+    }
+  ]
+}
