@@ -771,6 +771,19 @@ export default function App() {
     }));
     setAccountName('');
     setTab('inventory');
+    notify('账号已创建', account.name);
+  };
+
+  const switchAccount = async (accountId: string) => {
+    const current = stateRef.current;
+    if (!current) {
+      return;
+    }
+    const account = current.accounts.find((item) => item.id === accountId);
+    await updateState((current) => ({ ...current, activeAccountId: accountId }));
+    if (account) {
+      notify('账号已切换', account.name);
+    }
   };
 
   if (!state) {
@@ -1059,7 +1072,7 @@ export default function App() {
               <Pressable
                 key={account.id}
                 style={[styles.accountRow, account.id === state.activeAccountId && styles.accountRowActive]}
-                onPress={() => updateState((current) => ({ ...current, activeAccountId: account.id }))}
+                onPress={() => switchAccount(account.id)}
               >
                 <Text style={styles.itemTitle}>{account.name}</Text>
                 <Text style={styles.itemMeta}>{state.dataByAccount[account.id]?.inventory.length ?? 0} 色</Text>

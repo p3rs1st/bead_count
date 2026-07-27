@@ -235,6 +235,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await page.getByText("备用账号", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("H7", { exact: true })).toBeVisible();
@@ -312,6 +313,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("账号", { exact: true }).click();
   await page.getByPlaceholder("新账号名称").fill("新账号");
   await page.getByText("创建并切换", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("账号已创建");
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
 
   await page.screenshot({
