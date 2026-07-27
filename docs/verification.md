@@ -10,7 +10,7 @@ Updated: 2026-07-27
 | Single-color add/delete inventory | Core test checks add/decrement/lower bound; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, negative single-color edits, and Excel-imported positive/negative deltas. | Covered by core + web UI test |
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and imports an Excel delta workbook, then verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
-| Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
+| Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG plus a downloaded Pixelbeads WebP fixture and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid and verifies `grid-color-count` returns F2=40, B2=30, C5=15. | Covered by core test |
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
@@ -56,6 +56,8 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/desktop-pattern-actions-report.json`
 - `docs/test-cases/ui/desktop-pattern-import.png`
 - `docs/test-cases/ui/desktop-pattern-import-report.json`
+- `docs/test-cases/ui/desktop-real-pattern-import.png`
+- `docs/test-cases/ui/desktop-real-pattern-import-report.json`
 - `docs/test-cases/ui/desktop-backup-import.png`
 - `docs/test-cases/ui/desktop-backup-import-report.json`
 - `docs/test-cases/ui/desktop-layout-audit-report.json`
@@ -72,6 +74,8 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-pattern-actions-report.json`
 - `docs/test-cases/ui/mobile-pattern-import.png`
 - `docs/test-cases/ui/mobile-pattern-import-report.json`
+- `docs/test-cases/ui/mobile-real-pattern-import.png`
+- `docs/test-cases/ui/mobile-real-pattern-import-report.json`
 - `docs/test-cases/ui/mobile-backup-import.png`
 - `docs/test-cases/ui/mobile-backup-import-report.json`
 - `docs/test-cases/ui/mobile-layout-audit-report.json`
@@ -156,7 +160,16 @@ Generated cases in `scripts/verify-core.ts`:
    - Opens pattern detail and verifies the `legend-usage` note plus F2 and H7 recognized rows.
    - Verifies the visible completion notification after import.
 
-10. Web UI backup-import test:
+10. Web UI real-pattern-import test:
+   - Starts from an empty default account.
+   - Opens the browser file picker from the Patterns tab.
+   - Imports the downloaded Pixelbeads WebP fixture `docs/test-cases/patterns/pixelbeads-cute-cat.webp`.
+   - Verifies the browser image conversion path feeds the WebP content into recognition.
+   - Verifies the imported pattern reaches `识别成功 · 12 色 · 未扣减`.
+   - Opens pattern detail and verifies the fallback grid-color recognition note plus H7 recognized count.
+   - Saves the source page, source image, expected source summary, and local fixture path in the report.
+
+11. Web UI backup-import test:
    - Generates `docs/test-cases/ui/web-import-backup.zip` from a seeded account with inventory, a recognized pattern, and a pattern image.
    - Switches to the backup account before importing.
    - Opens the browser file picker from the Data tab.
@@ -164,14 +177,14 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the imported pattern appears in pattern management and detail.
    - Switches back to the primary account and verifies its inventory remains isolated.
 
-11. UI artifact verification:
+12. UI artifact verification:
    - Reads every saved desktop and mobile screenshot listed above.
    - Verifies screenshots are non-empty PNG files with valid dimensions.
    - Reads every saved Web UI JSON report.
    - Verifies each report records a coverage checklist and has no console errors or unexpected dialogs.
    - Verifies the Web backup-import ZIP fixture exists and is non-empty.
 
-12. Web UI layout audit test:
+13. Web UI layout audit test:
    - Runs against desktop and mobile projects.
    - Traverses inventory, patterns, pattern action dialog, pattern detail modal, data, and accounts states.
    - Verifies visible text nodes do not overflow their rendered boxes.
@@ -179,7 +192,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies sibling interactive controls do not substantially overlap.
    - Saves layout audit reports with empty `issues` arrays under `docs/test-cases/ui/`.
 
-13. Native contract verification:
+14. Native contract verification:
    - Statically verifies the native Excel import branch still uses `DocumentPicker`.
    - Statically verifies the native pattern import branch still uses `ImagePicker` and copies the image into app storage.
    - Statically verifies the native backup import branch still uses `DocumentPicker`.
@@ -215,7 +228,7 @@ These items still need a device, simulator, or direct manual run before final co
 
 ## External Pattern Cases
 
-The current automated test uses locally generated JPEG pattern fixtures.
+The automated test suite uses locally generated JPEG fixtures and the downloaded real-world WebP fixture.
 
 Downloaded real-world fixture:
 
@@ -224,4 +237,4 @@ Downloaded real-world fixture:
 - Metadata and expected counts: `docs/test-cases/patterns/pixelbeads-cute-cat.json`
 - Source page summary: total beads 680, color count 15, grid size 28 x 32.
 
-This real fixture is saved for manual/device import validation. Node automation does not currently parse WebP directly; the app's normal import flow should use Expo image tooling before recognition.
+This real fixture is imported through the Web UI test path, where the browser normalizes WebP content before recognition. Native device import still needs direct simulator or real-device validation because the native path uses Expo image tooling and platform picker behavior.

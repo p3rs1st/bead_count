@@ -21,6 +21,20 @@ const GENERATED_GRID_PATTERN_PATH = path.join(
   "patterns",
   "generated-grid-pattern.jpg",
 );
+const REAL_WEBP_PATTERN_PATH = path.join(
+  process.cwd(),
+  "docs",
+  "test-cases",
+  "patterns",
+  "pixelbeads-cute-cat.webp",
+);
+const REAL_WEBP_PATTERN_METADATA_PATH = path.join(
+  process.cwd(),
+  "docs",
+  "test-cases",
+  "patterns",
+  "pixelbeads-cute-cat.json",
+);
 const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx");
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
@@ -28,6 +42,16 @@ const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   "base64",
 )}`;
 const TEST_GRID_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(GENERATED_GRID_PATTERN_PATH, "base64")}`;
+const realWebpPatternMetadata = JSON.parse(readFileSync(REAL_WEBP_PATTERN_METADATA_PATH, "utf8")) as {
+  name: string;
+  sourcePage: string;
+  sourceImage: string;
+  expectedSummaryFromSourcePage: {
+    totalBeads: number;
+    colorCount: number;
+    gridSize: string;
+  };
+};
 
 const seededState = {
   activeAccountId: "acct_a",
@@ -674,6 +698,60 @@ test("pattern image import recognizes a local file from the web picker", async (
         "visible completion notice after pattern image import",
       ],
       dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
+test("real downloaded WebP pattern imports through the web picker", async ({ page }, testInfo) => {
+  await seedPageState(page, emptyState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByPlaceholder("图纸名称").fill("真实猫咪图纸");
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("选择图片并识别", { exact: true }).click();
+  const fileChooser = await fileChooserPromise;
+  await fileChooser.setFiles(REAL_WEBP_PATTERN_PATH);
+
+  await expect(page.getByText("真实猫咪图纸")).toBeVisible();
+  await expect(page.getByText("识别成功 · 12 色 · 未扣减")).toBeVisible({ timeout: 30000 });
+  await expect(operationNotice(page)).toContainText("真实猫咪图纸 识别成功");
+  await expect(operationNotice(page)).toContainText("识别到 12 种颜色。");
+  await page.getByLabel("真实猫咪图纸 明细").click();
+  await expect(page.getByText("真实猫咪图纸 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。")).toBeVisible();
+  await expect(page.getByText("M H7 / C B09")).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-real-pattern-import.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-real-pattern-import-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "real downloaded WebP pattern opens from the web file picker",
+        "browser image conversion feeds WebP content into recognition",
+        "fallback grid-color recognition completes through the UI",
+        "recognition method note is shown after importing the real pattern",
+        "recognized H7 black bead row is visible in pattern detail",
+        "visible completion notice after real WebP pattern import",
+      ],
+      dialogMessages,
+      sourceFixture: {
+        name: realWebpPatternMetadata.name,
+        sourcePage: realWebpPatternMetadata.sourcePage,
+        sourceImage: realWebpPatternMetadata.sourceImage,
+        expectedSummaryFromSourcePage: realWebpPatternMetadata.expectedSummaryFromSourcePage,
+        localImage: path.relative(process.cwd(), REAL_WEBP_PATTERN_PATH),
+      },
     }, null, 2)}\n`,
   );
 });

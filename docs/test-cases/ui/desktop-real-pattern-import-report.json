@@ -1,0 +1,23 @@
+{
+  "project": "desktop",
+  "checked": [
+    "real downloaded WebP pattern opens from the web file picker",
+    "browser image conversion feeds WebP content into recognition",
+    "fallback grid-color recognition completes through the UI",
+    "recognition method note is shown after importing the real pattern",
+    "recognized H7 black bead row is visible in pattern detail",
+    "visible completion notice after real WebP pattern import"
+  ],
+  "dialogMessages": [],
+  "sourceFixture": {
+    "name": "Pixelbeads Cute Cat Perler Bead Pattern",
+    "sourcePage": "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
+    "sourceImage": "https://assets.pixelbeads.org/patterns/cute-cat-perler-bead-pattern.webp?v=2026-05-19T06%3A18%3A46.646049%2B00%3A00",
+    "expectedSummaryFromSourcePage": {
+      "totalBeads": 680,
+      "colorCount": 15,
+      "gridSize": "28 x 32"
+    },
+    "localImage": "docs/test-cases/patterns/pixelbeads-cute-cat.webp"
+  }
+}

@@ -23,6 +23,7 @@ const requiredScreens = [
   "excel-import",
   "pattern-actions",
   "pattern-import",
+  "real-pattern-import",
   "backup-import",
 ] as const;
 const requiredReports = [
@@ -32,6 +33,7 @@ const requiredReports = [
   "excel-import-report",
   "pattern-actions-report",
   "pattern-import-report",
+  "real-pattern-import-report",
   "backup-import-report",
   "layout-audit-report",
 ] as const;
