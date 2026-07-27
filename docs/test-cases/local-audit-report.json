@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T11:46:34.813Z",
+  "generatedAt": "2026-07-27T11:49:32.394Z",
   "passed": true,
   "steps": [
     {
       "id": "typecheck",
       "command": "npm run typecheck",
       "purpose": "Verify TypeScript app, script, and test sources compile.",
-      "startedAt": "2026-07-27T11:46:29.643Z",
-      "finishedAt": "2026-07-27T11:46:31.520Z",
+      "startedAt": "2026-07-27T11:49:27.163Z",
+      "finishedAt": "2026-07-27T11:49:29.029Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -23,8 +23,8 @@
       "id": "core",
       "command": "npm run test:core",
       "purpose": "Regenerate and verify inventory, workbook, backup, and recognition core fixtures.",
-      "startedAt": "2026-07-27T11:46:31.521Z",
-      "finishedAt": "2026-07-27T11:46:32.443Z",
+      "startedAt": "2026-07-27T11:49:29.030Z",
+      "finishedAt": "2026-07-27T11:49:29.955Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -46,8 +46,8 @@
       "id": "ui-artifacts",
       "command": "npm run test:ui-artifacts",
       "purpose": "Verify saved Web UI screenshots, reports, and generated Web import fixtures.",
-      "startedAt": "2026-07-27T11:46:32.443Z",
-      "finishedAt": "2026-07-27T11:46:32.723Z",
+      "startedAt": "2026-07-27T11:49:29.955Z",
+      "finishedAt": "2026-07-27T11:49:30.233Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -67,8 +67,8 @@
       "id": "visual-review",
       "command": "npm run test:visual-review",
       "purpose": "Verify saved screenshots are nonblank and visually substantive.",
-      "startedAt": "2026-07-27T11:46:32.723Z",
-      "finishedAt": "2026-07-27T11:46:33.675Z",
+      "startedAt": "2026-07-27T11:49:30.233Z",
+      "finishedAt": "2026-07-27T11:49:31.263Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -88,8 +88,8 @@
       "id": "native-contracts",
       "command": "npm run test:native-contracts",
       "purpose": "Verify native picker, share-sheet, zoom, and Web/native branch contracts statically.",
-      "startedAt": "2026-07-27T11:46:33.675Z",
-      "finishedAt": "2026-07-27T11:46:33.954Z",
+      "startedAt": "2026-07-27T11:49:31.264Z",
+      "finishedAt": "2026-07-27T11:49:31.543Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -109,8 +109,8 @@
       "id": "native-readiness",
       "command": "npm run test:native-readiness",
       "purpose": "Record whether this machine can launch native simulator or real-device validation.",
-      "startedAt": "2026-07-27T11:46:33.955Z",
-      "finishedAt": "2026-07-27T11:46:34.533Z",
+      "startedAt": "2026-07-27T11:49:31.543Z",
+      "finishedAt": "2026-07-27T11:49:32.116Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -130,8 +130,8 @@
       "id": "manual-plan",
       "command": "npm run test:manual-plan",
       "purpose": "Validate manual/native plan and current blocked or passed result evidence.",
-      "startedAt": "2026-07-27T11:46:34.533Z",
-      "finishedAt": "2026-07-27T11:46:34.812Z",
+      "startedAt": "2026-07-27T11:49:32.117Z",
+      "finishedAt": "2026-07-27T11:49:32.393Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [

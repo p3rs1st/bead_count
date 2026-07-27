@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T11:46:44.339Z",
+  "generatedAt": "2026-07-27T11:49:42.045Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -178,6 +178,7 @@
         "name": "npx",
         "available": true,
         "path": "/usr/bin/npx",
+        "source": "PATH",
         "version": "10.9.2"
       },
       "expo": {
@@ -202,7 +203,59 @@
         "available": false,
         "note": "Command is not available on PATH."
       }
-    }
+    },
+    "environment": {
+      "ANDROID_HOME": "",
+      "ANDROID_SDK_ROOT": "",
+      "HOME": "/home/liucaiyu"
+    },
+    "androidSdkCandidates": [
+      {
+        "path": "/home/liucaiyu/Android/Sdk",
+        "source": "$HOME/Android/Sdk",
+        "exists": false,
+        "adbPath": "/home/liucaiyu/Android/Sdk/platform-tools/adb",
+        "adbExists": false,
+        "emulatorPath": "/home/liucaiyu/Android/Sdk/emulator/emulator",
+        "emulatorExists": false
+      },
+      {
+        "path": "/home/liucaiyu/Library/Android/sdk",
+        "source": "$HOME/Library/Android/sdk",
+        "exists": false,
+        "adbPath": "/home/liucaiyu/Library/Android/sdk/platform-tools/adb",
+        "adbExists": false,
+        "emulatorPath": "/home/liucaiyu/Library/Android/sdk/emulator/emulator",
+        "emulatorExists": false
+      },
+      {
+        "path": "/opt/android-sdk",
+        "source": "/opt/android-sdk",
+        "exists": false,
+        "adbPath": "/opt/android-sdk/platform-tools/adb",
+        "adbExists": false,
+        "emulatorPath": "/opt/android-sdk/emulator/emulator",
+        "emulatorExists": false
+      },
+      {
+        "path": "/usr/lib/android-sdk",
+        "source": "/usr/lib/android-sdk",
+        "exists": false,
+        "adbPath": "/usr/lib/android-sdk/platform-tools/adb",
+        "adbExists": false,
+        "emulatorPath": "/usr/lib/android-sdk/emulator/emulator",
+        "emulatorExists": false
+      },
+      {
+        "path": "/data00/home/liucaiyu/Android/Sdk",
+        "source": "/data00/home/liucaiyu/Android/Sdk",
+        "exists": false,
+        "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+        "adbExists": false,
+        "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
+        "emulatorExists": false
+      }
+    ]
   },
   "manualNativePlan": {
     "completionAchieved": false,

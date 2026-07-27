@@ -229,6 +229,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Checks required Expo native dependencies and native/manual verification scripts.
    - Checks required generated/downloaded fixtures for native/manual verification.
    - Probes local command availability for `npx expo`, `adb`, `emulator`, and `xcrun`.
+   - Probes `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and common Android SDK directories for `platform-tools/adb` and `emulator/emulator` even when they are not on `PATH`.
    - Records whether automated Android or iOS native validation can run from this machine.
    - Saves `docs/test-cases/native-readiness-report.json`.
    - This does not execute picker, share-sheet, gesture, or responsiveness cases.

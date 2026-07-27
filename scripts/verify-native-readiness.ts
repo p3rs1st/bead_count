@@ -9,6 +9,17 @@ type CommandCheck = {
   path?: string;
   version?: string;
   note?: string;
+  source?: "PATH" | "candidate";
+};
+
+type AndroidSdkCandidate = {
+  path: string;
+  source: string;
+  exists: boolean;
+  adbPath: string;
+  adbExists: boolean;
+  emulatorPath: string;
+  emulatorExists: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -31,9 +42,26 @@ const commandPath = (name: string) => {
 
 const firstLine = (value: string) => value.split(/\r?\n/).map((line) => line.trim()).find(Boolean);
 
-const checkCommand = (name: string, versionArgs?: string[]): CommandCheck => {
+const executableExists = (filePath: string) => {
+  try {
+    return existsSync(filePath);
+  } catch {
+    return false;
+  }
+};
+
+const runToolVersion = (toolPath: string, versionArgs: string[]) => {
+  const versionResult = run(toolPath, versionArgs);
+  return {
+    version: firstLine(`${versionResult.stdout}${versionResult.stderr}`),
+    status: versionResult.status,
+  };
+};
+
+const checkCommand = (name: string, versionArgs?: string[], candidatePath?: string): CommandCheck => {
   const resolvedPath = commandPath(name);
-  if (!resolvedPath) {
+  const toolPath = resolvedPath ?? candidatePath;
+  if (!toolPath) {
     return {
       name,
       available: false,
@@ -44,15 +72,19 @@ const checkCommand = (name: string, versionArgs?: string[]): CommandCheck => {
   const check: CommandCheck = {
     name,
     available: true,
-    path: resolvedPath,
+    path: toolPath,
+    source: resolvedPath ? "PATH" : "candidate",
   };
 
   if (versionArgs) {
-    const versionResult = run(name, versionArgs);
-    check.version = firstLine(`${versionResult.stdout}${versionResult.stderr}`);
+    const versionResult = runToolVersion(toolPath, versionArgs);
+    check.version = versionResult.version;
     if (versionResult.status !== 0) {
       check.note = `Version command exited with status ${versionResult.status}.`;
     }
+  }
+  if (!resolvedPath && candidatePath) {
+    check.note = "Command is not on PATH, but a candidate executable was found in an Android SDK directory.";
   }
 
   return check;
@@ -81,8 +113,9 @@ const checkNpxExpo = (): CommandCheck => {
   };
 };
 
-const checkAdbDevices = (adbAvailable: boolean) => {
-  if (!adbAvailable) {
+const checkAdbDevices = (adb: CommandCheck) => {
+  const adbPath = adb.path ?? "adb";
+  if (!adb.available) {
     return {
       checked: false,
       connectedDeviceCount: 0,
@@ -91,7 +124,7 @@ const checkAdbDevices = (adbAvailable: boolean) => {
     };
   }
 
-  const result = run("adb", ["devices"]);
+  const result = run(adbPath, ["devices"]);
   const lines = result.stdout
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -107,6 +140,42 @@ const checkAdbDevices = (adbAvailable: boolean) => {
         : "No adb-connected Android device is visible.",
   };
 };
+
+const homeDir = process.env.HOME ?? "";
+const rawAndroidSdkCandidates = [
+  { path: process.env.ANDROID_HOME, source: "ANDROID_HOME" },
+  { path: process.env.ANDROID_SDK_ROOT, source: "ANDROID_SDK_ROOT" },
+  { path: homeDir ? path.join(homeDir, "Android", "Sdk") : undefined, source: "$HOME/Android/Sdk" },
+  { path: homeDir ? path.join(homeDir, "Library", "Android", "sdk") : undefined, source: "$HOME/Library/Android/sdk" },
+  { path: "/opt/android-sdk", source: "/opt/android-sdk" },
+  { path: "/usr/lib/android-sdk", source: "/usr/lib/android-sdk" },
+  { path: "/data00/home/liucaiyu/Android/Sdk", source: "/data00/home/liucaiyu/Android/Sdk" },
+];
+const seenSdkPaths = new Set<string>();
+const androidSdkCandidates: AndroidSdkCandidate[] = rawAndroidSdkCandidates
+  .filter((candidate): candidate is { path: string; source: string } => Boolean(candidate.path))
+  .filter((candidate) => {
+    if (seenSdkPaths.has(candidate.path)) {
+      return false;
+    }
+    seenSdkPaths.add(candidate.path);
+    return true;
+  })
+  .map((candidate) => {
+    const adbPath = path.join(candidate.path, "platform-tools", "adb");
+    const emulatorPath = path.join(candidate.path, "emulator", "emulator");
+    return {
+      path: candidate.path,
+      source: candidate.source,
+      exists: existsSync(candidate.path),
+      adbPath,
+      adbExists: executableExists(adbPath),
+      emulatorPath,
+      emulatorExists: executableExists(emulatorPath),
+    };
+  });
+const firstAdbCandidate = androidSdkCandidates.find((candidate) => candidate.adbExists)?.adbPath;
+const firstEmulatorCandidate = androidSdkCandidates.find((candidate) => candidate.emulatorExists)?.emulatorPath;
 
 const packageJson = readJson<{
   dependencies: Record<string, string>;
@@ -158,11 +227,11 @@ const manualCategoryStatus = requiredManualCategories.map((category) => ({
 const commandChecks = {
   npx: checkCommand("npx", ["--version"]),
   expo: checkNpxExpo(),
-  adb: checkCommand("adb", ["version"]),
-  emulator: checkCommand("emulator", ["-version"]),
+  adb: checkCommand("adb", ["version"], firstAdbCandidate),
+  emulator: checkCommand("emulator", ["-version"], firstEmulatorCandidate),
   xcrun: checkCommand("xcrun", ["--version"]),
 };
-const adbDevices = checkAdbDevices(commandChecks.adb.available);
+const adbDevices = checkAdbDevices(commandChecks.adb);
 
 const missingDependencies = dependencyStatus.filter((item) => !item.present).map((item) => item.name);
 const missingScripts = scriptStatus.filter((item) => !item.present).map((item) => item.name);
@@ -221,6 +290,12 @@ const report = {
   },
   commands: commandChecks,
   adbDevices,
+  environment: {
+    ANDROID_HOME: process.env.ANDROID_HOME || "",
+    ANDROID_SDK_ROOT: process.env.ANDROID_SDK_ROOT || "",
+    HOME: homeDir,
+  },
+  androidSdkCandidates,
   dependencyStatus,
   scriptStatus,
   fixtureStatus,

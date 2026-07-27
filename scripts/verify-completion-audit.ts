@@ -82,6 +82,18 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
     manualExpoStartReady: boolean;
   };
   commands: Record<string, { available: boolean }>;
+  environment: {
+    ANDROID_HOME: string;
+    ANDROID_SDK_ROOT: string;
+    HOME: string;
+  };
+  androidSdkCandidates: Array<{
+    path: string;
+    source: string;
+    exists: boolean;
+    adbExists: boolean;
+    emulatorExists: boolean;
+  }>;
   blockers: Array<{ area: string; reason: string }>;
   limitation: string;
 };
@@ -152,6 +164,14 @@ assert.equal(
   nativeReadinessReport.manualExpoStartReady,
   nativeReadinessReport.readiness.manualExpoStartReady,
   "native manual readiness aggregate does not match detailed readiness",
+);
+assert(
+  nativeReadinessReport.environment.HOME.length > 0,
+  "native readiness report must record environment HOME",
+);
+assert(
+  nativeReadinessReport.androidSdkCandidates.length >= 4,
+  "native readiness report must record Android SDK candidate paths",
 );
 assert(manualPlanReport.plan.caseCount >= 7, "manual/native plan must include all required cases");
 assert.equal(
@@ -351,6 +371,8 @@ const report = {
     manualExpoStartReady: nativeReadinessReport.manualExpoStartReady,
     blockers: nativeReadinessReport.blockers,
     commands: nativeReadinessReport.commands,
+    environment: nativeReadinessReport.environment,
+    androidSdkCandidates: nativeReadinessReport.androidSdkCandidates,
   },
   manualNativePlan: {
     completionAchieved: manualPlanReport.manualCompletionAchieved,
