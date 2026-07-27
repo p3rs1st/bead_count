@@ -131,12 +131,12 @@ for (const result of results.results) {
   assert(["pending", "blocked", "failed", "passed"].includes(result.status), `${result.caseId} has invalid status`);
   assert.equal(typeof result.observations, "string", `${result.caseId} observations must be a string`);
 
-  if (result.status === "passed") {
-    assert(result.tester.trim().length > 0, `${result.caseId} passed without tester`);
-    assert(result.executedAt.trim().length > 0, `${result.caseId} passed without executedAt`);
-    assert(result.environment.trim().length > 0, `${result.caseId} passed without environment`);
-    assert(result.evidence.length > 0, `${result.caseId} passed without evidence`);
-    assert(result.observations.trim().length > 0, `${result.caseId} passed without observations`);
+  if (["passed", "blocked", "failed"].includes(result.status)) {
+    assert(result.tester.trim().length > 0, `${result.caseId} ${result.status} without tester`);
+    assert(result.executedAt.trim().length > 0, `${result.caseId} ${result.status} without executedAt`);
+    assert(result.environment.trim().length > 0, `${result.caseId} ${result.status} without environment`);
+    assert(result.evidence.length > 0, `${result.caseId} ${result.status} without evidence`);
+    assert(result.observations.trim().length > 0, `${result.caseId} ${result.status} without observations`);
   } else {
     assert(
       result.observations.trim().length > 0,
@@ -185,7 +185,7 @@ const report = {
   blockers,
   limitation: manualCompletionAchieved
     ? "This verifier validates that every required manual/native case has passed with result evidence."
-    : "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending template results intentionally keep final completion blocked.",
+    : "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

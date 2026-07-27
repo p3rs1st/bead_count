@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T11:37:07.453Z",
+  "generatedAt": "2026-07-27T11:40:33.466Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -206,48 +206,48 @@
   "manualNativePlan": {
     "completionAchieved": false,
     "resultStatus": {
-      "file": "docs/test-cases/manual-native-results.template.json",
-      "overallStatus": "pending",
+      "file": "docs/test-cases/manual-native-results.json",
+      "overallStatus": "blocked",
       "passed": 0,
-      "pending": 7,
-      "blocked": 0,
+      "pending": 0,
+      "blocked": 7,
       "failed": 0
     },
     "blockers": [
       {
         "caseId": "native-pattern-generated-grid",
-        "status": "pending",
-        "observations": "Pending native simulator or real-device execution."
+        "status": "blocked",
+        "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The fixture and plan are ready, but simulator or real-device execution is still required."
       },
       {
         "caseId": "native-pattern-downloaded-webp",
-        "status": "pending",
-        "observations": "Pending native simulator or real-device execution."
+        "status": "blocked",
+        "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. Platform picker behavior remains unverified."
       },
       {
         "caseId": "native-backup-import",
-        "status": "pending",
-        "observations": "Pending native simulator or real-device execution."
+        "status": "blocked",
+        "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, but native picker and merge behavior still need device or simulator evidence."
       },
       {
         "caseId": "native-export-share-sheets",
-        "status": "pending",
-        "observations": "Pending native simulator or real-device execution."
+        "status": "blocked",
+        "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, but native share-sheet behavior remains unverified."
       },
       {
         "caseId": "native-runtime-responsiveness",
-        "status": "pending",
-        "observations": "Pending native simulator or real-device execution."
+        "status": "blocked",
+        "observations": "Cannot observe native runtime responsiveness during pattern recognition, backup import, or export on this machine. Web and static evidence exists, but device or simulator observation remains required."
       },
       {
         "caseId": "native-zoom-gesture",
-        "status": "pending",
-        "observations": "Pending native simulator or real-device execution."
+        "status": "blocked",
+        "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but touch gesture behavior still needs native execution evidence."
       },
       {
         "caseId": "human-visual-review",
-        "status": "pending",
-        "observations": "Pending human review of saved Web screenshots and native screens."
+        "status": "blocked",
+        "observations": "Automated screenshot-substance and layout audits exist for Web, but final human visual review including native screens cannot be completed until native execution is available."
       }
     ]
   },
@@ -278,7 +278,7 @@
     "nativeReadinessLimitation": "This readiness report only checks whether this machine can launch or support native validation. It does not execute picker, share-sheet, gesture, or responsiveness cases.",
     "manualPlanCases": 7,
     "manualPlanRequiredCases": 7,
-    "manualPlanLimitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending template results intentionally keep final completion blocked."
+    "manualPlanLimitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked."
   },
   "conclusion": "The goal is not complete yet. Automated Web/core/static coverage is strong, but native runtime and manual visual/gesture validation remain unfinished."
 }

@@ -91,6 +91,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/native-readiness-report.json`
 - `docs/test-cases/manual-native-plan.json`
 - `docs/test-cases/manual-native-results.template.json`
+- `docs/test-cases/manual-native-results.json`
 - `docs/test-cases/manual-native-plan-report.json`
 - `docs/test-cases/completion-audit-report.json`
 
@@ -233,9 +234,10 @@ Generated cases in `scripts/verify-core.ts`:
    - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixture.
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
    - Records required fixtures, code paths, execution steps, expected results, and evidence fields.
-   - Uses `docs/test-cases/manual-native-results.template.json` as the current pending result shape.
+   - Uses `docs/test-cases/manual-native-results.template.json` as the result shape for future device evidence.
+   - Records the current workstation attempt in `docs/test-cases/manual-native-results.json`, with native cases blocked by missing native execution tooling and no device evidence.
    - Saves `docs/test-cases/manual-native-plan-report.json`.
-   - Pending template results intentionally keep final completion blocked until real device or simulator evidence is filled in.
+   - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
 18. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
@@ -249,7 +251,7 @@ Generated cases in `scripts/verify-core.ts`:
 
 These items still need a device, simulator, or direct manual run before final completion:
 
-The executable plan is saved in `docs/test-cases/manual-native-plan.json`. Current result placeholders are saved in `docs/test-cases/manual-native-results.template.json`; after device execution, copy the same shape to `docs/test-cases/manual-native-results.json` and fill each case with tester, execution time, environment, evidence, and observations. `npm run test:manual-plan` will keep completion blocked while required cases are still pending.
+The executable plan is saved in `docs/test-cases/manual-native-plan.json`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because native execution evidence is not available here. After device execution, update that same results file with tester, execution time, environment, evidence, observations, and passed status for each completed case. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
 
 Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a visible device or simulator. Re-run `npm run test:native-readiness` before starting native/manual execution.
 

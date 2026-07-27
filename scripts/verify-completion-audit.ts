@@ -148,8 +148,8 @@ if (manualPlanReport.manualCompletionAchieved) {
   );
 } else {
   assert(
-    /Pending template results intentionally keep final completion blocked/.test(manualPlanReport.limitation),
-    "manual/native plan limitation must keep pending template status explicit",
+    /Pending or blocked results intentionally keep final completion blocked/.test(manualPlanReport.limitation),
+    "manual/native plan limitation must keep unfinished result status explicit",
   );
 }
 
