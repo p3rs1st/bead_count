@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-07-27T11:57:26.293Z",
+  "passed": true,
+  "inputs": {
+    "excelUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-deltas.xlsx",
+    "backupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-backup.zip"
+  },
+  "checks": [
+    "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
+    "parsed Excel deltas match the Web picker fixture used by UI tests",
+    "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
+    "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping"
+  ],
+  "results": {
+    "excelDeltas": [
+      {
+        "mard": "F2",
+        "coco": "C02",
+        "delta": 11
+      },
+      {
+        "mard": "B2",
+        "coco": "F08",
+        "delta": 4
+      },
+      {
+        "mard": "C5",
+        "coco": "H07",
+        "delta": -2
+      }
+    ],
+    "backup": {
+      "schema": "bead-count-backup",
+      "version": 1,
+      "inventoryCount": 2,
+      "patternCount": 1,
+      "patternImagePath": "patterns/pattern_backup.jpg"
+    }
+  },
+  "limitation": "This verifies native-style file URI parsing helpers with an injected base64 reader. It does not execute the OS DocumentPicker, FileSystem module, or share sheet on a simulator or real device."
+}

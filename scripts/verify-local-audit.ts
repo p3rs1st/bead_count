@@ -58,6 +58,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-contract-report.json"],
   },
   {
+    id: "native-file-helpers",
+    command: "npm run test:native-file-helpers",
+    purpose: "Verify native-style file URI parsing helpers with local Excel and backup fixtures.",
+    requiredArtifacts: ["docs/test-cases/native-file-helper-report.json"],
+  },
+  {
     id: "native-readiness",
     command: "npm run test:native-readiness",
     purpose: "Record whether this machine can launch native simulator or real-device validation.",

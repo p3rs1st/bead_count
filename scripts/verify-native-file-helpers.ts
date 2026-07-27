@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import {
+  parseBackupZipFromReader,
+  parseExcelDeltasFromReader,
+} from "../src/lib/files";
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const UI_DIR = path.join(ARTIFACT_DIR, "ui");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-file-helper-report.json");
+
+const readNodeFileAsBase64 = async (uri: string) => {
+  const fileUrl = new URL(uri);
+  assert.equal(fileUrl.protocol, "file:", "native helper verifier expects file:// URIs");
+  return readFileSync(fileUrl, "base64");
+};
+
+const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
+const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
+const excelUri = pathToFileURL(excelFixturePath).toString();
+const backupUri = pathToFileURL(backupFixturePath).toString();
+
+const main = async () => {
+  const excelDeltas = await parseExcelDeltasFromReader(excelUri, readNodeFileAsBase64);
+  assert.equal(excelDeltas.length, 3, "Excel file URI import should parse three deltas");
+  assert.deepEqual(
+    excelDeltas.map((delta) => [delta.mard, delta.coco, delta.delta]),
+    [
+      ["F2", "C02", 11],
+      ["B2", "F08", 4],
+      ["C5", "H07", -2],
+    ],
+    "Excel file URI deltas changed unexpectedly",
+  );
+
+  const { manifest, zip } = await parseBackupZipFromReader(backupUri, readNodeFileAsBase64);
+  assert.equal(manifest.schema, "bead-count-backup", "backup file URI schema mismatch");
+  assert.equal(manifest.version, 1, "backup file URI version mismatch");
+  assert.equal(manifest.data.inventory.length, 2, "backup file URI inventory length mismatch");
+  assert.equal(manifest.data.patterns.length, 1, "backup file URI pattern length mismatch");
+  const imagePath = manifest.patternImages?.pattern_backup;
+  assert(imagePath, "backup file URI missing pattern image mapping");
+  assert(await zip.file(imagePath)?.async("base64"), "backup file URI missing stored pattern image");
+
+  const report = {
+    generatedAt: new Date().toISOString(),
+    passed: true,
+    inputs: {
+      excelUri,
+      backupUri,
+    },
+    checks: [
+      "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
+      "parsed Excel deltas match the Web picker fixture used by UI tests",
+      "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
+      "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
+    ],
+    results: {
+      excelDeltas: excelDeltas.map((delta) => ({
+        mard: delta.mard,
+        coco: delta.coco,
+        delta: delta.delta,
+      })),
+      backup: {
+        schema: manifest.schema,
+        version: manifest.version,
+        inventoryCount: manifest.data.inventory.length,
+        patternCount: manifest.data.patterns.length,
+        patternImagePath: imagePath,
+      },
+    },
+    limitation:
+      "This verifies native-style file URI parsing helpers with an injected base64 reader. It does not execute the OS DocumentPicker, FileSystem module, or share sheet on a simulator or real device.",
+  };
+
+  mkdirSync(ARTIFACT_DIR, { recursive: true });
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  console.log("Native file helper verification passed: Excel and backup file:// fixtures parsed.");
+};
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

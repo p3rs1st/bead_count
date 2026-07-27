@@ -34,6 +34,7 @@ npm run test:ui-artifacts
 npm run test:visual-review
 npm run test:web-visual-review
 npm run test:native-contracts
+npm run test:native-file-helpers
 npm run test:native-readiness
 npm run test:manual-plan
 npm run test:completion-audit
@@ -95,6 +96,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/web-visual-review.json`
 - `docs/test-cases/web-visual-review-report.json`
 - `docs/test-cases/native-contract-report.json`
+- `docs/test-cases/native-file-helper-report.json`
 - `docs/test-cases/native-readiness-report.json`
 - `docs/test-cases/manual-native-plan.json`
 - `docs/test-cases/manual-native-results.template.json`
@@ -234,7 +236,13 @@ Generated cases in `scripts/verify-core.ts`:
    - Statically verifies Web import/export branches bypass Expo FileSystem where browser file APIs are required.
    - Saves `docs/test-cases/native-contract-report.json`.
 
-17. Native readiness verification:
+17. Native file helper verification:
+   - Reads the saved Excel import workbook and backup ZIP through `file://` URIs and an injected base64 reader.
+   - Verifies `parseExcelDeltasFromReader` and `parseBackupZipFromReader`, which are the parse layer used after native `DocumentPicker` returns a URI.
+   - Saves `docs/test-cases/native-file-helper-report.json`.
+   - This does not execute the OS `DocumentPicker`, Expo FileSystem module, or native share sheet.
+
+18. Native readiness verification:
    - Checks required Expo native dependencies and native/manual verification scripts.
    - Checks required generated/downloaded fixtures for native/manual verification.
    - Probes local command availability for `npx expo`, `adb`, `emulator`, and `xcrun`.
@@ -243,7 +251,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/native-readiness-report.json`.
    - This does not execute picker, share-sheet, gesture, or responsiveness cases.
 
-18. Manual/native verification plan:
+19. Manual/native verification plan:
    - Defines the required native simulator or real-device cases that Web automation cannot prove.
    - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixture.
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
@@ -253,7 +261,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
-19. Local audit:
+20. Local audit:
    - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native readiness, and manual plan verifiers.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
@@ -261,7 +269,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/local-audit-report.json`.
    - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
 
-20. Completion audit:
+21. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.

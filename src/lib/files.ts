@@ -79,10 +79,17 @@ export const parseExcelDeltasBase64 = (base64: string): BeadDelta[] => {
     .filter((item): item is BeadDelta => Boolean(item));
 };
 
-export const parseExcelDeltas = async (uri: string): Promise<BeadDelta[]> => {
-  const { readFileAsBase64 } = await loadStorage();
+export const parseExcelDeltasFromReader = async (
+  uri: string,
+  readFileAsBase64: (uri: string) => Promise<string>,
+): Promise<BeadDelta[]> => {
   const base64 = await readFileAsBase64(uri);
   return parseExcelDeltasBase64(base64);
+};
+
+export const parseExcelDeltas = async (uri: string): Promise<BeadDelta[]> => {
+  const { readFileAsBase64 } = await loadStorage();
+  return parseExcelDeltasFromReader(uri, readFileAsBase64);
 };
 
 export const createInventoryWorkbook = (data: AccountData) => {
@@ -209,10 +216,17 @@ export const parseBackupZipBase64 = async (base64: string) => {
   return { manifest, zip };
 };
 
-export const parseBackupZip = async (uri: string) => {
-  const { readFileAsBase64 } = await loadStorage();
+export const parseBackupZipFromReader = async (
+  uri: string,
+  readFileAsBase64: (uri: string) => Promise<string>,
+) => {
   const base64 = await readFileAsBase64(uri);
   return parseBackupZipBase64(base64);
+};
+
+export const parseBackupZip = async (uri: string) => {
+  const { readFileAsBase64 } = await loadStorage();
+  return parseBackupZipFromReader(uri, readFileAsBase64);
 };
 
 export const mergeImportedData = (current: AccountData, imported: AccountData) => ({

@@ -29,6 +29,7 @@ const requiredFiles = [
   "scripts/verify-web-visual-review.ts",
   "scripts/verify-native-contracts.ts",
   "scripts/verify-native-readiness.ts",
+  "scripts/verify-native-file-helpers.ts",
   "scripts/verify-manual-plan.ts",
   "docs/verification.md",
   "docs/test-cases/core-report.json",
@@ -39,6 +40,7 @@ const requiredFiles = [
   "docs/test-cases/web-visual-review-report.json",
   "docs/test-cases/native-contract-report.json",
   "docs/test-cases/native-readiness-report.json",
+  "docs/test-cases/native-file-helper-report.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -116,6 +118,21 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
   blockers: Array<{ area: string; reason: string }>;
   limitation: string;
 };
+const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-helper-report.json")) as {
+  passed: boolean;
+  checks: string[];
+  results: {
+    excelDeltas: Array<{ mard: string; coco: string; delta: number }>;
+    backup: {
+      schema: string;
+      version: number;
+      inventoryCount: number;
+      patternCount: number;
+      patternImagePath: string;
+    };
+  };
+  limitation: string;
+};
 const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan-report.json")) as {
   manualCompletionAchieved: boolean;
   plan: {
@@ -184,6 +201,24 @@ assert(
 assert(
   /does not execute picker, share-sheet, gesture, or responsiveness cases/.test(nativeReadinessReport.limitation),
   "native readiness limitation must stay explicit",
+);
+assert.equal(nativeFileHelperReport.passed, true, "native file helper report must pass");
+assert(nativeFileHelperReport.checks.length >= 4, "native file helper report must include file parsing checks");
+assert.deepEqual(
+  nativeFileHelperReport.results.excelDeltas.map((delta) => [delta.mard, delta.coco, delta.delta]),
+  [
+    ["F2", "C02", 11],
+    ["B2", "F08", 4],
+    ["C5", "H07", -2],
+  ],
+  "native file helper Excel deltas changed unexpectedly",
+);
+assert.equal(nativeFileHelperReport.results.backup.schema, "bead-count-backup", "native file helper backup schema mismatch");
+assert.equal(nativeFileHelperReport.results.backup.inventoryCount, 2, "native file helper backup inventory mismatch");
+assert.equal(nativeFileHelperReport.results.backup.patternCount, 1, "native file helper backup pattern mismatch");
+assert(
+  /does not execute the OS DocumentPicker, FileSystem module, or share sheet/.test(nativeFileHelperReport.limitation),
+  "native file helper limitation must keep device gap explicit",
 );
 assert.equal(
   nativeReadinessReport.automatedNativeReady,
@@ -304,6 +339,7 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
       "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
+      "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native backup import and export share-sheet cases",
     ],
@@ -348,6 +384,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
       "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
       "docs/test-cases/web-visual-review.json stores Web visual review notes",
+      "docs/test-cases/native-file-helper-report.json stores native-style file URI helper verification",
       "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
@@ -425,6 +462,8 @@ const report = {
     nativeContractChecks: nativeContractReport.checkedCount,
     nativeContractLimitation: nativeContractReport.limitation,
     nativeReadinessLimitation: nativeReadinessReport.limitation,
+    nativeFileHelperChecks: nativeFileHelperReport.checks.length,
+    nativeFileHelperLimitation: nativeFileHelperReport.limitation,
     manualPlanCases: manualPlanReport.plan.caseCount,
     manualPlanRequiredCases: manualPlanReport.plan.requiredCaseCount,
     manualPlanLimitation: manualPlanReport.limitation,
