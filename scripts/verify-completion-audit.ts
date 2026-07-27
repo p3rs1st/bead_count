@@ -56,6 +56,34 @@ const isWebpArtifact = (relativePath: string) => {
 const commandAvailable = (name: string) =>
   spawnSync("bash", ["-lc", `command -v ${name}`], { encoding: "utf8" }).status === 0;
 
+const expectedUiProjects = ["desktop", "mobile"] as const;
+const expectedUiViews = [
+  "inventory",
+  "accounts",
+  "direct-actions",
+  "account-management",
+  "excel-import",
+  "pattern-actions",
+  "pattern-import",
+  "real-pattern-import",
+  "backup-import",
+] as const;
+const expectedUiReportKinds = [
+  "report",
+  "direct-actions-report",
+  "account-management-report",
+  "excel-import-report",
+  "pattern-actions-report",
+  "pattern-import-report",
+  "real-pattern-import-report",
+  "backup-import-report",
+  "layout-audit-report",
+] as const;
+const expectedUiScreenshotIds = expectedUiProjects.flatMap((project) => expectedUiViews.map((view) => `${project}-${view}`));
+const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
+  expectedUiReportKinds.map((reportKind) => `${project}-${reportKind}`),
+);
+
 const requiredFiles = [
   "App.tsx",
   "src/lib/patternRecognition.ts",
@@ -123,12 +151,12 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
   limitation: string;
 };
 const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
-  screenshots: unknown[];
-  reports: unknown[];
+  screenshots: Array<{ file: string; project: string; view: string }>;
+  reports: Array<{ file: string; project: string; kind: string }>;
   assertions: string[];
 };
 const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-report.json")) as {
-  screenshots: unknown[];
+  screenshots: Array<{ file: string; project: string; view: string }>;
   assertions: string[];
   limitation: string;
 };
@@ -838,6 +866,18 @@ assert(
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
 assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
+const actualUiScreenshotIds = uiArtifactReport.screenshots.map((screenshot) => `${screenshot.project}-${screenshot.view}`).sort();
+const actualUiReportIds = uiArtifactReport.reports.map((report) => `${report.project}-${report.kind}`).sort();
+const actualVisualReviewScreenshotIds = visualReviewReport.screenshots
+  .map((screenshot) => `${screenshot.project}-${screenshot.view}`)
+  .sort();
+assert.deepEqual(actualUiScreenshotIds, [...expectedUiScreenshotIds].sort(), "UI artifact screenshot matrix changed unexpectedly");
+assert.deepEqual(actualUiReportIds, [...expectedUiReportIds].sort(), "UI artifact report matrix changed unexpectedly");
+assert.deepEqual(
+  actualVisualReviewScreenshotIds,
+  [...expectedUiScreenshotIds].sort(),
+  "visual review screenshot matrix changed unexpectedly",
+);
 assert(
   /does not replace final human visual judgment/.test(visualReviewReport.limitation),
   "visual review limitation must stay explicit",
@@ -2550,8 +2590,11 @@ const report = {
     localAuditLimitation: localAuditReport.limitation,
     uiScreenshots: uiArtifactReport.screenshots.length,
     uiReports: uiArtifactReport.reports.length,
+    uiScreenshotMatrix: actualUiScreenshotIds,
+    uiReportMatrix: actualUiReportIds,
     uiArtifactAssertions: uiArtifactReport.assertions,
     visualReviewScreenshots: visualReviewReport.screenshots.length,
+    visualReviewScreenshotMatrix: actualVisualReviewScreenshotIds,
     visualReviewAssertions: visualReviewReport.assertions,
     visualReviewLimitation: visualReviewReport.limitation,
     webVisualReviewScreenshots: webVisualReviewReport.review.screenshotCount,
