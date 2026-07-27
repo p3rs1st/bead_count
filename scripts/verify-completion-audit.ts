@@ -24,12 +24,14 @@ const requiredFiles = [
   "src/lib/files.ts",
   "tests/web-ui.spec.ts",
   "scripts/verify-core.ts",
+  "scripts/verify-local-audit.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-native-contracts.ts",
   "scripts/verify-native-readiness.ts",
   "scripts/verify-manual-plan.ts",
   "docs/verification.md",
   "docs/test-cases/core-report.json",
+  "docs/test-cases/local-audit-report.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
   "docs/test-cases/native-contract-report.json",
@@ -50,6 +52,12 @@ requiredFiles.forEach((relativePath) => {
 const appSource = readText("App.tsx");
 const webTestSource = readText("tests/web-ui.spec.ts");
 const verificationDoc = readText("docs/verification.md");
+const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
+  passed: boolean;
+  steps: Array<{ id: string; passed: boolean }>;
+  intentionallyExcluded: Array<{ command: string; reason: string }>;
+  limitation: string;
+};
 const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
   screenshots: unknown[];
   reports: unknown[];
@@ -96,6 +104,24 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
   limitation: string;
 };
 
+assert.equal(localAuditReport.passed, true, "local audit report must pass");
+assert(localAuditReport.steps.length >= 7, "local audit must include all locally executable prerequisite steps");
+assert.deepEqual(
+  localAuditReport.steps.filter((step) => !step.passed),
+  [],
+  "local audit has failed steps",
+);
+assert(
+  /does not replace Web Playwright reruns, native\/manual execution, or the final completion audit/.test(
+    localAuditReport.limitation,
+  ),
+  "local audit limitation must stay explicit",
+);
+assert(
+  localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
+    localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
+  "local audit must explicitly list excluded Web server and native/manual execution",
+);
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
 assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
@@ -267,6 +293,7 @@ const checklist: ChecklistItem[] = [
     requirement: "自行生成并保存测试用例、方式和结果",
     evidence: [
       "scripts/verify-core.ts generates local pattern fixtures",
+      "docs/test-cases/local-audit-report.json records the latest locally executable verification sweep",
       "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
       "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
       "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
@@ -331,6 +358,8 @@ const report = {
     blockers: manualPlanReport.blockers,
   },
   verifiedArtifacts: {
+    localAuditSteps: localAuditReport.steps.length,
+    localAuditLimitation: localAuditReport.limitation,
     uiScreenshots: uiArtifactReport.screenshots.length,
     uiReports: uiArtifactReport.reports.length,
     uiArtifactAssertions: uiArtifactReport.assertions,

@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-07-27T11:44:12.867Z",
+  "passed": true,
+  "steps": [
+    {
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "purpose": "Verify TypeScript app, script, and test sources compile.",
+      "startedAt": "2026-07-27T11:44:07.668Z",
+      "finishedAt": "2026-07-27T11:44:09.548Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 typecheck",
+        "> tsc --noEmit"
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
+      "id": "core",
+      "command": "npm run test:core",
+      "purpose": "Regenerate and verify inventory, workbook, backup, and recognition core fixtures.",
+      "startedAt": "2026-07-27T11:44:09.548Z",
+      "finishedAt": "2026-07-27T11:44:10.482Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:core",
+        "> tsx scripts/verify-core.ts",
+        "",
+        "Core verification passed: inventory, workbook export, backup zip, import merge, grid recognition, and legend priority."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/patterns/generated-grid-pattern.jpg",
+        "docs/test-cases/patterns/generated-legend-priority-pattern.jpg"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
+      "id": "ui-artifacts",
+      "command": "npm run test:ui-artifacts",
+      "purpose": "Verify saved Web UI screenshots, reports, and generated Web import fixtures.",
+      "startedAt": "2026-07-27T11:44:10.482Z",
+      "finishedAt": "2026-07-27T11:44:10.763Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:ui-artifacts",
+        "> tsx scripts/verify-ui-artifacts.ts",
+        "",
+        "UI artifact verification passed: 18 screenshots, 18 reports."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/ui-artifact-report.json"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
+      "id": "visual-review",
+      "command": "npm run test:visual-review",
+      "purpose": "Verify saved screenshots are nonblank and visually substantive.",
+      "startedAt": "2026-07-27T11:44:10.763Z",
+      "finishedAt": "2026-07-27T11:44:11.737Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:visual-review",
+        "> tsx scripts/verify-visual-review.ts",
+        "",
+        "Visual review verification passed: 18 screenshots analyzed."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/visual-review-report.json"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
+      "id": "native-contracts",
+      "command": "npm run test:native-contracts",
+      "purpose": "Verify native picker, share-sheet, zoom, and Web/native branch contracts statically.",
+      "startedAt": "2026-07-27T11:44:11.737Z",
+      "finishedAt": "2026-07-27T11:44:12.014Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-contracts",
+        "> tsx scripts/verify-native-contracts.ts",
+        "",
+        "Native contract verification passed: 11 checks."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/native-contract-report.json"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
+      "id": "native-readiness",
+      "command": "npm run test:native-readiness",
+      "purpose": "Record whether this machine can launch native simulator or real-device validation.",
+      "startedAt": "2026-07-27T11:44:12.015Z",
+      "finishedAt": "2026-07-27T11:44:12.590Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-readiness",
+        "> tsx scripts/verify-native-readiness.ts",
+        "",
+        "Native readiness generated: automatedNativeReady=false, manualExpoStartReady=true."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/native-readiness-report.json"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
+      "id": "manual-plan",
+      "command": "npm run test:manual-plan",
+      "purpose": "Validate manual/native plan and current blocked or passed result evidence.",
+      "startedAt": "2026-07-27T11:44:12.591Z",
+      "finishedAt": "2026-07-27T11:44:12.866Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts",
+        "",
+        "Manual/native plan verification passed: 7 cases, 7 unfinished result entries."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/manual-native-plan-report.json",
+        "docs/test-cases/manual-native-results.json"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    }
+  ],
+  "intentionallyExcluded": [
+    {
+      "command": "npm run test:web",
+      "reason": "Playwright Web UI coverage requires a running Expo Web server at APP_URL. Existing saved Web UI artifacts are verified here, but this local audit wrapper does not start or own the server."
+    },
+    {
+      "command": "native simulator or real-device manual execution",
+      "reason": "Native picker, share-sheet, gesture, and runtime responsiveness validation requires Android/iOS tooling or a real device. This wrapper records readiness and current blocked results only."
+    }
+  ],
+  "limitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit."
+}

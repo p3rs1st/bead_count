@@ -1,0 +1,133 @@
+import assert from "node:assert/strict";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type Step = {
+  id: string;
+  command: string;
+  purpose: string;
+  requiredArtifacts: string[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "local-audit-report.json");
+
+const steps: Step[] = [
+  {
+    id: "typecheck",
+    command: "npm run typecheck",
+    purpose: "Verify TypeScript app, script, and test sources compile.",
+    requiredArtifacts: [],
+  },
+  {
+    id: "core",
+    command: "npm run test:core",
+    purpose: "Regenerate and verify inventory, workbook, backup, and recognition core fixtures.",
+    requiredArtifacts: [
+      "docs/test-cases/core-report.json",
+      "docs/test-cases/patterns/generated-grid-pattern.jpg",
+      "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
+    ],
+  },
+  {
+    id: "ui-artifacts",
+    command: "npm run test:ui-artifacts",
+    purpose: "Verify saved Web UI screenshots, reports, and generated Web import fixtures.",
+    requiredArtifacts: ["docs/test-cases/ui-artifact-report.json"],
+  },
+  {
+    id: "visual-review",
+    command: "npm run test:visual-review",
+    purpose: "Verify saved screenshots are nonblank and visually substantive.",
+    requiredArtifacts: ["docs/test-cases/visual-review-report.json"],
+  },
+  {
+    id: "native-contracts",
+    command: "npm run test:native-contracts",
+    purpose: "Verify native picker, share-sheet, zoom, and Web/native branch contracts statically.",
+    requiredArtifacts: ["docs/test-cases/native-contract-report.json"],
+  },
+  {
+    id: "native-readiness",
+    command: "npm run test:native-readiness",
+    purpose: "Record whether this machine can launch native simulator or real-device validation.",
+    requiredArtifacts: ["docs/test-cases/native-readiness-report.json"],
+  },
+  {
+    id: "manual-plan",
+    command: "npm run test:manual-plan",
+    purpose: "Validate manual/native plan and current blocked or passed result evidence.",
+    requiredArtifacts: [
+      "docs/test-cases/manual-native-plan-report.json",
+      "docs/test-cases/manual-native-results.json",
+    ],
+  },
+];
+
+const runStep = (step: Step) => {
+  const startedAt = new Date().toISOString();
+  const result = spawnSync("bash", ["-lc", step.command], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 120000,
+  });
+  const finishedAt = new Date().toISOString();
+  const missingArtifacts = step.requiredArtifacts.filter((relativePath) => {
+    try {
+      readFileSync(path.join(process.cwd(), relativePath));
+      return false;
+    } catch {
+      return true;
+    }
+  });
+
+  return {
+    id: step.id,
+    command: step.command,
+    purpose: step.purpose,
+    startedAt,
+    finishedAt,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: result.stdout.trim().split(/\r?\n/).slice(-8),
+    stderrTail: result.stderr.trim().split(/\r?\n/).filter(Boolean).slice(-8),
+    requiredArtifacts: step.requiredArtifacts,
+    missingArtifacts,
+    passed: result.status === 0 && missingArtifacts.length === 0,
+  };
+};
+
+const stepResults = steps.map(runStep);
+const failedSteps = stepResults.filter((step) => !step.passed);
+assert.deepEqual(
+  failedSteps.map((step) => ({ id: step.id, exitCode: step.exitCode, missingArtifacts: step.missingArtifacts })),
+  [],
+  "Local audit has failed steps",
+);
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  passed: failedSteps.length === 0,
+  steps: stepResults,
+  intentionallyExcluded: [
+    {
+      command: "npm run test:web",
+      reason:
+        "Playwright Web UI coverage requires a running Expo Web server at APP_URL. Existing saved Web UI artifacts are verified here, but this local audit wrapper does not start or own the server.",
+    },
+    {
+      command: "native simulator or real-device manual execution",
+      reason:
+        "Native picker, share-sheet, gesture, and runtime responsiveness validation requires Android/iOS tooling or a real device. This wrapper records readiness and current blocked results only.",
+    },
+  ],
+  limitation:
+    "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(
+  `Local audit passed: ${stepResults.length} prerequisite steps. Run npm run test:completion-audit to refresh final objective status.`,
+);

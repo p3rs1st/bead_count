@@ -32,6 +32,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "test:local-audit": "tsx scripts/verify-local-audit.ts",
     "test:core": "tsx scripts/verify-core.ts",
     "test:ui-artifacts": "tsx scripts/verify-ui-artifacts.ts",
     "test:native-contracts": "tsx scripts/verify-native-contracts.ts",

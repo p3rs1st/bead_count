@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T11:40:33.466Z",
+  "generatedAt": "2026-07-27T11:44:21.879Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -114,6 +114,7 @@
       "requirement": "自行生成并保存测试用例、方式和结果",
       "evidence": [
         "scripts/verify-core.ts generates local pattern fixtures",
+        "docs/test-cases/local-audit-report.json records the latest locally executable verification sweep",
         "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
         "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
         "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
@@ -252,6 +253,8 @@
     ]
   },
   "verifiedArtifacts": {
+    "localAuditSteps": 7,
+    "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
     "uiScreenshots": 18,
     "uiReports": 18,
     "uiArtifactAssertions": [

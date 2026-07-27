@@ -36,13 +36,17 @@ npm run test:native-contracts
 npm run test:native-readiness
 npm run test:manual-plan
 npm run test:completion-audit
+npm run test:local-audit
 ```
 
 `npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting the UI test.
 
+`npm run test:local-audit` runs the prerequisite verification commands that can execute directly in this shell and writes a summary report. It verifies saved Web artifacts, but it does not start the Expo Web server, replace a fresh `npm run test:web` run, or replace `npm run test:completion-audit`.
+
 Artifacts written by the verification commands:
 
 - `docs/test-cases/core-report.json`
+- `docs/test-cases/local-audit-report.json`
 - `docs/test-cases/patterns/generated-grid-pattern.jpg`
 - `docs/test-cases/patterns/generated-legend-priority-pattern.jpg`
 - `docs/test-cases/patterns/pixelbeads-cute-cat.webp`
@@ -239,8 +243,17 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
-18. Completion audit:
+18. Local audit:
+   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native readiness, and manual plan verifiers.
+   - Verifies expected artifacts exist after each locally executable step.
+   - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
+   - Explicitly excludes native simulator or real-device execution because this machine lacks native execution tooling.
+   - Saves `docs/test-cases/local-audit-report.json`.
+   - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
+
+19. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
+   - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
    - Verifies the native readiness report before relying on environment capability claims.
    - Verifies the manual/native plan report before relying on unfinished native/manual status.
