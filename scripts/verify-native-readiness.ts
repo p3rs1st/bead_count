@@ -290,6 +290,8 @@ const androidEmulatorProbe = fileExists("docs/test-cases/android-emulator-probe-
       bootProbe: {
         attempted: boolean;
         reachedStartup: boolean;
+        adbOnline?: boolean;
+        systemBootCompleted?: boolean;
         bootCompleted: boolean;
         result: string;
         timeoutSeconds: number;
@@ -322,8 +324,8 @@ const blockers = [
         {
           area: "android",
           reason: androidEmulatorProbe?.bootProbe.attempted
-            ? `Android SDK and AVD are installed, but the emulator probe result is ${androidEmulatorProbe.bootProbe.result}; automated Android validation still needs an adb-online booted emulator or a real device.`
-            : "Automated Android native validation needs adb plus an adb-online booted emulator or a real device.",
+            ? `Android SDK and AVD are installed, and the emulator probe result is ${androidEmulatorProbe.bootProbe.result}; automated Android validation still needs a boot-completed emulator target or a real device.`
+            : "Automated Android native validation needs adb plus a boot-completed emulator target or a real device.",
         },
       ]
     : []),
@@ -376,7 +378,7 @@ const report = {
       ]
     : [
         androidEmulatorProbe?.bootProbe.attempted
-          ? "Use a host with hardware virtualization/KVM or connect a real Android device so adb can reach an online booted target."
+          ? "Use a host with hardware virtualization/KVM, extend the emulator boot path until it reports sys.boot_completed=1, or connect a real Android device."
           : "Install or expose Android adb/emulator tools, or run on a machine with xcrun and iOS simulator support.",
         "Alternatively run the Expo app on a real device and record manual evidence in docs/test-cases/manual-native-results.json.",
         "Re-run npm run test:native-readiness, npm run test:manual-plan, and npm run test:completion-audit after results are recorded.",

@@ -8,6 +8,7 @@ type Step = {
   command: string;
   purpose: string;
   requiredArtifacts: string[];
+  timeoutMs?: number;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -74,6 +75,7 @@ const steps: Step[] = [
     command: "npm run test:android-emulator-probe",
     purpose: "Record Android SDK, AVD, emulator acceleration, and boot probe status.",
     requiredArtifacts: ["docs/test-cases/android-emulator-probe-report.json"],
+    timeoutMs: 260000,
   },
   {
     id: "native-readiness",
@@ -97,7 +99,7 @@ const runStep = (step: Step) => {
   const result = spawnSync("bash", ["-lc", step.command], {
     cwd: process.cwd(),
     encoding: "utf8",
-    timeout: 120000,
+    timeout: step.timeoutMs ?? 120000,
   });
   const finishedAt = new Date().toISOString();
   const missingArtifacts = step.requiredArtifacts.filter((relativePath) => {

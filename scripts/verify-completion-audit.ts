@@ -137,6 +137,8 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
     bootProbe: {
       attempted: boolean;
       reachedStartup: boolean;
+      adbOnline?: boolean;
+      systemBootCompleted?: boolean;
       bootCompleted: boolean;
       result: string;
     };
@@ -195,6 +197,8 @@ const androidEmulatorProbeReport = JSON.parse(readText("docs/test-cases/android-
   bootProbe: {
     attempted: boolean;
     reachedStartup: boolean;
+    adbOnline?: boolean;
+    systemBootCompleted?: boolean;
     bootCompleted: boolean;
     result: string;
   };
@@ -313,14 +317,15 @@ assert.equal(androidEmulatorProbeReport.sdk.adbExists, true, "Android emulator p
 assert.equal(androidEmulatorProbeReport.sdk.emulatorExists, true, "Android emulator probe must find emulator");
 assert.equal(androidEmulatorProbeReport.sdk.localLibsPresent, true, "Android emulator probe must record local emulator libraries");
 assert.equal(androidEmulatorProbeReport.avd.configExists, true, "Android emulator probe must find the AVD config");
-assert.equal(androidEmulatorProbeReport.avd.name, "bead_count_api35", "Android emulator probe AVD name changed unexpectedly");
+assert.equal(androidEmulatorProbeReport.avd.name, "bead_count_api35_light", "Android emulator probe AVD name changed unexpectedly");
 assert.equal(androidEmulatorProbeReport.avd.configSummary.api, "android-35/google_apis/x86_64", "Android emulator probe API mismatch");
 assert.equal(androidEmulatorProbeReport.bootProbe.attempted, true, "Android emulator probe must attempt startup");
 assert.equal(androidEmulatorProbeReport.bootProbe.reachedStartup, true, "Android emulator probe must reach startup");
+assert.equal(androidEmulatorProbeReport.bootProbe.adbOnline, true, "Android emulator probe must reach adb-online state");
 assert.equal(androidEmulatorProbeReport.bootProbe.bootCompleted, false, "Android emulator probe should not be treated as completed native execution");
 assert(
-  /did not reach an adb-online booted device/.test(androidEmulatorProbeReport.limitation),
-  "Android emulator probe limitation must keep adb-online gap explicit",
+  /does not install or launch the Expo app/.test(androidEmulatorProbeReport.limitation),
+  "Android emulator probe limitation must keep app execution gap explicit",
 );
 assert.equal(
   nativeReadinessReport.automatedNativeReady,
@@ -410,7 +415,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
       "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
-      "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD startup probe status",
+      "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -449,7 +454,7 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
       "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
-      "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD startup probe status",
+      "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -467,7 +472,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
       "src/lib/patternRecognition.ts yields during long recognition loops",
       "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
-      "docs/test-cases/android-emulator-probe-report.json records that this emulator did not reach adb-online boot",
+      "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -502,7 +507,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
-      "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, and boot probe evidence",
+      "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
     status: "covered",

@@ -253,10 +253,10 @@ Generated cases in `scripts/verify-core.ts`:
    - This does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness.
 
 19. Android emulator probe:
-   - Verifies the user-level Android SDK, platform-tools, emulator, API 35 system image, and `bead_count_api35` AVD.
-   - Records KVM acceleration status and a bounded headless emulator startup probe.
+   - Verifies the user-level Android SDK, platform-tools, emulator, API 35 system image, and reduced `bead_count_api35_light` AVD.
+   - Records KVM acceleration status and a bounded headless emulator startup probe that polls adb and system boot state from the launched emulator serial.
    - Saves `docs/test-cases/android-emulator-probe-report.json`.
-   - This does not execute the app because the emulator does not reach an adb-online booted device in this environment.
+   - This does not install or execute the app, OS pickers, share sheets, gestures, native screen review, or native responsiveness cases.
 
 20. Native readiness verification:
    - Checks required Expo native dependencies and native/manual verification scripts.
@@ -281,7 +281,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, Android emulator probe, native readiness, and manual plan verifiers.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
-   - Explicitly excludes native simulator or real-device execution because this machine lacks native execution tooling.
+   - Explicitly excludes native simulator or real-device app execution because emulator boot evidence does not execute the Expo app or manual/native cases.
    - Saves `docs/test-cases/local-audit-report.json`.
    - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
 
@@ -300,9 +300,9 @@ These items still need a device, simulator, or direct manual run before final co
 
 The executable plan is saved in `docs/test-cases/manual-native-plan.json`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because native execution evidence is not available here. After device execution, update that same results file with tester, execution time, environment, evidence, observations, and passed status for each completed case. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
 
-Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a visible device or simulator. Re-run `npm run test:native-readiness` before starting native/manual execution.
+Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a boot-completed emulator, visible device, or simulator. Re-run `npm run test:native-readiness` before starting native/manual execution.
 
-Android SDK tools, an API 35 x86_64 system image, and the `bead_count_api35` AVD are installed under `/data00/home/liucaiyu/Android/Sdk`. The current probe in `docs/test-cases/android-emulator-probe-report.json` reaches emulator startup, but this host lacks KVM hardware virtualization and the emulator does not reach an adb-online booted device within the bounded probe window.
+Android SDK tools, an API 35 x86_64 system image, the original `bead_count_api35` AVD, and the reduced `bead_count_api35_light` AVD are installed under `/data00/home/liucaiyu/Android/Sdk`. The current probe in `docs/test-cases/android-emulator-probe-report.json` reaches adb-online state on the reduced AVD under software acceleration, but this host lacks KVM hardware virtualization and the recorded probe does not establish app launch or native/manual execution evidence.
 
 1. Patterns tab:
    - Import a clean grid pattern image on a native device or simulator.

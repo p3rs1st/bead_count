@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T12:33:49.326Z",
+  "generatedAt": "2026-07-27T12:56:31.040Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -42,7 +42,7 @@
         "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
         "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
         "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
-        "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD startup probe status",
+        "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
         "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
         "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
         "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases"
@@ -81,7 +81,7 @@
         "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
         "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
         "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
-        "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD startup probe status",
+        "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
         "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
         "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
         "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -97,7 +97,7 @@
         "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
         "src/lib/patternRecognition.ts yields during long recognition loops",
         "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
-        "docs/test-cases/android-emulator-probe-report.json records that this emulator did not reach adb-online boot",
+        "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",
         "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
         "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations"
       ],
@@ -130,7 +130,7 @@
         "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
         "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
         "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
-        "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, and boot probe evidence",
+        "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
         "docs/verification.md lists commands, generated cases, manual plan, and environment notes"
       ],
       "status": "covered"
@@ -178,7 +178,7 @@
     "blockers": [
       {
         "area": "android",
-        "reason": "Android SDK and AVD are installed, but the emulator probe result is startup_timeout_without_adb_online; automated Android validation still needs an adb-online booted emulator or a real device."
+        "reason": "Android SDK and AVD are installed, and the emulator probe result is adb_online_without_system_boot; automated Android validation still needs a boot-completed emulator target or a real device."
       },
       {
         "area": "ios",
@@ -359,8 +359,8 @@
       "ios"
     ],
     "nativeBundleLimitation": "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device.",
-    "androidEmulatorProbeResult": "startup_timeout_without_adb_online",
-    "androidEmulatorProbeLimitation": "This records Android SDK and emulator readiness only. The emulator did not reach an adb-online booted device, so this does not execute the Expo app, OS pickers, share sheets, gestures, or native responsiveness cases.",
+    "androidEmulatorProbeResult": "adb_online_without_system_boot",
+    "androidEmulatorProbeLimitation": "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases.",
     "manualPlanCases": 7,
     "manualPlanRequiredCases": 7,
     "manualPlanLimitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked."

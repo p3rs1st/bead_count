@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 
 type RunResult = {
   command: string;
@@ -14,8 +14,11 @@ type RunResult = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "android-emulator-probe-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
-const AVD_NAME = "bead_count_api35";
-const BOOT_PROBE_TIMEOUT_SECONDS = 45;
+const AVD_NAME = "bead_count_api35_light";
+const BOOT_PROBE_TIMEOUT_SECONDS = 180;
+const BOOT_PROBE_POLL_SECONDS = 5;
+const BOOT_PROBE_PORT = 5584;
+const BOOT_PROBE_SERIAL = `emulator-${BOOT_PROBE_PORT}`;
 
 const tail = (text: string, lines = 16) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const localLibPath = () => {
@@ -54,105 +57,236 @@ const run = (command: string, timeout = 15000): RunResult => {
 };
 
 const readIfExists = (filePath: string) => (existsSync(filePath) ? readFileSync(filePath, "utf8") : "");
+const readConfigValue = (config: string, key: string) =>
+  config.match(new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*=\\s*(.+)$`, "m"))?.[1]?.trim() ?? "unknown";
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const runAdb = (args: string[], timeout = 15000) =>
+  spawnSync(adbPath, args, {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: sdkEnv(),
+  });
+
+const commandOutputTail = (result: ReturnType<typeof spawnSync>) => ({
+  stdoutTail: tail(String(result.stdout ?? "")),
+  stderrTail: tail(String(result.stderr ?? "")),
+});
+
+const stopProbeEmulator = () => {
+  const killResult = runAdb(["-s", BOOT_PROBE_SERIAL, "emu", "kill"], 5000);
+  return {
+    exitCode: killResult.status,
+    signal: killResult.signal,
+    ...commandOutputTail(killResult),
+  };
+};
+
+const runBootProbe = async () => {
+  const stdoutLines: string[] = [];
+  const stderrLines: string[] = [];
+  const commandArgs = [
+    `@${AVD_NAME}`,
+    "-port",
+    String(BOOT_PROBE_PORT),
+    "-no-window",
+    "-no-audio",
+    "-no-boot-anim",
+    "-gpu",
+    "software",
+    "-no-accel",
+    "-no-snapshot",
+    "-no-metrics",
+  ];
+  const command = `${emulatorPath} ${commandArgs.join(" ")}`;
+  const emulator = spawn(emulatorPath, commandArgs, {
+    cwd: process.cwd(),
+    env: sdkEnv(),
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+
+  const captureLines = (chunk: Buffer, target: string[]) => {
+    target.push(...chunk.toString("utf8").split(/\r?\n/).filter(Boolean));
+    if (target.length > 80) {
+      target.splice(0, target.length - 80);
+    }
+  };
+  emulator.stdout.on("data", (chunk: Buffer) => captureLines(chunk, stdoutLines));
+  emulator.stderr.on("data", (chunk: Buffer) => captureLines(chunk, stderrLines));
+
+  let exitCode: number | null = null;
+  let signal: NodeJS.Signals | null = null;
+  emulator.on("exit", (code, exitSignal) => {
+    exitCode = code;
+    signal = exitSignal;
+  });
+
+  const polls: Array<{
+    elapsedSeconds: number;
+    adbState: string;
+    systemBootCompleted: string;
+    bootAnimationState: string;
+  }> = [];
+  let reachedStartup = false;
+  let adbOnline = false;
+  let systemBootCompleted = false;
+  let bootAnimationStopped = false;
+
+  for (let elapsedSeconds = 0; elapsedSeconds < BOOT_PROBE_TIMEOUT_SECONDS; elapsedSeconds += BOOT_PROBE_POLL_SECONDS) {
+    await sleep(BOOT_PROBE_POLL_SECONDS * 1000);
+    const combinedOutput = [...stdoutLines, ...stderrLines].join("\n");
+    reachedStartup ||= /Emulator is performing a full startup/.test(combinedOutput);
+
+    const adbStateResult = runAdb(["-s", BOOT_PROBE_SERIAL, "get-state"], 5000);
+    const adbState = String(adbStateResult.stdout ?? "").trim() || String(adbStateResult.stderr ?? "").trim();
+    adbOnline ||= adbState === "device";
+
+    const bootCompletedResult = adbOnline ? runAdb(["-s", BOOT_PROBE_SERIAL, "shell", "getprop", "sys.boot_completed"], 5000) : undefined;
+    const bootAnimationResult = adbOnline ? runAdb(["-s", BOOT_PROBE_SERIAL, "shell", "getprop", "init.svc.bootanim"], 5000) : undefined;
+    const systemBootCompletedValue = String(bootCompletedResult?.stdout ?? "").trim();
+    const bootAnimationState = String(bootAnimationResult?.stdout ?? "").trim();
+    systemBootCompleted ||= systemBootCompletedValue === "1";
+    bootAnimationStopped ||= bootAnimationState === "stopped";
+
+    polls.push({
+      elapsedSeconds: elapsedSeconds + BOOT_PROBE_POLL_SECONDS,
+      adbState,
+      systemBootCompleted: systemBootCompletedValue,
+      bootAnimationState,
+    });
+
+    if (systemBootCompleted && bootAnimationStopped) {
+      break;
+    }
+  }
+
+  const stopResult = stopProbeEmulator();
+  if (!emulator.killed) {
+    emulator.kill("SIGTERM");
+  }
+  await sleep(1000);
+  if (exitCode === null && !emulator.killed) {
+    emulator.kill("SIGKILL");
+  }
+
+  const result = systemBootCompleted
+    ? "system_boot_completed"
+    : adbOnline
+      ? "adb_online_without_system_boot"
+      : reachedStartup
+        ? "startup_timeout_without_adb_online"
+        : "startup_not_reached";
+
+  return {
+    attempted: true,
+    command: `emulator @${AVD_NAME} -port ${BOOT_PROBE_PORT} -no-window -no-audio -no-boot-anim -gpu software -no-accel -no-snapshot -no-metrics`,
+    timeoutSeconds: BOOT_PROBE_TIMEOUT_SECONDS,
+    pollSeconds: BOOT_PROBE_POLL_SECONDS,
+    port: BOOT_PROBE_PORT,
+    serial: BOOT_PROBE_SERIAL,
+    reachedStartup,
+    adbOnline,
+    systemBootCompleted,
+    bootAnimationStopped,
+    bootCompleted: systemBootCompleted,
+    result,
+    exitCode,
+    signal,
+    polls: polls.slice(-20),
+    stopResult,
+    stdoutTail: stdoutLines.slice(-24),
+    stderrTail: stderrLines.slice(-24),
+  };
+};
 
 const adbPath = path.join(SDK_ROOT, "platform-tools", "adb");
 const emulatorPath = path.join(SDK_ROOT, "emulator", "emulator");
 const avdConfigPath = path.join(process.env.HOME ?? "", ".android", "avd", `${AVD_NAME}.avd`, "config.ini");
 
-const sdkManagerVersion = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --version`);
-const installedPackages = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --list_installed`, 30000);
-const adbVersion = run(`${adbPath} version`);
-const emulatorVersion = run(`${emulatorPath} -version`);
-const accelCheck = run(`${emulatorPath} -accel-check`);
-const avdList = run(`${SDK_ROOT}/cmdline-tools/latest/bin/avdmanager list avd`);
-const adbDevices = run(`${adbPath} devices -l`);
-const bootProbe = run(
-  `timeout --kill-after=10s ${BOOT_PROBE_TIMEOUT_SECONDS}s ${emulatorPath} @${AVD_NAME} -no-window -no-audio -no-boot-anim -gpu software -no-accel -no-snapshot -no-metrics`,
-  (BOOT_PROBE_TIMEOUT_SECONDS + 20) * 1000,
-);
-const bootProbeOutput = [...bootProbe.stdoutTail, ...bootProbe.stderrTail].join("\n");
+const main = async () => {
+  const sdkManagerVersion = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --version`);
+  const installedPackages = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --list_installed`, 30000);
+  const adbVersion = run(`${adbPath} version`);
+  const emulatorVersion = run(`${emulatorPath} -version`);
+  const accelCheck = run(`${emulatorPath} -accel-check`);
+  const avdList = run(`${SDK_ROOT}/cmdline-tools/latest/bin/avdmanager list avd`);
+  const adbDevices = run(`${adbPath} devices -l`);
+  const avdConfig = readIfExists(avdConfigPath);
+  const bootProbe = await runBootProbe();
 
-const adbDeviceLines = adbDevices.stdoutTail.filter((line) => /^(emulator|[A-Za-z0-9._:-]+)\s+/.test(line));
-const adbOnlineDevices = adbDeviceLines.filter((line) => /\sdevice(\s|$)/.test(line));
-const bootProbeReachedStartup = /Emulator is performing a full startup/.test(bootProbeOutput);
-const bootProbeCompleted = adbOnlineDevices.length > 0;
-const avdConfig = readIfExists(avdConfigPath);
-
-const report = {
-  generatedAt: new Date().toISOString(),
-  passed: true,
-  sdk: {
-    root: SDK_ROOT,
-    exists: existsSync(SDK_ROOT),
-    adbPath,
-    adbExists: existsSync(adbPath),
-    emulatorPath,
-    emulatorExists: existsSync(emulatorPath),
-    localLibsPath: path.join(SDK_ROOT, "local-libs"),
-    localLibsPresent: existsSync(path.join(SDK_ROOT, "local-libs")),
-  },
-  avd: {
-    name: AVD_NAME,
-    configPath: avdConfigPath,
-    configExists: existsSync(avdConfigPath),
-    configSummary: {
-      api: avdConfig.includes("system-images/android-35/google_apis/x86_64/")
-        ? "android-35/google_apis/x86_64"
-        : "unknown",
-      device: avdConfig.includes("hw.device.name = pixel_5") || avdConfig.includes("hw.device.name=pixel_5") ? "pixel_5" : "unknown",
-      gpuEnabled: avdConfig.includes("hw.gpu.enabled = yes") || avdConfig.includes("hw.gpu.enabled=yes"),
+  const report = {
+    generatedAt: new Date().toISOString(),
+    passed: true,
+    sdk: {
+      root: SDK_ROOT,
+      exists: existsSync(SDK_ROOT),
+      adbPath,
+      adbExists: existsSync(adbPath),
+      emulatorPath,
+      emulatorExists: existsSync(emulatorPath),
+      localLibsPath: path.join(SDK_ROOT, "local-libs"),
+      localLibsPresent: existsSync(path.join(SDK_ROOT, "local-libs")),
     },
-  },
-  commands: {
-    sdkManagerVersion,
-    installedPackages,
-    adbVersion,
-    emulatorVersion,
-    accelCheck,
-    avdList,
-    adbDevices,
-  },
-  bootProbe: {
-    attempted: true,
-    command:
-      "emulator @bead_count_api35 -no-window -no-audio -no-boot-anim -gpu software -no-accel -no-snapshot -no-metrics",
-    timeoutSeconds: BOOT_PROBE_TIMEOUT_SECONDS,
-    reachedStartup: bootProbeReachedStartup,
-    bootCompleted: bootProbeCompleted,
-    result:
-      bootProbeCompleted
-        ? "boot_completed"
-        : bootProbeReachedStartup
-          ? "startup_timeout_without_adb_online"
-          : "startup_not_reached",
-    exitCode: bootProbe.exitCode,
-    signal: bootProbe.signal,
-    stdoutTail: bootProbe.stdoutTail,
-    stderrTail: bootProbe.stderrTail,
-  },
-  checks: [
-    "Android SDK command line tools are installed in the user SDK directory",
-    "platform-tools adb is installed and executable",
-    "Android emulator is installed and executable when user-level local libraries are added to LD_LIBRARY_PATH",
-    "API 35 Google APIs x86_64 system image is installed",
-    "bead_count_api35 AVD exists",
-    "hardware acceleration is unavailable on this host",
-    "headless emulator boot was attempted and did not reach sys.boot_completed within the recorded poll window",
-  ],
-  limitation:
-    "This records Android SDK and emulator readiness only. The emulator did not reach an adb-online booted device, so this does not execute the Expo app, OS pickers, share sheets, gestures, or native responsiveness cases.",
+    avd: {
+      name: AVD_NAME,
+      configPath: avdConfigPath,
+      configExists: existsSync(avdConfigPath),
+      configSummary: {
+        api: avdConfig.includes("system-images/android-35/google_apis/x86_64/")
+          ? "android-35/google_apis/x86_64"
+          : "unknown",
+        device: avdConfig.includes("hw.device.name = Nexus 5") || avdConfig.includes("hw.device.name=Nexus 5") ? "Nexus 5" : "unknown",
+        cpuCores: readConfigValue(avdConfig, "hw.cpu.ncore"),
+        ramSize: readConfigValue(avdConfig, "hw.ramSize"),
+        lcd: {
+          width: readConfigValue(avdConfig, "hw.lcd.width"),
+          height: readConfigValue(avdConfig, "hw.lcd.height"),
+          density: readConfigValue(avdConfig, "hw.lcd.density"),
+        },
+        gpuEnabled: avdConfig.includes("hw.gpu.enabled = yes") || avdConfig.includes("hw.gpu.enabled=yes"),
+      },
+    },
+    commands: {
+      sdkManagerVersion,
+      installedPackages,
+      adbVersion,
+      emulatorVersion,
+      accelCheck,
+      avdList,
+      adbDevices,
+    },
+    bootProbe,
+    checks: [
+      "Android SDK command line tools are installed in the user SDK directory",
+      "platform-tools adb is installed and executable",
+      "Android emulator is installed and executable when user-level local libraries are added to LD_LIBRARY_PATH",
+      "API 35 Google APIs x86_64 system image is installed",
+      "bead_count_api35_light AVD exists with a reduced display, RAM, and CPU profile",
+      "hardware acceleration is unavailable on this host",
+      "headless emulator boot was attempted and adb/system boot state was polled from the launched emulator serial",
+    ],
+    limitation:
+      "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases.",
+  };
+
+  assert(report.sdk.adbExists, "Android SDK adb is missing");
+  assert(report.sdk.emulatorExists, "Android SDK emulator is missing");
+  assert(report.avd.configExists, "bead_count_api35_light AVD config is missing");
+  assert(/platform-tools/.test(installedPackages.stdoutTail.join("\n")), "platform-tools package is not installed");
+  assert(/system-images;android-35;google_apis;x86_64/.test(installedPackages.stdoutTail.join("\n")), "API 35 x86_64 system image is not installed");
+  assert(/Android emulator version/.test(emulatorVersion.stdoutTail.join("\n")), "emulator version did not run");
+  assert(/KVM requires/.test(accelCheck.stdoutTail.join("\n")) || /KVM requires/.test(accelCheck.stderrTail.join("\n")), "KVM acceleration status was not recorded");
+  assert(report.bootProbe.reachedStartup, "boot probe did not reach emulator startup");
+  assert(report.bootProbe.adbOnline, "boot probe did not reach adb-online state");
+
+  mkdirSync(ARTIFACT_DIR, { recursive: true });
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  console.log(`Android emulator probe recorded: ${report.bootProbe.result}.`);
 };
 
-assert(report.sdk.adbExists, "Android SDK adb is missing");
-assert(report.sdk.emulatorExists, "Android SDK emulator is missing");
-assert(report.avd.configExists, "bead_count_api35 AVD config is missing");
-assert(/platform-tools/.test(installedPackages.stdoutTail.join("\n")), "platform-tools package is not installed");
-assert(/system-images;android-35;google_apis;x86_64/.test(installedPackages.stdoutTail.join("\n")), "API 35 x86_64 system image is not installed");
-assert(/Android emulator version/.test(emulatorVersion.stdoutTail.join("\n")), "emulator version did not run");
-assert(/KVM requires/.test(accelCheck.stdoutTail.join("\n")) || /KVM requires/.test(accelCheck.stderrTail.join("\n")), "KVM acceleration status was not recorded");
-assert.equal(report.bootProbe.bootCompleted, false, "boot probe unexpectedly completed; update manual/native evidence before relying on this report");
-assert(report.bootProbe.reachedStartup, "boot probe did not reach emulator startup");
-
-mkdirSync(ARTIFACT_DIR, { recursive: true });
-writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log("Android emulator probe recorded: SDK and AVD exist, but emulator did not boot online.");
+main().catch((error) => {
+  stopProbeEmulator();
+  throw error;
+});

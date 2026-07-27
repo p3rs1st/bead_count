@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T12:32:44.131Z",
+  "generatedAt": "2026-07-27T12:56:23.002Z",
   "automatedNativeReady": false,
   "manualExpoStartReady": true,
   "readiness": {
@@ -115,48 +115,200 @@
       "localLibsPresent": true
     },
     "avd": {
-      "name": "bead_count_api35",
-      "configPath": "/home/liucaiyu/.android/avd/bead_count_api35.avd/config.ini",
+      "name": "bead_count_api35_light",
+      "configPath": "/home/liucaiyu/.android/avd/bead_count_api35_light.avd/config.ini",
       "configExists": true,
       "configSummary": {
         "api": "android-35/google_apis/x86_64",
-        "device": "pixel_5",
+        "device": "Nexus 5",
+        "cpuCores": "1",
+        "ramSize": "1024M",
+        "lcd": {
+          "width": "720",
+          "height": "1280",
+          "density": "320"
+        },
         "gpuEnabled": false
       }
     },
     "bootProbe": {
       "attempted": true,
-      "command": "emulator @bead_count_api35 -no-window -no-audio -no-boot-anim -gpu software -no-accel -no-snapshot -no-metrics",
-      "timeoutSeconds": 45,
+      "command": "emulator @bead_count_api35_light -port 5584 -no-window -no-audio -no-boot-anim -gpu software -no-accel -no-snapshot -no-metrics",
+      "timeoutSeconds": 180,
+      "pollSeconds": 5,
+      "port": 5584,
+      "serial": "emulator-5584",
       "reachedStartup": true,
+      "adbOnline": true,
+      "systemBootCompleted": false,
+      "bootAnimationStopped": true,
       "bootCompleted": false,
-      "result": "startup_timeout_without_adb_online",
-      "exitCode": 124,
+      "result": "adb_online_without_system_boot",
+      "exitCode": null,
       "signal": null,
+      "polls": [
+        {
+          "elapsedSeconds": 85,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "running"
+        },
+        {
+          "elapsedSeconds": 90,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "running"
+        },
+        {
+          "elapsedSeconds": 95,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 100,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 105,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 110,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 115,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 120,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 125,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 130,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 135,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 140,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 145,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 150,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 155,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 160,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 165,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 170,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 175,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        },
+        {
+          "elapsedSeconds": 180,
+          "adbState": "device",
+          "systemBootCompleted": "",
+          "bootAnimationState": "stopped"
+        }
+      ],
+      "stopResult": {
+        "exitCode": 0,
+        "signal": null,
+        "stdoutTail": [
+          "OK: killing emulator, bye bye",
+          "OK"
+        ],
+        "stderrTail": []
+      },
       "stdoutTail": [
-        "INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2412178/jwks/cade0413-eda6-417a-ba98-8eb043ab28d4/active.jwk",
-        "INFO         | Scanning /run/user/1001/avd/running/2412178/jwks/cade0413-eda6-417a-ba98-8eb043ab28d4 for jwk keys.",
-        "INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token",
-        "INFO         | Advertising in: /run/user/1001/avd/running/pid_2412178.ini",
+        "INFO         |   androidboot.qemu.skin=720x1280",
+        "INFO         |   androidboot.qemu.virtiowifi=1",
+        "INFO         |   androidboot.qemu.vsync=60",
+        "INFO         |   androidboot.serialno=EMULATOR36X6X11X0",
+        "INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264",
+        "INFO         |   androidboot.vbmeta.hash_alg=sha256",
+        "INFO         |   androidboot.vbmeta.size=6720",
+        "INFO         |   androidboot.veritymode=enforcing",
+        "TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]",
+        "TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]",
+        "INFO         | Monitoring duration of emulator setup.",
         "INFO         | Activated packet streamer for bluetooth emulation",
         "INFO         | Successfully initialized netsim WiFi",
-        "INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 ",
-        "INFO         | setDisplayActiveConfig: id:0, 1080x2340",
+        "INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 ",
+        "INFO         | setDisplayActiveConfig: id:0, 720x1280",
         "INFO         | emulatorSetupEnvironment: Environment scene is not required",
         "USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.",
-        "INFO         | Wait for emulator (pid 2412178) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
+        "INFO         | Wait for emulator (pid 2459819) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
         "USER_INFO    | Snapshots have been disabled by the user, save request is ignored.",
         "INFO         | Saving snapshot 'default_boot' using 0 ms",
         "ERROR        | stop: Not implemented",
+        "WARNING      | Emulator client has not yet been configured.. Call configure me first!",
         "INFO         | removeAll",
-        "WARNING      | Netsim Wifi localhost:14791 is gone due to CANCELLED"
+        "WARNING      | Netsim Wifi localhost:22059 is gone due to CANCELLED"
       ],
       "stderrTail": [
-        "WARNING: cannnot unmap ptr 0x7f655e01a000 as it is in the protected range from 0x7f655e01a000 to 0x7f65fe21a000",
-        "WARNING: cannnot unmap ptr 0x7f65fe201000 as it is in the protected range from 0x7f655e01a000 to 0x7f65fe21a000"
+        "WARNING: cannnot unmap ptr 0x7f91a8176000 as it is in the protected range from 0x7f91a8176000 to 0x7f9248376000",
+        "WARNING: cannnot unmap ptr 0x7f9248201000 as it is in the protected range from 0x7f91a8176000 to 0x7f9248376000"
       ]
     },
-    "limitation": "This records Android SDK and emulator readiness only. The emulator did not reach an adb-online booted device, so this does not execute the Expo app, OS pickers, share sheets, gestures, or native responsiveness cases."
+    "limitation": "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases."
   },
   "dependencyStatus": [
     {
@@ -282,7 +434,7 @@
   "blockers": [
     {
       "area": "android",
-      "reason": "Android SDK and AVD are installed, but the emulator probe result is startup_timeout_without_adb_online; automated Android validation still needs an adb-online booted emulator or a real device."
+      "reason": "Android SDK and AVD are installed, and the emulator probe result is adb_online_without_system_boot; automated Android validation still needs a boot-completed emulator target or a real device."
     },
     {
       "area": "ios",
@@ -290,7 +442,7 @@
     }
   ],
   "nextActions": [
-    "Use a host with hardware virtualization/KVM or connect a real Android device so adb can reach an online booted target.",
+    "Use a host with hardware virtualization/KVM, extend the emulator boot path until it reports sys.boot_completed=1, or connect a real Android device.",
     "Alternatively run the Expo app on a real device and record manual evidence in docs/test-cases/manual-native-results.json.",
     "Re-run npm run test:native-readiness, npm run test:manual-plan, and npm run test:completion-audit after results are recorded."
   ],

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T12:32:44.423Z",
+  "generatedAt": "2026-07-27T12:56:23.296Z",
   "passed": true,
   "steps": [
     {
       "id": "typecheck",
       "command": "npm run typecheck",
       "purpose": "Verify TypeScript app, script, and test sources compile.",
-      "startedAt": "2026-07-27T12:31:36.734Z",
-      "finishedAt": "2026-07-27T12:31:38.625Z",
+      "startedAt": "2026-07-27T12:52:20.014Z",
+      "finishedAt": "2026-07-27T12:52:21.973Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -23,8 +23,8 @@
       "id": "core",
       "command": "npm run test:core",
       "purpose": "Regenerate and verify inventory, workbook, backup, and recognition core fixtures.",
-      "startedAt": "2026-07-27T12:31:38.625Z",
-      "finishedAt": "2026-07-27T12:31:39.555Z",
+      "startedAt": "2026-07-27T12:52:21.973Z",
+      "finishedAt": "2026-07-27T12:52:22.902Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -46,8 +46,8 @@
       "id": "ui-artifacts",
       "command": "npm run test:ui-artifacts",
       "purpose": "Verify saved Web UI screenshots, reports, and generated Web import fixtures.",
-      "startedAt": "2026-07-27T12:31:39.555Z",
-      "finishedAt": "2026-07-27T12:31:39.840Z",
+      "startedAt": "2026-07-27T12:52:22.903Z",
+      "finishedAt": "2026-07-27T12:52:23.183Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -67,8 +67,8 @@
       "id": "visual-review",
       "command": "npm run test:visual-review",
       "purpose": "Verify saved screenshots are nonblank and visually substantive.",
-      "startedAt": "2026-07-27T12:31:39.841Z",
-      "finishedAt": "2026-07-27T12:31:40.809Z",
+      "startedAt": "2026-07-27T12:52:23.183Z",
+      "finishedAt": "2026-07-27T12:52:24.155Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -88,8 +88,8 @@
       "id": "web-visual-review",
       "command": "npm run test:web-visual-review",
       "purpose": "Verify the saved Web screenshot matrix has an explicit visual review result.",
-      "startedAt": "2026-07-27T12:31:40.810Z",
-      "finishedAt": "2026-07-27T12:31:41.087Z",
+      "startedAt": "2026-07-27T12:52:24.156Z",
+      "finishedAt": "2026-07-27T12:52:24.432Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -110,8 +110,8 @@
       "id": "native-contracts",
       "command": "npm run test:native-contracts",
       "purpose": "Verify native picker, share-sheet, zoom, and Web/native branch contracts statically.",
-      "startedAt": "2026-07-27T12:31:41.088Z",
-      "finishedAt": "2026-07-27T12:31:41.363Z",
+      "startedAt": "2026-07-27T12:52:24.433Z",
+      "finishedAt": "2026-07-27T12:52:24.710Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -131,8 +131,8 @@
       "id": "native-file-helpers",
       "command": "npm run test:native-file-helpers",
       "purpose": "Verify native-style file URI parsing helpers with local Excel and backup fixtures.",
-      "startedAt": "2026-07-27T12:31:41.363Z",
-      "finishedAt": "2026-07-27T12:31:41.811Z",
+      "startedAt": "2026-07-27T12:52:24.710Z",
+      "finishedAt": "2026-07-27T12:52:25.159Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -152,8 +152,8 @@
       "id": "native-bundles",
       "command": "npm run test:native-bundles",
       "purpose": "Verify Android and iOS Expo native-platform bundle generation.",
-      "startedAt": "2026-07-27T12:31:41.811Z",
-      "finishedAt": "2026-07-27T12:31:55.191Z",
+      "startedAt": "2026-07-27T12:52:25.159Z",
+      "finishedAt": "2026-07-27T12:52:38.031Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -173,15 +173,15 @@
       "id": "android-emulator-probe",
       "command": "npm run test:android-emulator-probe",
       "purpose": "Record Android SDK, AVD, emulator acceleration, and boot probe status.",
-      "startedAt": "2026-07-27T12:31:55.191Z",
-      "finishedAt": "2026-07-27T12:32:43.447Z",
+      "startedAt": "2026-07-27T12:52:38.031Z",
+      "finishedAt": "2026-07-27T12:56:22.312Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
         "> bead_count@1.0.0 test:android-emulator-probe",
         "> tsx scripts/verify-android-emulator-probe.ts",
         "",
-        "Android emulator probe recorded: SDK and AVD exist, but emulator did not boot online."
+        "Android emulator probe recorded: adb_online_without_system_boot."
       ],
       "stderrTail": [],
       "requiredArtifacts": [
@@ -194,8 +194,8 @@
       "id": "native-readiness",
       "command": "npm run test:native-readiness",
       "purpose": "Record whether this machine can launch native simulator or real-device validation.",
-      "startedAt": "2026-07-27T12:32:43.448Z",
-      "finishedAt": "2026-07-27T12:32:44.145Z",
+      "startedAt": "2026-07-27T12:56:22.312Z",
+      "finishedAt": "2026-07-27T12:56:23.016Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -215,8 +215,8 @@
       "id": "manual-plan",
       "command": "npm run test:manual-plan",
       "purpose": "Validate manual/native plan and current blocked or passed result evidence.",
-      "startedAt": "2026-07-27T12:32:44.145Z",
-      "finishedAt": "2026-07-27T12:32:44.422Z",
+      "startedAt": "2026-07-27T12:56:23.016Z",
+      "finishedAt": "2026-07-27T12:56:23.296Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
