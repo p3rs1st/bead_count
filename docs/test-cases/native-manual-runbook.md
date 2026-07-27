@@ -91,6 +91,8 @@ CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-c
 
 Use the case id from `manual-native-plan.json` and a short `CAPTURE_LABEL`, for example `busy`, `detail`, `share-sheet`, `after-import`, or `viewer`. This helper writes a current screenshot, focus/activity output, and logcat tail under `docs/test-cases/native-device-evidence/`, then refreshes `docs/test-cases/native-case-evidence-capture-report.json`. It still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never updates `manual-native-results.json` or marks a case as passed.
 
+When `CASE_ID` is provided, the helper also writes a case-specific notes template such as `docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-notes.txt`. Replace every TODO line with the real tester, timestamp, environment, required evidence notes, outcome notes, and observations before using that notes file in a `passed` result.
+
 ## Evidence Naming
 
 Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit.
@@ -127,6 +129,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - `.png` evidence must not be visually flat, mostly blank white, or mostly blank dark.
 - `.json` evidence must be parseable JSON.
 - `.txt`, `.md`, `.csv`, `.log`, `.xml`, `.ts`, and `.tsx` evidence must contain nonblank text.
+- Case-specific notes evidence must not contain TODO placeholders or the generated notes-template warning.
 - `.mp4` and other binary evidence must be at least 1024 bytes.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one native screen image or video under `docs/test-cases/native-device-evidence/`.
 - For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details. Record the literal outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.

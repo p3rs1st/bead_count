@@ -123,6 +123,7 @@ const caseEvidenceCaptureReport = readJson<{
   plan: string;
   caseCount: number;
   commandExamples: Record<string, string>;
+  notesTemplates: Record<string, string>;
   capturedArtifacts: Record<string, string>;
   assessment: {
     captureReady: boolean;
@@ -193,6 +194,9 @@ const requiredLiterals = [
   "APK_PATH=/absolute/path/to/app.apk",
   "does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows",
   "never updates `manual-native-results.json` or marks a case as passed",
+  "also writes a case-specific notes template",
+  "Replace every TODO line with the real tester, timestamp, environment, required evidence notes, outcome notes, and observations",
+  "Case-specific notes evidence must not contain TODO placeholders or the generated notes-template warning",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
   "/sdcard/Download/bead-count-test-fixtures/",
   "Do not mark a case as `passed` from collector output alone",
@@ -425,6 +429,14 @@ for (const manualCase of plan.cases) {
     caseEvidenceCaptureReport.commandExamples[manualCase.id]?.includes("npm run test:native-case-evidence"),
     `${manualCase.id} native case evidence command must use the npm script`,
   );
+  assert(
+    caseEvidenceCaptureReport.notesTemplates[manualCase.id]?.includes(`${manualCase.id}`),
+    `${manualCase.id} must have a native case notes template path or placeholder`,
+  );
+  assert(
+    caseEvidenceCaptureReport.notesTemplates[manualCase.id]?.startsWith(`${DEVICE_EVIDENCE_DIR}/`),
+    `${manualCase.id} native case notes template must be repo-relative`,
+  );
 }
 
 const report = {
@@ -460,6 +472,7 @@ const report = {
     status: caseEvidenceCaptureReport.status,
     result: caseEvidenceCaptureReport.assessment.result,
     commandExamples: caseEvidenceCaptureReport.commandExamples,
+    notesTemplates: caseEvidenceCaptureReport.notesTemplates,
     capturedArtifacts: caseEvidenceCaptureReport.capturedArtifacts,
   },
   draft: {

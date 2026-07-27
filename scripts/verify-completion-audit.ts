@@ -1093,6 +1093,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     status: string;
     result: string;
     commandExamples: Record<string, string>;
+    notesTemplates: Record<string, string>;
     capturedArtifacts: Record<string, string>;
   };
   draft: {
@@ -1188,6 +1189,7 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
     focusArtifacts: string[];
   };
   commandExamples: Record<string, string>;
+  notesTemplates: Record<string, string>;
   capturedArtifacts: Record<string, string>;
   screenshot?: {
     present: boolean;
@@ -2613,6 +2615,14 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes("npm run test:native-case-evidence"),
     `${caseId} native case capture command must use the npm script`,
   );
+  assert(
+    nativeCaseEvidenceCaptureReport.notesTemplates[caseId]?.includes(`${caseId}`),
+    `${caseId} native case capture report must expose a notes template path`,
+  );
+  assert(
+    nativeCaseEvidenceCaptureReport.notesTemplates[caseId]?.startsWith("docs/test-cases/native-device-evidence/"),
+    `${caseId} native case capture notes template must be repo-relative`,
+  );
 }
 if (nativeCaseEvidenceCaptureReport.status === "captured") {
   assert(
@@ -2629,6 +2639,10 @@ if (nativeCaseEvidenceCaptureReport.status === "captured") {
   assert.equal(nativeCaseEvidenceCaptureReport.screenshot.validPng, true, "captured native case screenshot must be valid PNG");
   assert((nativeCaseEvidenceCaptureReport.screenshot.width ?? 0) > 0, "captured native case screenshot width must be positive");
   assert((nativeCaseEvidenceCaptureReport.screenshot.height ?? 0) > 0, "captured native case screenshot height must be positive");
+  assert(
+    nativeCaseEvidenceCaptureReport.capturedArtifacts.notesTemplate,
+    "captured native case evidence must include notes template artifact",
+  );
 } else {
   assert.equal(
     nativeCaseEvidenceCaptureReport.assessment.captureReady,
@@ -2751,6 +2765,14 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
     nativeManualRunbookReport.caseEvidenceCapture.commandExamples[caseId]?.includes(`CASE_ID=${caseId}`),
     `${caseId} runbook report must expose native case capture command`,
+  );
+  assert(
+    nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]?.includes(`${caseId}`),
+    `${caseId} runbook report must expose native case notes template`,
+  );
+  assert(
+    nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]?.startsWith("docs/test-cases/native-device-evidence/"),
+    `${caseId} runbook report notes template must be repo-relative`,
   );
 }
 assert(

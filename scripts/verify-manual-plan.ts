@@ -89,8 +89,13 @@ type PngImage = {
 };
 
 const hasTodoPlaceholder = (value: string) => /\bTODO\b|待填写|after real-device execution/i.test(value);
+const hasNotesTemplatePlaceholder = (value: string) =>
+  hasTodoPlaceholder(value) || /Do not use this TODO template as passed evidence/i.test(value);
 const assertNoTodoPlaceholder = (label: string, value: string) => {
   assert(!hasTodoPlaceholder(value), `${label} still contains a TODO placeholder`);
+};
+const assertNoNotesTemplatePlaceholder = (label: string, value: string) => {
+  assert(!hasNotesTemplatePlaceholder(value), `${label} still contains a notes-template placeholder`);
 };
 const isTemplateEvidencePath = (value: string) => /\.template\./.test(value);
 const assertIsoTimestamp = (label: string, value: string) => {
@@ -383,7 +388,9 @@ const readCaseNotesEvidence = (caseId: string, evidencePath: string) => {
   if (!existsSync(absolutePath)) {
     return "";
   }
-  return readFileSync(absolutePath, "utf8");
+  const notes = readFileSync(absolutePath, "utf8");
+  assertNoNotesTemplatePlaceholder(`${caseId} notes evidence ${evidencePath}`, notes);
+  return notes;
 };
 
 const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {

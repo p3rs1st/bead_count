@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-27T22:54:47.827Z",
+  "generatedAt": "2026-07-27T23:03:03.763Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "274f2dccd8ca19727f3437bb054a9c6ce6e5d8e4d014da218e3f7d6cf67684b5"
+      "sha256": "18c58458ae3e8c8d3f9e70a4452cfd3a2c563d67b335c42aac242816b2be1f5c"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -35,6 +35,15 @@
     "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=detail npm run test:native-case-evidence",
     "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=detail npm run test:native-case-evidence",
     "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=detail npm run test:native-case-evidence"
+  },
+  "notesTemplates": {
+    "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-capture-label-notes.txt",
+    "native-pattern-downloaded-webp": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-capture-label-notes.txt",
+    "native-backup-import": "docs/test-cases/native-device-evidence/native-backup-import-capture-label-notes.txt",
+    "native-export-share-sheets": "docs/test-cases/native-device-evidence/native-export-share-sheets-capture-label-notes.txt",
+    "native-runtime-responsiveness": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-capture-label-notes.txt",
+    "native-zoom-gesture": "docs/test-cases/native-device-evidence/native-zoom-gesture-capture-label-notes.txt",
+    "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-capture-label-notes.txt"
   },
   "capturedArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"

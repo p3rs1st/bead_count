@@ -8,6 +8,7 @@ type ManualCase = {
   id: string;
   title: string;
   required: boolean;
+  requiredEvidence: string[];
 };
 
 type ManualPlan = {
@@ -62,6 +63,7 @@ type NativeCaseEvidenceCaptureReport = {
     focusArtifacts: string[];
   };
   commandExamples: Record<string, string>;
+  notesTemplates: Record<string, string>;
   capturedArtifacts: Record<string, string>;
   screenshot?: PngArtifact;
   assessment: {
@@ -80,6 +82,7 @@ type NativeCaseEvidenceCaptureReport = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
+const DEVICE_EVIDENCE_RELATIVE_DIR = "docs/test-cases/native-device-evidence";
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
@@ -110,6 +113,74 @@ const sanitizeLabel = (value: string) => {
     .replace(/^-+|-+$/g, "");
   return sanitized || "snapshot";
 };
+
+const requiredOutcomePrompts: Record<string, string[]> = {
+  "native-pattern-generated-grid": [
+    "Recognition method observed, including grid-color-count if the case passed",
+    "Recognized counts observed: F2=40, B2=30, and C5=15",
+    "Busy state or reason it was too fast to capture",
+    "Responsiveness notes during recognition",
+  ],
+  "native-pattern-downloaded-webp": [
+    "Native picker WebP behavior",
+    "User-visible success or failure state",
+    "Whether any silent hang occurred",
+    "Responsiveness notes during image normalization or recognition",
+  ],
+  "native-backup-import": [
+    "Target account before import",
+    "Backup import completion notice",
+    "Imported inventory or pattern merge result",
+    "Whether other accounts remained isolated",
+  ],
+  "native-export-share-sheets": [
+    "Inventory export result",
+    "Backup export result",
+    "Pattern export result",
+    "Native share sheet behavior and completion notice after returning",
+  ],
+  "native-runtime-responsiveness": [
+    "Recognition responsiveness",
+    "Backup import responsiveness",
+    "Backup export responsiveness",
+    "Busy state, disabled conflicting buttons, completion or failure feedback, and observed delay",
+  ],
+  "native-zoom-gesture": [
+    "Pinch zoom behavior",
+    "Drag behavior while zoomed",
+    "Close control usability",
+    "Any native viewer clipping or overlap",
+  ],
+  "human-visual-review": [
+    "Reviewer identity and review date",
+    "Saved Web screenshot groups reviewed",
+    "Native screens reviewed",
+    "Visual pass/fail criteria including clipping, overlap, hidden controls, and long-action state clarity",
+  ],
+};
+
+const buildNotesTemplate = (manualCase: ManualCase, label: string) =>
+  [
+    `Case: ${manualCase.id}`,
+    `Title: ${manualCase.title}`,
+    `Capture label: ${label}`,
+    "",
+    "Fill these fields after executing the native/manual workflow. Do not use this TODO template as passed evidence.",
+    "",
+    "Tester: TODO",
+    "Executed at: TODO",
+    "Environment: TODO",
+    "",
+    "Required evidence from plan:",
+    ...manualCase.requiredEvidence.map((item) => `- TODO: ${item}`),
+    "",
+    "Required outcome notes:",
+    ...(requiredOutcomePrompts[manualCase.id] ?? []).map((item) => `- TODO: ${item}`),
+    "",
+    "Observations:",
+    "- TODO: replace this line with concrete native/manual observations before marking the case passed.",
+    "",
+  ].join("\n");
 
 const parseCaseId = () => {
   const cliArg = process.argv.slice(2).find((arg) => arg.startsWith("--case-id="));
@@ -209,6 +280,7 @@ assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases")
 assert(plan.cases.every((manualCase) => manualCase.required), "every native/manual case must remain required");
 
 const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
+const manualCaseById = new Map(plan.cases.map((manualCase) => [manualCase.id, manualCase]));
 const selectedCaseId = parseCaseId();
 if (selectedCaseId) {
   assert(manualCaseIds.includes(selectedCaseId), `unknown CASE_ID: ${selectedCaseId}`);
@@ -217,12 +289,20 @@ if (selectedCaseId) {
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
 const captureLabel = sanitizeLabel(process.env.CAPTURE_LABEL || "snapshot");
+const writeNotesTemplate = (manualCase: ManualCase) => {
+  const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-${captureLabel}-notes.txt`);
+  writeFileSync(notesPath, buildNotesTemplate(manualCase, captureLabel));
+  return path.relative(process.cwd(), notesPath);
+};
 const commandExamples = Object.fromEntries(
   manualCaseIds.map((caseId) => [
     caseId,
     `CASE_ID=${caseId} CAPTURE_LABEL=${caseId === "native-export-share-sheets" ? "share-sheet" : "detail"} npm run test:native-case-evidence`,
   ]),
 );
+const notesTemplates = selectedCaseId
+  ? { [selectedCaseId]: writeNotesTemplate(manualCaseById.get(selectedCaseId) as ManualCase) }
+  : Object.fromEntries(manualCaseIds.map((caseId) => [caseId, `${DEVICE_EVIDENCE_RELATIVE_DIR}/${caseId}-capture-label-notes.txt`]));
 
 const adbExists = existsSync(ADB);
 const adbDevicesResult = run(`${ADB} devices -l`);
@@ -252,6 +332,7 @@ const baseReport = {
     focusArtifacts: [],
   },
   commandExamples,
+  notesTemplates,
   capturedArtifacts: {
     adbDevices: adbDevicesArtifact,
   },
@@ -298,6 +379,7 @@ if (!selectedCaseId) {
   const captureReady = packageInstalled && pngIsSubstantive(screenshot);
   const caseArtifacts = {
     adbDevices: adbDevicesArtifact,
+    notesTemplate: notesTemplates[selectedCaseId],
     packagePath: writeCommand(`${selectedCaseId}-${captureLabel}-pm-path.txt`, packagePath),
     currentFocus: writeCommand(`${selectedCaseId}-${captureLabel}-focus.txt`, currentFocus),
     topActivity: writeCommand(`${selectedCaseId}-${captureLabel}-activity-top.txt`, topActivity),
@@ -343,6 +425,8 @@ for (const caseId of manualCaseIds) {
     report.commandExamples[caseId]?.includes("npm run test:native-case-evidence"),
     `${caseId} command example must use the npm capture script`,
   );
+  assert(report.notesTemplates[caseId], `${caseId} must have a notes template path or placeholder`);
+  assert(!path.isAbsolute(report.notesTemplates[caseId]), `${caseId} notes template path must be repo-relative`);
 }
 assert.equal(report.manualCasesStillRequired, true, "native case capture must not replace manual native cases");
 assert(
@@ -352,7 +436,10 @@ assert(
 if (report.status === "captured") {
   assert(report.selectedCaseId, "captured native case evidence must record a case id");
   assert.equal(report.app.packageInstalled, true, "captured native case evidence must have app package installed");
+  assert(report.capturedArtifacts.notesTemplate, "captured native case evidence must include a notes template artifact");
   assert(pngIsSubstantive(report.screenshot), "captured native case evidence must save a substantive screenshot");
+} else if (report.selectedCaseId) {
+  assert(report.notesTemplates[report.selectedCaseId], "blocked selected native case must still produce a notes template");
 } else {
   assert.equal(report.assessment.captureReady, false, "uncaptured native case evidence must not be marked ready");
 }
