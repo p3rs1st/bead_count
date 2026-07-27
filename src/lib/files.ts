@@ -1,9 +1,9 @@
-import * as Sharing from "expo-sharing";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
 import { applyDeltas, buildBeadDelta } from "./inventory";
-import { readFileAsBase64, writeBase64File, writeTextFile } from "./storage";
-import { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./types";
+import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./types";
+
+const loadStorage = () => import("./storage");
 
 const findValue = (row: Record<string, unknown>, names: string[]) => {
   const entries = Object.entries(row);
@@ -17,6 +17,7 @@ const findValue = (row: Record<string, unknown>, names: string[]) => {
 };
 
 export const parseExcelDeltas = async (uri: string): Promise<BeadDelta[]> => {
+  const { readFileAsBase64 } = await loadStorage();
   const base64 = await readFileAsBase64(uri);
   const workbook = XLSX.read(base64, { type: "base64" });
   const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
@@ -49,6 +50,7 @@ export const createInventoryWorkbook = (data: AccountData) => {
 };
 
 export const exportInventoryExcel = async (data: AccountData) => {
+  const { writeBase64File } = await loadStorage();
   const base64 = createInventoryWorkbook(data);
   const uri = await writeBase64File(`bead_inventory_${Date.now()}.xlsx`, base64);
   await shareFile(uri);
@@ -68,6 +70,7 @@ export const createPatternWorkbook = (pattern: Pattern) => {
 };
 
 export const exportPatternExcel = async (pattern: Pattern) => {
+  const { writeBase64File } = await loadStorage();
   const safeName = pattern.name.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 30);
   const base64 = createPatternWorkbook(pattern);
   const uri = await writeBase64File(`pattern_${safeName || pattern.id}.xlsx`, base64);
@@ -75,16 +78,33 @@ export const exportPatternExcel = async (pattern: Pattern) => {
   return uri;
 };
 
-export const buildBackupZip = async (account: Account, data: AccountData) => {
+export const createBackupZipBase64 = async (
+  account: Account,
+  data: AccountData,
+  readPatternImageBase64?: (pattern: Pattern) => Promise<{ fileName: string; base64: string } | null>,
+) => {
   const zip = new JSZip();
   const patternImages: Record<string, string> = {};
   for (const pattern of data.patterns) {
-    if (pattern.imageUri) {
-      const base64 = await readFileAsBase64(pattern.imageUri);
-      const ext = pattern.imageUri.split(".").pop()?.split("?")[0] || "jpg";
-      const fileName = `patterns/${pattern.id}.${ext}`;
+    if (!pattern.imageUri && !readPatternImageBase64) {
+      continue;
+    }
+    const patternImageUri = pattern.imageUri;
+    const image = readPatternImageBase64
+      ? await readPatternImageBase64(pattern)
+      : patternImageUri
+        ? await (async () => {
+          const { readFileAsBase64 } = await loadStorage();
+          return {
+            base64: await readFileAsBase64(patternImageUri),
+            fileName: `${pattern.id}.${patternImageUri.split(".").pop()?.split("?")[0] || "jpg"}`,
+          };
+        })()
+        : null;
+    if (image) {
+      const fileName = `patterns/${image.fileName.replace(/[^a-zA-Z0-9._-]+/g, "_")}`;
       patternImages[pattern.id] = fileName;
-      zip.file(fileName, base64, { base64: true });
+      zip.file(fileName, image.base64, { base64: true });
     }
   }
   const payload: BackupFile = {
@@ -96,14 +116,18 @@ export const buildBackupZip = async (account: Account, data: AccountData) => {
     patternImages,
   };
   zip.file("bead-count-backup.json", JSON.stringify(payload, null, 2));
-  const base64 = await zip.generateAsync({ type: "base64" });
+  return zip.generateAsync({ type: "base64" });
+};
+
+export const buildBackupZip = async (account: Account, data: AccountData) => {
+  const { writeBase64File } = await loadStorage();
+  const base64 = await createBackupZipBase64(account, data);
   const uri = await writeBase64File(`bead_count_backup_${Date.now()}.zip`, base64);
   await shareFile(uri);
   return uri;
 };
 
-export const parseBackupZip = async (uri: string) => {
-  const base64 = await readFileAsBase64(uri);
+export const parseBackupZipBase64 = async (base64: string) => {
   const zip = await JSZip.loadAsync(base64, { base64: true });
   const manifestRaw = await zip.file("bead-count-backup.json")?.async("string");
   if (!manifestRaw) {
@@ -114,6 +138,12 @@ export const parseBackupZip = async (uri: string) => {
     throw new Error("备份文件格式不兼容");
   }
   return { manifest, zip };
+};
+
+export const parseBackupZip = async (uri: string) => {
+  const { readFileAsBase64 } = await loadStorage();
+  const base64 = await readFileAsBase64(uri);
+  return parseBackupZipBase64(base64);
 };
 
 export const mergeImportedData = (current: AccountData, imported: AccountData) => ({
@@ -129,6 +159,7 @@ export const mergeImportedData = (current: AccountData, imported: AccountData) =
 });
 
 export const shareFile = async (uri: string) => {
+  const Sharing = await import("expo-sharing");
   if (await Sharing.isAvailableAsync()) {
     await Sharing.shareAsync(uri);
   }

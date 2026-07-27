@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-07-27T09:56:16.503Z",
+  "commands": [
+    "npm run typecheck",
+    "npm run test:core"
+  ],
+  "cases": {
+    "inventory": [
+      "F2 +120 by MARD",
+      "F08 +80 by COCO completion",
+      "A5 -15 clamps at zero",
+      "F2 -20 decrements existing stock",
+      "B2 shortage is detected"
+    ],
+    "files": [
+      "inventory workbook rows",
+      "pattern workbook rows",
+      "backup zip manifest",
+      "backup zip pattern image",
+      "import merge"
+    ],
+    "recognition": [
+      "generated 10x10 JPEG grid",
+      "grid-color-count method",
+      "F2=40, B2=30, C5=15",
+      "white cells ignored"
+    ]
+  },
+  "artifacts": {
+    "generatedGridPattern": "docs/test-cases/patterns/generated-grid-pattern.jpg"
+  },
+  "recognitionResult": {
+    "beads": [
+      {
+        "key": "F2::C02",
+        "mard": "F2",
+        "coco": "C02",
+        "count": 40,
+        "colorHex": "#F73D48"
+      },
+      {
+        "key": "B2::F08",
+        "mard": "B2",
+        "coco": "F08",
+        "count": 30,
+        "colorHex": "#64F343"
+      },
+      {
+        "key": "C5::H07",
+        "mard": "C5",
+        "coco": "H07",
+        "count": 15,
+        "colorHex": "#06ABE3"
+      }
+    ],
+    "method": "grid-color-count",
+    "confidence": "medium",
+    "note": "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。"
+  }
+}

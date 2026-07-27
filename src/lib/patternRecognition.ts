@@ -1,8 +1,6 @@
-import { manipulateAsync, SaveFormat } from "expo-image-manipulator";
 import { toByteArray } from "base64-js";
 import jpeg from "jpeg-js";
 import { PatternBead, PatternRecognitionResult } from "./types";
-import { readFileAsBase64 } from "./storage";
 import { ALL_PALETTE_COLORS } from "./palette";
 
 type Pixel = {
@@ -118,6 +116,14 @@ const decodeJpegPixels = (base64: string) => {
 };
 
 const yieldToUI = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+const loadExpoImageTools = async () => {
+  const [{ manipulateAsync, SaveFormat }, { readFileAsBase64 }] = await Promise.all([
+    import("expo-image-manipulator"),
+    import("./storage"),
+  ]);
+  return { manipulateAsync, SaveFormat, readFileAsBase64 };
+};
 
 const clusterPixels = async (pixels: Pixel[]) => {
   const clusters: Cluster[] = [];
@@ -1058,13 +1064,10 @@ const recognizeByGridCells = async (
     }));
 };
 
-export const recognizePatternImage = async (uri: string): Promise<PatternRecognitionResult> => {
-  const legendNormalized = await manipulateAsync(
-    uri,
-    [{ resize: { width: 1440 } }],
-    { compress: 1, format: SaveFormat.JPEG, base64: false },
-  );
-  const legendBase64 = await readFileAsBase64(legendNormalized.uri);
+export const recognizePatternImageBase64 = async (
+  legendBase64: string,
+  bodyBase64 = legendBase64,
+): Promise<PatternRecognitionResult> => {
   const legendImage = decodeJpegPixels(legendBase64);
   await yieldToUI();
   const legendMatches = await recognizeLegendUsage(legendImage);
@@ -1086,13 +1089,7 @@ export const recognizePatternImage = async (uri: string): Promise<PatternRecogni
     );
   }
 
-  const normalized = await manipulateAsync(
-    uri,
-    [{ resize: { width: 720 } }],
-    { compress: 1, format: SaveFormat.JPEG, base64: false },
-  );
-  const base64 = await readFileAsBase64(normalized.uri);
-  const image = decodeJpegPixels(base64);
+  const image = decodeJpegPixels(bodyBase64);
   const pixels: SampledPixel[] = [];
   const beadPixels: SampledPixel[] = [];
 
@@ -1180,4 +1177,23 @@ export const recognizePatternImage = async (uri: string): Promise<PatternRecogni
     confidence: "low",
     note: "未读取到可信色号用量栏，已返回主体颜色块估算结果。",
   };
+};
+
+export const recognizePatternImage = async (uri: string): Promise<PatternRecognitionResult> => {
+  const { manipulateAsync, SaveFormat, readFileAsBase64 } = await loadExpoImageTools();
+  const legendNormalized = await manipulateAsync(
+    uri,
+    [{ resize: { width: 1440 } }],
+    { compress: 1, format: SaveFormat.JPEG, base64: false },
+  );
+  const normalized = await manipulateAsync(
+    uri,
+    [{ resize: { width: 720 } }],
+    { compress: 1, format: SaveFormat.JPEG, base64: false },
+  );
+  const [legendBase64, bodyBase64] = await Promise.all([
+    readFileAsBase64(legendNormalized.uri),
+    readFileAsBase64(normalized.uri),
+  ]);
+  return recognizePatternImageBase64(legendBase64, bodyBase64);
 };

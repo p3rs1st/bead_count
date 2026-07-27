@@ -1,0 +1,227 @@
+import assert from "node:assert/strict";
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import jpeg from "jpeg-js";
+import * as XLSX from "xlsx";
+import { applyDeltas, buildBeadDelta, getPatternShortage } from "../src/lib/inventory";
+import { findPaletteColorByMard } from "../src/lib/palette";
+import { createBackupZipBase64, createInventoryWorkbook, createPatternWorkbook, mergeImportedData, parseBackupZipBase64 } from "../src/lib/files";
+import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
+import type { Account, AccountData, BeadItem, Pattern } from "../src/lib/types";
+
+type Rgb = { r: number; g: number; b: number };
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const PATTERN_DIR = path.join(ARTIFACT_DIR, "patterns");
+
+const hexToRgb = (hex: string): Rgb => {
+  const value = hex.replace("#", "");
+  return {
+    r: Number.parseInt(value.slice(0, 2), 16),
+    g: Number.parseInt(value.slice(2, 4), 16),
+    b: Number.parseInt(value.slice(4, 6), 16),
+  };
+};
+
+const encodeJpeg = (width: number, height: number, pixelAt: (x: number, y: number) => Rgb) => {
+  const frame = Buffer.alloc(width * height * 4);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const offset = (y * width + x) * 4;
+      const pixel = pixelAt(x, y);
+      frame[offset] = pixel.r;
+      frame[offset + 1] = pixel.g;
+      frame[offset + 2] = pixel.b;
+      frame[offset + 3] = 255;
+    }
+  }
+  return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
+};
+
+const buildGridPattern = () => {
+  const red = hexToRgb(findPaletteColorByMard("F2")?.hex ?? "#F73D48");
+  const green = hexToRgb(findPaletteColorByMard("B2")?.hex ?? "#64F343");
+  const blue = hexToRgb(findPaletteColorByMard("C5")?.hex ?? "#06ABE3");
+  const columns = 10;
+  const rows = 10;
+  const cell = 29;
+  const line = { r: 120, g: 120, b: 120 };
+  const paper = { r: 255, g: 255, b: 255 };
+  return encodeJpeg(columns * cell + 1, rows * cell + 1, (x, y) => {
+    if (x % cell === 0 || y % cell === 0) {
+      return line;
+    }
+    const column = Math.floor(x / cell);
+    const row = Math.floor(y / cell);
+    if (row < 4) {
+      return red;
+    }
+    if (row < 7) {
+      return green;
+    }
+    if (column < 5) {
+      return blue;
+    }
+    return paper;
+  });
+};
+
+const inventoryCount = (inventory: BeadItem[], mard: string) =>
+  inventory.find((item) => item.mard === mard)?.count ?? 0;
+
+const runInventoryChecks = () => {
+  const deltas = [
+    buildBeadDelta("F2", "", 120),
+    buildBeadDelta("", "F08", 80),
+    buildBeadDelta("A5", "D03", -15),
+    buildBeadDelta("UNKNOWN", "", 5),
+  ].filter((item): item is NonNullable<typeof item> => Boolean(item));
+  assert.equal(deltas.length, 3, "invalid palette rows are ignored");
+
+  const inventory = applyDeltas([], deltas);
+  assert.equal(inventoryCount(inventory, "F2"), 120, "single color add by MARD");
+  assert.equal(inventoryCount(inventory, "B2"), 80, "single color add by COCO completion");
+  assert.equal(inventoryCount(inventory, "A5"), 0, "delete cannot drive stock below zero");
+
+  const updated = applyDeltas(inventory, [
+    { mard: "F2", coco: "C02", delta: -20 },
+    { mard: "A5", coco: "D03", delta: 42 },
+  ]);
+  assert.equal(inventoryCount(updated, "F2"), 100, "single color decrement");
+  assert.equal(inventoryCount(updated, "A5"), 42, "single color add after zero");
+
+  const shortage = getPatternShortage(updated, [
+    { key: "F2::C02", mard: "F2", coco: "C02", count: 90, colorHex: "#F73D48" },
+    { key: "B2::F08", mard: "B2", coco: "F08", count: 100, colorHex: "#64F343" },
+  ]);
+  assert.deepEqual(shortage.map((item) => [item.bead.mard, item.missing]), [["B2", 20]], "shortage is calculated per color");
+};
+
+const readWorkbookRows = (base64: string) => {
+  const workbook = XLSX.read(base64, { type: "base64" });
+  const sheet = workbook.Sheets[workbook.SheetNames[0]];
+  return XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "" });
+};
+
+const runFileChecks = async () => {
+  const account: Account = {
+    id: "acct_test",
+    name: "测试账号",
+    createdAt: "2026-07-27T00:00:00.000Z",
+  };
+  const pattern: Pattern = {
+    id: "pattern_test",
+    name: "测试图纸",
+    importedAt: "2026-07-27T00:00:00.000Z",
+    imageUri: "pattern.jpg",
+    beads: [
+      { key: "F2::C02", mard: "F2", coco: "C02", count: 12, colorHex: "#F73D48" },
+      { key: "B2::F08", mard: "B2", coco: "F08", count: 8, colorHex: "#64F343" },
+    ],
+    status: "available",
+    recognitionStatus: "success",
+    recognition: {
+      method: "grid-color-count",
+      confidence: "medium",
+      note: "测试图纸。",
+    },
+  };
+  const data: AccountData = {
+    inventory: [
+      { id: "F2", mard: "F2", coco: "C02", count: 100, updatedAt: "2026-07-27T00:00:00.000Z" },
+      { id: "B2", mard: "B2", coco: "F08", count: 50, updatedAt: "2026-07-27T00:00:00.000Z" },
+    ],
+    patterns: [pattern],
+  };
+
+  const inventoryRows = readWorkbookRows(createInventoryWorkbook(data));
+  assert.equal(inventoryRows.length, 2, "inventory workbook exports every color");
+  assert.equal(inventoryRows[0].mard, "F2", "inventory workbook keeps MARD code");
+  assert.equal(inventoryRows[0].数量, 100, "inventory workbook keeps count");
+
+  const patternRows = readWorkbookRows(createPatternWorkbook(pattern));
+  assert.equal(patternRows.length, 2, "pattern workbook exports every recognized color");
+  assert.equal(patternRows[1].mard, "B2", "pattern workbook keeps bead MARD code");
+
+  const backupBase64 = await createBackupZipBase64(account, data, async () => ({
+    fileName: "pattern_test.jpg",
+    base64: buildGridPattern(),
+  }));
+  const { manifest, zip } = await parseBackupZipBase64(backupBase64);
+  assert.equal(manifest.account.name, "测试账号", "backup keeps account metadata");
+  assert.equal(manifest.data.inventory.length, 2, "backup keeps inventory");
+  assert.equal(manifest.data.patterns.length, 1, "backup keeps pattern records");
+  assert.equal(Boolean(await zip.file(manifest.patternImages?.pattern_test ?? "")?.async("base64")), true, "backup keeps pattern image");
+
+  const merged = mergeImportedData({ inventory: [], patterns: [] }, data);
+  assert.equal(merged.inventory.length, 2, "import merge adds inventory");
+  assert.equal(merged.patterns.length, 1, "import merge adds patterns");
+};
+
+const runRecognitionChecks = async () => {
+  const gridPatternBase64 = buildGridPattern();
+  const result = await recognizePatternImageBase64(gridPatternBase64);
+  assert.equal(result.method, "grid-color-count", "grid image uses cell color counting when no legend is present");
+  assert.equal(result.confidence, "medium", "grid image returns medium confidence");
+
+  const counts = new Map(result.beads.map((item) => [item.mard, item.count]));
+  assert.equal(counts.get("F2"), 40, `grid recognition counts red cells: ${JSON.stringify(result.beads)}`);
+  assert.equal(counts.get("B2"), 30, `grid recognition counts green cells: ${JSON.stringify(result.beads)}`);
+  assert.equal(counts.get("C5"), 15, `grid recognition ignores white paper cells: ${JSON.stringify(result.beads)}`);
+  return { gridPatternBase64, result };
+};
+
+const saveArtifacts = (
+  recognition: Awaited<ReturnType<typeof runRecognitionChecks>>,
+) => {
+  mkdirSync(PATTERN_DIR, { recursive: true });
+  const generatedAt = new Date().toISOString();
+  const gridImagePath = path.join(PATTERN_DIR, "generated-grid-pattern.jpg");
+  writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
+  writeFileSync(
+    path.join(ARTIFACT_DIR, "core-report.json"),
+    `${JSON.stringify({
+      generatedAt,
+      commands: ["npm run typecheck", "npm run test:core"],
+      cases: {
+        inventory: [
+          "F2 +120 by MARD",
+          "F08 +80 by COCO completion",
+          "A5 -15 clamps at zero",
+          "F2 -20 decrements existing stock",
+          "B2 shortage is detected",
+        ],
+        files: [
+          "inventory workbook rows",
+          "pattern workbook rows",
+          "backup zip manifest",
+          "backup zip pattern image",
+          "import merge",
+        ],
+        recognition: [
+          "generated 10x10 JPEG grid",
+          "grid-color-count method",
+          "F2=40, B2=30, C5=15",
+          "white cells ignored",
+        ],
+      },
+      artifacts: {
+        generatedGridPattern: "docs/test-cases/patterns/generated-grid-pattern.jpg",
+      },
+      recognitionResult: recognition.result,
+    }, null, 2)}\n`,
+  );
+};
+
+const main = async () => {
+  runInventoryChecks();
+  await runFileChecks();
+  const recognition = await runRecognitionChecks();
+  saveArtifacts(recognition);
+  console.log("Core verification passed: inventory, workbook export, backup zip, import merge, and grid recognition.");
+};
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

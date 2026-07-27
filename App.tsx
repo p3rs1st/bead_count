@@ -539,6 +539,18 @@ export default function App() {
     });
   };
 
+  const onExportInventory = async () => {
+    await runBusy('导出库存', async () => {
+      await exportInventoryExcel(activeData);
+    });
+  };
+
+  const onExportPattern = async (pattern: Pattern) => {
+    await runBusy('导出图纸', async () => {
+      await exportPatternExcel(pattern);
+    });
+  };
+
   const onImportBackup = async () => {
     await runBusy('导入数据', async () => {
       const file = await DocumentPicker.getDocumentAsync({
@@ -780,7 +792,7 @@ export default function App() {
                       <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => rollbackPattern(pattern)}>
                         <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>回退</Text>
                       </Pressable>
-                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => exportPatternExcel(pattern)}>
+                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => onExportPattern(pattern)}>
                         <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>导出</Text>
                       </Pressable>
                       <Pressable style={styles.dangerSmallButton} onPress={() => deletePattern(pattern)}>
@@ -797,7 +809,7 @@ export default function App() {
         {tab === 'data' ? (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>导入导出</Text>
-            <Pressable style={styles.secondaryButton} onPress={() => exportInventoryExcel(activeData)}>
+            <Pressable style={styles.secondaryButton} onPress={onExportInventory}>
               <Text style={styles.secondaryButtonText}>导出库存 Excel</Text>
             </Pressable>
             <Pressable style={styles.secondaryButton} onPress={onExportBackup}>
