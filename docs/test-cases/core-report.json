@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T09:56:16.503Z",
+  "generatedAt": "2026-07-27T10:00:07.600Z",
   "commands": [
     "npm run typecheck",
     "npm run test:core"
@@ -23,38 +23,86 @@
       "generated 10x10 JPEG grid",
       "grid-color-count method",
       "F2=40, B2=30, C5=15",
-      "white cells ignored"
+      "white cells ignored",
+      "generated complete legend usage labels",
+      "legend-usage priority over conflicting grid counts",
+      "legend counts F2=12, F3=8, F4=6, G1=4, H7=2"
     ]
   },
   "artifacts": {
-    "generatedGridPattern": "docs/test-cases/patterns/generated-grid-pattern.jpg"
+    "generatedGridPattern": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+    "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg"
   },
-  "recognitionResult": {
-    "beads": [
-      {
-        "key": "F2::C02",
-        "mard": "F2",
-        "coco": "C02",
-        "count": 40,
-        "colorHex": "#F73D48"
-      },
-      {
-        "key": "B2::F08",
-        "mard": "B2",
-        "coco": "F08",
-        "count": 30,
-        "colorHex": "#64F343"
-      },
-      {
-        "key": "C5::H07",
-        "mard": "C5",
-        "coco": "H07",
-        "count": 15,
-        "colorHex": "#06ABE3"
-      }
-    ],
-    "method": "grid-color-count",
-    "confidence": "medium",
-    "note": "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。"
+  "recognitionResults": {
+    "grid": {
+      "beads": [
+        {
+          "key": "F2::C02",
+          "mard": "F2",
+          "coco": "C02",
+          "count": 40,
+          "colorHex": "#F73D48"
+        },
+        {
+          "key": "B2::F08",
+          "mard": "B2",
+          "coco": "F08",
+          "count": 30,
+          "colorHex": "#64F343"
+        },
+        {
+          "key": "C5::H07",
+          "mard": "C5",
+          "coco": "H07",
+          "count": 15,
+          "colorHex": "#06ABE3"
+        }
+      ],
+      "method": "grid-color-count",
+      "confidence": "medium",
+      "note": "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。"
+    },
+    "legendPriority": {
+      "beads": [
+        {
+          "key": "F2::C02",
+          "mard": "F2",
+          "coco": "C02",
+          "count": 12,
+          "colorHex": "#F73D48"
+        },
+        {
+          "key": "F3::C03",
+          "mard": "F3",
+          "coco": "C03",
+          "count": 8,
+          "colorHex": "#EF4D3E"
+        },
+        {
+          "key": "F4::C06",
+          "mard": "F4",
+          "coco": "C06",
+          "count": 6,
+          "colorHex": "#F92B40"
+        },
+        {
+          "key": "G1::Z02",
+          "mard": "G1",
+          "coco": "Z02",
+          "count": 4,
+          "colorHex": "#FFE4D3"
+        },
+        {
+          "key": "H7::B09",
+          "mard": "H7",
+          "coco": "B09",
+          "count": 2,
+          "colorHex": "#010101"
+        }
+      ],
+      "method": "legend-usage",
+      "confidence": "high",
+      "note": "已优先读取图纸色号用量栏；未使用豆子颜色估算。"
+    }
   }
 }

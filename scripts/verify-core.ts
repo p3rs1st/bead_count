@@ -13,6 +13,151 @@ type Rgb = { r: number; g: number; b: number };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PATTERN_DIR = path.join(ARTIFACT_DIR, "patterns");
+const GLYPH_TEMPLATES: Record<string, string[]> = {
+  F: [
+    "#######",
+    "#######",
+    "##.....",
+    "######.",
+    "#######",
+    "#######",
+    "##.....",
+    "##.....",
+    "##.....",
+  ],
+  G: [
+    ".######",
+    "#######",
+    "###...#",
+    "##.....",
+    "##..###",
+    "##..###",
+    "#######",
+    "#######",
+    ".######",
+  ],
+  H: [
+    "##...##",
+    "##...##",
+    "##...##",
+    "#######",
+    "#######",
+    "#######",
+    "##...##",
+    "##...##",
+    "##...##",
+  ],
+  "0": [
+    ".#####.",
+    "#######",
+    "###.###",
+    "###.###",
+    "###.###",
+    "###.###",
+    "###.###",
+    "#######",
+    ".#####.",
+  ],
+  "1": [
+    "..#####",
+    ".######",
+    ".######",
+    "....###",
+    "....###",
+    "....###",
+    "....###",
+    "....###",
+    "....###",
+  ],
+  "2": [
+    "######.",
+    "#######",
+    "#...###",
+    "...####",
+    "...###.",
+    ".#####.",
+    "###....",
+    "#######",
+    "#######",
+  ],
+  "3": [
+    "#######",
+    "#######",
+    "#....##",
+    "...####",
+    "...####",
+    "....###",
+    "##...##",
+    "#######",
+    "#######",
+  ],
+  "4": [
+    "...##..",
+    "..###..",
+    ".###...",
+    ".#####.",
+    "###.##.",
+    "#######",
+    "#######",
+    "....##.",
+    "....##.",
+  ],
+  "5": [
+    "#######",
+    "#######",
+    "####...",
+    "######.",
+    "#######",
+    "##..###",
+    "##..###",
+    "#######",
+    "#######",
+  ],
+  "6": [
+    ".#####.",
+    "#######",
+    "###....",
+    "######.",
+    "#######",
+    "###.###",
+    "###.###",
+    "#######",
+    ".#####.",
+  ],
+  "7": [
+    "#######",
+    "#######",
+    ".....##",
+    "....###",
+    "...###.",
+    "..####.",
+    "..###..",
+    ".####..",
+    ".###...",
+  ],
+  "8": [
+    "#######",
+    "#######",
+    "###..##",
+    "#######",
+    "#######",
+    "###..##",
+    "##...##",
+    "#######",
+    "#######",
+  ],
+  "9": [
+    ".#####.",
+    "#######",
+    "###.###",
+    "###.###",
+    "#######",
+    ".######",
+    "....###",
+    "#######",
+    ".#####.",
+  ],
+};
 
 const hexToRgb = (hex: string): Rgb => {
   const value = hex.replace("#", "");
@@ -36,6 +181,62 @@ const encodeJpeg = (width: number, height: number, pixelAt: (x: number, y: numbe
     }
   }
   return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
+};
+
+const drawRect = (
+  frame: Buffer,
+  width: number,
+  x: number,
+  y: number,
+  rectWidth: number,
+  rectHeight: number,
+  color: Rgb,
+) => {
+  for (let py = y; py < y + rectHeight; py += 1) {
+    for (let px = x; px < x + rectWidth; px += 1) {
+      const offset = (py * width + px) * 4;
+      frame[offset] = color.r;
+      frame[offset + 1] = color.g;
+      frame[offset + 2] = color.b;
+      frame[offset + 3] = 255;
+    }
+  }
+};
+
+const drawGlyph = (
+  frame: Buffer,
+  width: number,
+  x: number,
+  y: number,
+  glyph: string,
+  scale: number,
+  color: Rgb,
+) => {
+  const template = GLYPH_TEMPLATES[glyph];
+  if (!template) {
+    throw new Error(`Missing glyph template: ${glyph}`);
+  }
+  template.forEach((row, rowIndex) => {
+    [...row].forEach((cell, columnIndex) => {
+      if (cell === "#") {
+        drawRect(frame, width, x + columnIndex * scale, y + rowIndex * scale, scale, scale, color);
+      }
+    });
+  });
+};
+
+const drawText = (
+  frame: Buffer,
+  width: number,
+  x: number,
+  y: number,
+  text: string,
+  scale: number,
+  color: Rgb,
+) => {
+  [...text].forEach((glyph, index) => {
+    drawGlyph(frame, width, x + index * (7 * scale + 4), y, glyph, scale, color);
+  });
 };
 
 const buildGridPattern = () => {
@@ -64,6 +265,40 @@ const buildGridPattern = () => {
     }
     return paper;
   });
+};
+
+const buildLegendPriorityPattern = () => {
+  const width = 720;
+  const height = 720;
+  const frame = Buffer.alloc(width * height * 4);
+  const paper = { r: 255, g: 255, b: 255 };
+  const label = { r: 218, g: 224, b: 232 };
+  const ink = { r: 18, g: 24, b: 31 };
+  for (let index = 0; index < width * height; index += 1) {
+    const offset = index * 4;
+    frame[offset] = paper.r;
+    frame[offset + 1] = paper.g;
+    frame[offset + 2] = paper.b;
+    frame[offset + 3] = 255;
+  }
+
+  [
+    ["F2", 12],
+    ["F3", 8],
+    ["F4", 6],
+    ["G1", 4],
+    ["H7", 2],
+  ].forEach(([mard, count], index) => {
+    const left = 52;
+    const top = 52 + index * 44;
+    const labelWidth = 126;
+    const labelHeight = 32;
+    drawRect(frame, width, left, top, labelWidth, labelHeight, label);
+    drawText(frame, width, left + 8, top + 7, String(mard), 2, ink);
+    drawText(frame, width, left + 62, top + 7, String(count), 2, ink);
+  });
+
+  return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
 };
 
 const inventoryCount = (inventory: BeadItem[], mard: string) =>
@@ -160,15 +395,27 @@ const runFileChecks = async () => {
 
 const runRecognitionChecks = async () => {
   const gridPatternBase64 = buildGridPattern();
-  const result = await recognizePatternImageBase64(gridPatternBase64);
-  assert.equal(result.method, "grid-color-count", "grid image uses cell color counting when no legend is present");
-  assert.equal(result.confidence, "medium", "grid image returns medium confidence");
+  const gridResult = await recognizePatternImageBase64(gridPatternBase64);
+  assert.equal(gridResult.method, "grid-color-count", "grid image uses cell color counting when no legend is present");
+  assert.equal(gridResult.confidence, "medium", "grid image returns medium confidence");
 
-  const counts = new Map(result.beads.map((item) => [item.mard, item.count]));
-  assert.equal(counts.get("F2"), 40, `grid recognition counts red cells: ${JSON.stringify(result.beads)}`);
-  assert.equal(counts.get("B2"), 30, `grid recognition counts green cells: ${JSON.stringify(result.beads)}`);
-  assert.equal(counts.get("C5"), 15, `grid recognition ignores white paper cells: ${JSON.stringify(result.beads)}`);
-  return { gridPatternBase64, result };
+  const counts = new Map(gridResult.beads.map((item) => [item.mard, item.count]));
+  assert.equal(counts.get("F2"), 40, `grid recognition counts red cells: ${JSON.stringify(gridResult.beads)}`);
+  assert.equal(counts.get("B2"), 30, `grid recognition counts green cells: ${JSON.stringify(gridResult.beads)}`);
+  assert.equal(counts.get("C5"), 15, `grid recognition ignores white paper cells: ${JSON.stringify(gridResult.beads)}`);
+
+  const legendPatternBase64 = buildLegendPriorityPattern();
+  const legendResult = await recognizePatternImageBase64(legendPatternBase64, gridPatternBase64);
+  assert.equal(legendResult.method, "legend-usage", "complete legend usage must take priority over grid color counting");
+  assert.equal(legendResult.confidence, "high", "complete legend usage returns high confidence");
+  const legendCounts = new Map(legendResult.beads.map((item) => [item.mard, item.count]));
+  assert.equal(legendCounts.get("F2"), 12, `legend priority keeps F2 legend count: ${JSON.stringify(legendResult.beads)}`);
+  assert.equal(legendCounts.get("F3"), 8, `legend priority reads F3 count: ${JSON.stringify(legendResult.beads)}`);
+  assert.equal(legendCounts.get("F4"), 6, `legend priority reads F4 count: ${JSON.stringify(legendResult.beads)}`);
+  assert.equal(legendCounts.get("G1"), 4, `legend priority reads G1 count: ${JSON.stringify(legendResult.beads)}`);
+  assert.equal(legendCounts.get("H7"), 2, `legend priority reads H7 count: ${JSON.stringify(legendResult.beads)}`);
+
+  return { gridPatternBase64, gridResult, legendPatternBase64, legendResult };
 };
 
 const saveArtifacts = (
@@ -177,7 +424,9 @@ const saveArtifacts = (
   mkdirSync(PATTERN_DIR, { recursive: true });
   const generatedAt = new Date().toISOString();
   const gridImagePath = path.join(PATTERN_DIR, "generated-grid-pattern.jpg");
+  const legendImagePath = path.join(PATTERN_DIR, "generated-legend-priority-pattern.jpg");
   writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
+  writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
   writeFileSync(
     path.join(ARTIFACT_DIR, "core-report.json"),
     `${JSON.stringify({
@@ -203,12 +452,19 @@ const saveArtifacts = (
           "grid-color-count method",
           "F2=40, B2=30, C5=15",
           "white cells ignored",
+          "generated complete legend usage labels",
+          "legend-usage priority over conflicting grid counts",
+          "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
         ],
       },
       artifacts: {
         generatedGridPattern: "docs/test-cases/patterns/generated-grid-pattern.jpg",
+        generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
       },
-      recognitionResult: recognition.result,
+      recognitionResults: {
+        grid: recognition.gridResult,
+        legendPriority: recognition.legendResult,
+      },
     }, null, 2)}\n`,
   );
 };
@@ -218,7 +474,7 @@ const main = async () => {
   await runFileChecks();
   const recognition = await runRecognitionChecks();
   saveArtifacts(recognition);
-  console.log("Core verification passed: inventory, workbook export, backup zip, import merge, and grid recognition.");
+  console.log("Core verification passed: inventory, workbook export, backup zip, import merge, grid recognition, and legend priority.");
 };
 
 main().catch((error) => {

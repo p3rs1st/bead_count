@@ -11,7 +11,7 @@ Updated: 2026-07-27
 | Batch add/delete inventory | `App.tsx` parses multi-line entries through `parseBatchDeltas`; `applyDeltas` is covered. | Partially covered; parser UI path still needs end-to-end UI test |
 | Query a specific color | `App.tsx` query fields complete MARD/COCO and render count. | Code-inspected; UI test pending |
 | Import pattern image | `App.tsx` uses `ImagePicker`, stores image, inserts recognizing pattern. | Code-inspected; device UI test pending |
-| Recognize marked legend before grid colors | `recognizePatternImageBase64` checks `recognizeLegendUsage` before grid counting and returns `legend-usage` only when the legend is complete. | Code-inspected; synthetic legend image test pending |
+| Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid and verifies `grid-color-count` returns F2=40, B2=30, C5=15. | Covered by core test |
 | Show recognition method | `App.tsx` shows recognition status and recognition note; info panel documents the priority. | Code-inspected; UI screenshot pending |
 | Switch accounts | `App.tsx` account tab updates `activeAccountId`; storage model keeps `dataByAccount`. | Code-inspected; UI test pending |
@@ -32,6 +32,7 @@ Artifacts written by `npm run test:core`:
 
 - `docs/test-cases/core-report.json`
 - `docs/test-cases/patterns/generated-grid-pattern.jpg`
+- `docs/test-cases/patterns/generated-legend-priority-pattern.jpg`
 - `docs/test-cases/patterns/pixelbeads-cute-cat.webp`
 - `docs/test-cases/patterns/pixelbeads-cute-cat.json`
 
@@ -55,6 +56,9 @@ Generated cases in `scripts/verify-core.ts`:
    - Expected grid counts: F2 = 40, B2 = 30, C5 = 15.
    - White cells are intentionally left as paper and must not be counted.
    - Expected method: `grid-color-count`.
+   - Generates a complete labeled legend image with F2 = 12, F3 = 8, F4 = 6, G1 = 4, H7 = 2.
+   - Passes a conflicting grid image as fallback input and verifies the legend wins.
+   - Expected priority method: `legend-usage`.
 
 ## Manual/UI Test Plan
 
