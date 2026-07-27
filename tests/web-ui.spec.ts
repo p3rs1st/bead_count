@@ -171,6 +171,16 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("导出库存 Excel")).toBeVisible();
   await expect(page.getByText("导出完整数据备份")).toBeVisible();
   await expect(page.getByText("导入完整数据到当前账号")).toBeVisible();
+  const inventoryDownloadPromise = page.waitForEvent("download");
+  await page.getByText("导出库存 Excel").click();
+  const inventoryDownload = await inventoryDownloadPromise;
+  expect(inventoryDownload.suggestedFilename()).toMatch(/^bead_inventory_\d+\.xlsx$/);
+  await expect(operationNotice(page)).toContainText("导出库存 Excel 完成");
+  const backupDownloadPromise = page.waitForEvent("download");
+  await page.getByText("导出完整数据备份").click();
+  const backupDownload = await backupDownloadPromise;
+  expect(backupDownload.suggestedFilename()).toMatch(/^bead_count_backup_\d+\.zip$/);
+  await expect(operationNotice(page)).toContainText("导出完整数据备份完成");
 
   await page.getByText("账号", { exact: true }).click();
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
@@ -199,6 +209,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "pattern full-screen zoom modal",
         "recognition method note",
         "data import/export controls",
+        "inventory workbook download through UI",
+        "full backup download through UI",
         "account switching",
       ],
       consoleErrors,
@@ -322,6 +334,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();
+  const patternDownloadPromise = page.waitForEvent("download");
+  await page.getByLabel("库存充足图纸 导出").click();
+  const patternDownload = await patternDownloadPromise;
+  expect(patternDownload.suggestedFilename()).toBe("pattern_库存充足图纸.xlsx");
+  await expect(operationNotice(page)).toContainText("导出图纸 Excel 完成");
+
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
   await page.getByText("删除", { exact: true }).last().click();
@@ -343,6 +361,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern rollback through UI",
         "shortage explanation through UI",
         "force pattern deduct clamps missing inventory through UI",
+        "pattern workbook download through UI",
         "pattern delete confirmation through UI",
         "visible completion notices after pattern actions",
       ],

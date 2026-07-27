@@ -5,6 +5,49 @@ import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./typ
 
 const loadStorage = () => import("./storage");
 
+const mimeTypeForFile = (fileName: string) => {
+  const lowerName = fileName.toLowerCase();
+  if (lowerName.endsWith(".xlsx")) {
+    return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+  }
+  if (lowerName.endsWith(".zip")) {
+    return "application/zip";
+  }
+  return "application/octet-stream";
+};
+
+const downloadBase64InBrowser = (fileName: string, base64: string) => {
+  if (
+    typeof document === "undefined" ||
+    typeof Blob === "undefined" ||
+    typeof URL === "undefined" ||
+    typeof atob === "undefined"
+  ) {
+    return null;
+  }
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  const blob = new Blob([bytes], { type: mimeTypeForFile(fileName) });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = fileName;
+  anchor.style.display = "none";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  return `download:${fileName}`;
+};
+
+const dataUriImageBase64 = (uri: string) => {
+  const match = uri.match(/^data:.*?;base64,(.+)$/);
+  return match?.[1] ?? null;
+};
+
 const findValue = (row: Record<string, unknown>, names: string[]) => {
   const entries = Object.entries(row);
   for (const [key, value] of entries) {
@@ -50,9 +93,14 @@ export const createInventoryWorkbook = (data: AccountData) => {
 };
 
 export const exportInventoryExcel = async (data: AccountData) => {
-  const { writeBase64File } = await loadStorage();
   const base64 = createInventoryWorkbook(data);
-  const uri = await writeBase64File(`bead_inventory_${Date.now()}.xlsx`, base64);
+  const fileName = `bead_inventory_${Date.now()}.xlsx`;
+  const browserUri = downloadBase64InBrowser(fileName, base64);
+  if (browserUri) {
+    return browserUri;
+  }
+  const { writeBase64File } = await loadStorage();
+  const uri = await writeBase64File(fileName, base64);
   await shareFile(uri);
   return uri;
 };
@@ -70,10 +118,15 @@ export const createPatternWorkbook = (pattern: Pattern) => {
 };
 
 export const exportPatternExcel = async (pattern: Pattern) => {
-  const { writeBase64File } = await loadStorage();
-  const safeName = pattern.name.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 30);
+  const safeName = pattern.name.replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
   const base64 = createPatternWorkbook(pattern);
-  const uri = await writeBase64File(`pattern_${safeName || pattern.id}.xlsx`, base64);
+  const fileName = `pattern_${safeName || pattern.id}.xlsx`;
+  const browserUri = downloadBase64InBrowser(fileName, base64);
+  if (browserUri) {
+    return browserUri;
+  }
+  const { writeBase64File } = await loadStorage();
+  const uri = await writeBase64File(fileName, base64);
   await shareFile(uri);
   return uri;
 };
@@ -94,6 +147,13 @@ export const createBackupZipBase64 = async (
       ? await readPatternImageBase64(pattern)
       : patternImageUri
         ? await (async () => {
+          const dataUriBase64 = dataUriImageBase64(patternImageUri);
+          if (dataUriBase64) {
+            return {
+              base64: dataUriBase64,
+              fileName: `${pattern.id}.jpg`,
+            };
+          }
           const { readFileAsBase64 } = await loadStorage();
           return {
             base64: await readFileAsBase64(patternImageUri),
@@ -120,9 +180,14 @@ export const createBackupZipBase64 = async (
 };
 
 export const buildBackupZip = async (account: Account, data: AccountData) => {
-  const { writeBase64File } = await loadStorage();
   const base64 = await createBackupZipBase64(account, data);
-  const uri = await writeBase64File(`bead_count_backup_${Date.now()}.zip`, base64);
+  const fileName = `bead_count_backup_${Date.now()}.zip`;
+  const browserUri = downloadBase64InBrowser(fileName, base64);
+  if (browserUri) {
+    return browserUri;
+  }
+  const { writeBase64File } = await loadStorage();
+  const uri = await writeBase64File(fileName, base64);
   await shareFile(uri);
   return uri;
 };

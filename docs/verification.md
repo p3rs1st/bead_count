@@ -16,7 +16,7 @@ Updated: 2026-07-27
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
-| Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge. | Covered by core test |
+| Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel and full backup from the Data tab. | Covered by core + web UI test |
 | No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; completion/errors are mirrored into an in-app notification bar; recognition loops yield with `setTimeout(0)`. | Covered by code + web UI notice tests; native runtime performance still recommended |
 | Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors. | Covered by web UI smoke test; manual visual review still recommended |
 
@@ -83,6 +83,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Runs against desktop viewport 1280 x 900 and mobile viewport 393 x 727.
    - Seeds Web AsyncStorage with two accounts, three inventory colors, and one recognized pattern.
    - Verifies inventory summary, color query, pattern detail modal, recognition note, full-screen pattern image viewer, data import/export controls, and account switching.
+   - Downloads inventory Excel and full backup from the Data tab and verifies completion notifications.
    - Saves screenshots and JSON reports under `docs/test-cases/ui/`.
 
 5. Web UI direct-actions test:
@@ -101,6 +102,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Deducts a stocked pattern and verifies inventory totals.
    - Rolls the pattern back and verifies inventory is restored.
    - Opens a shortage pattern, verifies the missing color detail, and force deducts it to zero.
+   - Downloads a pattern workbook from the Patterns tab and verifies the completion notification.
    - Confirms pattern deletion through the in-app confirmation panel.
    - Verifies visible completion notifications after pattern operations.
 
@@ -112,11 +114,8 @@ These items still need a device, simulator, or direct manual run before final co
    - Import a clean grid pattern image.
    - Confirm the busy label appears during recognition.
    - Confirm result method/note is shown and recognized counts match the test image.
-   - Export pattern Excel.
 
 2. Data tab:
-   - Export inventory Excel.
-   - Export full backup.
    - Import full backup into another account and verify inventory + patterns merge.
 
 3. Accounts tab:
@@ -126,7 +125,7 @@ These items still need a device, simulator, or direct manual run before final co
    - Review saved screenshots for visual polish beyond smoke-test assertions.
    - Verify text does not overlap in buttons, cards, tabs, modals, and inventory cells.
    - Verify native pinch-zoom and drag gesture feel on a real device; Web automation verifies the full-screen viewer opens and closes.
-   - Verify native/mobile file picker and share sheets complete cleanly; Web automation verifies the app-level completion notification after supported actions.
+   - Verify native/mobile file picker and share sheets complete cleanly; Web automation verifies downloads and app-level completion notifications for export actions.
 
 ## Environment Notes
 
