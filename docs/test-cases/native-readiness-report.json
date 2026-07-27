@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T22:16:25.135Z",
+  "generatedAt": "2026-07-27T22:23:42.899Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
-      "sha256": "322422f3e7ac7ab15b44d6f354a388170b1748023581d99c2a4d884c921fd37e"
+      "sha256": "7fe4fafb0f7ab4a49d2d49ae7fff5b5fdc6be6a17d3c360bb29ff7a35f8deb1a"
     },
     {
       "file": "package.json",
-      "sha256": "68de1c462e23af99eb752c3aee33087a27d71b2b38193b0f5e41652c8cf14805"
+      "sha256": "4f1eeffc7a5d40539189916e095ed39a10a4332bdcf423b41eede42a9b4ed7fa"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -400,6 +400,11 @@
       "name": "test:native-device-evidence",
       "present": true,
       "command": "tsx scripts/verify-native-device-evidence.ts"
+    },
+    {
+      "name": "test:native-fixture-staging",
+      "present": true,
+      "command": "tsx scripts/stage-native-fixtures.ts"
     },
     {
       "name": "test:native-result-draft",

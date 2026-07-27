@@ -143,6 +143,7 @@ const expectedNativeManualRunbookSourceSnapshotFiles = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
 ] as const;
 const expectedNativeManualDraftSourceSnapshotFiles = [
   "scripts/generate-native-manual-result-draft.ts",
@@ -159,6 +160,9 @@ const expectedNativeUnblockerSourceSnapshotFiles = [
 ] as const;
 const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
   "scripts/verify-native-device-evidence.ts",
+] as const;
+const expectedNativeFixtureStagingSourceSnapshotFiles = [
+  "scripts/stage-native-fixtures.ts",
 ] as const;
 const expectedNativeDeviceCaseIds = [
   "native-pattern-generated-grid",
@@ -331,6 +335,7 @@ const requiredFiles = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-device-evidence.ts",
+  "scripts/stage-native-fixtures.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/verify-native-direct-build-attempt.ts",
@@ -351,6 +356,7 @@ const requiredFiles = [
   "docs/test-cases/native-launch-attempt-report.json",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
@@ -1000,6 +1006,12 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     fixturePaths: string[];
     commands: string[];
   };
+  fixtureStaging: {
+    file: string;
+    deviceDirectory: string;
+    fixturesReadyOnDevice: boolean;
+    result: string;
+  };
   draft: {
     evidenceCoverage: Array<{
       id: string;
@@ -1008,6 +1020,33 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
       caseSpecificEvidenceCount: number;
     }>;
   };
+  limitation: string;
+};
+const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-fixture-staging-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "blocked" | "staged";
+  adb: {
+    adbExists: boolean;
+    onlineDeviceCount: number;
+    selectedSerial: string;
+  };
+  localFixtures: Array<{
+    id: string;
+    localPath: string;
+    devicePath: string;
+    present: boolean;
+    bytes: number;
+    sha256: string;
+  }>;
+  deviceDirectory: string;
+  pushResults: Array<{ id: string; devicePath: string; exitCode: number | null }>;
+  assessment: {
+    fixturesReadyOnDevice: boolean;
+    result: string;
+    reason: string;
+  };
+  manualCasesStillRequired: boolean;
   limitation: string;
 };
 const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
@@ -2263,6 +2302,60 @@ assert(
   "native device evidence limitation must keep manual execution gap explicit",
 );
 assertSourceSnapshotsCurrent(
+  "native fixture staging report",
+  nativeFixtureStagingReport.sourceSnapshots,
+  expectedNativeFixtureStagingSourceSnapshotFiles,
+);
+assert.equal(nativeFixtureStagingReport.passed, true, "native fixture staging report must pass");
+assert.equal(
+  nativeFixtureStagingReport.deviceDirectory,
+  "/sdcard/Download/bead-count-test-fixtures",
+  "native fixture staging device directory changed unexpectedly",
+);
+assert.deepEqual(
+  nativeFixtureStagingReport.localFixtures.map((fixture) => fixture.id),
+  ["generated-grid-pattern", "pixelbeads-cute-cat-webp", "web-import-backup"],
+  "native fixture staging must cover the picker and backup fixtures",
+);
+for (const fixture of nativeFixtureStagingReport.localFixtures) {
+  assert(fileExists(fixture.localPath), `${fixture.id} local staging fixture is missing`);
+  assert(fixture.present, `${fixture.id} staging fixture must be marked present`);
+  assert(fixture.bytes > 0, `${fixture.id} staging fixture must be non-empty`);
+  assert.equal(fixture.sha256, sha256File(fixture.localPath), `${fixture.id} staging fixture hash is stale`);
+  assert(
+    fixture.devicePath.startsWith(`${nativeFixtureStagingReport.deviceDirectory}/`),
+    `${fixture.id} staging fixture must target the staging directory`,
+  );
+}
+assert.equal(
+  nativeFixtureStagingReport.manualCasesStillRequired,
+  true,
+  "native fixture staging must not replace manual native cases",
+);
+assert(
+  /does not execute native picker/.test(nativeFixtureStagingReport.limitation),
+  "native fixture staging limitation must keep manual execution gap explicit",
+);
+if (nativeFixtureStagingReport.status === "staged") {
+  assert(nativeFixtureStagingReport.adb.selectedSerial, "staged native fixtures must record selected serial");
+  assert.equal(
+    nativeFixtureStagingReport.assessment.fixturesReadyOnDevice,
+    true,
+    "staged native fixtures must be marked ready on device",
+  );
+  assert.equal(
+    nativeFixtureStagingReport.pushResults.length,
+    nativeFixtureStagingReport.localFixtures.length,
+    "staged native fixtures must include every push result",
+  );
+} else {
+  assert.equal(
+    nativeFixtureStagingReport.assessment.fixturesReadyOnDevice,
+    false,
+    "blocked native fixture staging must not be marked ready",
+  );
+}
+assertSourceSnapshotsCurrent(
   "native manual runbook report",
   nativeManualRunbookReport.sourceSnapshots,
   expectedNativeManualRunbookSourceSnapshotFiles,
@@ -2319,14 +2412,26 @@ for (const draftCase of nativeManualRunbookReport.draft.evidenceCoverage) {
 }
 assert(
   nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-device-evidence") &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-fixture-staging") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:completion-audit") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("git diff --check"),
   "native manual runbook must include required final verification commands",
 );
 assert(
   nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/manual-native-results.json") &&
-    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-device-evidence/"),
+    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-device-evidence/") &&
+    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-fixture-staging-report.json"),
   "native manual runbook must reference result and evidence locations",
+);
+assert.equal(
+  nativeManualRunbookReport.fixtureStaging.file,
+  "docs/test-cases/native-fixture-staging-report.json",
+  "native manual runbook must expose fixture staging report",
+);
+assert.equal(
+  nativeManualRunbookReport.fixtureStaging.deviceDirectory,
+  nativeFixtureStagingReport.deviceDirectory,
+  "native manual runbook fixture staging directory mismatch",
 );
 assert(
   /does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases/.test(
@@ -3130,6 +3235,7 @@ const report = {
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
+      nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeReadiness: nativeReadinessReport.sourceSnapshots,
     },
     core: {
@@ -3181,6 +3287,8 @@ const report = {
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
+    nativeFixtureStagingResult: nativeFixtureStagingReport.assessment.result,
+    nativeFixtureStagingLimitation: nativeFixtureStagingReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
     nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
     nativeDirectBuildAttemptResult: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,

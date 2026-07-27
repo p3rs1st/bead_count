@@ -239,6 +239,7 @@ const requiredScripts = [
   "test:native-launch-attempt",
   "test:native-unblocker",
   "test:native-device-evidence",
+  "test:native-fixture-staging",
   "test:native-result-draft",
   "test:native-manual-runbook",
   "test:native-direct-build-attempt",

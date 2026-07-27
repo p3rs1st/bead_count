@@ -1,0 +1,199 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type RunResult = {
+  command: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  stdout: string;
+  stderr: string;
+};
+
+type Fixture = {
+  id: string;
+  localPath: string;
+  deviceFileName: string;
+  purpose: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const DEVICE_DIR = "/sdcard/Download/bead-count-test-fixtures";
+const sourceSnapshotPaths = ["scripts/stage-native-fixtures.ts"] as const;
+
+const fixtures: Fixture[] = [
+  {
+    id: "generated-grid-pattern",
+    localPath: "docs/test-cases/patterns/generated-grid-pattern.jpg",
+    deviceFileName: "generated-grid-pattern.jpg",
+    purpose: "Native ImagePicker generated grid JPEG fixture.",
+  },
+  {
+    id: "pixelbeads-cute-cat-webp",
+    localPath: "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+    deviceFileName: "pixelbeads-cute-cat.webp",
+    purpose: "Native ImagePicker downloaded Pixelbeads WebP fixture.",
+  },
+  {
+    id: "web-import-backup",
+    localPath: "docs/test-cases/ui/web-import-backup.zip",
+    deviceFileName: "web-import-backup.zip",
+    purpose: "Native DocumentPicker backup ZIP fixture.",
+  },
+];
+
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const run = (command: string, timeout = 15000): RunResult => {
+  const result = spawnSync("bash", ["-lc", command], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+  return {
+    command,
+    exitCode: result.status,
+    signal: result.signal,
+    stdout: result.stdout,
+    stderr: result.stderr,
+  };
+};
+const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const parseOnlineDevices = (output: string) =>
+  output
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("List of devices"))
+    .map((line) => {
+      const [serial = "", state = ""] = line.split(/\s+/);
+      return { serial, state, raw: line };
+    })
+    .filter((device) => device.state === "device");
+const fixtureStatus = fixtures.map((fixture) => {
+  const absolutePath = path.join(process.cwd(), fixture.localPath);
+  return {
+    ...fixture,
+    present: existsSync(absolutePath),
+    bytes: existsSync(absolutePath) ? statSync(absolutePath).size : 0,
+    sha256: existsSync(absolutePath) ? sha256File(fixture.localPath) : "",
+    devicePath: `${DEVICE_DIR}/${fixture.deviceFileName}`,
+  };
+});
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+
+const adbExists = existsSync(ADB);
+const adbDevices = adbExists ? run(`${ADB} devices -l`) : run("printf 'adb missing\n'");
+const onlineDevices = adbExists ? parseOnlineDevices(adbDevices.stdout) : [];
+const selectedSerial = process.env.ANDROID_SERIAL || onlineDevices[0]?.serial || "";
+const missingFixtures = fixtureStatus.filter((fixture) => !fixture.present || fixture.bytes <= 0);
+const pushResults: Array<{
+  id: string;
+  devicePath: string;
+  exitCode: number | null;
+  stdoutTail: string[];
+  stderrTail: string[];
+}> = [];
+
+let mkdirResult: RunResult | undefined;
+let status: "blocked" | "staged" = "blocked";
+let result:
+  | "adb_missing_for_native_fixture_staging"
+  | "no_adb_device_online_for_native_fixture_staging"
+  | "missing_local_native_fixture"
+  | "native_fixtures_staged_to_device";
+let reason = "";
+
+if (!adbExists) {
+  result = "adb_missing_for_native_fixture_staging";
+  reason = "adb is not available, so native fixture files cannot be staged to a device.";
+} else if (missingFixtures.length > 0) {
+  result = "missing_local_native_fixture";
+  reason = `Required local fixture files are missing or empty: ${missingFixtures.map((fixture) => fixture.localPath).join(", ")}`;
+} else if (!selectedSerial) {
+  result = "no_adb_device_online_for_native_fixture_staging";
+  reason = "No adb device is currently online, so native fixture files were not pushed.";
+} else {
+  const adbPrefix = `${ADB} -s ${selectedSerial}`;
+  mkdirResult = run(`${adbPrefix} shell mkdir -p ${DEVICE_DIR}`, 15000);
+  for (const fixture of fixtureStatus) {
+    const push = run(`${adbPrefix} push ${fixture.localPath} ${fixture.devicePath}`, 30000);
+    pushResults.push({
+      id: fixture.id,
+      devicePath: fixture.devicePath,
+      exitCode: push.exitCode,
+      stdoutTail: tail(push.stdout),
+      stderrTail: tail(push.stderr),
+    });
+  }
+  const failedPushes = pushResults.filter((push) => push.exitCode !== 0);
+  status = mkdirResult.exitCode === 0 && failedPushes.length === 0 ? "staged" : "blocked";
+  result = status === "staged" ? "native_fixtures_staged_to_device" : "no_adb_device_online_for_native_fixture_staging";
+  reason =
+    status === "staged"
+      ? `Native fixture files were pushed to ${DEVICE_DIR} on ${selectedSerial}. Manual picker cases still need execution.`
+      : `A device was selected (${selectedSerial}), but fixture staging failed.`;
+}
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status,
+  adb: {
+    adbExists,
+    onlineDeviceCount: onlineDevices.length,
+    selectedSerial,
+    devicesTail: tail(adbDevices.stdout),
+  },
+  localFixtures: fixtureStatus,
+  deviceDirectory: DEVICE_DIR,
+  mkdir: mkdirResult
+    ? {
+        exitCode: mkdirResult.exitCode,
+        stdoutTail: tail(mkdirResult.stdout),
+        stderrTail: tail(mkdirResult.stderr),
+      }
+    : undefined,
+  pushResults,
+  assessment: {
+    fixturesReadyOnDevice: status === "staged",
+    result,
+    reason,
+  },
+  manualCasesStillRequired: true,
+  limitation:
+    "This staging helper only copies test fixtures to a connected Android target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases.",
+};
+
+assert.equal(report.passed, true, "native fixture staging report must be generated");
+assert.equal(report.localFixtures.length, fixtures.length, "native fixture staging must track every required fixture");
+assert.deepEqual(missingFixtures, [], "native fixture staging local fixtures must exist before reporting");
+assert.equal(report.manualCasesStillRequired, true, "fixture staging must not replace manual native cases");
+assert(
+  /does not execute native picker/.test(report.limitation),
+  "native fixture staging limitation must keep manual execution gap explicit",
+);
+if (report.status === "staged") {
+  assert(report.adb.selectedSerial, "staged fixtures must record selected serial");
+  assert(report.pushResults.length === fixtures.length, "staged fixtures must record every push result");
+  assert(report.pushResults.every((push) => push.exitCode === 0), "staged fixtures must have successful push results");
+}
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native fixture staging generated: ${report.assessment.result}.`);

@@ -22,6 +22,7 @@ const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
+const FIXTURE_STAGING_REPORT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [
@@ -42,6 +43,7 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-plan.json",
     "docs/test-cases/manual-native-results.device-draft.json",
     "docs/test-cases/native-manual-result-draft-report.json",
+    "docs/test-cases/native-fixture-staging-report.json",
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256File(relativePath),
@@ -51,6 +53,7 @@ assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(RUNBOOK_PATH), "native-manual-runbook.md is missing");
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
+assert(existsSync(FIXTURE_STAGING_REPORT_PATH), "native-fixture-staging-report.json is missing");
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const runbook = readFileSync(RUNBOOK_PATH, "utf8");
@@ -75,6 +78,17 @@ const draftReport = readJson<{
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>(DRAFT_REPORT_PATH);
+const fixtureStagingReport = readJson<{
+  passed: boolean;
+  deviceDirectory: string;
+  localFixtures: Array<{ id: string; localPath: string; devicePath: string; present: boolean; bytes: number }>;
+  assessment: {
+    fixturesReadyOnDevice: boolean;
+    result: string;
+  };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>(FIXTURE_STAGING_REPORT_PATH);
 
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
 assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
@@ -93,6 +107,7 @@ const requiredFiles = [
   "docs/test-cases/native-device-evidence/",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/completion-audit-report.json",
 ];
@@ -113,6 +128,7 @@ for (const fixture of plan.fixtures) {
 const requiredCommands = [
   "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
   "npm run test:native-device-evidence",
+  "npm run test:native-fixture-staging",
   "npm run test:native-result-draft",
   "npm run typecheck",
   "npm run test:manual-plan",
@@ -127,6 +143,8 @@ const requiredLiterals = [
   "com.anonymous.bead_count",
   "com.anonymous.bead_count/.MainActivity",
   "does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself",
+  "does not execute the manual cases",
+  "/sdcard/Download/bead-count-test-fixtures/",
   "Do not mark a case as `passed` from collector output alone",
   "the generated draft must include the base device evidence paths",
   "plus at least one case-specific evidence path and one case-specific notes file",
@@ -278,6 +296,26 @@ assert(
     /must not be treated as completion evidence/.test(draftReport.limitation),
   "native manual result draft report limitation must keep completion boundary explicit",
 );
+assert.equal(fixtureStagingReport.passed, true, "native fixture staging report must pass");
+assert.equal(
+  fixtureStagingReport.deviceDirectory,
+  "/sdcard/Download/bead-count-test-fixtures",
+  "native fixture staging device directory changed unexpectedly",
+);
+assert.equal(fixtureStagingReport.localFixtures.length, 3, "native fixture staging must list required picker fixtures");
+assert(
+  fixtureStagingReport.localFixtures.every((fixture) => fixture.present && fixture.bytes > 0),
+  "native fixture staging local fixtures must exist",
+);
+assert.equal(
+  fixtureStagingReport.manualCasesStillRequired,
+  true,
+  "native fixture staging must not replace manual native cases",
+);
+assert(
+  /does not execute native picker/.test(fixtureStagingReport.limitation),
+  "native fixture staging limitation must keep manual execution gap explicit",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -293,6 +331,12 @@ const report = {
     files: requiredFiles,
     fixturePaths: plan.fixtures.filter((fixture) => fixture.required).map((fixture) => fixture.path),
     commands: requiredCommands,
+  },
+  fixtureStaging: {
+    file: path.relative(process.cwd(), FIXTURE_STAGING_REPORT_PATH),
+    deviceDirectory: fixtureStagingReport.deviceDirectory,
+    fixturesReadyOnDevice: fixtureStagingReport.assessment.fixturesReadyOnDevice,
+    result: fixtureStagingReport.assessment.result,
   },
   draft: {
     file: path.relative(process.cwd(), DRAFT_PATH),

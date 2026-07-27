@@ -27,6 +27,7 @@ Current local blocker reports remain useful context, but they do not satisfy the
 
 - `docs/test-cases/native-unblocker-report.json`
 - `docs/test-cases/native-device-evidence-report.json`
+- `docs/test-cases/native-fixture-staging-report.json`
 - `docs/test-cases/manual-native-plan-report.json`
 - `docs/test-cases/completion-audit-report.json`
 
@@ -54,7 +55,15 @@ npm run test:native-device-evidence
 
 This collector records adb, device, package, foreground, screenshot, and logcat artifacts when a device is online. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself.
 
-5. Regenerate the pending result-entry draft:
+5. Stage the required fixture files into the Android Download directory:
+
+```bash
+npm run test:native-fixture-staging
+```
+
+When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, and `web-import-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
+
+6. Regenerate the pending result-entry draft:
 
 ```bash
 npm run test:native-result-draft

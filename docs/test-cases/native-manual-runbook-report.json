@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T22:16:19.129Z",
+  "generatedAt": "2026-07-27T22:23:19.623Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "59e341785273d75f39404db51c9d23af223461b5f1f0fad5779da48cad781a24"
+      "sha256": "e62ff7f2a91f979ee9cd7f13a288f05f976dadb623898aa20e2406d7eb17d00a"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "239956bd286bedd3d5db42f586ee0be1b43d2f50284452e5da7cc655eb4c6485"
+      "sha256": "de06d67c76656c824bbd2b12ff1d2c5eb30c403714f95823fae32f70c62472c5"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,7 +19,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "3e1dd4c5644c0bed68c4436f0a69650649d7c5e9a6f8748b7262523cc7dce2c3"
+      "sha256": "8288ccc18f163242820b2b60a0d3c1923992bf93da9bba897bb7663dc74d6ebd"
+    },
+    {
+      "file": "docs/test-cases/native-fixture-staging-report.json",
+      "sha256": "138c024d84272849f71e0b43bedad2090deb8ad6e00849e10fb036a9114327e0"
     }
   ],
   "passed": true,
@@ -96,6 +100,7 @@
       "docs/test-cases/native-device-evidence/",
       "docs/test-cases/native-unblocker-report.json",
       "docs/test-cases/native-device-evidence-report.json",
+      "docs/test-cases/native-fixture-staging-report.json",
       "docs/test-cases/manual-native-plan-report.json",
       "docs/test-cases/completion-audit-report.json"
     ],
@@ -108,12 +113,19 @@
     "commands": [
       "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
       "npm run test:native-device-evidence",
+      "npm run test:native-fixture-staging",
       "npm run test:native-result-draft",
       "npm run typecheck",
       "npm run test:manual-plan",
       "npm run test:completion-audit",
       "git diff --check"
     ]
+  },
+  "fixtureStaging": {
+    "file": "docs/test-cases/native-fixture-staging-report.json",
+    "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
+    "fixturesReadyOnDevice": false,
+    "result": "no_adb_device_online_for_native_fixture_staging"
   },
   "draft": {
     "file": "docs/test-cases/manual-native-results.device-draft.json",

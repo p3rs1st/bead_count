@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-07-27T22:23:19.066Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/stage-native-fixtures.ts",
+      "sha256": "4b8cca447af97edd969524180d5c5b457a6250d33c0c601a07f829bd730a5b6c"
+    }
+  ],
+  "passed": true,
+  "status": "blocked",
+  "adb": {
+    "adbExists": true,
+    "onlineDeviceCount": 0,
+    "selectedSerial": "",
+    "devicesTail": [
+      "List of devices attached"
+    ]
+  },
+  "localFixtures": [
+    {
+      "id": "generated-grid-pattern",
+      "localPath": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+      "deviceFileName": "generated-grid-pattern.jpg",
+      "purpose": "Native ImagePicker generated grid JPEG fixture.",
+      "present": true,
+      "bytes": 47482,
+      "sha256": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
+    },
+    {
+      "id": "pixelbeads-cute-cat-webp",
+      "localPath": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "deviceFileName": "pixelbeads-cute-cat.webp",
+      "purpose": "Native ImagePicker downloaded Pixelbeads WebP fixture.",
+      "present": true,
+      "bytes": 290564,
+      "sha256": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp"
+    },
+    {
+      "id": "web-import-backup",
+      "localPath": "docs/test-cases/ui/web-import-backup.zip",
+      "deviceFileName": "web-import-backup.zip",
+      "purpose": "Native DocumentPicker backup ZIP fixture.",
+      "present": true,
+      "bytes": 112594,
+      "sha256": "e7fdf45f077ef95f541d4f171989c16b121481291f49ecf80acb707bf12d8173",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
+    }
+  ],
+  "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
+  "pushResults": [],
+  "assessment": {
+    "fixturesReadyOnDevice": false,
+    "result": "no_adb_device_online_for_native_fixture_staging",
+    "reason": "No adb device is currently online, so native fixture files were not pushed."
+  },
+  "manualCasesStillRequired": true,
+  "limitation": "This staging helper only copies test fixtures to a connected Android target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases."
+}

@@ -104,6 +104,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-device-evidence-report.json"],
   },
   {
+    id: "native-fixture-staging",
+    command: "npm run test:native-fixture-staging",
+    purpose: "Stage native/manual test fixtures onto a connected Android target, or record the current no-device blocker.",
+    requiredArtifacts: ["docs/test-cases/native-fixture-staging-report.json"],
+  },
+  {
     id: "native-result-draft",
     command: "npm run test:native-result-draft",
     purpose: "Generate the pending real-device manual result draft from the manual/native plan.",
