@@ -1,0 +1,176 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type NegativeCase = {
+  id: string;
+  candidatePath: string;
+  expectedError: RegExp;
+  prepare?: () => void;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
+const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-negative-report.json");
+const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-apply-negative");
+
+const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
+const buildSourceSnapshots = () =>
+  [
+    "scripts/verify-native-manual-result-apply-negative.ts",
+    "scripts/apply-native-manual-results.ts",
+    "scripts/verify-manual-plan.ts",
+    "docs/test-cases/manual-native-results.json",
+    "docs/test-cases/manual-native-results.template.json",
+    "docs/test-cases/manual-native-results.device-draft.json",
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
+
+assert(existsSync(LIVE_RESULTS_PATH), "manual-native-results.json is missing");
+assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
+assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
+
+mkdirSync(TEMP_DIR, { recursive: true });
+const copiedDraftPath = path.join(TEMP_DIR, "copied-device-draft.json");
+const copiedTemplatePath = path.join(TEMP_DIR, "copied-template.json");
+const invalidJsonCandidatePath = path.join(TEMP_DIR, "invalid-candidate.json");
+const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
+
+const negativeCases: NegativeCase[] = [
+  {
+    id: "reject-live-result-target",
+    candidatePath: LIVE_RESULTS_PATH,
+    expectedError: /candidate must be separate from the live manual-native-results\.json target/,
+  },
+  {
+    id: "reject-generated-draft-path",
+    candidatePath: DRAFT_PATH,
+    expectedError: /candidate must not be the generated manual-native-results\.device-draft\.json file/,
+  },
+  {
+    id: "reject-template-path",
+    candidatePath: TEMPLATE_PATH,
+    expectedError: /candidate must not be the manual-native-results\.template\.json placeholder/,
+  },
+  {
+    id: "reject-copied-draft-placeholder",
+    candidatePath: copiedDraftPath,
+    expectedError: /candidate must not contain generated draft, template, or TODO placeholder text/,
+    prepare: () => {
+      writeFileSync(copiedDraftPath, readFileSync(DRAFT_PATH));
+    },
+  },
+  {
+    id: "reject-copied-template-placeholder",
+    candidatePath: copiedTemplatePath,
+    expectedError: /candidate must not contain generated draft, template, or TODO placeholder text/,
+    prepare: () => {
+      writeFileSync(copiedTemplatePath, readFileSync(TEMPLATE_PATH));
+    },
+  },
+  {
+    id: "reject-invalid-json-candidate",
+    candidatePath: invalidJsonCandidatePath,
+    expectedError: /candidate must be valid JSON/,
+    prepare: () => {
+      writeFileSync(invalidJsonCandidatePath, "{not-json");
+    },
+  },
+  {
+    id: "reject-missing-candidate",
+    candidatePath: missingCandidatePath,
+    expectedError: /manual native result candidate is missing/,
+  },
+];
+
+const liveResultShaBefore = sha256Path(LIVE_RESULTS_PATH);
+let caseResults: Array<{
+  id: string;
+  candidate: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  expectedError: string;
+  stdoutTail: string[];
+  stderrTail: string[];
+  passed: true;
+}> = [];
+
+try {
+  caseResults = negativeCases.map((negativeCase) => {
+    negativeCase.prepare?.();
+    const result = spawnSync("npm", ["run", "test:native-result-apply"], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        MANUAL_NATIVE_RESULTS_PATH: negativeCase.candidatePath,
+      },
+      timeout: 120000,
+    });
+    const output = `${result.stdout}\n${result.stderr}`;
+    const failedAsExpected = result.status !== 0 && negativeCase.expectedError.test(output);
+    assert(
+      failedAsExpected,
+      `${negativeCase.id} did not fail with expected apply verifier error. exit=${result.status} stdout=${result.stdout} stderr=${result.stderr}`,
+    );
+    assert.equal(
+      sha256Path(LIVE_RESULTS_PATH),
+      liveResultShaBefore,
+      `${negativeCase.id} must not modify manual-native-results.json`,
+    );
+
+    return {
+      id: negativeCase.id,
+      candidate: repoRelative(negativeCase.candidatePath),
+      exitCode: result.status,
+      signal: result.signal,
+      expectedError: negativeCase.expectedError.source,
+      stdoutTail: commandTail(result.stdout),
+      stderrTail: commandTail(result.stderr),
+      passed: true,
+    };
+  });
+} finally {
+  rmSync(TEMP_DIR, { recursive: true, force: true });
+}
+
+const applyReportReset = spawnSync("npm", ["run", "test:native-result-apply"], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 120000,
+});
+assert.equal(applyReportReset.status, 0, `failed to reset native result apply report: ${applyReportReset.stderr}`);
+const applyReport = JSON.parse(readFileSync(APPLY_REPORT_PATH, "utf8")) as {
+  passed: boolean;
+  status: string;
+  applied: boolean;
+};
+assert.equal(applyReport.passed, true, "reset native manual result apply report must pass");
+assert.equal(applyReport.status, "not_requested", "reset native manual result apply report must be no-op");
+assert.equal(applyReport.applied, false, "reset native manual result apply report must not apply");
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  sourceResults: repoRelative(LIVE_RESULTS_PATH),
+  liveResultSha256: liveResultShaBefore,
+  caseCount: caseResults.length,
+  cases: caseResults,
+  finalApplyReport: repoRelative(APPLY_REPORT_PATH),
+  limitation:
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates without modifying manual-native-results.json.",
+};
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual result apply negative verification passed: ${caseResults.length} invalid candidates rejected.`);

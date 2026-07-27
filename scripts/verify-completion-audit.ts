@@ -144,6 +144,7 @@ const expectedNativeManualRunbookSourceSnapshotFiles = [
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
+  "docs/test-cases/native-manual-result-apply-negative-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
@@ -156,6 +157,14 @@ const expectedNativeManualApplySourceSnapshotFiles = [
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-manual-plan.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.template.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
+] as const;
+const expectedNativeManualApplyNegativeSourceSnapshotFiles = [
+  "scripts/verify-native-manual-result-apply-negative.ts",
+  "scripts/apply-native-manual-results.ts",
+  "scripts/verify-manual-plan.ts",
+  "docs/test-cases/manual-native-results.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
@@ -403,6 +412,7 @@ const requiredFiles = [
   "scripts/verify-native-manual-runbook.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/apply-native-manual-results.ts",
+  "scripts/verify-native-manual-result-apply-negative.ts",
   "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-manual-plan.ts",
@@ -429,6 +439,7 @@ const requiredFiles = [
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
+  "docs/test-cases/native-manual-result-apply-negative-report.json",
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/manual-native-plan.json",
@@ -1116,6 +1127,8 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
   };
   apply: {
     file: string;
+    negativeReport: string;
+    negativeCaseCount: number;
     status: "not_requested" | "rejected" | "applied";
     applied: boolean;
     target: string;
@@ -1131,6 +1144,14 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
   target: string;
   validationCommand: string;
   applyCommand: string;
+  limitation: string;
+};
+const nativeManualResultApplyNegativeReport = JSON.parse(readText("docs/test-cases/native-manual-result-apply-negative-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  caseCount: number;
+  cases: Array<{ id: string; passed: boolean }>;
+  finalApplyReport: string;
   limitation: string;
 };
 const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-fixture-staging-report.json")) as {
@@ -1410,6 +1431,9 @@ assert.equal(
 const localManualNegativeStep = localAuditReport.steps.find((step) => step.id === "manual-plan-negative");
 assert(localManualNegativeStep, "local audit must include manual negative verification");
 assert.equal(localManualNegativeStep.passed, true, "local audit manual negative verification must pass");
+const localNativeResultApplyNegativeStep = localAuditReport.steps.find((step) => step.id === "native-result-apply-negative");
+assert(localNativeResultApplyNegativeStep, "local audit must include native result apply negative verification");
+assert.equal(localNativeResultApplyNegativeStep.passed, true, "local audit native result apply negative verification must pass");
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
     localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
@@ -2749,6 +2773,7 @@ assert(
     nativeManualRunbookReport.verifiedReferences.commands.includes(
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
     ) &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-result-apply-negative") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:completion-audit") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("git diff --check"),
   "native manual runbook must include required final verification commands",
@@ -2756,6 +2781,7 @@ assert(
 assert(
   nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/manual-native-results.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-manual-result-apply-report.json") &&
+    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-manual-result-apply-negative-report.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-device-evidence/") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-fixture-staging-report.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-app-launch-prep-report.json") &&
@@ -2797,6 +2823,12 @@ assert.equal(
   "docs/test-cases/native-manual-result-apply-report.json",
   "native manual runbook must expose result apply report",
 );
+assert.equal(
+  nativeManualRunbookReport.apply.negativeReport,
+  "docs/test-cases/native-manual-result-apply-negative-report.json",
+  "native manual runbook must expose result apply negative report",
+);
+assert(nativeManualRunbookReport.apply.negativeCaseCount >= 7, "native manual runbook must expose result apply negative case coverage");
 assert.equal(nativeManualRunbookReport.apply.status, nativeManualResultApplyReport.status, "native manual runbook apply status mismatch");
 assert.equal(
   nativeManualRunbookReport.apply.applied,
@@ -2895,6 +2927,29 @@ assert(
     /does not execute native picker/.test(nativeManualResultApplyReport.limitation) &&
     /rejects the generated template and device draft/.test(nativeManualResultApplyReport.limitation),
   "native manual result apply limitation must keep result writes and native execution boundaries explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native manual result apply negative report",
+  nativeManualResultApplyNegativeReport.sourceSnapshots,
+  expectedNativeManualApplyNegativeSourceSnapshotFiles,
+);
+assert.equal(nativeManualResultApplyNegativeReport.passed, true, "native manual result apply negative report must pass");
+assert(nativeManualResultApplyNegativeReport.caseCount >= 7, "native manual result apply negative report must cover invalid candidates");
+assert.deepEqual(
+  nativeManualResultApplyNegativeReport.cases.filter((caseResult) => !caseResult.passed),
+  [],
+  "native manual result apply negative cases must all pass",
+);
+assert.equal(
+  nativeManualResultApplyNegativeReport.finalApplyReport,
+  "docs/test-cases/native-manual-result-apply-report.json",
+  "native manual result apply negative report must reset apply report",
+);
+assert(
+  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates/.test(
+    nativeManualResultApplyNegativeReport.limitation,
+  ) && /without modifying manual-native-results\.json/.test(nativeManualResultApplyNegativeReport.limitation),
+  "native manual result apply negative limitation must keep invalid-candidate boundary explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
 assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.androidDirPresent, true, "native direct build must record generated android project");
@@ -3657,6 +3712,7 @@ const report = {
       nativeManualRunbook: nativeManualRunbookReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultApply: nativeManualResultApplyReport.sourceSnapshots,
+      nativeManualResultApplyNegative: nativeManualResultApplyNegativeReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
@@ -3727,6 +3783,12 @@ const report = {
       target: nativeManualResultApplyReport.target,
     },
     nativeManualResultApplyLimitation: nativeManualResultApplyReport.limitation,
+    nativeManualResultApplyNegativeStatus: {
+      passed: nativeManualResultApplyNegativeReport.passed,
+      caseCount: nativeManualResultApplyNegativeReport.caseCount,
+      finalApplyReport: nativeManualResultApplyNegativeReport.finalApplyReport,
+    },
+    nativeManualResultApplyNegativeLimitation: nativeManualResultApplyNegativeReport.limitation,
     nativeDirectBuildAttemptResult: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,
     nativeDirectBuildAttemptLimitation: nativeDirectBuildAttemptReport.limitation,
     androidEmulatorProbeResult: androidEmulatorProbeReport.bootProbe.result,

@@ -19,6 +19,7 @@ Generated draft for result entry:
 - `docs/test-cases/manual-native-results.device-draft.json`
 - `docs/test-cases/native-manual-result-draft-report.json`
 - `docs/test-cases/native-manual-result-apply-report.json`
+- `docs/test-cases/native-manual-result-apply-negative-report.json`
 
 Evidence directory for device/runtime artifacts:
 
@@ -204,6 +205,8 @@ MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.jso
 
 The apply helper first runs `MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan` with its apply-only completion gate, rejects `manual-native-results.template.json`, `manual-native-results.device-draft.json`, and the live `manual-native-results.json` as direct sources, and only then replaces `docs/test-cases/manual-native-results.json`. Without `MANUAL_NATIVE_RESULTS_PATH`, it writes a no-op report and does not update the live result file.
 
+Run `npm run test:native-result-apply-negative` before relying on this write path. It rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates, then resets the no-op apply report without modifying `manual-native-results.json`.
+
 For every executed case:
 
 - Set `status` to `passed`, `failed`, or `blocked`.
@@ -232,6 +235,7 @@ npm run test:native-app-launch-prep
 npm run test:native-device-evidence
 npm run test:native-result-draft
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
+npm run test:native-result-apply-negative
 npm run test:native-case-evidence
 npm run test:native-manual-runbook
 npm run test:manual-plan

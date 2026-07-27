@@ -144,6 +144,15 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-manual-result-apply-report.json"],
   },
   {
+    id: "native-result-apply-negative",
+    command: "npm run test:native-result-apply-negative",
+    purpose: "Confirm invalid manual/native result apply candidates are rejected without changing the live result file.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-result-apply-negative-report.json",
+      "docs/test-cases/native-manual-result-apply-report.json",
+    ],
+  },
+  {
     id: "native-manual-runbook",
     command: "npm run test:native-manual-runbook",
     purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",

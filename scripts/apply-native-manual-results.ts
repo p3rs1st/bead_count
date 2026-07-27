@@ -75,6 +75,26 @@ const disallowedSources = new Map([
   [path.resolve(TEMPLATE_PATH), "candidate must not be the manual-native-results.template.json placeholder"],
   [path.resolve(DRAFT_PATH), "candidate must not be the generated manual-native-results.device-draft.json file"],
 ]);
+const hasPlaceholderText = (value: unknown): boolean => {
+  if (typeof value === "string") {
+    return /\bTODO\b|待填写|after real-device execution|Draft only|No native\/manual case has been executed yet/i.test(value);
+  }
+  if (Array.isArray(value)) {
+    return value.some(hasPlaceholderText);
+  }
+  if (value && typeof value === "object") {
+    return Object.values(value).some(hasPlaceholderText);
+  }
+  return false;
+};
+const rejectCandidate = (candidate: string, rejectionReason: string): never => {
+  writeReport("rejected", {
+    passed: false,
+    candidate,
+    rejectionReason,
+  });
+  throw new Error(rejectionReason);
+};
 
 if (!CANDIDATE_PATH) {
   writeReport("not_requested", { passed: true });
@@ -88,16 +108,32 @@ const candidatePath = path.resolve(process.cwd(), CANDIDATE_PATH);
 const candidate = repoRelative(candidatePath);
 const disallowedReason = disallowedSources.get(candidatePath);
 if (disallowedReason) {
-  writeReport("rejected", {
-    passed: false,
-    candidate,
-    rejectionReason: disallowedReason,
-  });
-  throw new Error(disallowedReason);
+  rejectCandidate(candidate, disallowedReason);
 }
 
-assert(existsSync(candidatePath), `manual native result candidate is missing: ${candidatePath}`);
-assert(statSync(candidatePath).isFile(), `manual native result candidate must be a file: ${candidatePath}`);
+if (!existsSync(candidatePath)) {
+  rejectCandidate(candidate, `manual native result candidate is missing: ${candidatePath}`);
+}
+if (!statSync(candidatePath).isFile()) {
+  rejectCandidate(candidate, `manual native result candidate must be a file: ${candidatePath}`);
+}
+let candidateResults: unknown;
+try {
+  candidateResults = JSON.parse(readFileSync(candidatePath, "utf8"));
+} catch {
+  rejectCandidate(candidate, "candidate must be valid JSON");
+}
+if (hasPlaceholderText(candidateResults)) {
+  rejectCandidate(candidate, "candidate must not contain generated draft, template, or TODO placeholder text");
+}
+const candidateRecord = candidateResults && typeof candidateResults === "object" ? candidateResults as { results?: Array<{ status?: string }> } : {};
+if (
+  Array.isArray(candidateRecord.results) &&
+  candidateRecord.results.length > 0 &&
+  candidateRecord.results.every((result) => result.status === "pending")
+) {
+  rejectCandidate(candidate, "candidate must contain at least one executed manual/native result");
+}
 
 const validation = spawnSync("npm", ["run", "test:manual-plan"], {
   cwd: process.cwd(),
@@ -122,7 +158,6 @@ if (validation.status !== 0) {
   throw new Error(`manual native result candidate failed verification: ${candidate}`);
 }
 
-const candidateResults = JSON.parse(readFileSync(candidatePath, "utf8"));
 const tempPath = `${RESULTS_PATH}.tmp-${process.pid}`;
 writeFileSync(tempPath, `${JSON.stringify(candidateResults, null, 2)}\n`);
 renameSync(tempPath, RESULTS_PATH);
