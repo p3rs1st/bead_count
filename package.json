@@ -48,6 +48,7 @@
     "test:android-emulator-probe": "tsx scripts/verify-android-emulator-probe.ts",
     "test:web-visual-review": "tsx scripts/verify-web-visual-review.ts",
     "test:manual-plan": "tsx scripts/verify-manual-plan.ts",
+    "test:manual-plan-negative": "tsx scripts/verify-manual-plan-negative.ts",
     "test:completion-audit": "tsx scripts/verify-completion-audit.ts",
     "test:visual-review": "tsx scripts/verify-visual-review.ts",
     "test:web": "APP_URL=${APP_URL:-http://localhost:8082} playwright test"

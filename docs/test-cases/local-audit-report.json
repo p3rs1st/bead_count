@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T20:23:36.228Z",
+  "generatedAt": "2026-07-27T20:29:14.706Z",
   "passed": true,
   "steps": [
     {
       "id": "typecheck",
       "command": "npm run typecheck",
       "purpose": "Verify TypeScript app, script, and test sources compile.",
-      "startedAt": "2026-07-27T20:23:07.414Z",
-      "finishedAt": "2026-07-27T20:23:09.515Z",
+      "startedAt": "2026-07-27T20:28:43.965Z",
+      "finishedAt": "2026-07-27T20:28:46.116Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -23,8 +23,8 @@
       "id": "core",
       "command": "npm run test:core",
       "purpose": "Regenerate and verify inventory, workbook, backup, and recognition core fixtures.",
-      "startedAt": "2026-07-27T20:23:09.515Z",
-      "finishedAt": "2026-07-27T20:23:10.444Z",
+      "startedAt": "2026-07-27T20:28:46.116Z",
+      "finishedAt": "2026-07-27T20:28:47.032Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -46,8 +46,8 @@
       "id": "ui-artifacts",
       "command": "npm run test:ui-artifacts",
       "purpose": "Verify saved Web UI screenshots, reports, and generated Web import fixtures.",
-      "startedAt": "2026-07-27T20:23:10.444Z",
-      "finishedAt": "2026-07-27T20:23:10.722Z",
+      "startedAt": "2026-07-27T20:28:47.032Z",
+      "finishedAt": "2026-07-27T20:28:47.310Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -67,8 +67,8 @@
       "id": "visual-review",
       "command": "npm run test:visual-review",
       "purpose": "Verify saved screenshots are nonblank and visually substantive.",
-      "startedAt": "2026-07-27T20:23:10.722Z",
-      "finishedAt": "2026-07-27T20:23:11.714Z",
+      "startedAt": "2026-07-27T20:28:47.310Z",
+      "finishedAt": "2026-07-27T20:28:48.265Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -88,8 +88,8 @@
       "id": "web-visual-review",
       "command": "npm run test:web-visual-review",
       "purpose": "Verify the saved Web screenshot matrix has an explicit visual review result.",
-      "startedAt": "2026-07-27T20:23:11.714Z",
-      "finishedAt": "2026-07-27T20:23:11.991Z",
+      "startedAt": "2026-07-27T20:28:48.265Z",
+      "finishedAt": "2026-07-27T20:28:48.543Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -110,8 +110,8 @@
       "id": "native-contracts",
       "command": "npm run test:native-contracts",
       "purpose": "Verify native picker, share-sheet, zoom, and Web/native branch contracts statically.",
-      "startedAt": "2026-07-27T20:23:11.991Z",
-      "finishedAt": "2026-07-27T20:23:12.266Z",
+      "startedAt": "2026-07-27T20:28:48.543Z",
+      "finishedAt": "2026-07-27T20:28:48.818Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -131,8 +131,8 @@
       "id": "native-file-helpers",
       "command": "npm run test:native-file-helpers",
       "purpose": "Verify native-style file URI parsing helpers with local Excel and backup fixtures.",
-      "startedAt": "2026-07-27T20:23:12.267Z",
-      "finishedAt": "2026-07-27T20:23:12.715Z",
+      "startedAt": "2026-07-27T20:28:48.819Z",
+      "finishedAt": "2026-07-27T20:28:49.271Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -152,8 +152,8 @@
       "id": "native-bundles",
       "command": "npm run test:native-bundles",
       "purpose": "Verify Android and iOS Expo native-platform bundle generation.",
-      "startedAt": "2026-07-27T20:23:12.715Z",
-      "finishedAt": "2026-07-27T20:23:25.891Z",
+      "startedAt": "2026-07-27T20:28:49.272Z",
+      "finishedAt": "2026-07-27T20:29:02.843Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -173,8 +173,8 @@
       "id": "native-launch-attempt",
       "command": "npm run test:native-launch-attempt",
       "purpose": "Record the bounded Android emulator app launch attempt and its blocker result.",
-      "startedAt": "2026-07-27T20:23:25.891Z",
-      "finishedAt": "2026-07-27T20:23:28.391Z",
+      "startedAt": "2026-07-27T20:29:02.843Z",
+      "finishedAt": "2026-07-27T20:29:05.324Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -194,8 +194,8 @@
       "id": "native-unblocker",
       "command": "npm run test:native-unblocker",
       "purpose": "Record whether this machine has a currently viable native unblocker target.",
-      "startedAt": "2026-07-27T20:23:28.391Z",
-      "finishedAt": "2026-07-27T20:23:29.609Z",
+      "startedAt": "2026-07-27T20:29:05.324Z",
+      "finishedAt": "2026-07-27T20:29:06.511Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -215,8 +215,8 @@
       "id": "native-device-evidence",
       "command": "npm run test:native-device-evidence",
       "purpose": "Collect native device evidence when a target is already connected, or record the current no-device blocker.",
-      "startedAt": "2026-07-27T20:23:29.609Z",
-      "finishedAt": "2026-07-27T20:23:29.894Z",
+      "startedAt": "2026-07-27T20:29:06.511Z",
+      "finishedAt": "2026-07-27T20:29:06.796Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -236,8 +236,8 @@
       "id": "native-result-draft",
       "command": "npm run test:native-result-draft",
       "purpose": "Generate the pending real-device manual result draft from the manual/native plan.",
-      "startedAt": "2026-07-27T20:23:29.894Z",
-      "finishedAt": "2026-07-27T20:23:30.169Z",
+      "startedAt": "2026-07-27T20:29:06.796Z",
+      "finishedAt": "2026-07-27T20:29:07.071Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -258,8 +258,8 @@
       "id": "native-manual-runbook",
       "command": "npm run test:native-manual-runbook",
       "purpose": "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",
-      "startedAt": "2026-07-27T20:23:30.169Z",
-      "finishedAt": "2026-07-27T20:23:30.445Z",
+      "startedAt": "2026-07-27T20:29:07.071Z",
+      "finishedAt": "2026-07-27T20:29:07.346Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -279,8 +279,8 @@
       "id": "native-direct-build-attempt",
       "command": "npm run test:native-direct-build-attempt",
       "purpose": "Record direct Android prebuild and APK build feasibility.",
-      "startedAt": "2026-07-27T20:23:30.445Z",
-      "finishedAt": "2026-07-27T20:23:35.304Z",
+      "startedAt": "2026-07-27T20:29:07.346Z",
+      "finishedAt": "2026-07-27T20:29:12.103Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -300,8 +300,8 @@
       "id": "android-emulator-probe",
       "command": "npm run test:android-emulator-probe",
       "purpose": "Reuse the recorded Android SDK, AVD, emulator acceleration, and boot probe status without repeating the known no-KVM emulator launch.",
-      "startedAt": "2026-07-27T20:23:35.304Z",
-      "finishedAt": "2026-07-27T20:23:35.304Z",
+      "startedAt": "2026-07-27T20:29:12.103Z",
+      "finishedAt": "2026-07-27T20:29:12.103Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -319,8 +319,8 @@
       "id": "native-readiness",
       "command": "npm run test:native-readiness",
       "purpose": "Record whether this machine can launch native simulator or real-device validation.",
-      "startedAt": "2026-07-27T20:23:35.304Z",
-      "finishedAt": "2026-07-27T20:23:35.948Z",
+      "startedAt": "2026-07-27T20:29:12.103Z",
+      "finishedAt": "2026-07-27T20:29:12.754Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -340,8 +340,8 @@
       "id": "manual-plan",
       "command": "npm run test:manual-plan",
       "purpose": "Validate manual/native plan and current blocked or passed result evidence.",
-      "startedAt": "2026-07-27T20:23:35.948Z",
-      "finishedAt": "2026-07-27T20:23:36.227Z",
+      "startedAt": "2026-07-27T20:29:12.754Z",
+      "finishedAt": "2026-07-27T20:29:13.034Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -354,6 +354,27 @@
       "requiredArtifacts": [
         "docs/test-cases/manual-native-plan-report.json",
         "docs/test-cases/manual-native-results.json"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
+      "id": "manual-plan-negative",
+      "command": "npm run test:manual-plan-negative",
+      "purpose": "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
+      "startedAt": "2026-07-27T20:29:13.034Z",
+      "finishedAt": "2026-07-27T20:29:14.706Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan-negative",
+        "> tsx scripts/verify-manual-plan-negative.ts",
+        "",
+        "Manual/native negative verification passed: 5 invalid result shapes rejected."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/manual-native-plan-negative-report.json"
       ],
       "missingArtifacts": [],
       "passed": true

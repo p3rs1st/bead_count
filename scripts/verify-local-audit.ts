@@ -134,6 +134,12 @@ const steps: Step[] = [
       "docs/test-cases/manual-native-results.json",
     ],
   },
+  {
+    id: "manual-plan-negative",
+    command: "npm run test:manual-plan-negative",
+    purpose: "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
+    requiredArtifacts: ["docs/test-cases/manual-native-plan-negative-report.json"],
+  },
 ];
 
 const runStep = (step: Step) => {

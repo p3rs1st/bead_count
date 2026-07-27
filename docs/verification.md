@@ -43,6 +43,7 @@ npm run test:native-device-evidence
 npm run test:native-result-draft
 npm run test:native-manual-runbook
 npm run test:manual-plan
+npm run test:manual-plan-negative
 npm run test:completion-audit
 npm run test:local-audit
 ```
@@ -343,13 +344,14 @@ Generated cases in `scripts/verify-core.ts`:
    - Provides a device execution runbook in `docs/test-cases/native-manual-runbook.md` with adb preflight, evidence naming, case-by-case capture expectations, result-filling rules, and final verification commands.
    - Generates a pending device-result draft with `npm run test:native-result-draft`, which saves `docs/test-cases/manual-native-results.device-draft.json` and `docs/test-cases/native-manual-result-draft-report.json`.
    - Verifies that runbook with `npm run test:native-manual-runbook`, which saves `docs/test-cases/native-manual-runbook-report.json`.
+   - Verifies the manual result guardrails with `npm run test:manual-plan-negative`, which mutates temporary invalid result files and saves `docs/test-cases/manual-native-plan-negative-report.json`.
    - Uses `docs/test-cases/manual-native-results.template.json` as the result shape for future device evidence.
    - Records the current workstation attempt in `docs/test-cases/manual-native-results.json`, with native cases blocked by the Expo Go emulator crash, debug APK app ANR, release APK system UI ANR, optimized APK emulator instability before install, headless direct-start jank/system ANR, UI smoke adb-shell hang, persisted-package FallbackHome probe, recommended-port boot-incomplete probe, and no real-device evidence.
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
 26. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native result draft generation, native manual runbook, native direct build attempt, native readiness, and manual plan verifiers.
+   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native result draft generation, native manual runbook, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
    - Reuses the existing `docs/test-cases/android-emulator-probe-report.json` instead of repeating the known no-KVM headless emulator launch.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.

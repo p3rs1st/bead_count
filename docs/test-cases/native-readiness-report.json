@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T20:23:35.934Z",
+  "generatedAt": "2026-07-27T20:29:12.740Z",
   "automatedNativeReady": false,
   "manualExpoStartReady": true,
   "readiness": {
@@ -407,6 +407,11 @@
       "name": "test:manual-plan",
       "present": true,
       "command": "tsx scripts/verify-manual-plan.ts"
+    },
+    {
+      "name": "test:manual-plan-negative",
+      "present": true,
+      "command": "tsx scripts/verify-manual-plan-negative.ts"
     }
   ],
   "fixtureStatus": [

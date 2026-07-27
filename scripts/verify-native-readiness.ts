@@ -230,6 +230,7 @@ const requiredScripts = [
   "test:native-direct-build-attempt",
   "test:android-emulator-probe",
   "test:manual-plan",
+  "test:manual-plan-negative",
 ];
 const requiredManualCategories = [
   "native-pattern-import",

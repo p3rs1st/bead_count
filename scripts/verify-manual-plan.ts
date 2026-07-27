@@ -51,6 +51,7 @@ const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
+const RESULTS_OVERRIDE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
@@ -132,8 +133,13 @@ assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
-const resultSource = existsSync(RESULTS_PATH) ? RESULTS_PATH : TEMPLATE_PATH;
-const resultKind = existsSync(RESULTS_PATH) ? "actual-results" : "template";
+const resultSource = RESULTS_OVERRIDE_PATH
+  ? path.resolve(process.cwd(), RESULTS_OVERRIDE_PATH)
+  : existsSync(RESULTS_PATH)
+    ? RESULTS_PATH
+    : TEMPLATE_PATH;
+const resultKind = RESULTS_OVERRIDE_PATH ? "override-results" : existsSync(RESULTS_PATH) ? "actual-results" : "template";
+assert(existsSync(resultSource), `manual results source is missing: ${resultSource}`);
 const results = readJson<ManualResults>(resultSource);
 
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");

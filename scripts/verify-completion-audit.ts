@@ -39,6 +39,7 @@ const requiredFiles = [
   "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-manual-plan.ts",
+  "scripts/verify-manual-plan-negative.ts",
   "docs/verification.md",
   "docs/test-cases/core-report.json",
   "docs/test-cases/local-audit-report.json",
@@ -62,6 +63,7 @@ const requiredFiles = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-plan-report.json",
+  "docs/test-cases/manual-native-plan-negative-report.json",
   "docs/test-cases/ui/desktop-real-pattern-import-report.json",
   "docs/test-cases/ui/mobile-real-pattern-import-report.json",
   "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
@@ -729,6 +731,12 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
   blockers: Array<{ caseId: string; status: string; observations: string }>;
   limitation: string;
 };
+const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-native-plan-negative-report.json")) as {
+  passed: boolean;
+  caseCount: number;
+  cases: Array<{ id: string; passed: boolean; expectedError: string }>;
+  limitation: string;
+};
 
 assert.equal(localAuditReport.passed, true, "local audit report must pass");
 assert(localAuditReport.steps.length >= 11, "local audit must include all locally executable prerequisite steps");
@@ -751,6 +759,9 @@ assert.equal(
   true,
   "local audit must reuse the existing Android emulator probe report instead of repeating the known no-KVM launch",
 );
+const localManualNegativeStep = localAuditReport.steps.find((step) => step.id === "manual-plan-negative");
+assert(localManualNegativeStep, "local audit must include manual negative verification");
+assert.equal(localManualNegativeStep.passed, true, "local audit manual negative verification must pass");
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
     localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
@@ -1880,6 +1891,23 @@ assert.equal(
 for (const [caseId, evidenceCount] of Object.entries(manualPlanReport.results.evidenceCounts)) {
   assert(evidenceCount >= 3, `${caseId} must retain saved evidence paths`);
 }
+assert.equal(manualPlanNegativeReport.passed, true, "manual negative verification report must pass");
+assert(manualPlanNegativeReport.caseCount >= 5, "manual negative verification must cover multiple invalid result shapes");
+assert.deepEqual(
+  manualPlanNegativeReport.cases.filter((negativeCase) => !negativeCase.passed),
+  [],
+  "manual negative verification has failed cases",
+);
+assert(
+  manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "summary-status-mismatch") &&
+    manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "passed-still-blocked") &&
+    manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "duplicate-evidence"),
+  "manual negative verification must cover summary mismatch, bad passed blockers, and duplicate evidence",
+);
+assert(
+  /rejects inconsistent or placeholder native\/manual results/.test(manualPlanNegativeReport.limitation),
+  "manual negative verification limitation must describe rejected result shapes",
+);
 if (manualPlanReport.manualCompletionAchieved) {
   assert.equal(manualPlanReport.blockers.length, 0, "passed manual/native plan cannot have blockers");
   assert.equal(
