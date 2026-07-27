@@ -240,6 +240,7 @@ const requiredScripts = [
   "test:native-unblocker",
   "test:native-device-evidence",
   "test:native-fixture-staging",
+  "test:native-case-evidence",
   "test:native-result-draft",
   "test:native-manual-runbook",
   "test:native-direct-build-attempt",

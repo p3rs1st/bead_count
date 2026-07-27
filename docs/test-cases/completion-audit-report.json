@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T22:24:05.525Z",
+  "generatedAt": "2026-07-27T22:32:44.933Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -279,6 +279,7 @@
         "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, persisted package am-start failure evidence, recommended-port boot-incomplete evidence, and quick screenshot non-usable-UI evidence",
         "docs/test-cases/native-unblocker-report.json stores the current no-device/no-KVM native unblocker assessment",
         "docs/test-cases/native-device-evidence-report.json stores the current connected-device evidence collection result",
+        "docs/test-cases/native-case-evidence-capture-report.json stores per-case native screenshot/focus/logcat capture readiness and command examples",
         "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
         "docs/verification.md lists commands, generated cases, manual plan, and environment notes"
       ],
@@ -286,6 +287,7 @@
         "docs/test-cases/local-audit-report.json",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/native-manual-runbook.md",
+        "docs/test-cases/native-case-evidence-capture-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
         "docs/verification.md"
       ],
@@ -501,17 +503,17 @@
     ]
   },
   "verifiedArtifacts": {
-    "localAuditSteps": 19,
+    "localAuditSteps": 20,
     "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
     "sourceSnapshots": {
       "localAudit": [
         {
           "file": "scripts/verify-local-audit.ts",
-          "sha256": "4a9dca8123644c6569bcd21edd3dbc8c5b8ac3a74d4e7ee312c4278ebd3a27cf"
+          "sha256": "0d8b49d746fcf39a58aea72add6e9529cea8c1091f58b2b557cfe4c89c74a020"
         },
         {
           "file": "package.json",
-          "sha256": "4f1eeffc7a5d40539189916e095ed39a10a4332bdcf423b41eede42a9b4ed7fa"
+          "sha256": "74567cf3012b68af608484b274aef223f7e632a0f2e7ec1108edbcd821ee609c"
         }
       ],
       "core": [
@@ -597,11 +599,11 @@
       "nativeManualRunbook": [
         {
           "file": "scripts/verify-native-manual-runbook.ts",
-          "sha256": "e62ff7f2a91f979ee9cd7f13a288f05f976dadb623898aa20e2406d7eb17d00a"
+          "sha256": "7628e420e42d01daff2cc67a10136a47f886b9c4c88fe80f17adaa409695a848"
         },
         {
           "file": "docs/test-cases/native-manual-runbook.md",
-          "sha256": "de06d67c76656c824bbd2b12ff1d2c5eb30c403714f95823fae32f70c62472c5"
+          "sha256": "08aafe2f5d0770a1b964972704609731f13daa5df86d001fda5ea88945bf486c"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -613,11 +615,15 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "8288ccc18f163242820b2b60a0d3c1923992bf93da9bba897bb7663dc74d6ebd"
+          "sha256": "1702a58cdbba369223cf77eaf50d3342f97d32df76b93256e3b81600036e8bca"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "138c024d84272849f71e0b43bedad2090deb8ad6e00849e10fb036a9114327e0"
+          "sha256": "44d2d62b8a046bc137709e8ad3158882636ebb9d684369778ba4e98c69140929"
+        },
+        {
+          "file": "docs/test-cases/native-case-evidence-capture-report.json",
+          "sha256": "2f20aee939fcbe9e56b995490fc42b80fafec35cddd873f1e3c232fc07eceefc"
         }
       ],
       "nativeManualResultDraft": [
@@ -637,7 +643,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "e75ad9dd2ca8f6020da3ee1e19802d54ca842a59c7c2b433e98640e13b70eb19"
+          "sha256": "be21b85eb034f2c0f30107f7c8f93bd847c6a9e4db284aec3c6c1aef9d871eab"
         }
       ],
       "nativeDeviceEvidence": [
@@ -652,14 +658,24 @@
           "sha256": "4b8cca447af97edd969524180d5c5b457a6250d33c0c601a07f829bd730a5b6c"
         }
       ],
+      "nativeCaseEvidenceCapture": [
+        {
+          "file": "scripts/capture-native-case-evidence.ts",
+          "sha256": "274f2dccd8ca19727f3437bb054a9c6ce6e5d8e4d014da218e3f7d6cf67684b5"
+        },
+        {
+          "file": "docs/test-cases/manual-native-plan.json",
+          "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
+        }
+      ],
       "nativeReadiness": [
         {
           "file": "scripts/verify-native-readiness.ts",
-          "sha256": "7fe4fafb0f7ab4a49d2d49ae7fff5b5fdc6be6a17d3c360bb29ff7a35f8deb1a"
+          "sha256": "145b189321c322cf3ea4f31d894594df3c257bc16006354355d340782ce5d326"
         },
         {
           "file": "package.json",
-          "sha256": "4f1eeffc7a5d40539189916e095ed39a10a4332bdcf423b41eede42a9b4ed7fa"
+          "sha256": "74567cf3012b68af608484b274aef223f7e632a0f2e7ec1108edbcd821ee609c"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -910,6 +926,8 @@
     "nativeDeviceEvidenceLimitation": "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself.",
     "nativeFixtureStagingResult": "no_adb_device_online_for_native_fixture_staging",
     "nativeFixtureStagingLimitation": "This staging helper only copies test fixtures to a connected Android target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases.",
+    "nativeCaseEvidenceCaptureResult": "no_case_selected_for_native_case_capture",
+    "nativeCaseEvidenceCaptureLimitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
     "nativeManualResultDraftStatus": {
       "overallStatus": "pending",
       "passed": 0,

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T22:23:42.899Z",
+  "generatedAt": "2026-07-27T22:31:45.526Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
-      "sha256": "7fe4fafb0f7ab4a49d2d49ae7fff5b5fdc6be6a17d3c360bb29ff7a35f8deb1a"
+      "sha256": "145b189321c322cf3ea4f31d894594df3c257bc16006354355d340782ce5d326"
     },
     {
       "file": "package.json",
-      "sha256": "4f1eeffc7a5d40539189916e095ed39a10a4332bdcf423b41eede42a9b4ed7fa"
+      "sha256": "74567cf3012b68af608484b274aef223f7e632a0f2e7ec1108edbcd821ee609c"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -405,6 +405,11 @@
       "name": "test:native-fixture-staging",
       "present": true,
       "command": "tsx scripts/stage-native-fixtures.ts"
+    },
+    {
+      "name": "test:native-case-evidence",
+      "present": true,
+      "command": "tsx scripts/capture-native-case-evidence.ts"
     },
     {
       "name": "test:native-result-draft",

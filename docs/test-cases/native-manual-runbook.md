@@ -28,6 +28,7 @@ Current local blocker reports remain useful context, but they do not satisfy the
 - `docs/test-cases/native-unblocker-report.json`
 - `docs/test-cases/native-device-evidence-report.json`
 - `docs/test-cases/native-fixture-staging-report.json`
+- `docs/test-cases/native-case-evidence-capture-report.json`
 - `docs/test-cases/manual-native-plan-report.json`
 - `docs/test-cases/completion-audit-report.json`
 
@@ -70,6 +71,14 @@ npm run test:native-result-draft
 ```
 
 The draft pre-fills case ids, suggested evidence paths, and TODO fields in `manual-native-results.device-draft.json`. It is not the live result file and must not be treated as execution evidence.
+
+7. When a manual case reaches a relevant screen, capture case-specific device artifacts:
+
+```bash
+CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
+```
+
+Use the case id from `manual-native-plan.json` and a short `CAPTURE_LABEL`, for example `busy`, `detail`, `share-sheet`, `after-import`, or `viewer`. This helper writes a current screenshot, focus/activity output, and logcat tail under `docs/test-cases/native-device-evidence/`, then refreshes `docs/test-cases/native-case-evidence-capture-report.json`. It still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never updates `manual-native-results.json` or marks a case as passed.
 
 ## Evidence Naming
 
@@ -119,42 +128,49 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 - Import `docs/test-cases/patterns/generated-grid-pattern.jpg` through the native image picker.
 - Capture busy/import state when possible and the recognized pattern detail.
+- Suggested capture commands: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence` and `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`.
 - Confirm `grid-color-count` and counts for `F2=40`, `B2=30`, and `C5=15`.
 
 `native-pattern-downloaded-webp`:
 
 - Import `docs/test-cases/patterns/pixelbeads-cute-cat.webp` through the native image picker.
 - Record whether the picker accepts WebP directly or returns a normalized asset.
+- Suggested capture commands: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence` and `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`.
 - Capture success or the user-visible failure state; a silent hang is a failure.
 
 `native-backup-import`:
 
 - Switch to or create an account that does not already contain the backup data.
 - Import `docs/test-cases/ui/web-import-backup.zip` through the native document picker.
+- Suggested capture commands: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence` and `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`.
 - Capture the target account before import and inventory or pattern detail after merge.
 
 `native-export-share-sheets`:
 
 - On an account with inventory and at least one recognized pattern, export inventory Excel, full backup ZIP, and a pattern workbook.
 - Capture at least one native share sheet and the app completion notice after returning.
+- Suggested capture commands: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence` and `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`.
 - Notes must list all three export actions and whether each share sheet opened and returned cleanly.
 
 `native-runtime-responsiveness`:
 
 - Run generated-grid recognition, backup import, and backup export.
 - Observe busy labels, disabled conflicting buttons, completion/failure notices, and approximate delay.
+- Suggested capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy npm run test:native-case-evidence`.
 - Capture a busy state or short video and write notes for all three long actions.
 
 `native-zoom-gesture`:
 
 - Open a recognized pattern detail, then open the full-screen image viewer.
 - Pinch zoom, drag while zoomed, and close the viewer.
+- Suggested capture command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence`.
 - Capture the viewer and write notes confirming pinch and drag behavior.
 
 `human-visual-review`:
 
 - Review the saved Web screenshot matrix in `docs/test-cases/ui/`.
 - Review the native screens exercised above on the tested device or simulator.
+- Suggested capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-screens npm run test:native-case-evidence`.
 - Record reviewer, date, reviewed screenshot groups, and any visual issues. If it passes, state why there is no material clipping, overlap, hidden control, or confusing long-action state.
 
 ## Filling `manual-native-results.json`
@@ -191,6 +207,7 @@ Run these after updating results and adding evidence files:
 npm run typecheck
 npm run test:native-device-evidence
 npm run test:native-result-draft
+npm run test:native-case-evidence
 npm run test:native-manual-runbook
 npm run test:manual-plan
 npm run test:completion-audit

@@ -1,0 +1,361 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type ManualCase = {
+  id: string;
+  title: string;
+  required: boolean;
+};
+
+type ManualPlan = {
+  schemaVersion: number;
+  cases: ManualCase[];
+};
+
+type RunResult = {
+  command: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  stdout: string;
+  stderr: string;
+  stdoutTail: string[];
+  stderrTail: string[];
+};
+
+type AdbDevice = {
+  serial: string;
+  state: string;
+  raw: string;
+};
+
+type PngArtifact = {
+  path: string;
+  present: boolean;
+  bytes: number;
+  validPng: boolean;
+  width?: number;
+  height?: number;
+};
+
+type NativeCaseEvidenceCaptureReport = {
+  generatedAt: string;
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
+  passed: boolean;
+  status: "not_requested" | "blocked" | "captured";
+  plan: string;
+  caseCount: number;
+  selectedCaseId: string;
+  captureLabel: string;
+  adb: {
+    adbExists: boolean;
+    devices: AdbDevice[];
+    onlineDeviceCount: number;
+    selectedSerial: string;
+    commandArtifact: string;
+  };
+  app: {
+    packageName: string;
+    packageInstalled: boolean;
+    focusArtifacts: string[];
+  };
+  commandExamples: Record<string, string>;
+  capturedArtifacts: Record<string, string>;
+  screenshot?: PngArtifact;
+  assessment: {
+    captureReady: boolean;
+    result:
+      | "no_case_selected_for_native_case_capture"
+      | "no_adb_device_online_for_native_case_capture"
+      | "adb_device_online_but_app_package_not_installed_for_case_capture"
+      | "adb_device_online_but_case_screenshot_invalid"
+      | "native_case_evidence_captured_manual_result_still_required";
+    reason: string;
+  };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
+const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const PACKAGE_NAME = "com.anonymous.bead_count";
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const sourceSnapshotPaths = [
+  "scripts/capture-native-case-evidence.ts",
+  "docs/test-cases/manual-native-plan.json",
+] as const;
+
+const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+const sanitizeLabel = (value: string) => {
+  const sanitized = value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return sanitized || "snapshot";
+};
+
+const parseCaseId = () => {
+  const cliArg = process.argv.slice(2).find((arg) => arg.startsWith("--case-id="));
+  return (process.env.CASE_ID || cliArg?.slice("--case-id=".length) || "").trim();
+};
+
+const run = (command: string, timeout = 15000): RunResult => {
+  const result = spawnSync("bash", ["-lc", command], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+
+  return {
+    command,
+    exitCode: result.status,
+    signal: result.signal,
+    stdout: result.stdout,
+    stderr: result.stderr,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+};
+
+const writeCommand = (fileName: string, result: RunResult) => {
+  const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
+  writeFileSync(
+    filePath,
+    [
+      `$ ${result.command}`,
+      `exitCode=${result.exitCode ?? "null"}`,
+      `signal=${result.signal ?? "null"}`,
+      "",
+      "stdout:",
+      result.stdout.trim(),
+      "",
+      "stderr:",
+      result.stderr.trim(),
+      "",
+    ].join("\n"),
+  );
+  return path.relative(process.cwd(), filePath);
+};
+
+const parseAdbDevices = (output: string) =>
+  output
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("List of devices"))
+    .map((line) => {
+      const [serial = "unknown", state = "unknown"] = line.split(/\s+/);
+      return { serial, state, raw: line };
+    });
+
+const pngArtifact = (relativePath: string): PngArtifact => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  if (!existsSync(absolutePath)) {
+    return { path: relativePath, present: false, bytes: 0, validPng: false };
+  }
+
+  const bytes = readFileSync(absolutePath);
+  const validPng =
+    bytes.length >= 24 &&
+    bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE) &&
+    bytes.subarray(12, 16).toString("ascii") === "IHDR";
+  if (!validPng) {
+    return {
+      path: relativePath,
+      present: true,
+      bytes: statSync(absolutePath).size,
+      validPng: false,
+    };
+  }
+
+  return {
+    path: relativePath,
+    present: true,
+    bytes: statSync(absolutePath).size,
+    validPng: true,
+    width: bytes.readUInt32BE(16),
+    height: bytes.readUInt32BE(20),
+  };
+};
+
+const pngIsSubstantive = (artifact?: PngArtifact) =>
+  Boolean(artifact?.present && artifact.validPng && artifact.bytes > 1024 && (artifact.width ?? 0) > 0 && (artifact.height ?? 0) > 0);
+
+assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
+const plan = readJson<ManualPlan>(PLAN_PATH);
+assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
+assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
+assert(plan.cases.every((manualCase) => manualCase.required), "every native/manual case must remain required");
+
+const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
+const selectedCaseId = parseCaseId();
+if (selectedCaseId) {
+  assert(manualCaseIds.includes(selectedCaseId), `unknown CASE_ID: ${selectedCaseId}`);
+}
+
+mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+
+const captureLabel = sanitizeLabel(process.env.CAPTURE_LABEL || "snapshot");
+const commandExamples = Object.fromEntries(
+  manualCaseIds.map((caseId) => [
+    caseId,
+    `CASE_ID=${caseId} CAPTURE_LABEL=${caseId === "native-export-share-sheets" ? "share-sheet" : "detail"} npm run test:native-case-evidence`,
+  ]),
+);
+
+const adbExists = existsSync(ADB);
+const adbDevicesResult = run(`${ADB} devices -l`);
+const adbDevices = parseAdbDevices(adbDevicesResult.stdout);
+const onlineDevices = adbDevices.filter((device) => device.state === "device");
+const selectedSerial = process.env.ANDROID_SERIAL || onlineDevices[0]?.serial || "";
+const adbDevicesArtifact = writeCommand("adb-devices.txt", adbDevicesResult);
+
+const baseReport = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  plan: path.relative(process.cwd(), PLAN_PATH),
+  caseCount: plan.cases.length,
+  selectedCaseId,
+  captureLabel,
+  adb: {
+    adbExists,
+    devices: adbDevices,
+    onlineDeviceCount: onlineDevices.length,
+    selectedSerial,
+    commandArtifact: adbDevicesArtifact,
+  },
+  app: {
+    packageName: PACKAGE_NAME,
+    packageInstalled: false,
+    focusArtifacts: [],
+  },
+  commandExamples,
+  capturedArtifacts: {
+    adbDevices: adbDevicesArtifact,
+  },
+  manualCasesStillRequired: true,
+  limitation:
+    "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
+};
+
+let report: NativeCaseEvidenceCaptureReport;
+
+if (!selectedCaseId) {
+  report = {
+    ...baseReport,
+    status: "not_requested",
+    assessment: {
+      captureReady: false,
+      result: "no_case_selected_for_native_case_capture",
+      reason:
+        "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence.",
+    },
+  };
+} else if (!selectedSerial) {
+  report = {
+    ...baseReport,
+    status: "blocked",
+    assessment: {
+      captureReady: false,
+      result: "no_adb_device_online_for_native_case_capture",
+      reason: "No adb device is currently online, so case-specific native evidence cannot be captured from this workstation.",
+    },
+  };
+} else {
+  const adbPrefix = `${ADB} -s ${selectedSerial}`;
+  const shell = (command: string, timeout = 15000) => run(`${adbPrefix} shell ${command}`, timeout);
+  const packagePath = shell(`pm path ${PACKAGE_NAME}`);
+  const currentFocus = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true", 15000);
+  const topActivity = shell("dumpsys activity top | head -120", 15000);
+  const logcat = run(`${adbPrefix} logcat -d -t 300 | grep -iE 'bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL' || true`, 15000);
+  const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, `${selectedCaseId}-${captureLabel}.png`);
+  const screenshotResult = run(`${adbPrefix} exec-out screencap -p > ${shellQuote(screenshotPath)}`, 20000);
+  const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
+  const screenshot = pngArtifact(screenshotRelativePath);
+  const packageInstalled = /^package:/m.test(packagePath.stdout);
+  const captureReady = packageInstalled && pngIsSubstantive(screenshot);
+  const caseArtifacts = {
+    adbDevices: adbDevicesArtifact,
+    packagePath: writeCommand(`${selectedCaseId}-${captureLabel}-pm-path.txt`, packagePath),
+    currentFocus: writeCommand(`${selectedCaseId}-${captureLabel}-focus.txt`, currentFocus),
+    topActivity: writeCommand(`${selectedCaseId}-${captureLabel}-activity-top.txt`, topActivity),
+    logcat: writeCommand(`${selectedCaseId}-${captureLabel}-logcat.txt`, logcat),
+    screenshotStatus: writeCommand(`${selectedCaseId}-${captureLabel}-screenshot-status.txt`, screenshotResult),
+    screenshot: screenshotRelativePath,
+  };
+
+  report = {
+    ...baseReport,
+    status: captureReady ? "captured" : "blocked",
+    app: {
+      packageName: PACKAGE_NAME,
+      packageInstalled,
+      focusArtifacts: [caseArtifacts.currentFocus, caseArtifacts.topActivity],
+    },
+    capturedArtifacts: caseArtifacts,
+    screenshot,
+    assessment: {
+      captureReady,
+      result: captureReady
+        ? "native_case_evidence_captured_manual_result_still_required"
+        : !packageInstalled
+          ? "adb_device_online_but_app_package_not_installed_for_case_capture"
+          : "adb_device_online_but_case_screenshot_invalid",
+      reason: captureReady
+        ? `Captured current-device evidence for ${selectedCaseId}. The tester must still execute the manual steps, write observations, and update manual-native-results.json.`
+        : !packageInstalled
+          ? `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed.`
+          : `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenshot is not a valid substantive PNG.`,
+    },
+  };
+}
+
+assert.equal(report.passed, true, "native case evidence capture report must pass");
+assert.equal(report.plan, "docs/test-cases/manual-native-plan.json", "native case capture plan path changed unexpectedly");
+assert.equal(report.caseCount, plan.cases.length, "native case capture case count mismatch");
+assert.equal(report.adb.adbExists, true, "native case evidence capture must find adb");
+assert.equal(Object.keys(report.commandExamples).length, plan.cases.length, "native case capture must include every case command");
+for (const caseId of manualCaseIds) {
+  assert(report.commandExamples[caseId]?.includes(`CASE_ID=${caseId}`), `${caseId} command example must set CASE_ID`);
+  assert(
+    report.commandExamples[caseId]?.includes("npm run test:native-case-evidence"),
+    `${caseId} command example must use the npm capture script`,
+  );
+}
+assert.equal(report.manualCasesStillRequired, true, "native case capture must not replace manual native cases");
+assert(
+  /does not execute native picker/.test(report.limitation) && /never marks manual-native-results\.json cases as passed/.test(report.limitation),
+  "native case capture limitation must keep manual execution gap explicit",
+);
+if (report.status === "captured") {
+  assert(report.selectedCaseId, "captured native case evidence must record a case id");
+  assert.equal(report.app.packageInstalled, true, "captured native case evidence must have app package installed");
+  assert(pngIsSubstantive(report.screenshot), "captured native case evidence must save a substantive screenshot");
+} else {
+  assert.equal(report.assessment.captureReady, false, "uncaptured native case evidence must not be marked ready");
+}
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native case evidence capture: ${report.assessment.result}.`);

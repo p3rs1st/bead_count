@@ -23,6 +23,7 @@ const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const FIXTURE_STAGING_REPORT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
+const CASE_EVIDENCE_CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [
@@ -44,6 +45,7 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-results.device-draft.json",
     "docs/test-cases/native-manual-result-draft-report.json",
     "docs/test-cases/native-fixture-staging-report.json",
+    "docs/test-cases/native-case-evidence-capture-report.json",
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256File(relativePath),
@@ -54,6 +56,7 @@ assert(existsSync(RUNBOOK_PATH), "native-manual-runbook.md is missing");
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
 assert(existsSync(FIXTURE_STAGING_REPORT_PATH), "native-fixture-staging-report.json is missing");
+assert(existsSync(CASE_EVIDENCE_CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const runbook = readFileSync(RUNBOOK_PATH, "utf8");
@@ -89,6 +92,21 @@ const fixtureStagingReport = readJson<{
   manualCasesStillRequired: boolean;
   limitation: string;
 }>(FIXTURE_STAGING_REPORT_PATH);
+const caseEvidenceCaptureReport = readJson<{
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
+  passed: boolean;
+  status: string;
+  plan: string;
+  caseCount: number;
+  commandExamples: Record<string, string>;
+  capturedArtifacts: Record<string, string>;
+  assessment: {
+    captureReady: boolean;
+    result: string;
+  };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>(CASE_EVIDENCE_CAPTURE_REPORT_PATH);
 
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
 assert(plan.cases.length >= 7, "manual plan must cover all native/manual cases");
@@ -108,6 +126,7 @@ const requiredFiles = [
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/completion-audit-report.json",
 ];
@@ -129,6 +148,7 @@ const requiredCommands = [
   "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
   "npm run test:native-device-evidence",
   "npm run test:native-fixture-staging",
+  "npm run test:native-case-evidence",
   "npm run test:native-result-draft",
   "npm run typecheck",
   "npm run test:manual-plan",
@@ -144,6 +164,8 @@ const requiredLiterals = [
   "com.anonymous.bead_count/.MainActivity",
   "does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself",
   "does not execute the manual cases",
+  "never updates `manual-native-results.json` or marks a case as passed",
+  "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
   "/sdcard/Download/bead-count-test-fixtures/",
   "Do not mark a case as `passed` from collector output alone",
   "the generated draft must include the base device evidence paths",
@@ -179,6 +201,10 @@ const caseCoverage = plan.cases.map((manualCase) => {
   assert(
     runbook.includes(`${manualCase.id}-notes.txt`),
     `${manualCase.id} must have a suggested notes evidence file`,
+  );
+  assert(
+    runbook.includes(`CASE_ID=${manualCase.id}`) && runbook.includes("CAPTURE_LABEL="),
+    `${manualCase.id} must include a case-specific evidence capture command`,
   );
   assert(
     manualCase.requiredEvidence.length >= 3,
@@ -316,6 +342,37 @@ assert(
   /does not execute native picker/.test(fixtureStagingReport.limitation),
   "native fixture staging limitation must keep manual execution gap explicit",
 );
+assert.equal(caseEvidenceCaptureReport.passed, true, "native case evidence capture report must pass");
+assert.equal(
+  caseEvidenceCaptureReport.plan,
+  "docs/test-cases/manual-native-plan.json",
+  "native case evidence capture report plan path changed unexpectedly",
+);
+assert.equal(
+  caseEvidenceCaptureReport.caseCount,
+  plan.cases.length,
+  "native case evidence capture report case count mismatch",
+);
+assert.equal(
+  caseEvidenceCaptureReport.manualCasesStillRequired,
+  true,
+  "native case evidence capture must not replace manual native cases",
+);
+assert(
+  /does not execute native picker/.test(caseEvidenceCaptureReport.limitation) &&
+    /never marks manual-native-results\.json cases as passed/.test(caseEvidenceCaptureReport.limitation),
+  "native case evidence capture limitation must keep manual execution gap explicit",
+);
+for (const manualCase of plan.cases) {
+  assert(
+    caseEvidenceCaptureReport.commandExamples[manualCase.id]?.includes(`CASE_ID=${manualCase.id}`),
+    `${manualCase.id} must have a native case evidence capture command example`,
+  );
+  assert(
+    caseEvidenceCaptureReport.commandExamples[manualCase.id]?.includes("npm run test:native-case-evidence"),
+    `${manualCase.id} native case evidence command must use the npm script`,
+  );
+}
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -337,6 +394,13 @@ const report = {
     deviceDirectory: fixtureStagingReport.deviceDirectory,
     fixturesReadyOnDevice: fixtureStagingReport.assessment.fixturesReadyOnDevice,
     result: fixtureStagingReport.assessment.result,
+  },
+  caseEvidenceCapture: {
+    file: path.relative(process.cwd(), CASE_EVIDENCE_CAPTURE_REPORT_PATH),
+    status: caseEvidenceCaptureReport.status,
+    result: caseEvidenceCaptureReport.assessment.result,
+    commandExamples: caseEvidenceCaptureReport.commandExamples,
+    capturedArtifacts: caseEvidenceCaptureReport.capturedArtifacts,
   },
   draft: {
     file: path.relative(process.cwd(), DRAFT_PATH),

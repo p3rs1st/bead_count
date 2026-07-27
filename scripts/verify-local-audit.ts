@@ -110,6 +110,13 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-fixture-staging-report.json"],
   },
   {
+    id: "native-case-evidence",
+    command: "npm run test:native-case-evidence",
+    purpose:
+      "Validate per-case native evidence capture commands, or collect current-screen/logcat artifacts when CASE_ID and a device are supplied.",
+    requiredArtifacts: ["docs/test-cases/native-case-evidence-capture-report.json"],
+  },
+  {
     id: "native-result-draft",
     command: "npm run test:native-result-draft",
     purpose: "Generate the pending real-device manual result draft from the manual/native plan.",

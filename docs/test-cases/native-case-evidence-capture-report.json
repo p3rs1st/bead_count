@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-07-27T22:31:21.767Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/capture-native-case-evidence.ts",
+      "sha256": "274f2dccd8ca19727f3437bb054a9c6ce6e5d8e4d014da218e3f7d6cf67684b5"
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
+    }
+  ],
+  "passed": true,
+  "plan": "docs/test-cases/manual-native-plan.json",
+  "caseCount": 7,
+  "selectedCaseId": "",
+  "captureLabel": "snapshot",
+  "adb": {
+    "adbExists": true,
+    "devices": [],
+    "onlineDeviceCount": 0,
+    "selectedSerial": "",
+    "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
+  },
+  "app": {
+    "packageName": "com.anonymous.bead_count",
+    "packageInstalled": false,
+    "focusArtifacts": []
+  },
+  "commandExamples": {
+    "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
+    "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=detail npm run test:native-case-evidence",
+    "native-backup-import": "CASE_ID=native-backup-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
+    "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
+    "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=detail npm run test:native-case-evidence",
+    "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=detail npm run test:native-case-evidence",
+    "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=detail npm run test:native-case-evidence"
+  },
+  "capturedArtifacts": {
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+  },
+  "manualCasesStillRequired": true,
+  "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
+  "status": "not_requested",
+  "assessment": {
+    "captureReady": false,
+    "result": "no_case_selected_for_native_case_capture",
+    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+  }
+}
