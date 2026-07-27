@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-27T20:38:50.308Z",
+  "generatedAt": "2026-07-27T20:44:27.908Z",
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 6,
+  "caseCount": 7,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -126,6 +126,28 @@
       ],
       "stderrTail": [
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-missing-base-device-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed evidence must include docs\\/test-cases\\/native-device-evidence\\/adb-devices\\.txt",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",

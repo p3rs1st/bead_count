@@ -53,6 +53,12 @@ const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const RESULTS_OVERRIDE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
+const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
+const BASE_DEVICE_EVIDENCE = [
+  `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
+  `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+];
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
@@ -255,6 +261,29 @@ const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => 
   );
 };
 
+const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
+  assert(
+    result.evidence.some((evidencePath) => evidencePath.endsWith(`${result.caseId}-notes.txt`)),
+    `${result.caseId} passed evidence must include case-specific notes`,
+  );
+  if (result.caseId === "human-visual-review") {
+    assert(
+      result.evidence.includes("docs/test-cases/visual-review-report.json") &&
+        result.evidence.includes("docs/test-cases/web-visual-review-report.json"),
+      "human-visual-review passed evidence must include saved Web visual review reports",
+    );
+    return;
+  }
+
+  for (const evidencePath of BASE_DEVICE_EVIDENCE) {
+    assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
+  }
+  assert(
+    result.evidence.some((evidencePath) => evidencePath.includes(result.caseId)),
+    `${result.caseId} passed evidence must include case-specific native evidence paths`,
+  );
+};
+
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
 
@@ -361,6 +390,7 @@ for (const result of results.results) {
         result.evidence.length >= plannedCase.requiredEvidence.length,
         `${result.caseId} passed without enough evidence entries for the plan`,
       );
+      assertPassedCaseEvidenceCoverage(result);
       for (const evidencePath of result.evidence) {
         if (isRepoEvidencePath(evidencePath)) {
           assertSubstantiveRepoEvidence(result.caseId, evidencePath);
