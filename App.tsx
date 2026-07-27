@@ -909,7 +909,11 @@ export default function App() {
           <Text style={styles.title}>拼豆库存</Text>
           <Text style={styles.subtitle}>{activeAccount?.name} · {activeData.inventory.length} 色 · {totalBeads} 个</Text>
         </View>
-        {busy ? <Text style={styles.busy}>{busy}</Text> : null}
+        {busy ? (
+          <Text accessibilityLabel={`正在处理：${busy}`} accessibilityLiveRegion="polite" style={styles.busy}>
+            {busy}
+          </Text>
+        ) : null}
       </View>
       {notice ? (
         <View
@@ -918,12 +922,18 @@ export default function App() {
             notice.kind === 'error' ? styles.noticeBarError : notice.kind === 'info' ? styles.noticeBarInfo : styles.noticeBarSuccess,
           ]}
           accessibilityLabel="操作通知"
+          accessibilityLiveRegion="polite"
         >
           <View style={styles.noticeContent}>
             <Text style={styles.noticeTitle}>{notice.title}</Text>
             {notice.message ? <Text style={styles.noticeMessage}>{notice.message}</Text> : null}
           </View>
-          <Pressable style={styles.noticeCloseButton} accessibilityLabel="关闭操作通知" onPress={() => setNotice(null)}>
+          <Pressable
+            accessibilityRole="button"
+            style={styles.noticeCloseButton}
+            accessibilityLabel="关闭操作通知"
+            onPress={() => setNotice(null)}
+          >
             <Text style={styles.noticeCloseText}>关闭</Text>
           </Pressable>
         </View>
@@ -1028,6 +1038,8 @@ export default function App() {
             <Pressable
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportExcel}
             >
               <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>从 Excel 导入增删记录</Text>
@@ -1066,6 +1078,8 @@ export default function App() {
             <Pressable
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportPattern}
             >
               <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>选择图片并识别</Text>
@@ -1127,6 +1141,8 @@ export default function App() {
                       <Pressable
                         style={[styles.smallButton, (!canUsePattern || isBusy) && styles.disabledButton]}
                         disabled={!canUsePattern || isBusy}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: !canUsePattern || isBusy, busy: isBusy }}
                         accessibilityLabel={`${pattern.name} 导出`}
                         onPress={() => onExportPattern(pattern)}
                       >
@@ -1149,6 +1165,8 @@ export default function App() {
             <Pressable
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onExportInventory}
             >
               <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导出库存 Excel</Text>
@@ -1156,6 +1174,8 @@ export default function App() {
             <Pressable
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onExportBackup}
             >
               <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导出完整数据备份</Text>
@@ -1163,6 +1183,8 @@ export default function App() {
             <Pressable
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportBackup}
             >
               <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导入完整数据到当前账号</Text>

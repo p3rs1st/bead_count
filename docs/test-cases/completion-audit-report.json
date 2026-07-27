@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T22:40:27.432Z",
+  "generatedAt": "2026-07-27T22:45:06.222Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -547,11 +547,11 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "35f8737693e99961fad5957db98e15e95597975f3f382c32cfa317de1ff3a112"
+          "sha256": "771fccfa8805a1f6d7dd92722ffa23966b1fa061949a9092f4eff2d27520159e"
         },
         {
           "file": "App.tsx",
-          "sha256": "c0f2d6698aaddfee9c8830b9f82cce762b5c7762c1a75f31d4a9210ad8f26e7a"
+          "sha256": "e19b1c446d50eec9cdd2388a8e4bd10306587eec8bd8244496f1cae0087bed2c"
         },
         {
           "file": "tests/web-ui.spec.ts",
@@ -617,19 +617,19 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "51a4388a0ad7d1b031fde297db31d295852174c2944c47965aec2e1f9a52d637"
+          "sha256": "9dd15ee9ccfbddf67ca0dc7cfd084041f043ac0c555db43f02560256e7b57482"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "fae62ebe9c88a47cf786698e3e8e8e794f83719f09be104418c80652bb73e907"
+          "sha256": "1bfb162bfd76596700437a50443c88f62e569a4c7c8b8abbc5a85de8f71b80d1"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "c4dedefb3df9cd2b818c0fe2e45a32ee2afcee408439b670b6c1528a859675b1"
+          "sha256": "4406ee3c24d9fc0a309c3ec955ac544c8c12c373ed444e751d000116f19102e3"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "128d7c4eaac08d5566d2e7d559607d6e21a8d9d73c4c761e69f2a575704c93cf"
+          "sha256": "fc89fa972ac0456400283daf1c9fe26dba1d7714da902cd070bd58a7ee306fe2"
         }
       ],
       "nativeManualResultDraft": [
@@ -649,7 +649,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "4986385ebb93ad099455368bdbc73e16cbef3bf5b71cf6488076ec075a0f8a0c"
+          "sha256": "5e7b56b1a66bfc3c68349a916314e4c9787c846a1ee72117536efed559c60167"
         }
       ],
       "nativeDeviceEvidence": [
@@ -671,7 +671,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "031cd5e46a6e5391380fb2c3c2669f946198eb7a692017a1f00e55e165718a68"
+          "sha256": "e722e915a439860c2cfe9d287e06b0faa3aaed0c3685fd5bbb8f8883303a9da5"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -878,6 +878,7 @@
       "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
       "completion notice coverage is pinned for mutating and long-running Web UI actions",
       "busy-protected long action controls are pinned to App.tsx source checks",
+      "busy and notice accessible live-region states are pinned to App.tsx source checks",
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
       "web Excel import fixture exists and is non-empty",
       "web backup import ZIP fixture exists and is non-empty"

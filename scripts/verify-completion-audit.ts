@@ -247,7 +247,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导入 Excel"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 4,
+    sourceCheckCount: 5,
   },
   {
     id: "pattern-import",
@@ -255,7 +255,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "inventory-export",
@@ -263,7 +263,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出库存"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceCheckCount: 4,
+    sourceCheckCount: 5,
   },
   {
     id: "backup-export",
@@ -271,7 +271,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 4,
+    sourceCheckCount: 5,
   },
   {
     id: "backup-import",
@@ -279,7 +279,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导入数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 4,
+    sourceCheckCount: 5,
   },
   {
     id: "pattern-export",
@@ -287,7 +287,19 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
     completionFeedback: "导出图纸 Excel 完成",
+    sourceCheckCount: 4,
+  },
+];
+const expectedAccessibilityStateEvidence = [
+  {
+    id: "busy-live-region",
+    requirement: "busy state is announced while long actions are running",
     sourceCheckCount: 3,
+  },
+  {
+    id: "notice-live-region",
+    requirement: "operation notices are announced and dismissible",
+    sourceCheckCount: 4,
   },
 ];
 const expectedFeatureEntryEvidence = [
@@ -477,6 +489,11 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
       busyLabels: string[];
       disabledControl: string;
       completionFeedback: string;
+      sourceCheckCount: number;
+    }>;
+    accessibilityStates: Array<{
+      id: string;
+      requirement: string;
       sourceCheckCount: number;
     }>;
     featureEntries: Array<{
@@ -1477,6 +1494,11 @@ assert.deepEqual(
   "UI busy-protected action evidence matrix changed unexpectedly",
 );
 assert.deepEqual(
+  uiArtifactReport.interactionEvidence.accessibilityStates,
+  expectedAccessibilityStateEvidence,
+  "UI accessible state evidence matrix changed unexpectedly",
+);
+assert.deepEqual(
   uiArtifactReport.interactionEvidence.featureEntries,
   expectedFeatureEntryEvidence,
   "UI feature-entry evidence matrix changed unexpectedly",
@@ -1484,6 +1506,7 @@ assert.deepEqual(
 assert(
   uiArtifactReport.assertions.includes("completion notice coverage is pinned for mutating and long-running Web UI actions") &&
     uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
+    uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes(
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     ),

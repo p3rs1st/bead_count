@@ -184,7 +184,13 @@ const busyProtectedActionCoverage = [
     busyLabels: ["导入 Excel"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceChecks: ["await runBusy('导入 Excel'", "disabled={isBusy}", "从 Excel 导入增删记录", "Excel 已导入"],
+    sourceChecks: [
+      "await runBusy('导入 Excel'",
+      "disabled={isBusy}",
+      "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
+      "从 Excel 导入增删记录",
+      "Excel 已导入",
+    ],
   },
   {
     id: "pattern-import",
@@ -192,7 +198,14 @@ const busyProtectedActionCoverage = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceChecks: ["setBusy('选择图纸')", "setBusy('准备图纸')", "setBusy('识别图纸')", "选择图片并识别", "识别成功"],
+    sourceChecks: [
+      "setBusy('选择图纸')",
+      "setBusy('准备图纸')",
+      "setBusy('识别图纸')",
+      "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
+      "选择图片并识别",
+      "识别成功",
+    ],
   },
   {
     id: "inventory-export",
@@ -200,7 +213,13 @@ const busyProtectedActionCoverage = [
     busyLabels: ["导出库存"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceChecks: ["'导出库存'", "disabled={isBusy}", "导出库存 Excel", "导出库存 Excel 完成"],
+    sourceChecks: [
+      "'导出库存'",
+      "disabled={isBusy}",
+      "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
+      "导出库存 Excel",
+      "导出库存 Excel 完成",
+    ],
   },
   {
     id: "backup-export",
@@ -208,7 +227,13 @@ const busyProtectedActionCoverage = [
     busyLabels: ["导出数据"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceChecks: ["'导出数据'", "disabled={isBusy}", "导出完整数据备份", "导出完整数据备份完成"],
+    sourceChecks: [
+      "'导出数据'",
+      "disabled={isBusy}",
+      "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
+      "导出完整数据备份",
+      "导出完整数据备份完成",
+    ],
   },
   {
     id: "backup-import",
@@ -216,7 +241,13 @@ const busyProtectedActionCoverage = [
     busyLabels: ["导入数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceChecks: ["await runBusy('导入数据'", "disabled={isBusy}", "导入完整数据到当前账号", "数据已导入"],
+    sourceChecks: [
+      "await runBusy('导入数据'",
+      "disabled={isBusy}",
+      "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
+      "导入完整数据到当前账号",
+      "数据已导入",
+    ],
   },
   {
     id: "pattern-export",
@@ -224,7 +255,25 @@ const busyProtectedActionCoverage = [
     busyLabels: ["导出图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
     completionFeedback: "导出图纸 Excel 完成",
-    sourceChecks: ["'导出图纸'", "disabled={!canUsePattern || isBusy}", "导出图纸 Excel 完成"],
+    sourceChecks: [
+      "'导出图纸'",
+      "disabled={!canUsePattern || isBusy}",
+      "accessibilityState={{ disabled: !canUsePattern || isBusy, busy: isBusy }}",
+      "导出图纸 Excel 完成",
+    ],
+  },
+] as const;
+
+const accessibilityStateCoverage = [
+  {
+    id: "busy-live-region",
+    requirement: "busy state is announced while long actions are running",
+    sourceChecks: ["accessibilityLabel={`正在处理：${busy}`}", 'accessibilityLiveRegion="polite"', "style={styles.busy}"],
+  },
+  {
+    id: "notice-live-region",
+    requirement: "operation notices are announced and dismissible",
+    sourceChecks: ['accessibilityLabel="操作通知"', 'accessibilityLiveRegion="polite"', 'accessibilityRole="button"', 'accessibilityLabel="关闭操作通知"'],
   },
 ] as const;
 
@@ -337,6 +386,11 @@ const summary = {
       completionFeedback: string;
       sourceCheckCount: number;
     }>,
+    accessibilityStates: [] as Array<{
+      id: string;
+      requirement: string;
+      sourceCheckCount: number;
+    }>,
     featureEntries: [] as Array<{
       id: string;
       requirement: string;
@@ -356,6 +410,7 @@ const summary = {
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy-protected long action controls are pinned to App.tsx source checks",
+    "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
@@ -439,6 +494,17 @@ for (const item of busyProtectedActionCoverage) {
     busyLabels: [...item.busyLabels],
     disabledControl: item.disabledControl,
     completionFeedback: item.completionFeedback,
+    sourceCheckCount: item.sourceChecks.length,
+  });
+}
+
+for (const item of accessibilityStateCoverage) {
+  for (const sourceCheck of item.sourceChecks) {
+    assert(appSource.includes(sourceCheck), `${item.id} accessibility source check is missing: ${sourceCheck}`);
+  }
+  summary.interactionEvidence.accessibilityStates.push({
+    id: item.id,
+    requirement: item.requirement,
     sourceCheckCount: item.sourceChecks.length,
   });
 }

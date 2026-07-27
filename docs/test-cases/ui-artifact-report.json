@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T22:39:24.136Z",
+  "generatedAt": "2026-07-27T22:44:09.013Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "35f8737693e99961fad5957db98e15e95597975f3f382c32cfa317de1ff3a112"
+      "sha256": "771fccfa8805a1f6d7dd92722ffa23966b1fa061949a9092f4eff2d27520159e"
     },
     {
       "file": "App.tsx",
-      "sha256": "c0f2d6698aaddfee9c8830b9f82cce762b5c7762c1a75f31d4a9210ad8f26e7a"
+      "sha256": "e19b1c446d50eec9cdd2388a8e4bd10306587eec8bd8244496f1cae0087bed2c"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -424,7 +424,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 4
+        "sourceCheckCount": 5
       },
       {
         "id": "pattern-import",
@@ -436,7 +436,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 5
+        "sourceCheckCount": 6
       },
       {
         "id": "inventory-export",
@@ -446,7 +446,7 @@
         ],
         "disabledControl": "导出库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 4
+        "sourceCheckCount": 5
       },
       {
         "id": "backup-export",
@@ -456,7 +456,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 4
+        "sourceCheckCount": 5
       },
       {
         "id": "backup-import",
@@ -466,7 +466,7 @@
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 4
+        "sourceCheckCount": 5
       },
       {
         "id": "pattern-export",
@@ -476,7 +476,19 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 导出`}",
         "completionFeedback": "导出图纸 Excel 完成",
+        "sourceCheckCount": 4
+      }
+    ],
+    "accessibilityStates": [
+      {
+        "id": "busy-live-region",
+        "requirement": "busy state is announced while long actions are running",
         "sourceCheckCount": 3
+      },
+      {
+        "id": "notice-live-region",
+        "requirement": "operation notices are announced and dismissible",
+        "sourceCheckCount": 4
       }
     ],
     "featureEntries": [
@@ -578,6 +590,7 @@
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy-protected long action controls are pinned to App.tsx source checks",
+    "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty"
