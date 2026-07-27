@@ -91,6 +91,7 @@ const isWeb = Platform.OS === 'web';
 const loadFileTools = () => import('./src/lib/files');
 const loadPatternStorageTools = () => import('./src/lib/storage');
 const loadRecognitionTools = () => import('./src/lib/patternRecognition');
+const waitForUiPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const extensionFromFileName = (fileName: string, fallback = 'jpg') =>
   fileName.split('.').pop()?.split('?')[0]?.replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || fallback;
@@ -441,6 +442,7 @@ export default function App() {
     try {
       setNotice(null);
       setBusy(label);
+      await waitForUiPaint();
       await action();
       if (success) {
         notify(success.title, success.message, success.kind);
@@ -543,6 +545,7 @@ export default function App() {
     let importedPatternId = '';
     try {
       setBusy('选择图纸');
+      await waitForUiPaint();
       let imageUri = '';
       let assetFileName = '';
       let recognitionBase64 = '';
@@ -552,6 +555,7 @@ export default function App() {
           return;
         }
         setBusy('准备图纸');
+        await waitForUiPaint();
         const jpegImage = browserFile.mimeType === 'image/jpeg'
           ? { base64: browserFile.base64, dataUri: browserFile.dataUri }
           : await browserImageToJpeg(browserFile.dataUri);
@@ -599,6 +603,7 @@ export default function App() {
       }));
       setPatternName('');
       setBusy('识别图纸');
+      await waitForUiPaint();
       const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
       const recognition = recognitionBase64
         ? await recognizePatternImageBase64(recognitionBase64)

@@ -247,7 +247,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导入 Excel"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "pattern-import",
@@ -255,7 +255,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 6,
+    sourceCheckCount: 8,
   },
   {
     id: "inventory-export",
@@ -263,7 +263,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出库存"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "backup-export",
@@ -271,7 +271,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "backup-import",
@@ -279,7 +279,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导入数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "pattern-export",
@@ -287,7 +287,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
     completionFeedback: "导出图纸 Excel 完成",
-    sourceCheckCount: 4,
+    sourceCheckCount: 5,
   },
 ];
 const expectedAccessibilityStateEvidence = [
