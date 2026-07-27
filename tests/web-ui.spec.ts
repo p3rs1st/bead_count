@@ -60,7 +60,56 @@ const emptyState = {
   },
 };
 
-const seedPageState = async (page: Page, state: typeof seededState | typeof emptyState) => {
+const patternActionState = {
+  activeAccountId: "acct_patterns",
+  accounts: [
+    { id: "acct_patterns", name: "图纸账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_patterns: {
+      inventory: [
+        { id: "F2", mard: "F2", coco: "C02", count: 40, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "B2", mard: "B2", coco: "F08", count: 30, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "C5", mard: "C5", coco: "H07", count: 6, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [
+        {
+          id: "pattern_enough",
+          name: "库存充足图纸",
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [
+            { key: "F2::C02", mard: "F2", coco: "C02", count: 12, colorHex: "#F73D48" },
+            { key: "B2::F08", mard: "B2", coco: "F08", count: 8, colorHex: "#64F343" },
+          ],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "legend-usage",
+            confidence: "high",
+            note: "库存充足图纸识别成功。",
+          },
+        },
+        {
+          id: "pattern_shortage",
+          name: "库存不足图纸",
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [
+            { key: "C5::H07", mard: "C5", coco: "H07", count: 10, colorHex: "#06ABE3" },
+          ],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "grid-color-count",
+            confidence: "medium",
+            note: "库存不足图纸识别成功。",
+          },
+        },
+      ],
+    },
+  },
+};
+
+const seedPageState = async (page: Page, state: typeof seededState | typeof emptyState | typeof patternActionState) => {
   await page.addInitScript(({ key, value }) => {
     window.localStorage.setItem(key, JSON.stringify(value));
   }, { key: STORAGE_KEY, value: state });
@@ -205,6 +254,76 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch inventory add through UI",
         "COCO query through UI",
         "account creation and switch through UI",
+      ],
+      dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
+test("pattern deduct, rollback, force deduct, and delete work from UI controls", async ({ page }, testInfo) => {
+  await seedPageState(page, patternActionState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("库存充足图纸")).toBeVisible();
+  await expect(page.getByText("库存不足图纸")).toBeVisible();
+
+  await page.getByLabel("库存充足图纸 选择").click();
+  await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
+  await page.getByText("数量扣减", { exact: true }).click();
+  await expect(page.getByText("识别成功 · 2 色 · 已扣减")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("F2");
+  await expect(page.getByText("F2 / C02")).toBeVisible();
+  await expect(page.getByText("28", { exact: true }).first()).toBeVisible();
+
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByLabel("库存充足图纸 回退").click();
+  await expect(page.getByText("识别成功 · 2 色 · 未扣减")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByLabel("库存不足图纸 选择").click();
+  await expect(page.getByText("库存不足 1 种，可强制扣减到 0。")).toBeVisible();
+  await expect(page.getByText("M C5 / C H07 缺 4")).toBeVisible();
+  await page.getByText("数量强制扣减", { exact: true }).click();
+  await expect(page.getByText("识别成功 · 1 色 · 已扣减")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("图纸账号 · 3 色 · 70 个")).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
+
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByLabel("库存不足图纸 删除").click();
+  await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
+  await page.getByText("删除", { exact: true }).last().click();
+  await expect(page.getByText("库存不足图纸")).toHaveCount(0);
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-actions.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-actions-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "pattern detail action entry through UI",
+        "normal pattern deduct through UI",
+        "pattern rollback through UI",
+        "shortage explanation through UI",
+        "force pattern deduct clamps missing inventory through UI",
+        "pattern delete confirmation through UI",
       ],
       dialogMessages,
     }, null, 2)}\n`,

@@ -10,10 +10,11 @@ Updated: 2026-07-27
 | Single-color add/delete inventory | Core test checks add/decrement/lower bound; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, and negative single-color edits and verifies the inventory summary/query results. | Covered by core + web UI test |
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
-| Import pattern image | `App.tsx` uses `ImagePicker`, stores image, inserts recognizing pattern. | Code-inspected; device UI test pending |
+| Import pattern image | `App.tsx` uses `ImagePicker`, stores image, inserts recognizing pattern; generated and real fixtures are saved for manual/device import. | Code-inspected; device UI test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid and verifies `grid-color-count` returns F2=40, B2=30, C5=15. | Covered by core test |
 | Show recognition method | `tests/web-ui.spec.ts` opens pattern detail and verifies the legend-priority recognition note is visible. | Covered by web UI test |
+| Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge. | Covered by core test |
 | No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; recognition loops yield with `setTimeout(0)`. | Code-inspected; runtime performance test pending |
@@ -32,7 +33,7 @@ npm run test:web
 
 `npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting the UI test.
 
-Artifacts written by `npm run test:core`:
+Artifacts written by the verification commands:
 
 - `docs/test-cases/core-report.json`
 - `docs/test-cases/patterns/generated-grid-pattern.jpg`
@@ -44,11 +45,15 @@ Artifacts written by `npm run test:core`:
 - `docs/test-cases/ui/desktop-report.json`
 - `docs/test-cases/ui/desktop-direct-actions.png`
 - `docs/test-cases/ui/desktop-direct-actions-report.json`
+- `docs/test-cases/ui/desktop-pattern-actions.png`
+- `docs/test-cases/ui/desktop-pattern-actions-report.json`
 - `docs/test-cases/ui/mobile-inventory.png`
 - `docs/test-cases/ui/mobile-accounts.png`
 - `docs/test-cases/ui/mobile-report.json`
 - `docs/test-cases/ui/mobile-direct-actions.png`
 - `docs/test-cases/ui/mobile-direct-actions-report.json`
+- `docs/test-cases/ui/mobile-pattern-actions.png`
+- `docs/test-cases/ui/mobile-pattern-actions-report.json`
 
 Generated cases in `scripts/verify-core.ts`:
 
@@ -89,6 +94,14 @@ Generated cases in `scripts/verify-core.ts`:
    - Queries B2 by COCO code F08.
    - Creates and switches to a new account.
 
+6. Web UI pattern-actions test:
+   - Starts from a seeded account with stocked and shortage patterns.
+   - Opens the in-app pattern operation panel instead of relying on native alert buttons.
+   - Deducts a stocked pattern and verifies inventory totals.
+   - Rolls the pattern back and verifies inventory is restored.
+   - Opens a shortage pattern, verifies the missing color detail, and force deducts it to zero.
+   - Confirms pattern deletion through the in-app confirmation panel.
+
 ## Manual/UI Test Plan
 
 These items still need a device, simulator, or direct manual run before final completion:
@@ -97,7 +110,7 @@ These items still need a device, simulator, or direct manual run before final co
    - Import a clean grid pattern image.
    - Confirm the busy label appears during recognition.
    - Confirm result method/note is shown and recognized counts match the test image.
-   - Open detail modal, full-screen zoom, export pattern Excel, deduct, force deduct, rollback, and delete.
+   - Open full-screen zoom and export pattern Excel.
 
 2. Data tab:
    - Export inventory Excel.
@@ -110,7 +123,7 @@ These items still need a device, simulator, or direct manual run before final co
 4. UI review:
    - Review saved screenshots for visual polish beyond smoke-test assertions.
    - Verify text does not overlap in buttons, cards, tabs, modals, and inventory cells.
-   - Verify native/mobile `Alert.alert` completion prompts are visible; React Native Web did not expose them as browser dialogs in Playwright.
+   - Verify native/mobile `Alert.alert` completion prompts for long actions are visible; React Native Web did not expose them as browser dialogs in Playwright.
 
 ## Environment Notes
 

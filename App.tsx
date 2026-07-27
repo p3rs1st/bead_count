@@ -197,6 +197,8 @@ export default function App() {
   const [accountName, setAccountName] = useState('');
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
+  const [patternActionId, setPatternActionId] = useState<string | null>(null);
+  const [deletePatternId, setDeletePatternId] = useState<string | null>(null);
 
   useEffect(() => {
     loadState().then(setState).catch((error) => {
@@ -281,6 +283,9 @@ export default function App() {
       normalizeMardCode(item.mard) === queryColor.mard || normalizeCocoCode(item.coco) === queryColor.coco,
     )
     : null;
+  const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
+  const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
+  const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
     const current = stateRef.current;
@@ -495,10 +500,6 @@ export default function App() {
   const deductPattern = async (pattern: Pattern, force: boolean) => {
     const shortage = getPatternShortage(activeData.inventory, pattern.beads);
     if (shortage.length && !force) {
-      Alert.alert(
-        '库存不足',
-        shortage.slice(0, 5).map((item) => `${displayCode(item.bead.mard, item.bead.coco)} 缺 ${item.missing}`).join('\n'),
-      );
       return;
     }
     await updateActiveData((data) => ({
@@ -506,22 +507,12 @@ export default function App() {
       patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'deducted' } : item),
     }));
     setSelectedPattern(null);
+    setPatternActionId(null);
     Alert.alert(force ? '已强制扣减' : '已扣减', '库存已经更新。');
   };
 
   const onPatternUsePress = (pattern: Pattern) => {
-    const shortage = getPatternShortage(activeData.inventory, pattern.beads);
-    const message = shortage.length
-      ? `库存不足 ${shortage.length} 种。可取消，或强制扣减至 0。`
-      : '当前库存满足该图纸。';
-    const actions: Parameters<typeof Alert.alert>[2] = [
-      { text: '取消', style: 'cancel' },
-      { text: '数量扣减', onPress: () => deductPattern(pattern, false) },
-    ];
-    if (shortage.length) {
-      actions.push({ text: '数量强制扣减', style: 'destructive', onPress: () => deductPattern(pattern, true) });
-    }
-    Alert.alert('选择图纸操作', message, actions);
+    setPatternActionId(pattern.id);
   };
 
   const rollbackPattern = async (pattern: Pattern) => {
@@ -529,25 +520,19 @@ export default function App() {
       inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, 1)),
       patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'available' } : item),
     }));
+    setPatternActionId(null);
     Alert.alert('已回退图纸', '图纸用量已经加回库存。');
   };
 
-  const deletePattern = (pattern: Pattern) => {
-    Alert.alert('删除图纸', `确认删除「${pattern.name}」？`, [
-      { text: '取消', style: 'cancel' },
-      {
-        text: '删除',
-        style: 'destructive',
-        onPress: async () => {
-          await updateActiveData((data) => ({
-            ...data,
-            patterns: data.patterns.filter((item) => item.id !== pattern.id),
-          }));
-          setSelectedPattern((current) => current?.id === pattern.id ? null : current);
-          setZoomedPattern((current) => current?.id === pattern.id ? null : current);
-        },
-      },
-    ]);
+  const confirmDeletePattern = async (pattern: Pattern) => {
+    await updateActiveData((data) => ({
+      ...data,
+      patterns: data.patterns.filter((item) => item.id !== pattern.id),
+    }));
+    setDeletePatternId(null);
+    setPatternActionId((current) => current === pattern.id ? null : current);
+    setSelectedPattern((current) => current?.id === pattern.id ? null : current);
+    setZoomedPattern((current) => current?.id === pattern.id ? null : current);
   };
 
   const onExportBackup = async () => {
@@ -800,22 +785,42 @@ export default function App() {
                       <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
                     ) : null}
                     <View style={styles.patternActions}>
-                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => setSelectedPattern(pattern)}>
+                      <Pressable
+                        style={[styles.smallButton, !canUsePattern && styles.disabledButton]}
+                        disabled={!canUsePattern}
+                        accessibilityLabel={`${pattern.name} 明细`}
+                        onPress={() => setSelectedPattern(pattern)}
+                      >
                         <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>明细</Text>
                       </Pressable>
-                      <Pressable style={styles.smallButton} onPress={() => setZoomedPattern(pattern)}>
+                      <Pressable style={styles.smallButton} accessibilityLabel={`${pattern.name} 放大`} onPress={() => setZoomedPattern(pattern)}>
                         <Text style={styles.smallButtonText}>放大</Text>
                       </Pressable>
-                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => onPatternUsePress(pattern)}>
+                      <Pressable
+                        style={[styles.smallButton, !canUsePattern && styles.disabledButton]}
+                        disabled={!canUsePattern}
+                        accessibilityLabel={`${pattern.name} 选择`}
+                        onPress={() => onPatternUsePress(pattern)}
+                      >
                         <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>选择</Text>
                       </Pressable>
-                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => rollbackPattern(pattern)}>
+                      <Pressable
+                        style={[styles.smallButton, !canUsePattern && styles.disabledButton]}
+                        disabled={!canUsePattern}
+                        accessibilityLabel={`${pattern.name} 回退`}
+                        onPress={() => rollbackPattern(pattern)}
+                      >
                         <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>回退</Text>
                       </Pressable>
-                      <Pressable style={[styles.smallButton, !canUsePattern && styles.disabledButton]} disabled={!canUsePattern} onPress={() => onExportPattern(pattern)}>
+                      <Pressable
+                        style={[styles.smallButton, !canUsePattern && styles.disabledButton]}
+                        disabled={!canUsePattern}
+                        accessibilityLabel={`${pattern.name} 导出`}
+                        onPress={() => onExportPattern(pattern)}
+                      >
                         <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>导出</Text>
                       </Pressable>
-                      <Pressable style={styles.dangerSmallButton} onPress={() => deletePattern(pattern)}>
+                      <Pressable style={styles.dangerSmallButton} accessibilityLabel={`${pattern.name} 删除`} onPress={() => setDeletePatternId(pattern.id)}>
                         <Text style={styles.dangerSmallButtonText}>删除</Text>
                       </Pressable>
                     </View>
@@ -912,6 +917,69 @@ export default function App() {
             ) : null}
           </ScrollView>
         </SafeAreaView>
+      </Modal>
+
+      <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={() => setPatternActionId(null)}>
+        <View style={styles.dialogBackdrop}>
+          <View style={styles.dialogPanel}>
+            <Text style={styles.dialogTitle}>选择图纸操作</Text>
+            <Text style={styles.dialogBody}>{patternAction?.name}</Text>
+            {patternActionShortage.length ? (
+              <View style={styles.shortagePanel}>
+                <Text style={styles.warningText}>库存不足 {patternActionShortage.length} 种，可强制扣减到 0。</Text>
+                {patternActionShortage.slice(0, 5).map((item) => (
+                  <Text key={item.bead.key} style={styles.shortageText}>
+                    {displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}
+                  </Text>
+                ))}
+              </View>
+            ) : (
+              <Text style={styles.note}>当前库存满足该图纸。</Text>
+            )}
+            <View style={styles.dialogActions}>
+              <Pressable style={styles.compactSecondaryButton} onPress={() => setPatternActionId(null)}>
+                <Text style={styles.compactSecondaryButtonText}>取消</Text>
+              </Pressable>
+              <Pressable
+                style={[styles.primaryButton, patternActionShortage.length > 0 && styles.disabledButton]}
+                disabled={patternActionShortage.length > 0 || !patternAction}
+                onPress={() => patternAction && deductPattern(patternAction, false)}
+              >
+                <Text style={[styles.primaryButtonText, patternActionShortage.length > 0 && styles.disabledButtonText]}>数量扣减</Text>
+              </Pressable>
+              {patternActionShortage.length ? (
+                <Pressable
+                  style={styles.dangerButton}
+                  disabled={!patternAction}
+                  onPress={() => patternAction && deductPattern(patternAction, true)}
+                >
+                  <Text style={styles.dangerButtonText}>数量强制扣减</Text>
+                </Pressable>
+              ) : null}
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={() => setDeletePatternId(null)}>
+        <View style={styles.dialogBackdrop}>
+          <View style={styles.dialogPanel}>
+            <Text style={styles.dialogTitle}>删除图纸</Text>
+            <Text style={styles.dialogBody}>确认删除「{deletePatternTarget?.name}」？</Text>
+            <View style={styles.dialogActions}>
+              <Pressable style={styles.compactSecondaryButton} onPress={() => setDeletePatternId(null)}>
+                <Text style={styles.compactSecondaryButtonText}>取消</Text>
+              </Pressable>
+              <Pressable
+                style={styles.dangerButton}
+                disabled={!deletePatternTarget}
+                onPress={() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)}
+              >
+                <Text style={styles.dangerButtonText}>删除</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
       </Modal>
 
       <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={() => setZoomedPattern(null)}>
@@ -1324,6 +1392,72 @@ const styles = StyleSheet.create({
     color: '#C62828',
     fontSize: 13,
     fontWeight: '700',
+  },
+  dangerButton: {
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: '#C62828',
+    paddingHorizontal: 14,
+  },
+  dangerButtonText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  dialogBackdrop: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(12, 18, 24, 0.42)',
+    padding: 18,
+  },
+  dialogPanel: {
+    gap: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#B9C2CC',
+    backgroundColor: '#FFFFFF',
+    padding: 16,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.2,
+    shadowRadius: 18,
+    elevation: 12,
+  },
+  dialogTitle: {
+    color: '#1C242C',
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  dialogBody: {
+    color: '#42505E',
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  dialogActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: 10,
+  },
+  shortagePanel: {
+    gap: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#F0C36A',
+    backgroundColor: '#FFF8E5',
+    padding: 10,
+  },
+  warningText: {
+    color: '#7A4B00',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  shortageText: {
+    color: '#7A4B00',
+    fontSize: 13,
+    lineHeight: 18,
   },
   note: {
     color: '#52616F',
