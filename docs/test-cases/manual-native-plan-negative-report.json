@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-07-27T21:17:28.406Z",
+  "generatedAt": "2026-07-27T21:21:59.283Z",
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 9,
+  "caseCount": 13,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -87,6 +87,94 @@
         "  actual: 1,",
         "  expected: 2,",
         "  operator: 'strictEqual'",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "blocked-blank-text-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "text evidence is blank",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "blocked-invalid-json-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "JSON evidence must be parseable",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:514:1)",
+        "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
+        "  expected: undefined,",
+        "  operator: 'doesNotThrow'",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "blocked-invalid-png-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "PNG evidence has invalid signature",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "blocked-invalid-webp-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "WebP evidence has invalid signature",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
         "}",
         "Node.js v22.16.0"
       ],

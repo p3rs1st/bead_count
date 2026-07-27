@@ -104,6 +104,12 @@ const writeTestPng = (filePath: string, flat: boolean) => {
 const writeFlatPng = (filePath: string) => writeTestPng(filePath, true);
 const writeSubstantivePng = (filePath: string) => writeTestPng(filePath, false);
 
+const makeRepoRelativeTempEvidence = (fileName: string, content: string | Buffer) => {
+  const evidencePath = path.join(TEMP_DIR, fileName);
+  writeFileSync(evidencePath, content);
+  return path.relative(process.cwd(), evidencePath);
+};
+
 const createdBaseEvidencePaths: string[] = [];
 const writeIfMissing = (filePath: string, write: () => void) => {
   if (!existsSync(filePath)) {
@@ -173,6 +179,36 @@ const negativeCases: NegativeCase[] = [
       const evidencePath = results.results[0].evidence[0];
       assert(evidencePath, "base blocked result must include evidence");
       results.results[0].evidence = [evidencePath, evidencePath];
+    },
+  },
+  {
+    id: "blocked-blank-text-evidence",
+    expectedError: /text evidence is blank/,
+    mutate: (results) => {
+      results.results[0].evidence = [makeRepoRelativeTempEvidence("blank-blocked-evidence.txt", "\n")];
+    },
+  },
+  {
+    id: "blocked-invalid-json-evidence",
+    expectedError: /JSON evidence must be parseable/,
+    mutate: (results) => {
+      results.results[0].evidence = [makeRepoRelativeTempEvidence("invalid-blocked-evidence.json", "{not-json")];
+    },
+  },
+  {
+    id: "blocked-invalid-png-evidence",
+    expectedError: /PNG evidence has invalid signature/,
+    mutate: (results) => {
+      results.results[0].evidence = [
+        makeRepoRelativeTempEvidence("invalid-blocked-evidence.png", "not a png but long enough to pass the size precheck"),
+      ];
+    },
+  },
+  {
+    id: "blocked-invalid-webp-evidence",
+    expectedError: /WebP evidence has invalid signature/,
+    mutate: (results) => {
+      results.results[0].evidence = [makeRepoRelativeTempEvidence("invalid-blocked-evidence.webp", "not a webp")];
     },
   },
   {

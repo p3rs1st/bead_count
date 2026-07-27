@@ -220,7 +220,7 @@ const assertPngEvidence = (caseId: string, evidencePath: string, bytes: Buffer) 
   assert(nonDarkPixels / sampledPixels >= 0.01, `${caseId} PNG evidence is mostly blank dark: ${evidencePath}`);
 };
 
-const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => {
+const assertStructurallyValidRepoEvidence = (caseId: string, evidencePath: string) => {
   const absolutePath = path.join(process.cwd(), evidencePath);
   const stats = statSync(absolutePath);
   assert(stats.isFile(), `${caseId} evidence must be a file: ${evidencePath}`);
@@ -230,7 +230,7 @@ const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => 
   const bytes = readFileSync(absolutePath);
 
   if (extension === ".png") {
-    assertPngEvidence(caseId, evidencePath, bytes);
+    decodePng(caseId, evidencePath, bytes);
     return;
   }
 
@@ -247,10 +247,12 @@ const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => 
     return;
   }
 
-  if (extension === ".mp4") {
+  if (extension === ".webp") {
     assert(
-      bytes.length >= MIN_BINARY_EVIDENCE_BYTES,
-      `${caseId} MP4 evidence is too small to be substantive: ${evidencePath}`,
+      bytes.length >= 12 &&
+        bytes.subarray(0, 4).toString("ascii") === "RIFF" &&
+        bytes.subarray(8, 12).toString("ascii") === "WEBP",
+      `${caseId} WebP evidence has invalid signature: ${evidencePath}`,
     );
     return;
   }
@@ -259,6 +261,18 @@ const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => 
     bytes.length >= MIN_BINARY_EVIDENCE_BYTES,
     `${caseId} binary evidence is too small to be substantive: ${evidencePath}`,
   );
+};
+
+const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => {
+  const extension = path.extname(evidencePath).toLowerCase();
+  const bytes = readFileSync(path.join(process.cwd(), evidencePath));
+
+  if (extension === ".png") {
+    assertPngEvidence(caseId, evidencePath, bytes);
+    return;
+  }
+
+  assertStructurallyValidRepoEvidence(caseId, evidencePath);
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
@@ -387,6 +401,7 @@ for (const result of results.results) {
       assert(evidencePath.trim().length > 0, `${result.caseId} has blank evidence entry`);
       if (isRepoEvidencePath(evidencePath)) {
         assert(existsInRepo(evidencePath), `${result.caseId} references missing evidence: ${evidencePath}`);
+        assertStructurallyValidRepoEvidence(result.caseId, evidencePath);
       }
     }
     assert(result.observations.trim().length > 0, `${result.caseId} ${result.status} without observations`);
