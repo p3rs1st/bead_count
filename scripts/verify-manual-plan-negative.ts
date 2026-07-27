@@ -239,6 +239,28 @@ const negativeCases: NegativeCase[] = [
       }
     },
   },
+  {
+    id: "passed-human-review-without-native-screen",
+    expectedError: /human-visual-review passed evidence must include native screen image or video evidence/,
+    mutate: (results) => {
+      results.summary.overallStatus = "passed";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        if (result.caseId === "human-visual-review") {
+          result.evidence = [
+            ...cleanPassedEvidence,
+            "docs/test-cases/visual-review-report.json",
+            "docs/test-cases/web-visual-review-report.json",
+            makeCaseNotesEvidence(result.caseId),
+          ];
+        } else {
+          result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+        }
+      }
+    },
+  },
 ];
 
 mkdirSync(TEMP_DIR, { recursive: true });

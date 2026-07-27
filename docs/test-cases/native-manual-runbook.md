@@ -78,7 +78,7 @@ Suggested names:
 | `native-export-share-sheets` | `native-export-share-sheet.png`, `native-export-completion.png`, `native-export-share-sheets-notes.txt` |
 | `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png` or `native-runtime-responsiveness.mp4`, `native-runtime-responsiveness-notes.txt` |
 | `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
-| `human-visual-review` | `human-visual-review-notes.txt`, plus any native screenshots that show reviewed screens |
+| `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-screens.png`, plus any other native screenshots or videos that show reviewed screens |
 
 Every `passed` result must include at least as many evidence entries as the `requiredEvidence` list for that case in `manual-native-plan.json`. Evidence paths should be repo-relative, for example:
 
@@ -99,6 +99,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - `.json` evidence must be parseable JSON.
 - `.txt`, `.md`, `.csv`, `.log`, `.xml`, `.ts`, and `.tsx` evidence must contain nonblank text.
 - `.mp4` and other binary evidence must be at least 1024 bytes.
+- A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one native screen image or video under `docs/test-cases/native-device-evidence/`.
 
 ## Case Execution Checklist
 

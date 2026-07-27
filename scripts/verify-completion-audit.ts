@@ -2019,6 +2019,7 @@ const requiredManualNegativeCases = [
   "passed-flat-png-evidence",
   "passed-missing-base-device-evidence",
   "passed-only-notes-case-specific-evidence",
+  "passed-human-review-without-native-screen",
 ];
 assert.equal(
   manualPlanNegativeReport.caseCount,

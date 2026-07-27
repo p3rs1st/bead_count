@@ -198,6 +198,14 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
         result.evidence.includes("docs/test-cases/web-visual-review-report.json"),
       "human visual review draft evidence must include existing Web visual review reports",
     );
+    assert(
+      result.evidence.some(
+        (evidencePath) =>
+          evidencePath.startsWith("docs/test-cases/native-device-evidence/") &&
+          (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+      ),
+      "human visual review draft evidence must include native screen image or video evidence",
+    );
   } else {
     assert(baseEvidencePresent, `${manualCase.id} draft evidence must include base adb/device/current-screen evidence`);
     assert(

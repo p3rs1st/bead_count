@@ -272,6 +272,15 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
         result.evidence.includes("docs/test-cases/web-visual-review-report.json"),
       "human-visual-review passed evidence must include saved Web visual review reports",
     );
+    assert(
+      result.evidence.some(
+        (evidencePath) =>
+          evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+          (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")) &&
+          !BASE_DEVICE_EVIDENCE.includes(evidencePath),
+      ),
+      "human-visual-review passed evidence must include native screen image or video evidence",
+    );
     return;
   }
 
