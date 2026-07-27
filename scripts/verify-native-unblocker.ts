@@ -1,0 +1,218 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type CommandResult = {
+  command: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  stdoutTail: string[];
+  stderrTail: string[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-unblocker-report.json");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
+const AVDMANAGER = path.join(SDK_ROOT, "cmdline-tools", "latest", "bin", "avdmanager");
+const NATIVE_LAUNCH_REPORT = path.join(ARTIFACT_DIR, "native-launch-attempt-report.json");
+
+const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const run = (command: string, timeout = 15000): CommandResult => {
+  const result = spawnSync("bash", ["-lc", command], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+
+  return {
+    command,
+    exitCode: result.status,
+    signal: result.signal,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+};
+
+const readJsonIfExists = <T>(filePath: string): T | undefined =>
+  existsSync(filePath) ? (JSON.parse(readFileSync(filePath, "utf8")) as T) : undefined;
+
+const parseAdbDevices = (stdoutTail: string[]) => {
+  const lines = stdoutTail.map((line) => line.trim()).filter((line) => line && !line.startsWith("List of devices"));
+  return lines.map((line) => {
+    const [serial = "unknown", state = "unknown"] = line.split(/\s+/);
+    return { serial, state, raw: line };
+  });
+};
+
+const parseAvdNames = (stdoutTail: string[]) =>
+  stdoutTail
+    .map((line) => line.match(/^\s*Name:\s*(.+)$/)?.[1]?.trim())
+    .filter((name): name is string => Boolean(name));
+
+type NativeLaunchReport = {
+  headlessPersistedUiProbeAttempt?: {
+    packageEvidence: {
+      packagePersistedBeforeInstall: boolean;
+      skippedInstallBecausePackageAlreadyPresent: boolean;
+    };
+    launchEvidence: {
+      exitCode: number;
+      errorType: string;
+      appPidFound: boolean;
+    };
+    uiEvidence: {
+      fallbackHomeVisible: boolean;
+      mainActivityVisible: boolean;
+      result: string;
+    };
+  };
+  headlessQuickUiCaptureAttempt?: {
+    bootEvidence: {
+      sysBootCompletedReached: boolean;
+    };
+    installEvidence: {
+      pushedApk: boolean;
+      installCompleted: boolean;
+      exitCode: number;
+    };
+    launchEvidence: {
+      exitCode: number;
+      status: string;
+      activity: string;
+    };
+    uiEvidence: {
+      screenshotBytes: number;
+      mostlyDark: boolean;
+      result: string;
+    };
+  };
+};
+
+const adbDevicesResult = run(`${ADB} devices -l`);
+const avdListResult = run(`${AVDMANAGER} list avd`, 30000);
+const accelCheckResult = run(`${EMULATOR} -accel-check`);
+const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
+const onlineAdbDevices = adbDevices.filter((device) => device.state === "device");
+const avdNames = parseAvdNames(avdListResult.stdoutTail);
+const nativeLaunchReport = readJsonIfExists<NativeLaunchReport>(NATIVE_LAUNCH_REPORT);
+
+const packageReuseEvidence = nativeLaunchReport?.headlessPersistedUiProbeAttempt;
+const quickCaptureEvidence = nativeLaunchReport?.headlessQuickUiCaptureAttempt;
+const kvmUnavailable = !existsSync("/dev/kvm") || /KVM requires a CPU that supports vmx or svm/.test(
+  [...accelCheckResult.stdoutTail, ...accelCheckResult.stderrTail].join("\n"),
+);
+const hardwareAcceleratedEmulatorAvailable = existsSync("/dev/kvm") && accelCheckResult.exitCode === 0;
+const realOrStableDeviceAvailable = onlineAdbDevices.length > 0;
+const reuseInstalledPackageAlreadyFailed = Boolean(
+  packageReuseEvidence?.packageEvidence.packagePersistedBeforeInstall &&
+    packageReuseEvidence.packageEvidence.skippedInstallBecausePackageAlreadyPresent &&
+    packageReuseEvidence.launchEvidence.exitCode !== 0 &&
+    packageReuseEvidence.uiEvidence.fallbackHomeVisible &&
+    !packageReuseEvidence.uiEvidence.mainActivityVisible,
+);
+const quickCaptureStillNotUsable = Boolean(
+  quickCaptureEvidence?.bootEvidence.sysBootCompletedReached &&
+    quickCaptureEvidence.installEvidence.pushedApk &&
+    !quickCaptureEvidence.installEvidence.installCompleted &&
+    quickCaptureEvidence.launchEvidence.exitCode === 0 &&
+    quickCaptureEvidence.launchEvidence.status === "ok" &&
+    quickCaptureEvidence.uiEvidence.screenshotBytes > 1024 &&
+    quickCaptureEvidence.uiEvidence.mostlyDark,
+);
+const localUnblockerAvailable = realOrStableDeviceAvailable || hardwareAcceleratedEmulatorAvailable;
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  passed: true,
+  currentEnvironment: {
+    androidSdkRoot: SDK_ROOT,
+    adbExists: existsSync(ADB),
+    emulatorExists: existsSync(EMULATOR),
+    avdmanagerExists: existsSync(AVDMANAGER),
+    devKvmExists: existsSync("/dev/kvm"),
+  },
+  adb: {
+    command: adbDevicesResult.command,
+    exitCode: adbDevicesResult.exitCode,
+    devices: adbDevices,
+    onlineDeviceCount: onlineAdbDevices.length,
+    realOrStableDeviceAvailable,
+    stdoutTail: adbDevicesResult.stdoutTail,
+    stderrTail: adbDevicesResult.stderrTail,
+  },
+  avd: {
+    command: avdListResult.command,
+    exitCode: avdListResult.exitCode,
+    names: avdNames,
+    configuredAvdCount: avdNames.length,
+    stdoutTail: avdListResult.stdoutTail,
+    stderrTail: avdListResult.stderrTail,
+  },
+  acceleration: {
+    command: accelCheckResult.command,
+    exitCode: accelCheckResult.exitCode,
+    kvmUnavailable,
+    hardwareAcceleratedEmulatorAvailable,
+    stdoutTail: accelCheckResult.stdoutTail,
+    stderrTail: accelCheckResult.stderrTail,
+  },
+  priorRuntimeEvidence: {
+    packageReuseAlreadyTriedAndBlocked: reuseInstalledPackageAlreadyFailed,
+    packageReuseResult: packageReuseEvidence?.uiEvidence.result ?? "missing",
+    quickCaptureAlreadyTriedAndBlocked: quickCaptureStillNotUsable,
+    quickCaptureResult: quickCaptureEvidence?.uiEvidence.result ?? "missing",
+  },
+  assessment: {
+    localUnblockerAvailable,
+    result: localUnblockerAvailable
+      ? "native_target_available_manual_validation_can_start"
+      : "no_current_local_native_unblocker_available",
+    reason: localUnblockerAvailable
+      ? "At least one adb device is online or the emulator reports hardware acceleration."
+      : "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI.",
+  },
+  nextActions: localUnblockerAvailable
+    ? [
+        "Run the optimized Android APK or Expo app on the available native target.",
+        "Execute docs/test-cases/manual-native-plan.json.",
+        "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.json.",
+      ]
+    : [
+        "Use a host with hardware virtualization/KVM or connect a real Android device.",
+        "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
+        "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence.",
+      ],
+  limitation:
+    "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation.",
+};
+
+assert.equal(report.currentEnvironment.adbExists, true, "adb must exist for native unblocker assessment");
+assert.equal(report.currentEnvironment.emulatorExists, true, "emulator must exist for native unblocker assessment");
+assert.equal(report.currentEnvironment.avdmanagerExists, true, "avdmanager must exist for native unblocker assessment");
+assert(report.avd.configuredAvdCount >= 1, "native unblocker assessment must see at least one configured AVD");
+assert.equal(
+  report.priorRuntimeEvidence.packageReuseAlreadyTriedAndBlocked,
+  true,
+  "native unblocker assessment expects persisted package reuse blocker evidence",
+);
+assert.equal(
+  report.priorRuntimeEvidence.quickCaptureAlreadyTriedAndBlocked,
+  true,
+  "native unblocker assessment expects quick UI capture blocker evidence",
+);
+assert(
+  /does not launch the app/.test(report.limitation),
+  "native unblocker limitation must keep runtime gap explicit",
+);
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native unblocker assessment generated: ${report.assessment.result}.`);

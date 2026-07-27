@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-07-27T19:33:36.452Z",
+  "passed": true,
+  "currentEnvironment": {
+    "androidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
+    "adbExists": true,
+    "emulatorExists": true,
+    "avdmanagerExists": true,
+    "devKvmExists": false
+  },
+  "adb": {
+    "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+    "exitCode": 0,
+    "devices": [],
+    "onlineDeviceCount": 0,
+    "realOrStableDeviceAvailable": false,
+    "stdoutTail": [
+      "List of devices attached"
+    ],
+    "stderrTail": []
+  },
+  "avd": {
+    "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/avdmanager list avd",
+    "exitCode": 0,
+    "names": [
+      "bead_count_api30_light",
+      "bead_count_api35",
+      "bead_count_api35_light"
+    ],
+    "configuredAvdCount": 3,
+    "stdoutTail": [
+      "    Name: bead_count_api30_light",
+      "  Device: Nexus 5 (Google)",
+      "    Path: /home/liucaiyu/.android/avd/bead_count_api30_light.avd",
+      "  Target: Google APIs (Google Inc.)",
+      "          Based on: Android 11.0 (R) Tag/ABI: google_apis/x86_64",
+      "  Sdcard: 512 MB",
+      "---------",
+      "    Name: bead_count_api35",
+      "  Device: pixel_5 (Google)",
+      "    Path: /home/liucaiyu/.android/avd/bead_count_api35.avd",
+      "  Target: Google APIs (Google Inc.)",
+      "          Based on: Android API 35 Tag/ABI: google_apis/x86_64",
+      "  Sdcard: 512 MB",
+      "---------",
+      "    Name: bead_count_api35_light",
+      "  Device: Nexus 5 (Google)",
+      "    Path: /home/liucaiyu/.android/avd/bead_count_api35_light.avd",
+      "  Target: Google APIs (Google Inc.)",
+      "          Based on: Android API 35 Tag/ABI: google_apis/x86_64",
+      "  Sdcard: 512 MB"
+    ],
+    "stderrTail": []
+  },
+  "acceleration": {
+    "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+    "exitCode": 3,
+    "kvmUnavailable": true,
+    "hardwareAcceleratedEmulatorAvailable": false,
+    "stdoutTail": [
+      "accel:",
+      "3",
+      "KVM requires a CPU that supports vmx or svm",
+      "accel"
+    ],
+    "stderrTail": []
+  },
+  "priorRuntimeEvidence": {
+    "packageReuseAlreadyTriedAndBlocked": true,
+    "packageReuseResult": "persisted_package_probe_captured_system_screenshot_but_activity_start_failed",
+    "quickCaptureAlreadyTriedAndBlocked": true,
+    "quickCaptureResult": "start_ok_screenshot_captured_but_not_usable_app_ui"
+  },
+  "assessment": {
+    "localUnblockerAvailable": false,
+    "result": "no_current_local_native_unblocker_available",
+    "reason": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI."
+  },
+  "nextActions": [
+    "Use a host with hardware virtualization/KVM or connect a real Android device.",
+    "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
+    "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence."
+  ],
+  "limitation": "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation."
+}

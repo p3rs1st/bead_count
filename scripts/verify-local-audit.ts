@@ -77,6 +77,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-launch-attempt-report.json"],
   },
   {
+    id: "native-unblocker",
+    command: "npm run test:native-unblocker",
+    purpose: "Record whether this machine has a currently viable native unblocker target.",
+    requiredArtifacts: ["docs/test-cases/native-unblocker-report.json"],
+  },
+  {
     id: "native-direct-build-attempt",
     command: "npm run test:native-direct-build-attempt",
     purpose: "Record direct Android prebuild and APK build feasibility.",

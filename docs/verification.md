@@ -38,6 +38,7 @@ npm run test:native-file-helpers
 npm run test:native-bundles
 npm run test:android-emulator-probe
 npm run test:native-readiness
+npm run test:native-unblocker
 npm run test:manual-plan
 npm run test:completion-audit
 npm run test:local-audit
@@ -102,6 +103,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/native-bundle-report.json`
 - `docs/test-cases/android-emulator-probe-report.json`
 - `docs/test-cases/native-readiness-report.json`
+- `docs/test-cases/native-unblocker-report.json`
 - `docs/test-cases/manual-native-plan.json`
 - `docs/test-cases/manual-native-results.template.json`
 - `docs/test-cases/manual-native-results.json`
@@ -311,7 +313,14 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/native-readiness-report.json`.
    - This does not execute picker, share-sheet, gesture, or responsiveness cases.
 
-23. Manual/native verification plan:
+23. Native unblocker assessment:
+   - Checks current `adb devices -l`, configured AVDs, `/dev/kvm`, and emulator acceleration status without launching another emulator.
+   - Cross-checks prior persisted-package reuse and quick UI capture evidence from `docs/test-cases/native-launch-attempt-report.json`.
+   - Records the current blocker result: no adb device is online, hardware-accelerated emulator execution is unavailable on this host, and the prior package-reuse/quick-capture paths did not produce usable bead_count app UI.
+   - Saves `docs/test-cases/native-unblocker-report.json`.
+   - This does not execute picker, share-sheet, gesture, responsiveness, or native visual review cases; it only records whether there is a current local path worth using for those cases.
+
+24. Manual/native verification plan:
    - Defines the required native simulator or real-device cases that Web automation cannot prove.
    - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixture.
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
@@ -321,19 +330,20 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
-24. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native direct build attempt, Android emulator probe, native readiness, and manual plan verifiers.
+25. Local audit:
+   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native direct build attempt, Android emulator probe, native readiness, and manual plan verifiers.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
    - Explicitly excludes native simulator or real-device app execution because emulator boot evidence does not execute the Expo app or manual/native cases.
    - Saves `docs/test-cases/local-audit-report.json`.
    - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
 
-25. Completion audit:
+26. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
    - Verifies the native readiness report before relying on environment capability claims.
+   - Verifies the native unblocker report before relying on current local blocker claims.
    - Verifies the manual/native plan report before relying on unfinished native/manual status.
    - Records remaining blocker groups for native runtime execution and manual visual/gesture review.
    - Saves `docs/test-cases/completion-audit-report.json`.
@@ -345,6 +355,8 @@ These items still need a device, simulator, or direct manual run before final co
 The executable plan is saved in `docs/test-cases/manual-native-plan.json`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because the available Android emulator evidence still does not allow reliable native interaction. After device execution, update that same results file with tester, execution time, environment, evidence, observations, and passed status for each completed case. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
 
 Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. Re-run `npm run test:native-readiness` before starting native/manual execution.
+
+Current native unblocker assessment is saved in `docs/test-cases/native-unblocker-report.json`. It records that no adb device is currently online, `/dev/kvm` is unavailable, emulator acceleration check fails, and the already-recorded persisted-package reuse plus quick UI capture probes did not produce usable bead_count app UI. Further native/manual progress therefore needs a KVM-capable host, a stable simulator, or a real Android device rather than another identical local headless retry.
 
 Android SDK tools, an API 35 x86_64 system image, the original `bead_count_api35` AVD, and the reduced `bead_count_api35_light` AVD are installed under `/data00/home/liucaiyu/Android/Sdk`. The current probe in `docs/test-cases/android-emulator-probe-report.json` reaches adb-online state on the reduced AVD under software acceleration, but this host lacks KVM hardware virtualization and the recorded probe does not establish app launch or native/manual execution evidence.
 

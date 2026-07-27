@@ -32,6 +32,7 @@
       "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded. A recommended-port headless probe on emulator-5582 avoided the outside-range adb port warning but did not complete boot or reach install/UI evidence. A quick UI capture probe reached sys.boot_completed=1, got Status: ok from direct am start, and captured a PNG, but the screenshot was mostly dark transition/system UI and not usable bead_count screens.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-unblocker-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
         "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
@@ -71,6 +72,7 @@
       "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded. A recommended-port headless probe on emulator-5582 avoided the outside-range adb port warning but did not complete boot or reach install/UI evidence. A quick UI capture probe reached sys.boot_completed=1, got Status: ok from direct am start, and captured a PNG, but the screenshot was mostly dark transition/system UI and not usable bead_count screens.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-unblocker-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
         "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
@@ -110,6 +112,7 @@
       "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded. A recommended-port headless probe on emulator-5582 avoided the outside-range adb port warning but did not complete boot or reach install/UI evidence. A quick UI capture probe reached sys.boot_completed=1, got Status: ok from direct am start, and captured a PNG, but the screenshot was mostly dark transition/system UI and not usable bead_count screens.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-unblocker-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
         "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
@@ -149,6 +152,7 @@
       "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded. A recommended-port headless probe on emulator-5582 avoided the outside-range adb port warning but did not complete boot or reach install/UI evidence. A quick UI capture probe reached sys.boot_completed=1, got Status: ok from direct am start, and captured a PNG, but the screenshot was mostly dark transition/system UI and not usable bead_count screens.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-unblocker-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
         "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
@@ -188,6 +192,7 @@
       "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded. A recommended-port headless probe on emulator-5582 avoided the outside-range adb port warning but did not complete boot or reach install/UI evidence. A quick UI capture probe reached sys.boot_completed=1, got Status: ok from direct am start, and captured a PNG, but the screenshot was mostly dark transition/system UI and not usable bead_count screens.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-unblocker-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
         "docs/test-cases/native-runtime/android-api35-dumpsys-processes.txt",
@@ -228,6 +233,7 @@
       "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded. A recommended-port headless probe on emulator-5582 avoided the outside-range adb port warning but did not complete boot or reach install/UI evidence. A quick UI capture probe reached sys.boot_completed=1, got Status: ok from direct am start, and captured a PNG, but the screenshot was mostly dark transition/system UI and not usable bead_count screens.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-unblocker-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
         "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
@@ -269,6 +275,7 @@
         "docs/test-cases/visual-review-report.json",
         "docs/test-cases/ui-artifact-report.json",
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-unblocker-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
         "docs/test-cases/native-runtime/android-api35-launch.png",
