@@ -70,6 +70,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-bundle-report.json"],
   },
   {
+    id: "android-emulator-probe",
+    command: "npm run test:android-emulator-probe",
+    purpose: "Record Android SDK, AVD, emulator acceleration, and boot probe status.",
+    requiredArtifacts: ["docs/test-cases/android-emulator-probe-report.json"],
+  },
+  {
     id: "native-readiness",
     command: "npm run test:native-readiness",
     purpose: "Record whether this machine can launch native simulator or real-device validation.",

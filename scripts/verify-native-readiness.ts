@@ -33,6 +33,18 @@ const run = (cmd: string, args: string[]) =>
     encoding: "utf8",
     timeout: 15000,
   });
+const androidSdkLocalLibraryPath = () => {
+  const result = spawnSync(
+    "bash",
+    ["-lc", "find /data00/home/liucaiyu/Android/Sdk/local-libs -type d -path '*/usr/lib/x86_64-linux-gnu*' 2>/dev/null | paste -sd: -"],
+    {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      timeout: 5000,
+    },
+  );
+  return result.stdout.trim();
+};
 
 const commandPath = (name: string) => {
   const result = spawnSync("bash", ["-lc", `command -v ${name}`], { encoding: "utf8" });
@@ -50,8 +62,13 @@ const executableExists = (filePath: string) => {
   }
 };
 
-const runToolVersion = (toolPath: string, versionArgs: string[]) => {
-  const versionResult = run(toolPath, versionArgs);
+const runToolVersion = (toolPath: string, versionArgs: string[], env?: Record<string, string>) => {
+  const versionResult = spawnSync(toolPath, versionArgs, {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 15000,
+    env: env ? { ...process.env, ...env } : process.env,
+  });
   return {
     version: firstLine(`${versionResult.stdout}${versionResult.stderr}`),
     status: versionResult.status,
@@ -77,7 +94,12 @@ const checkCommand = (name: string, versionArgs?: string[], candidatePath?: stri
   };
 
   if (versionArgs) {
-    const versionResult = runToolVersion(toolPath, versionArgs);
+    const localLibs = name === "emulator" && candidatePath ? androidSdkLocalLibraryPath() : "";
+    const versionResult = runToolVersion(
+      toolPath,
+      versionArgs,
+      localLibs ? { LD_LIBRARY_PATH: [localLibs, process.env.LD_LIBRARY_PATH].filter(Boolean).join(":") } : undefined,
+    );
     check.version = versionResult.version;
     if (versionResult.status !== 0) {
       check.note = `Version command exited with status ${versionResult.status}.`;
@@ -200,6 +222,7 @@ const requiredScripts = [
   "test:native-readiness",
   "test:native-file-helpers",
   "test:native-bundles",
+  "test:android-emulator-probe",
   "test:manual-plan",
 ];
 const requiredManualCategories = [
@@ -247,16 +270,41 @@ const missingFixtures = fixtureStatus.filter((item) => item.required && !item.pr
 const missingManualCategories = manualCategoryStatus
   .filter((item) => item.requiredCaseCount === 0)
   .map((item) => item.category);
+const androidEmulatorProbe = fileExists("docs/test-cases/android-emulator-probe-report.json")
+  ? (readJson<{
+      passed: boolean;
+      sdk: {
+        root: string;
+        adbExists: boolean;
+        emulatorExists: boolean;
+        localLibsPresent: boolean;
+      };
+      avd: {
+        name: string;
+        configExists: boolean;
+        configSummary: {
+          api: string;
+          device: string;
+        };
+      };
+      bootProbe: {
+        attempted: boolean;
+        reachedStartup: boolean;
+        bootCompleted: boolean;
+        result: string;
+        timeoutSeconds: number;
+      };
+      limitation: string;
+    }>("docs/test-cases/android-emulator-probe-report.json"))
+  : undefined;
 
 assert.deepEqual(missingDependencies, [], `Missing native dependencies: ${missingDependencies.join(", ")}`);
 assert.deepEqual(missingScripts, [], `Missing native scripts: ${missingScripts.join(", ")}`);
 assert.deepEqual(missingFixtures, [], `Missing native/manual fixtures: ${missingFixtures.join(", ")}`);
 assert.deepEqual(missingManualCategories, [], `Missing manual plan categories: ${missingManualCategories.join(", ")}`);
 
-const androidAutomatedReady =
-  commandChecks.expo.available &&
-  commandChecks.adb.available &&
-  (commandChecks.emulator.available || adbDevices.connectedDeviceCount > 0);
+const androidEmulatorBootReady = Boolean(androidEmulatorProbe?.bootProbe.bootCompleted);
+const androidAutomatedReady = commandChecks.expo.available && commandChecks.adb.available && (adbDevices.connectedDeviceCount > 0 || androidEmulatorBootReady);
 const iosAutomatedReady = commandChecks.expo.available && commandChecks.xcrun.available;
 const automatedNativeReady = androidAutomatedReady || iosAutomatedReady;
 const manualExpoStartReady = commandChecks.expo.available;
@@ -273,7 +321,9 @@ const blockers = [
     ? [
         {
           area: "android",
-          reason: "Automated Android native validation needs adb plus either an emulator command or an adb-visible device.",
+          reason: androidEmulatorProbe?.bootProbe.attempted
+            ? `Android SDK and AVD are installed, but the emulator probe result is ${androidEmulatorProbe.bootProbe.result}; automated Android validation still needs an adb-online booted emulator or a real device.`
+            : "Automated Android native validation needs adb plus an adb-online booted emulator or a real device.",
         },
       ]
     : []),
@@ -304,6 +354,15 @@ const report = {
     HOME: homeDir,
   },
   androidSdkCandidates,
+  androidEmulatorProbe: androidEmulatorProbe
+    ? {
+        passed: androidEmulatorProbe.passed,
+        sdk: androidEmulatorProbe.sdk,
+        avd: androidEmulatorProbe.avd,
+        bootProbe: androidEmulatorProbe.bootProbe,
+        limitation: androidEmulatorProbe.limitation,
+      }
+    : undefined,
   dependencyStatus,
   scriptStatus,
   fixtureStatus,
@@ -316,7 +375,9 @@ const report = {
         "Record results in docs/test-cases/manual-native-results.json.",
       ]
     : [
-        "Install or expose Android adb/emulator tools, or run on a machine with xcrun and iOS simulator support.",
+        androidEmulatorProbe?.bootProbe.attempted
+          ? "Use a host with hardware virtualization/KVM or connect a real Android device so adb can reach an online booted target."
+          : "Install or expose Android adb/emulator tools, or run on a machine with xcrun and iOS simulator support.",
         "Alternatively run the Expo app on a real device and record manual evidence in docs/test-cases/manual-native-results.json.",
         "Re-run npm run test:native-readiness, npm run test:manual-plan, and npm run test:completion-audit after results are recorded.",
       ],

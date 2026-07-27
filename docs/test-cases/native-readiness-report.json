@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T12:05:38.227Z",
+  "generatedAt": "2026-07-27T12:32:44.131Z",
   "automatedNativeReady": false,
   "manualExpoStartReady": true,
   "readiness": {
@@ -24,13 +24,19 @@
     },
     "adb": {
       "name": "adb",
-      "available": false,
-      "note": "Command is not available on PATH."
+      "available": true,
+      "path": "/home/liucaiyu/Android/Sdk/platform-tools/adb",
+      "source": "candidate",
+      "version": "Android Debug Bridge version 1.0.41",
+      "note": "Command is not on PATH, but a candidate executable was found in an Android SDK directory."
     },
     "emulator": {
       "name": "emulator",
-      "available": false,
-      "note": "Command is not available on PATH."
+      "available": true,
+      "path": "/home/liucaiyu/Android/Sdk/emulator/emulator",
+      "source": "candidate",
+      "version": "Android emulator version 36.6.11.0 (build_id 15507667) (CL:N/A)",
+      "note": "Command is not on PATH, but a candidate executable was found in an Android SDK directory."
     },
     "xcrun": {
       "name": "xcrun",
@@ -39,10 +45,10 @@
     }
   },
   "adbDevices": {
-    "checked": false,
+    "checked": true,
     "connectedDeviceCount": 0,
     "devices": [],
-    "note": "adb is not available, so Android device enumeration was skipped."
+    "note": "No adb-connected Android device is visible."
   },
   "environment": {
     "ANDROID_HOME": "",
@@ -53,11 +59,11 @@
     {
       "path": "/home/liucaiyu/Android/Sdk",
       "source": "$HOME/Android/Sdk",
-      "exists": false,
+      "exists": true,
       "adbPath": "/home/liucaiyu/Android/Sdk/platform-tools/adb",
-      "adbExists": false,
+      "adbExists": true,
       "emulatorPath": "/home/liucaiyu/Android/Sdk/emulator/emulator",
-      "emulatorExists": false
+      "emulatorExists": true
     },
     {
       "path": "/home/liucaiyu/Library/Android/sdk",
@@ -89,13 +95,69 @@
     {
       "path": "/data00/home/liucaiyu/Android/Sdk",
       "source": "/data00/home/liucaiyu/Android/Sdk",
-      "exists": false,
+      "exists": true,
       "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
-      "adbExists": false,
+      "adbExists": true,
       "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
-      "emulatorExists": false
+      "emulatorExists": true
     }
   ],
+  "androidEmulatorProbe": {
+    "passed": true,
+    "sdk": {
+      "root": "/data00/home/liucaiyu/Android/Sdk",
+      "exists": true,
+      "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+      "adbExists": true,
+      "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
+      "emulatorExists": true,
+      "localLibsPath": "/data00/home/liucaiyu/Android/Sdk/local-libs",
+      "localLibsPresent": true
+    },
+    "avd": {
+      "name": "bead_count_api35",
+      "configPath": "/home/liucaiyu/.android/avd/bead_count_api35.avd/config.ini",
+      "configExists": true,
+      "configSummary": {
+        "api": "android-35/google_apis/x86_64",
+        "device": "pixel_5",
+        "gpuEnabled": false
+      }
+    },
+    "bootProbe": {
+      "attempted": true,
+      "command": "emulator @bead_count_api35 -no-window -no-audio -no-boot-anim -gpu software -no-accel -no-snapshot -no-metrics",
+      "timeoutSeconds": 45,
+      "reachedStartup": true,
+      "bootCompleted": false,
+      "result": "startup_timeout_without_adb_online",
+      "exitCode": 124,
+      "signal": null,
+      "stdoutTail": [
+        "INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2412178/jwks/cade0413-eda6-417a-ba98-8eb043ab28d4/active.jwk",
+        "INFO         | Scanning /run/user/1001/avd/running/2412178/jwks/cade0413-eda6-417a-ba98-8eb043ab28d4 for jwk keys.",
+        "INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token",
+        "INFO         | Advertising in: /run/user/1001/avd/running/pid_2412178.ini",
+        "INFO         | Activated packet streamer for bluetooth emulation",
+        "INFO         | Successfully initialized netsim WiFi",
+        "INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 ",
+        "INFO         | setDisplayActiveConfig: id:0, 1080x2340",
+        "INFO         | emulatorSetupEnvironment: Environment scene is not required",
+        "USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.",
+        "INFO         | Wait for emulator (pid 2412178) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
+        "USER_INFO    | Snapshots have been disabled by the user, save request is ignored.",
+        "INFO         | Saving snapshot 'default_boot' using 0 ms",
+        "ERROR        | stop: Not implemented",
+        "INFO         | removeAll",
+        "WARNING      | Netsim Wifi localhost:14791 is gone due to CANCELLED"
+      ],
+      "stderrTail": [
+        "WARNING: cannnot unmap ptr 0x7f655e01a000 as it is in the protected range from 0x7f655e01a000 to 0x7f65fe21a000",
+        "WARNING: cannnot unmap ptr 0x7f65fe201000 as it is in the protected range from 0x7f655e01a000 to 0x7f65fe21a000"
+      ]
+    },
+    "limitation": "This records Android SDK and emulator readiness only. The emulator did not reach an adb-online booted device, so this does not execute the Expo app, OS pickers, share sheets, gestures, or native responsiveness cases."
+  },
   "dependencyStatus": [
     {
       "name": "expo",
@@ -153,6 +215,11 @@
       "name": "test:native-bundles",
       "present": true,
       "command": "tsx scripts/verify-native-bundles.ts"
+    },
+    {
+      "name": "test:android-emulator-probe",
+      "present": true,
+      "command": "tsx scripts/verify-android-emulator-probe.ts"
     },
     {
       "name": "test:manual-plan",
@@ -215,7 +282,7 @@
   "blockers": [
     {
       "area": "android",
-      "reason": "Automated Android native validation needs adb plus either an emulator command or an adb-visible device."
+      "reason": "Android SDK and AVD are installed, but the emulator probe result is startup_timeout_without_adb_online; automated Android validation still needs an adb-online booted emulator or a real device."
     },
     {
       "area": "ios",
@@ -223,7 +290,7 @@
     }
   ],
   "nextActions": [
-    "Install or expose Android adb/emulator tools, or run on a machine with xcrun and iOS simulator support.",
+    "Use a host with hardware virtualization/KVM or connect a real Android device so adb can reach an online booted target.",
     "Alternatively run the Expo app on a real device and record manual evidence in docs/test-cases/manual-native-results.json.",
     "Re-run npm run test:native-readiness, npm run test:manual-plan, and npm run test:completion-audit after results are recorded."
   ],

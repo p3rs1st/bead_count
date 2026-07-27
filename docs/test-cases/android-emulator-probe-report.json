@@ -1,0 +1,158 @@
+{
+  "generatedAt": "2026-07-27T12:32:43.429Z",
+  "passed": true,
+  "sdk": {
+    "root": "/data00/home/liucaiyu/Android/Sdk",
+    "exists": true,
+    "adbPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+    "adbExists": true,
+    "emulatorPath": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator",
+    "emulatorExists": true,
+    "localLibsPath": "/data00/home/liucaiyu/Android/Sdk/local-libs",
+    "localLibsPresent": true
+  },
+  "avd": {
+    "name": "bead_count_api35",
+    "configPath": "/home/liucaiyu/.android/avd/bead_count_api35.avd/config.ini",
+    "configExists": true,
+    "configSummary": {
+      "api": "android-35/google_apis/x86_64",
+      "device": "pixel_5",
+      "gpuEnabled": false
+    }
+  },
+  "commands": {
+    "sdkManagerVersion": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/data00/home/liucaiyu/Android/Sdk --version",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "7.0"
+      ],
+      "stderrTail": []
+    },
+    "installedPackages": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/data00/home/liucaiyu/Android/Sdk --list_installed",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "Loading package information...                                                  \rLoading local repository...                                                     \r[=========                              ] 25% Loading local repository...       \r[=========                              ] 25% Fetch remote repository...        \r[=======================================] 100% Fetch remote repository...       \rInstalled packages:",
+        "  Path                                        | Version | Description                                | Location                                   ",
+        "  -------                                     | ------- | -------                                    | -------                                    ",
+        "  emulator                                    | 36.6.11 | Android Emulator                           | emulator                                   ",
+        "  platform-tools                              | 37.0.0  | Android SDK Platform-Tools                 | platform-tools                             ",
+        "  platforms;android-35                        | 2       | Android SDK Platform 35                    | platforms/android-35                       ",
+        "  system-images;android-35;google_apis;x86_64 | 9       | Google APIs Intel x86_64 Atom System Image | system-images/android-35/google_apis/x86_64"
+      ],
+      "stderrTail": []
+    },
+    "adbVersion": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb version",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "Android Debug Bridge version 1.0.41",
+        "Version 37.0.0-14910828",
+        "Installed as /data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+        "Running on Linux 5.15.120.bsk.3-amd64 (x86_64)"
+      ],
+      "stderrTail": []
+    },
+    "emulatorVersion": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -version",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "Android emulator version 36.6.11.0 (build_id 15507667) (CL:N/A)",
+        "Copyright (C) 2006-2024 The Android Open Source Project and many others.",
+        "This program is a derivative of the QEMU CPU emulator (www.qemu.org).",
+        "  This software is licensed under the terms of the GNU General Public",
+        "  License version 2, as published by the Free Software Foundation, and",
+        "  may be copied, distributed, and modified under those terms.",
+        "  This program is distributed in the hope that it will be useful,",
+        "  but WITHOUT ANY WARRANTY; without even the implied warranty of",
+        "  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the",
+        "  GNU General Public License for more details."
+      ],
+      "stderrTail": []
+    },
+    "accelCheck": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/emulator/emulator -accel-check",
+      "exitCode": 3,
+      "signal": null,
+      "stdoutTail": [
+        "accel:",
+        "3",
+        "KVM requires a CPU that supports vmx or svm",
+        "accel"
+      ],
+      "stderrTail": []
+    },
+    "avdList": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/avdmanager list avd",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "Available Android Virtual Devices:",
+        "    Name: bead_count_api35",
+        "  Device: pixel_5 (Google)",
+        "    Path: /home/liucaiyu/.android/avd/bead_count_api35.avd",
+        "  Target: Google APIs (Google Inc.)",
+        "          Based on: Android API 35 Tag/ABI: google_apis/x86_64",
+        "  Sdcard: 512 MB"
+      ],
+      "stderrTail": []
+    },
+    "adbDevices": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "List of devices attached"
+      ],
+      "stderrTail": []
+    }
+  },
+  "bootProbe": {
+    "attempted": true,
+    "command": "emulator @bead_count_api35 -no-window -no-audio -no-boot-anim -gpu software -no-accel -no-snapshot -no-metrics",
+    "timeoutSeconds": 45,
+    "reachedStartup": true,
+    "bootCompleted": false,
+    "result": "startup_timeout_without_adb_online",
+    "exitCode": 124,
+    "signal": null,
+    "stdoutTail": [
+      "INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2412178/jwks/cade0413-eda6-417a-ba98-8eb043ab28d4/active.jwk",
+      "INFO         | Scanning /run/user/1001/avd/running/2412178/jwks/cade0413-eda6-417a-ba98-8eb043ab28d4 for jwk keys.",
+      "INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token",
+      "INFO         | Advertising in: /run/user/1001/avd/running/pid_2412178.ini",
+      "INFO         | Activated packet streamer for bluetooth emulation",
+      "INFO         | Successfully initialized netsim WiFi",
+      "INFO         | Setting display: 0 configuration to: 1080x2340, dpi: 440x440 ",
+      "INFO         | setDisplayActiveConfig: id:0, 1080x2340",
+      "INFO         | emulatorSetupEnvironment: Environment scene is not required",
+      "USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.",
+      "INFO         | Wait for emulator (pid 2412178) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
+      "USER_INFO    | Snapshots have been disabled by the user, save request is ignored.",
+      "INFO         | Saving snapshot 'default_boot' using 0 ms",
+      "ERROR        | stop: Not implemented",
+      "INFO         | removeAll",
+      "WARNING      | Netsim Wifi localhost:14791 is gone due to CANCELLED"
+    ],
+    "stderrTail": [
+      "WARNING: cannnot unmap ptr 0x7f655e01a000 as it is in the protected range from 0x7f655e01a000 to 0x7f65fe21a000",
+      "WARNING: cannnot unmap ptr 0x7f65fe201000 as it is in the protected range from 0x7f655e01a000 to 0x7f65fe21a000"
+    ]
+  },
+  "checks": [
+    "Android SDK command line tools are installed in the user SDK directory",
+    "platform-tools adb is installed and executable",
+    "Android emulator is installed and executable when user-level local libraries are added to LD_LIBRARY_PATH",
+    "API 35 Google APIs x86_64 system image is installed",
+    "bead_count_api35 AVD exists",
+    "hardware acceleration is unavailable on this host",
+    "headless emulator boot was attempted and did not reach sys.boot_completed within the recorded poll window"
+  ],
+  "limitation": "This records Android SDK and emulator readiness only. The emulator did not reach an adb-online booted device, so this does not execute the Expo app, OS pickers, share sheets, gestures, or native responsiveness cases."
+}
