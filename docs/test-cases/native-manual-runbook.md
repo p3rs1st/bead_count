@@ -1,0 +1,164 @@
+# Native Manual Verification Runbook
+
+Updated: 2026-07-28
+
+This runbook is the execution checklist for the native/manual gaps that cannot be proved by Web automation, static native-contract checks, APK build success, or the local no-KVM emulator probes. It is only complete when every required case in `manual-native-plan.json` is executed on a real device or stable simulator and recorded in `manual-native-results.json`.
+
+## Scope
+
+Required plan:
+
+- `docs/test-cases/manual-native-plan.json`
+
+Result file to update:
+
+- `docs/test-cases/manual-native-results.json`
+
+Evidence directory for device/runtime artifacts:
+
+- `docs/test-cases/native-device-evidence/`
+
+Current local blocker reports remain useful context, but they do not satisfy the manual cases:
+
+- `docs/test-cases/native-unblocker-report.json`
+- `docs/test-cases/native-device-evidence-report.json`
+- `docs/test-cases/manual-native-plan-report.json`
+- `docs/test-cases/completion-audit-report.json`
+
+## Before Device Execution
+
+1. Connect a real Android device with USB debugging enabled, or start a stable Android emulator on a host that can run it interactively.
+2. Confirm the target is online:
+
+```bash
+/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l
+```
+
+3. Install or launch the app on that target. The package and activity expected by the evidence collector are:
+
+```text
+com.anonymous.bead_count
+com.anonymous.bead_count/.MainActivity
+```
+
+4. Run the base evidence collector:
+
+```bash
+npm run test:native-device-evidence
+```
+
+This collector records adb, device, package, foreground, screenshot, and logcat artifacts when a device is online. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself.
+
+## Evidence Naming
+
+Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit.
+
+Suggested names:
+
+| Case id | Suggested evidence files |
+| --- | --- |
+| `native-pattern-generated-grid` | `native-pattern-generated-grid-busy.png`, `native-pattern-generated-grid-detail.png`, `native-pattern-generated-grid-notes.txt` |
+| `native-pattern-downloaded-webp` | `native-pattern-downloaded-webp-picker.png`, `native-pattern-downloaded-webp-result.png`, `native-pattern-downloaded-webp-notes.txt` |
+| `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-after.png`, `native-backup-import-notes.txt` |
+| `native-export-share-sheets` | `native-export-share-sheet.png`, `native-export-completion.png`, `native-export-share-sheets-notes.txt` |
+| `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png` or `native-runtime-responsiveness.mp4`, `native-runtime-responsiveness-notes.txt` |
+| `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
+| `human-visual-review` | `human-visual-review-notes.txt`, plus any native screenshots that show reviewed screens |
+
+Every `passed` result must include at least as many evidence entries as the `requiredEvidence` list for that case in `manual-native-plan.json`. Evidence paths should be repo-relative, for example:
+
+```json
+"evidence": [
+  "docs/test-cases/native-device-evidence/device-props.txt",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
+]
+```
+
+## Case Execution Checklist
+
+For each case, follow the `steps` and `expectedResults` in `manual-native-plan.json`, then record the result in `manual-native-results.json`.
+
+`native-pattern-generated-grid`:
+
+- Import `docs/test-cases/patterns/generated-grid-pattern.jpg` through the native image picker.
+- Capture busy/import state when possible and the recognized pattern detail.
+- Confirm `grid-color-count` and counts for `F2=40`, `B2=30`, and `C5=15`.
+
+`native-pattern-downloaded-webp`:
+
+- Import `docs/test-cases/patterns/pixelbeads-cute-cat.webp` through the native image picker.
+- Record whether the picker accepts WebP directly or returns a normalized asset.
+- Capture success or the user-visible failure state; a silent hang is a failure.
+
+`native-backup-import`:
+
+- Switch to or create an account that does not already contain the backup data.
+- Import `docs/test-cases/ui/web-import-backup.zip` through the native document picker.
+- Capture the target account before import and inventory or pattern detail after merge.
+
+`native-export-share-sheets`:
+
+- On an account with inventory and at least one recognized pattern, export inventory Excel, full backup ZIP, and a pattern workbook.
+- Capture at least one native share sheet and the app completion notice after returning.
+- Notes must list all three export actions and whether each share sheet opened and returned cleanly.
+
+`native-runtime-responsiveness`:
+
+- Run generated-grid recognition, backup import, and backup export.
+- Observe busy labels, disabled conflicting buttons, completion/failure notices, and approximate delay.
+- Capture a busy state or short video and write notes for all three long actions.
+
+`native-zoom-gesture`:
+
+- Open a recognized pattern detail, then open the full-screen image viewer.
+- Pinch zoom, drag while zoomed, and close the viewer.
+- Capture the viewer and write notes confirming pinch and drag behavior.
+
+`human-visual-review`:
+
+- Review the saved Web screenshot matrix in `docs/test-cases/ui/`.
+- Review the native screens exercised above on the tested device or simulator.
+- Record reviewer, date, reviewed screenshot groups, and any visual issues. If it passes, state why there is no material clipping, overlap, hidden control, or confusing long-action state.
+
+## Filling `manual-native-results.json`
+
+Use `docs/test-cases/manual-native-results.template.json` for shape reference, but update `docs/test-cases/manual-native-results.json` directly.
+
+For every executed case:
+
+- Set `status` to `passed`, `failed`, or `blocked`.
+- Fill `tester`, `executedAt`, and `environment`.
+- Add repo-relative evidence paths.
+- Write concrete observations. For `passed`, do not leave blocked-runtime language such as no-device, FallbackHome, ANR, pending, or cannot execute.
+
+When every required case has passed, update:
+
+- `summary.overallStatus` to `passed`
+- `summary.completionClaim` to a short claim tied to the recorded device/manual evidence
+- `summary.testedBy`, `summary.executionWindow`, and `summary.environments`
+
+Do not mark a case as `passed` from collector output alone. The collector is base evidence; the case still needs the native workflow steps and human-observed result.
+
+## Final Verification Commands
+
+Run these after updating results and adding evidence files:
+
+```bash
+npm run typecheck
+npm run test:native-device-evidence
+npm run test:manual-plan
+npm run test:completion-audit
+git diff --check
+```
+
+Expected status while any case is still pending, blocked, or failed:
+
+- `manual-native-plan-report.json` has `"manualCompletionAchieved": false`
+- `completion-audit-report.json` has `"completionAchieved": false`
+
+Expected status only after every required manual/native case passes with evidence:
+
+- `manual-native-plan-report.json` has `"manualCompletionAchieved": true`
+- `completion-audit-report.json` no longer lists native/manual blocker groups
