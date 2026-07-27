@@ -19,6 +19,7 @@ const requiredScreens = [
   "inventory",
   "accounts",
   "direct-actions",
+  "excel-import",
   "pattern-actions",
   "pattern-import",
   "backup-import",
@@ -26,6 +27,7 @@ const requiredScreens = [
 const requiredReports = [
   "report",
   "direct-actions-report",
+  "excel-import-report",
   "pattern-actions-report",
   "pattern-import-report",
   "backup-import-report",
@@ -92,6 +94,7 @@ const summary = {
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, small touch target, or overlap issues",
+    "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
   ],
 };
@@ -120,6 +123,14 @@ for (const project of projects) {
 }
 
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
+const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
+const excelFixture = readFileSync(excelFixturePath);
+assert(excelFixture.length > 1024, "web Excel import fixture is unexpectedly small");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), excelFixturePath),
+  bytes: excelFixture.length,
+});
+
 const backupFixture = readFileSync(backupFixturePath);
 assert(backupFixture.length > 1024, "web backup import ZIP fixture is unexpectedly small");
 summary.fixtures.push({

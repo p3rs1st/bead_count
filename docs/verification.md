@@ -7,8 +7,8 @@ Updated: 2026-07-27
 | Requirement | Current evidence | Status |
 | --- | --- | --- |
 | View inventory count | `App.tsx` renders inventory grid and total count; `scripts/verify-core.ts` verifies inventory delta results. | Covered by code + core test |
-| Single-color add/delete inventory | Core test checks add/decrement/lower bound; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, and negative single-color edits and verifies the inventory summary/query results. | Covered by core + web UI test |
-| Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and verifies the inventory summary changes. | Covered by web UI test |
+| Single-color add/delete inventory | Core test checks add/decrement/lower bound; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, negative single-color edits, and Excel-imported positive/negative deltas. | Covered by core + web UI test |
+| Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and imports an Excel delta workbook, then verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
 | Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
@@ -46,6 +46,8 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/desktop-report.json`
 - `docs/test-cases/ui/desktop-direct-actions.png`
 - `docs/test-cases/ui/desktop-direct-actions-report.json`
+- `docs/test-cases/ui/desktop-excel-import.png`
+- `docs/test-cases/ui/desktop-excel-import-report.json`
 - `docs/test-cases/ui/desktop-pattern-actions.png`
 - `docs/test-cases/ui/desktop-pattern-actions-report.json`
 - `docs/test-cases/ui/desktop-pattern-import.png`
@@ -58,6 +60,8 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-report.json`
 - `docs/test-cases/ui/mobile-direct-actions.png`
 - `docs/test-cases/ui/mobile-direct-actions-report.json`
+- `docs/test-cases/ui/mobile-excel-import.png`
+- `docs/test-cases/ui/mobile-excel-import-report.json`
 - `docs/test-cases/ui/mobile-pattern-actions.png`
 - `docs/test-cases/ui/mobile-pattern-actions-report.json`
 - `docs/test-cases/ui/mobile-pattern-import.png`
@@ -65,6 +69,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-backup-import.png`
 - `docs/test-cases/ui/mobile-backup-import-report.json`
 - `docs/test-cases/ui/mobile-layout-audit-report.json`
+- `docs/test-cases/ui/web-import-deltas.xlsx`
 - `docs/test-cases/ui/web-import-backup.zip`
 - `docs/test-cases/ui-artifact-report.json`
 
@@ -110,7 +115,15 @@ Generated cases in `scripts/verify-core.ts`:
    - Creates and switches to a new account.
    - Verifies the visible completion notification after account creation.
 
-6. Web UI pattern-actions test:
+6. Web UI Excel-import test:
+   - Generates `docs/test-cases/ui/web-import-deltas.xlsx` with three inventory deltas.
+   - Starts from an empty account and creates baseline stock through the batch form.
+   - Opens the browser file picker from the Excel import button.
+   - Imports positive F2/B2 deltas and a negative C5 delta.
+   - Verifies the inventory summary, F2 query result, and C5 query result after merge.
+   - Verifies the visible completion notification after Excel import.
+
+7. Web UI pattern-actions test:
    - Starts from a seeded account with stocked and shortage patterns.
    - Opens the in-app pattern operation panel instead of relying on native alert buttons.
    - Deducts a stocked pattern and verifies inventory totals.
@@ -120,7 +133,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Confirms pattern deletion through the in-app confirmation panel.
    - Verifies visible completion notifications after pattern operations.
 
-7. Web UI pattern-import test:
+8. Web UI pattern-import test:
    - Starts from an empty default account.
    - Opens the browser file picker from the Patterns tab.
    - Imports `generated-legend-priority-pattern.jpg`.
@@ -128,7 +141,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Opens pattern detail and verifies the `legend-usage` note plus F2 and H7 recognized rows.
    - Verifies the visible completion notification after import.
 
-8. Web UI backup-import test:
+9. Web UI backup-import test:
    - Generates `docs/test-cases/ui/web-import-backup.zip` from a seeded account with inventory, a recognized pattern, and a pattern image.
    - Switches to the backup account before importing.
    - Opens the browser file picker from the Data tab.
@@ -136,14 +149,14 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the imported pattern appears in pattern management and detail.
    - Switches back to the primary account and verifies its inventory remains isolated.
 
-9. UI artifact verification:
+10. UI artifact verification:
    - Reads every saved desktop and mobile screenshot listed above.
    - Verifies screenshots are non-empty PNG files with valid dimensions.
    - Reads every saved Web UI JSON report.
    - Verifies each report records a coverage checklist and has no console errors or unexpected dialogs.
    - Verifies the Web backup-import ZIP fixture exists and is non-empty.
 
-10. Web UI layout audit test:
+11. Web UI layout audit test:
    - Runs against desktop and mobile projects.
    - Traverses inventory, patterns, pattern action dialog, pattern detail modal, data, and accounts states.
    - Verifies visible text nodes do not overflow their rendered boxes.

@@ -59,9 +59,7 @@ const findValue = (row: Record<string, unknown>, names: string[]) => {
   return undefined;
 };
 
-export const parseExcelDeltas = async (uri: string): Promise<BeadDelta[]> => {
-  const { readFileAsBase64 } = await loadStorage();
-  const base64 = await readFileAsBase64(uri);
+export const parseExcelDeltasBase64 = (base64: string): BeadDelta[] => {
   const workbook = XLSX.read(base64, { type: "base64" });
   const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
   if (!firstSheet) {
@@ -79,6 +77,12 @@ export const parseExcelDeltas = async (uri: string): Promise<BeadDelta[]> => {
       ),
     )
     .filter((item): item is BeadDelta => Boolean(item));
+};
+
+export const parseExcelDeltas = async (uri: string): Promise<BeadDelta[]> => {
+  const { readFileAsBase64 } = await loadStorage();
+  const base64 = await readFileAsBase64(uri);
+  return parseExcelDeltasBase64(base64);
 };
 
 export const createInventoryWorkbook = (data: AccountData) => {

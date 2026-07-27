@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-27T10:53:40.881Z",
+  "generatedAt": "2026-07-27T10:57:07.403Z",
   "screenshots": [
     {
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32860,
+      "bytes": 32692,
       "width": 1280,
       "height": 900
     },
@@ -22,6 +22,14 @@
       "project": "desktop",
       "view": "direct-actions",
       "bytes": 23979,
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-excel-import.png",
+      "project": "desktop",
+      "view": "excel-import",
+      "bytes": 31358,
       "width": 1280,
       "height": 900
     },
@@ -53,7 +61,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 82446,
+      "bytes": 82816,
       "width": 1081,
       "height": 1999
     },
@@ -70,6 +78,14 @@
       "project": "mobile",
       "view": "direct-actions",
       "bytes": 57440,
+      "width": 1081,
+      "height": 1999
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-excel-import.png",
+      "project": "mobile",
+      "view": "excel-import",
+      "bytes": 69447,
       "width": 1081,
       "height": 1999
     },
@@ -113,6 +129,15 @@
       "project": "desktop",
       "kind": "direct-actions-report",
       "checkedCount": 7,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-excel-import-report.json",
+      "project": "desktop",
+      "kind": "excel-import-report",
+      "checkedCount": 5,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -172,6 +197,15 @@
       "hasIssuesField": false
     },
     {
+      "file": "docs/test-cases/ui/mobile-excel-import-report.json",
+      "project": "mobile",
+      "kind": "excel-import-report",
+      "checkedCount": 5,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
@@ -210,6 +244,10 @@
   ],
   "fixtures": [
     {
+      "file": "docs/test-cases/ui/web-import-deltas.xlsx",
+      "bytes": 16224
+    },
+    {
       "file": "docs/test-cases/ui/web-import-backup.zip",
       "bytes": 112594
     }
@@ -221,6 +259,7 @@
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, small touch target, or overlap issues",
+    "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty"
   ]
 }

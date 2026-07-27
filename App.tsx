@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { applyDeltas, buildBeadDelta, displayCode, getPatternShortage, patternToDeltas } from './src/lib/inventory';
-import { exportInventoryExcel, exportPatternExcel, buildBackupZip, parseBackupZip, parseBackupZipBase64, parseExcelDeltas } from './src/lib/files';
+import { exportInventoryExcel, exportPatternExcel, buildBackupZip, parseBackupZip, parseBackupZipBase64, parseExcelDeltas, parseExcelDeltasBase64 } from './src/lib/files';
 import { copyPatternImage, createAccount, createEntityId, emptyAccountData, loadState, saveState, writePatternImageBase64 } from './src/lib/storage';
 import { recognizePatternImage, recognizePatternImageBase64 } from './src/lib/patternRecognition';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
@@ -504,19 +504,29 @@ export default function App() {
 
   const onImportExcel = async () => {
     await runBusy('导入 Excel', async () => {
-      const file = await DocumentPicker.getDocumentAsync({
-        type: [
-          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-          'application/vnd.ms-excel',
-          'text/csv',
-          '*/*',
-        ],
-        copyToCacheDirectory: true,
-      });
-      if (file.canceled) {
+      const deltas = isWeb
+        ? await (async () => {
+          const browserFile = await pickBrowserFileAsBase64('.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv');
+          return browserFile ? parseExcelDeltasBase64(browserFile.base64) : null;
+        })()
+        : await (async () => {
+          const file = await DocumentPicker.getDocumentAsync({
+            type: [
+              'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+              'application/vnd.ms-excel',
+              'text/csv',
+              '*/*',
+            ],
+            copyToCacheDirectory: true,
+          });
+          if (file.canceled) {
+            return null;
+          }
+          return parseExcelDeltas(file.assets[0].uri);
+        })();
+      if (!deltas) {
         return;
       }
-      const deltas = await parseExcelDeltas(file.assets[0].uri);
       await applyInventoryDeltas(deltas, 'Excel 已导入');
     });
   };

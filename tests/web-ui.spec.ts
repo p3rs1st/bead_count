@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import * as XLSX from "xlsx";
 import { createBackupZipBase64 } from "../src/lib/files";
 
 const STORAGE_KEY = "bead-count/state/v1";
@@ -20,6 +21,7 @@ const GENERATED_GRID_PATTERN_PATH = path.join(
   "patterns",
   "generated-grid-pattern.jpg",
 );
+const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx");
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   GENERATED_LEGEND_PATTERN_PATH,
@@ -272,6 +274,17 @@ const runLayoutAudit = async (page: Page, label: string) =>
 
 test.beforeAll(() => {
   mkdirSync(UI_ARTIFACT_DIR, { recursive: true });
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(
+    workbook,
+    XLSX.utils.json_to_sheet([
+      { mard: "F2", coco: "C02", 数量: 11 },
+      { mard: "B2", coco: "F08", 数量: 4 },
+      { mard: "C5", coco: "H07", 数量: -2 },
+    ]),
+    "库存增删",
+  );
+  writeFileSync(WEB_IMPORT_EXCEL_PATH, XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }));
 });
 
 test.beforeAll(async () => {
@@ -466,6 +479,59 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation and switch through UI",
       ],
       dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
+test("Excel inventory import merges deltas from the web file picker", async ({ page }, testInfo) => {
+  await seedPageState(page, emptyState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+  await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("F2 C02\nB2 F08\nC5 H07");
+  await page.getByPlaceholder("每种同增删数量").fill("10");
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(page.getByText("默认账号 · 3 色 · 30 个")).toBeVisible();
+
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
+  const fileChooser = await fileChooserPromise;
+  await fileChooser.setFiles(WEB_IMPORT_EXCEL_PATH);
+
+  await expect(operationNotice(page)).toContainText("Excel 已导入");
+  await expect(operationNotice(page)).toContainText("已处理 3 种拼豆。");
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("F2");
+  await expect(page.getByText("F2 / C02")).toBeVisible();
+  await expect(page.getByText("21", { exact: true }).first()).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await expect(page.getByText("8", { exact: true }).first()).toBeVisible();
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-excel-import.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-excel-import-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "web file picker opens from the Excel import button",
+        "xlsx fixture imports three inventory deltas",
+        "positive imported deltas merge into existing inventory",
+        "negative imported delta decrements existing inventory",
+        "visible completion notice after Excel import",
+      ],
+      dialogMessages,
+      excelFixture: path.relative(process.cwd(), WEB_IMPORT_EXCEL_PATH),
     }, null, 2)}\n`,
   );
 });
