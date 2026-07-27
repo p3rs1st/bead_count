@@ -309,6 +309,9 @@ export default function App() {
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
   const [deletePatternId, setDeletePatternId] = useState<string | null>(null);
+  const [editingAccountId, setEditingAccountId] = useState<string | null>(null);
+  const [editingAccountName, setEditingAccountName] = useState('');
+  const [deleteAccountId, setDeleteAccountId] = useState<string | null>(null);
   const isBusy = Boolean(busy);
 
   const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
@@ -402,6 +405,7 @@ export default function App() {
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
   const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
+  const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
     const current = stateRef.current;
@@ -796,6 +800,86 @@ export default function App() {
     }
   };
 
+  const startRenameAccount = (accountId: string, name: string) => {
+    setEditingAccountId(accountId);
+    setEditingAccountName(name);
+  };
+
+  const cancelRenameAccount = () => {
+    setEditingAccountId(null);
+    setEditingAccountName('');
+  };
+
+  const saveRenameAccount = async () => {
+    const current = stateRef.current;
+    const accountId = editingAccountId;
+    const nextName = editingAccountName.trim();
+    if (!current || !accountId) {
+      return;
+    }
+    if (!nextName) {
+      notify('无法重命名', '账号名称不能为空。', 'error');
+      return;
+    }
+    const account = current.accounts.find((item) => item.id === accountId);
+    if (!account) {
+      cancelRenameAccount();
+      return;
+    }
+    await updateState((current) => ({
+      ...current,
+      accounts: current.accounts.map((item) =>
+        item.id === accountId ? { ...item, name: nextName } : item,
+      ),
+    }));
+    cancelRenameAccount();
+    notify('账号已重命名', nextName);
+  };
+
+  const requestDeleteAccount = (accountId: string) => {
+    const current = stateRef.current;
+    if (!current) {
+      return;
+    }
+    if (current.accounts.length <= 1) {
+      notify('无法删除账号', '至少需要保留一个账号。', 'error');
+      return;
+    }
+    setDeleteAccountId(accountId);
+  };
+
+  const confirmDeleteAccount = async () => {
+    const current = stateRef.current;
+    const account = deleteAccountTarget;
+    if (!current || !account) {
+      return;
+    }
+    if (current.accounts.length <= 1) {
+      setDeleteAccountId(null);
+      notify('无法删除账号', '至少需要保留一个账号。', 'error');
+      return;
+    }
+    const remainingAccounts = current.accounts.filter((item) => item.id !== account.id);
+    const nextActiveAccountId = current.activeAccountId === account.id
+      ? remainingAccounts[0].id
+      : current.activeAccountId;
+    await updateState((current) => {
+      const nextDataByAccount = { ...current.dataByAccount };
+      delete nextDataByAccount[account.id];
+      return {
+        ...current,
+        activeAccountId: nextActiveAccountId,
+        accounts: remainingAccounts,
+        dataByAccount: nextDataByAccount,
+      };
+    });
+    if (editingAccountId === account.id) {
+      cancelRenameAccount();
+    }
+    setDeleteAccountId(null);
+    notify('账号已删除', account.name);
+  };
+
   if (!state) {
     return (
       <SafeAreaView style={styles.loading}>
@@ -1078,16 +1162,69 @@ export default function App() {
         {tab === 'accounts' ? (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>账号切换</Text>
-            {state.accounts.map((account) => (
-              <Pressable
-                key={account.id}
-                style={[styles.accountRow, account.id === state.activeAccountId && styles.accountRowActive]}
-                onPress={() => switchAccount(account.id)}
-              >
-                <Text style={styles.itemTitle}>{account.name}</Text>
-                <Text style={styles.itemMeta}>{state.dataByAccount[account.id]?.inventory.length ?? 0} 色</Text>
-              </Pressable>
-            ))}
+            {state.accounts.map((account) => {
+              const isEditing = editingAccountId === account.id;
+              const isOnlyAccount = state.accounts.length <= 1;
+              return (
+                <View
+                  key={account.id}
+                  style={[styles.accountCard, account.id === state.activeAccountId && styles.accountRowActive]}
+                >
+                  {isEditing ? (
+                    <View style={styles.accountEditArea}>
+                      <TextInput
+                        style={styles.inputFull}
+                        placeholder="账号名称"
+                        value={editingAccountName}
+                        onChangeText={setEditingAccountName}
+                        autoFocus
+                      />
+                      <View style={styles.accountActions}>
+                        <Pressable style={styles.compactSecondaryButton} onPress={cancelRenameAccount}>
+                          <Text style={styles.compactSecondaryButtonText}>取消</Text>
+                        </Pressable>
+                        <Pressable style={styles.primaryButton} onPress={saveRenameAccount}>
+                          <Text style={styles.primaryButtonText}>保存</Text>
+                        </Pressable>
+                      </View>
+                    </View>
+                  ) : (
+                    <>
+                      <Pressable
+                        style={styles.accountMain}
+                        accessibilityLabel={`${account.name} 切换`}
+                        onPress={() => switchAccount(account.id)}
+                      >
+                        <View style={styles.accountTitleRow}>
+                          <Text style={styles.itemTitle}>{account.name}</Text>
+                          {account.id === state.activeAccountId ? <Text style={styles.activeBadge}>当前</Text> : null}
+                        </View>
+                        <Text style={styles.itemMeta}>
+                          {state.dataByAccount[account.id]?.inventory.length ?? 0} 色 · {state.dataByAccount[account.id]?.patterns.length ?? 0} 张图纸
+                        </Text>
+                      </Pressable>
+                      <View style={styles.accountActions}>
+                        <Pressable
+                          style={styles.smallButton}
+                          accessibilityLabel={`${account.name} 重命名`}
+                          onPress={() => startRenameAccount(account.id, account.name)}
+                        >
+                          <Text style={styles.smallButtonText}>重命名</Text>
+                        </Pressable>
+                        <Pressable
+                          style={[styles.dangerSmallButton, isOnlyAccount && styles.disabledButton]}
+                          accessibilityLabel={`${account.name} 删除`}
+                          disabled={isOnlyAccount}
+                          onPress={() => requestDeleteAccount(account.id)}
+                        >
+                          <Text style={[styles.dangerSmallButtonText, isOnlyAccount && styles.disabledButtonText]}>删除</Text>
+                        </Pressable>
+                      </View>
+                    </>
+                  )}
+                </View>
+              );
+            })}
             <TextInput style={styles.inputFull} placeholder="新账号名称" value={accountName} onChangeText={setAccountName} />
             <Pressable style={styles.primaryButtonWide} onPress={addAccount}>
               <Text style={styles.primaryButtonText}>创建并切换</Text>
@@ -1208,6 +1345,28 @@ export default function App() {
                 onPress={() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)}
               >
                 <Text style={styles.dangerButtonText}>删除</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={() => setDeleteAccountId(null)}>
+        <View style={styles.dialogBackdrop}>
+          <View style={styles.dialogPanel}>
+            <Text style={styles.dialogTitle}>删除账号</Text>
+            <Text style={styles.dialogBody}>确认删除「{deleteAccountTarget?.name}」？该账号的库存和图纸记录会一并删除。</Text>
+            <View style={styles.dialogActions}>
+              <Pressable style={styles.compactSecondaryButton} onPress={() => setDeleteAccountId(null)}>
+                <Text style={styles.compactSecondaryButtonText}>取消</Text>
+              </Pressable>
+              <Pressable
+                style={styles.dangerButton}
+                accessibilityLabel="确认删除账号"
+                disabled={!deleteAccountTarget}
+                onPress={confirmDeleteAccount}
+              >
+                <Text style={styles.dangerButtonText}>删除账号</Text>
               </Pressable>
             </View>
           </View>
@@ -1770,8 +1929,9 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
-  accountRow: {
-    minHeight: 58,
+  accountCard: {
+    minHeight: 86,
+    gap: 10,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#E1E5EA',
@@ -1781,6 +1941,39 @@ const styles = StyleSheet.create({
   accountRowActive: {
     borderColor: '#1565C0',
     backgroundColor: '#EAF3FF',
+  },
+  accountMain: {
+    minHeight: 42,
+    justifyContent: 'center',
+  },
+  accountTitleRow: {
+    minHeight: 22,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  accountActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: 8,
+  },
+  accountEditArea: {
+    gap: 10,
+  },
+  activeBadge: {
+    minHeight: 24,
+    minWidth: 44,
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    borderRadius: 8,
+    backgroundColor: '#1565C0',
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
   },
   tabs: {
     flexDirection: 'row',

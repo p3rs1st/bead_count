@@ -16,6 +16,7 @@ Updated: 2026-07-27
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
+| Rename and delete accounts | `tests/web-ui.spec.ts` renames an account inline, deletes a non-active account, deletes the active account with automatic fallback to another account, and verifies the last remaining account cannot be deleted. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel/full backup and imports a backup ZIP into another Web account. | Covered by core + web UI test |
 | No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; long-action buttons are disabled while busy; completion/errors and account actions are mirrored into an in-app notification bar; recognition loops yield with `setTimeout(0)`. | Covered by code + web UI notice tests; native runtime performance still recommended |
 | Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors. | Covered by web UI smoke test; manual visual review still recommended |
@@ -47,6 +48,8 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/desktop-report.json`
 - `docs/test-cases/ui/desktop-direct-actions.png`
 - `docs/test-cases/ui/desktop-direct-actions-report.json`
+- `docs/test-cases/ui/desktop-account-management.png`
+- `docs/test-cases/ui/desktop-account-management-report.json`
 - `docs/test-cases/ui/desktop-excel-import.png`
 - `docs/test-cases/ui/desktop-excel-import-report.json`
 - `docs/test-cases/ui/desktop-pattern-actions.png`
@@ -61,6 +64,8 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-report.json`
 - `docs/test-cases/ui/mobile-direct-actions.png`
 - `docs/test-cases/ui/mobile-direct-actions-report.json`
+- `docs/test-cases/ui/mobile-account-management.png`
+- `docs/test-cases/ui/mobile-account-management-report.json`
 - `docs/test-cases/ui/mobile-excel-import.png`
 - `docs/test-cases/ui/mobile-excel-import-report.json`
 - `docs/test-cases/ui/mobile-pattern-actions.png`
@@ -117,7 +122,15 @@ Generated cases in `scripts/verify-core.ts`:
    - Creates and switches to a new account.
    - Verifies the visible completion notification after account creation.
 
-6. Web UI Excel-import test:
+6. Web UI account-management test:
+   - Starts from three accounts with isolated inventory.
+   - Opens inline account rename controls and saves a new account name.
+   - Deletes a non-active account through an in-app confirmation dialog.
+   - Deletes the active account and verifies the app automatically switches to a remaining account.
+   - Verifies the last remaining account delete button is disabled.
+   - Verifies the visible completion notification after account rename and delete.
+
+7. Web UI Excel-import test:
    - Generates `docs/test-cases/ui/web-import-deltas.xlsx` with three inventory deltas.
    - Starts from an empty account and creates baseline stock through the batch form.
    - Opens the browser file picker from the Excel import button.
@@ -125,7 +138,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the inventory summary, F2 query result, and C5 query result after merge.
    - Verifies the visible completion notification after Excel import.
 
-7. Web UI pattern-actions test:
+8. Web UI pattern-actions test:
    - Starts from a seeded account with stocked and shortage patterns.
    - Opens the in-app pattern operation panel instead of relying on native alert buttons.
    - Deducts a stocked pattern and verifies inventory totals.
@@ -135,7 +148,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Confirms pattern deletion through the in-app confirmation panel.
    - Verifies visible completion notifications after pattern operations.
 
-8. Web UI pattern-import test:
+9. Web UI pattern-import test:
    - Starts from an empty default account.
    - Opens the browser file picker from the Patterns tab.
    - Imports `generated-legend-priority-pattern.jpg`.
@@ -143,7 +156,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Opens pattern detail and verifies the `legend-usage` note plus F2 and H7 recognized rows.
    - Verifies the visible completion notification after import.
 
-9. Web UI backup-import test:
+10. Web UI backup-import test:
    - Generates `docs/test-cases/ui/web-import-backup.zip` from a seeded account with inventory, a recognized pattern, and a pattern image.
    - Switches to the backup account before importing.
    - Opens the browser file picker from the Data tab.
@@ -151,14 +164,14 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the imported pattern appears in pattern management and detail.
    - Switches back to the primary account and verifies its inventory remains isolated.
 
-10. UI artifact verification:
+11. UI artifact verification:
    - Reads every saved desktop and mobile screenshot listed above.
    - Verifies screenshots are non-empty PNG files with valid dimensions.
    - Reads every saved Web UI JSON report.
    - Verifies each report records a coverage checklist and has no console errors or unexpected dialogs.
    - Verifies the Web backup-import ZIP fixture exists and is non-empty.
 
-11. Web UI layout audit test:
+12. Web UI layout audit test:
    - Runs against desktop and mobile projects.
    - Traverses inventory, patterns, pattern action dialog, pattern detail modal, data, and accounts states.
    - Verifies visible text nodes do not overflow their rendered boxes.
@@ -166,7 +179,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies sibling interactive controls do not substantially overlap.
    - Saves layout audit reports with empty `issues` arrays under `docs/test-cases/ui/`.
 
-12. Native contract verification:
+13. Native contract verification:
    - Statically verifies the native Excel import branch still uses `DocumentPicker`.
    - Statically verifies the native pattern import branch still uses `ImagePicker` and copies the image into app storage.
    - Statically verifies the native backup import branch still uses `DocumentPicker`.
@@ -187,10 +200,7 @@ These items still need a device, simulator, or direct manual run before final co
 2. Data tab:
    - Import full backup into another account on a native device or simulator and verify inventory + patterns merge.
 
-3. Accounts tab:
-   - Delete or rename accounts if those controls are added later.
-
-4. UI review:
+3. UI review:
    - Review saved screenshots for visual polish beyond automated assertions.
    - Automated layout audit verifies no detected text overflow, undersized visible controls, or substantial interactive overlap on key Web screens.
    - Native contract verification confirms native picker/share/zoom code paths remain present, but does not replace device execution.

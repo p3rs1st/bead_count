@@ -19,6 +19,7 @@ const requiredScreens = [
   "inventory",
   "accounts",
   "direct-actions",
+  "account-management",
   "excel-import",
   "pattern-actions",
   "pattern-import",
@@ -27,6 +28,7 @@ const requiredScreens = [
 const requiredReports = [
   "report",
   "direct-actions-report",
+  "account-management-report",
   "excel-import-report",
   "pattern-actions-report",
   "pattern-import-report",

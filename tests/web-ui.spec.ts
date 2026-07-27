@@ -84,6 +84,37 @@ const emptyState = {
   },
 };
 
+const accountManagementState = {
+  activeAccountId: "acct_a",
+  accounts: [
+    { id: "acct_a", name: "主账号", createdAt: "2026-07-27T00:00:00.000Z" },
+    { id: "acct_b", name: "备用账号", createdAt: "2026-07-27T00:00:00.000Z" },
+    { id: "acct_c", name: "临时账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_a: {
+      inventory: [
+        { id: "F2", mard: "F2", coco: "C02", count: 100, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "B2", mard: "B2", coco: "F08", count: 80, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [],
+    },
+    acct_b: {
+      inventory: [
+        { id: "H7", mard: "H7", coco: "B09", count: 7, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [],
+    },
+    acct_c: {
+      inventory: [
+        { id: "C5", mard: "C5", coco: "H07", count: 5, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "F3", mard: "F3", coco: "C03", count: 6, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [],
+    },
+  },
+};
+
 const patternActionState = {
   activeAccountId: "acct_patterns",
   accounts: [
@@ -133,7 +164,7 @@ const patternActionState = {
   },
 };
 
-const seedPageState = async (page: Page, state: typeof seededState | typeof emptyState | typeof patternActionState) => {
+const seedPageState = async (page: Page, state: unknown) => {
   await page.addInitScript(({ key, value }) => {
     window.localStorage.setItem(key, JSON.stringify(value));
   }, { key: STORAGE_KEY, value: state });
@@ -477,6 +508,69 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch inventory add through UI",
         "COCO query through UI",
         "account creation and switch through UI",
+      ],
+      dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
+test("account rename and safe delete work from UI controls", async ({ page }, testInfo) => {
+  await seedPageState(page, accountManagementState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await page.getByText("账号", { exact: true }).click();
+  await expect(page.getByText("主账号", { exact: true })).toBeVisible();
+  await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
+  await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
+
+  await page.getByLabel("备用账号 重命名").click();
+  await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("旅行备用");
+  await page.getByText("保存", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("账号已重命名");
+  await expect(page.getByLabel("旅行备用 切换")).toBeVisible();
+  await expect(page.getByText("备用账号", { exact: true })).toHaveCount(0);
+
+  await page.getByLabel("旅行备用 删除").click();
+  await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await page.getByLabel("确认删除账号").click();
+  await expect(operationNotice(page)).toContainText("账号已删除");
+  await expect(page.getByLabel("旅行备用 切换")).toHaveCount(0);
+  await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
+
+  await page.getByLabel("主账号 删除").click();
+  await expect(page.getByText("确认删除「主账号」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await page.getByLabel("确认删除账号").click();
+  await expect(operationNotice(page)).toContainText("账号已删除");
+  await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
+  await expect(page.getByLabel("主账号 切换")).toHaveCount(0);
+
+  await expect(page.getByLabel("临时账号 删除")).toHaveAttribute("aria-disabled", "true");
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("C5", { exact: true })).toBeVisible();
+  await expect(page.getByText("F3", { exact: true })).toBeVisible();
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-account-management.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-account-management-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "account rename opens inline edit controls",
+        "renamed account appears in account list and old name is removed",
+        "non-active account delete uses in-app confirmation",
+        "active account delete switches to a remaining account",
+        "deleted account inventory is no longer visible",
+        "last remaining account delete button is disabled",
+        "visible completion notices after account rename and delete",
       ],
       dialogMessages,
     }, null, 2)}\n`,
