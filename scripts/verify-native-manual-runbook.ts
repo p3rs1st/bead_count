@@ -60,7 +60,7 @@ const draft = readJson<{
     overallStatus: string;
     completionClaim: string;
   };
-  results: Array<{ caseId: string; status: string; evidence: string[]; observations: string }>;
+  results: Array<{ caseId: string; status: string; evidence: string[]; requiredOutcomeNotes: string[]; observations: string }>;
 }>(DRAFT_PATH);
 const draftReport = readJson<{
   passed: boolean;
@@ -72,6 +72,7 @@ const draftReport = readJson<{
     pending: number;
   };
   evidenceCounts: Record<string, number>;
+  requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>(DRAFT_REPORT_PATH);
 
@@ -134,6 +135,13 @@ const requiredLiterals = [
   "parseable JSON",
   "nonblank text",
   "at least 1024 bytes",
+  "For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details",
+  "grid-color-count",
+  "F2=40",
+  "native share sheet",
+  "busy state",
+  "pinch zoom",
+  "native screens",
   "Use an ISO-like timestamp for `executedAt`",
   "any `blocked` case means `blocked`",
   "summary.executionWindow` must be a start/end ISO-like timestamp range",
@@ -205,6 +213,13 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     result.evidence.some((evidencePath) => evidencePath.endsWith(`${manualCase.id}-notes.txt`)),
     `${manualCase.id} draft evidence must include case-specific notes`,
   );
+  assert(
+    result.requiredOutcomeNotes.length >= 2,
+    `${manualCase.id} draft must include required outcome note prompts`,
+  );
+  for (const note of result.requiredOutcomeNotes) {
+    assert(note.length > 20, `${manualCase.id} required outcome note is too thin`);
+  }
   const baseEvidencePresent = BASE_DEVICE_EVIDENCE.every((evidencePath) => result.evidence.includes(evidencePath));
   if (manualCase.id === "human-visual-review") {
     assert(
@@ -252,8 +267,15 @@ assert.equal(
   plan.cases.length,
   "native manual result draft report must keep all cases pending",
 );
+for (const manualCase of plan.cases) {
+  assert(
+    draftReport.requiredOutcomeNotes[manualCase.id]?.length >= 2,
+    `${manualCase.id} draft report must expose required outcome note prompts`,
+  );
+}
 assert(
-  /must not be treated as completion evidence/.test(draftReport.limitation),
+  /requiredOutcomeNotes are prompts for the human tester, not execution evidence/.test(draftReport.limitation) &&
+    /must not be treated as completion evidence/.test(draftReport.limitation),
   "native manual result draft report limitation must keep completion boundary explicit",
 );
 
@@ -277,6 +299,7 @@ const report = {
     report: path.relative(process.cwd(), DRAFT_REPORT_PATH),
     pending: draft.results.length,
     evidenceCounts: draftReport.evidenceCounts,
+    requiredOutcomeNotes: draftReport.requiredOutcomeNotes,
     evidenceCoverage: draftEvidenceCoverage,
   },
   limitation:

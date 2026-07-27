@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-27T22:03:50.161Z",
+  "generatedAt": "2026-07-27T22:08:19.072Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "6f614cb2af399939f4d189758663b5c3e46af5f12e95bef1929dca134ee1d1e9"
+      "sha256": "91c4e9e13c0860c08a676e5119aabb4ae0e0489b49c64f3d92553895c001fcb0"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -30,5 +30,41 @@
     "native-zoom-gesture": 5,
     "human-visual-review": 4
   },
-  "limitation": "This generated draft is a result-entry aid only. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence."
+  "requiredOutcomeNotes": {
+    "native-pattern-generated-grid": [
+      "Mention grid-color-count as the recognized method.",
+      "Record the expected counts exactly as F2=40, B2=30, and C5=15."
+    ],
+    "native-pattern-downloaded-webp": [
+      "Describe the native picker WebP behavior.",
+      "Record the user-visible success or failure state.",
+      "State that no silent hang occurred, or mark the case failed/blocked."
+    ],
+    "native-backup-import": [
+      "Record the backup import completion notice.",
+      "Describe the imported inventory or pattern merge result.",
+      "State whether other accounts remained isolated."
+    ],
+    "native-export-share-sheets": [
+      "List inventory export, backup export, and pattern export outcomes.",
+      "Confirm a native share sheet opened.",
+      "Record the app completion notice after returning."
+    ],
+    "native-runtime-responsiveness": [
+      "Record recognition, backup import, and backup export responsiveness.",
+      "Mention visible busy state and disabled conflicting buttons.",
+      "Record completion or failure feedback and observed delay or duration."
+    ],
+    "native-zoom-gesture": [
+      "Confirm pinch zoom changed image scale.",
+      "Confirm drag worked while zoomed.",
+      "Confirm the close control remained usable."
+    ],
+    "human-visual-review": [
+      "Record reviewer identity.",
+      "List saved Web screenshots and native screens reviewed.",
+      "State the pass/fail visual criteria, including clipping, overlap, and hidden controls."
+    ]
+  },
+  "limitation": "This generated draft is a result-entry aid only. Its requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence."
 }

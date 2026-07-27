@@ -100,6 +100,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - `.txt`, `.md`, `.csv`, `.log`, `.xml`, `.ts`, and `.tsx` evidence must contain nonblank text.
 - `.mp4` and other binary evidence must be at least 1024 bytes.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one native screen image or video under `docs/test-cases/native-device-evidence/`.
+- For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details. Record the literal outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
 
 ## Case Execution Checklist
 
@@ -152,6 +153,8 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 Use `docs/test-cases/manual-native-results.template.json` for shape reference, but update `docs/test-cases/manual-native-results.json` directly.
 
 `docs/test-cases/manual-native-results.device-draft.json` can be used as a safer starting point after device execution because it already includes the required case ids and suggested evidence paths. Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester, timestamp, environment, evidence, and observations.
+
+The draft also includes `requiredOutcomeNotes` for each case. These are prompts for what the real notes or observations must say; they are not execution evidence by themselves.
 
 For every executed case:
 

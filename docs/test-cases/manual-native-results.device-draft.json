@@ -26,6 +26,10 @@
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
       ],
+      "requiredOutcomeNotes": [
+        "Mention grid-color-count as the recognized method.",
+        "Record the expected counts exactly as F2=40, B2=30, and C5=15."
+      ],
       "observations": "TODO: execute 'Native import of generated grid JPEG' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
@@ -41,6 +45,11 @@
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
+      ],
+      "requiredOutcomeNotes": [
+        "Describe the native picker WebP behavior.",
+        "Record the user-visible success or failure state.",
+        "State that no silent hang occurred, or mark the case failed/blocked."
       ],
       "observations": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
@@ -58,6 +67,11 @@
         "docs/test-cases/native-device-evidence/native-backup-import-after.png",
         "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
       ],
+      "requiredOutcomeNotes": [
+        "Record the backup import completion notice.",
+        "Describe the imported inventory or pattern merge result.",
+        "State whether other accounts remained isolated."
+      ],
       "observations": "TODO: execute 'Native backup ZIP import into another account' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
@@ -73,6 +87,11 @@
         "docs/test-cases/native-device-evidence/native-export-share-sheet.png",
         "docs/test-cases/native-device-evidence/native-export-completion.png",
         "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt"
+      ],
+      "requiredOutcomeNotes": [
+        "List inventory export, backup export, and pattern export outcomes.",
+        "Confirm a native share sheet opened.",
+        "Record the app completion notice after returning."
       ],
       "observations": "TODO: execute 'Native inventory, backup, and pattern export share sheets' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
@@ -90,6 +109,11 @@
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness.mp4",
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt"
       ],
+      "requiredOutcomeNotes": [
+        "Record recognition, backup import, and backup export responsiveness.",
+        "Mention visible busy state and disabled conflicting buttons.",
+        "Record completion or failure feedback and observed delay or duration."
+      ],
       "observations": "TODO: execute 'Native long-action responsiveness' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
@@ -105,6 +129,11 @@
         "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer.png",
         "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt"
       ],
+      "requiredOutcomeNotes": [
+        "Confirm pinch zoom changed image scale.",
+        "Confirm drag worked while zoomed.",
+        "Confirm the close control remained usable."
+      ],
       "observations": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
@@ -118,6 +147,11 @@
         "docs/test-cases/web-visual-review-report.json",
         "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
         "docs/test-cases/native-device-evidence/native-visual-review-screens.png"
+      ],
+      "requiredOutcomeNotes": [
+        "Record reviewer identity.",
+        "List saved Web screenshots and native screens reviewed.",
+        "State the pass/fail visual criteria, including clipping, overlap, and hidden controls."
       ],
       "observations": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     }

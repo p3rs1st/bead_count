@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T22:03:50.438Z",
+  "generatedAt": "2026-07-27T22:08:19.350Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "e69164eb48d58c625e397cad096c79d6221bd6fb95a5d133df3fba428e4597cb"
+      "sha256": "59e341785273d75f39404db51c9d23af223461b5f1f0fad5779da48cad781a24"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "aa855354047e2edefe4397dae0bcaa777551206f62e1f8a52e0e9f63d4ed7d70"
+      "sha256": "239956bd286bedd3d5db42f586ee0be1b43d2f50284452e5da7cc655eb4c6485"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -15,11 +15,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "62c15764fe1ee6929dbd6359a4b542dab9020785802d86453cf16c46172344d4"
+      "sha256": "deb67b3205b6b287af03495973df547dfe04e18ddd6bd364d7dccd112d9c9bb0"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "a044aab3a22c85b8b921d91e0b56fd45186988d45da7ac8df3ea9da7424600db"
+      "sha256": "124e3406938015d01b061b5dc028edb4939fc32cea12443388a3222101dc7ac2"
     }
   ],
   "passed": true,
@@ -127,6 +127,42 @@
       "native-runtime-responsiveness": 6,
       "native-zoom-gesture": 5,
       "human-visual-review": 4
+    },
+    "requiredOutcomeNotes": {
+      "native-pattern-generated-grid": [
+        "Mention grid-color-count as the recognized method.",
+        "Record the expected counts exactly as F2=40, B2=30, and C5=15."
+      ],
+      "native-pattern-downloaded-webp": [
+        "Describe the native picker WebP behavior.",
+        "Record the user-visible success or failure state.",
+        "State that no silent hang occurred, or mark the case failed/blocked."
+      ],
+      "native-backup-import": [
+        "Record the backup import completion notice.",
+        "Describe the imported inventory or pattern merge result.",
+        "State whether other accounts remained isolated."
+      ],
+      "native-export-share-sheets": [
+        "List inventory export, backup export, and pattern export outcomes.",
+        "Confirm a native share sheet opened.",
+        "Record the app completion notice after returning."
+      ],
+      "native-runtime-responsiveness": [
+        "Record recognition, backup import, and backup export responsiveness.",
+        "Mention visible busy state and disabled conflicting buttons.",
+        "Record completion or failure feedback and observed delay or duration."
+      ],
+      "native-zoom-gesture": [
+        "Confirm pinch zoom changed image scale.",
+        "Confirm drag worked while zoomed.",
+        "Confirm the close control remained usable."
+      ],
+      "human-visual-review": [
+        "Record reviewer identity.",
+        "List saved Web screenshots and native screens reviewed.",
+        "State the pass/fail visual criteria, including clipping, overlap, and hidden controls."
+      ]
     },
     "evidenceCoverage": [
       {

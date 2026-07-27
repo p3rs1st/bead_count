@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T22:04:26.950Z",
+  "generatedAt": "2026-07-27T22:09:36.734Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -597,11 +597,11 @@
       "nativeManualRunbook": [
         {
           "file": "scripts/verify-native-manual-runbook.ts",
-          "sha256": "e69164eb48d58c625e397cad096c79d6221bd6fb95a5d133df3fba428e4597cb"
+          "sha256": "59e341785273d75f39404db51c9d23af223461b5f1f0fad5779da48cad781a24"
         },
         {
           "file": "docs/test-cases/native-manual-runbook.md",
-          "sha256": "aa855354047e2edefe4397dae0bcaa777551206f62e1f8a52e0e9f63d4ed7d70"
+          "sha256": "239956bd286bedd3d5db42f586ee0be1b43d2f50284452e5da7cc655eb4c6485"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -609,17 +609,17 @@
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
-          "sha256": "62c15764fe1ee6929dbd6359a4b542dab9020785802d86453cf16c46172344d4"
+          "sha256": "deb67b3205b6b287af03495973df547dfe04e18ddd6bd364d7dccd112d9c9bb0"
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "a044aab3a22c85b8b921d91e0b56fd45186988d45da7ac8df3ea9da7424600db"
+          "sha256": "124e3406938015d01b061b5dc028edb4939fc32cea12443388a3222101dc7ac2"
         }
       ],
       "nativeManualResultDraft": [
         {
           "file": "scripts/generate-native-manual-result-draft.ts",
-          "sha256": "6f614cb2af399939f4d189758663b5c3e46af5f12e95bef1929dca134ee1d1e9"
+          "sha256": "91c4e9e13c0860c08a676e5119aabb4ae0e0489b49c64f3d92553895c001fcb0"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -633,7 +633,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "671b21216d6fd78376ec419f39908038f1d7a8598be9cdd8e911bf10a6877d64"
+          "sha256": "5909ee4b757c9f7301d2a8d98219663a9194b95d460afd2c3c9bec9a93e2e994"
         }
       ],
       "nativeDeviceEvidence": [
@@ -905,7 +905,7 @@
       "blocked": 0,
       "failed": 0
     },
-    "nativeManualResultDraftLimitation": "This generated draft is a result-entry aid only. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
+    "nativeManualResultDraftLimitation": "This generated draft is a result-entry aid only. Its requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
     "nativeDirectBuildAttemptResult": "apk_built_with_mirrors",
     "nativeDirectBuildAttemptLimitation": "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
     "androidEmulatorProbeResult": "adb_online_without_system_boot",

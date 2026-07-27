@@ -26,6 +26,7 @@ type ManualResult = {
   executedAt: string;
   environment: string;
   evidence: string[];
+  requiredOutcomeNotes: string[];
   observations: string;
 };
 
@@ -93,6 +94,43 @@ const baseDeviceEvidence = [
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ];
 
+const requiredOutcomeNotesByCase: Record<string, string[]> = {
+  "native-pattern-generated-grid": [
+    "Mention grid-color-count as the recognized method.",
+    "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+  ],
+  "native-pattern-downloaded-webp": [
+    "Describe the native picker WebP behavior.",
+    "Record the user-visible success or failure state.",
+    "State that no silent hang occurred, or mark the case failed/blocked.",
+  ],
+  "native-backup-import": [
+    "Record the backup import completion notice.",
+    "Describe the imported inventory or pattern merge result.",
+    "State whether other accounts remained isolated.",
+  ],
+  "native-export-share-sheets": [
+    "List inventory export, backup export, and pattern export outcomes.",
+    "Confirm a native share sheet opened.",
+    "Record the app completion notice after returning.",
+  ],
+  "native-runtime-responsiveness": [
+    "Record recognition, backup import, and backup export responsiveness.",
+    "Mention visible busy state and disabled conflicting buttons.",
+    "Record completion or failure feedback and observed delay or duration.",
+  ],
+  "native-zoom-gesture": [
+    "Confirm pinch zoom changed image scale.",
+    "Confirm drag worked while zoomed.",
+    "Confirm the close control remained usable.",
+  ],
+  "human-visual-review": [
+    "Record reviewer identity.",
+    "List saved Web screenshots and native screens reviewed.",
+    "State the pass/fail visual criteria, including clipping, overlap, and hidden controls.",
+  ],
+};
+
 const buildEvidence = (manualCase: ManualCase) =>
   unique([...(manualCase.id === "human-visual-review" ? [] : baseDeviceEvidence), ...suggestedEvidenceByCase[manualCase.id]]);
 
@@ -111,6 +149,7 @@ for (const fixture of plan.fixtures) {
 const results: ManualResult[] = plan.cases.map((manualCase) => {
   assert.equal(manualCase.required, true, `${manualCase.id} must remain required until final completion`);
   assert(suggestedEvidenceByCase[manualCase.id], `${manualCase.id} is missing suggested draft evidence`);
+  assert(requiredOutcomeNotesByCase[manualCase.id], `${manualCase.id} is missing required outcome notes`);
   for (const fixtureId of manualCase.fixtures) {
     assert(fixtureIds.has(fixtureId), `${manualCase.id} references missing fixture ${fixtureId}`);
   }
@@ -127,6 +166,7 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
     executedAt: "TODO: ISO timestamp after real-device execution",
     environment: "TODO: device or stable simulator model, OS version, app build, and package state",
     evidence,
+    requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
     observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist.`,
   };
 });
@@ -179,8 +219,9 @@ const report = {
     failed: 0,
   },
   evidenceCounts: Object.fromEntries(draft.results.map((result) => [result.caseId, result.evidence.length])),
+  requiredOutcomeNotes: Object.fromEntries(draft.results.map((result) => [result.caseId, result.requiredOutcomeNotes])),
   limitation:
-    "This generated draft is a result-entry aid only. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
+    "This generated draft is a result-entry aid only. Its requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
