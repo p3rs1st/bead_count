@@ -19,6 +19,8 @@ type PackageJson = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-report.json");
 
+const isRepoRelativePath = (relativePath: string) =>
+  relativePath.trim() === relativePath && !path.isAbsolute(relativePath) && !relativePath.split(/[\\/]+/).includes("..");
 const fileExists = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const fileIsRegularFile = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).isFile();
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
@@ -2253,6 +2255,7 @@ for (const item of checklist) {
   assert(item.artifacts.length > 0, `${item.requirement} checklist item must map to concrete artifacts`);
   assert(item.commands.length > 0, `${item.requirement} checklist item must map to verification commands`);
   for (const artifact of item.artifacts) {
+    assert(isRepoRelativePath(artifact), `${item.requirement} checklist artifact must be a repo-relative path: ${artifact}`);
     assert(fileExists(artifact), `${item.requirement} checklist artifact is missing: ${artifact}`);
     assert(fileIsRegularFile(artifact), `${item.requirement} checklist artifact must be a file: ${artifact}`);
   }
