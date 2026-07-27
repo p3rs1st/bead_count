@@ -22,6 +22,12 @@ const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook-report.json");
+const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
+const BASE_DEVICE_EVIDENCE = [
+  `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
+  `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+];
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
@@ -107,6 +113,8 @@ const requiredLiterals = [
   "com.anonymous.bead_count/.MainActivity",
   "does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself",
   "Do not mark a case as `passed` from collector output alone",
+  "the generated draft must include the base device evidence paths",
+  "plus at least one case-specific evidence path and one case-specific notes file",
   "valid PNG signature and positive width and height",
   "must not be visually flat, mostly blank white, or mostly blank dark",
   "parseable JSON",
@@ -170,6 +178,40 @@ assert.deepEqual(
   plan.cases.map(() => "pending"),
   "native manual result draft must not mark any case passed, blocked, or failed",
 );
+const draftResultByCase = new Map(draft.results.map((result) => [result.caseId, result]));
+const draftEvidenceCoverage = plan.cases.map((manualCase) => {
+  const result = draftResultByCase.get(manualCase.id);
+  assert(result, `${manualCase.id} is missing from native manual result draft`);
+  assert.equal(new Set(result.evidence).size, result.evidence.length, `${manualCase.id} draft evidence has duplicates`);
+  assert(
+    result.evidence.every((evidencePath) => evidencePath.startsWith("docs/test-cases/")),
+    `${manualCase.id} draft evidence must use repo-relative docs/test-cases paths`,
+  );
+  assert(
+    result.evidence.some((evidencePath) => evidencePath.endsWith(`${manualCase.id}-notes.txt`)),
+    `${manualCase.id} draft evidence must include case-specific notes`,
+  );
+  const baseEvidencePresent = BASE_DEVICE_EVIDENCE.every((evidencePath) => result.evidence.includes(evidencePath));
+  if (manualCase.id === "human-visual-review") {
+    assert(
+      result.evidence.includes("docs/test-cases/visual-review-report.json") &&
+        result.evidence.includes("docs/test-cases/web-visual-review-report.json"),
+      "human visual review draft evidence must include existing Web visual review reports",
+    );
+  } else {
+    assert(baseEvidencePresent, `${manualCase.id} draft evidence must include base adb/device/current-screen evidence`);
+    assert(
+      result.evidence.some((evidencePath) => evidencePath.includes(manualCase.id)),
+      `${manualCase.id} draft evidence must include a case-specific path`,
+    );
+  }
+  return {
+    id: manualCase.id,
+    evidenceCount: result.evidence.length,
+    baseEvidencePresent,
+    caseSpecificEvidenceCount: result.evidence.filter((evidencePath) => evidencePath.includes(manualCase.id)).length,
+  };
+});
 assert.equal(draftReport.passed, true, "native manual result draft report must pass");
 assert.equal(
   draftReport.draft,
@@ -212,6 +254,7 @@ const report = {
     report: path.relative(process.cwd(), DRAFT_REPORT_PATH),
     pending: draft.results.length,
     evidenceCounts: draftReport.evidenceCounts,
+    evidenceCoverage: draftEvidenceCoverage,
   },
   limitation:
     "This verifier checks that the real-device manual runbook stays synchronized with the manual/native plan and preserves the manual execution boundary. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases.",

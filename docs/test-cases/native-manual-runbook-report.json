@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T20:34:00.210Z",
+  "generatedAt": "2026-07-27T20:38:40.191Z",
   "passed": true,
   "runbook": "docs/test-cases/native-manual-runbook.md",
   "plan": "docs/test-cases/manual-native-plan.json",
@@ -105,7 +105,51 @@
       "native-runtime-responsiveness": 6,
       "native-zoom-gesture": 5,
       "human-visual-review": 4
-    }
+    },
+    "evidenceCoverage": [
+      {
+        "id": "native-pattern-generated-grid",
+        "evidenceCount": 6,
+        "baseEvidencePresent": true,
+        "caseSpecificEvidenceCount": 3
+      },
+      {
+        "id": "native-pattern-downloaded-webp",
+        "evidenceCount": 6,
+        "baseEvidencePresent": true,
+        "caseSpecificEvidenceCount": 3
+      },
+      {
+        "id": "native-backup-import",
+        "evidenceCount": 6,
+        "baseEvidencePresent": true,
+        "caseSpecificEvidenceCount": 3
+      },
+      {
+        "id": "native-export-share-sheets",
+        "evidenceCount": 6,
+        "baseEvidencePresent": true,
+        "caseSpecificEvidenceCount": 1
+      },
+      {
+        "id": "native-runtime-responsiveness",
+        "evidenceCount": 6,
+        "baseEvidencePresent": true,
+        "caseSpecificEvidenceCount": 3
+      },
+      {
+        "id": "native-zoom-gesture",
+        "evidenceCount": 5,
+        "baseEvidencePresent": true,
+        "caseSpecificEvidenceCount": 2
+      },
+      {
+        "id": "human-visual-review",
+        "evidenceCount": 4,
+        "baseEvidencePresent": false,
+        "caseSpecificEvidenceCount": 1
+      }
+    ]
   },
   "limitation": "This verifier checks that the real-device manual runbook stays synchronized with the manual/native plan and preserves the manual execution boundary. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases."
 }

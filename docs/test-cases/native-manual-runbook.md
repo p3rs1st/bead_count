@@ -66,6 +66,8 @@ The draft pre-fills case ids, suggested evidence paths, and TODO fields in `manu
 
 Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit.
 
+For every non-visual-review case, the generated draft must include the base device evidence paths `adb-devices.txt`, `device-props.txt`, and `current-screen.png`, plus at least one case-specific evidence path and one case-specific notes file.
+
 Suggested names:
 
 | Case id | Suggested evidence files |

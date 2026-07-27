@@ -612,6 +612,14 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     fixturePaths: string[];
     commands: string[];
   };
+  draft: {
+    evidenceCoverage: Array<{
+      id: string;
+      evidenceCount: number;
+      baseEvidencePresent: boolean;
+      caseSpecificEvidenceCount: number;
+    }>;
+  };
   limitation: string;
 };
 const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
@@ -1683,6 +1691,21 @@ assert.equal(
 for (const manualCase of nativeManualRunbookReport.caseCoverage) {
   assert(manualCase.runbookOccurrences >= 2, `${manualCase.id} must be documented in runbook table and checklist`);
   assert(manualCase.requiredEvidenceCount >= 3, `${manualCase.id} must keep concrete evidence requirements`);
+}
+assert.equal(
+  nativeManualRunbookReport.draft.evidenceCoverage.length,
+  manualPlanReport.plan.requiredCaseCount,
+  "native manual draft evidence coverage must include every required manual case",
+);
+for (const draftCase of nativeManualRunbookReport.draft.evidenceCoverage) {
+  assert(draftCase.evidenceCount >= 4, `${draftCase.id} draft evidence must include enough suggested entries`);
+  if (draftCase.id !== "human-visual-review") {
+    assert.equal(draftCase.baseEvidencePresent, true, `${draftCase.id} draft evidence must include base device evidence`);
+    assert(
+      draftCase.caseSpecificEvidenceCount >= 1,
+      `${draftCase.id} draft evidence must include case-specific evidence paths`,
+    );
+  }
 }
 assert(
   nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-device-evidence") &&
