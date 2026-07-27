@@ -38,6 +38,91 @@ const requiredReports = [
   "layout-audit-report",
 ] as const;
 
+const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]> = {
+  report: [
+    "inventory summary and swatches",
+    "query by MARD",
+    "pattern list and detail modal",
+    "pattern full-screen zoom modal",
+    "recognition method note",
+    "data import/export controls",
+    "inventory workbook download through UI",
+    "full backup download through UI",
+    "account switching",
+  ],
+  "direct-actions-report": [
+    "single inventory add through UI",
+    "visible completion notice after inventory edit",
+    "COCO-only single inventory add through UI",
+    "negative inventory edit clamps through UI",
+    "batch inventory add through UI",
+    "COCO query through UI",
+    "account creation and switch through UI",
+  ],
+  "account-management-report": [
+    "account rename opens inline edit controls",
+    "renamed account appears in account list and old name is removed",
+    "non-active account delete uses in-app confirmation",
+    "active account delete switches to a remaining account",
+    "deleted account inventory is no longer visible",
+    "last remaining account delete button is disabled",
+    "visible completion notices after account rename and delete",
+  ],
+  "excel-import-report": [
+    "web file picker opens from the Excel import button",
+    "xlsx fixture imports three inventory deltas",
+    "positive imported deltas merge into existing inventory",
+    "negative imported delta decrements existing inventory",
+    "visible completion notice after Excel import",
+  ],
+  "pattern-actions-report": [
+    "pattern detail action entry through UI",
+    "normal pattern deduct through UI",
+    "pattern rollback through UI",
+    "shortage explanation through UI",
+    "force pattern deduct clamps missing inventory through UI",
+    "pattern workbook download through UI",
+    "pattern delete confirmation through UI",
+    "visible completion notices after pattern actions",
+  ],
+  "pattern-import-report": [
+    "web file picker opens from the pattern import button",
+    "generated JPEG pattern imports into pattern management",
+    "browser base64 recognition completes through the UI",
+    "legend-usage recognition note is shown after import",
+    "recognized bead counts are visible in pattern detail",
+    "visible completion notice after pattern image import",
+  ],
+  "real-pattern-import-report": [
+    "real downloaded WebP pattern opens from the web file picker",
+    "browser image conversion feeds WebP content into recognition",
+    "fallback grid-color recognition completes through the UI",
+    "recognition method note is shown after importing the real pattern",
+    "recognized H7 black bead row is visible in pattern detail",
+    "visible completion notice after real WebP pattern import",
+  ],
+  "backup-import-report": [
+    "web file picker opens from the backup import button",
+    "backup zip fixture imports into the active account",
+    "imported inventory merges with existing active-account inventory",
+    "imported pattern and image record appear in pattern management",
+    "source account remains isolated after importing into the backup account",
+    "visible completion notice after backup import",
+  ],
+  "layout-audit-report": [
+    "inventory screen text overflow",
+    "patterns screen text overflow",
+    "pattern action dialog layout",
+    "pattern detail modal layout",
+    "data screen action layout",
+    "accounts screen action layout",
+    "visible interactive touch target sizes",
+    "interactive element overlap",
+    "visible text contrast against rendered backgrounds",
+    "console errors during layout audit",
+  ],
+};
+
 const readJson = (filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as Report;
 
 const assertPng = (filePath: string) => {
@@ -54,11 +139,11 @@ const assertPng = (filePath: string) => {
   return { bytes: buffer.length, width, height };
 };
 
-const validateReport = (filePath: string, expectedProject: string) => {
+const validateReport = (filePath: string, expectedProject: string, expectedKind: (typeof requiredReports)[number]) => {
   const report = readJson(filePath);
   assert.equal(report.project, expectedProject, `${filePath} project mismatch`);
   assert(Array.isArray(report.checked), `${filePath} missing checked list`);
-  assert(report.checked.length >= 5, `${filePath} checked list is too small`);
+  assert.deepEqual(report.checked, expectedCheckedByReport[expectedKind], `${filePath} checked coverage changed unexpectedly`);
   if (report.consoleErrors) {
     assert.deepEqual(report.consoleErrors, [], `${filePath} has console errors`);
   }
@@ -94,7 +179,7 @@ const summary = {
   assertions: [
     "all expected desktop and mobile screenshots exist",
     "all screenshots are valid non-empty PNG files",
-    "all expected JSON reports exist and contain checked coverage lists",
+    "all expected JSON reports exist and contain the exact required checked coverage lists",
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
@@ -116,7 +201,7 @@ for (const project of projects) {
   }
   for (const reportKind of requiredReports) {
     const file = path.join(UI_DIR, `${project}-${reportKind}.json`);
-    const report = validateReport(file, project);
+    const report = validateReport(file, project, reportKind);
     summary.reports.push({
       file: path.relative(process.cwd(), file),
       project,
