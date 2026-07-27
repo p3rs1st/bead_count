@@ -68,6 +68,12 @@ const observedAttempt = {
     result: "gradle_wrapper_download_timeout",
     failure:
       "Downloading from https://services.gradle.org/distributions/gradle-9.3.1-bin.zip failed: timeout (10000ms)",
+    retry: {
+      change: "Set disposable wrapper networkTimeout=120000 and reran assembleDebug with a 420s outer timeout",
+      exitCode: 1,
+      failure: "java.net.ConnectException: Connection timed out while connecting to services.gradle.org",
+      cacheState: "Only gradle-9.3.1-bin.zip.part and .lck files were present under ~/.gradle/wrapper/dists",
+    },
   },
 };
 
@@ -95,7 +101,7 @@ const report = {
     "Expo prebuild can generate an Android native project in a disposable copy",
     "Generated Android project uses applicationId com.anonymous.bead_count",
     "Generated Gradle wrapper requires gradle-9.3.1-bin.zip",
-    "Direct assembleDebug did not reach APK generation because Gradle wrapper download timed out",
+    "Direct assembleDebug did not reach APK generation because Gradle wrapper download timed out, including after a longer disposable wrapper timeout retry",
   ],
   limitation:
     "This records direct native build feasibility only. No APK was produced, installed, launched, or used to execute native picker, share-sheet, gesture, responsiveness, or visual review cases.",
