@@ -279,8 +279,8 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
   }
   assert(
-    result.evidence.some((evidencePath) => evidencePath.includes(result.caseId)),
-    `${result.caseId} passed evidence must include case-specific native evidence paths`,
+    result.evidence.some((evidencePath) => evidencePath.includes(result.caseId) && !evidencePath.endsWith("-notes.txt")),
+    `${result.caseId} passed evidence must include non-notes case-specific native evidence paths`,
   );
 };
 

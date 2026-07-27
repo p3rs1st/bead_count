@@ -125,6 +125,11 @@ const makeCaseNotesEvidence = (caseId: string) => {
   writeFileSync(notesPath, `Temporary notes for ${caseId} negative coverage case.\n`);
   return path.relative(process.cwd(), notesPath);
 };
+const makeCaseSpecificImageEvidence = (caseId: string) => {
+  const imagePath = path.join(TEMP_DIR, `${caseId}-detail.png`);
+  writeSubstantivePng(imagePath);
+  return path.relative(process.cwd(), imagePath);
+};
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
@@ -136,7 +141,7 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
     ];
   }
   ensureTemporaryBaseDeviceEvidence();
-  return [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, notesEvidence];
+  return [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, notesEvidence, makeCaseSpecificImageEvidence(caseId)];
 };
 
 const negativeCases: NegativeCase[] = [
@@ -213,6 +218,24 @@ const negativeCases: NegativeCase[] = [
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
         result.observations = "Passed with real-device evidence.";
         result.evidence = [...cleanPassedEvidence, makeCaseNotesEvidence(result.caseId)];
+      }
+    },
+  },
+  {
+    id: "passed-only-notes-case-specific-evidence",
+    expectedError: /passed evidence must include non-notes case-specific native evidence paths/,
+    mutate: (results) => {
+      results.summary.overallStatus = "passed";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        if (result.caseId === "human-visual-review") {
+          result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+        } else {
+          ensureTemporaryBaseDeviceEvidence();
+          result.evidence = [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, makeCaseNotesEvidence(result.caseId)];
+        }
       }
     },
   },
