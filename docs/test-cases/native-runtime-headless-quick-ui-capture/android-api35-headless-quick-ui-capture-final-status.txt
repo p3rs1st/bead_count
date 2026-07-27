@@ -1,0 +1,12 @@
+result=headless_quick_ui_capture_start_ok_screenshot_captured_but_not_usable_app_ui
+serial=emulator-5586
+apk=/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk
+apk_bytes=28519447
+boot_completed=1
+install_completed=0
+am_start_ok=1
+screenshot_bytes=42157
+uiautomator_xml_bytes=0
+blocked_command=adb -s emulator-5586 install --no-streaming -r -t /tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk
+observation=boot reached sys.boot_completed=1 and adb install pushed the optimized APK but timed out before Success; direct am start still returned Status: ok and a 720x1280 PNG screenshot was captured. Pixel/ASCII inspection shows a mostly dark system or startup-transition screen, not usable bead_count inventory UI. UIAutomator XML, taps, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked.
+cleanup=probe process group and emulator were killed after install stopped progressing

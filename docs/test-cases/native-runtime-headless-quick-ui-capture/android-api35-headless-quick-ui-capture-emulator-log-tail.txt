@@ -1,0 +1,120 @@
+DEBUG   | Crash info: hw.gpu.mode=auto
+DEBUG   | Crash info: hw.lcd.height=1280
+DEBUG   | Crash info: disk.dataPartition.size=6442450944
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+DEBUG   | No acpi ini file provided, using default
+DEBUG   | Started new RenderThread (total 1) @0x558c7d58c4e0
+DEBUG   | Started new RenderThread (total 2) @0x558c69c4f1e0
+DEBUG   | ColorBuffer 3, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 3) @0x558c7d58c680
+DEBUG   | Started new RenderThread (total 4) @0x558c7c9bf1e0
+DEBUG   | setDisplayPose 0 x -1 y -1 w 720 h 1280 dpi 320
+DEBUG   | ColorBuffer 4, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 5, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 6, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 5) @0x558c7c9bf040
+DEBUG   | ColorBuffer 7, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 8, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 9, 128x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 65536, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 10, 128x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 65536, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 11, 128x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 65536, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 12, 128x128, VK_FORMAT_R16G16B16A16_SFLOAT, Memory [size: 131072, type: 0, props: 15 / 1]
+DEBUG   | _hwFingerprint_connect: connect finger print listen is called
+DEBUG   | got message from guest system fingerprint HAL
+DEBUG   | Started new RenderThread (total 6) @0x558c7d58d520
+DEBUG   | Started new RenderThread (total 7) @0x558c7d58d860
+DEBUG   | ColorBuffer 15, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 8) @0x558c7d58d380
+DEBUG   | ColorBuffer 16, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 18, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 19, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+INFO         | Boot completed in 266860 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell settings put system screen_off_timeout 2147483647 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Registering pipe service multidisplay
+DEBUG   | MultiDisplayPipe created 0x558c7e0c9260
+DEBUG   | MultiDisplayPipe recevied QUERY
+DEBUG   | MultiDisplayPipe send add id 0 width 720 height 1280 dpi 320 flag 0
+DEBUG   | Started new RenderThread (total 9) @0x558c7d58cea0
+DEBUG   | ColorBuffer 24, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 10) @0x558c7d58c820
+DEBUG   | ColorBuffer 25, 30x30, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3600, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 27, 30x30, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3600, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x558c7d58cea0
+DEBUG   | Exited a RenderThread @0x558c7d58cea0
+DEBUG   | Started new RenderThread (total 10) @0x558c81a17520
+DEBUG   | Started new RenderThread (total 11) @0x558c7d58cea0
+DEBUG   | ColorBuffer 30, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 12) @0x558c81a17a00
+DEBUG   | ColorBuffer 31, 812x520, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 1688960, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 33, 812x520, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 1688960, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 34, 812x520, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 1688960, type: 0, props: 15 / 1]
+ERROR        | Failed to find ColorBuffer: 18
+DEBUG   | ColorBuffer 37, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x558c7d58d860
+DEBUG   | Exited a RenderThread @0x558c7d58d860
+DEBUG   | Started new RenderThread (total 12) @0x558c81a16ea0
+DEBUG   | ColorBuffer 40, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 41, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 43, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 44, 118x118, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 46, 118x118, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 47, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 49, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 50, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 51, 720x48, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 138240, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 53, 720x48, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 138240, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 54, 720x48, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 138240, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 55, 216x8, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 6912, type: 0, props: 15 / 1]
+VERBOSE | glReadPixels seems OK for tex(internal:0x8058 fmt:0x1908 type:0x1401) read(fmt:0x1908 type:0x1401).
+DEBUG   | ColorBuffer 56, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 13) @0x558c81a169c0
+DEBUG   | Waiting for exit signal RenderThread @0x558c81a169c0
+DEBUG   | ColorBuffer 57, 118x118, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 59, 118x118, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+INFO         | Wait for emulator (pid 2810172) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+INFO         | Saving snapshot 'default_boot' using 1 ms
+ERROR        | stop: Not implemented
+WARNING      | Emulator client has not yet been configured.. Call configure me first!
+DEBUG   | Error reading from client fd: error
+DEBUG   | Done with QEMU main loop
+DEBUG   | Uninitializing VirtualSceneManager
+INFO         | removeAll
+DEBUG   | Waiting for exit signal RenderThread @0x558c7d58c4e0
+DEBUG   | Waiting for exit signal RenderThread @0x558c7d58c680
+DEBUG   | Waiting for exit signal RenderThread @0x558c7c9bf040
+DEBUG   | Waiting for exit signal RenderThread @0x558c7d58d520
+DEBUG   | Waiting for exit signal RenderThread @0x558c7d58c820
+DEBUG   | Waiting for exit signal RenderThread @0x558c7d58d380
+DEBUG   | Waiting for exit signal RenderThread @0x558c7c9bf1e0
+DEBUG   | Waiting for exit signal RenderThread @0x558c81a17a00
+DEBUG   | Waiting for exit signal RenderThread @0x558c81a16ea0
+DEBUG   | Waiting for exit signal RenderThread @0x558c7d58cea0
+DEBUG   | Waiting for exit signal RenderThread @0x558c69c4f1e0
+DEBUG   | Exited a RenderThread @0x558c7d58c4e0
+DEBUG   | Waiting for exit signal RenderThread @0x558c81a17520
+DEBUG   | Exited a RenderThread @0x558c69c4f1e0
+DEBUG   | Exited a RenderThread @0x558c7d58c680
+DEBUG   | Exited a RenderThread @0x558c7c9bf1e0
+DEBUG   | Exited a RenderThread @0x558c7c9bf040
+DEBUG   | Exited a RenderThread @0x558c7d58d520
+DEBUG   | Exited a RenderThread @0x558c7d58d380
+DEBUG   | Exited a RenderThread @0x558c7d58c820
+DEBUG   | Exited a RenderThread @0x558c81a17520
+DEBUG   | Exited a RenderThread @0x558c7d58cea0
+DEBUG   | Exited a RenderThread @0x558c81a17a00
+DEBUG   | Exited a RenderThread @0x558c81a16ea0
+DEBUG   | Exited a RenderThread @0x558c81a169c0
+DEBUG   | User configuration saved to /home/liucaiyu/.android/avd/../avd/bead_count_api35_light.avd/emulator-user.ini
+DEBUG   | sending STOP to modem simulator host server
+DEBUG   | received exit request from parent process
+DEBUG   | waiting for monitor thread to join
+DEBUG   | requested to exit now
+WARNING      | Netsim Wifi localhost:11061 is gone due to CANCELLED
