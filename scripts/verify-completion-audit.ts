@@ -675,6 +675,7 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
     pending: number;
     blocked: number;
     failed: number;
+    evidenceCounts: Record<string, number>;
   };
   blockers: Array<{ caseId: string; status: string; observations: string }>;
   limitation: string;
@@ -1701,6 +1702,14 @@ assert(
     manualPlanReport.plan.categories.includes("manual-visual-review"),
   "manual/native plan must cover native import and visual review categories",
 );
+assert.equal(
+  Object.keys(manualPlanReport.results.evidenceCounts).length,
+  manualPlanReport.plan.requiredCaseCount,
+  "manual/native plan report must include evidence counts for every required case",
+);
+for (const [caseId, evidenceCount] of Object.entries(manualPlanReport.results.evidenceCounts)) {
+  assert(evidenceCount >= 3, `${caseId} must retain saved evidence paths`);
+}
 if (manualPlanReport.manualCompletionAchieved) {
   assert.equal(manualPlanReport.blockers.length, 0, "passed manual/native plan cannot have blockers");
   assert.equal(

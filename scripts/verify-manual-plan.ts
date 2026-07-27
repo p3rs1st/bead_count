@@ -55,6 +55,8 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const unique = (values: string[]) => Array.from(new Set(values));
+const isRepoEvidencePath = (value: string) =>
+  value === "App.tsx" || value.startsWith("docs/") || value.startsWith("src/") || value.startsWith("scripts/");
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
@@ -136,6 +138,13 @@ for (const result of results.results) {
     assert(result.executedAt.trim().length > 0, `${result.caseId} ${result.status} without executedAt`);
     assert(result.environment.trim().length > 0, `${result.caseId} ${result.status} without environment`);
     assert(result.evidence.length > 0, `${result.caseId} ${result.status} without evidence`);
+    assert.equal(unique(result.evidence).length, result.evidence.length, `${result.caseId} has duplicate evidence entries`);
+    for (const evidencePath of result.evidence) {
+      assert(evidencePath.trim().length > 0, `${result.caseId} has blank evidence entry`);
+      if (isRepoEvidencePath(evidencePath)) {
+        assert(existsInRepo(evidencePath), `${result.caseId} references missing evidence: ${evidencePath}`);
+      }
+    }
     assert(result.observations.trim().length > 0, `${result.caseId} ${result.status} without observations`);
   } else {
     assert(
@@ -181,6 +190,7 @@ const report = {
     pending: requiredResults.filter((result) => result.status === "pending").length,
     blocked: requiredResults.filter((result) => result.status === "blocked").length,
     failed: requiredResults.filter((result) => result.status === "failed").length,
+    evidenceCounts: Object.fromEntries(requiredResults.map((result) => [result.caseId, result.evidence.length])),
   },
   blockers,
   limitation: manualCompletionAchieved
