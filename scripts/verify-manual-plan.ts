@@ -92,6 +92,7 @@ const hasTodoPlaceholder = (value: string) => /\bTODO\b|待填写|after real-dev
 const assertNoTodoPlaceholder = (label: string, value: string) => {
   assert(!hasTodoPlaceholder(value), `${label} still contains a TODO placeholder`);
 };
+const isTemplateEvidencePath = (value: string) => /\.template\./.test(value);
 const assertIsoTimestamp = (label: string, value: string) => {
   assert(!Number.isNaN(Date.parse(value)), `${label} is not a parseable timestamp: ${value}`);
   assert(/\d{4}-\d{2}-\d{2}T/.test(value), `${label} should be recorded as an ISO-like timestamp: ${value}`);
@@ -490,6 +491,7 @@ for (const result of results.results) {
     assert.equal(unique(result.evidence).length, result.evidence.length, `${result.caseId} has duplicate evidence entries`);
     for (const evidencePath of result.evidence) {
       assert(evidencePath.trim().length > 0, `${result.caseId} has blank evidence entry`);
+      assert(!isTemplateEvidencePath(evidencePath), `${result.caseId} must not list template files as execution evidence`);
       if (isRepoEvidencePath(evidencePath)) {
         assert(existsInRepo(evidencePath), `${result.caseId} references missing evidence: ${evidencePath}`);
         assertStructurallyValidRepoEvidence(result.caseId, evidencePath);

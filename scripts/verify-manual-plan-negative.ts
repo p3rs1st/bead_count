@@ -44,6 +44,8 @@ const BASE_DEVICE_EVIDENCE = [
   "docs/test-cases/native-device-evidence/device-props.txt",
   "docs/test-cases/native-device-evidence/current-screen.png",
 ];
+const TEMPLATE_EVIDENCE =
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt";
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -187,6 +189,24 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
   }
   ensureTemporaryBaseDeviceEvidence();
   return [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, notesEvidence, makeCaseSpecificImageEvidence(caseId)];
+};
+
+const ensureTemplateEvidence = () => {
+  const absolutePath = path.join(process.cwd(), TEMPLATE_EVIDENCE);
+  if (!existsSync(absolutePath)) {
+    mkdirSync(path.dirname(absolutePath), { recursive: true });
+    writeFileSync(
+      absolutePath,
+      [
+        "Case: native-pattern-generated-grid",
+        "",
+        "This is a template for real-device execution notes. Do not list this template as passed evidence.",
+        "After executing the case, copy the completed observations into native-pattern-generated-grid-notes.txt and replace every TODO.",
+        "",
+      ].join("\n"),
+    );
+    createdBaseEvidencePaths.push(absolutePath);
+  }
 };
 
 const negativeCases: NegativeCase[] = [
@@ -358,6 +378,23 @@ const negativeCases: NegativeCase[] = [
         ),
         makeCaseSpecificImageEvidence(target.caseId),
       ];
+    },
+  },
+  {
+    id: "passed-template-evidence",
+    expectedError: /must not list template files as execution evidence/,
+    mutate: (results) => {
+      ensureTemplateEvidence();
+      results.summary.overallStatus = "passed";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [TEMPLATE_EVIDENCE, ...target.evidence];
     },
   },
 ];
