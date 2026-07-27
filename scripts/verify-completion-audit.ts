@@ -2300,6 +2300,37 @@ const blockers = checklist
     status: item.status,
     gap: item.gap,
   }));
+const requiredUnfinishedNativeBlockers = [
+  {
+    requirement: "导入拼豆图纸并自动识别数量",
+    gap: "Native ImagePicker import still needs a simulator or real-device run.",
+  },
+  {
+    requirement: "支持导入导出账号内容",
+    gap: "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution.",
+  },
+  {
+    requirement: "使用功能按钮时不能无提示卡住，长操作完成时提示",
+    gap: "Native runtime responsiveness still needs device or simulator observation.",
+  },
+  {
+    requirement: "UI 符合现代审美且可读",
+    gap: "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence.",
+  },
+];
+if (!manualNativeCovered) {
+  assert.equal(
+    blockers.length,
+    requiredUnfinishedNativeBlockers.length,
+    "unfinished manual/native validation must keep every required blocker visible",
+  );
+  for (const requiredBlocker of requiredUnfinishedNativeBlockers) {
+    const blocker = blockers.find((item) => item.requirement === requiredBlocker.requirement);
+    assert(blocker, `unfinished manual/native validation is missing blocker: ${requiredBlocker.requirement}`);
+    assert.equal(blocker.status, "partial", `${requiredBlocker.requirement} blocker must stay partial while manual/native is unfinished`);
+    assert.equal(blocker.gap, requiredBlocker.gap, `${requiredBlocker.requirement} blocker gap changed unexpectedly`);
+  }
+}
 
 assert(
   /These items still need a device, simulator, or direct manual run before final completion/.test(verificationDoc),
