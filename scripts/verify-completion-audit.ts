@@ -12,6 +12,10 @@ type ChecklistItem = {
   gap?: string;
 };
 
+type PackageJson = {
+  scripts: Record<string, string>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-report.json");
 
@@ -79,6 +83,7 @@ requiredFiles.forEach((relativePath) => {
 const appSource = readText("App.tsx");
 const webTestSource = readText("tests/web-ui.spec.ts");
 const verificationDoc = readText("docs/verification.md");
+const packageJson = JSON.parse(readText("package.json")) as PackageJson;
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   passed: boolean;
   steps: Array<{ id: string; command: string; passed: boolean; reusedExistingArtifacts?: boolean }>;
@@ -2238,6 +2243,10 @@ const checklist: ChecklistItem[] = [
 
 const localAuditStepByCommand = new Map(localAuditReport.steps.map((step) => [step.command, step]));
 const wrapperCommands = new Set(["npm run test:local-audit", "npm run test:completion-audit"]);
+const npmRunScriptName = (command: string) => {
+  const match = /^npm run ([^\s]+)$/.exec(command);
+  return match?.[1];
+};
 for (const item of checklist) {
   assert(item.evidence.length > 0, `${item.requirement} checklist item must include evidence descriptions`);
   assert(item.artifacts.length > 0, `${item.requirement} checklist item must map to concrete artifacts`);
@@ -2246,6 +2255,9 @@ for (const item of checklist) {
     assert(fileExists(artifact), `${item.requirement} checklist artifact is missing: ${artifact}`);
   }
   for (const command of item.commands) {
+    const scriptName = npmRunScriptName(command);
+    assert(scriptName, `${item.requirement} checklist command must be an npm run script: ${command}`);
+    assert(packageJson.scripts[scriptName], `${item.requirement} checklist command is missing from package.json scripts: ${command}`);
     if (wrapperCommands.has(command)) {
       continue;
     }
