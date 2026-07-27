@@ -2244,6 +2244,27 @@ const checklist: ChecklistItem[] = [
   },
 ];
 
+const requiredChecklistRequirements = [
+  "查看库存数量",
+  "单色/批量增删库存数量",
+  "查询指定颜色库存数量",
+  "导入拼豆图纸并自动识别数量",
+  "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
+  "显示识别方式",
+  "支持切换账号、重命名和安全删除账号",
+  "支持导入导出账号内容",
+  "使用功能按钮时不能无提示卡住，长操作完成时提示",
+  "UI 符合现代审美且可读",
+  "自行生成并保存测试用例、方式和结果",
+  "部分图纸测试用例来自网上下载",
+];
+const actualChecklistRequirements = new Set(checklist.map((item) => item.requirement));
+assert.equal(checklist.length, requiredChecklistRequirements.length, "completion checklist must keep every required objective item");
+assert.equal(actualChecklistRequirements.size, checklist.length, "completion checklist must not contain duplicate requirements");
+for (const requirement of requiredChecklistRequirements) {
+  assert(actualChecklistRequirements.has(requirement), `completion checklist is missing required objective item: ${requirement}`);
+}
+
 const localAuditStepByCommand = new Map(localAuditReport.steps.map((step) => [step.command, step]));
 const wrapperCommands = new Set(["npm run test:local-audit", "npm run test:completion-audit"]);
 const npmRunScriptName = (command: string) => {
