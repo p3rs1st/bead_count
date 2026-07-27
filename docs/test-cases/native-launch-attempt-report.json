@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T18:25:00.614Z",
+  "generatedAt": "2026-07-27T18:48:44.702Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -911,6 +911,230 @@
     ],
     "result": "optimized_x86_release_built_but_emulator_unstable_before_install"
   },
+  "headlessDirectStartAttempt": {
+    "observedAt": "2026-07-28T02:27:10+08:00",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5586",
+    "packageName": "com.anonymous.bead_count",
+    "command": "emulator @bead_count_api35_light -port 5586 -no-window -no-audio -no-boot-anim -no-snapshot -no-accel -gpu swiftshader_indirect -verbose",
+    "apk": {
+      "path": "/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk",
+      "presentAtGeneration": true,
+      "bytes": 28519447
+    },
+    "bootEvidence": {
+      "reachedAdbDevice": true,
+      "sysBootCompletedReached": true,
+      "localLibsPathIncludesX11Xcb": true
+    },
+    "installEvidence": {
+      "command": "adb -s emulator-5586 install --no-streaming -r -t /tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk",
+      "pushedApk": true,
+      "pushedBytes": 28519447,
+      "exitCode": 0,
+      "result": "Success",
+      "packagePathPresent": true,
+      "packageDumpPresent": true,
+      "resolveActivity": true,
+      "primaryCpuAbi": "x86_64"
+    },
+    "launchEvidence": {
+      "command": "adb -s emulator-5586 shell am start -W -n com.anonymous.bead_count/.MainActivity",
+      "exitCode": 0,
+      "status": "ok",
+      "launchState": "COLD",
+      "activity": "com.anonymous.bead_count/.MainActivity",
+      "totalTimeMs": 12040,
+      "waitTimeMs": 12304,
+      "mainActivityResumed": true,
+      "mainActivityVisible": true,
+      "firstWindowDrawn": true,
+      "currentFocus": "Window{7be318 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "focusedApp": "ActivityRecord{97ecfc u0 com.anonymous.bead_count/.MainActivity t8}",
+      "appPid": "2082",
+      "pidofExitCode": 0
+    },
+    "responsivenessEvidence": {
+      "totalFramesRendered": 7,
+      "jankyFramesLine": "Janky frames: 7 (100.00%)",
+      "p50FrameTime": "50th percentile: 550ms",
+      "systemUiAnrWindowPresent": true,
+      "mediaProviderAnrLogPresent": true,
+      "appCpuObservedInAnr": true,
+      "emulatorKilledCleanly": true,
+      "finalAdbDevicePresentBeforeCleanup": true,
+      "result": "headless_direct_start_reached_foreground_mainactivity_but_janky_under_system_anr_pressure"
+    },
+    "artifacts": {
+      "observedAt": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 26
+      },
+      "preflight": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-preflight.txt",
+        "presentAtGeneration": true,
+        "bytes": 87
+      },
+      "localLibsPath": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-local-libs-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 1066
+      },
+      "adbWait": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 1706
+      },
+      "bootWait": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-boot-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 3103
+      },
+      "install": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 172
+      },
+      "postinstall": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-postinstall.txt",
+        "presentAtGeneration": true,
+        "bytes": 4655
+      },
+      "servicePreinstall": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-service-preinstall.txt",
+        "presentAtGeneration": true,
+        "bytes": 419
+      },
+      "amStart": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
+        "presentAtGeneration": true,
+        "bytes": 196
+      },
+      "activity": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-dumpsys-activity.txt",
+        "presentAtGeneration": true,
+        "bytes": 26485
+      },
+      "window": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-dumpsys-window.txt",
+        "presentAtGeneration": true,
+        "bytes": 41219
+      },
+      "pidofApp": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-pidof-app.txt",
+        "presentAtGeneration": true,
+        "bytes": 17
+      },
+      "gfxinfo": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
+        "presentAtGeneration": true,
+        "bytes": 3732
+      },
+      "logcat": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-logcat-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 74223
+      },
+      "finalStatus": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-final-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 372
+      },
+      "cleanup": {
+        "path": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-cleanup.txt",
+        "presentAtGeneration": true,
+        "bytes": 35
+      }
+    },
+    "checks": [
+      "Headless API 35 emulator with SDK local-libs reached sys.boot_completed=1",
+      "Optimized current-source x86_64 release APK installed successfully with adb install --no-streaming",
+      "Direct am start returned Status: ok for com.anonymous.bead_count/.MainActivity",
+      "dumpsys recorded MainActivity as resumed, visible, firstWindowDrawn=true, and current focus",
+      "pidof found the bead_count app process after launch",
+      "gfxinfo still recorded 100% janky frames and system ANR pressure remained, so native UI smoke did not pass"
+    ]
+  },
+  "headlessUiSmokeAttempt": {
+    "observedAt": "2026-07-28T02:37:26+08:00",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5588",
+    "packageName": "com.anonymous.bead_count",
+    "bootEvidence": {
+      "reachedAdbDevice": true,
+      "sysBootCompletedReached": true
+    },
+    "installEvidence": {
+      "command": "adb -s emulator-5588 install --no-streaming -r -t /tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk",
+      "pushedApk": true,
+      "pushedBytes": 28519447,
+      "result": "hung_after_apk_push_waiting_for_device",
+      "installCompleted": false
+    },
+    "shellEvidence": {
+      "emulatorInternalSettingsTimedOut": true,
+      "emulatorInternalBroadcastTimedOut": true,
+      "statusCheckGetpropHung": true,
+      "cleanupSucceeded": true,
+      "noDeviceAfterCleanup": true,
+      "result": "headless_ui_smoke_blocked_by_unstable_adb_shell_after_boot_and_apk_push"
+    },
+    "artifacts": {
+      "observedAt": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 26
+      },
+      "preflight": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-preflight.txt",
+        "presentAtGeneration": true,
+        "bytes": 87
+      },
+      "localLibsPath": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-local-libs-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 1066
+      },
+      "adbWait": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-adb-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 1658
+      },
+      "bootWait": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-boot-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 3103
+      },
+      "install": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 165
+      },
+      "emulatorLog": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-emulator.log",
+        "presentAtGeneration": true,
+        "bytes": 100464
+      },
+      "finalStatus": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 622
+      },
+      "cleanup": {
+        "path": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-cleanup.txt",
+        "presentAtGeneration": true,
+        "bytes": 33
+      }
+    },
+    "checks": [
+      "Second headless API 35 smoke run reached sys.boot_completed=1",
+      "The optimized APK push completed, but adb install did not reach Success",
+      "The emulator's own post-boot adb shell settings/broadcast commands timed out",
+      "Additional adb shell getprop status checks hung, so UIAutomator/screenshot/tap smoke could not proceed",
+      "The emulator was killed and no adb/qemu process remained afterward"
+    ]
+  },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
     "presentAtGeneration": true,
@@ -989,7 +1213,9 @@
     "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch",
     "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation",
     "A direct am start attempt reached MainActivity display and ReactNativeJS main, but activity/gfxinfo services timed out before usable native validation",
-    "After startup lazy-loading, a fresh optimized x86_64 release APK built successfully, but the no-KVM emulator disappeared before install and direct start could not be retried"
+    "After startup lazy-loading, a fresh optimized x86_64 release APK built successfully, but the no-KVM emulator disappeared before install and direct start could not be retried",
+    "A headless API 35 direct-start retry with SDK local-libs later installed the optimized APK and foregrounded MainActivity",
+    "The headless direct-start evidence still showed 100% janky frames and system ANR pressure, and a follow-up UI smoke run hung in adb shell before UIAutomator/screenshot/tap validation"
   ],
-  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully and SDK local-libs got the emulator as far as adb device, but sys.boot_completed never stabilized and the device disappeared before install. Native picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run."
 }

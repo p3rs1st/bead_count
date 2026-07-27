@@ -382,6 +382,63 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
     };
     result: string;
   };
+  headlessDirectStartAttempt: {
+    apk: {
+      presentAtGeneration: boolean;
+      bytes: number;
+    };
+    bootEvidence: {
+      reachedAdbDevice: boolean;
+      sysBootCompletedReached: boolean;
+    };
+    installEvidence: {
+      pushedApk: boolean;
+      exitCode: number;
+      result: string;
+      packagePathPresent: boolean;
+      packageDumpPresent: boolean;
+      resolveActivity: boolean;
+      primaryCpuAbi: string;
+    };
+    launchEvidence: {
+      exitCode: number;
+      status: string;
+      launchState: string;
+      activity: string;
+      totalTimeMs: number;
+      mainActivityResumed: boolean;
+      mainActivityVisible: boolean;
+      firstWindowDrawn: boolean;
+      pidofExitCode: number;
+    };
+    responsivenessEvidence: {
+      jankyFramesLine: string;
+      systemUiAnrWindowPresent: boolean;
+      mediaProviderAnrLogPresent: boolean;
+      appCpuObservedInAnr: boolean;
+      finalAdbDevicePresentBeforeCleanup: boolean;
+      result: string;
+    };
+  };
+  headlessUiSmokeAttempt: {
+    bootEvidence: {
+      reachedAdbDevice: boolean;
+      sysBootCompletedReached: boolean;
+    };
+    installEvidence: {
+      pushedApk: boolean;
+      installCompleted: boolean;
+      result: string;
+    };
+    shellEvidence: {
+      emulatorInternalSettingsTimedOut: boolean;
+      emulatorInternalBroadcastTimedOut: boolean;
+      statusCheckGetpropHung: boolean;
+      cleanupSucceeded: boolean;
+      noDeviceAfterCleanup: boolean;
+      result: string;
+    };
+  };
   checks: string[];
   limitation: string;
 };
@@ -950,9 +1007,157 @@ assert.equal(
   "optimized_x86_release_built_but_emulator_unstable_before_install",
   "optimized direct-start runtime result changed unexpectedly",
 );
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.apk.presentAtGeneration,
+  true,
+  "headless direct-start report must record generated optimized APK",
+);
 assert(
-  /direct am start probe bypassed monkey and reached MainActivity display/.test(nativeLaunchAttemptReport.limitation) &&
-    /fresh optimized x86_64 release APK built successfully/.test(nativeLaunchAttemptReport.limitation),
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.apk.bytes > 20 * 1024 * 1024,
+  "headless direct-start APK is unexpectedly small",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.bootEvidence.reachedAdbDevice,
+  true,
+  "headless direct-start adb device evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.bootEvidence.sysBootCompletedReached,
+  true,
+  "headless direct-start boot completion evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.installEvidence.pushedApk,
+  true,
+  "headless direct-start APK push evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.installEvidence.exitCode,
+  0,
+  "headless direct-start install exit code changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.installEvidence.result,
+  "Success",
+  "headless direct-start install result changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.installEvidence.packagePathPresent,
+  true,
+  "headless direct-start package path must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.installEvidence.packageDumpPresent,
+  true,
+  "headless direct-start package dump must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.installEvidence.resolveActivity,
+  true,
+  "headless direct-start MainActivity resolve evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.installEvidence.primaryCpuAbi,
+  "x86_64",
+  "headless direct-start primary ABI changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.launchEvidence.exitCode,
+  0,
+  "headless direct-start am start must return successfully",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.launchEvidence.status,
+  "ok",
+  "headless direct-start am start status changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.launchEvidence.activity,
+  "com.anonymous.bead_count/.MainActivity",
+  "headless direct-start activity mismatch",
+);
+assert(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.launchEvidence.totalTimeMs > 10000,
+  "headless direct-start should record slow startup timing",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.launchEvidence.mainActivityResumed,
+  true,
+  "headless direct-start resumed MainActivity evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.launchEvidence.mainActivityVisible,
+  true,
+  "headless direct-start visible MainActivity evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.launchEvidence.firstWindowDrawn,
+  true,
+  "headless direct-start firstWindowDrawn evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.launchEvidence.pidofExitCode,
+  0,
+  "headless direct-start pidof evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.responsivenessEvidence.jankyFramesLine,
+  "Janky frames: 7 (100.00%)",
+  "headless direct-start jank evidence changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.responsivenessEvidence.systemUiAnrWindowPresent,
+  true,
+  "headless direct-start systemui ANR evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.responsivenessEvidence.appCpuObservedInAnr,
+  true,
+  "headless direct-start app CPU observation must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessDirectStartAttempt.responsivenessEvidence.result,
+  "headless_direct_start_reached_foreground_mainactivity_but_janky_under_system_anr_pressure",
+  "headless direct-start runtime result changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessUiSmokeAttempt.bootEvidence.sysBootCompletedReached,
+  true,
+  "headless UI smoke boot completion evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessUiSmokeAttempt.installEvidence.pushedApk,
+  true,
+  "headless UI smoke APK push evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessUiSmokeAttempt.installEvidence.installCompleted,
+  false,
+  "headless UI smoke must not claim install completion",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessUiSmokeAttempt.shellEvidence.emulatorInternalSettingsTimedOut,
+  true,
+  "headless UI smoke emulator adb shell timeout evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessUiSmokeAttempt.shellEvidence.statusCheckGetpropHung,
+  true,
+  "headless UI smoke getprop hang evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessUiSmokeAttempt.shellEvidence.cleanupSucceeded,
+  true,
+  "headless UI smoke cleanup evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessUiSmokeAttempt.shellEvidence.result,
+  "headless_ui_smoke_blocked_by_unstable_adb_shell_after_boot_and_apk_push",
+  "headless UI smoke result changed unexpectedly",
+);
+assert(
+  /later headless API 35 direct-start retry installed the optimized APK/.test(nativeLaunchAttemptReport.limitation) &&
+    /follow-up UI smoke run hung in adb shell/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
@@ -1157,6 +1362,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that API 35 debug APK install and MainActivity launch reached an ANR before picker execution",
       "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker execution",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 direct release APK install broke package service before app launch",
+      "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but the follow-up UI smoke run hung before picker execution",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -1201,6 +1407,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that debug APK install and launch reached ANR before native backup or share-sheet execution",
       "docs/test-cases/native-launch-attempt-report.json records that release APK install and launch reached ReactNativeJS main but systemui ANR blocked native backup/share-sheet interaction",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK direct install failed before backup/share-sheet execution because package service died",
+      "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but a follow-up adb-shell hang blocked backup/share-sheet interaction",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -1225,6 +1432,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that API 35 debug APK launch reached MainActivity but was marked not responding with 100% janky frames",
       "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK launch reached ReactNativeJS main and hasShownUi=true, but the emulator still showed a systemui ANR with 100% janky frames",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not be launched because install broke package service",
+      "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but still showed 100% janky frames and system ANR pressure",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -1243,6 +1451,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced app-debug.apk and app-release.apk",
       "docs/test-cases/native-launch-attempt-report.json records saved API 35 debug and release native launch screenshots, but focused ANR dialogs prevent visual approval",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not produce native screenshots because install failed before launch",
+      "docs/test-cases/native-launch-attempt-report.json records that the headless optimized direct-start run had focus/pid evidence but no usable screenshot or touch-flow evidence because the UI smoke run hung in adb shell",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -1264,7 +1473,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
-      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, and API 35 release APK system-ANR blocker evidence",
+      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, and headless UI smoke adb-shell blocker evidence",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],

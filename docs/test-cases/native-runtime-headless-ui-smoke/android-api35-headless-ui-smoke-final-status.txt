@@ -1,0 +1,11 @@
+attempt_result=headless_ui_smoke_blocked_by_unstable_adb_shell_after_boot_and_apk_push
+emulator_serial=emulator-5588
+boot_completed=1
+apk_path=/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk
+apk_pushed=true
+install_completed=false
+blocked_command=/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5588 shell settings put system accelerometer_rotation 1
+additional_observation=adb shell getprop sys.boot_completed hung during status checks after boot polling reached 1
+cleanup=emulator console kill succeeded
+adb_devices_after_cleanup=List of devices attached
+qemu_process_after_cleanup=none

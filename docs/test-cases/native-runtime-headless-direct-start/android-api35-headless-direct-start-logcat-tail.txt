@@ -1,0 +1,527 @@
+--------- beginning of main
+07-28 02:35:27.155  2209  2221 D CompatChangeReporter: Compat change id reported: 3400644; UID 10142; state: ENABLED
+07-28 02:35:27.355   574   598 I system_server: Background concurrent mark compact GC freed 21MB AllocSpace bytes, 151(4244KB) LOS objects, 42% free, 32MB/56MB, paused 3.623s,259.616ms total 69.710s
+07-28 02:35:27.476   574   700 W system_server: Long monitor contention with owner bgres-controller (637) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:924) waiters=1 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 641ms
+07-28 02:35:27.493  1985  1985 W NotificationCenter: NotificationCenter$ListenerData.notifyOnExecutor():672 Heavy notify work detected on UI thread: |mgh->lcz| takes 365ms
+07-28 02:35:27.507   574  1063 W system_server: Long monitor contention with owner bgres-controller (637) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:924) waiters=3 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 622ms
+07-28 02:35:27.513   574   610 W system_server: Long monitor contention with owner bgres-controller (637) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:924) waiters=5 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 512ms
+07-28 02:35:27.540   574   574 W system_server: Long monitor contention with owner bgres-controller (637) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:924) waiters=0 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 749ms
+07-28 02:35:27.542   574   626 W system_server: Long monitor contention with owner bgres-controller (637) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:924) waiters=4 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 576ms
+--------- beginning of system
+07-28 02:35:27.550   574   610 W Looper  : Slow dispatch took 1226ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@4b26ed2 m=0
+07-28 02:35:27.565   574   626 I ActivityManager: Extending process start timeout by 12018ms for ProcessRecord{35a1c6d 2209:com.google.android.apps.wellbeing/u0a142}
+07-28 02:35:27.603   574   773 W system_server: Long monitor contention with owner bgres-controller (637) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:924) waiters=6 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 545ms
+07-28 02:35:27.608  2248  2248 V GraphicsEnvironment: Currently set values for:
+07-28 02:35:27.617   574   625 W system_server: Long monitor contention with owner bgres-controller (637) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:924) waiters=2 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 741ms
+07-28 02:35:27.623   574   574 W Looper  : Slow dispatch took 811ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@6295ba3 m=0
+07-28 02:35:27.650   574   712 W system_server: Long monitor contention with owner main (574) at void com.android.server.job.controllers.TimeController.checkExpiredDelaysAndResetAlarm()(TimeController.java:318) waiters=0 in void com.android.server.job.JobSchedulerService$JobHandler.handleMessage(android.os.Message) for 772ms
+07-28 02:35:27.655  2248  2248 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+07-28 02:35:27.656  2248  2248 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+07-28 02:35:27.657  2248  2248 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+07-28 02:35:27.682   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.683   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.684  2248  2248 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+07-28 02:35:27.703   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.704   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.704   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.704   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.704   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.705   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.705   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.705   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.705   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.705   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.706   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.706   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.706   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.706   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.737   896  2204 I PermissionControllerServiceImpl: Updating user sensitive for uid 10142
+07-28 02:35:27.776  1925  1925 W rs.media.module: Verification of java.lang.Object androidx.work.Data$Companion.fromByteArray$readValue(java.io.DataInputStream, byte) took 105.688ms (2819.62 bytecodes/s) (7936B approximate peak alloc)
+07-28 02:35:27.791   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.792   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.793   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.807  1925  2260 W rs.media.module: Verification of long androidx.room.driver.SupportSQLiteStatement$SupportOtherAndroidSQLiteStatement.getLong(int) took 106.384ms (150.40 bytecodes/s) (2568B approximate peak alloc)
+07-28 02:35:27.820   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.821   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:27.911   574   612 W system_server: Long monitor contention with owner bgres-controller (637) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:924) waiters=7 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 656ms
+07-28 02:35:27.921  2248  2248 I LoadedApk: No resource references to update in package com.google.android.gms
+07-28 02:35:28.010   574   610 W Looper  : Slow dispatch took 447ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@23edef7 m=0
+07-28 02:35:28.019   574   574 W Looper  : Slow dispatch took 353ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@6be6164 m=0
+07-28 02:35:28.027   886   886 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.interruption.KeyguardNotificationVisibilityProviderImpl took to complete: 1460ms
+07-28 02:35:28.036   574   700 W system_server: Long monitor contention with owner android.fg (610) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=0 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeatureTraced(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 177ms
+07-28 02:35:28.060   574   599 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+07-28 02:35:28.081   886   886 W SystemUIService: Initialization of com.android.systemui.statusbar.notification.interruption.KeyguardNotificationVisibilityProviderImpl took 1513 ms
+07-28 02:35:28.159   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.160   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.183   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.184   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.198   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.199   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.201   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.219   574   574 W Looper  : Slow dispatch took 130ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@1d278fc m=0
+07-28 02:35:28.233   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.234   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.237   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.238   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.238   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.238   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.238   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.271   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.271   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.272   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.272   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.272   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.272   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.272   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.272   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.273   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.273   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.273   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.273   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.274   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.274   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:28.277   574   728 I RoleService: Granting default roles...
+07-28 02:35:28.320   574   574 I AppsFilter: interaction: PackageSetting{6627b85 com.android.microdroid.empty_payload/10201} -> PackageSetting{76f4dda com.anonymous.bead_count/10209} BLOCKED
+07-28 02:35:28.350   574   773 D WifiConfigStore: Writing to stores completed in 277 ms.
+07-28 02:35:28.390   574   700 D FileUtils: Rounded bytes from 2593427456 to 4000000000
+07-28 02:35:28.403   574   625 D ShortcutService: Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=com.google.android.documentsui
+07-28 02:35:28.540  1925  1925 W rs.media.module: Verification of void androidx.lifecycle.LiveData.<init>() took 121.094ms (305.55 bytecodes/s) (2832B approximate peak alloc)
+07-28 02:35:28.591  1925  2260 W rs.media.module: Verification of java.lang.Object kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(kotlin.coroutines.CoroutineContext, kotlin.jvm.functions.Function2) took 105.654ms (889.69 bytecodes/s) (4600B approximate peak alloc)
+07-28 02:35:28.644   896  2204 I PermissionControllerServiceImpl: Updating user sensitive for uid 10181
+07-28 02:35:28.678  1925  1925 W rs.media.module: Verification of void androidx.lifecycle.LiveData.observeForever(androidx.lifecycle.Observer) took 107.572ms (353.25 bytecodes/s) (3216B approximate peak alloc)
+07-28 02:35:28.716  1925  2260 W rs.media.module: Verification of java.lang.Object kotlinx.coroutines.BlockingCoroutine.joinBlocking() took 100.030ms (1029.69 bytecodes/s) (4904B approximate peak alloc)
+07-28 02:35:28.908   574   610 W system_server: Long monitor contention with owner bgres-controller (637) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 820ms
+07-28 02:35:28.919   574  1063 W system_server: Long monitor contention with owner bgres-controller (637) at int com.android.server.appop.AppOpsService.checkOperationUnchecked(int, int, java.lang.String, java.lang.String, int, boolean)(AppOpsService.java:2883) waiters=0 in com.android.server.appop.AppOpsService$PackageVerificationResult com.android.server.appop.AppOpsService.verifyAndGetBypass(int, java.lang.String, java.lang.String, java.lang.String, boolean) for 804ms
+07-28 02:35:28.924   574   626 W system_server: Long monitor contention with owner bgres-controller (637) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=1 in android.os.Message android.os.MessageQueue.next() for 836ms
+07-28 02:35:28.987   574   610 W Looper  : Slow dispatch took 976ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@59cf8df m=0
+07-28 02:35:28.992   574   610 I ServiceWatcher: [GeofenceProxy] chose new implementation 10144/com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService@1
+07-28 02:35:28.993  1925  2260 W rs.media.module: Verification of java.lang.Object androidx.room.RoomConnectionManager$SupportPooledConnection.transaction(androidx.room.Transactor$SQLiteTransactionType, kotlin.jvm.functions.Function2, kotlin.coroutines.Continuation) took 129.425ms (1213.05 bytecodes/s) (6128B approximate peak alloc)
+07-28 02:35:29.008  1925  1925 W rs.media.module: Verification of void androidx.concurrent.futures.AbstractResolvableFuture.<clinit>() took 134.393ms (796.17 bytecodes/s) (4288B approximate peak alloc)
+07-28 02:35:29.048   574   610 I ServiceWatcher: [RealLocationTimeZoneProviderProxy] chose new implementation 10144/com.google.android.gms/.geotimezone.GeoTimeZoneService@1
+07-28 02:35:29.059   886   975 W Looper  : Slow dispatch took 3083ms SysUiBg h=android.os.Handler c=android.net.wifi.WifiManager$ScanResultsCallback$ScanResultsCallbackProxy$$ExternalSyntheticLambda0@16e85e5 m=0
+07-28 02:35:29.104   574   610 I ServiceWatcher: [GeocoderProxy] chose new implementation 10144/com.google.android.gms/.location.geocode.GeocodeService@2
+07-28 02:35:29.133   574   610 I ServiceWatcher: [HardwareActivityRecognitionProxy] chose new implementation 10144/com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService@1
+07-28 02:35:29.183   574   701 W system_server: Long monitor contention with owner bgres-controller (637) at int com.android.server.appop.AppOpsService.checkOperationUnchecked(int, int, java.lang.String, java.lang.String, int, boolean)(AppOpsService.java:2883) waiters=1 in com.android.server.appop.AppOpsService$PackageVerificationResult com.android.server.appop.AppOpsService.verifyAndGetBypass(int, java.lang.String, java.lang.String, java.lang.String, boolean) for 861ms
+07-28 02:35:29.184   574   654 W system_server: Long monitor contention with owner android.fg (610) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=0 in int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Intent, android.content.IIntentReceiver, java.lang.String[], boolean, int, int[], java.util.function.BiFunction, android.os.Bundle) for 639ms
+07-28 02:35:29.243  1925  1925 D SyncWorkManager: EndlessWorker has been enqueued
+07-28 02:35:29.403   574   574 W system_server: Long monitor contention with owner android.bg (625) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 457ms
+07-28 02:35:29.415   574   700 W system_server: Long monitor contention with owner android.bg (625) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=1 in void android.os.MessageQueue.removeCallbacksAndMessages(android.os.Handler, java.lang.Object) for 392ms
+07-28 02:35:29.426   574   610 W Looper  : Slow dispatch took 292ms android.fg h=android.os.Handler c=com.android.internal.content.PackageMonitor$$ExternalSyntheticLambda0@c8243fb m=0
+07-28 02:35:29.451   574   610 I ServiceWatcher: [fused] chose new implementation 10144/com.google.android.gms/com.google.android.location.fused.FusedLocationService@1
+07-28 02:35:29.452   574   610 I ServiceWatcher: [network] chose new implementation 10144/com.google.android.gms/com.google.android.location.network.NetworkLocationService@2
+07-28 02:35:29.510   574   574 W Looper  : Drained
+07-28 02:35:29.551   574   819 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+07-28 02:35:29.582   574   626 I ActivityManager: Test idle failed due to d80339d 574:system/1000 runnable at -2m0s109ms because PERSISTENT
+07-28 02:35:29.590   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.682   574  1791 E ActivityManager: ANR in com.google.android.providers.media.module
+07-28 02:35:29.682   574  1791 E ActivityManager: PID: 1925
+07-28 02:35:29.682   574  1791 E ActivityManager: Reason: Process ProcessRecord{b335d4 1925:com.google.android.providers.media.module/u0a184} failed to complete startup
+07-28 02:35:29.682   574  1791 E ActivityManager: ErrorId: bc48ccac-d932-4368-929c-646da52ca8fd
+07-28 02:35:29.682   574  1791 E ActivityManager: Frozen: false
+07-28 02:35:29.682   574  1791 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+07-28 02:35:29.682   574  1791 E ActivityManager: ----- Output from /proc/pressure/memory -----
+07-28 02:35:29.682   574  1791 E ActivityManager: some avg10=6.04 avg60=3.95 avg300=1.38 total=5135850
+07-28 02:35:29.682   574  1791 E ActivityManager: full avg10=0.01 avg60=0.02 avg300=0.00 total=186531
+07-28 02:35:29.682   574  1791 E ActivityManager: ----- End output from /proc/pressure/memory -----
+07-28 02:35:29.682   574  1791 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+07-28 02:35:29.682   574  1791 E ActivityManager: some avg10=99.66 avg60=99.68 avg300=79.14 total=464020246
+07-28 02:35:29.682   574  1791 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+07-28 02:35:29.682   574  1791 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+07-28 02:35:29.682   574  1791 E ActivityManager: ----- Output from /proc/pressure/io -----
+07-28 02:35:29.682   574  1791 E ActivityManager: some avg10=0.55 avg60=1.48 avg300=2.92 total=29498411
+07-28 02:35:29.682   574  1791 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=81794
+07-28 02:35:29.682   574  1791 E ActivityManager: ----- End output from /proc/pressure/io -----
+07-28 02:35:29.682   574  1791 E ActivityManager: 
+07-28 02:35:29.682   574  1791 E ActivityManager: CPU usage from 3761ms to -3255ms ago (2026-07-28 02:35:20.009 to 2026-07-28 02:35:27.025):
+07-28 02:35:29.682   574  1791 E ActivityManager:   28% 574/system_server: 20% user + 8.1% kernel / faults: 1549 minor
+07-28 02:35:29.682   574  1791 E ActivityManager:   7.5% 399/surfaceflinger: 1.7% user + 5.7% kernel
+07-28 02:35:29.682   574  1791 E ActivityManager:   6.2% 2082/com.anonymous.bead_count: 4.7% user + 1.4% kernel / faults: 3 minor
+07-28 02:35:29.682   574  1791 E ActivityManager:   6% 1925/com.google.android.providers.media.module: 5.1% user + 0.9% kernel / faults: 199 minor
+07-28 02:35:29.682   574  1791 E ActivityManager:   4.5% 886/com.android.systemui: 4.2% user + 0.3% kernel / faults: 153 minor
+07-28 02:35:29.682   574  1791 E ActivityManager:   4% 2209/com.google.android.apps.wellbeing: 3.3% user + 0.7% kernel / faults: 262 minor
+07-28 02:35:29.682   574  1791 E ActivityManager:   3.3% 349/android.hardware.sensors-service.multihal: 1.2% user + 2.1% kernel
+07-28 02:35:29.682   574  1791 E ActivityManager:   3.3% 1236/com.google.android.apps.nexuslauncher: 3% user + 0.3% kernel / faults: 212 minor 1 major
+07-28 02:35:29.682   574  1791 E ActivityManager:   3.2% 2002/com.google.android.bluetooth: 2.9% user + 0.2% kernel / faults: 94 minor
+07-28 02:35:29.682   574  1791 E ActivityManager:   3.1% 1985/com.google.android.inputmethod.latin: 2.8% user + 0.3% kernel / faults: 193 minor 13 major
+07-28 02:35:29.682   574  1791 E ActivityManager: 100% TOTAL: 61% user + 34% kernel + 3.5% irq + 0.7% softirq
+07-28 02:35:29.682   574  1791 E ActivityManager: CPU usage from 485891ms to 485891ms ago (1970-01-01 08:00:00.000 to 1970-01-01 08:00:00.000) with 0% awake:
+07-28 02:35:29.682   574  1791 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+07-28 02:35:29.720   886   975 W Looper  : Slow delivery took 2955ms SysUiBg h=android.os.Handler c=com.android.systemui.settings.UserFileManagerImpl$clearDeletedUserData$1@ba6c36b m=0
+07-28 02:35:29.732   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.733   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.752   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.752   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.775   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.786  1925  1925 W rs.media.module: Verification of java.lang.String com.android.providers.media.TranscodeHelperImpl.getMetricsSafeNameForUid(int) took 135.857ms (1273.40 bytecodes/s) (4872B approximate peak alloc)
+07-28 02:35:29.791   574   574 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.792   574   574 W Looper  : Slow dispatch took 202ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@6754a15 m=0
+07-28 02:35:29.809   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.838  2248  2248 I GmsApplication: Using GservicesReaderQueryDelegate
+07-28 02:35:29.861   896  1626 I PermissionControllerServiceImpl: Updating user sensitive for uid 10184
+07-28 02:35:29.878   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.881   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.881   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.882   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.882   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.882   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.882   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.882   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.920  1925  1925 W rs.media.module: Verification of void com.android.providers.media.TranscodeHelperImpl.logEvent(java.lang.String, android.media.MediaTranscodingManager$TranscodingSession) took 129.196ms (193.50 bytecodes/s) (2592B approximate peak alloc)
+07-28 02:35:29.943   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.944   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.944   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.968   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.968   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.990   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.991   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.991   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.991   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.992   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.992   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:29.992   574   712 W JobScheduler.JobStatus: Exempted app android considered buggy
+07-28 02:35:30.003   574   574 W Looper  : Slow delivery took 262ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@3d21b1b m=0
+07-28 02:35:30.007   574   626 D OomAdjuster: Not killing cached processes
+07-28 02:35:30.009   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+07-28 02:35:30.024   574   612 W system_server: Long monitor contention with owner android.bg (625) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 625ms
+07-28 02:35:30.052   574   612 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+07-28 02:35:30.087   574  1063 W system_server: Long monitor contention with owner android.bg (625) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=1 in void android.os.MessageQueue.removeMessages(android.os.Handler, int, java.lang.Object) for 603ms
+07-28 02:35:30.121   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+07-28 02:35:30.170   574   574 D CompatChangeReporter: Compat change id reported: 151861875; UID 10138; state: ENABLED
+07-28 02:35:30.207   334   334 I Zygote  : Process 1912 exited due to signal 9 (Killed)
+07-28 02:35:30.227   886   886 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.interruption.VisualInterruptionDecisionProvider took to complete: 1691ms
+07-28 02:35:30.228   886   886 W SystemUIService: Initialization of com.android.systemui.statusbar.notification.interruption.VisualInterruptionDecisionProvider took 2146 ms
+07-28 02:35:30.232   886   886 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.logging.NotificationLogger took to complete: 1ms
+07-28 02:35:30.244   574   728 I RoleService: Granting default roles...
+07-28 02:35:30.289  2209  2209 I isc     : SslGuard completed installation.
+07-28 02:35:30.300   886   886 D NotificationMemory: NotificationMemoryMonitor initialized.
+07-28 02:35:30.319   886   886 I NotificationMemory: Registered dumpable.
+07-28 02:35:30.384   574   836 D ShortcutService: saveDirtyInfo
+07-28 02:35:30.404  2248  2248 W SQLiteCompatibilityWalFlags: Cannot read global setting sqlite_compatibility_wal_flags - Application state not available
+07-28 02:35:30.427   886   886 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.logging.NotificationMemoryMonitor took to complete: 128ms
+07-28 02:35:30.449  1925  1925 W rs.media.module: Verification of void com.android.providers.media.TranscodeHelperImpl$TranscodeUiNotifier.<init>(android.content.Context, com.android.providers.media.TranscodeHelperImpl$SessionTiming) took 106.344ms (357.33 bytecodes/s) (2768B approximate peak alloc)
+07-28 02:35:30.468   886   886 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.row.NotificationGutsManager took to complete: 42ms
+07-28 02:35:30.547  1925  2277 W rs.media.module: Verification of void kotlinx.coroutines.channels.BufferedChannel.moveSegmentBufferEndToSpecifiedOrLast(long, kotlinx.coroutines.channels.ChannelSegment) took 120.002ms (699.98 bytecodes/s) (3936B approximate peak alloc)
+07-28 02:35:30.714   886   930 W Looper  : Slow delivery took 89ms wmshell.main h=android.os.Handler c=com.android.wm.shell.bubbles.BubbleController$$ExternalSyntheticLambda0@6ade686 m=0
+07-28 02:35:30.720  1925  1925 W rs.media.module: Verification of void com.android.providers.media.TranscodeHelperImpl$TranscodeUiNotifier.start(android.media.MediaTranscodingManager$TranscodingSession, java.lang.String) took 213.656ms (93.61 bytecodes/s) (2656B approximate peak alloc)
+07-28 02:35:30.738  1925  2277 W rs.media.module: Verification of java.lang.Object kotlinx.coroutines.channels.BufferedChannel.receiveCatching-JP2dKIU$suspendImpl(kotlinx.coroutines.channels.BufferedChannel, kotlin.coroutines.Continuation) took 187.597ms (1018.14 bytecodes/s) (6320B approximate peak alloc)
+07-28 02:35:30.836  1925  1925 W rs.media.module: Verification of boolean androidx.core.app.NotificationManagerCompat.useSideChannelForNotification(android.app.Notification) took 113.517ms (158.57 bytecodes/s) (2648B approximate peak alloc)
+07-28 02:35:30.867   574   836 D ShortcutService: Saving to /data/system_ce/0/shortcut_service/shortcuts.xml
+07-28 02:35:30.877   886   886 D DLObserver: add alignment listener: com.android.systemui.statusbar.KeyguardIndicationController$$ExternalSyntheticLambda14@5ec2b47
+07-28 02:35:30.920  1925  2277 W rs.media.module: Verification of void kotlinx.coroutines.channels.BufferedChannel.removeUnprocessedElements(kotlinx.coroutines.channels.ChannelSegment) took 149.141ms (1535.46 bytecodes/s) (7616B approximate peak alloc)
+07-28 02:35:31.097  1925  2277 W rs.media.module: Verification of boolean kotlinx.coroutines.channels.BufferedChannel.tryResumeReceiver(java.lang.Object, java.lang.Object) took 139.026ms (819.99 bytecodes/s) (4752B approximate peak alloc)
+--------- beginning of kernel
+07-28 02:35:31.169     0     0 I binder  : release 1899:1923 transaction 53012 in, still active
+07-28 02:35:31.169     0     0 I binder  : send failed reply for transaction 53012 to 1236:1862
+07-28 02:35:31.197   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk' with 1 weak references
+07-28 02:35:31.209  1236  1862 I ActivityThread: Removing dead content provider:android.content.ContentProviderProxy@86d66ce
+07-28 02:35:31.239   574   701 W ActivityManager: pid 1236 com.google.android.apps.nexuslauncher sent binder code 1 with flags 2 to frozen apps and got error -32
+07-28 02:35:31.327   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+07-28 02:35:31.364  1925  2277 W rs.media.module: Verification of java.lang.String kotlinx.coroutines.channels.BufferedChannel.toString() took 114.923ms (4298.51 bytecodes/s) (14848B approximate peak alloc)
+07-28 02:35:31.437   334   334 I Zygote  : Process 1899 exited due to signal 9 (Killed)
+07-28 02:35:31.444   574  1791 W system_server: Long monitor contention with owner binder:574_3 (604) at void com.android.server.wm.WindowManagerService.doDump(java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[], boolean)(WindowManagerService.java:7407) waiters=0 in boolean com.android.server.wm.WindowProcessController.isInterestingToUser() for 709ms
+07-28 02:35:31.446   574   701 I StatusBarManagerService: registerStatusBar bar=com.android.internal.statusbar.IStatusBar$Stub$Proxy@aef7c2c
+07-28 02:35:31.457   574   574 W system_server: Long monitor contention with owner binder:574_3 (604) at void com.android.server.wm.WindowManagerService.doDump(java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[], boolean)(WindowManagerService.java:7407) waiters=1 in void com.android.server.wm.ActivityTaskManagerService$LocalService.onProcessRemoved(java.lang.String, int) for 1.260s
+07-28 02:35:31.485     0     0 I servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+07-28 02:35:31.486  1709  1709 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+07-28 02:35:31.486  1709  1709 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+07-28 02:35:31.502  1709  1709 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+07-28 02:35:31.513     0     0 I servicemanager: Caller(pid=1709,uid=1082,sid=u:r:artd:s0) Unregistering artd
+07-28 02:35:31.514     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+07-28 02:35:31.553  1925  2277 W rs.media.module: Verification of java.lang.Object kotlinx.coroutines.channels.ConflatedBufferedChannel.trySendDropOldest-JP2dKIU(java.lang.Object) took 182.986ms (1136.70 bytecodes/s) (6824B approximate peak alloc)
+07-28 02:35:31.621     0     0 I init    : Service 'artd' (pid 1709) exited with status 0 oneshot service took 154.074005 seconds in background
+07-28 02:35:31.621     0     0 I init    : Sending signal 9 to service 'artd' (pid 1709) process group...
+07-28 02:35:31.623     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1082/pid_1709
+07-28 02:35:31.788  1925  2277 W rs.media.module: Verification of void kotlinx.coroutines.channels.ChannelSegment.onCancellation(int, java.lang.Throwable, kotlin.coroutines.CoroutineContext) took 149.269ms (1071.89 bytecodes/s) (5944B approximate peak alloc)
+07-28 02:35:31.800   574   625 I CredentialManager: CredentialManagerServiceImpl constructed for: com.google.android.gms/.auth.api.credentials.credman.service.PasswordAndPasskeyService
+07-28 02:35:32.036  1925  2277 W rs.media.module: Verification of java.lang.Object kotlinx.coroutines.channels.BufferedChannel$BufferedChannelIterator.hasNextOnNoWaiterSuspend(kotlinx.coroutines.channels.ChannelSegment, int, long, kotlin.coroutines.Continuation) took 161.410ms (1455.91 bytecodes/s) (7328B approximate peak alloc)
+07-28 02:35:32.076   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+07-28 02:35:32.252  1925  2277 W rs.media.module: Verification of void kotlinx.coroutines.CancellableContinuationImpl.invokeOnCancellationImpl(java.lang.Object) took 133.343ms (1379.90 bytecodes/s) (7424B approximate peak alloc)
+07-28 02:35:32.257   574   625 I CredentialManager: newServiceInfoLocked, mInfo null, com.google.android.gms/com.google.android.gms.auth.api.credentials.credman.service.PasswordAndPasskeyService
+07-28 02:35:32.320   574  2159 W PackageManager: Default package for ROLE_HOME is not set in RoleManager
+07-28 02:35:32.322   574  1670 W system_server: Long monitor contention with owner binder:574_18 (2159) at void com.android.server.wm.ActivityTaskManagerService$LocalService.dump(java.lang.String, java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[], int, boolean, boolean, java.lang.String, int)(ActivityTaskManagerService.java:6783) waiters=0 in boolean com.android.server.wm.WindowManagerService.getWindowInsets(int, android.os.IBinder, android.view.InsetsState) for 807ms
+07-28 02:35:32.339   574  1210 W system_server: Long monitor contention with owner binder:574_18 (2159) at void com.android.server.wm.ActivityTaskManagerService$LocalService.dump(java.lang.String, java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[], int, boolean, boolean, java.lang.String, int)(ActivityTaskManagerService.java:6783) waiters=1 in int com.android.server.wm.ActivityTaskManagerService$LocalService.getTaskToShowPermissionDialogOn(java.lang.String, int) for 816ms
+07-28 02:35:32.347   574   574 W system_server: Long monitor contention with owner binder:574_18 (2159) at void com.android.server.wm.ActivityTaskManagerService$LocalService.dump(java.lang.String, java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[], int, boolean, boolean, java.lang.String, int)(ActivityTaskManagerService.java:6783) waiters=2 in void com.android.server.wm.ActivityTaskManagerService$LocalService.onProcessAdded(com.android.server.wm.WindowProcessController) for 769ms
+07-28 02:35:32.432   574   574 W ActivityManager: Slow operation: 2271ms so far, now at startProcess: done creating new process record
+07-28 02:35:32.432   574   574 W ActivityManager: Slow operation: 2271ms so far, now at startProcess: stepping in to startProcess
+07-28 02:35:32.455   574   725 W system_server: Long monitor contention with owner main (574) at void com.android.server.am.ProcessList.addProcessNameLocked(com.android.server.am.ProcessRecord)(ProcessList.java:3285) waiters=0 in void com.android.server.am.CachedAppOptimizer$FreezeHandler.handleMessage(android.os.Message) for 1.215s
+07-28 02:35:32.457   574   986 W system_server: Long monitor contention with owner main (574) at void com.android.server.am.ProcessList.addProcessNameLocked(com.android.server.am.ProcessRecord)(ProcessList.java:3285) waiters=2 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeatureTraced(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 881ms
+07-28 02:35:32.463   574  1791 W system_server: Long monitor contention with owner main (574) at void com.android.server.am.ProcessList.addProcessNameLocked(com.android.server.am.ProcessRecord)(ProcessList.java:3285) waiters=1 in void com.android.server.am.ActivityManagerService.appendDropBoxProcessHeaders(com.android.server.am.ProcessRecord, java.lang.String, com.android.server.am.ActivityManagerService$VolatileDropboxEntryStates, java.lang.StringBuilder) for 1.009s
+07-28 02:35:32.531   333   388 I netd    : tetherGetStats() -> {[]} <859.91ms>
+07-28 02:35:32.575   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+07-28 02:35:32.600  1925  2277 W rs.media.module: Verification of java.lang.Throwable kotlinx.coroutines.CancellableContinuationImpl.getContinuationCancellationCause(kotlinx.coroutines.Job) took 239.138ms (41.82 bytecodes/s) (2464B approximate peak alloc)
+07-28 02:35:32.614   574   574 W ActivityManager: Slow operation: 2453ms so far, now at startProcess: done starting proc!
+07-28 02:35:32.643   574   627 W ActivityManager: Slow operation: 211ms so far, now at startProcess: asking zygote to start proc
+07-28 02:35:32.692   574   728 I RoleService: Granting default roles...
+07-28 02:35:32.816   334   334 D Zygote  : Forked child process 2289
+07-28 02:35:32.817   574   574 W Looper  : Slow dispatch took 2599ms main h=android.os.Handler c=<recycled PooledLambda@e76558c> m=1
+07-28 02:35:32.823  1925  1925 W rs.media.module: Verification of void com.android.providers.media.TranscodeHelperImpl$TranscodeDenialController.onTranscodingDropped(int) took 172.822ms (127.30 bytecodes/s) (2840B approximate peak alloc)
+07-28 02:35:32.832   574   627 W ActivityManager: Slow operation: 400ms so far, now at startProcess: returned from zygote!
+07-28 02:35:32.845  1925  2277 W rs.media.module: Verification of void kotlinx.coroutines.internal.AtomicOp.<init>() took 238.408ms (50.33 bytecodes/s) (2408B approximate peak alloc)
+07-28 02:35:32.921   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '/product/overlay/BuiltInPrintService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+07-28 02:35:32.930   574   973 I ActivityManager: Process com.android.phone (pid 1912) has died: pers PER 
+07-28 02:35:32.946   574   973 I Watchdog: Interesting Java process com.android.phone died. Pid 1912
+07-28 02:35:32.960   574   973 W ActivityManager: Re-adding persistent process ProcessRecord{d41f788 1912:com.android.phone/1001}
+07-28 02:35:32.994   574   626 D CompatChangeReporter: Compat change id reported: 151861875; UID 10206; state: ENABLED
+07-28 02:35:33.019   574   611 D DisplayManagerService: Drop pending events for gone uid 1001
+07-28 02:35:33.135   574   626 W ActivityManager: Slow operation: 142ms so far, now at startProcess: done creating new process record
+07-28 02:35:33.136   574   626 W ActivityManager: Slow operation: 143ms so far, now at startProcess: stepping in to startProcess
+07-28 02:35:33.171   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lqruY5FV5wLQwc-d4erKwA==/com.android.chrome-lCsOYEhhQ2s6Rvj_tXx5Kg==/Chrome.apk' with 1 weak references
+07-28 02:35:33.173   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~CE4EwhlXqUfBMEcZ5NP8nQ==/com.google.android.trichromelibrary_636771938-bjrLAkL41XfOa3t8UBw2DQ==/TrichromeLibrary.apk' with 1 weak references
+07-28 02:35:33.184  1925  2260 W rs.media.module: Verification of boolean androidx.work.impl.utils.EnqueueRunnable.enqueueWorkWithPrerequisites(androidx.work.impl.WorkManagerImpl, java.util.List, java.lang.String[], java.lang.String, androidx.work.ExistingWorkPolicy) took 319.064ms (1526.34 bytecodes/s) (15448B approximate peak alloc)
+07-28 02:35:33.397   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+07-28 02:35:33.538  2289  2289 I ogle.android.as: Using CollectorTypeCMC GC.
+07-28 02:35:33.562  1925  1925 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+07-28 02:35:33.566  2289  2289 W ogle.android.as: Unexpected CPU variant for x86: x86_64.
+07-28 02:35:33.566  2289  2289 W ogle.android.as: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+07-28 02:35:33.604  2289  2289 E ogle.android.as: Not starting debugger since process cannot load the jdwp agent.
+07-28 02:35:33.644   333   388 I netd    : tetherGetStats() -> {[]} <10.81ms>
+07-28 02:35:33.709   574  2288 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+07-28 02:35:33.719  1925  2260 W rs.media.module: Verification of java.lang.Object[] kotlin.collections.ArrayAsCollection.toArray() took 286.839ms (31.38 bytecodes/s) (2256B approximate peak alloc)
+07-28 02:35:33.734   574   768 W system_server: Long monitor contention with owner ActivityManager (626) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:1007) waiters=2 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 141ms
+07-28 02:35:33.748   574   574 W system_server: Long monitor contention with owner ActivityManager (626) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:1007) waiters=1 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 701ms
+07-28 02:35:33.769  1925  1925 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+07-28 02:35:33.791   574   626 W ActivityManager: Slow operation: 642ms so far, now at startProcess: building args
+07-28 02:35:33.805   574   574 W Looper  : Slow dispatch took 891ms main h=android.os.Handler c=com.android.server.statusbar.StatusBarManagerService$$ExternalSyntheticLambda6@4f85524 m=0
+07-28 02:35:33.908   574   628 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1001/pid_1912
+07-28 02:35:34.024   152  2262 I keystore2: system/security/keystore2/watchdog/src/lib.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+07-28 02:35:34.076  1925  2260 W rs.media.module: Verification of byte[] androidx.work.impl.model.WorkTypeConverters.fromNetworkRequest$work_runtime_release(androidx.work.impl.utils.NetworkRequestCompat) took 121.197ms (816.85 bytecodes/s) (4928B approximate peak alloc)
+07-28 02:35:34.266  2289  2289 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+07-28 02:35:34.307  1925  2301 D CCodec  : allocate(c2.goldfish.hevc.decoder)
+07-28 02:35:34.381  1925  2301 I Codec2Client: Available Codec2 services: "default" "software"
+07-28 02:35:34.530   574   626 W ActivityManager: Slow operation: 931ms so far, now at startProcess: done starting proc!
+07-28 02:35:34.543  1925  2301 I CCodec  : setting up 'default' as default (vendor) store
+07-28 02:35:34.568   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+07-28 02:35:34.570   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+07-28 02:35:34.668   348   403 I GoldfishComponentStore: in init
+07-28 02:35:34.669   348   403 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_hevcdec.so
+07-28 02:35:34.675   348   403 I GoldfishComponentStore: Create()
+07-28 02:35:34.705   348   403 I GoldfishComponentStore: created interface
+07-28 02:35:34.716   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+07-28 02:35:34.720   348   403 I GoldfishComponentStore: created component
+07-28 02:35:34.757  1925  2301 I CCodec  : Created component [c2.goldfish.hevc.decoder]
+07-28 02:35:34.784  1925  2301 D CCodecConfig: read media type: video/hevc
+07-28 02:35:34.833   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+07-28 02:35:34.841  1925  2301 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+07-28 02:35:34.848  1925  2301 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+07-28 02:35:34.850  1925  2301 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+07-28 02:35:34.852  1925  2301 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+07-28 02:35:34.855  1925  2301 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+07-28 02:35:34.858  1925  2301 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+07-28 02:35:34.871  1925  2301 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+07-28 02:35:34.908  1925  2301 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+07-28 02:35:34.918  1925  2301 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+07-28 02:35:34.920  1925  2301 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+07-28 02:35:34.922  1925  2301 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+07-28 02:35:34.938  1925  2301 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+07-28 02:35:34.940  1925  2301 D CCodecConfig: c2 config diff is Dict {
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 coded.pl.level = 24584
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 coded.pl.profile = 24576
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 default.color.matrix = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 default.color.primaries = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 default.color.range = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 default.color.transfer = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 6291456
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 input.delay.value = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   string input.media-type.value = "video/hevc"
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 output.delay.value = 8
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   string output.media-type.value = "video/raw"
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.color.range = 2
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.sar.height = 1
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.sar.width = 1
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.size.height = 240
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2::u32 raw.size.width = 320
+07-28 02:35:34.940  1925  2301 D CCodecConfig:   c2
+07-28 02:35:34.948  1925  2301 W ColorUtils: expected specified color aspects (2:0:0:0)
+07-28 02:35:35.017   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+07-28 02:35:35.108   574   604 W ActivityManager: Slow operation: 3953ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+07-28 02:35:35.109   574   604 W ActivityManager: Slow operation: 4324ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+07-28 02:35:35.112   574   604 D OomAdjuster: Not killing cached processes
+07-28 02:35:35.116  1925  2301 D CCodec  : [c2.goldfish.hevc.decoder] buffers are bound to CCodec for this session
+07-28 02:35:35.123  1925  2301 D CCodec  : Client requested ByteBuffer mode decoder w/o color format set: using default planar color format
+07-28 02:35:35.124  1925  2301 D CCodecConfig: no c2 equivalents for flags
+07-28 02:35:35.134  1925  2301 D CCodecConfig: c2 config diff is   c2::u32 raw.size.height = 1080
+07-28 02:35:35.134  1925  2301 D CCodecConfig:   c2::u32 raw.size.width = 1920
+07-28 02:35:35.136  1925  2301 W ColorUtils: expected specified color aspects (2:0:0:0)
+07-28 02:35:35.139  1925  2301 W Codec2Client: query -- param skipped: index = 1107298332.
+07-28 02:35:35.140  1925  2301 D CCodec  : encoding statistics level = 0
+07-28 02:35:35.141  1925  2301 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+07-28 02:35:35.141  1925  2301 D CCodec  :   int32_t height = 1080
+07-28 02:35:35.141  1925  2301 D CCodec  :   int32_t level = 65536
+07-28 02:35:35.141  1925  2301 D CCodec  :   int32_t max-input-size = 6291456
+07-28 02:35:35.141  1925  2301 D CCodec  :   string mime = "video/hevc"
+07-28 02:35:35.141  1925  2301 D CCodec  :   int32_t profile = 1
+07-28 02:35:35.141  1925  2301 D CCodec  :   int32_t width = 1920
+07-28 02:35:35.141  1925  2301 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+07-28 02:35:35.141  1925  2301 D CCodec  :   int32_t color-transfer-request = 0
+07-28 02:35:35.141  1925  2301 D CCodec  : }
+07-28 02:35:35.142  1925  2301 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t android._color-format = 2135033992
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t android._video-scaling = 1
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t rotation-degrees = 0
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t color-standard = 0
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t color-range = 2
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t color-transfer = 0
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t sar-height = 1
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t sar-width = 1
+07-28 02:35:35.142  1925  2301 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t width = 1920
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t height = 1080
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t max-height = 240
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t max-width = 320
+07-28 02:35:35.142  1925  2301 D CCodec  :   string mime = "video/raw"
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t android._dataspace = 268435456
+07-28 02:35:35.142  1925  2301 D CCodec  :   int32_t color-format = 19
+07-28 02:35:35.142  1925  2301 D CCodec  : }
+07-28 02:35:35.144  1925  2301 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+07-28 02:35:35.148  1925  2301 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 1080
+07-28 02:35:35.148  1925  2301 D CCodecConfig:   c2::u32 raw.max-size.width = 1920
+07-28 02:35:35.149  1925  2301 W ColorUtils: expected specified color aspects (2:0:0:0)
+07-28 02:35:35.184   443  1022 W ResourceManagerMetrics: notifyClientStopped: Start Config is missing!
+07-28 02:35:35.223  1925  2301 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+07-28 02:35:35.227   348   976 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+07-28 02:35:35.238   348   976 I GoldfishComponentStore: in ~ComponentModule
+07-28 02:35:35.240   348   976 I GoldfishComponentStore: unloading dll
+07-28 02:35:35.354  2248  2248 I Safeboot: Checking safeboot...
+07-28 02:35:35.194   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/WellbeingPrebuilt/WellbeingPrebuilt.apk' with 1 weak references
+07-28 02:35:35.361   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/AccessibilityMenu/AccessibilityMenu.apk' with 1 weak references
+07-28 02:35:35.416  1925  1925 I TranscodeHelper: Device HDR Plugin is available: false
+07-28 02:35:35.417  1925  1925 I TranscodeHelper: Empty transcode compat stale
+07-28 02:35:35.424   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+07-28 02:35:35.460   886   886 I KeyguardSecurityView: Switching mode from Uninitialized to Default
+07-28 02:35:35.472  1925  1925 I TranscodeHelper: Parsed 0 packages from resource
+07-28 02:35:35.497  1925  1925 I TranscodeHelper: Empty device config transcode compat manifest
+07-28 02:35:35.474   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '/product/overlay/AccessibilityMenu__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+07-28 02:35:35.552   574   600 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+07-28 02:35:35.581   574   604 W ActivityManager: Slow operation: 4603ms so far, now at finishAttachApplicationInner: after updateOomAdjLocked
+07-28 02:35:35.584   574  1063 I Role    : com.google.android.googlesdksetup not qualified for android.app.role.HOME due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.intent.action.MAIN', mCategories='[android.intent.category.HOME]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='null', mQueryFlags=0, mMetaData=[]}
+07-28 02:35:35.584   574  1063 I RoleControllerServiceImpl: Removing package that no longer qualifies for the role, package: com.google.android.googlesdksetup, role: android.app.role.HOME
+07-28 02:35:35.620  1925  1925 W rs.media.module: Verification of void com.android.providers.media.TranscodeHelperImpl$$ExternalSyntheticLambda2.<init>(com.android.providers.media.TranscodeHelperImpl) took 119.116ms (50.37 bytecodes/s) (2216B approximate peak alloc)
+07-28 02:35:35.649   333   388 I netd    : tetherGetStats() -> {[]} <13.08ms>
+07-28 02:35:35.665   574   700 D CompatChangeReporter: Compat change id reported: 311208629; UID 10144; state: ENABLED
+07-28 02:35:35.673   574   611 D DisplayManagerService: Drop pending events for gone uid 10143
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: Error fetching doodle
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: android.os.DeadObjectException
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.os.BinderProxy.transactNative(Native Method)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:493)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.content.ContentProviderClient.query(ContentProviderClient.java:196)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.content.ContentProviderClient.query(ContentProviderClient.java:178)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.content.ContentProviderClient.query(ContentProviderClient.java:168)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at Z1.b.d(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:24)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at Z1.d.run(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:3)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.os.Handler.handleCallback(Handler.java:959)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.os.Looper.loopOnce(Looper.java:232)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.os.Looper.loop(Looper.java:317)
+07-28 02:35:35.689  1236  1862 E DoodleDataLoader: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+07-28 02:35:35.690  1236  1862 D OneSearchSuggestProvider: Shut down the binder channel
+07-28 02:35:35.721   886   977 W Looper  : Slow dispatch took 4265ms BroadcastRunning h=com.android.systemui.broadcast.BroadcastDispatcher$handler$1 c=null m=0
+07-28 02:35:35.722   574   725 D ActivityManager: freezing 1824 com.android.keychain
+07-28 02:35:35.755  1925  2260 W rs.media.module: Verification of int androidx.work.impl.utils.IdGenerator.nextAlarmManagerId() took 327.467ms (70.24 bytecodes/s) (2688B approximate peak alloc)
+07-28 02:35:35.776   574  1791 I ActivityManager: Killing 1925:com.google.android.providers.media.module/u0a184 (adj 0): bg anr
+07-28 02:35:35.816   574  1791 D ActivityManager: Completed ANR of com.google.android.providers.media.module in 12065ms, latency 49184ms (expired, only dump ANR app)
+07-28 02:35:35.837   574   574 W Looper  : Drained
+07-28 02:35:35.903   574   574 I Telecom : PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId -1 queried, returning: null: TSI.gSCMFU(a)@ABU🔒
+07-28 02:35:35.916   574  1063 I RoleControllerServiceImpl: Adding package as default/fallback role holder, package: com.google.android.apps.nexuslauncher, role: android.app.role.HOME
+07-28 02:35:35.940  2248  2248 I GmsApplication: Staging modules and/or updating config
+07-28 02:35:35.952   574   627 W ActivityManager: Slow operation: 3520ms so far, now at startProcess: done updating battery stats
+07-28 02:35:35.965   574   627 W ActivityManager: Slow operation: 3533ms so far, now at startProcess: building log message
+07-28 02:35:35.965   574   627 I ActivityManager: Start proc 2289:com.google.android.as/u0a138 for service {com.google.android.as/com.google.android.apps.miphone.aiai.captions.SystemCaptionsManagerService}
+07-28 02:35:35.965   574   627 W ActivityManager: Slow operation: 3533ms so far, now at startProcess: starting to update pids map
+07-28 02:35:35.975   574   627 W ActivityManager: Slow operation: 3543ms so far, now at startProcess: done updating pids map
+07-28 02:35:35.976   574   627 W ActivityManager: Slow operation: 3015ms so far, now at startProcess: asking zygote to start proc
+07-28 02:35:36.061   334   334 D Zygote  : Forked child process 2318
+07-28 02:35:36.081   574   751 E StorageManagerService: Failed to notify volume state changed to the Storage Service
+07-28 02:35:36.081   574   751 E StorageManagerService: com.android.server.storage.StorageSessionController$ExternalStorageServiceException: Failed to notify volume state changed for vol : StorageVolume: Internal shared storage
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:420)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.storage.StorageUserConnection.notifyVolumeStateChanged(StorageUserConnection.java:131)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.storage.StorageSessionController.notifyVolumeStateChanged(StorageSessionController.java:159)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.StorageManagerService.onVolumeStateChangedAsync(StorageManagerService.java:1776)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.StorageManagerService.-$$Nest$monVolumeStateChangedAsync(StorageManagerService.java:0)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.StorageManagerService$StorageManagerServiceHandler.handleMessage(StorageManagerService.java:823)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at android.os.Looper.loopOnce(Looper.java:232)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at android.os.Looper.loop(Looper.java:317)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+07-28 02:35:36.081   574   751 E StorageManagerService: Caused by: java.util.concurrent.TimeoutException
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1936)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2071)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsync(StorageUserConnection.java:379)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.storage.StorageUserConnection$ActiveConnection.waitForAsyncVoid(StorageUserConnection.java:358)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	at com.android.server.storage.StorageUserConnection$ActiveConnection.notifyVolumeStateChanged(StorageUserConnection.java:417)
+07-28 02:35:36.081   574   751 E StorageManagerService: 	... 9 more
+07-28 02:35:36.089   574   627 W ActivityManager: Slow operation: 3122ms so far, now at startProcess: returned from zygote!
+07-28 02:35:36.127   574   610 W Looper  : Slow dispatch took 6529ms android.fg h=com.android.server.DropBoxManagerService$DropBoxManagerBroadcastHandler c=null m=1
+07-28 02:35:36.128   574  1210 D ActivityManager: freezer override set to true
+07-28 02:35:36.161   574   751 I StorageSessionController: Notifying volume state changed for session with id: emulated;0
+07-28 02:35:36.177  2150  2154 W gle.android.gms: Suspending all threads took: 177.453ms
+07-28 02:35:36.303   574   574 W Looper  : Slow dispatch took 136ms main h=android.os.Handler c=null m=1
+07-28 02:35:36.434   886   920 I ndroid.systemui: Waiting for a blocking GC ProfileSaver
+07-28 02:35:36.484   574   574 I Telecom : PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId -1 queried, returning: null: TSI.gSCMFU(a)@ABY🔒
+07-28 02:35:36.641   574  1210 D ActivityManager: sync unfroze 1196 com.android.bluetooth for 19
+07-28 02:35:36.674  2318  2318 I m.android.phone: Using CollectorTypeCMC GC.
+07-28 02:35:36.689  2318  2318 W m.android.phone: Unexpected CPU variant for x86: x86_64.
+07-28 02:35:36.689  2318  2318 W m.android.phone: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+07-28 02:35:36.708  2318  2318 E m.android.phone: Not starting debugger since process cannot load the jdwp agent.
+07-28 02:35:36.721   574  1210 D ActivityManager: sync unfroze 1308 com.google.android.ext.services for 19
+07-28 02:35:36.752   574  1210 D ActivityManager: sync unfroze 1846 com.android.localtransport for 19
+07-28 02:35:36.757   574  1063 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+07-28 02:35:36.804   574  1210 D ActivityManager: sync unfroze 1541 com.android.printspooler for 19
+07-28 02:35:36.827  1985  2319 I SuperpacksManagerImpl: SuperpacksManagerImpl.initializeInternal():478 initializeInternal()
+07-28 02:35:36.830   574  1210 D ActivityManager: sync unfroze 1824 com.android.keychain for 19
+07-28 02:35:36.965   574  1431 W ActivityManager: Slow operation: 101ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 02:35:36.999   574  1431 W ActivityManager: Slow operation: 135ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 02:35:37.011   574  1431 W ActivityManager: Slow operation: 147ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 02:35:37.031  2002  2002 W droid.bluetooth: Verification of boolean com.android.bluetooth.btservice.AdapterService$AdapterServiceBinder.isDiscovering(android.content.AttributionSource) took 104.419ms (325.61 bytecodes/s) (3008B approximate peak alloc)
+07-28 02:35:37.069   574  1431 W ActivityManager: Slow operation: 205ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 02:35:37.175   574   627 W ActivityManager: Slow operation: 4214ms so far, now at startProcess: done updating battery stats
+07-28 02:35:37.187   574   627 I Watchdog: Interesting Java process com.android.phone started. Pid 2318
+07-28 02:35:37.188   574   627 W ActivityManager: Slow operation: 4227ms so far, now at startProcess: building log message
+07-28 02:35:37.207  2002  2002 W droid.bluetooth: Verification of boolean com.android.bluetooth.btservice.AdapterService$AdapterServiceBinder.sdpSearch(android.bluetooth.BluetoothDevice, android.os.ParcelUuid, android.content.AttributionSource) took 104.540ms (411.32 bytecodes/s) (3176B approximate peak alloc)
+07-28 02:35:37.217   574   627 I ActivityManager: Start proc 2318:com.android.phone/1001 for restart com.android.phone
+07-28 02:35:37.218   574   627 W ActivityManager: Slow operation: 4257ms so far, now at startProcess: starting to update pids map
+07-28 02:35:37.219   574   627 W ActivityManager: Slow operation: 4258ms so far, now at startProcess: done updating pids map
+07-28 02:35:37.106  2318  2318 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+07-28 02:35:37.244   574   627 W ActivityManager: Slow operation: 4108ms so far, now at startProcess: asking zygote to start proc
+07-28 02:35:37.272  1985  1985 I ModuleManager: ModuleManager.initModules():308 fvc is forbidden by device ram size 2473 MB
+07-28 02:35:37.293   333   388 I netd    : tetherGetStats() -> {[]} <8.18ms>
+07-28 02:35:37.331  2002  2002 W droid.bluetooth: Verification of int com.android.bluetooth.btservice.AdapterService$AdapterServiceBinder.startRfcommListener(java.lang.String, android.os.ParcelUuid, android.app.PendingIntent, android.content.AttributionSource) took 120.007ms (291.65 bytecodes/s) (2952B approximate peak alloc)
+07-28 02:35:37.382   334   334 D Zygote  : Forked child process 2336
+07-28 02:35:37.385   574  1210 W system_server: Long monitor contention with owner binder:574_10 (1670) at android.app.ContentProviderHolder com.android.server.am.ContentProviderHelper.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, int, java.lang.String, java.lang.String, boolean, int)(ContentProviderHelper.java:648) waiters=6 in boolean com.android.server.am.CachedAppOptimizer.enableFreezer(boolean) for 308ms
+07-28 02:35:37.397   574   627 W ActivityManager: Slow operation: 4261ms so far, now at startProcess: returned from zygote!
+07-28 02:35:37.430   574  1210 D ActivityManager: freezer override set to false
+07-28 02:35:37.448   574   610 W Looper  : Slow dispatch took 1247ms android.fg h=com.android.server.DropBoxManagerService$DropBoxManagerBroadcastHandler c=null m=2
+07-28 02:35:37.535   574   627 W ActivityManager: Slow operation: 4399ms so far, now at startProcess: done updating battery stats
+07-28 02:35:37.536   574   627 W ActivityManager: Slow operation: 4400ms so far, now at startProcess: building log message
+07-28 02:35:37.536   574   627 I ActivityManager: Start proc 2336:com.google.android.healthconnect.controller/u0a206 for broadcast {com.google.android.healthconnect.controller/com.android.healthconnect.controller.safetycenter.SafetySourceBroadcastReceiver}
+07-28 02:35:37.536   574   627 W ActivityManager: Slow operation: 4400ms so far, now at startProcess: starting to update pids map
+07-28 02:35:37.575   574   627 W ActivityManager: Slow operation: 4439ms so far, now at startProcess: done updating pids map
+07-28 02:35:37.755     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+07-28 02:35:37.755     0     0 I binder  : undelivered transaction 66325, process died.
+07-28 02:35:37.886  2336  2336 I nect.controller: Using CollectorTypeCMC GC.
+07-28 02:35:37.917  2336  2336 W nect.controller: Unexpected CPU variant for x86: x86_64.
+07-28 02:35:37.917  2336  2336 W nect.controller: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+07-28 02:35:37.975  2336  2336 E nect.controller: Not starting debugger since process cannot load the jdwp agent.
+07-28 02:35:38.072  2002  2002 W droid.bluetooth: Verification of void com.android.bluetooth.btservice.AdapterProperties.adapterPropertyChangedCallback(int[], byte[][]) took 413.814ms (995.62 bytecodes/s) (12424B approximate peak alloc)
+07-28 02:35:38.114   574   610 W Looper  : Slow dispatch took 666ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@d034fdd m=0
+07-28 02:35:38.125   334   334 I Zygote  : Process 1925 exited due to signal 9 (Killed)
+07-28 02:35:38.127   574   725 W system_server: Long monitor contention with owner binder:574_D (1210) at boolean com.android.server.am.CachedAppOptimizer.enableFreezer(boolean)(CachedAppOptimizer.java:1047) waiters=2 in void com.android.server.am.ProcessServiceRecord.onProcessUnfrozen() for 667ms
+07-28 02:35:38.167   574   626 I ActivityManager: Extending process start timeout by 13154ms for ProcessRecord{5805479 2248:com.google.android.gms.persistent/u0a144}
+07-28 02:35:38.315   574   610 W Looper  : Slow dispatch took 201ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@ee7c69e m=0
+07-28 02:35:38.414  2002  2002 W droid.bluetooth: Verification of void com.android.bluetooth.btservice.AdapterProperties.onBluetoothReady() took 143.326ms (516.30 bytecodes/s) (3400B approximate peak alloc)
+07-28 02:35:38.433   886   886 E OverviewProxyService: Failed to get overview proxy for disable flags.
+07-28 02:35:38.453   574   610 W Looper  : Slow dispatch took 133ms android.fg h=android.os.Handler c=com.android.server.servicewatcher.ServiceWatcherImpl$$ExternalSyntheticLambda0@fd6fe38 m=0
+07-28 02:35:38.456   574   626 W system_server: Long monitor contention with owner android.fg (610) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=0 in void com.android.server.am.BroadcastQueueModernImpl.handleProcessFreezableChanged(com.android.server.am.ProcessRecord) for 253ms
+07-28 02:35:38.487     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2338 n tail=400 logMask=99 pid=0 start=0ns deadline=0ns

@@ -135,6 +135,39 @@ const OPTIMIZED_DIRECT_START_RUNTIME_FILES = {
   postinstall: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-postinstall.txt"),
   finalStatus: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-final-status.txt"),
 };
+const HEADLESS_DIRECT_START_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-headless-direct-start");
+const headlessDirectStartRuntimeFile = (name: string) => path.join(HEADLESS_DIRECT_START_RUNTIME_DIR, name);
+const HEADLESS_DIRECT_START_RUNTIME_FILES = {
+  observedAt: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-observed-at.txt"),
+  preflight: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-preflight.txt"),
+  localLibsPath: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-local-libs-path.txt"),
+  adbWait: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-adb-wait.txt"),
+  bootWait: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-boot-wait.txt"),
+  install: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-install.txt"),
+  postinstall: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-postinstall.txt"),
+  servicePreinstall: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-service-preinstall.txt"),
+  amStart: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-am-start.txt"),
+  activity: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-dumpsys-activity.txt"),
+  window: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-dumpsys-window.txt"),
+  pidofApp: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-pidof-app.txt"),
+  gfxinfo: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-gfxinfo.txt"),
+  logcat: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-logcat-tail.txt"),
+  finalStatus: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-final-status.txt"),
+  cleanup: headlessDirectStartRuntimeFile("android-api35-headless-direct-start-cleanup.txt"),
+};
+const HEADLESS_UI_SMOKE_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-headless-ui-smoke");
+const headlessUiSmokeRuntimeFile = (name: string) => path.join(HEADLESS_UI_SMOKE_RUNTIME_DIR, name);
+const HEADLESS_UI_SMOKE_RUNTIME_FILES = {
+  observedAt: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-observed-at.txt"),
+  preflight: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-preflight.txt"),
+  localLibsPath: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-local-libs-path.txt"),
+  adbWait: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-adb-wait.txt"),
+  bootWait: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-boot-wait.txt"),
+  install: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-install.txt"),
+  emulatorLog: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-emulator.log"),
+  finalStatus: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-final-status.txt"),
+  cleanup: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-cleanup.txt"),
+};
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const localLibPath = () => {
@@ -287,6 +320,25 @@ const optimizedServicePreinstall = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_F
 const optimizedInstallAttempt = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.installAttempt);
 const optimizedPostinstall = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.postinstall);
 const optimizedFinalStatus = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.finalStatus);
+const headlessDirectStartObservedAt = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.observedAt);
+const headlessDirectStartLocalLibsPath = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.localLibsPath);
+const headlessDirectStartAdbWait = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.adbWait);
+const headlessDirectStartBootWait = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.bootWait);
+const headlessDirectStartInstall = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.install);
+const headlessDirectStartPostinstall = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.postinstall);
+const headlessDirectStartAmStart = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.amStart);
+const headlessDirectStartActivity = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.activity);
+const headlessDirectStartWindow = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.window);
+const headlessDirectStartPidofApp = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.pidofApp);
+const headlessDirectStartGfxinfo = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.gfxinfo);
+const headlessDirectStartLogcat = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.logcat);
+const headlessDirectStartFinalStatus = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.finalStatus);
+const headlessDirectStartCleanup = readIfExists(HEADLESS_DIRECT_START_RUNTIME_FILES.cleanup);
+const headlessUiSmokeBootWait = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.bootWait);
+const headlessUiSmokeInstall = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.install);
+const headlessUiSmokeEmulatorLog = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.emulatorLog);
+const headlessUiSmokeFinalStatus = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.finalStatus);
+const headlessUiSmokeCleanup = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.cleanup);
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -703,6 +755,118 @@ const optimizedDirectStartAttempt = {
   result: "optimized_x86_release_built_but_emulator_unstable_before_install",
 };
 
+const headlessDirectStartAttempt = {
+  observedAt: headlessDirectStartObservedAt.trim() || "2026-07-28T02:27:03+08:00",
+  avdName: "bead_count_api35_light",
+  serial: "emulator-5586",
+  packageName: "com.anonymous.bead_count",
+  command:
+    "emulator @bead_count_api35_light -port 5586 -no-window -no-audio -no-boot-anim -no-snapshot -no-accel -gpu swiftshader_indirect -verbose",
+  apk: {
+    path: OPTIMIZED_X86_RELEASE_APK_PATH,
+    presentAtGeneration: existsSync(OPTIMIZED_X86_RELEASE_APK_PATH),
+    bytes: fileSizeIfExists(OPTIMIZED_X86_RELEASE_APK_PATH),
+  },
+  bootEvidence: {
+    reachedAdbDevice: /emulator-5586\s+device/.test(headlessDirectStartAdbWait),
+    sysBootCompletedReached: /^.+sys\.boot_completed=1 bootanim=stopped$/m.test(headlessDirectStartBootWait),
+    localLibsPathIncludesX11Xcb: /libx11-xcb1\/usr\/lib\/x86_64-linux-gnu/.test(
+      headlessDirectStartLocalLibsPath,
+    ),
+  },
+  installEvidence: {
+    command: `adb -s emulator-5586 install --no-streaming -r -t ${OPTIMIZED_X86_RELEASE_APK_PATH}`,
+    pushedApk: /1 file pushed/.test(headlessDirectStartInstall),
+    pushedBytes: Number(headlessDirectStartInstall.match(/\((\d+) bytes in/)?.[1] ?? 0),
+    exitCode: Number(headlessDirectStartInstall.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    result: /Success/.test(headlessDirectStartInstall) ? "Success" : "unknown",
+    packagePathPresent: /package:\/data\/app\/.+\/com\.anonymous\.bead_count-.+\/base\.apk/.test(
+      headlessDirectStartPostinstall,
+    ),
+    packageDumpPresent: /pkg=Package\{[^}]+ com\.anonymous\.bead_count\}/.test(headlessDirectStartPostinstall),
+    resolveActivity: /com\.anonymous\.bead_count\/\.MainActivity/.test(headlessDirectStartPostinstall),
+    primaryCpuAbi: headlessDirectStartPostinstall.match(/primaryCpuAbi=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+  },
+  launchEvidence: {
+    command: "adb -s emulator-5586 shell am start -W -n com.anonymous.bead_count/.MainActivity",
+    exitCode: Number(headlessDirectStartAmStart.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    status: headlessDirectStartAmStart.match(/^Status: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    launchState: headlessDirectStartAmStart.match(/^LaunchState: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    activity: headlessDirectStartAmStart.match(/^Activity: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    totalTimeMs: Number(headlessDirectStartAmStart.match(/^TotalTime: (\d+)/m)?.[1] ?? 0),
+    waitTimeMs: Number(headlessDirectStartAmStart.match(/^WaitTime: (\d+)/m)?.[1] ?? 0),
+    mainActivityResumed: /ResumedActivity: ActivityRecord\{[^}]+ com\.anonymous\.bead_count\/\.MainActivity/.test(
+      headlessDirectStartActivity,
+    ),
+    mainActivityVisible: /A=10209:com\.anonymous\.bead_count U=0 visible=true/.test(headlessDirectStartActivity),
+    firstWindowDrawn: /firstWindowDrawn=true/.test(headlessDirectStartActivity),
+    currentFocus: headlessDirectStartWindow.match(/mCurrentFocus=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    focusedApp: headlessDirectStartWindow.match(/mFocusedApp=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    appPid: headlessDirectStartPidofApp.match(/^(\d+)$/m)?.[1] ?? "unknown",
+    pidofExitCode: Number(headlessDirectStartPidofApp.match(/exit_code=(\d+)/)?.[1] ?? -1),
+  },
+  responsivenessEvidence: {
+    totalFramesRendered: Number(headlessDirectStartGfxinfo.match(/Total frames rendered: (\d+)/)?.[1] ?? 0),
+    jankyFramesLine: headlessDirectStartGfxinfo.match(/Janky frames: [^\n]+/)?.[0] ?? "unknown",
+    p50FrameTime: headlessDirectStartGfxinfo.match(/50th percentile: [^\n]+/)?.[0] ?? "unknown",
+    systemUiAnrWindowPresent: /Application Not Responding: com\.android\.systemui/.test(headlessDirectStartWindow),
+    mediaProviderAnrLogPresent: /ANR in com\.google\.android\.providers\.media\.module/.test(
+      headlessDirectStartLogcat,
+    ),
+    appCpuObservedInAnr: /\d+(\.\d+)?% \d+\/com\.anonymous\.bead_count/.test(headlessDirectStartLogcat),
+    emulatorKilledCleanly: /OK: killing emulator/.test(headlessDirectStartCleanup),
+    finalAdbDevicePresentBeforeCleanup: /emulator-5586\s+device/.test(headlessDirectStartFinalStatus),
+    result: "headless_direct_start_reached_foreground_mainactivity_but_janky_under_system_anr_pressure",
+  },
+  artifacts: artifactEntries(HEADLESS_DIRECT_START_RUNTIME_FILES),
+  checks: [
+    "Headless API 35 emulator with SDK local-libs reached sys.boot_completed=1",
+    "Optimized current-source x86_64 release APK installed successfully with adb install --no-streaming",
+    "Direct am start returned Status: ok for com.anonymous.bead_count/.MainActivity",
+    "dumpsys recorded MainActivity as resumed, visible, firstWindowDrawn=true, and current focus",
+    "pidof found the bead_count app process after launch",
+    "gfxinfo still recorded 100% janky frames and system ANR pressure remained, so native UI smoke did not pass",
+  ],
+};
+
+const headlessUiSmokeAttempt = {
+  observedAt: readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.observedAt).trim() || "2026-07-28T02:37:26+08:00",
+  avdName: "bead_count_api35_light",
+  serial: "emulator-5588",
+  packageName: "com.anonymous.bead_count",
+  bootEvidence: {
+    reachedAdbDevice: /emulator-5588\s+device/.test(readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.adbWait)),
+    sysBootCompletedReached: /^.+sys\.boot_completed=1 bootanim=stopped$/m.test(headlessUiSmokeBootWait),
+  },
+  installEvidence: {
+    command: `adb -s emulator-5588 install --no-streaming -r -t ${OPTIMIZED_X86_RELEASE_APK_PATH}`,
+    pushedApk: /1 file pushed/.test(headlessUiSmokeInstall),
+    pushedBytes: Number(headlessUiSmokeInstall.match(/\((\d+) bytes in/)?.[1] ?? 0),
+    result: /- waiting for device -/.test(headlessUiSmokeInstall) ? "hung_after_apk_push_waiting_for_device" : "unknown",
+    installCompleted: /Success/.test(headlessUiSmokeInstall),
+  },
+  shellEvidence: {
+    emulatorInternalSettingsTimedOut: /Timed out with running command \|.+settings put system accelerometer_rotation 1/.test(
+      headlessUiSmokeEmulatorLog,
+    ),
+    emulatorInternalBroadcastTimedOut: /Timed out with running command \|.+multidisplay\.START/.test(
+      headlessUiSmokeEmulatorLog,
+    ),
+    statusCheckGetpropHung: /adb shell getprop sys\.boot_completed hung/.test(headlessUiSmokeFinalStatus),
+    cleanupSucceeded: /OK: killing emulator/.test(headlessUiSmokeCleanup),
+    noDeviceAfterCleanup: /adb_devices_after_cleanup=List of devices attached/.test(headlessUiSmokeFinalStatus),
+    result: "headless_ui_smoke_blocked_by_unstable_adb_shell_after_boot_and_apk_push",
+  },
+  artifacts: artifactEntries(HEADLESS_UI_SMOKE_RUNTIME_FILES),
+  checks: [
+    "Second headless API 35 smoke run reached sys.boot_completed=1",
+    "The optimized APK push completed, but adb install did not reach Success",
+    "The emulator's own post-boot adb shell settings/broadcast commands timed out",
+    "Additional adb shell getprop status checks hung, so UIAutomator/screenshot/tap smoke could not proceed",
+    "The emulator was killed and no adb/qemu process remained afterward",
+  ],
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -747,6 +911,8 @@ const report = {
   x86OnlyReleaseAttempt,
   directStartAttempt,
   optimizedDirectStartAttempt,
+  headlessDirectStartAttempt,
+  headlessUiSmokeAttempt,
   observedLog: {
     path: OBSERVED_LOG_PATH,
     presentAtGeneration: Boolean(observedLog),
@@ -765,9 +931,11 @@ const report = {
     "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation",
     "A direct am start attempt reached MainActivity display and ReactNativeJS main, but activity/gfxinfo services timed out before usable native validation",
     "After startup lazy-loading, a fresh optimized x86_64 release APK built successfully, but the no-KVM emulator disappeared before install and direct start could not be retried",
+    "A headless API 35 direct-start retry with SDK local-libs later installed the optimized APK and foregrounded MainActivity",
+    "The headless direct-start evidence still showed 100% janky frames and system ANR pressure, and a follow-up UI smoke run hung in adb shell before UIAutomator/screenshot/tap validation",
   ],
   limitation:
-    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully and SDK local-libs got the emulator as far as adb device, but sys.boot_completed never stabilized and the device disappeared before install. Native picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
+    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run.",
 };
 
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
@@ -1136,9 +1304,100 @@ for (const artifact of [
 ]) {
   assert(artifact.bytes > 0, `${artifact.path} is empty`);
 }
+assert.equal(
+  report.headlessDirectStartAttempt.apk.presentAtGeneration,
+  true,
+  "headless direct-start APK is missing",
+);
+assert.equal(
+  report.headlessDirectStartAttempt.bootEvidence.reachedAdbDevice,
+  true,
+  "headless direct-start adb device evidence is missing",
+);
+assert.equal(
+  report.headlessDirectStartAttempt.bootEvidence.sysBootCompletedReached,
+  true,
+  "headless direct-start boot-completed evidence is missing",
+);
+assert.equal(
+  report.headlessDirectStartAttempt.installEvidence.result,
+  "Success",
+  "headless direct-start install did not succeed",
+);
+assert.equal(report.headlessDirectStartAttempt.installEvidence.exitCode, 0, "headless direct-start install exit code changed");
+assert.equal(
+  report.headlessDirectStartAttempt.installEvidence.packagePathPresent,
+  true,
+  "headless direct-start package path evidence is missing",
+);
+assert.equal(
+  report.headlessDirectStartAttempt.installEvidence.resolveActivity,
+  true,
+  "headless direct-start MainActivity resolve evidence is missing",
+);
+assert.equal(report.headlessDirectStartAttempt.launchEvidence.exitCode, 0, "headless direct am start failed");
+assert.equal(report.headlessDirectStartAttempt.launchEvidence.status, "ok", "headless direct am start status changed");
+assert.equal(report.headlessDirectStartAttempt.launchEvidence.launchState, "COLD", "headless direct am start launch state changed");
+assert.equal(
+  report.headlessDirectStartAttempt.launchEvidence.activity,
+  "com.anonymous.bead_count/.MainActivity",
+  "headless direct am start activity changed",
+);
+assert.equal(
+  report.headlessDirectStartAttempt.launchEvidence.mainActivityResumed,
+  true,
+  "headless direct-start resumed MainActivity evidence is missing",
+);
+assert.equal(
+  report.headlessDirectStartAttempt.launchEvidence.firstWindowDrawn,
+  true,
+  "headless direct-start firstWindowDrawn evidence is missing",
+);
+assert.equal(report.headlessDirectStartAttempt.launchEvidence.pidofExitCode, 0, "headless direct-start pidof failed");
+assert.equal(
+  report.headlessDirectStartAttempt.responsivenessEvidence.jankyFramesLine,
+  "Janky frames: 7 (100.00%)",
+  "headless direct-start jank evidence changed",
+);
+assert.equal(
+  report.headlessDirectStartAttempt.responsivenessEvidence.systemUiAnrWindowPresent,
+  true,
+  "headless direct-start systemui ANR evidence is missing",
+);
+assert.equal(
+  report.headlessDirectStartAttempt.responsivenessEvidence.result,
+  "headless_direct_start_reached_foreground_mainactivity_but_janky_under_system_anr_pressure",
+  "unexpected headless direct-start result",
+);
+assert.equal(
+  report.headlessUiSmokeAttempt.bootEvidence.sysBootCompletedReached,
+  true,
+  "headless UI smoke boot-completed evidence is missing",
+);
+assert.equal(report.headlessUiSmokeAttempt.installEvidence.pushedApk, true, "headless UI smoke APK push evidence is missing");
+assert.equal(
+  report.headlessUiSmokeAttempt.installEvidence.installCompleted,
+  false,
+  "headless UI smoke should not claim install Success",
+);
+assert.equal(
+  report.headlessUiSmokeAttempt.shellEvidence.emulatorInternalSettingsTimedOut,
+  true,
+  "headless UI smoke adb shell timeout evidence is missing",
+);
+assert.equal(
+  report.headlessUiSmokeAttempt.shellEvidence.statusCheckGetpropHung,
+  true,
+  "headless UI smoke getprop hang evidence is missing",
+);
+assert.equal(
+  report.headlessUiSmokeAttempt.shellEvidence.cleanupSucceeded,
+  true,
+  "headless UI smoke cleanup evidence is missing",
+);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
-  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, direct am start runtime-service blocker, and optimized x86_64 emulator-instability blocker.",
+  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, direct am start runtime-service blocker, optimized x86_64 emulator-instability blocker, headless optimized direct-start foreground evidence, and headless UI smoke adb-shell blocker.",
 );

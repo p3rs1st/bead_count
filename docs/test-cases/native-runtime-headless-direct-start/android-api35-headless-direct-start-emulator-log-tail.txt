@@ -1,0 +1,80 @@
+DEBUG   | ColorBuffer 9, 128x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 65536, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 10, 128x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 65536, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 11, 128x128, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 65536, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 12, 128x128, VK_FORMAT_R16G16B16A16_SFLOAT, Memory [size: 131072, type: 0, props: 15 / 1]
+DEBUG   | _hwFingerprint_connect: connect finger print listen is called
+DEBUG   | got message from guest system fingerprint HAL
+DEBUG   | Started new RenderThread (total 6) @0x556176d78ea0
+DEBUG   | Started new RenderThread (total 7) @0x5561796a3a00
+DEBUG   | ColorBuffer 15, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 8) @0x5561796a3860
+DEBUG   | Started new RenderThread (total 9) @0x5561796a3380
+DEBUG   | ColorBuffer 18, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 10) @0x5561796a2d00
+DEBUG   | ColorBuffer 19, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 21, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 22, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 23, 812x520, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 1688960, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 27, 812x520, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 1688960, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 28, 812x520, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 1688960, type: 0, props: 15 / 1]
+INFO         | Boot completed in 272180 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Timed out with running command |/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5586 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 |
+DEBUG   | Registering pipe service multidisplay
+DEBUG   | MultiDisplayPipe created 0x5561813faee0
+DEBUG   | MultiDisplayPipe recevied QUERY
+DEBUG   | MultiDisplayPipe send add id 0 width 720 height 1280 dpi 320 flag 0
+DEBUG   | Waiting for exit signal RenderThread @0x5561796a3380
+DEBUG   | Exited a RenderThread @0x5561796a3380
+DEBUG   | Started new RenderThread (total 10) @0x5561796a2820
+DEBUG   | ColorBuffer 31, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 11) @0x5561796a3380
+DEBUG   | ColorBuffer 32, 30x30, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3600, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 34, 30x30, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3600, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 35, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 37, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 38, 117x117, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 40, 117x117, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x5561796a2820
+DEBUG   | Exited a RenderThread @0x5561796a2820
+DEBUG   | Started new RenderThread (total 11) @0x5561775656c0
+DEBUG   | ColorBuffer 41, 216x8, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 6912, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 44, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 45, 720x192, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552960, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 47, 720x192, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552960, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 48, 720x192, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 552960, type: 0, props: 15 / 1]
+VERBOSE | glReadPixels seems OK for tex(internal:0x8058 fmt:0x1908 type:0x1401) read(fmt:0x1908 type:0x1401).
+DEBUG   | Started new RenderThread (total 12) @0x556177565520
+DEBUG   | ColorBuffer 51, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 13) @0x556177565380
+DEBUG   | ColorBuffer 54, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 14) @0x5561796a3ba0
+DEBUG   | ColorBuffer 55, 922x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3776512, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 57, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 59, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 60, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 61, 922x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3776512, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 62, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 64, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 65, 117x117, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 67, 117x117, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 68, 720x48, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 138240, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 70, 720x48, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 138240, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 71, 720x48, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 138240, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 72, 117x117, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 74, 117x117, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 55696, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 75, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 77, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 78, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x5561796a2d00
+DEBUG   | Exited a RenderThread @0x5561796a2d00
+DEBUG   | Started new RenderThread (total 14) @0x5561796a3040
+DEBUG   | ColorBuffer 81, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 15) @0x5561796a2d00
+DEBUG   | ColorBuffer 82, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 84, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 85, 720x1280, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 3686400, type: 0, props: 15 / 1]

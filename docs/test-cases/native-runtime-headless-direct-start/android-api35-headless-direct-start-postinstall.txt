@@ -1,0 +1,86 @@
+pm app after install
+package:/data/app/~~jgV1m5oMq7cfSHiAUNXa-Q==/com.anonymous.bead_count-kdcz4NUqF1TwU2x5hksBNg==/base.apk
+package dump
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        c40aba7 com.anonymous.bead_count/.MainActivity filter 6002854
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        f52f3fd com.anonymous.bead_count/androidx.profileinstaller.ProfileInstallReceiver filter a6175c0
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        f52f3fd com.anonymous.bead_count/androidx.profileinstaller.ProfileInstallReceiver filter f5728f2
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        f52f3fd com.anonymous.bead_count/androidx.profileinstaller.ProfileInstallReceiver filter 3c25b43
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        f52f3fd com.anonymous.bead_count/androidx.profileinstaller.ProfileInstallReceiver filter fdfd2f9
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Service Resolver Table:
+  Non-Data Actions:
+      com.google.android.gms.metadata.MODULE_DEPENDENCIES:
+        a2ae23e com.anonymous.bead_count/com.google.android.gms.metadata.ModuleDependencies filter f25689f
+          Action: "com.google.android.gms.metadata.MODULE_DEPENDENCIES"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.anonymous.bead_count.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (7f0280a):
+    sourcePackage=com.anonymous.bead_count
+    uid=10209 gids=[] type=0 prot=signature
+    perm=PermissionInfo{f30487b com.anonymous.bead_count.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.anonymous.bead_count/com.canhub.cropper.CropFileProvider:
+    Provider{7c68698 com.anonymous.bead_count/com.canhub.cropper.CropFileProvider}
+  com.anonymous.bead_count/androidx.startup.InitializationProvider:
+    Provider{e19cef1 com.anonymous.bead_count/androidx.startup.InitializationProvider}
+  com.anonymous.bead_count/expo.modules.sharing.SharingFileProvider:
+    Provider{d70bad6 com.anonymous.bead_count/expo.modules.sharing.SharingFileProvider}
+  com.anonymous.bead_count/expo.modules.filesystem.FileSystemFileProvider:
+    Provider{970f157 com.anonymous.bead_count/expo.modules.filesystem.FileSystemFileProvider}
+  com.anonymous.bead_count/expo.modules.imagepicker.fileprovider.ImagePickerFileProvider:
+    Provider{ee97444 com.anonymous.bead_count/expo.modules.imagepicker.fileprovider.ImagePickerFileProvider}
+
+ContentProvider Authorities:
+  [com.anonymous.bead_count.cropper.fileprovider]:
+    Provider{7c68698 com.anonymous.bead_count/com.canhub.cropper.CropFileProvider}
+      applicationInfo=ApplicationInfo{b6b692d com.anonymous.bead_count}
+  [com.anonymous.bead_count.androidx-startup]:
+    Provider{e19cef1 com.anonymous.bead_count/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{c95ae62 com.anonymous.bead_count}
+  [com.anonymous.bead_count.FileSystemFileProvider]:
+    Provider{970f157 com.anonymous.bead_count/expo.modules.filesystem.FileSystemFileProvider}
+      applicationInfo=ApplicationInfo{8a94bf3 com.anonymous.bead_count}
+  [com.anonymous.bead_count.ImagePickerFileProvider]:
+    Provider{ee97444 com.anonymous.bead_count/expo.modules.imagepicker.fileprovider.ImagePickerFileProvider}
+      applicationInfo=ApplicationInfo{62b90b0 com.anonymous.bead_count}
+  [com.anonymous.bead_count.SharingFileProvider]:
+    Provider{d70bad6 com.anonymous.bead_count/expo.modules.sharing.SharingFileProvider}
+      applicationInfo=ApplicationInfo{ec26b29 com.anonymous.bead_count}
+
+Key Set Manager:
+  [com.anonymous.bead_count]
+      Signing KeySets: 59
+
+Packages:
+  Package [com.anonymous.bead_count] (835afbc):
+    appId=10209
+    pkg=Package{244eae com.anonymous.bead_count}
+    codePath=/data/app/~~jgV1m5oMq7cfSHiAUNXa-Q==/com.anonymous.bead_count-kdcz4NUqF1TwU2x5hksBNg==
+    resourcePath=/data/app/~~jgV1m5oMq7cfSHiAUNXa-Q==/com.anonymous.bead_count-kdcz4NUqF1TwU2x5hksBNg==
+    legacyNativeLibraryDir=/data/app/~~jgV1m5oMq7cfSHiAUNXa-Q==/com.anonymous.bead_count-kdcz4NUqF1TwU2x5hksBNg==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=x86_64
+    secondaryCpuAbi=null
+resolve activity
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+com.anonymous.bead_count/.MainActivity
