@@ -25,6 +25,7 @@ const fileExists = (relativePath: string) => existsSync(path.join(process.cwd(),
 const fileIsRegularFile = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).isFile();
 const fileHasContent = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).size > 0;
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
 const commandAvailable = (name: string) =>
   spawnSync("bash", ["-lc", `command -v ${name}`], { encoding: "utf8" }).status === 0;
 
@@ -2316,6 +2317,9 @@ for (const item of checklist) {
     assert(fileExists(artifact), `${item.requirement} checklist artifact is missing: ${artifact}`);
     assert(fileIsRegularFile(artifact), `${item.requirement} checklist artifact must be a file: ${artifact}`);
     assert(fileHasContent(artifact), `${item.requirement} checklist artifact must not be empty: ${artifact}`);
+    if (path.extname(artifact) === ".json") {
+      assert.doesNotThrow(() => parseJsonArtifact(artifact), `${item.requirement} checklist JSON artifact must be parseable: ${artifact}`);
+    }
   }
   for (const command of item.commands) {
     const scriptName = npmRunScriptName(command);
