@@ -221,8 +221,10 @@ const requiredLiterals = [
   "APK_PATH=/absolute/path/to/app.apk",
   "does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows",
   "never updates `manual-native-results.json` or marks a case as passed",
-  "also writes a case-specific notes template",
-  "Replace every TODO line with the real tester, timestamp, environment, required evidence notes, outcome notes, and observations",
+  "also refreshes case-specific notes templates",
+  "Do not list a `.template.txt` file as `passed` evidence",
+  "copy the completed observations into the canonical notes file",
+  "replace every TODO line with the real tester, timestamp, environment, required evidence notes, outcome notes, and observations",
   "Case-specific notes evidence must not contain TODO placeholders or the generated notes-template warning",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
   "/sdcard/Download/bead-count-test-fixtures/",
@@ -502,6 +504,14 @@ for (const manualCase of plan.cases) {
   assert(
     caseEvidenceCaptureReport.notesTemplates[manualCase.id]?.startsWith(`${DEVICE_EVIDENCE_DIR}/`),
     `${manualCase.id} native case notes template must be repo-relative`,
+  );
+  assert(
+    caseEvidenceCaptureReport.notesTemplates[manualCase.id]?.endsWith(`${manualCase.id}-notes.template.txt`),
+    `${manualCase.id} native case notes template must stay separate from passed notes evidence`,
+  );
+  assert(
+    existsInRepo(caseEvidenceCaptureReport.notesTemplates[manualCase.id]),
+    `${manualCase.id} native case notes template must exist`,
   );
 }
 

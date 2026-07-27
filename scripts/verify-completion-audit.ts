@@ -2674,6 +2674,23 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     nativeCaseEvidenceCaptureReport.notesTemplates[caseId]?.startsWith("docs/test-cases/native-device-evidence/"),
     `${caseId} native case capture notes template must be repo-relative`,
   );
+  assert(
+    nativeCaseEvidenceCaptureReport.notesTemplates[caseId]?.endsWith(`${caseId}-notes.template.txt`),
+    `${caseId} native case capture notes template must stay separate from passed notes evidence`,
+  );
+  assert(
+    fileExists(nativeCaseEvidenceCaptureReport.notesTemplates[caseId]),
+    `${caseId} native case capture notes template must exist`,
+  );
+  const nativeCaseTemplateText = readText(nativeCaseEvidenceCaptureReport.notesTemplates[caseId]);
+  assert(
+    nativeCaseTemplateText.includes("Do not list this template as passed evidence"),
+    `${caseId} native case capture notes template must keep evidence boundary explicit`,
+  );
+  assert(
+    nativeCaseTemplateText.includes(`${caseId}-notes.txt`),
+    `${caseId} native case capture notes template must point to passed notes evidence`,
+  );
 }
 if (nativeCaseEvidenceCaptureReport.status === "captured") {
   assert(
@@ -2852,6 +2869,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
     nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]?.startsWith("docs/test-cases/native-device-evidence/"),
     `${caseId} runbook report notes template must be repo-relative`,
+  );
+  assert(
+    nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]?.endsWith(`${caseId}-notes.template.txt`),
+    `${caseId} runbook report notes template must stay separate from passed notes evidence`,
   );
 }
 assert(
@@ -3172,6 +3193,7 @@ const requiredManualNegativeCases = [
   "passed-human-review-without-native-screen",
   "passed-missing-semantic-outcome",
   "passed-template-evidence",
+  "passed-capture-template-as-notes",
   "passed-notes-template-warning",
 ];
 assert.equal(

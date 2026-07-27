@@ -398,6 +398,28 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-capture-template-as-notes",
+    expectedError: /must not list template files as execution evidence/,
+    mutate: (results) => {
+      ensureTemplateEvidence();
+      results.summary.overallStatus = "passed";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        TEMPLATE_EVIDENCE,
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
     id: "passed-notes-template-warning",
     expectedError: /notes-template placeholder/,
     mutate: (results) => {

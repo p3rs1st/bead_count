@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-27T23:32:03.545Z",
+  "generatedAt": "2026-07-27T23:42:21.524Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "18c58458ae3e8c8d3f9e70a4452cfd3a2c563d67b335c42aac242816b2be1f5c"
+      "sha256": "b3938fd9d364c2cd7a13f78fb365cb86cc7b9324dcf74c69e1be2a711e2adb9d"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -37,13 +37,13 @@
     "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=detail npm run test:native-case-evidence"
   },
   "notesTemplates": {
-    "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-capture-label-notes.txt",
-    "native-pattern-downloaded-webp": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-capture-label-notes.txt",
-    "native-backup-import": "docs/test-cases/native-device-evidence/native-backup-import-capture-label-notes.txt",
-    "native-export-share-sheets": "docs/test-cases/native-device-evidence/native-export-share-sheets-capture-label-notes.txt",
-    "native-runtime-responsiveness": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-capture-label-notes.txt",
-    "native-zoom-gesture": "docs/test-cases/native-device-evidence/native-zoom-gesture-capture-label-notes.txt",
-    "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-capture-label-notes.txt"
+    "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+    "native-pattern-downloaded-webp": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+    "native-backup-import": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+    "native-export-share-sheets": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+    "native-runtime-responsiveness": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+    "native-zoom-gesture": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+    "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
   },
   "capturedArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"

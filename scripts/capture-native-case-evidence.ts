@@ -82,7 +82,6 @@ type NativeCaseEvidenceCaptureReport = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
-const DEVICE_EVIDENCE_RELATIVE_DIR = "docs/test-cases/native-device-evidence";
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
@@ -165,7 +164,8 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string) =>
     `Title: ${manualCase.title}`,
     `Capture label: ${label}`,
     "",
-    "Fill these fields after executing the native/manual workflow. Do not use this TODO template as passed evidence.",
+    "This is a template for real-device execution notes. Do not list this template as passed evidence.",
+    `After executing the case, copy the completed observations into ${manualCase.id}-notes.txt and replace every TODO.`,
     "",
     "Tester: TODO",
     "Executed at: TODO",
@@ -290,7 +290,7 @@ mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
 const captureLabel = sanitizeLabel(process.env.CAPTURE_LABEL || "snapshot");
 const writeNotesTemplate = (manualCase: ManualCase) => {
-  const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-${captureLabel}-notes.txt`);
+  const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-notes.template.txt`);
   writeFileSync(notesPath, buildNotesTemplate(manualCase, captureLabel));
   return path.relative(process.cwd(), notesPath);
 };
@@ -300,9 +300,7 @@ const commandExamples = Object.fromEntries(
     `CASE_ID=${caseId} CAPTURE_LABEL=${caseId === "native-export-share-sheets" ? "share-sheet" : "detail"} npm run test:native-case-evidence`,
   ]),
 );
-const notesTemplates = selectedCaseId
-  ? { [selectedCaseId]: writeNotesTemplate(manualCaseById.get(selectedCaseId) as ManualCase) }
-  : Object.fromEntries(manualCaseIds.map((caseId) => [caseId, `${DEVICE_EVIDENCE_RELATIVE_DIR}/${caseId}-capture-label-notes.txt`]));
+const notesTemplates = Object.fromEntries(plan.cases.map((manualCase) => [manualCase.id, writeNotesTemplate(manualCase)]));
 
 const adbExists = existsSync(ADB);
 const adbDevicesResult = run(`${ADB} devices -l`);
@@ -427,6 +425,14 @@ for (const caseId of manualCaseIds) {
   );
   assert(report.notesTemplates[caseId], `${caseId} must have a notes template path or placeholder`);
   assert(!path.isAbsolute(report.notesTemplates[caseId]), `${caseId} notes template path must be repo-relative`);
+  assert(
+    report.notesTemplates[caseId].endsWith(`${caseId}-notes.template.txt`),
+    `${caseId} notes template must remain separate from passed notes evidence`,
+  );
+  assert(existsSync(path.join(process.cwd(), report.notesTemplates[caseId])), `${caseId} notes template was not written`);
+  const templateText = readFileSync(path.join(process.cwd(), report.notesTemplates[caseId]), "utf8");
+  assert(templateText.includes("Do not list this template as passed evidence"), `${caseId} notes template must keep evidence boundary explicit`);
+  assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} notes template must point to the passed notes evidence name`);
 }
 assert.equal(report.manualCasesStillRequired, true, "native case capture must not replace manual native cases");
 assert(

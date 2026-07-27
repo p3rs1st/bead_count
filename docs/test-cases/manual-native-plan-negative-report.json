@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-27T23:32:16.686Z",
+  "generatedAt": "2026-07-27T23:42:34.892Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "a11afe80e533c8880bd8607c7186a67c48e004eda5da62f28e602455793087e2"
+      "sha256": "773037c242a6a4958d6c108a7273b51db77bd7af13e20aff2a87e701e863ef2a"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 16,
+  "caseCount": 17,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -328,6 +328,28 @@
     },
     {
       "id": "passed-template-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "must not list template files as execution evidence",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-capture-template-as-notes",
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
