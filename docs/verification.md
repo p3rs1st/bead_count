@@ -259,13 +259,20 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/native-launch-attempt-report.json`.
    - This is blocker evidence, not native runtime validation evidence.
 
-20. Android emulator probe:
+20. Native direct build attempt:
+   - Records that `npx expo prebuild --platform android --no-install` can generate an Android project in a disposable copy under `/tmp`.
+   - Records that the generated project uses application id `com.anonymous.bead_count` and Gradle wrapper `gradle-9.3.1-bin.zip`.
+   - Records the direct APK build blocker: `./gradlew :app:assembleDebug` failed before compilation because the Gradle wrapper distribution download from `services.gradle.org` timed out.
+   - Saves `docs/test-cases/native-direct-build-attempt-report.json`.
+   - This does not produce, install, or launch an APK.
+
+21. Android emulator probe:
    - Verifies the user-level Android SDK, platform-tools, emulator, API 35 system image, and reduced `bead_count_api35_light` AVD.
    - Records KVM acceleration status and a bounded headless emulator startup probe that polls adb and system boot state from the launched emulator serial.
    - Saves `docs/test-cases/android-emulator-probe-report.json`.
    - This does not install or execute the app, OS pickers, share sheets, gestures, native screen review, or native responsiveness cases.
 
-21. Native readiness verification:
+22. Native readiness verification:
    - Checks required Expo native dependencies and native/manual verification scripts.
    - Checks required generated/downloaded fixtures for native/manual verification.
    - Probes local command availability for `npx expo`, `adb`, `emulator`, and `xcrun`.
@@ -274,7 +281,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/native-readiness-report.json`.
    - This does not execute picker, share-sheet, gesture, or responsiveness cases.
 
-22. Manual/native verification plan:
+23. Manual/native verification plan:
    - Defines the required native simulator or real-device cases that Web automation cannot prove.
    - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixture.
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
@@ -284,15 +291,15 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
-23. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, Android emulator probe, native readiness, and manual plan verifiers.
+24. Local audit:
+   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native direct build attempt, Android emulator probe, native readiness, and manual plan verifiers.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
    - Explicitly excludes native simulator or real-device app execution because emulator boot evidence does not execute the Expo app or manual/native cases.
    - Saves `docs/test-cases/local-audit-report.json`.
    - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
 
-24. Completion audit:
+25. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
@@ -312,6 +319,8 @@ Current native readiness is saved in `docs/test-cases/native-readiness-report.js
 Android SDK tools, an API 35 x86_64 system image, the original `bead_count_api35` AVD, and the reduced `bead_count_api35_light` AVD are installed under `/data00/home/liucaiyu/Android/Sdk`. The current probe in `docs/test-cases/android-emulator-probe-report.json` reaches adb-online state on the reduced AVD under software acceleration, but this host lacks KVM hardware virtualization and the recorded probe does not establish app launch or native/manual execution evidence.
 
 Android API 30 platform and Google APIs x86_64 image are also installed, with reduced `bead_count_api30_light` AVD. The recorded launch attempt in `docs/test-cases/native-launch-attempt-report.json` reached `sys.boot_completed=1` and Expo Go fetch, then the emulator crashed with a segmentation fault before the app installed or opened. Native picker, share-sheet, gesture, responsiveness, and native screen review therefore remain blocked on a stable simulator or real device.
+
+The direct native build path was also tested in a disposable prebuild copy. `docs/test-cases/native-direct-build-attempt-report.json` records that Android prebuild succeeded, but `assembleDebug` did not produce an APK because the Gradle wrapper download for `gradle-9.3.1-bin.zip` timed out before build setup. This means the direct APK install path is not available from the current workstation evidence.
 
 1. Patterns tab:
    - Import a clean grid pattern image on a native device or simulator.

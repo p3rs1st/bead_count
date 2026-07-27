@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T13:55:55.007Z",
+  "generatedAt": "2026-07-27T14:05:03.239Z",
   "resultSource": "docs/test-cases/manual-native-results.json",
   "resultKind": "actual-results",
   "manualCompletionAchieved": false,
@@ -29,32 +29,32 @@
     {
       "caseId": "native-pattern-generated-grid",
       "status": "blocked",
-      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened, so simulator or real-device execution is still required."
+      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened, and the direct APK build path did not produce an installable app."
     },
     {
       "caseId": "native-pattern-downloaded-webp",
       "status": "blocked",
-      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. The emulator launch path did not reach the app, so platform picker behavior remains unverified."
+      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. Neither the Expo Go route nor direct APK route reached a running app, so platform picker behavior remains unverified."
     },
     {
       "caseId": "native-backup-import",
       "status": "blocked",
-      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, but native picker and merge behavior still need a stable device or simulator target."
+      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, but native picker and merge behavior still need a stable device, simulator, or successful direct APK install target."
     },
     {
       "caseId": "native-export-share-sheets",
       "status": "blocked",
-      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, but the emulator launch path crashed before app execution, so native share-sheet behavior remains unverified."
+      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, but the emulator launch path crashed and direct APK build did not produce an app, so native share-sheet behavior remains unverified."
     },
     {
       "caseId": "native-runtime-responsiveness",
       "status": "blocked",
-      "observations": "Cannot observe native runtime responsiveness during pattern recognition, backup import, or export on this machine. Web and static evidence exists, but the emulator crashed before app runtime observation."
+      "observations": "Cannot observe native runtime responsiveness during pattern recognition, backup import, or export on this machine. Web and static evidence exists, but native launch crashed and direct APK build did not complete."
     },
     {
       "caseId": "native-zoom-gesture",
       "status": "blocked",
-      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but touch gesture behavior still needs stable native execution evidence."
+      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but touch gesture behavior still needs stable native execution evidence from a running app."
     },
     {
       "caseId": "human-visual-review",

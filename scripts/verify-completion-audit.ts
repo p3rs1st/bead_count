@@ -32,6 +32,7 @@ const requiredFiles = [
   "scripts/verify-native-file-helpers.ts",
   "scripts/verify-native-bundles.ts",
   "scripts/verify-native-launch-attempt.ts",
+  "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-manual-plan.ts",
   "docs/verification.md",
@@ -46,6 +47,7 @@ const requiredFiles = [
   "docs/test-cases/native-file-helper-report.json",
   "docs/test-cases/native-bundle-report.json",
   "docs/test-cases/native-launch-attempt-report.json",
+  "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.template.json",
@@ -213,6 +215,29 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
   checks: string[];
   limitation: string;
 };
+const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
+  passed: boolean;
+  disposablePrebuild: {
+    androidDirPresent: boolean;
+    wrapperPresent: boolean;
+    gradleDistribution: string;
+    applicationId: string;
+  };
+  observedAttempt: {
+    prebuild: {
+      exitCode: number;
+      createdAndroidProject: boolean;
+      generatedApplicationId: string;
+    };
+    gradleBuild: {
+      exitCode: number;
+      result: string;
+      failure: string;
+    };
+  };
+  checks: string[];
+  limitation: string;
+};
 const androidEmulatorProbeReport = JSON.parse(readText("docs/test-cases/android-emulator-probe-report.json")) as {
   passed: boolean;
   sdk: {
@@ -365,6 +390,27 @@ assert(
   /blocker evidence rather than native runtime validation evidence/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
+assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
+assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.androidDirPresent, true, "native direct build must record generated android project");
+assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.wrapperPresent, true, "native direct build must record Gradle wrapper");
+assert(
+  nativeDirectBuildAttemptReport.disposablePrebuild.gradleDistribution.includes("gradle-9.3.1-bin.zip"),
+  "native direct build must record Gradle distribution",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.prebuild.generatedApplicationId,
+  "com.anonymous.bead_count",
+  "native direct build must record generated applicationId",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,
+  "gradle_wrapper_download_timeout",
+  "native direct build result changed unexpectedly",
+);
+assert(
+  /No APK was produced/.test(nativeDirectBuildAttemptReport.limitation),
+  "native direct build limitation must keep APK gap explicit",
+);
 assert.equal(androidEmulatorProbeReport.passed, true, "Android emulator probe report must pass");
 assert.equal(androidEmulatorProbeReport.sdk.adbExists, true, "Android emulator probe must find adb");
 assert.equal(androidEmulatorProbeReport.sdk.emulatorExists, true, "Android emulator probe must find emulator");
@@ -470,6 +516,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
       "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 emulator app launch crashed during Expo Go fetch",
+      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build did not produce an installable app",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -510,6 +557,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
       "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
       "docs/test-cases/native-launch-attempt-report.json records that the Expo Android launch attempt did not install or open the app",
+      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build was blocked before installation",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -529,6 +577,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
       "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 emulator launch crashed before runtime observation",
+      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build did not reach runtime observation",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -544,6 +593,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
       "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
       "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
+      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build did not produce native screens",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -566,6 +616,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
       "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed and Expo launch failure evidence",
+      "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild and Gradle wrapper download failure evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
     status: "covered",
@@ -647,6 +698,8 @@ const report = {
     nativeBundleLimitation: nativeBundleReport.limitation,
     nativeLaunchAttemptResult: nativeLaunchAttemptReport.observedAttempt.expoEvidence.result,
     nativeLaunchAttemptLimitation: nativeLaunchAttemptReport.limitation,
+    nativeDirectBuildAttemptResult: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,
+    nativeDirectBuildAttemptLimitation: nativeDirectBuildAttemptReport.limitation,
     androidEmulatorProbeResult: androidEmulatorProbeReport.bootProbe.result,
     androidEmulatorProbeLimitation: androidEmulatorProbeReport.limitation,
     manualPlanCases: manualPlanReport.plan.caseCount,

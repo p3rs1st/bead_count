@@ -77,6 +77,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-launch-attempt-report.json"],
   },
   {
+    id: "native-direct-build-attempt",
+    command: "npm run test:native-direct-build-attempt",
+    purpose: "Record direct Android prebuild and APK build feasibility.",
+    requiredArtifacts: ["docs/test-cases/native-direct-build-attempt-report.json"],
+  },
+  {
     id: "android-emulator-probe",
     command: "npm run test:android-emulator-probe",
     purpose: "Record Android SDK, AVD, emulator acceleration, and boot probe status.",
