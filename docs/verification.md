@@ -49,7 +49,7 @@ npm run test:local-audit
 
 `npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting the UI test.
 
-`npm run test:local-audit` runs the prerequisite verification commands that can execute directly in this shell and writes a summary report. It verifies saved Web artifacts, but it does not start the Expo Web server, replace a fresh `npm run test:web` run, or replace `npm run test:completion-audit`.
+`npm run test:local-audit` runs the prerequisite verification commands that can execute directly in this shell and writes a summary report. It verifies saved Web artifacts and reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch, but it does not start the Expo Web server, replace a fresh `npm run test:web` run, or replace `npm run test:completion-audit`.
 
 Artifacts written by the verification commands:
 
@@ -349,7 +349,8 @@ Generated cases in `scripts/verify-core.ts`:
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
 26. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native result draft generation, native manual runbook, native direct build attempt, Android emulator probe, native readiness, and manual plan verifiers.
+   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native result draft generation, native manual runbook, native direct build attempt, native readiness, and manual plan verifiers.
+   - Reuses the existing `docs/test-cases/android-emulator-probe-report.json` instead of repeating the known no-KVM headless emulator launch.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
    - Explicitly excludes native simulator or real-device app execution because emulator boot evidence does not execute the Expo app or manual/native cases.

@@ -89,6 +89,14 @@ Every `passed` result must include at least as many evidence entries as the `req
 ]
 ```
 
+For `passed` cases, `npm run test:manual-plan` validates evidence substance, not just path existence:
+
+- Repo-relative evidence must be a file, not a directory.
+- `.png` evidence must have a valid PNG signature and positive width and height.
+- `.json` evidence must be parseable JSON.
+- `.txt`, `.md`, `.csv`, `.log`, `.xml`, `.ts`, and `.tsx` evidence must contain nonblank text.
+- `.mp4` and other binary evidence must be at least 1024 bytes.
+
 ## Case Execution Checklist
 
 For each case, follow the `steps` and `expectedResults` in `manual-native-plan.json`, then record the result in `manual-native-results.json`.

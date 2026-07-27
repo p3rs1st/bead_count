@@ -9,6 +9,7 @@ type Step = {
   purpose: string;
   requiredArtifacts: string[];
   timeoutMs?: number;
+  reuseExistingArtifacts?: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -112,8 +113,10 @@ const steps: Step[] = [
   {
     id: "android-emulator-probe",
     command: "npm run test:android-emulator-probe",
-    purpose: "Record Android SDK, AVD, emulator acceleration, and boot probe status.",
+    purpose:
+      "Reuse the recorded Android SDK, AVD, emulator acceleration, and boot probe status without repeating the known no-KVM emulator launch.",
     requiredArtifacts: ["docs/test-cases/android-emulator-probe-report.json"],
+    reuseExistingArtifacts: true,
     timeoutMs: 260000,
   },
   {
@@ -135,11 +138,18 @@ const steps: Step[] = [
 
 const runStep = (step: Step) => {
   const startedAt = new Date().toISOString();
-  const result = spawnSync("bash", ["-lc", step.command], {
-    cwd: process.cwd(),
-    encoding: "utf8",
-    timeout: step.timeoutMs ?? 120000,
-  });
+  const result = step.reuseExistingArtifacts
+    ? {
+        status: 0,
+        signal: null,
+        stdout: `Reused existing artifacts for ${step.id}; command was not executed.\n`,
+        stderr: "",
+      }
+    : spawnSync("bash", ["-lc", step.command], {
+        cwd: process.cwd(),
+        encoding: "utf8",
+        timeout: step.timeoutMs ?? 120000,
+      });
   const finishedAt = new Date().toISOString();
   const missingArtifacts = step.requiredArtifacts.filter((relativePath) => {
     try {
@@ -150,7 +160,7 @@ const runStep = (step: Step) => {
     }
   });
 
-  return {
+  const stepResult = {
     id: step.id,
     command: step.command,
     purpose: step.purpose,
@@ -164,6 +174,7 @@ const runStep = (step: Step) => {
     missingArtifacts,
     passed: result.status === 0 && missingArtifacts.length === 0,
   };
+  return step.reuseExistingArtifacts ? { ...stepResult, reusedExistingArtifacts: true } : stepResult;
 };
 
 const stepResults = steps.map(runStep);
@@ -191,7 +202,7 @@ const report = {
     },
   ],
   limitation:
-    "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
+    "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

@@ -77,7 +77,7 @@ const webTestSource = readText("tests/web-ui.spec.ts");
 const verificationDoc = readText("docs/verification.md");
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   passed: boolean;
-  steps: Array<{ id: string; passed: boolean }>;
+  steps: Array<{ id: string; passed: boolean; reusedExistingArtifacts?: boolean }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
 };
@@ -731,10 +731,18 @@ assert.deepEqual(
   "local audit has failed steps",
 );
 assert(
-  /does not replace Web Playwright reruns, native\/manual execution, or the final completion audit/.test(
-    localAuditReport.limitation,
-  ),
+  /reuses the existing Android emulator probe report/.test(localAuditReport.limitation) &&
+    /does not replace Web Playwright reruns, native\/manual execution, or the final completion audit/.test(
+      localAuditReport.limitation,
+    ),
   "local audit limitation must stay explicit",
+);
+const localAndroidProbeStep = localAuditReport.steps.find((step) => step.id === "android-emulator-probe");
+assert(localAndroidProbeStep, "local audit must include Android emulator probe evidence");
+assert.equal(
+  localAndroidProbeStep.reusedExistingArtifacts,
+  true,
+  "local audit must reuse the existing Android emulator probe report instead of repeating the known no-KVM launch",
 );
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
