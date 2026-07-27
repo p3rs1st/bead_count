@@ -33,6 +33,7 @@ const requiredFiles = [
   "scripts/verify-native-bundles.ts",
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
+  "scripts/verify-native-device-evidence.ts",
   "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-manual-plan.ts",
@@ -49,6 +50,7 @@ const requiredFiles = [
   "docs/test-cases/native-bundle-report.json",
   "docs/test-cases/native-launch-attempt-report.json",
   "docs/test-cases/native-unblocker-report.json",
+  "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/manual-native-plan.json",
@@ -551,6 +553,29 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
     result: string;
     reason: string;
   };
+  limitation: string;
+};
+const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
+  passed: boolean;
+  status: "blocked" | "evidence_collected";
+  selectedSerial: string;
+  adb: {
+    adbExists: boolean;
+    onlineDeviceCount: number;
+  };
+  app: {
+    packageName: string;
+    mainActivity: string;
+    packageInstalled: boolean;
+    mainActivityForeground: boolean;
+  };
+  evidenceArtifacts: Record<string, string>;
+  assessment: {
+    deviceEvidenceReady: boolean;
+    result: string;
+    reason: string;
+  };
+  manualCasesStillRequired: boolean;
   limitation: string;
 };
 const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
@@ -1495,6 +1520,43 @@ assert(
   /does not launch the app/.test(nativeUnblockerReport.limitation),
   "native unblocker limitation must keep runtime validation gap explicit",
 );
+assert.equal(nativeDeviceEvidenceReport.passed, true, "native device evidence report must pass");
+assert.equal(nativeDeviceEvidenceReport.adb.adbExists, true, "native device evidence report must find adb");
+assert.equal(
+  nativeDeviceEvidenceReport.app.packageName,
+  "com.anonymous.bead_count",
+  "native device evidence package name changed unexpectedly",
+);
+assert.equal(
+  nativeDeviceEvidenceReport.app.mainActivity,
+  "com.anonymous.bead_count/.MainActivity",
+  "native device evidence main activity changed unexpectedly",
+);
+assert(nativeDeviceEvidenceReport.evidenceArtifacts.adbDevices, "native device evidence must save adb device output");
+assert.equal(
+  nativeDeviceEvidenceReport.manualCasesStillRequired,
+  true,
+  "native device evidence collection must not replace manual native cases",
+);
+if (nativeDeviceEvidenceReport.status === "evidence_collected") {
+  assert(nativeDeviceEvidenceReport.selectedSerial, "native device evidence must record selected serial");
+  assert.equal(nativeDeviceEvidenceReport.app.packageInstalled, true, "native device evidence must record installed app");
+  assert.equal(
+    nativeDeviceEvidenceReport.assessment.result,
+    "native_device_evidence_collected_manual_cases_still_required",
+    "native device collected result changed unexpectedly",
+  );
+} else {
+  assert.equal(
+    nativeDeviceEvidenceReport.assessment.result,
+    "no_adb_device_online_for_native_device_evidence",
+    "native device evidence blocker result changed unexpectedly",
+  );
+}
+assert(
+  /does not execute the manual native picker/.test(nativeDeviceEvidenceReport.limitation),
+  "native device evidence limitation must keep manual execution gap explicit",
+);
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
 assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.androidDirPresent, true, "native direct build must record generated android project");
 assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.wrapperPresent, true, "native direct build must record Gradle wrapper");
@@ -1702,6 +1764,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that a recommended-port headless probe avoided the outside-range port warning but did not complete boot or reach picker execution",
       "docs/test-cases/native-launch-attempt-report.json records that a quick UI capture probe reached am start and captured a PNG, but not usable app UI or picker execution",
       "docs/test-cases/native-unblocker-report.json records that no adb device is online, hardware-accelerated emulator execution is unavailable, and prior package-reuse/quick-capture probes did not yield usable app UI",
+      "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base device/app artifacts for manual picker evidence",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -1751,6 +1814,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that a recommended-port headless probe stopped before install, backup, or share-sheet interaction",
       "docs/test-cases/native-launch-attempt-report.json records that a quick UI capture probe still did not reach backup or share-sheet interaction",
       "docs/test-cases/native-unblocker-report.json records that this host currently has no online adb device or hardware-accelerated emulator path for native backup/share-sheet validation",
+      "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base device/app artifacts for backup/share-sheet evidence",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -1780,6 +1844,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that a recommended-port headless probe did not reach sys.boot_completed=1, install, or runtime responsiveness observation",
       "docs/test-cases/native-launch-attempt-report.json records that a quick UI capture probe got am start and screencap evidence but still lacked usable app UI or responsiveness validation",
       "docs/test-cases/native-unblocker-report.json records that current local native execution still needs a KVM-capable host or real Android device",
+      "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base runtime artifacts before manual responsiveness testing",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -1803,6 +1868,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that a recommended-port headless probe produced no app screenshot or native visual evidence",
       "docs/test-cases/native-launch-attempt-report.json records that a quick UI capture probe produced a mostly dark screenshot rather than usable bead_count screens",
       "docs/test-cases/native-unblocker-report.json records that no current local device/emulator path can produce the remaining native visual/gesture evidence",
+      "docs/test-cases/native-device-evidence-report.json records whether a connected native target can provide base screenshot and foreground artifacts for native visual/gesture review",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -1826,6 +1892,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
       "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, persisted package am-start failure evidence, recommended-port boot-incomplete evidence, and quick screenshot non-usable-UI evidence",
       "docs/test-cases/native-unblocker-report.json stores the current no-device/no-KVM native unblocker assessment",
+      "docs/test-cases/native-device-evidence-report.json stores the current connected-device evidence collection result",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
@@ -1910,6 +1977,8 @@ const report = {
     nativeLaunchAttemptLimitation: nativeLaunchAttemptReport.limitation,
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
+    nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
+    nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
     nativeDirectBuildAttemptResult: nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,
     nativeDirectBuildAttemptLimitation: nativeDirectBuildAttemptReport.limitation,
     androidEmulatorProbeResult: androidEmulatorProbeReport.bootProbe.result,

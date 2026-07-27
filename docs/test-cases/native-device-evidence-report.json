@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-07-27T19:38:49.871Z",
+  "passed": true,
+  "status": "blocked",
+  "selectedSerial": "",
+  "adb": {
+    "adbExists": true,
+    "devices": [],
+    "onlineDeviceCount": 0,
+    "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
+  },
+  "app": {
+    "packageName": "com.anonymous.bead_count",
+    "mainActivity": "com.anonymous.bead_count/.MainActivity",
+    "packageInstalled": false,
+    "mainActivityForeground": false
+  },
+  "evidenceArtifacts": {
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+  },
+  "assessment": {
+    "deviceEvidenceReady": false,
+    "result": "no_adb_device_online_for_native_device_evidence",
+    "reason": "No adb device is currently online, so native picker/share/gesture/manual evidence cannot be collected from this workstation."
+  },
+  "manualCasesStillRequired": true,
+  "limitation": "This collector only gathers device/runtime artifacts when a real device or stable emulator is already connected. It does not execute the manual native picker, share-sheet, gesture, responsiveness, or visual review cases by itself."
+}

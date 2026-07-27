@@ -83,6 +83,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-unblocker-report.json"],
   },
   {
+    id: "native-device-evidence",
+    command: "npm run test:native-device-evidence",
+    purpose: "Collect native device evidence when a target is already connected, or record the current no-device blocker.",
+    requiredArtifacts: ["docs/test-cases/native-device-evidence-report.json"],
+  },
+  {
     id: "native-direct-build-attempt",
     command: "npm run test:native-direct-build-attempt",
     purpose: "Record direct Android prebuild and APK build feasibility.",
