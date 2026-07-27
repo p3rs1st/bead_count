@@ -27,6 +27,11 @@ import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
 
 type Tab = 'inventory' | 'patterns' | 'data' | 'accounts';
+type Notice = {
+  kind: 'success' | 'error' | 'info';
+  title: string;
+  message?: string;
+} | null;
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'inventory', label: '库存' },
@@ -184,6 +189,7 @@ export default function App() {
   const stateRef = useRef<AppState | null>(null);
   const [tab, setTab] = useState<Tab>('inventory');
   const [busy, setBusy] = useState('');
+  const [notice, setNotice] = useState<Notice>(null);
   const [singleMard, setSingleMard] = useState('');
   const [singleCoco, setSingleCoco] = useState('');
   const [focusedColorField, setFocusedColorField] = useState<'mard' | 'coco' | 'queryMard' | 'queryCoco' | null>(null);
@@ -200,9 +206,14 @@ export default function App() {
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
   const [deletePatternId, setDeletePatternId] = useState<string | null>(null);
 
+  const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
+    setNotice({ kind, title, message });
+    Alert.alert(title, message);
+  };
+
   useEffect(() => {
     loadState().then(setState).catch((error) => {
-      Alert.alert('加载失败', String(error));
+      notify('加载失败', String(error), 'error');
     });
   }, []);
 
@@ -315,12 +326,16 @@ export default function App() {
     await saveState(next);
   };
 
-  const runBusy = async (label: string, action: () => Promise<void>) => {
+  const runBusy = async (label: string, action: () => Promise<void>, success?: Notice) => {
     try {
+      setNotice(null);
       setBusy(label);
       await action();
+      if (success) {
+        notify(success.title, success.message, success.kind);
+      }
     } catch (error) {
-      Alert.alert(label, error instanceof Error ? error.message : String(error));
+      notify(label, error instanceof Error ? error.message : String(error), 'error');
     } finally {
       setBusy('');
     }
@@ -328,20 +343,20 @@ export default function App() {
 
   const applyInventoryDeltas = async (deltas: BeadDelta[], title = '库存已更新') => {
     if (!deltas.length) {
-      Alert.alert('没有可导入的记录', '请确认 mard 和 coco 至少有一列不为空。');
+      notify('没有可导入的记录', '请确认 mard 和 coco 至少有一列不为空。', 'error');
       return;
     }
     await updateActiveData((data) => ({
       ...data,
       inventory: applyDeltas(data.inventory, deltas),
     }));
-    Alert.alert(title, `已处理 ${deltas.length} 种拼豆。`);
+    notify(title, `已处理 ${deltas.length} 种拼豆。`);
   };
 
   const onSingleApply = async () => {
     const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
     if (!delta) {
-      Alert.alert('无法操作', '请填写 mard 或 coco，并填写有效数量。');
+      notify('无法操作', '请填写 mard 或 coco，并填写有效数量。', 'error');
       return;
     }
     await applyInventoryDeltas([delta]);
@@ -471,7 +486,7 @@ export default function App() {
           },
         };
       });
-      Alert.alert(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);
+      notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setPatternError(message);
@@ -508,7 +523,7 @@ export default function App() {
     }));
     setSelectedPattern(null);
     setPatternActionId(null);
-    Alert.alert(force ? '已强制扣减' : '已扣减', '库存已经更新。');
+    notify(force ? '已强制扣减' : '已扣减', '库存已经更新。');
   };
 
   const onPatternUsePress = (pattern: Pattern) => {
@@ -521,7 +536,7 @@ export default function App() {
       patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'available' } : item),
     }));
     setPatternActionId(null);
-    Alert.alert('已回退图纸', '图纸用量已经加回库存。');
+    notify('已回退图纸', '图纸用量已经加回库存。');
   };
 
   const confirmDeletePattern = async (pattern: Pattern) => {
@@ -533,27 +548,40 @@ export default function App() {
     setPatternActionId((current) => current === pattern.id ? null : current);
     setSelectedPattern((current) => current?.id === pattern.id ? null : current);
     setZoomedPattern((current) => current?.id === pattern.id ? null : current);
+    notify('图纸已删除', pattern.name);
   };
 
   const onExportBackup = async () => {
     if (!activeAccount) {
       return;
     }
-    await runBusy('导出数据', async () => {
-      await buildBackupZip(activeAccount, activeData);
-    });
+    await runBusy(
+      '导出数据',
+      async () => {
+        await buildBackupZip(activeAccount, activeData);
+      },
+      { kind: 'success', title: '导出完整数据备份完成', message: '备份文件已生成。' },
+    );
   };
 
   const onExportInventory = async () => {
-    await runBusy('导出库存', async () => {
-      await exportInventoryExcel(activeData);
-    });
+    await runBusy(
+      '导出库存',
+      async () => {
+        await exportInventoryExcel(activeData);
+      },
+      { kind: 'success', title: '导出库存 Excel 完成', message: '库存文件已生成。' },
+    );
   };
 
   const onExportPattern = async (pattern: Pattern) => {
-    await runBusy('导出图纸', async () => {
-      await exportPatternExcel(pattern);
-    });
+    await runBusy(
+      '导出图纸',
+      async () => {
+        await exportPatternExcel(pattern);
+      },
+      { kind: 'success', title: '导出图纸 Excel 完成', message: pattern.name },
+    );
   };
 
   const onImportBackup = async () => {
@@ -587,7 +615,7 @@ export default function App() {
         ),
         patterns: [...restoredPatterns, ...data.patterns],
       }));
-      Alert.alert('数据已导入', '库存已合并到当前账号，图纸已加入图纸管理。');
+      notify('数据已导入', '库存已合并到当前账号，图纸已加入图纸管理。');
     });
   };
 
@@ -624,6 +652,23 @@ export default function App() {
         </View>
         {busy ? <Text style={styles.busy}>{busy}</Text> : null}
       </View>
+      {notice ? (
+        <View
+          style={[
+            styles.noticeBar,
+            notice.kind === 'error' ? styles.noticeBarError : notice.kind === 'info' ? styles.noticeBarInfo : styles.noticeBarSuccess,
+          ]}
+          accessibilityLabel="操作通知"
+        >
+          <View style={styles.noticeContent}>
+            <Text style={styles.noticeTitle}>{notice.title}</Text>
+            {notice.message ? <Text style={styles.noticeMessage}>{notice.message}</Text> : null}
+          </View>
+          <Pressable style={styles.noticeCloseButton} accessibilityLabel="关闭操作通知" onPress={() => setNotice(null)}>
+            <Text style={styles.noticeCloseText}>关闭</Text>
+          </Pressable>
+        </View>
+      ) : null}
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentInner}>
         {tab === 'inventory' ? (
@@ -1049,6 +1094,55 @@ const styles = StyleSheet.create({
   busy: {
     color: '#0F766E',
     fontSize: 13,
+  },
+  noticeBar: {
+    minHeight: 58,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderBottomWidth: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+  },
+  noticeBarSuccess: {
+    borderBottomColor: '#B7DFC8',
+    backgroundColor: '#ECF8F0',
+  },
+  noticeBarError: {
+    borderBottomColor: '#F2B8B5',
+    backgroundColor: '#FFF4F3',
+  },
+  noticeBarInfo: {
+    borderBottomColor: '#B8D5F5',
+    backgroundColor: '#EFF7FF',
+  },
+  noticeContent: {
+    flex: 1,
+    gap: 2,
+  },
+  noticeTitle: {
+    color: '#1C242C',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  noticeMessage: {
+    color: '#52616F',
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  noticeCloseButton: {
+    minHeight: 34,
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#A9B4C0',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 10,
+  },
+  noticeCloseText: {
+    color: '#263238',
+    fontSize: 13,
+    fontWeight: '700',
   },
   content: {
     flex: 1,

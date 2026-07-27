@@ -120,6 +120,8 @@ const seedPageState = async (page: Page, state: typeof seededState | typeof empt
   }, { key: STORAGE_KEY, value: state });
 };
 
+const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
+
 test.beforeAll(() => {
   mkdirSync(UI_ARTIFACT_DIR, { recursive: true });
 });
@@ -220,6 +222,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("数量，负数为删").fill("25");
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("库存已更新");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。");
 
   await page.getByPlaceholder("mard").first().fill("");
   await page.getByPlaceholder("coco").first().fill("F08");
@@ -260,6 +264,7 @@ test("single and batch inventory edits plus account creation work from UI contro
       project: testInfo.project.name,
       checked: [
         "single inventory add through UI",
+        "visible completion notice after inventory edit",
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
@@ -288,6 +293,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
   await page.getByText("数量扣减", { exact: true }).click();
   await expect(page.getByText("识别成功 · 2 色 · 已扣减")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("已扣减");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
@@ -297,6 +303,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存充足图纸 回退").click();
   await expect(page.getByText("识别成功 · 2 色 · 未扣减")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("已回退图纸");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
 
@@ -306,6 +313,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("M C5 / C H07 缺 4")).toBeVisible();
   await page.getByText("数量强制扣减", { exact: true }).click();
   await expect(page.getByText("识别成功 · 1 色 · 已扣减")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("已强制扣减");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 70 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("");
@@ -317,7 +325,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
   await page.getByText("删除", { exact: true }).last().click();
-  await expect(page.getByText("库存不足图纸")).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("图纸已删除");
+  await expect(page.getByLabel("库存不足图纸 删除")).toHaveCount(0);
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-actions.png`),
@@ -335,6 +344,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "shortage explanation through UI",
         "force pattern deduct clamps missing inventory through UI",
         "pattern delete confirmation through UI",
+        "visible completion notices after pattern actions",
       ],
       dialogMessages,
     }, null, 2)}\n`,
