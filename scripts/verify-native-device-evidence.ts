@@ -23,6 +23,9 @@ type ArtifactInfo = {
   path: string;
   present: boolean;
   bytes: number;
+  validPng?: boolean;
+  width?: number;
+  height?: number;
 };
 
 type NativeDeviceEvidenceReport = {
@@ -56,6 +59,8 @@ type NativeDeviceEvidenceReport = {
     result:
       | "no_adb_device_online_for_native_device_evidence"
       | "adb_device_online_but_app_package_not_installed"
+      | "adb_device_online_but_app_not_foreground"
+      | "adb_device_online_but_screenshot_invalid"
       | "native_device_evidence_collected_manual_cases_still_required";
     reason: string;
   };
@@ -70,6 +75,7 @@ const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
 const MAIN_ACTIVITY = `${PACKAGE_NAME}/.MainActivity`;
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const run = (command: string, timeout = 15000): RunResult => {
@@ -139,6 +145,31 @@ const artifact = (relativePath: string) => {
   };
 };
 
+const pngArtifact = (relativePath: string): ArtifactInfo => {
+  const info = artifact(relativePath);
+  if (!info.present || info.bytes < 24) {
+    return { ...info, validPng: false };
+  }
+
+  const bytes = readFileSync(path.join(process.cwd(), relativePath));
+  const validPng =
+    bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE) &&
+    bytes.subarray(12, 16).toString("ascii") === "IHDR";
+  if (!validPng) {
+    return { ...info, validPng: false };
+  }
+
+  return {
+    ...info,
+    validPng: true,
+    width: bytes.readUInt32BE(16),
+    height: bytes.readUInt32BE(20),
+  };
+};
+
+const pngIsSubstantive = (info?: ArtifactInfo) =>
+  Boolean(info?.present && info.bytes > 1024 && info.validPng && (info.width ?? 0) > 0 && (info.height ?? 0) > 0);
+
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
 const adbExists = existsSync(ADB);
@@ -197,6 +228,13 @@ if (selectedSerial) {
   const packageInstalled = /^package:/m.test(packagePath.stdout);
   const mainActivityForeground = currentFocus.stdout.includes(PACKAGE_NAME) || topActivity.stdout.includes(PACKAGE_NAME);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
+  const screenshotArtifact = pngArtifact(screenshotRelativePath);
+  const deviceEvidenceReady = packageInstalled && mainActivityForeground && pngIsSubstantive(screenshotArtifact);
+  const blockedResult = !packageInstalled
+    ? "adb_device_online_but_app_package_not_installed"
+    : !mainActivityForeground
+      ? "adb_device_online_but_app_not_foreground"
+      : "adb_device_online_but_screenshot_invalid";
 
   const richArtifacts = {
     ...commandArtifacts,
@@ -216,7 +254,7 @@ if (selectedSerial) {
   report = {
     generatedAt: new Date().toISOString(),
     passed: true,
-    status: packageInstalled ? "evidence_collected" : "blocked",
+    status: deviceEvidenceReady ? "evidence_collected" : "blocked",
     selectedSerial,
     adb: {
       adbExists,
@@ -238,15 +276,17 @@ if (selectedSerial) {
       wmDensity: wmDensity.stdoutTail,
     },
     evidenceArtifacts: richArtifacts,
-    screenshot: artifact(screenshotRelativePath),
+    screenshot: screenshotArtifact,
     assessment: {
-      deviceEvidenceReady: packageInstalled && artifact(screenshotRelativePath).bytes > 1024,
-      result: packageInstalled
-        ? "native_device_evidence_collected_manual_cases_still_required"
-        : "adb_device_online_but_app_package_not_installed",
-      reason: packageInstalled
-        ? "A native target is online and base device/app artifacts were collected. Manual picker, share-sheet, gesture, responsiveness, and visual results still need to be executed and recorded."
-        : `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed, so app-specific manual evidence cannot start yet.`,
+      deviceEvidenceReady,
+      result: deviceEvidenceReady ? "native_device_evidence_collected_manual_cases_still_required" : blockedResult,
+      reason: deviceEvidenceReady
+        ? "A native target is online, the app package is installed, the app is foregrounded, and a valid screenshot was collected. Manual picker, share-sheet, gesture, responsiveness, and visual results still need to be executed and recorded."
+        : !packageInstalled
+          ? `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed, so app-specific manual evidence cannot start yet.`
+          : !mainActivityForeground
+            ? `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed, but the app is not foregrounded, so app-specific manual evidence cannot start yet.`
+            : `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed and foregrounded, but the collected screenshot is not a valid substantive PNG.`,
     },
     manualCasesStillRequired: true,
     limitation:
@@ -265,15 +305,23 @@ assert(
 if (report.status === "evidence_collected") {
   assert(report.selectedSerial, "collected device evidence must record selected serial");
   assert.equal(report.app.packageInstalled, true, "collected evidence must have app package installed");
+  assert.equal(report.app.mainActivityForeground, true, "collected evidence must have app foregrounded");
+  assert.equal(report.assessment.deviceEvidenceReady, true, "collected evidence must be marked device-ready");
   const collectedScreenshot = report.screenshot;
   assert(collectedScreenshot?.present, "collected device evidence must save a screenshot");
   assert(collectedScreenshot.bytes > 1024, "collected device screenshot must be non-empty");
+  assert.equal(collectedScreenshot.validPng, true, "collected device screenshot must be a valid PNG");
+  assert((collectedScreenshot.width ?? 0) > 0, "collected device screenshot must have a positive width");
+  assert((collectedScreenshot.height ?? 0) > 0, "collected device screenshot must have a positive height");
 } else {
   assert(
     report.assessment.result === "no_adb_device_online_for_native_device_evidence" ||
-      report.assessment.result === "adb_device_online_but_app_package_not_installed",
+      report.assessment.result === "adb_device_online_but_app_package_not_installed" ||
+      report.assessment.result === "adb_device_online_but_app_not_foreground" ||
+      report.assessment.result === "adb_device_online_but_screenshot_invalid",
     "blocked native device evidence result is unexpected",
   );
+  assert.equal(report.assessment.deviceEvidenceReady, false, "blocked native device evidence must not be ready");
 }
 
 const completionAudit = safeReadText("docs/test-cases/completion-audit-report.json");

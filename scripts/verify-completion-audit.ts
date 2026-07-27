@@ -576,6 +576,13 @@ const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-d
     mainActivityForeground: boolean;
   };
   evidenceArtifacts: Record<string, string>;
+  screenshot?: {
+    present: boolean;
+    bytes: number;
+    validPng?: boolean;
+    width?: number;
+    height?: number;
+  };
   assessment: {
     deviceEvidenceReady: boolean;
     result: string;
@@ -1593,15 +1600,38 @@ if (nativeDeviceEvidenceReport.status === "evidence_collected") {
   assert(nativeDeviceEvidenceReport.selectedSerial, "native device evidence must record selected serial");
   assert.equal(nativeDeviceEvidenceReport.app.packageInstalled, true, "native device evidence must record installed app");
   assert.equal(
+    nativeDeviceEvidenceReport.app.mainActivityForeground,
+    true,
+    "native device evidence must record foreground app state before collection can be used",
+  );
+  assert.equal(
+    nativeDeviceEvidenceReport.assessment.deviceEvidenceReady,
+    true,
+    "native device evidence must only be ready when app foreground and screenshot evidence are substantive",
+  );
+  assert(nativeDeviceEvidenceReport.screenshot?.present, "native device evidence must save a screenshot");
+  assert.equal(nativeDeviceEvidenceReport.screenshot.validPng, true, "native device screenshot must be valid PNG");
+  assert((nativeDeviceEvidenceReport.screenshot.width ?? 0) > 0, "native device screenshot width must be positive");
+  assert((nativeDeviceEvidenceReport.screenshot.height ?? 0) > 0, "native device screenshot height must be positive");
+  assert.equal(
     nativeDeviceEvidenceReport.assessment.result,
     "native_device_evidence_collected_manual_cases_still_required",
     "native device collected result changed unexpectedly",
   );
 } else {
-  assert.equal(
-    nativeDeviceEvidenceReport.assessment.result,
-    "no_adb_device_online_for_native_device_evidence",
+  assert(
+    [
+      "no_adb_device_online_for_native_device_evidence",
+      "adb_device_online_but_app_package_not_installed",
+      "adb_device_online_but_app_not_foreground",
+      "adb_device_online_but_screenshot_invalid",
+    ].includes(nativeDeviceEvidenceReport.assessment.result),
     "native device evidence blocker result changed unexpectedly",
+  );
+  assert.equal(
+    nativeDeviceEvidenceReport.assessment.deviceEvidenceReady,
+    false,
+    "blocked native device evidence must not be marked ready",
   );
 }
 assert(
