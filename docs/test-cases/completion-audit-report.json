@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T11:57:40.680Z",
+  "generatedAt": "2026-07-27T12:06:38.718Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -41,6 +41,7 @@
       "evidence": [
         "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
         "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
+        "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
         "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
         "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
         "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases"
@@ -78,6 +79,7 @@
       "evidence": [
         "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
         "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
+        "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
         "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
         "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
         "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -92,6 +94,7 @@
         "App.tsx uses busy labels and disables long-action buttons while busy",
         "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
         "src/lib/patternRecognition.ts yields during long recognition loops",
+        "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
         "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
         "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations"
       ],
@@ -105,12 +108,12 @@
         "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
         "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
         "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
-        "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed",
+        "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
         "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
         "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence"
       ],
       "status": "partial",
-      "gap": "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks."
+      "gap": "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence."
     },
     {
       "requirement": "自行生成并保存测试用例、方式和结果",
@@ -123,6 +126,7 @@
         "docs/test-cases/native-file-helper-report.json stores native-style file URI helper verification",
         "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
         "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
+        "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
         "docs/verification.md lists commands, generated cases, manual plan, and environment notes"
       ],
       "status": "covered"
@@ -156,7 +160,7 @@
     {
       "requirement": "UI 符合现代审美且可读",
       "status": "partial",
-      "gap": "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks."
+      "gap": "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence."
     }
   ],
   "nativeTooling": {
@@ -310,7 +314,7 @@
     ]
   },
   "verifiedArtifacts": {
-    "localAuditSteps": 9,
+    "localAuditSteps": 10,
     "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
     "uiScreenshots": 18,
     "uiReports": 18,
@@ -340,6 +344,11 @@
     "nativeReadinessLimitation": "This readiness report only checks whether this machine can launch or support native validation. It does not execute picker, share-sheet, gesture, or responsiveness cases.",
     "nativeFileHelperChecks": 4,
     "nativeFileHelperLimitation": "This verifies native-style file URI parsing helpers with an injected base64 reader. It does not execute the OS DocumentPicker, FileSystem module, or share sheet on a simulator or real device.",
+    "nativeBundlePlatforms": [
+      "android",
+      "ios"
+    ],
+    "nativeBundleLimitation": "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device.",
     "manualPlanCases": 7,
     "manualPlanRequiredCases": 7,
     "manualPlanLimitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked."

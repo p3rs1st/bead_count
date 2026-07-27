@@ -30,6 +30,7 @@ const requiredFiles = [
   "scripts/verify-native-contracts.ts",
   "scripts/verify-native-readiness.ts",
   "scripts/verify-native-file-helpers.ts",
+  "scripts/verify-native-bundles.ts",
   "scripts/verify-manual-plan.ts",
   "docs/verification.md",
   "docs/test-cases/core-report.json",
@@ -41,6 +42,7 @@ const requiredFiles = [
   "docs/test-cases/native-contract-report.json",
   "docs/test-cases/native-readiness-report.json",
   "docs/test-cases/native-file-helper-report.json",
+  "docs/test-cases/native-bundle-report.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -133,6 +135,23 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
   };
   limitation: string;
 };
+const nativeBundleReport = JSON.parse(readText("docs/test-cases/native-bundle-report.json")) as {
+  passed: boolean;
+  exports: Array<{
+    platform: string;
+    metadata: {
+      bundler: string;
+      bundle: string;
+      assetCount: number;
+    };
+    bundle: {
+      file: string;
+      bytes: number;
+    };
+  }>;
+  checks: string[];
+  limitation: string;
+};
 const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan-report.json")) as {
   manualCompletionAchieved: boolean;
   plan: {
@@ -153,7 +172,7 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
 };
 
 assert.equal(localAuditReport.passed, true, "local audit report must pass");
-assert(localAuditReport.steps.length >= 7, "local audit must include all locally executable prerequisite steps");
+assert(localAuditReport.steps.length >= 10, "local audit must include all locally executable prerequisite steps");
 assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),
   [],
@@ -219,6 +238,26 @@ assert.equal(nativeFileHelperReport.results.backup.patternCount, 1, "native file
 assert(
   /does not execute the OS DocumentPicker, FileSystem module, or share sheet/.test(nativeFileHelperReport.limitation),
   "native file helper limitation must keep device gap explicit",
+);
+assert.equal(nativeBundleReport.passed, true, "native bundle report must pass");
+assert.deepEqual(
+  nativeBundleReport.exports.map((item) => item.platform).sort(),
+  ["android", "ios"],
+  "native bundle report must include Android and iOS",
+);
+assert(nativeBundleReport.checks.length >= 4, "native bundle report must include bundle checks");
+for (const exportedBundle of nativeBundleReport.exports) {
+  assert.equal(exportedBundle.metadata.bundler, "metro", `${exportedBundle.platform} bundle must use Metro`);
+  assert(
+    exportedBundle.metadata.bundle.includes(`/${exportedBundle.platform}/`),
+    `${exportedBundle.platform} bundle metadata path should be platform-specific`,
+  );
+  assert.equal(exportedBundle.bundle.file, exportedBundle.metadata.bundle, `${exportedBundle.platform} bundle path mismatch`);
+  assert(exportedBundle.bundle.bytes > 100 * 1024, `${exportedBundle.platform} bundle is unexpectedly small`);
+}
+assert(
+  /does not install or launch the app/.test(nativeBundleReport.limitation),
+  "native bundle limitation must keep runtime execution gap explicit",
 );
 assert.equal(
   nativeReadinessReport.automatedNativeReady,
@@ -301,6 +340,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
       "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
+      "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -338,6 +378,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
       "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
+      "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -354,6 +395,7 @@ const checklist: ChecklistItem[] = [
       "App.tsx uses busy labels and disables long-action buttons while busy",
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
       "src/lib/patternRecognition.ts yields during long recognition loops",
+      "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -367,14 +409,14 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
       "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
-      "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed",
+      "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered
       ? undefined
-      : "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks.",
+      : "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence.",
   },
   {
     requirement: "自行生成并保存测试用例、方式和结果",
@@ -387,6 +429,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-file-helper-report.json stores native-style file URI helper verification",
       "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
+      "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
     status: "covered",
@@ -415,7 +458,7 @@ assert(
   "verification doc must keep explicit unfinished native/manual plan",
 );
 assert(/native picker device test pending/.test(verificationDoc), "native picker pending status is missing");
-assert(/manual visual review still recommended/.test(verificationDoc), "manual visual review status is missing");
+assert(/native screen review is still pending/.test(verificationDoc), "native screen review status is missing");
 assert(/busy/.test(appSource), "App busy labels are not discoverable in source");
 assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP Web UI test is missing");
 
@@ -464,6 +507,8 @@ const report = {
     nativeReadinessLimitation: nativeReadinessReport.limitation,
     nativeFileHelperChecks: nativeFileHelperReport.checks.length,
     nativeFileHelperLimitation: nativeFileHelperReport.limitation,
+    nativeBundlePlatforms: nativeBundleReport.exports.map((item) => item.platform),
+    nativeBundleLimitation: nativeBundleReport.limitation,
     manualPlanCases: manualPlanReport.plan.caseCount,
     manualPlanRequiredCases: manualPlanReport.plan.requiredCaseCount,
     manualPlanLimitation: manualPlanReport.limitation,

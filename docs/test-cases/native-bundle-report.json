@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-07-27T12:05:37.641Z",
+  "passed": true,
+  "exports": [
+    {
+      "platform": "android",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-D1kY2e",
+      "startedAt": "2026-07-27T12:05:24.618Z",
+      "finishedAt": "2026-07-27T12:05:31.038Z",
+      "exitCode": 0,
+      "signal": null,
+      "outputDir": "/tmp/bead-count-native-android-bundle-D1kY2e",
+      "outputDirRemovedAfterVerification": true,
+      "metadata": {
+        "version": 0,
+        "bundler": "metro",
+        "bundle": "_expo/static/js/android/index-7937a42c5f371c9707726e5e570ada29.hbc",
+        "assetCount": 0
+      },
+      "bundle": {
+        "file": "_expo/static/js/android/index-7937a42c5f371c9707726e5e570ada29.hbc",
+        "bytes": 3150169
+      },
+      "stdoutTail": [
+        "Starting Metro Bundler",
+        "Android Bundled 5350ms index.ts (620 modules)",
+        "› android bundles (1):",
+        "_expo/static/js/android/index-7937a42c5f371c9707726e5e570ada29.hbc (3.2MB)",
+        "› Files (1):",
+        "metadata.json (150B)",
+        "Exported: /tmp/bead-count-native-android-bundle-D1kY2e"
+      ],
+      "stderrTail": []
+    },
+    {
+      "platform": "ios",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-Edq4Y8",
+      "startedAt": "2026-07-27T12:05:31.039Z",
+      "finishedAt": "2026-07-27T12:05:37.640Z",
+      "exitCode": 0,
+      "signal": null,
+      "outputDir": "/tmp/bead-count-native-ios-bundle-Edq4Y8",
+      "outputDirRemovedAfterVerification": true,
+      "metadata": {
+        "version": 0,
+        "bundler": "metro",
+        "bundle": "_expo/static/js/ios/index-74b3dbfb5f41de349421cd2cbb51dfdc.hbc",
+        "assetCount": 0
+      },
+      "bundle": {
+        "file": "_expo/static/js/ios/index-74b3dbfb5f41de349421cd2cbb51dfdc.hbc",
+        "bytes": 3144347
+      },
+      "stdoutTail": [
+        "Starting Metro Bundler",
+        "iOS Bundled 5539ms index.ts (622 modules)",
+        "› ios bundles (1):",
+        "_expo/static/js/ios/index-74b3dbfb5f41de349421cd2cbb51dfdc.hbc (3.1MB)",
+        "› Files (1):",
+        "metadata.json (142B)",
+        "Exported: /tmp/bead-count-native-ios-bundle-Edq4Y8"
+      ],
+      "stderrTail": []
+    }
+  ],
+  "checks": [
+    "Expo can bundle the app entry for Android with Metro",
+    "Expo can bundle the app entry for iOS with Metro",
+    "Android and iOS export metadata point to non-empty platform bundles",
+    "Native-only Expo module imports resolve during platform bundle generation"
+  ],
+  "limitation": "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device."
+}

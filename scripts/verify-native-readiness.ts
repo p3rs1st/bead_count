@@ -193,7 +193,15 @@ const requiredNativeDependencies = [
   "expo-image-picker",
   "expo-sharing",
 ];
-const requiredScripts = ["android", "ios", "test:native-contracts", "test:native-readiness", "test:manual-plan"];
+const requiredScripts = [
+  "android",
+  "ios",
+  "test:native-contracts",
+  "test:native-readiness",
+  "test:native-file-helpers",
+  "test:native-bundles",
+  "test:manual-plan",
+];
 const requiredManualCategories = [
   "native-pattern-import",
   "native-backup",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T11:57:26.865Z",
+  "generatedAt": "2026-07-27T12:05:38.227Z",
   "automatedNativeReady": false,
   "manualExpoStartReady": true,
   "readiness": {
@@ -143,6 +143,16 @@
       "name": "test:native-readiness",
       "present": true,
       "command": "tsx scripts/verify-native-readiness.ts"
+    },
+    {
+      "name": "test:native-file-helpers",
+      "present": true,
+      "command": "tsx scripts/verify-native-file-helpers.ts"
+    },
+    {
+      "name": "test:native-bundles",
+      "present": true,
+      "command": "tsx scripts/verify-native-bundles.ts"
     },
     {
       "name": "test:manual-plan",

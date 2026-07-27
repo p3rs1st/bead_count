@@ -1,0 +1,94 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type Platform = "android" | "ios";
+
+type ExpoMetadata = {
+  version: number;
+  bundler: string;
+  fileMetadata: Record<string, { bundle?: string; assets?: string[] }>;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-bundle-report.json");
+const platforms: Platform[] = ["android", "ios"];
+
+const tail = (text: string) => text.trim().split(/\r?\n/).filter(Boolean).slice(-12);
+
+const runExport = (platform: Platform) => {
+  const outputDir = mkdtempSync(path.join(os.tmpdir(), `bead-count-native-${platform}-bundle-`));
+  const startedAt = new Date().toISOString();
+  const result = spawnSync("npx", ["expo", "export", "--platform", platform, "--output-dir", outputDir], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 120000,
+    env: {
+      ...process.env,
+      EXPO_NO_TELEMETRY: "1",
+    },
+  });
+  const finishedAt = new Date().toISOString();
+
+  assert.equal(result.status, 0, `${platform} Expo export failed: ${result.stderr || result.stdout}`);
+
+  const metadataPath = path.join(outputDir, "metadata.json");
+  assert(existsSync(metadataPath), `${platform} Expo export did not write metadata.json`);
+  const metadata = JSON.parse(readFileSync(metadataPath, "utf8")) as ExpoMetadata;
+  assert.equal(metadata.bundler, "metro", `${platform} export should use Metro`);
+  const platformMetadata = metadata.fileMetadata[platform];
+  assert(platformMetadata?.bundle, `${platform} export metadata is missing bundle path`);
+
+  const bundlePath = path.join(outputDir, platformMetadata.bundle);
+  assert(existsSync(bundlePath), `${platform} export bundle is missing`);
+  const bundleBytes = statSync(bundlePath).size;
+  assert(bundleBytes > 100 * 1024, `${platform} export bundle is unexpectedly small`);
+
+  const report = {
+    platform,
+    command: `npx expo export --platform ${platform} --output-dir ${outputDir}`,
+    startedAt,
+    finishedAt,
+    exitCode: result.status,
+    signal: result.signal,
+    outputDir,
+    outputDirRemovedAfterVerification: true,
+    metadata: {
+      version: metadata.version,
+      bundler: metadata.bundler,
+      bundle: platformMetadata.bundle,
+      assetCount: platformMetadata.assets?.length ?? 0,
+    },
+    bundle: {
+      file: platformMetadata.bundle,
+      bytes: bundleBytes,
+    },
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+
+  rmSync(outputDir, { recursive: true, force: true });
+  return report;
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+
+const exports = platforms.map(runExport);
+const report = {
+  generatedAt: new Date().toISOString(),
+  passed: true,
+  exports,
+  checks: [
+    "Expo can bundle the app entry for Android with Metro",
+    "Expo can bundle the app entry for iOS with Metro",
+    "Android and iOS export metadata point to non-empty platform bundles",
+    "Native-only Expo module imports resolve during platform bundle generation",
+  ],
+  limitation:
+    "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device.",
+};
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native bundle verification passed: ${exports.length} platform bundles generated.`);

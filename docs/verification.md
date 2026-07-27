@@ -18,8 +18,8 @@ Updated: 2026-07-27
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
 | Rename and delete accounts | `tests/web-ui.spec.ts` renames an account inline, deletes a non-active account, deletes the active account with automatic fallback to another account, and verifies the last remaining account cannot be deleted. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel/full backup and imports a backup ZIP into another Web account. | Covered by core + web UI test |
-| No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; long-action buttons are disabled while busy; completion/errors and account actions are mirrored into an in-app notification bar; recognition loops yield with `setTimeout(0)`. | Covered by code + web UI notice tests; native runtime performance still recommended |
-| Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors. | Covered by web UI smoke test; manual visual review still recommended |
+| No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; long-action buttons are disabled while busy; completion/errors and account actions are mirrored into an in-app notification bar; recognition loops yield with `setTimeout(0)`. | Covered by code + web UI notice tests; native runtime performance still pending |
+| Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors, layout issues, screenshot substance, and Web visual review status. | Web visual review covered; native screen review still pending |
 
 ## Automated Core Test
 
@@ -35,6 +35,7 @@ npm run test:visual-review
 npm run test:web-visual-review
 npm run test:native-contracts
 npm run test:native-file-helpers
+npm run test:native-bundles
 npm run test:native-readiness
 npm run test:manual-plan
 npm run test:completion-audit
@@ -97,6 +98,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/web-visual-review-report.json`
 - `docs/test-cases/native-contract-report.json`
 - `docs/test-cases/native-file-helper-report.json`
+- `docs/test-cases/native-bundle-report.json`
 - `docs/test-cases/native-readiness-report.json`
 - `docs/test-cases/manual-native-plan.json`
 - `docs/test-cases/manual-native-results.template.json`
@@ -242,7 +244,13 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/native-file-helper-report.json`.
    - This does not execute the OS `DocumentPicker`, Expo FileSystem module, or native share sheet.
 
-18. Native readiness verification:
+18. Native bundle verification:
+   - Runs Expo native-platform exports for Android and iOS into temporary directories.
+   - Verifies Metro writes metadata and non-empty platform bundle files for both platforms.
+   - Saves `docs/test-cases/native-bundle-report.json`.
+   - This does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness.
+
+19. Native readiness verification:
    - Checks required Expo native dependencies and native/manual verification scripts.
    - Checks required generated/downloaded fixtures for native/manual verification.
    - Probes local command availability for `npx expo`, `adb`, `emulator`, and `xcrun`.
@@ -251,7 +259,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/native-readiness-report.json`.
    - This does not execute picker, share-sheet, gesture, or responsiveness cases.
 
-19. Manual/native verification plan:
+20. Manual/native verification plan:
    - Defines the required native simulator or real-device cases that Web automation cannot prove.
    - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixture.
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
@@ -261,15 +269,15 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
-20. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native readiness, and manual plan verifiers.
+21. Local audit:
+   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native readiness, and manual plan verifiers.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
    - Explicitly excludes native simulator or real-device execution because this machine lacks native execution tooling.
    - Saves `docs/test-cases/local-audit-report.json`.
    - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
 
-21. Completion audit:
+22. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.

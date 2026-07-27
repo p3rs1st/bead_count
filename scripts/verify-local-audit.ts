@@ -64,6 +64,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-file-helper-report.json"],
   },
   {
+    id: "native-bundles",
+    command: "npm run test:native-bundles",
+    purpose: "Verify Android and iOS Expo native-platform bundle generation.",
+    requiredArtifacts: ["docs/test-cases/native-bundle-report.json"],
+  },
+  {
     id: "native-readiness",
     command: "npm run test:native-readiness",
     purpose: "Record whether this machine can launch native simulator or real-device validation.",

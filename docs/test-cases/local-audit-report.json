@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T11:57:27.157Z",
+  "generatedAt": "2026-07-27T12:05:38.522Z",
   "passed": true,
   "steps": [
     {
       "id": "typecheck",
       "command": "npm run typecheck",
       "purpose": "Verify TypeScript app, script, and test sources compile.",
-      "startedAt": "2026-07-27T11:57:21.215Z",
-      "finishedAt": "2026-07-27T11:57:23.128Z",
+      "startedAt": "2026-07-27T12:05:19.244Z",
+      "finishedAt": "2026-07-27T12:05:21.150Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -23,8 +23,8 @@
       "id": "core",
       "command": "npm run test:core",
       "purpose": "Regenerate and verify inventory, workbook, backup, and recognition core fixtures.",
-      "startedAt": "2026-07-27T11:57:23.129Z",
-      "finishedAt": "2026-07-27T11:57:24.058Z",
+      "startedAt": "2026-07-27T12:05:21.150Z",
+      "finishedAt": "2026-07-27T12:05:22.076Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -46,8 +46,8 @@
       "id": "ui-artifacts",
       "command": "npm run test:ui-artifacts",
       "purpose": "Verify saved Web UI screenshots, reports, and generated Web import fixtures.",
-      "startedAt": "2026-07-27T11:57:24.058Z",
-      "finishedAt": "2026-07-27T11:57:24.337Z",
+      "startedAt": "2026-07-27T12:05:22.077Z",
+      "finishedAt": "2026-07-27T12:05:22.354Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -67,8 +67,8 @@
       "id": "visual-review",
       "command": "npm run test:visual-review",
       "purpose": "Verify saved screenshots are nonblank and visually substantive.",
-      "startedAt": "2026-07-27T11:57:24.337Z",
-      "finishedAt": "2026-07-27T11:57:25.303Z",
+      "startedAt": "2026-07-27T12:05:22.355Z",
+      "finishedAt": "2026-07-27T12:05:23.325Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -88,8 +88,8 @@
       "id": "web-visual-review",
       "command": "npm run test:web-visual-review",
       "purpose": "Verify the saved Web screenshot matrix has an explicit visual review result.",
-      "startedAt": "2026-07-27T11:57:25.303Z",
-      "finishedAt": "2026-07-27T11:57:25.581Z",
+      "startedAt": "2026-07-27T12:05:23.325Z",
+      "finishedAt": "2026-07-27T12:05:23.605Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -110,8 +110,8 @@
       "id": "native-contracts",
       "command": "npm run test:native-contracts",
       "purpose": "Verify native picker, share-sheet, zoom, and Web/native branch contracts statically.",
-      "startedAt": "2026-07-27T11:57:25.581Z",
-      "finishedAt": "2026-07-27T11:57:25.857Z",
+      "startedAt": "2026-07-27T12:05:23.605Z",
+      "finishedAt": "2026-07-27T12:05:23.880Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -131,8 +131,8 @@
       "id": "native-file-helpers",
       "command": "npm run test:native-file-helpers",
       "purpose": "Verify native-style file URI parsing helpers with local Excel and backup fixtures.",
-      "startedAt": "2026-07-27T11:57:25.857Z",
-      "finishedAt": "2026-07-27T11:57:26.307Z",
+      "startedAt": "2026-07-27T12:05:23.880Z",
+      "finishedAt": "2026-07-27T12:05:24.339Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -149,11 +149,32 @@
       "passed": true
     },
     {
+      "id": "native-bundles",
+      "command": "npm run test:native-bundles",
+      "purpose": "Verify Android and iOS Expo native-platform bundle generation.",
+      "startedAt": "2026-07-27T12:05:24.339Z",
+      "finishedAt": "2026-07-27T12:05:37.658Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-bundles",
+        "> tsx scripts/verify-native-bundles.ts",
+        "",
+        "Native bundle verification passed: 2 platform bundles generated."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/native-bundle-report.json"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
       "id": "native-readiness",
       "command": "npm run test:native-readiness",
       "purpose": "Record whether this machine can launch native simulator or real-device validation.",
-      "startedAt": "2026-07-27T11:57:26.307Z",
-      "finishedAt": "2026-07-27T11:57:26.878Z",
+      "startedAt": "2026-07-27T12:05:37.658Z",
+      "finishedAt": "2026-07-27T12:05:38.242Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -173,8 +194,8 @@
       "id": "manual-plan",
       "command": "npm run test:manual-plan",
       "purpose": "Validate manual/native plan and current blocked or passed result evidence.",
-      "startedAt": "2026-07-27T11:57:26.878Z",
-      "finishedAt": "2026-07-27T11:57:27.156Z",
+      "startedAt": "2026-07-27T12:05:38.242Z",
+      "finishedAt": "2026-07-27T12:05:38.521Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
