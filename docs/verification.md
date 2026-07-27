@@ -320,7 +320,7 @@ Android SDK tools, an API 35 x86_64 system image, the original `bead_count_api35
 
 Android API 30 platform and Google APIs x86_64 image are also installed, with reduced `bead_count_api30_light` AVD. The recorded launch attempt in `docs/test-cases/native-launch-attempt-report.json` reached `sys.boot_completed=1` and Expo Go fetch, then the emulator crashed with a segmentation fault before the app installed or opened. Native picker, share-sheet, gesture, responsiveness, and native screen review therefore remain blocked on a stable simulator or real device.
 
-The direct native build path was also tested in a disposable prebuild copy. `docs/test-cases/native-direct-build-attempt-report.json` records that Android prebuild succeeded, but `assembleDebug` did not produce an APK because the Gradle wrapper download for `gradle-9.3.1-bin.zip` timed out before build setup. This means the direct APK install path is not available from the current workstation evidence.
+The direct native build path was also tested in a disposable prebuild copy. `docs/test-cases/native-direct-build-attempt-report.json` records that Android prebuild succeeded, but `assembleDebug` did not produce an APK because the Gradle wrapper distribution download for `gradle-9.3.1-bin.zip` did not complete during the bounded retry window. The wrapper URL redirects to the GitHub Gradle distribution release and the local wrapper cache contains only a partial zip, so the direct APK install path is not available from the current workstation evidence.
 
 1. Patterns tab:
    - Import a clean grid pattern image on a native device or simulator.

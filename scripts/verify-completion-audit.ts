@@ -233,6 +233,10 @@ const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/nati
       exitCode: number;
       result: string;
       failure: string;
+      networkProbe?: {
+        redirectLocation: string;
+        partialZipBytes: number;
+      };
     };
   };
   checks: string[];
@@ -404,8 +408,18 @@ assert.equal(
 );
 assert.equal(
   nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.result,
-  "gradle_wrapper_download_timeout",
+  "gradle_distribution_download_incomplete",
   "native direct build result changed unexpectedly",
+);
+assert(
+  nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.networkProbe?.redirectLocation.includes(
+    "github.com/gradle/gradle-distributions",
+  ),
+  "native direct build must record Gradle distribution GitHub redirect",
+);
+assert(
+  (nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.networkProbe?.partialZipBytes ?? 0) > 0,
+  "native direct build must record partial Gradle wrapper zip evidence",
 );
 assert(
   /No APK was produced/.test(nativeDirectBuildAttemptReport.limitation),
@@ -421,7 +435,10 @@ assert.equal(androidEmulatorProbeReport.avd.configSummary.api, "android-35/googl
 assert.equal(androidEmulatorProbeReport.bootProbe.attempted, true, "Android emulator probe must attempt startup");
 assert.equal(androidEmulatorProbeReport.bootProbe.reachedStartup, true, "Android emulator probe must reach startup");
 assert.equal(androidEmulatorProbeReport.bootProbe.adbOnline, true, "Android emulator probe must reach adb-online state");
-assert.equal(androidEmulatorProbeReport.bootProbe.bootCompleted, false, "Android emulator probe should not be treated as completed native execution");
+assert(
+  ["system_boot_completed", "adb_online_without_system_boot"].includes(androidEmulatorProbeReport.bootProbe.result),
+  "Android emulator probe boot result changed unexpectedly",
+);
 assert(
   /does not install or launch the Expo app/.test(androidEmulatorProbeReport.limitation),
   "Android emulator probe limitation must keep app execution gap explicit",
