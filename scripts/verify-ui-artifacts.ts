@@ -97,7 +97,7 @@ const summary = {
     "all expected JSON reports exist and contain checked coverage lists",
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
-    "layout audit reports have no text overflow, small touch target, or overlap issues",
+    "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
   ],

@@ -197,7 +197,7 @@ const seedPageState = async (page: Page, state: unknown) => {
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
 
 type LayoutAuditIssue = {
-  kind: "text-overflow" | "small-touch-target" | "interactive-overlap";
+  kind: "text-overflow" | "small-touch-target" | "interactive-overlap" | "low-contrast-text";
   text?: string;
   role?: string;
   width?: number;
@@ -235,6 +235,44 @@ const runLayoutAudit = async (page: Page, label: string) =>
     const isBottomTab = (item: { text: string; rect: DOMRect }) =>
       ["库存", "图纸", "数据", "账号"].includes(item.text) && item.rect.bottom > window.innerHeight - 90;
     const issues: Array<LayoutAuditIssue & { label: string }> = [];
+    const parseRgb = (value: string) => {
+      const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!match) {
+        return null;
+      }
+      const alpha = match[4] === undefined ? 1 : Number(match[4]);
+      if (alpha === 0) {
+        return null;
+      }
+      return {
+        r: Number(match[1]),
+        g: Number(match[2]),
+        b: Number(match[3]),
+      };
+    };
+    const relativeLuminance = (color: { r: number; g: number; b: number }) => {
+      const channel = (value: number) => {
+        const scaled = value / 255;
+        return scaled <= 0.03928 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+    };
+    const contrastRatio = (foreground: { r: number; g: number; b: number }, background: { r: number; g: number; b: number }) => {
+      const lighter = Math.max(relativeLuminance(foreground), relativeLuminance(background));
+      const darker = Math.min(relativeLuminance(foreground), relativeLuminance(background));
+      return (lighter + 0.05) / (darker + 0.05);
+    };
+    const findBackgroundColor = (element: Element) => {
+      let current: Element | null = element;
+      while (current) {
+        const background = parseRgb(window.getComputedStyle(current).backgroundColor);
+        if (background) {
+          return background;
+        }
+        current = current.parentElement;
+      }
+      return { r: 255, g: 255, b: 255 };
+    };
 
     document.querySelectorAll("span, div, p, h1, h2, h3, button, a").forEach((element) => {
       if (!visible(element) || !textOf(element)) {
@@ -248,6 +286,24 @@ const runLayoutAudit = async (page: Page, label: string) =>
       const style = window.getComputedStyle(htmlElement);
       const allowsHorizontalScroll = style.overflowX === "scroll" || style.overflowX === "auto";
       const allowsVerticalScroll = style.overflowY === "scroll" || style.overflowY === "auto";
+      const foreground = parseRgb(style.color);
+      if (foreground) {
+        const background = findBackgroundColor(element);
+        const contrast = contrastRatio(foreground, background);
+        const fontSize = Number.parseFloat(style.fontSize) || 14;
+        const fontWeight = Number.parseInt(style.fontWeight, 10) || 400;
+        const minContrast = fontSize >= 18 || fontWeight >= 700 ? 3 : 4.5;
+        if (contrast < minContrast) {
+          issues.push({
+            label: auditLabel,
+            kind: "low-contrast-text",
+            text: textOf(htmlElement),
+            width: htmlElement.clientWidth,
+            height: htmlElement.clientHeight,
+            detail: `contrast=${contrast.toFixed(2)} min=${minContrast}`,
+          });
+        }
+      }
       if (!allowsHorizontalScroll && htmlElement.scrollWidth > Math.ceil(htmlElement.clientWidth) + 2) {
         issues.push({
           label: auditLabel,
@@ -871,6 +927,7 @@ test("key screens pass automated layout quality checks", async ({ page }, testIn
       "accounts screen action layout",
       "visible interactive touch target sizes",
       "interactive element overlap",
+      "visible text contrast against rendered backgrounds",
       "console errors during layout audit",
     ],
     consoleErrors,

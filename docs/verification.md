@@ -188,6 +188,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Runs against desktop and mobile projects.
    - Traverses inventory, patterns, pattern action dialog, pattern detail modal, data, and accounts states.
    - Verifies visible text nodes do not overflow their rendered boxes.
+   - Verifies visible text contrast against rendered backgrounds.
    - Verifies visible interactive controls meet minimum touch-target size expectations.
    - Verifies sibling interactive controls do not substantially overlap.
    - Saves layout audit reports with empty `issues` arrays under `docs/test-cases/ui/`.
@@ -215,7 +216,7 @@ These items still need a device, simulator, or direct manual run before final co
 
 3. UI review:
    - Review saved screenshots for visual polish beyond automated assertions.
-   - Automated layout audit verifies no detected text overflow, undersized visible controls, or substantial interactive overlap on key Web screens.
+   - Automated layout audit verifies no detected text overflow, low text contrast, undersized visible controls, or substantial interactive overlap on key Web screens.
    - Native contract verification confirms native picker/share/zoom code paths remain present, but does not replace device execution.
    - Verify native pinch-zoom and drag gesture feel on a real device; Web automation verifies the full-screen viewer opens and closes.
    - Verify native/mobile file picker and share sheets complete cleanly; Web automation verifies downloads and app-level completion notifications for export actions.

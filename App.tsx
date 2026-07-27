@@ -82,7 +82,7 @@ const readableTextColor = (hex?: string) => {
     return '#1C242C';
   }
   const luminance = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000;
-  return luminance > 145 ? '#1C242C' : '#FFFFFF';
+  return luminance > 120 ? '#1C242C' : '#FFFFFF';
 };
 
 const uniqueSorted = (values: string[]) =>
@@ -1751,7 +1751,7 @@ const styles = StyleSheet.create({
   },
   itemMeta: {
     marginTop: 3,
-    color: '#687684',
+    color: '#52616F',
     fontSize: 12,
   },
   count: {
@@ -1810,7 +1810,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F6F8',
   },
   disabledButtonText: {
-    color: '#9AA5B1',
+    color: '#5F6F80',
   },
   patternErrorText: {
     marginTop: 6,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T11:12:11.058Z",
+  "generatedAt": "2026-07-27T11:15:58.406Z",
   "screenshots": [
     {
       "file": "docs/test-cases/ui/desktop-inventory.png",
@@ -29,7 +29,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 27937,
+      "bytes": 27506,
       "width": 1280,
       "height": 900
     },
@@ -37,7 +37,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31296,
+      "bytes": 31547,
       "width": 1280,
       "height": 900
     },
@@ -45,7 +45,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 17941,
+      "bytes": 17957,
       "width": 1280,
       "height": 900
     },
@@ -69,7 +69,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 11613,
+      "bytes": 11627,
       "width": 1280,
       "height": 900
     },
@@ -109,7 +109,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 69447,
+      "bytes": 77551,
       "width": 1081,
       "height": 1999
     },
@@ -117,7 +117,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 49890,
+      "bytes": 49898,
       "width": 1081,
       "height": 1999
     },
@@ -141,7 +141,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 27390,
+      "bytes": 27424,
       "width": 1081,
       "height": 1999
     }
@@ -223,7 +223,7 @@
       "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
       "project": "desktop",
       "kind": "layout-audit-report",
-      "checkedCount": 9,
+      "checkedCount": 10,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": true
@@ -304,7 +304,7 @@
       "file": "docs/test-cases/ui/mobile-layout-audit-report.json",
       "project": "mobile",
       "kind": "layout-audit-report",
-      "checkedCount": 9,
+      "checkedCount": 10,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": true
@@ -326,7 +326,7 @@
     "all expected JSON reports exist and contain checked coverage lists",
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
-    "layout audit reports have no text overflow, small touch target, or overlap issues",
+    "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty"
   ]
