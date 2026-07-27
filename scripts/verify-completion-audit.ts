@@ -1916,6 +1916,41 @@ assert(
     manualPlanReport.plan.categories.includes("manual-visual-review"),
   "manual/native plan must cover native import and visual review categories",
 );
+const requiredManualNativeCaseIds = [
+  "native-pattern-generated-grid",
+  "native-pattern-downloaded-webp",
+  "native-backup-import",
+  "native-export-share-sheets",
+  "native-runtime-responsiveness",
+  "native-zoom-gesture",
+  "human-visual-review",
+];
+const manualEvidenceCaseIds = new Set(Object.keys(manualPlanReport.results.evidenceCounts));
+assert.equal(
+  manualEvidenceCaseIds.size,
+  requiredManualNativeCaseIds.length,
+  "manual/native evidence counts must keep every required case id",
+);
+for (const caseId of requiredManualNativeCaseIds) {
+  assert(manualEvidenceCaseIds.has(caseId), `manual/native evidence counts are missing required case: ${caseId}`);
+}
+const manualRunbookCaseIds = new Set(nativeManualRunbookReport.caseCoverage.map((manualCase) => manualCase.id));
+const manualDraftCoverageCaseIds = new Set(nativeManualRunbookReport.draft.evidenceCoverage.map((draftCase) => draftCase.id));
+for (const caseId of requiredManualNativeCaseIds) {
+  assert(manualRunbookCaseIds.has(caseId), `native manual runbook coverage is missing required case: ${caseId}`);
+  assert(manualDraftCoverageCaseIds.has(caseId), `native manual draft coverage is missing required case: ${caseId}`);
+}
+if (!manualPlanReport.manualCompletionAchieved) {
+  const manualBlockerCaseIds = new Set(manualPlanReport.blockers.map((blocker) => blocker.caseId));
+  assert.equal(
+    manualBlockerCaseIds.size,
+    requiredManualNativeCaseIds.length,
+    "unfinished manual/native results must keep every required case blocked or otherwise unfinished",
+  );
+  for (const caseId of requiredManualNativeCaseIds) {
+    assert(manualBlockerCaseIds.has(caseId), `unfinished manual/native results are missing blocker case: ${caseId}`);
+  }
+}
 assert.equal(
   Object.keys(manualPlanReport.results.evidenceCounts).length,
   manualPlanReport.plan.requiredCaseCount,
