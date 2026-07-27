@@ -452,7 +452,7 @@ const negativeCases: NegativeCase[] = [
         makeCaseNotesEvidence(
           target.caseId,
           [
-            "Fill these fields after executing the native/manual workflow. Do not use this TODO template as passed evidence.",
+            "This is a template for real-device execution notes. Do not list this template as passed evidence.",
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15.",
           ].join("\n"),
         ),

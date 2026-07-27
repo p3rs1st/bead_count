@@ -93,7 +93,9 @@ type PngImage = {
 
 const hasTodoPlaceholder = (value: string) => /\bTODO\b|待填写|after real-device execution/i.test(value);
 const hasNotesTemplatePlaceholder = (value: string) =>
-  hasTodoPlaceholder(value) || /Do not use this TODO template as passed evidence/i.test(value);
+  hasTodoPlaceholder(value) ||
+  /Do not use this TODO template as passed evidence/i.test(value) ||
+  /Do not list this template as passed evidence/i.test(value);
 const assertNoTodoPlaceholder = (label: string, value: string) => {
   assert(!hasTodoPlaceholder(value), `${label} still contains a TODO placeholder`);
 };
