@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-07-27T10:59:42.857Z",
+  "checkedCount": 11,
+  "checks": [
+    {
+      "name": "native Excel import uses DocumentPicker",
+      "file": "App.tsx",
+      "assertion": "DocumentPicker.getDocumentAsync is used in the non-Web Excel import branch",
+      "pass": true
+    },
+    {
+      "name": "web Excel import bypasses Expo FileSystem",
+      "file": "App.tsx",
+      "assertion": "Web Excel import reads browser base64 and calls parseExcelDeltasBase64",
+      "pass": true
+    },
+    {
+      "name": "native pattern import uses ImagePicker",
+      "file": "App.tsx",
+      "assertion": "Pattern import keeps the ImagePicker branch for native devices",
+      "pass": true
+    },
+    {
+      "name": "web pattern import bypasses Expo image picker",
+      "file": "App.tsx",
+      "assertion": "Web pattern import reads browser images and recognizes JPEG base64",
+      "pass": true
+    },
+    {
+      "name": "native backup import uses DocumentPicker",
+      "file": "App.tsx",
+      "assertion": "Backup import keeps a DocumentPicker branch for native ZIP restore",
+      "pass": true
+    },
+    {
+      "name": "web backup import bypasses Expo FileSystem",
+      "file": "App.tsx",
+      "assertion": "Web backup import reads browser ZIP base64 and calls parseBackupZipBase64",
+      "pass": true
+    },
+    {
+      "name": "native exports use share sheet",
+      "file": "src/lib/files.ts",
+      "assertion": "Native export fallback writes files and calls expo-sharing",
+      "pass": true
+    },
+    {
+      "name": "web exports use browser downloads",
+      "file": "src/lib/files.ts",
+      "assertion": "Web export path creates a Blob URL and clicks a download anchor",
+      "pass": true
+    },
+    {
+      "name": "zoom viewer keeps native pinch support",
+      "file": "App.tsx",
+      "assertion": "ZoomableImage is backed by ScrollView with maximumZoomScale and bouncesZoom",
+      "pass": true
+    },
+    {
+      "name": "recognition yields during heavy loops",
+      "file": "src/lib/patternRecognition.ts",
+      "assertion": "Recognition code contains cooperative yieldToUI helper",
+      "pass": true
+    },
+    {
+      "name": "manual native verification remains documented",
+      "file": "docs/verification.md",
+      "assertion": "Verification docs still distinguish native device validation from Web automation",
+      "pass": true
+    }
+  ],
+  "limitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation."
+}

@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-contract-report.json");
+
+const readSource = (filePath: string) => readFileSync(path.join(process.cwd(), filePath), "utf8");
+
+const appSource = readSource("App.tsx");
+const filesSource = readSource("src/lib/files.ts");
+const verificationSource = readSource("docs/verification.md");
+
+const checks = [
+  {
+    name: "native Excel import uses DocumentPicker",
+    file: "App.tsx",
+    assertion: "DocumentPicker.getDocumentAsync is used in the non-Web Excel import branch",
+    pass: /const onImportExcel[\s\S]*?isWeb[\s\S]*?DocumentPicker\.getDocumentAsync[\s\S]*?parseExcelDeltas\(file\.assets\[0\]\.uri\)/.test(appSource),
+  },
+  {
+    name: "web Excel import bypasses Expo FileSystem",
+    file: "App.tsx",
+    assertion: "Web Excel import reads browser base64 and calls parseExcelDeltasBase64",
+    pass: /pickBrowserFileAsBase64\('\.xlsx,[\s\S]*?parseExcelDeltasBase64\(browserFile\.base64\)/.test(appSource),
+  },
+  {
+    name: "native pattern import uses ImagePicker",
+    file: "App.tsx",
+    assertion: "Pattern import keeps the ImagePicker branch for native devices",
+    pass: /ImagePicker\.launchImageLibraryAsync\([\s\S]*?mediaTypes: ImagePicker\.MediaTypeOptions\.Images[\s\S]*?copyPatternImage\(asset\.uri, ext\)/.test(appSource),
+  },
+  {
+    name: "web pattern import bypasses Expo image picker",
+    file: "App.tsx",
+    assertion: "Web pattern import reads browser images and recognizes JPEG base64",
+    pass: /pickBrowserFileAsBase64\('image\/\*'\)[\s\S]*?browserImageToJpeg\(browserFile\.dataUri\)[\s\S]*?recognizePatternImageBase64\(recognitionBase64\)/.test(appSource),
+  },
+  {
+    name: "native backup import uses DocumentPicker",
+    file: "App.tsx",
+    assertion: "Backup import keeps a DocumentPicker branch for native ZIP restore",
+    pass: /const onImportBackup[\s\S]*?DocumentPicker\.getDocumentAsync\([\s\S]*?application\/zip[\s\S]*?parseBackupZip\(file\.assets\[0\]\.uri\)/.test(appSource),
+  },
+  {
+    name: "web backup import bypasses Expo FileSystem",
+    file: "App.tsx",
+    assertion: "Web backup import reads browser ZIP base64 and calls parseBackupZipBase64",
+    pass: /pickBrowserFileAsBase64\('\.zip,[\s\S]*?parseBackupZipBase64\(backupFile\.base64\)/.test(appSource),
+  },
+  {
+    name: "native exports use share sheet",
+    file: "src/lib/files.ts",
+    assertion: "Native export fallback writes files and calls expo-sharing",
+    pass: /export const shareFile = async \(uri: string\)[\s\S]*?import\("expo-sharing"\)[\s\S]*?Sharing\.shareAsync\(uri\)/.test(filesSource),
+  },
+  {
+    name: "web exports use browser downloads",
+    file: "src/lib/files.ts",
+    assertion: "Web export path creates a Blob URL and clicks a download anchor",
+    pass: /downloadBase64InBrowser[\s\S]*?new Blob\(\[bytes\][\s\S]*?document\.createElement\("a"\)[\s\S]*?anchor\.click\(\)/.test(filesSource),
+  },
+  {
+    name: "zoom viewer keeps native pinch support",
+    file: "App.tsx",
+    assertion: "ZoomableImage is backed by ScrollView with maximumZoomScale and bouncesZoom",
+    pass: /function ZoomableImage[\s\S]*?<ScrollView[\s\S]*?maximumZoomScale=\{5\}[\s\S]*?minimumZoomScale=\{1\}[\s\S]*?bouncesZoom/.test(appSource),
+  },
+  {
+    name: "recognition yields during heavy loops",
+    file: "src/lib/patternRecognition.ts",
+    assertion: "Recognition code contains cooperative yieldToUI helper",
+    pass: /const yieldToUI = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(readSource("src/lib/patternRecognition.ts")),
+  },
+  {
+    name: "manual native verification remains documented",
+    file: "docs/verification.md",
+    assertion: "Verification docs still distinguish native device validation from Web automation",
+    pass: /These items still need a device, simulator, or direct manual run before final completion/.test(verificationSource) &&
+      /native pinch-zoom and drag gesture feel/.test(verificationSource) &&
+      /native\/mobile file picker and share sheets/.test(verificationSource),
+  },
+];
+
+const failed = checks.filter((check) => !check.pass);
+assert.deepEqual(failed, [], `Native contract checks failed: ${failed.map((check) => check.name).join(", ")}`);
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+const report = {
+  generatedAt: new Date().toISOString(),
+  checkedCount: checks.length,
+  checks,
+  limitation: "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
+};
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native contract verification passed: ${checks.length} checks.`);
