@@ -26,6 +26,7 @@ const requiredFiles = [
   "scripts/verify-core.ts",
   "scripts/verify-local-audit.ts",
   "scripts/verify-ui-artifacts.ts",
+  "scripts/verify-web-visual-review.ts",
   "scripts/verify-native-contracts.ts",
   "scripts/verify-native-readiness.ts",
   "scripts/verify-manual-plan.ts",
@@ -34,6 +35,8 @@ const requiredFiles = [
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
+  "docs/test-cases/web-visual-review.json",
+  "docs/test-cases/web-visual-review-report.json",
   "docs/test-cases/native-contract-report.json",
   "docs/test-cases/native-readiness-report.json",
   "docs/test-cases/manual-native-plan.json",
@@ -66,6 +69,22 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
 const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-report.json")) as {
   screenshots: unknown[];
   assertions: string[];
+  limitation: string;
+};
+const webVisualReviewReport = JSON.parse(readText("docs/test-cases/web-visual-review-report.json")) as {
+  passed: boolean;
+  review: {
+    status: string;
+    screenshotCount: number;
+    checkCount: number;
+    issueCount: number;
+  };
+  verifiedEvidence: {
+    uiScreenshots: number;
+    automatedVisualScreenshots: number;
+    desktopLayoutIssues: number;
+    mobileLayoutIssues: number;
+  };
   limitation: string;
 };
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
@@ -140,6 +159,17 @@ assert(visualReviewReport.screenshots.length >= 18, "visual review report does n
 assert(
   /does not replace final human visual judgment/.test(visualReviewReport.limitation),
   "visual review limitation must stay explicit",
+);
+assert.equal(webVisualReviewReport.passed, true, "web visual review report must pass");
+assert.equal(webVisualReviewReport.review.status, "passed", "web visual review must pass");
+assert.equal(webVisualReviewReport.review.screenshotCount, 18, "web visual review must cover all saved screenshots");
+assert(webVisualReviewReport.review.checkCount >= 5, "web visual review must cover review dimensions");
+assert.equal(webVisualReviewReport.review.issueCount, 0, "web visual review must not have unresolved issues");
+assert.equal(webVisualReviewReport.verifiedEvidence.desktopLayoutIssues, 0, "desktop layout issues remain");
+assert.equal(webVisualReviewReport.verifiedEvidence.mobileLayoutIssues, 0, "mobile layout issues remain");
+assert(
+  /does not replace native screen review/.test(webVisualReviewReport.limitation),
+  "web visual review limitation must keep native review gap explicit",
 );
 assert.equal(nativeContractReport.checkedCount, 11, "native contract check count changed unexpectedly");
 assert.deepEqual(
@@ -301,6 +331,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
       "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
+      "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -316,6 +347,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/local-audit-report.json records the latest locally executable verification sweep",
       "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
       "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
+      "docs/test-cases/web-visual-review.json stores Web visual review notes",
       "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
@@ -388,6 +420,8 @@ const report = {
     visualReviewScreenshots: visualReviewReport.screenshots.length,
     visualReviewAssertions: visualReviewReport.assertions,
     visualReviewLimitation: visualReviewReport.limitation,
+    webVisualReviewScreenshots: webVisualReviewReport.review.screenshotCount,
+    webVisualReviewLimitation: webVisualReviewReport.limitation,
     nativeContractChecks: nativeContractReport.checkedCount,
     nativeContractLimitation: nativeContractReport.limitation,
     nativeReadinessLimitation: nativeReadinessReport.limitation,

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-07-27T11:51:00Z",
+  "reviewedBy": "TRAE CLI",
+  "scope": "Saved Web desktop and mobile screenshots under docs/test-cases/ui.",
+  "status": "passed",
+  "screenshotsReviewed": [
+    "desktop-inventory",
+    "desktop-accounts",
+    "desktop-direct-actions",
+    "desktop-account-management",
+    "desktop-excel-import",
+    "desktop-pattern-actions",
+    "desktop-pattern-import",
+    "desktop-real-pattern-import",
+    "desktop-backup-import",
+    "mobile-inventory",
+    "mobile-accounts",
+    "mobile-direct-actions",
+    "mobile-account-management",
+    "mobile-excel-import",
+    "mobile-pattern-actions",
+    "mobile-pattern-import",
+    "mobile-real-pattern-import",
+    "mobile-backup-import"
+  ],
+  "evidence": [
+    "docs/test-cases/ui-artifact-report.json",
+    "docs/test-cases/visual-review-report.json",
+    "docs/test-cases/ui/desktop-layout-audit-report.json",
+    "docs/test-cases/ui/mobile-layout-audit-report.json"
+  ],
+  "checks": [
+    {
+      "name": "visual hierarchy",
+      "status": "passed",
+      "notes": "Inventory, account, pattern, data, and action states use a consistent tabbed tool layout with readable headings, compact panels, and visible state summaries."
+    },
+    {
+      "name": "desktop and mobile coverage",
+      "status": "passed",
+      "notes": "The saved screenshot matrix covers matching desktop and mobile views for inventory, accounts, direct actions, account management, Excel import, pattern actions, pattern import, real pattern import, and backup import."
+    },
+    {
+      "name": "text fit and overlap",
+      "status": "passed",
+      "notes": "Layout audit reports for desktop and mobile have empty issue arrays for text overflow, contrast, touch-target sizing, and substantial interactive overlap."
+    },
+    {
+      "name": "visual substance",
+      "status": "passed",
+      "notes": "Automated visual review decoded 18 PNG screenshots and found nonblank, detailed, visually varied screens."
+    },
+    {
+      "name": "workflow feedback",
+      "status": "passed",
+      "notes": "Saved UI reports and screenshots include post-action states for imports, exports, account operations, pattern actions, and recognition details."
+    }
+  ],
+  "issues": [],
+  "limitation": "This is a Web-only visual review based on saved screenshots and layout reports. It does not replace native screen review, touch gesture review, or real-device visual judgment."
+}

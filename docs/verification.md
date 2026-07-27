@@ -32,6 +32,7 @@ npm run web -- --port 8082
 npm run test:web
 npm run test:ui-artifacts
 npm run test:visual-review
+npm run test:web-visual-review
 npm run test:native-contracts
 npm run test:native-readiness
 npm run test:manual-plan
@@ -91,6 +92,8 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/web-import-backup.zip`
 - `docs/test-cases/ui-artifact-report.json`
 - `docs/test-cases/visual-review-report.json`
+- `docs/test-cases/web-visual-review.json`
+- `docs/test-cases/web-visual-review-report.json`
 - `docs/test-cases/native-contract-report.json`
 - `docs/test-cases/native-readiness-report.json`
 - `docs/test-cases/manual-native-plan.json`
@@ -207,7 +210,13 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/visual-review-report.json`.
    - This does not replace final human visual judgment on aesthetics.
 
-14. Web UI layout audit test:
+14. Web visual review:
+   - Reviews the saved Web desktop and mobile screenshot matrix for visual hierarchy, coverage, text fit, visual substance, and workflow feedback.
+   - Verifies the Web visual review against saved screenshots, UI artifact report, automated visual review, and desktop/mobile layout audit reports.
+   - Saves `docs/test-cases/web-visual-review.json` and `docs/test-cases/web-visual-review-report.json`.
+   - This is Web-only and does not replace native screen review, touch gesture review, or real-device visual judgment.
+
+15. Web UI layout audit test:
    - Runs against desktop and mobile projects.
    - Traverses inventory, patterns, pattern action dialog, pattern detail modal, data, and accounts states.
    - Verifies visible text nodes do not overflow their rendered boxes.
@@ -216,7 +225,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies sibling interactive controls do not substantially overlap.
    - Saves layout audit reports with empty `issues` arrays under `docs/test-cases/ui/`.
 
-15. Native contract verification:
+16. Native contract verification:
    - Statically verifies the native Excel import branch still uses `DocumentPicker`.
    - Statically verifies the native pattern import branch still uses `ImagePicker` and copies the image into app storage.
    - Statically verifies the native backup import branch still uses `DocumentPicker`.
@@ -225,7 +234,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Statically verifies Web import/export branches bypass Expo FileSystem where browser file APIs are required.
    - Saves `docs/test-cases/native-contract-report.json`.
 
-16. Native readiness verification:
+17. Native readiness verification:
    - Checks required Expo native dependencies and native/manual verification scripts.
    - Checks required generated/downloaded fixtures for native/manual verification.
    - Probes local command availability for `npx expo`, `adb`, `emulator`, and `xcrun`.
@@ -234,7 +243,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/native-readiness-report.json`.
    - This does not execute picker, share-sheet, gesture, or responsiveness cases.
 
-17. Manual/native verification plan:
+18. Manual/native verification plan:
    - Defines the required native simulator or real-device cases that Web automation cannot prove.
    - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixture.
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
@@ -244,7 +253,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
-18. Local audit:
+19. Local audit:
    - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native readiness, and manual plan verifiers.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
@@ -252,7 +261,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/local-audit-report.json`.
    - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
 
-19. Completion audit:
+20. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
@@ -279,6 +288,7 @@ Current native readiness is saved in `docs/test-cases/native-readiness-report.js
 
 3. UI review:
    - Review saved screenshots for visual polish beyond automated assertions.
+   - Web visual review is recorded in `docs/test-cases/web-visual-review-report.json`; native screen review is still pending.
    - Automated layout audit verifies no detected text overflow, low text contrast, undersized visible controls, or substantial interactive overlap on key Web screens.
    - Native contract verification confirms native picker/share/zoom code paths remain present, but does not replace device execution.
    - Verify native pinch-zoom and drag gesture feel on a real device; Web automation verifies the full-screen viewer opens and closes.

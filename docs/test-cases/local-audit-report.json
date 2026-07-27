@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T11:49:32.394Z",
+  "generatedAt": "2026-07-27T11:52:47.428Z",
   "passed": true,
   "steps": [
     {
       "id": "typecheck",
       "command": "npm run typecheck",
       "purpose": "Verify TypeScript app, script, and test sources compile.",
-      "startedAt": "2026-07-27T11:49:27.163Z",
-      "finishedAt": "2026-07-27T11:49:29.029Z",
+      "startedAt": "2026-07-27T11:52:42.003Z",
+      "finishedAt": "2026-07-27T11:52:43.868Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -23,8 +23,8 @@
       "id": "core",
       "command": "npm run test:core",
       "purpose": "Regenerate and verify inventory, workbook, backup, and recognition core fixtures.",
-      "startedAt": "2026-07-27T11:49:29.030Z",
-      "finishedAt": "2026-07-27T11:49:29.955Z",
+      "startedAt": "2026-07-27T11:52:43.868Z",
+      "finishedAt": "2026-07-27T11:52:44.794Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -46,8 +46,8 @@
       "id": "ui-artifacts",
       "command": "npm run test:ui-artifacts",
       "purpose": "Verify saved Web UI screenshots, reports, and generated Web import fixtures.",
-      "startedAt": "2026-07-27T11:49:29.955Z",
-      "finishedAt": "2026-07-27T11:49:30.233Z",
+      "startedAt": "2026-07-27T11:52:44.794Z",
+      "finishedAt": "2026-07-27T11:52:45.070Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -67,8 +67,8 @@
       "id": "visual-review",
       "command": "npm run test:visual-review",
       "purpose": "Verify saved screenshots are nonblank and visually substantive.",
-      "startedAt": "2026-07-27T11:49:30.233Z",
-      "finishedAt": "2026-07-27T11:49:31.263Z",
+      "startedAt": "2026-07-27T11:52:45.071Z",
+      "finishedAt": "2026-07-27T11:52:46.023Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -85,11 +85,33 @@
       "passed": true
     },
     {
+      "id": "web-visual-review",
+      "command": "npm run test:web-visual-review",
+      "purpose": "Verify the saved Web screenshot matrix has an explicit visual review result.",
+      "startedAt": "2026-07-27T11:52:46.023Z",
+      "finishedAt": "2026-07-27T11:52:46.301Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:web-visual-review",
+        "> tsx scripts/verify-web-visual-review.ts",
+        "",
+        "Web visual review verification passed: 18 screenshots reviewed."
+      ],
+      "stderrTail": [],
+      "requiredArtifacts": [
+        "docs/test-cases/web-visual-review.json",
+        "docs/test-cases/web-visual-review-report.json"
+      ],
+      "missingArtifacts": [],
+      "passed": true
+    },
+    {
       "id": "native-contracts",
       "command": "npm run test:native-contracts",
       "purpose": "Verify native picker, share-sheet, zoom, and Web/native branch contracts statically.",
-      "startedAt": "2026-07-27T11:49:31.264Z",
-      "finishedAt": "2026-07-27T11:49:31.543Z",
+      "startedAt": "2026-07-27T11:52:46.301Z",
+      "finishedAt": "2026-07-27T11:52:46.579Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -109,8 +131,8 @@
       "id": "native-readiness",
       "command": "npm run test:native-readiness",
       "purpose": "Record whether this machine can launch native simulator or real-device validation.",
-      "startedAt": "2026-07-27T11:49:31.543Z",
-      "finishedAt": "2026-07-27T11:49:32.116Z",
+      "startedAt": "2026-07-27T11:52:46.579Z",
+      "finishedAt": "2026-07-27T11:52:47.151Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
@@ -130,8 +152,8 @@
       "id": "manual-plan",
       "command": "npm run test:manual-plan",
       "purpose": "Validate manual/native plan and current blocked or passed result evidence.",
-      "startedAt": "2026-07-27T11:49:32.117Z",
-      "finishedAt": "2026-07-27T11:49:32.393Z",
+      "startedAt": "2026-07-27T11:52:47.151Z",
+      "finishedAt": "2026-07-27T11:52:47.427Z",
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [

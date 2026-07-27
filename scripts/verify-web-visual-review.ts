@@ -1,0 +1,108 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type WebVisualReview = {
+  schemaVersion: number;
+  reviewedAt: string;
+  reviewedBy: string;
+  scope: string;
+  status: "passed" | "blocked" | "failed";
+  screenshotsReviewed: string[];
+  evidence: string[];
+  checks: Array<{ name: string; status: "passed" | "blocked" | "failed"; notes: string }>;
+  issues: Array<unknown>;
+  limitation: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const UI_DIR = path.join(ARTIFACT_DIR, "ui");
+const REVIEW_PATH = path.join(ARTIFACT_DIR, "web-visual-review.json");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "web-visual-review-report.json");
+
+const projects = ["desktop", "mobile"] as const;
+const views = [
+  "inventory",
+  "accounts",
+  "direct-actions",
+  "account-management",
+  "excel-import",
+  "pattern-actions",
+  "pattern-import",
+  "real-pattern-import",
+  "backup-import",
+] as const;
+
+const expectedScreenshots = projects.flatMap((project) => views.map((view) => `${project}-${view}`));
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
+
+assert(existsSync(REVIEW_PATH), "web-visual-review.json is missing");
+const review = readJson<WebVisualReview>(REVIEW_PATH);
+
+assert.equal(review.schemaVersion, 1, "web visual review schema version changed unexpectedly");
+assert.equal(review.status, "passed", "web visual review must pass before it can be used as evidence");
+assert(review.reviewedAt.length > 0, "web visual review is missing reviewedAt");
+assert(review.reviewedBy.length > 0, "web visual review is missing reviewedBy");
+assert(/Web-only visual review/.test(review.limitation), "web visual review limitation must stay explicit");
+assert(/does not replace native screen review/.test(review.limitation), "web visual review must not replace native review");
+assert.deepEqual([...review.screenshotsReviewed].sort(), [...expectedScreenshots].sort(), "web visual review screenshot matrix is incomplete");
+assert.deepEqual(review.issues, [], "web visual review has unresolved issues");
+assert(review.checks.length >= 5, "web visual review must include review dimensions");
+assert.deepEqual(review.checks.filter((check) => check.status !== "passed"), [], "web visual review has failed checks");
+
+for (const screenshot of expectedScreenshots) {
+  assert(existsInRepo(path.join("docs/test-cases/ui", `${screenshot}.png`)), `${screenshot}.png is missing`);
+}
+for (const evidence of review.evidence) {
+  assert(existsInRepo(evidence), `${evidence} is missing`);
+}
+
+const uiArtifactReport = readJson<{
+  screenshots: unknown[];
+  reports: unknown[];
+}>(
+  path.join(ARTIFACT_DIR, "ui-artifact-report.json"),
+);
+const visualReviewReport = readJson<{
+  screenshots: unknown[];
+  limitation: string;
+}>(path.join(ARTIFACT_DIR, "visual-review-report.json"));
+const desktopLayoutReport = readJson<{ issues: unknown[] }>(path.join(UI_DIR, "desktop-layout-audit-report.json"));
+const mobileLayoutReport = readJson<{ issues: unknown[] }>(path.join(UI_DIR, "mobile-layout-audit-report.json"));
+
+assert(uiArtifactReport.screenshots.length >= expectedScreenshots.length, "UI artifact report is missing screenshots");
+assert(uiArtifactReport.reports.length >= expectedScreenshots.length, "UI artifact report is missing reports");
+assert(visualReviewReport.screenshots.length >= expectedScreenshots.length, "automated visual review is missing screenshots");
+assert(
+  /does not replace final human visual judgment/.test(visualReviewReport.limitation),
+  "automated visual review limitation must stay explicit",
+);
+assert.deepEqual(desktopLayoutReport.issues, [], "desktop layout audit has issues");
+assert.deepEqual(mobileLayoutReport.issues, [], "mobile layout audit has issues");
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  passed: true,
+  review: {
+    file: path.relative(process.cwd(), REVIEW_PATH),
+    status: review.status,
+    reviewedAt: review.reviewedAt,
+    reviewedBy: review.reviewedBy,
+    screenshotCount: review.screenshotsReviewed.length,
+    checkCount: review.checks.length,
+    issueCount: review.issues.length,
+  },
+  verifiedEvidence: {
+    uiScreenshots: uiArtifactReport.screenshots.length,
+    uiReports: uiArtifactReport.reports.length,
+    automatedVisualScreenshots: visualReviewReport.screenshots.length,
+    desktopLayoutIssues: desktopLayoutReport.issues.length,
+    mobileLayoutIssues: mobileLayoutReport.issues.length,
+  },
+  limitation: review.limitation,
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Web visual review verification passed: ${review.screenshotsReviewed.length} screenshots reviewed.`);

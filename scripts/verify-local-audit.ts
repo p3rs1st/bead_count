@@ -43,6 +43,15 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/visual-review-report.json"],
   },
   {
+    id: "web-visual-review",
+    command: "npm run test:web-visual-review",
+    purpose: "Verify the saved Web screenshot matrix has an explicit visual review result.",
+    requiredArtifacts: [
+      "docs/test-cases/web-visual-review.json",
+      "docs/test-cases/web-visual-review-report.json",
+    ],
+  },
+  {
     id: "native-contracts",
     command: "npm run test:native-contracts",
     purpose: "Verify native picker, share-sheet, zoom, and Web/native branch contracts statically.",
