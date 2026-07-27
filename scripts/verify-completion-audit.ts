@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -37,6 +38,11 @@ type PixelbeadsPatternMetadata = {
   automationStatus: string;
 };
 
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-report.json");
 
@@ -48,6 +54,29 @@ const fileHasContent = (relativePath: string) => statSync(path.join(process.cwd(
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath));
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readBytes(relativePath)).digest("hex");
+const assertSourceSnapshotsCurrent = (
+  reportName: string,
+  actualSnapshots: SourceSnapshot[],
+  expectedFiles: readonly string[],
+) => {
+  assert.deepEqual(
+    actualSnapshots.map((snapshot) => snapshot.file),
+    [...expectedFiles],
+    `${reportName} source snapshot file list changed unexpectedly`,
+  );
+  for (const snapshot of actualSnapshots) {
+    assert(isRepoRelativePath(snapshot.file), `${reportName} source snapshot path must be repo-relative: ${snapshot.file}`);
+    assert(fileExists(snapshot.file), `${reportName} source snapshot file is missing: ${snapshot.file}`);
+    assert.match(snapshot.sha256, /^[a-f0-9]{64}$/, `${reportName} source snapshot hash is not a sha256 hex digest`);
+    assert.equal(
+      snapshot.sha256,
+      sha256File(snapshot.file),
+      `${reportName} source snapshot is stale for ${snapshot.file}; regenerate the report`,
+    );
+  }
+};
 const TEXT_ARTIFACT_EXTENSIONS = new Set([".md", ".ts", ".tsx"]);
 const isWebpArtifact = (relativePath: string) => {
   const bytes = readBytes(relativePath);
@@ -83,6 +112,21 @@ const expectedUiScreenshotIds = expectedUiProjects.flatMap((project) => expected
 const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
   expectedUiReportKinds.map((reportKind) => `${project}-${reportKind}`),
 );
+const expectedCoreSourceSnapshotFiles = [
+  "scripts/verify-core.ts",
+  "src/lib/inventory.ts",
+  "src/lib/files.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/palette.ts",
+  "src/lib/types.ts",
+] as const;
+const expectedUiArtifactSourceSnapshotFiles = [
+  "scripts/verify-ui-artifacts.ts",
+  "App.tsx",
+  "tests/web-ui.spec.ts",
+  "src/lib/files.ts",
+  "src/lib/patternRecognition.ts",
+] as const;
 const expectedCompletionNoticeEvidence = [
   {
     id: "inventory-edit",
@@ -290,6 +334,7 @@ const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report
   limitation: string;
 };
 const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   commands: string[];
   cases: {
     inventory: string[];
@@ -346,6 +391,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
   };
 };
 const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   screenshots: Array<{ file: string; project: string; view: string }>;
   reports: Array<{ file: string; project: string; kind: string }>;
   interactionEvidence: {
@@ -1084,6 +1130,7 @@ assert(
     localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
   "local audit must explicitly list excluded Web server and native/manual execution",
 );
+assertSourceSnapshotsCurrent("core report", coreReport.sourceSnapshots, expectedCoreSourceSnapshotFiles);
 assert.deepEqual(coreReport.commands, ["npm run typecheck", "npm run test:core"], "core report commands changed unexpectedly");
 assert.deepEqual(
   coreReport.cases.inventory,
@@ -1205,6 +1252,11 @@ assert.deepEqual(
 );
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
+assertSourceSnapshotsCurrent(
+  "UI artifact report",
+  uiArtifactReport.sourceSnapshots,
+  expectedUiArtifactSourceSnapshotFiles,
+);
 assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
 const actualUiScreenshotIds = uiArtifactReport.screenshots.map((screenshot) => `${screenshot.project}-${screenshot.view}`).sort();
 const actualUiReportIds = uiArtifactReport.reports.map((report) => `${report.project}-${report.kind}`).sort();

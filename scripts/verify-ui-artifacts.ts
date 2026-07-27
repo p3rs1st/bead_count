@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -14,6 +15,13 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "ui-artifact-report.json");
 const APP_SOURCE_PATH = path.join(process.cwd(), "App.tsx");
+const sourceSnapshotPaths = [
+  "scripts/verify-ui-artifacts.ts",
+  "App.tsx",
+  "tests/web-ui.spec.ts",
+  "src/lib/files.ts",
+  "src/lib/patternRecognition.ts",
+] as const;
 
 const projects = ["desktop", "mobile"] as const;
 const requiredScreens = [
@@ -253,6 +261,13 @@ const featureEntryCoverage = [
 
 const readJson = (filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as Report;
 const appSource = readFileSync(APP_SOURCE_PATH, "utf8");
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 const assertPng = (filePath: string) => {
   const buffer = readFileSync(filePath);
@@ -294,6 +309,7 @@ mkdirSync(ARTIFACT_DIR, { recursive: true });
 
 const summary = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   screenshots: [] as Array<{ file: string; project: string; view: string; bytes: number; width: number; height: number }>,
   reports: [] as Array<{
     file: string;

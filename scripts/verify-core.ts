@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import jpeg from "jpeg-js";
 import * as XLSX from "xlsx";
@@ -13,6 +14,14 @@ type Rgb = { r: number; g: number; b: number };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PATTERN_DIR = path.join(ARTIFACT_DIR, "patterns");
+const sourceSnapshotPaths = [
+  "scripts/verify-core.ts",
+  "src/lib/inventory.ts",
+  "src/lib/files.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/palette.ts",
+  "src/lib/types.ts",
+] as const;
 const GLYPH_TEMPLATES: Record<string, string[]> = {
   F: [
     "#######",
@@ -304,6 +313,15 @@ const buildLegendPriorityPattern = () => {
 const inventoryCount = (inventory: BeadItem[], mard: string) =>
   inventory.find((item) => item.mard === mard)?.count ?? 0;
 
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
 const runInventoryChecks = () => {
   const deltas = [
     buildBeadDelta("F2", "", 120),
@@ -487,6 +505,7 @@ const saveArtifacts = (
     path.join(ARTIFACT_DIR, "core-report.json"),
     `${JSON.stringify({
       generatedAt,
+      sourceSnapshots: buildSourceSnapshots(),
       commands: ["npm run typecheck", "npm run test:core"],
       cases: {
         inventory: [
