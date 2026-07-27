@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T21:30:09.191Z",
+  "generatedAt": "2026-07-27T21:37:18.372Z",
   "screenshots": [
     {
       "file": "docs/test-cases/ui/desktop-inventory.png",
@@ -320,6 +320,233 @@
       "bytes": 112594
     }
   ],
+  "interactionEvidence": {
+    "completionNotices": [
+      {
+        "id": "inventory-edit",
+        "action": "single, COCO-only, negative, and batch inventory edits",
+        "reports": [
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "checkedItem": "visible completion notice after inventory edit",
+        "reportCount": 2
+      },
+      {
+        "id": "account-management",
+        "action": "account rename and delete",
+        "reports": [
+          "desktop-account-management-report.json",
+          "mobile-account-management-report.json"
+        ],
+        "checkedItem": "visible completion notices after account rename and delete",
+        "reportCount": 2
+      },
+      {
+        "id": "excel-import",
+        "action": "Excel inventory import",
+        "reports": [
+          "desktop-excel-import-report.json",
+          "mobile-excel-import-report.json"
+        ],
+        "checkedItem": "visible completion notice after Excel import",
+        "reportCount": 2
+      },
+      {
+        "id": "pattern-actions",
+        "action": "pattern deduct, rollback, force deduct, export, and delete",
+        "reports": [
+          "desktop-pattern-actions-report.json",
+          "mobile-pattern-actions-report.json"
+        ],
+        "checkedItem": "visible completion notices after pattern actions",
+        "reportCount": 2
+      },
+      {
+        "id": "generated-pattern-import",
+        "action": "generated pattern image import",
+        "reports": [
+          "desktop-pattern-import-report.json",
+          "mobile-pattern-import-report.json"
+        ],
+        "checkedItem": "visible completion notice after pattern image import",
+        "reportCount": 2
+      },
+      {
+        "id": "downloaded-webp-pattern-import",
+        "action": "downloaded WebP pattern image import",
+        "reports": [
+          "desktop-real-pattern-import-report.json",
+          "mobile-real-pattern-import-report.json"
+        ],
+        "checkedItem": "visible completion notice after real WebP pattern import",
+        "reportCount": 2
+      },
+      {
+        "id": "backup-import",
+        "action": "full backup import",
+        "reports": [
+          "desktop-backup-import-report.json",
+          "mobile-backup-import-report.json"
+        ],
+        "checkedItem": "visible completion notice after backup import",
+        "reportCount": 2
+      }
+    ],
+    "busyProtectedActions": [
+      {
+        "id": "excel-import",
+        "action": "Excel inventory import",
+        "busyLabels": [
+          "导入 Excel"
+        ],
+        "disabledControl": "从 Excel 导入增删记录",
+        "completionFeedback": "Excel 已导入",
+        "sourceCheckCount": 4
+      },
+      {
+        "id": "pattern-import",
+        "action": "pattern image selection, preparation, and recognition",
+        "busyLabels": [
+          "选择图纸",
+          "准备图纸",
+          "识别图纸"
+        ],
+        "disabledControl": "选择图片并识别",
+        "completionFeedback": "识别成功",
+        "sourceCheckCount": 5
+      },
+      {
+        "id": "inventory-export",
+        "action": "inventory Excel export",
+        "busyLabels": [
+          "导出库存"
+        ],
+        "disabledControl": "导出库存 Excel",
+        "completionFeedback": "导出库存 Excel 完成",
+        "sourceCheckCount": 4
+      },
+      {
+        "id": "backup-export",
+        "action": "full account backup export",
+        "busyLabels": [
+          "导出数据"
+        ],
+        "disabledControl": "导出完整数据备份",
+        "completionFeedback": "导出完整数据备份完成",
+        "sourceCheckCount": 4
+      },
+      {
+        "id": "backup-import",
+        "action": "full account backup import",
+        "busyLabels": [
+          "导入数据"
+        ],
+        "disabledControl": "导入完整数据到当前账号",
+        "completionFeedback": "数据已导入",
+        "sourceCheckCount": 4
+      },
+      {
+        "id": "pattern-export",
+        "action": "pattern workbook export",
+        "busyLabels": [
+          "导出图纸"
+        ],
+        "disabledControl": "accessibilityLabel={`${pattern.name} 导出`}",
+        "completionFeedback": "导出图纸 Excel 完成",
+        "sourceCheckCount": 3
+      }
+    ],
+    "featureEntries": [
+      {
+        "id": "inventory-view",
+        "requirement": "view inventory count and swatches",
+        "screenshots": [
+          "desktop-inventory.png",
+          "mobile-inventory.png"
+        ],
+        "reports": [
+          "desktop-report.json",
+          "mobile-report.json"
+        ],
+        "checkedItems": [
+          "inventory summary and swatches"
+        ],
+        "screenshotCount": 2,
+        "reportCount": 2
+      },
+      {
+        "id": "color-query",
+        "requirement": "query a specific color by MARD or COCO",
+        "screenshots": [
+          "desktop-inventory.png",
+          "mobile-inventory.png",
+          "desktop-direct-actions.png",
+          "mobile-direct-actions.png"
+        ],
+        "reports": [
+          "desktop-report.json",
+          "mobile-report.json",
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "checkedItems": [
+          "query by MARD",
+          "COCO query through UI"
+        ],
+        "screenshotCount": 4,
+        "reportCount": 4
+      },
+      {
+        "id": "pattern-detail-and-zoom",
+        "requirement": "inspect imported pattern details and zoom image",
+        "screenshots": [
+          "desktop-pattern-actions.png",
+          "mobile-pattern-actions.png"
+        ],
+        "reports": [
+          "desktop-report.json",
+          "mobile-report.json",
+          "desktop-pattern-actions-report.json",
+          "mobile-pattern-actions-report.json"
+        ],
+        "checkedItems": [
+          "pattern list and detail modal",
+          "pattern full-screen zoom modal",
+          "pattern detail action entry through UI"
+        ],
+        "screenshotCount": 2,
+        "reportCount": 4
+      },
+      {
+        "id": "data-import-export",
+        "requirement": "import and export inventory, patterns, and full account content",
+        "screenshots": [
+          "desktop-backup-import.png",
+          "mobile-backup-import.png",
+          "desktop-excel-import.png",
+          "mobile-excel-import.png"
+        ],
+        "reports": [
+          "desktop-report.json",
+          "mobile-report.json",
+          "desktop-excel-import-report.json",
+          "mobile-excel-import-report.json",
+          "desktop-backup-import-report.json",
+          "mobile-backup-import-report.json"
+        ],
+        "checkedItems": [
+          "data import/export controls",
+          "inventory workbook download through UI",
+          "full backup download through UI",
+          "web file picker opens from the Excel import button",
+          "web file picker opens from the backup import button"
+        ],
+        "screenshotCount": 4,
+        "reportCount": 6
+      }
+    ]
+  },
   "assertions": [
     "all expected desktop and mobile screenshots exist",
     "all screenshots are valid non-empty PNG files",
@@ -327,6 +554,9 @@
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
+    "completion notice coverage is pinned for mutating and long-running Web UI actions",
+    "busy-protected long action controls are pinned to App.tsx source checks",
+    "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty"
   ]

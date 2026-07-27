@@ -83,6 +83,145 @@ const expectedUiScreenshotIds = expectedUiProjects.flatMap((project) => expected
 const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
   expectedUiReportKinds.map((reportKind) => `${project}-${reportKind}`),
 );
+const expectedCompletionNoticeEvidence = [
+  {
+    id: "inventory-edit",
+    action: "single, COCO-only, negative, and batch inventory edits",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "visible completion notice after inventory edit",
+    reportCount: 2,
+  },
+  {
+    id: "account-management",
+    action: "account rename and delete",
+    reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+    checkedItem: "visible completion notices after account rename and delete",
+    reportCount: 2,
+  },
+  {
+    id: "excel-import",
+    action: "Excel inventory import",
+    reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
+    checkedItem: "visible completion notice after Excel import",
+    reportCount: 2,
+  },
+  {
+    id: "pattern-actions",
+    action: "pattern deduct, rollback, force deduct, export, and delete",
+    reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItem: "visible completion notices after pattern actions",
+    reportCount: 2,
+  },
+  {
+    id: "generated-pattern-import",
+    action: "generated pattern image import",
+    reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
+    checkedItem: "visible completion notice after pattern image import",
+    reportCount: 2,
+  },
+  {
+    id: "downloaded-webp-pattern-import",
+    action: "downloaded WebP pattern image import",
+    reports: ["desktop-real-pattern-import-report.json", "mobile-real-pattern-import-report.json"],
+    checkedItem: "visible completion notice after real WebP pattern import",
+    reportCount: 2,
+  },
+  {
+    id: "backup-import",
+    action: "full backup import",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "visible completion notice after backup import",
+    reportCount: 2,
+  },
+];
+const expectedBusyProtectedActionEvidence = [
+  {
+    id: "excel-import",
+    action: "Excel inventory import",
+    busyLabels: ["导入 Excel"],
+    disabledControl: "从 Excel 导入增删记录",
+    completionFeedback: "Excel 已导入",
+    sourceCheckCount: 4,
+  },
+  {
+    id: "pattern-import",
+    action: "pattern image selection, preparation, and recognition",
+    busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
+    disabledControl: "选择图片并识别",
+    completionFeedback: "识别成功",
+    sourceCheckCount: 5,
+  },
+  {
+    id: "inventory-export",
+    action: "inventory Excel export",
+    busyLabels: ["导出库存"],
+    disabledControl: "导出库存 Excel",
+    completionFeedback: "导出库存 Excel 完成",
+    sourceCheckCount: 4,
+  },
+  {
+    id: "backup-export",
+    action: "full account backup export",
+    busyLabels: ["导出数据"],
+    disabledControl: "导出完整数据备份",
+    completionFeedback: "导出完整数据备份完成",
+    sourceCheckCount: 4,
+  },
+  {
+    id: "backup-import",
+    action: "full account backup import",
+    busyLabels: ["导入数据"],
+    disabledControl: "导入完整数据到当前账号",
+    completionFeedback: "数据已导入",
+    sourceCheckCount: 4,
+  },
+  {
+    id: "pattern-export",
+    action: "pattern workbook export",
+    busyLabels: ["导出图纸"],
+    disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
+    completionFeedback: "导出图纸 Excel 完成",
+    sourceCheckCount: 3,
+  },
+];
+const expectedFeatureEntryEvidence = [
+  {
+    id: "inventory-view",
+    requirement: "view inventory count and swatches",
+    screenshots: ["desktop-inventory.png", "mobile-inventory.png"],
+    reports: ["desktop-report.json", "mobile-report.json"],
+    checkedItems: ["inventory summary and swatches"],
+    screenshotCount: 2,
+    reportCount: 2,
+  },
+  {
+    id: "color-query",
+    requirement: "query a specific color by MARD or COCO",
+    screenshots: ["desktop-inventory.png", "mobile-inventory.png", "desktop-direct-actions.png", "mobile-direct-actions.png"],
+    reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItems: ["query by MARD", "COCO query through UI"],
+    screenshotCount: 4,
+    reportCount: 4,
+  },
+  {
+    id: "pattern-detail-and-zoom",
+    requirement: "inspect imported pattern details and zoom image",
+    screenshots: ["desktop-pattern-actions.png", "mobile-pattern-actions.png"],
+    reports: ["desktop-report.json", "mobile-report.json", "desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItems: ["pattern list and detail modal", "pattern full-screen zoom modal", "pattern detail action entry through UI"],
+    screenshotCount: 2,
+    reportCount: 4,
+  },
+  {
+    id: "data-import-export",
+    requirement: "import and export inventory, patterns, and full account content",
+    screenshots: ["desktop-backup-import.png", "mobile-backup-import.png", "desktop-excel-import.png", "mobile-excel-import.png"],
+    reports: ["desktop-report.json", "mobile-report.json", "desktop-excel-import-report.json", "mobile-excel-import-report.json", "desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItems: ["data import/export controls", "inventory workbook download through UI", "full backup download through UI", "web file picker opens from the Excel import button", "web file picker opens from the backup import button"],
+    screenshotCount: 4,
+    reportCount: 6,
+  },
+];
 
 const requiredFiles = [
   "App.tsx",
@@ -209,6 +348,32 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
 const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
   screenshots: Array<{ file: string; project: string; view: string }>;
   reports: Array<{ file: string; project: string; kind: string }>;
+  interactionEvidence: {
+    completionNotices: Array<{
+      id: string;
+      action: string;
+      reports: string[];
+      checkedItem: string;
+      reportCount: number;
+    }>;
+    busyProtectedActions: Array<{
+      id: string;
+      action: string;
+      busyLabels: string[];
+      disabledControl: string;
+      completionFeedback: string;
+      sourceCheckCount: number;
+    }>;
+    featureEntries: Array<{
+      id: string;
+      requirement: string;
+      screenshots: string[];
+      reports: string[];
+      checkedItems: string[];
+      screenshotCount: number;
+      reportCount: number;
+    }>;
+  };
   assertions: string[];
 };
 const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-report.json")) as {
@@ -1048,6 +1213,29 @@ const actualVisualReviewScreenshotIds = visualReviewReport.screenshots
   .sort();
 assert.deepEqual(actualUiScreenshotIds, [...expectedUiScreenshotIds].sort(), "UI artifact screenshot matrix changed unexpectedly");
 assert.deepEqual(actualUiReportIds, [...expectedUiReportIds].sort(), "UI artifact report matrix changed unexpectedly");
+assert.deepEqual(
+  uiArtifactReport.interactionEvidence.completionNotices,
+  expectedCompletionNoticeEvidence,
+  "UI completion-notice evidence matrix changed unexpectedly",
+);
+assert.deepEqual(
+  uiArtifactReport.interactionEvidence.busyProtectedActions,
+  expectedBusyProtectedActionEvidence,
+  "UI busy-protected action evidence matrix changed unexpectedly",
+);
+assert.deepEqual(
+  uiArtifactReport.interactionEvidence.featureEntries,
+  expectedFeatureEntryEvidence,
+  "UI feature-entry evidence matrix changed unexpectedly",
+);
+assert(
+  uiArtifactReport.assertions.includes("completion notice coverage is pinned for mutating and long-running Web UI actions") &&
+    uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
+    uiArtifactReport.assertions.includes(
+      "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
+    ),
+  "UI artifact report must keep structured interaction assertions",
+);
 assert.deepEqual(
   actualVisualReviewScreenshotIds,
   [...expectedUiScreenshotIds].sort(),

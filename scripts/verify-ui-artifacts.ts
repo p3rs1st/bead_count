@@ -13,6 +13,7 @@ type Report = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "ui-artifact-report.json");
+const APP_SOURCE_PATH = path.join(process.cwd(), "App.tsx");
 
 const projects = ["desktop", "mobile"] as const;
 const requiredScreens = [
@@ -123,7 +124,135 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
 };
 
+const completionNoticeCoverage = [
+  {
+    id: "inventory-edit",
+    action: "single, COCO-only, negative, and batch inventory edits",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "visible completion notice after inventory edit",
+  },
+  {
+    id: "account-management",
+    action: "account rename and delete",
+    reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+    checkedItem: "visible completion notices after account rename and delete",
+  },
+  {
+    id: "excel-import",
+    action: "Excel inventory import",
+    reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
+    checkedItem: "visible completion notice after Excel import",
+  },
+  {
+    id: "pattern-actions",
+    action: "pattern deduct, rollback, force deduct, export, and delete",
+    reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItem: "visible completion notices after pattern actions",
+  },
+  {
+    id: "generated-pattern-import",
+    action: "generated pattern image import",
+    reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
+    checkedItem: "visible completion notice after pattern image import",
+  },
+  {
+    id: "downloaded-webp-pattern-import",
+    action: "downloaded WebP pattern image import",
+    reports: ["desktop-real-pattern-import-report.json", "mobile-real-pattern-import-report.json"],
+    checkedItem: "visible completion notice after real WebP pattern import",
+  },
+  {
+    id: "backup-import",
+    action: "full backup import",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "visible completion notice after backup import",
+  },
+] as const;
+
+const busyProtectedActionCoverage = [
+  {
+    id: "excel-import",
+    action: "Excel inventory import",
+    busyLabels: ["导入 Excel"],
+    disabledControl: "从 Excel 导入增删记录",
+    completionFeedback: "Excel 已导入",
+    sourceChecks: ["await runBusy('导入 Excel'", "disabled={isBusy}", "从 Excel 导入增删记录", "Excel 已导入"],
+  },
+  {
+    id: "pattern-import",
+    action: "pattern image selection, preparation, and recognition",
+    busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
+    disabledControl: "选择图片并识别",
+    completionFeedback: "识别成功",
+    sourceChecks: ["setBusy('选择图纸')", "setBusy('准备图纸')", "setBusy('识别图纸')", "选择图片并识别", "识别成功"],
+  },
+  {
+    id: "inventory-export",
+    action: "inventory Excel export",
+    busyLabels: ["导出库存"],
+    disabledControl: "导出库存 Excel",
+    completionFeedback: "导出库存 Excel 完成",
+    sourceChecks: ["'导出库存'", "disabled={isBusy}", "导出库存 Excel", "导出库存 Excel 完成"],
+  },
+  {
+    id: "backup-export",
+    action: "full account backup export",
+    busyLabels: ["导出数据"],
+    disabledControl: "导出完整数据备份",
+    completionFeedback: "导出完整数据备份完成",
+    sourceChecks: ["'导出数据'", "disabled={isBusy}", "导出完整数据备份", "导出完整数据备份完成"],
+  },
+  {
+    id: "backup-import",
+    action: "full account backup import",
+    busyLabels: ["导入数据"],
+    disabledControl: "导入完整数据到当前账号",
+    completionFeedback: "数据已导入",
+    sourceChecks: ["await runBusy('导入数据'", "disabled={isBusy}", "导入完整数据到当前账号", "数据已导入"],
+  },
+  {
+    id: "pattern-export",
+    action: "pattern workbook export",
+    busyLabels: ["导出图纸"],
+    disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
+    completionFeedback: "导出图纸 Excel 完成",
+    sourceChecks: ["'导出图纸'", "disabled={!canUsePattern || isBusy}", "导出图纸 Excel 完成"],
+  },
+] as const;
+
+const featureEntryCoverage = [
+  {
+    id: "inventory-view",
+    requirement: "view inventory count and swatches",
+    screenshots: ["desktop-inventory.png", "mobile-inventory.png"],
+    reports: ["desktop-report.json", "mobile-report.json"],
+    checkedItem: "inventory summary and swatches",
+  },
+  {
+    id: "color-query",
+    requirement: "query a specific color by MARD or COCO",
+    screenshots: ["desktop-inventory.png", "mobile-inventory.png", "desktop-direct-actions.png", "mobile-direct-actions.png"],
+    reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItems: ["query by MARD", "COCO query through UI"],
+  },
+  {
+    id: "pattern-detail-and-zoom",
+    requirement: "inspect imported pattern details and zoom image",
+    screenshots: ["desktop-pattern-actions.png", "mobile-pattern-actions.png"],
+    reports: ["desktop-report.json", "mobile-report.json", "desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItems: ["pattern list and detail modal", "pattern full-screen zoom modal", "pattern detail action entry through UI"],
+  },
+  {
+    id: "data-import-export",
+    requirement: "import and export inventory, patterns, and full account content",
+    screenshots: ["desktop-backup-import.png", "mobile-backup-import.png", "desktop-excel-import.png", "mobile-excel-import.png"],
+    reports: ["desktop-report.json", "mobile-report.json", "desktop-excel-import-report.json", "mobile-excel-import-report.json", "desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItems: ["data import/export controls", "inventory workbook download through UI", "full backup download through UI", "web file picker opens from the Excel import button", "web file picker opens from the backup import button"],
+  },
+] as const;
+
 const readJson = (filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as Report;
+const appSource = readFileSync(APP_SOURCE_PATH, "utf8");
 
 const assertPng = (filePath: string) => {
   const buffer = readFileSync(filePath);
@@ -176,6 +305,32 @@ const summary = {
     hasIssuesField: boolean;
   }>,
   fixtures: [] as Array<{ file: string; bytes: number }>,
+  interactionEvidence: {
+    completionNotices: [] as Array<{
+      id: string;
+      action: string;
+      reports: string[];
+      checkedItem: string;
+      reportCount: number;
+    }>,
+    busyProtectedActions: [] as Array<{
+      id: string;
+      action: string;
+      busyLabels: string[];
+      disabledControl: string;
+      completionFeedback: string;
+      sourceCheckCount: number;
+    }>,
+    featureEntries: [] as Array<{
+      id: string;
+      requirement: string;
+      screenshots: string[];
+      reports: string[];
+      checkedItems: string[];
+      screenshotCount: number;
+      reportCount: number;
+    }>,
+  },
   assertions: [
     "all expected desktop and mobile screenshots exist",
     "all screenshots are valid non-empty PNG files",
@@ -183,6 +338,9 @@ const summary = {
     "reports with consoleErrors have no errors",
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
+    "completion notice coverage is pinned for mutating and long-running Web UI actions",
+    "busy-protected long action controls are pinned to App.tsx source checks",
+    "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
   ],
@@ -226,6 +384,74 @@ summary.fixtures.push({
   file: path.relative(process.cwd(), backupFixturePath),
   bytes: backupFixture.length,
 });
+
+const reportByFileName = new Map(
+  summary.reports.map((report) => [path.basename(report.file), readJson(path.join(process.cwd(), report.file))]),
+);
+const screenshotFileNames = new Set(summary.screenshots.map((screenshot) => path.basename(screenshot.file)));
+
+for (const item of completionNoticeCoverage) {
+  for (const reportFileName of item.reports) {
+    const report = reportByFileName.get(reportFileName);
+    assert(report, `${item.id} completion notice report is missing: ${reportFileName}`);
+    assert(
+      report.checked?.includes(item.checkedItem),
+      `${item.id} completion notice report does not include checked item: ${item.checkedItem}`,
+    );
+  }
+  summary.interactionEvidence.completionNotices.push({
+    id: item.id,
+    action: item.action,
+    reports: [...item.reports],
+    checkedItem: item.checkedItem,
+    reportCount: item.reports.length,
+  });
+}
+
+for (const item of busyProtectedActionCoverage) {
+  for (const sourceCheck of item.sourceChecks) {
+    assert(appSource.includes(sourceCheck), `${item.id} busy-protected source check is missing: ${sourceCheck}`);
+  }
+  for (const label of item.busyLabels) {
+    assert(appSource.includes(label), `${item.id} busy label is missing from App.tsx: ${label}`);
+  }
+  assert(appSource.includes(item.disabledControl), `${item.id} disabled control label is missing from App.tsx`);
+  assert(appSource.includes(item.completionFeedback), `${item.id} completion feedback is missing from App.tsx`);
+  summary.interactionEvidence.busyProtectedActions.push({
+    id: item.id,
+    action: item.action,
+    busyLabels: [...item.busyLabels],
+    disabledControl: item.disabledControl,
+    completionFeedback: item.completionFeedback,
+    sourceCheckCount: item.sourceChecks.length,
+  });
+}
+
+for (const item of featureEntryCoverage) {
+  const checkedItems = "checkedItem" in item ? [item.checkedItem] : [...item.checkedItems];
+  for (const screenshotFileName of item.screenshots) {
+    assert(screenshotFileNames.has(screenshotFileName), `${item.id} feature screenshot is missing: ${screenshotFileName}`);
+  }
+  for (const reportFileName of item.reports) {
+    const report = reportByFileName.get(reportFileName);
+    assert(report, `${item.id} feature report is missing: ${reportFileName}`);
+  }
+  for (const checkedItem of checkedItems) {
+    assert(
+      item.reports.some((reportFileName) => reportByFileName.get(reportFileName)?.checked?.includes(checkedItem)),
+      `${item.id} feature coverage does not include checked item: ${checkedItem}`,
+    );
+  }
+  summary.interactionEvidence.featureEntries.push({
+    id: item.id,
+    requirement: item.requirement,
+    screenshots: [...item.screenshots],
+    reports: [...item.reports],
+    checkedItems,
+    screenshotCount: item.screenshots.length,
+    reportCount: item.reports.length,
+  });
+}
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(summary, null, 2)}\n`);
 console.log(`UI artifact verification passed: ${summary.screenshots.length} screenshots, ${summary.reports.length} reports.`);

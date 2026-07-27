@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T21:31:08.820Z",
+  "generatedAt": "2026-07-27T21:38:14.356Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -676,6 +676,9 @@
       "reports with consoleErrors have no errors",
       "reports with dialogMessages have no unexpected dialogs",
       "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
+      "completion notice coverage is pinned for mutating and long-running Web UI actions",
+      "busy-protected long action controls are pinned to App.tsx source checks",
+      "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
       "web Excel import fixture exists and is non-empty",
       "web backup import ZIP fixture exists and is non-empty"
     ],
