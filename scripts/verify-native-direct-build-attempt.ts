@@ -16,8 +16,32 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const DISPOSABLE_PREBUILD_DIR = "/tmp/bead_count_prebuild_1785160650";
 const WRAPPER_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "gradle", "wrapper", "gradle-wrapper.properties");
+const ROOT_BUILD_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "build.gradle");
 const APP_BUILD_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "app", "build.gradle");
+const APK_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "app", "build", "outputs", "apk", "debug", "app-debug.apk");
+const APK_METADATA_PATH = path.join(
+  DISPOSABLE_PREBUILD_DIR,
+  "android",
+  "app",
+  "build",
+  "outputs",
+  "apk",
+  "debug",
+  "output-metadata.json",
+);
+const MANIFEST_MERGER_REPORT_PATH = path.join(
+  DISPOSABLE_PREBUILD_DIR,
+  "android",
+  "app",
+  "build",
+  "outputs",
+  "logs",
+  "manifest-merger-debug-report.txt",
+);
+const BUILD_LOG_PATH = "/tmp/bead_count_assemble_debug_mirror_1785166300.log";
+const JDK17_HOME = "/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64";
 const GRADLE_DISTRIBUTION_URL = "https://services.gradle.org/distributions/gradle-9.3.1-bin.zip";
+const GRADLE_MIRROR_DISTRIBUTION_URL = "https://mirrors.cloud.tencent.com/gradle/gradle-9.3.1-bin.zip";
 const GRADLE_GITHUB_REDIRECT_TARGET =
   "https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip";
 const GRADLE_PARTIAL_ZIP_PATH = path.join(
@@ -65,8 +89,19 @@ const parseHeaderLocation = (result: RunResult) =>
 const javaVersion = run("java -version");
 const sdkPackages = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --list_installed`, 30000);
 const wrapperProperties = readIfExists(WRAPPER_PATH);
+const rootBuildGradle = readIfExists(ROOT_BUILD_PATH);
 const appBuildGradle = readIfExists(APP_BUILD_PATH);
 const generatedPackageJson = readIfExists(path.join(DISPOSABLE_PREBUILD_DIR, "package.json"));
+const apkMetadataText = readIfExists(APK_METADATA_PATH);
+const apkMetadata = apkMetadataText
+  ? (JSON.parse(apkMetadataText) as {
+      applicationId: string;
+      variantName: string;
+      elements: Array<{ versionCode: number; versionName: string; outputFile: string }>;
+    })
+  : undefined;
+const buildLog = readIfExists(BUILD_LOG_PATH);
+const manifestMergerReport = readIfExists(MANIFEST_MERGER_REPORT_PATH);
 const gradleDistributionHeaderProbe = run(
   `curl -I --max-time 20 --connect-timeout 10 -sS ${GRADLE_DISTRIBUTION_URL}`,
   25000,
@@ -100,16 +135,49 @@ const observedAttempt = {
   },
   gradleBuild: {
     command:
-        "ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 420s ./gradlew :app:assembleDebug --no-daemon --stacktrace",
-    exitCode: 124,
-    result: "gradle_distribution_download_incomplete",
-    failure:
-      "A 420s assembleDebug retry stayed in Gradle wrapper distribution download and was stopped by the outer timeout before APK generation.",
-    retry: {
-      change: "Set disposable wrapper networkTimeout=120000 and reran assembleDebug with a 420s outer timeout",
-      exitCode: 124,
-      failure: "The process printed only the Gradle distribution download line before the outer timeout stopped it.",
-      cacheState: `Only gradle-9.3.1-bin.zip.part (${partialGradleZipBytes} bytes) and .lck files were present under ~/.gradle/wrapper/dists`,
+      "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
+    exitCode: 0,
+    result: "apk_built_with_mirrors",
+    duration: buildLog.match(/BUILD SUCCESSFUL in (.+)$/m)?.[1] ?? "unknown",
+    taskSummary: buildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
+    apk: {
+      path: APK_PATH,
+      presentAtGeneration: existsSync(APK_PATH),
+      bytes: fileSizeIfExists(APK_PATH),
+      metadataPath: APK_METADATA_PATH,
+      metadataPresent: existsSync(APK_METADATA_PATH),
+      applicationId: apkMetadata?.applicationId ?? "unknown",
+      variantName: apkMetadata?.variantName ?? "unknown",
+      versionCode: apkMetadata?.elements[0]?.versionCode ?? 0,
+      versionName: apkMetadata?.elements[0]?.versionName ?? "unknown",
+      outputFile: apkMetadata?.elements[0]?.outputFile ?? "unknown",
+    },
+    buildLog: {
+      path: BUILD_LOG_PATH,
+      presentAtGeneration: existsSync(BUILD_LOG_PATH),
+      buildSuccessful: /BUILD SUCCESSFUL in 4m 46s/.test(buildLog),
+      actionableTasks: buildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
+      usedTencentMavenMirror: buildLog.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/"),
+      completedAssembleDebug: /^> Task :app:assembleDebug$/m.test(buildLog),
+    },
+    workaround: {
+      gradleDistributionMirror: GRADLE_MIRROR_DISTRIBUTION_URL,
+      jdk17Home: JDK17_HOME,
+      tencentMavenMirror: "https://mirrors.cloud.tencent.com/nexus/repository/maven-public/",
+      aliyunMavenMirror: "https://maven.aliyun.com/repository/public",
+      gradleWrapperChangedInDisposableCopy: wrapperProperties.includes(
+        GRADLE_MIRROR_DISTRIBUTION_URL.replace("https://", "https\\://"),
+      ),
+      mavenMirrorsChangedInDisposableCopy:
+        rootBuildGradle.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/") &&
+        rootBuildGradle.includes("https://maven.aliyun.com/repository/public"),
+    },
+    resolvedBlocker: {
+      result: "gradle_distribution_download_incomplete",
+      partialZipPath: GRADLE_PARTIAL_ZIP_PATH,
+      partialZipBytes: partialGradleZipBytes,
+      resolution:
+        "The original services.gradle.org to GitHub wrapper download blocker was bypassed by using the Tencent Cloud Gradle mirror in the disposable wrapper file, then dependency downloads were completed through Tencent Cloud and Aliyun Maven mirrors.",
     },
     networkProbe: {
       distributionUrl: GRADLE_DISTRIBUTION_URL,
@@ -120,7 +188,13 @@ const observedAttempt = {
       partialZipPath: GRADLE_PARTIAL_ZIP_PATH,
       partialZipBytes: partialGradleZipBytes,
       conclusion:
-        "services.gradle.org redirects gradle-9.3.1-bin.zip to the GitHub Gradle distribution release, but the distribution download did not complete in the bounded build window and left only a partial wrapper zip.",
+        "services.gradle.org redirects gradle-9.3.1-bin.zip to the GitHub Gradle distribution release; the earlier bounded wrapper download left only a partial zip, so the successful build used a Gradle mirror in the disposable project.",
+    },
+    manifestMergerReport: {
+      path: MANIFEST_MERGER_REPORT_PATH,
+      presentAtGeneration: existsSync(MANIFEST_MERGER_REPORT_PATH),
+      bytes: fileSizeIfExists(MANIFEST_MERGER_REPORT_PATH),
+      recordsVersionCode: /android:versionCode/.test(manifestMergerReport),
     },
   },
 };
@@ -141,6 +215,7 @@ const report = {
     wrapperPath: WRAPPER_PATH,
     wrapperPresent: existsSync(WRAPPER_PATH),
     gradleDistribution: wrapperProperties.match(/^distributionUrl=(.+)$/m)?.[1] ?? "unknown",
+    rootBuildPath: ROOT_BUILD_PATH,
     appBuildPath: APP_BUILD_PATH,
     applicationId: observedAttempt.prebuild.generatedApplicationId,
   },
@@ -149,12 +224,14 @@ const report = {
     "Expo prebuild can generate an Android native project in a disposable copy",
     "Generated Android project uses applicationId com.anonymous.bead_count",
     "Generated Gradle wrapper requires gradle-9.3.1-bin.zip",
-    "Direct assembleDebug did not reach APK generation because Gradle wrapper distribution download did not complete during the bounded retry",
-    "Gradle distribution header probe redirects to the GitHub Gradle distribution release URL",
-    "A bounded range probe can reach the redirected release asset, but the full Gradle wrapper download did not complete and the local wrapper cache contains only a partial zip",
+    "Direct assembleDebug reached BUILD SUCCESSFUL after the disposable wrapper was pointed at the Tencent Cloud Gradle mirror",
+    "The disposable Android build.gradle uses Tencent Cloud and Aliyun Maven mirrors before google() and mavenCentral()",
+    "The generated debug APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+    "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
+    "The earlier services.gradle.org to GitHub wrapper download blocker is retained as resolved network evidence",
   ],
   limitation:
-    "This records direct native build feasibility only. No APK was produced, installed, launched, or used to execute native picker, share-sheet, gesture, responsiveness, or visual review cases. The latest network probe shows the required Gradle distribution redirects to GitHub, but the distribution download did not complete in the bounded build window and left only a partial wrapper zip.",
+    "This records direct native APK build feasibility and the generated debug APK. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
 };
 
 assert.equal(report.disposablePrebuild.androidDirPresent, true, "disposable Expo prebuild did not create android/");
@@ -166,9 +243,17 @@ assert(
 assert.equal(observedAttempt.prebuild.generatedApplicationId, "com.anonymous.bead_count", "generated applicationId mismatch");
 assert.equal(
   observedAttempt.gradleBuild.result,
-  "gradle_distribution_download_incomplete",
+  "apk_built_with_mirrors",
   "direct build result changed unexpectedly",
 );
+assert.equal(observedAttempt.gradleBuild.apk.presentAtGeneration, true, "debug APK was not generated");
+assert(observedAttempt.gradleBuild.apk.bytes > 100 * 1024 * 1024, "debug APK is unexpectedly small");
+assert.equal(observedAttempt.gradleBuild.apk.applicationId, "com.anonymous.bead_count", "APK applicationId mismatch");
+assert.equal(observedAttempt.gradleBuild.apk.outputFile, "app-debug.apk", "APK output filename mismatch");
+assert.equal(observedAttempt.gradleBuild.buildLog.buildSuccessful, true, "successful Gradle build log is missing");
+assert.equal(observedAttempt.gradleBuild.buildLog.completedAssembleDebug, true, "assembleDebug task was not recorded");
+assert.equal(observedAttempt.gradleBuild.workaround.gradleWrapperChangedInDisposableCopy, true, "Gradle mirror was not recorded");
+assert.equal(observedAttempt.gradleBuild.workaround.mavenMirrorsChangedInDisposableCopy, true, "Maven mirrors were not recorded");
 assert.equal(
   observedAttempt.gradleBuild.networkProbe.redirectLocation,
   GRADLE_GITHUB_REDIRECT_TARGET,
@@ -178,8 +263,12 @@ assert(
   observedAttempt.gradleBuild.networkProbe.partialZipBytes > 0,
   "Gradle wrapper partial zip should exist after bounded download attempt",
 );
-assert.equal(/No APK was produced/.test(report.limitation), true, "direct build limitation must keep APK gap explicit");
+assert.equal(
+  /Build success does not execute OS pickers/.test(report.limitation),
+  true,
+  "direct build limitation must keep runtime validation gap explicit",
+);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log("Native direct build attempt recorded: Gradle distribution download stayed incomplete.");
+console.log("Native direct build attempt recorded: APK built with Gradle and Maven mirrors.");

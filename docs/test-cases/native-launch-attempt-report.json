@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T14:31:23.893Z",
+  "generatedAt": "2026-07-27T15:55:41.168Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -35,7 +35,9 @@
       "stdoutTail": [
         "7.0"
       ],
-      "stderrTail": []
+      "stderrTail": [
+        "Warning: This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times."
+      ]
     },
     "installedPackages": {
       "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/data00/home/liucaiyu/Android/Sdk --list_installed",
@@ -43,16 +45,23 @@
       "signal": null,
       "stdoutTail": [
         "Loading package information...                                                  \rLoading local repository...                                                     \r[=========                              ] 25% Loading local repository...       \r[=========                              ] 25% Fetch remote repository...        \r[=======================================] 100% Fetch remote repository...       \rInstalled packages:",
-        "  Path                                        | Version | Description                                | Location                                   ",
-        "  -------                                     | ------- | -------                                    | -------                                    ",
-        "  emulator                                    | 36.6.11 | Android Emulator                           | emulator                                   ",
-        "  platform-tools                              | 37.0.0  | Android SDK Platform-Tools                 | platform-tools                             ",
-        "  platforms;android-30                        | 3       | Android SDK Platform 30                    | platforms/android-30                       ",
-        "  platforms;android-35                        | 2       | Android SDK Platform 35                    | platforms/android-35                       ",
-        "  system-images;android-30;google_apis;x86_64 | 16      | Google APIs Intel x86_64 Atom System Image | system-images/android-30/google_apis/x86_64",
-        "  system-images;android-35;google_apis;x86_64 | 9       | Google APIs Intel x86_64 Atom System Image | system-images/android-35/google_apis/x86_64"
+        "  Path                                        | Version       | Description                                | Location                                   ",
+        "  -------                                     | -------       | -------                                    | -------                                    ",
+        "  build-tools;35.0.0                          | 35.0.0        | Android SDK Build-Tools 35                 | build-tools/35.0.0                         ",
+        "  build-tools;36.0.0                          | 36.0.0        | Android SDK Build-Tools 36                 | build-tools/36.0.0                         ",
+        "  cmake;3.22.1                                | 3.22.1        | CMake 3.22.1                               | cmake/3.22.1                               ",
+        "  emulator                                    | 36.6.11       | Android Emulator                           | emulator                                   ",
+        "  ndk;27.1.12297006                           | 27.1.12297006 | NDK (Side by side) 27.1.12297006           | ndk/27.1.12297006                          ",
+        "  platform-tools                              | 37.0.0        | Android SDK Platform-Tools                 | platform-tools                             ",
+        "  platforms;android-30                        | 3             | Android SDK Platform 30                    | platforms/android-30                       ",
+        "  platforms;android-35                        | 2             | Android SDK Platform 35                    | platforms/android-35                       ",
+        "  platforms;android-36                        | 2             | Android SDK Platform 36                    | platforms/android-36                       ",
+        "  system-images;android-30;google_apis;x86_64 | 16            | Google APIs Intel x86_64 Atom System Image | system-images/android-30/google_apis/x86_64",
+        "  system-images;android-35;google_apis;x86_64 | 9             | Google APIs Intel x86_64 Atom System Image | system-images/android-35/google_apis/x86_64"
       ],
-      "stderrTail": []
+      "stderrTail": [
+        "Warning: This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times."
+      ]
     },
     "avdList": {
       "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/avdmanager list avd",
@@ -87,7 +96,8 @@
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
-        "List of devices attached"
+        "List of devices attached",
+        "emulator-5584          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:7"
       ],
       "stderrTail": []
     }
@@ -113,6 +123,106 @@
       "emulatorProcessFailure": "Segmentation fault (core dumped)",
       "result": "emulator_crashed_during_expo_go_fetch"
     }
+  },
+  "directApkAttempt": {
+    "observedAt": "2026-07-27",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5584",
+    "packageName": "com.anonymous.bead_count",
+    "apk": {
+      "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+      "presentAtGeneration": true,
+      "bytes": 136872173
+    },
+    "deviceEvidence": {
+      "androidRelease": "15",
+      "abi": "x86_64",
+      "wmSize": "720x1280",
+      "wmDensity": "320",
+      "sysBootCompleted": "1"
+    },
+    "installEvidence": {
+      "command": "adb -s emulator-5584 install -r -t /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+      "result": "Success",
+      "packagePath": "package:/data/app/~~JyexDOZZQbmYKtAMb3s-vA==/com.anonymous.bead_count-tWRnZQ5TAHtywWVA556BNg==/base.apk",
+      "packagePathPresent": true,
+      "packageDumpPresent": true,
+      "versionCodeTargetSdk": "versionCode=1 minSdk=24 targetSdk=36",
+      "firstInstallTime": "2026-07-27 23:44:11"
+    },
+    "launchEvidence": {
+      "command": "adb -s emulator-5584 shell monkey -p com.anonymous.bead_count -c android.intent.category.LAUNCHER 1",
+      "monkeyEventsInjected": 1,
+      "pid": "2686",
+      "focusedApp": "ActivityRecord{2d49a41 u0 com.anonymous.bead_count/.MainActivity t8}",
+      "currentFocus": "Window{b48760f u0 Application Not Responding: com.anonymous.bead_count}",
+      "mainActivityVisible": true,
+      "mainActivityWindowPresent": true
+    },
+    "responsivenessEvidence": {
+      "processMarkedNotResponding": true,
+      "anrDialogFocused": true,
+      "totalFramesRendered": 6,
+      "jankyFramesLine": "Janky frames: 6 (100.00%)",
+      "p50FrameTime": "50th percentile: 4950ms",
+      "meminfoTimedOutDuringManualProbe": true,
+      "result": "launched_but_native_runtime_not_responsive"
+    },
+    "artifacts": {
+      "firstScreenshot": {
+        "path": "docs/test-cases/native-runtime/android-api35-launch.png",
+        "presentAtGeneration": true,
+        "bytes": 36250
+      },
+      "after60sScreenshot": {
+        "path": "docs/test-cases/native-runtime/android-api35-launch-after-60s.png",
+        "presentAtGeneration": true,
+        "bytes": 35373
+      },
+      "window": {
+        "path": "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
+        "presentAtGeneration": true,
+        "bytes": 38309
+      },
+      "activity": {
+        "path": "docs/test-cases/native-runtime/android-api35-dumpsys-activity.txt",
+        "presentAtGeneration": true,
+        "bytes": 24892
+      },
+      "processes": {
+        "path": "docs/test-cases/native-runtime/android-api35-dumpsys-processes.txt",
+        "presentAtGeneration": true,
+        "bytes": 226552
+      },
+      "gfxinfo": {
+        "path": "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
+        "presentAtGeneration": true,
+        "bytes": 4344
+      },
+      "package": {
+        "path": "docs/test-cases/native-runtime/android-api35-package.txt",
+        "presentAtGeneration": true,
+        "bytes": 9606
+      },
+      "pmPath": {
+        "path": "docs/test-cases/native-runtime/android-api35-pm-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 104
+      },
+      "logcat": {
+        "path": "docs/test-cases/native-runtime/android-api35-logcat-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 230239
+      }
+    },
+    "checks": [
+      "API 35 lightweight emulator reached sys.boot_completed=1",
+      "Debug APK installed successfully with adb install -r -t",
+      "Package manager records com.anonymous.bead_count versionCode=1 minSdk=24 targetSdk=36",
+      "Launcher intent started com.anonymous.bead_count/.MainActivity and dumpsys recorded app windows for MainActivity",
+      "Saved screenshots, window/activity/process dumps, gfxinfo, package info, and logcat tail under docs/test-cases/native-runtime",
+      "Runtime did not become usable: dumpsys focused an Application Not Responding dialog for com.anonymous.bead_count and gfxinfo recorded 100% janky frames"
+    ]
   },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
@@ -184,7 +294,9 @@
     "Android API 30 platform and Google APIs x86_64 system image are installed",
     "bead_count_api30_light AVD exists with a reduced display, RAM, and CPU profile",
     "A bounded Expo Android launch attempt reached Expo Go fetch on the booted API 30 emulator",
-    "The emulator process crashed before app installation, launch, picker, share-sheet, gesture, or native responsiveness validation could be recorded"
+    "The emulator process crashed before app installation, launch, picker, share-sheet, gesture, or native responsiveness validation could be recorded",
+    "A direct debug APK later installed and launched on bead_count_api35_light",
+    "The direct APK launch produced native Activity evidence, but the app/runtime became non-responsive before picker, share-sheet, gesture, or visual validation could be executed"
   ],
-  "limitation": "This records the native app launch attempt only. The emulator crashed during Expo Go fetch, so this is blocker evidence rather than native runtime validation evidence."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 35 direct APK launch installed and displayed MainActivity, but the software-emulated runtime became non-responsive with an ANR dialog and 100% janky recorded frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
 }

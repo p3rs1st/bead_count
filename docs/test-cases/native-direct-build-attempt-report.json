@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T14:31:38.764Z",
+  "generatedAt": "2026-07-27T15:56:47.975Z",
   "passed": true,
   "environment": {
     "javaVersion": [
@@ -17,7 +17,8 @@
     "androidDirPresent": true,
     "wrapperPath": "/tmp/bead_count_prebuild_1785160650/android/gradle/wrapper/gradle-wrapper.properties",
     "wrapperPresent": true,
-    "gradleDistribution": "https\\://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
+    "gradleDistribution": "https\\://mirrors.cloud.tencent.com/gradle/gradle-9.3.1-bin.zip",
+    "rootBuildPath": "/tmp/bead_count_prebuild_1785160650/android/build.gradle",
     "appBuildPath": "/tmp/bead_count_prebuild_1785160650/android/app/build.gradle",
     "applicationId": "com.anonymous.bead_count"
   },
@@ -32,15 +33,44 @@
       "generatedRunScript": true
     },
     "gradleBuild": {
-      "command": "ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 420s ./gradlew :app:assembleDebug --no-daemon --stacktrace",
-      "exitCode": 124,
-      "result": "gradle_distribution_download_incomplete",
-      "failure": "A 420s assembleDebug retry stayed in Gradle wrapper distribution download and was stopped by the outer timeout before APK generation.",
-      "retry": {
-        "change": "Set disposable wrapper networkTimeout=120000 and reran assembleDebug with a 420s outer timeout",
-        "exitCode": 124,
-        "failure": "The process printed only the Gradle distribution download line before the outer timeout stopped it.",
-        "cacheState": "Only gradle-9.3.1-bin.zip.part (534528 bytes) and .lck files were present under ~/.gradle/wrapper/dists"
+      "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
+      "exitCode": 0,
+      "result": "apk_built_with_mirrors",
+      "duration": "4m 46s",
+      "taskSummary": "193 actionable tasks: 86 executed, 107 up-to-date",
+      "apk": {
+        "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+        "presentAtGeneration": true,
+        "bytes": 136872173,
+        "metadataPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/output-metadata.json",
+        "metadataPresent": true,
+        "applicationId": "com.anonymous.bead_count",
+        "variantName": "debug",
+        "versionCode": 1,
+        "versionName": "1.0.0",
+        "outputFile": "app-debug.apk"
+      },
+      "buildLog": {
+        "path": "/tmp/bead_count_assemble_debug_mirror_1785166300.log",
+        "presentAtGeneration": true,
+        "buildSuccessful": true,
+        "actionableTasks": "193 actionable tasks: 86 executed, 107 up-to-date",
+        "usedTencentMavenMirror": true,
+        "completedAssembleDebug": true
+      },
+      "workaround": {
+        "gradleDistributionMirror": "https://mirrors.cloud.tencent.com/gradle/gradle-9.3.1-bin.zip",
+        "jdk17Home": "/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64",
+        "tencentMavenMirror": "https://mirrors.cloud.tencent.com/nexus/repository/maven-public/",
+        "aliyunMavenMirror": "https://maven.aliyun.com/repository/public",
+        "gradleWrapperChangedInDisposableCopy": true,
+        "mavenMirrorsChangedInDisposableCopy": true
+      },
+      "resolvedBlocker": {
+        "result": "gradle_distribution_download_incomplete",
+        "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
+        "partialZipBytes": 661504,
+        "resolution": "The original services.gradle.org to GitHub wrapper download blocker was bypassed by using the Tencent Cloud Gradle mirror in the disposable wrapper file, then dependency downloads were completed through Tencent Cloud and Aliyun Maven mirrors."
       },
       "networkProbe": {
         "distributionUrl": "https://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
@@ -50,56 +80,50 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 27 Jul 2026 14:31:25 GMT",
+            "Date: Mon, 27 Jul 2026 15:56:26 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a21c59029efb3ceb-LAX"
+            "CF-RAY: a21cd58acca62efe-LAX"
           ],
           "stderrTail": []
         },
         "redirectLocation": "https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
         "followProbe": {
           "command": "curl -L --max-time 20 --connect-timeout 10 --range 0-0 -o /dev/null -w 'http_code=%{http_code}\\nurl_effective=%{url_effective}\\nremote_ip=%{remote_ip}\\ntime_total=%{time_total}\\n' -sS https://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
-          "exitCode": 0,
+          "exitCode": 28,
           "signal": null,
           "stdoutTail": [
-            "http_code=206",
-            "url_effective=https://release-assets.githubusercontent.com/...redacted...",
-            "remote_ip=185.199.108.133",
-            "time_total=12.456218"
+            "http_code=307",
+            "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
+            "remote_ip=104.16.73.101",
+            "time_total=11.137688"
           ],
-          "stderrTail": []
+          "stderrTail": [
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+          ]
         },
         "githubReleaseProbe": {
           "command": "curl -I --max-time 20 --connect-timeout 10 -sS https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-          "exitCode": 0,
+          "exitCode": 28,
           "signal": null,
-          "stdoutTail": [
-            "HTTP/2 302 ",
-            "date: Mon, 27 Jul 2026 14:30:30 GMT",
-            "content-type: text/html; charset=utf-8",
-            "vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With",
-            "location: https://release-assets.githubusercontent.com/...redacted...",
-            "cache-control: no-cache",
-            "strict-transport-security: max-age=31536000; includeSubdomains; preload",
-            "x-frame-options: deny",
-            "x-content-type-options: nosniff",
-            "x-xss-protection: 0",
-            "referrer-policy: no-referrer-when-downgrade",
-            "content-security-policy: default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com; script-src github.githubassets.com; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
-            "server: github.com",
-            "content-length: 0",
-            "x-github-request-id: 8C45:6E5EF:2330FE8:25CECEE:6A676BCA"
-          ],
-          "stderrTail": []
+          "stdoutTail": [],
+          "stderrTail": [
+            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+          ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
-        "partialZipBytes": 534528,
-        "conclusion": "services.gradle.org redirects gradle-9.3.1-bin.zip to the GitHub Gradle distribution release, but the distribution download did not complete in the bounded build window and left only a partial wrapper zip."
+        "partialZipBytes": 661504,
+        "conclusion": "services.gradle.org redirects gradle-9.3.1-bin.zip to the GitHub Gradle distribution release; the earlier bounded wrapper download left only a partial zip, so the successful build used a Gradle mirror in the disposable project."
+      },
+      "manifestMergerReport": {
+        "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/logs/manifest-merger-debug-report.txt",
+        "presentAtGeneration": true,
+        "bytes": 118814,
+        "recordsVersionCode": true
       }
     }
   },
@@ -107,9 +131,11 @@
     "Expo prebuild can generate an Android native project in a disposable copy",
     "Generated Android project uses applicationId com.anonymous.bead_count",
     "Generated Gradle wrapper requires gradle-9.3.1-bin.zip",
-    "Direct assembleDebug did not reach APK generation because Gradle wrapper distribution download did not complete during the bounded retry",
-    "Gradle distribution header probe redirects to the GitHub Gradle distribution release URL",
-    "A bounded range probe can reach the redirected release asset, but the full Gradle wrapper download did not complete and the local wrapper cache contains only a partial zip"
+    "Direct assembleDebug reached BUILD SUCCESSFUL after the disposable wrapper was pointed at the Tencent Cloud Gradle mirror",
+    "The disposable Android build.gradle uses Tencent Cloud and Aliyun Maven mirrors before google() and mavenCentral()",
+    "The generated debug APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+    "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
+    "The earlier services.gradle.org to GitHub wrapper download blocker is retained as resolved network evidence"
   ],
-  "limitation": "This records direct native build feasibility only. No APK was produced, installed, launched, or used to execute native picker, share-sheet, gesture, responsiveness, or visual review cases. The latest network probe shows the required Gradle distribution redirects to GitHub, but the distribution download did not complete in the bounded build window and left only a partial wrapper zip."
+  "limitation": "This records direct native APK build feasibility and the generated debug APK. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json."
 }

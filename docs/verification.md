@@ -256,15 +256,20 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies that the Android API 30 SDK package and reduced `bead_count_api30_light` AVD exist.
    - Records the bounded API 30 launch attempt where the emulator reached `sys.boot_completed=1`, Expo started Metro, and Expo began fetching Expo Go for `exp://127.0.0.1:8084`.
    - Records the blocker result: the emulator process crashed with a segmentation fault before the app installed or opened.
+   - Records the later API 35 direct APK attempt where `app-debug.apk` installed successfully and launched `com.anonymous.bead_count/.MainActivity`.
+   - Records the blocker result from that direct APK launch: the software-emulated runtime focused an `Application Not Responding` dialog for `com.anonymous.bead_count`, and `gfxinfo` recorded `Janky frames: 6 (100.00%)`.
+   - Saves API 35 screenshots, window/activity/process dumps, `gfxinfo`, package info, `pm path`, and logcat tail under `docs/test-cases/native-runtime/`.
    - Saves `docs/test-cases/native-launch-attempt-report.json`.
    - This is blocker evidence, not native runtime validation evidence.
 
 20. Native direct build attempt:
    - Records that `npx expo prebuild --platform android --no-install` can generate an Android project in a disposable copy under `/tmp`.
    - Records that the generated project uses application id `com.anonymous.bead_count` and Gradle wrapper `gradle-9.3.1-bin.zip`.
-   - Records the direct APK build blocker: `./gradlew :app:assembleDebug` failed before compilation because the Gradle wrapper distribution download from `services.gradle.org` timed out.
+   - Records the resolved direct APK build path: the disposable wrapper uses the Tencent Cloud Gradle mirror, the disposable top-level Gradle file uses Tencent Cloud and Aliyun Maven mirrors, and the build runs with a user-local JDK 17.
+   - Records `BUILD SUCCESSFUL in 4m 46s`, `193 actionable tasks: 86 executed, 107 up-to-date`, and generated `/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk`.
+   - Retains the original network blocker as resolved evidence: `services.gradle.org` redirects Gradle 9.3.1 to GitHub, where the bounded wrapper download had left only a partial zip.
    - Saves `docs/test-cases/native-direct-build-attempt-report.json`.
-   - This does not produce, install, or launch an APK.
+   - This proves APK build feasibility only; picker, share-sheet, gesture, responsiveness, and visual review evidence are recorded separately and still require a usable native runtime.
 
 21. Android emulator probe:
    - Verifies the user-level Android SDK, platform-tools, emulator, API 35 system image, and reduced `bead_count_api35_light` AVD.
@@ -318,9 +323,11 @@ Current native readiness is saved in `docs/test-cases/native-readiness-report.js
 
 Android SDK tools, an API 35 x86_64 system image, the original `bead_count_api35` AVD, and the reduced `bead_count_api35_light` AVD are installed under `/data00/home/liucaiyu/Android/Sdk`. The current probe in `docs/test-cases/android-emulator-probe-report.json` reaches adb-online state on the reduced AVD under software acceleration, but this host lacks KVM hardware virtualization and the recorded probe does not establish app launch or native/manual execution evidence.
 
-Android API 30 platform and Google APIs x86_64 image are also installed, with reduced `bead_count_api30_light` AVD. The recorded launch attempt in `docs/test-cases/native-launch-attempt-report.json` reached `sys.boot_completed=1` and Expo Go fetch, then the emulator crashed with a segmentation fault before the app installed or opened. Native picker, share-sheet, gesture, responsiveness, and native screen review therefore remain blocked on a stable simulator or real device.
+Android API 30 platform and Google APIs x86_64 image are also installed, with reduced `bead_count_api30_light` AVD. The recorded launch attempt in `docs/test-cases/native-launch-attempt-report.json` reached `sys.boot_completed=1` and Expo Go fetch, then the emulator crashed with a segmentation fault before the app installed or opened.
 
-The direct native build path was also tested in a disposable prebuild copy. `docs/test-cases/native-direct-build-attempt-report.json` records that Android prebuild succeeded, but `assembleDebug` did not produce an APK because the Gradle wrapper distribution download for `gradle-9.3.1-bin.zip` did not complete during the bounded retry window. The wrapper URL redirects to the GitHub Gradle distribution release and the local wrapper cache contains only a partial zip, so the direct APK install path is not available from the current workstation evidence.
+The direct native build path was also tested in a disposable prebuild copy. `docs/test-cases/native-direct-build-attempt-report.json` records that Android prebuild and `assembleDebug` now succeed after using a Tencent Cloud Gradle wrapper mirror, Tencent Cloud and Aliyun Maven mirrors, and a user-local JDK 17. The generated debug APK is `/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk`, with application id `com.anonymous.bead_count`, versionCode `1`, and size `136872173` bytes.
+
+The direct APK install path was then tested on `bead_count_api35_light`. `docs/test-cases/native-launch-attempt-report.json` records `adb install -r -t` success and a launcher start of `com.anonymous.bead_count/.MainActivity`; detailed evidence is saved under `docs/test-cases/native-runtime/`. The app reached native Activity/window creation, but the emulator/runtime became non-responsive: `dumpsys window` focused an `Application Not Responding: com.anonymous.bead_count` dialog, `dumpsys activity processes` marked `mNotResponding=true`, and `gfxinfo` recorded `Janky frames: 6 (100.00%)`. Native picker, share-sheet, gesture, responsiveness, and native screen review therefore remain blocked on a stable simulator or real device.
 
 1. Patterns tab:
    - Import a clean grid pattern image on a native device or simulator.

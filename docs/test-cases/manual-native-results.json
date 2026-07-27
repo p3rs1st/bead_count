@@ -3,15 +3,16 @@
   "updatedAt": "2026-07-27",
   "summary": {
     "overallStatus": "blocked",
-    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the software-emulated Android launch path crashes before app validation and no real-device evidence has been recorded.",
+    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the API 30 Expo Go path crashes, the API 35 direct APK path reaches MainActivity but becomes non-responsive with an ANR, and no real-device evidence has been recorded.",
     "testedBy": "TRAE CLI",
-    "executionWindow": "2026-07-27T11:38:50Z/2026-07-27T17:40:00Z",
+    "executionWindow": "2026-07-27T11:38:50Z/2026-07-27T15:56:00Z",
     "environments": [
       "Workstation /data00/home/liucaiyu/bead_count",
       "npx expo available",
       "Android SDK adb/emulator available under /data00/home/liucaiyu/Android/Sdk",
       "bead_count_api30_light reached sys.boot_completed=1 but crashed during Expo Go fetch",
-      "direct Android prebuild succeeded but assembleDebug was blocked by Gradle wrapper download timeout",
+      "direct Android prebuild and assembleDebug succeeded in /tmp with a Tencent Gradle mirror, Tencent/Aliyun Maven mirrors, and user-local JDK 17",
+      "bead_count_api35_light installed app-debug.apk and launched com.anonymous.bead_count/.MainActivity, then focused an Application Not Responding dialog with 100% janky frames in gfxinfo",
       "xcrun unavailable"
     ]
   },
@@ -21,105 +22,119 @@
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 direct APK installed and launched MainActivity but became non-responsive; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
+        "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/completion-audit-report.json"
       ],
-      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened, and the direct APK build path did not produce an installable app."
+      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened. The direct APK build produced and installed app-debug.apk on API 35, but the app became non-responsive before picker interaction."
     },
     {
       "caseId": "native-pattern-downloaded-webp",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 direct APK installed and launched MainActivity but became non-responsive; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
+        "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/patterns/pixelbeads-cute-cat.webp"
       ],
-      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. Neither the Expo Go route nor direct APK route reached a running app, so platform picker behavior remains unverified."
+      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. The Expo Go route crashed, and the direct APK route reached MainActivity but immediately became non-responsive, so platform picker behavior remains unverified."
     },
     {
       "caseId": "native-backup-import",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 direct APK installed and launched MainActivity but became non-responsive; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
+        "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/ui/web-import-backup.zip"
       ],
-      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, but native picker and merge behavior still need a stable device, simulator, or successful direct APK install target."
+      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, and direct APK install succeeded, but the API 35 runtime became non-responsive before native picker interaction."
     },
     {
       "caseId": "native-export-share-sheets",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 direct APK installed and launched MainActivity but became non-responsive; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
+        "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "src/lib/files.ts"
       ],
-      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, but the emulator launch path crashed and direct APK build did not produce an app, so native share-sheet behavior remains unverified."
+      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, and direct APK build/install succeeded, but the app became non-responsive before share-sheet actions could be triggered."
     },
     {
       "caseId": "native-runtime-responsiveness",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 direct APK installed and launched MainActivity but became non-responsive; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/test-cases/native-runtime/android-api35-dumpsys-processes.txt",
+        "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
         "docs/test-cases/manual-native-plan.json",
         "src/lib/patternRecognition.ts"
       ],
-      "observations": "Cannot observe native runtime responsiveness during pattern recognition, backup import, or export on this machine. Web and static evidence exists, but native launch crashed and direct APK build did not complete."
+      "observations": "Native runtime responsiveness was probed on API 35 after direct APK install. The app reached MainActivity, but dumpsys marked com.anonymous.bead_count mNotResponding=true and gfxinfo recorded Janky frames: 6 (100.00%), so long-action responsiveness remains blocked rather than passed."
     },
     {
       "caseId": "native-zoom-gesture",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 direct APK installed and launched MainActivity but became non-responsive; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
+        "docs/test-cases/native-runtime/android-api35-launch-after-60s.png",
         "docs/test-cases/manual-native-plan.json",
         "App.tsx"
       ],
-      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but touch gesture behavior still needs stable native execution evidence from a running app."
+      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but the direct APK runtime became non-responsive before touch gesture behavior could be tested."
     },
     {
       "caseId": "human-visual-review",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with saved Web screenshots available, but native screens unavailable for review because the emulator launch attempt crashed and no real-device run was completed.",
+      "environment": "Workstation with saved Web screenshots plus API 35 direct APK launch screenshots available, but native review cannot pass because the direct APK runtime focused an ANR dialog and no real-device run was completed.",
       "evidence": [
         "docs/test-cases/visual-review-report.json",
         "docs/test-cases/ui-artifact-report.json",
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
-        "docs/test-cases/native-direct-build-attempt-report.json"
+        "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/test-cases/native-runtime/android-api35-launch.png",
+        "docs/test-cases/native-runtime/android-api35-launch-after-60s.png"
       ],
-      "observations": "Automated screenshot-substance and layout audits exist for Web, but final human visual review including native screens cannot be completed until stable native execution is available."
+      "observations": "Automated screenshot-substance and layout audits exist for Web. API 35 native launch screenshots were captured, but the app/runtime focused an ANR dialog, so final human visual review including usable native screens cannot be completed until stable native execution is available."
     }
   ]
 }
