@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -24,9 +25,22 @@ type AndroidSdkCandidate = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-readiness-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-readiness.ts",
+  "package.json",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/android-emulator-probe-report.json",
+] as const;
 
 const readJson = <T>(relativePath: string) => JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
 const fileExists = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 const run = (cmd: string, args: string[]) =>
   spawnSync(cmd, args, {
     cwd: process.cwd(),
@@ -348,6 +362,7 @@ const blockers = [
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   automatedNativeReady,
   manualExpoStartReady,
   readiness: {

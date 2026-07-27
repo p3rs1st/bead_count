@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -30,6 +31,7 @@ type ArtifactInfo = {
 
 type NativeDeviceEvidenceReport = {
   generatedAt: string;
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
   passed: boolean;
   status: "blocked" | "evidence_collected";
   selectedSerial: string;
@@ -76,8 +78,16 @@ const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
 const MAIN_ACTIVITY = `${PACKAGE_NAME}/.MainActivity`;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const sourceSnapshotPaths = ["scripts/verify-native-device-evidence.ts"] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 const run = (command: string, timeout = 15000): RunResult => {
   const result = spawnSync("bash", ["-lc", command], {
     cwd: process.cwd(),
@@ -183,6 +193,7 @@ const commandArtifacts = {
 
 const blockedReport: NativeDeviceEvidenceReport = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   status: "blocked",
   selectedSerial: selectedSerial ?? "",
@@ -253,6 +264,7 @@ if (selectedSerial) {
 
   report = {
     generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
     passed: true,
     status: deviceEvidenceReady ? "evidence_collected" : "blocked",
     selectedSerial,

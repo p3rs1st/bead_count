@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -18,8 +19,19 @@ const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const EMULATOR = path.join(SDK_ROOT, "emulator", "emulator");
 const AVDMANAGER = path.join(SDK_ROOT, "cmdline-tools", "latest", "bin", "avdmanager");
 const NATIVE_LAUNCH_REPORT = path.join(ARTIFACT_DIR, "native-launch-attempt-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-unblocker.ts",
+  "docs/test-cases/native-launch-attempt-report.json",
+] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 const run = (command: string, timeout = 15000): CommandResult => {
   const result = spawnSync("bash", ["-lc", command], {
     cwd: process.cwd(),
@@ -131,6 +143,7 @@ const localUnblockerAvailable = realOrStableDeviceAvailable || hardwareAccelerat
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   currentEnvironment: {
     androidSdkRoot: SDK_ROOT,

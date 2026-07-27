@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T21:50:45.354Z",
+  "generatedAt": "2026-07-27T21:55:38.172Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -613,7 +613,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "f57c3f31619b72300c9631abd7c3806251518db09d6761a6d52a49660b19139c"
+          "sha256": "7dad693bf2e27eae8e38833783d1ce9562cb5955458e0c12c93a54024f9062d2"
         }
       ],
       "nativeManualResultDraft": [
@@ -624,6 +624,40 @@
         {
           "file": "docs/test-cases/manual-native-plan.json",
           "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
+        }
+      ],
+      "nativeUnblocker": [
+        {
+          "file": "scripts/verify-native-unblocker.ts",
+          "sha256": "9f549e014040ddeeb200fb0c283551ecc511148a214c5e3a429e6e0acb5149dc"
+        },
+        {
+          "file": "docs/test-cases/native-launch-attempt-report.json",
+          "sha256": "70a5fb649f0df8dce1e3c4cba7acf289b51d9af018df5bc528c6d3be2e44e3e3"
+        }
+      ],
+      "nativeDeviceEvidence": [
+        {
+          "file": "scripts/verify-native-device-evidence.ts",
+          "sha256": "611137d19e3020d28ffbd5d92f4c57e4658e8471d5c9a069d317c800f18bb5e7"
+        }
+      ],
+      "nativeReadiness": [
+        {
+          "file": "scripts/verify-native-readiness.ts",
+          "sha256": "322422f3e7ac7ab15b44d6f354a388170b1748023581d99c2a4d884c921fd37e"
+        },
+        {
+          "file": "package.json",
+          "sha256": "68de1c462e23af99eb752c3aee33087a27d71b2b38193b0f5e41652c8cf14805"
+        },
+        {
+          "file": "docs/test-cases/manual-native-plan.json",
+          "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
+        },
+        {
+          "file": "docs/test-cases/android-emulator-probe-report.json",
+          "sha256": "08f2b326d1d41a590e188461949cebdfc5721670b20c2c38f107370aea70e7c0"
         }
       ]
     },

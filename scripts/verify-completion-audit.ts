@@ -153,6 +153,19 @@ const expectedManualPlanNegativeSourceSnapshotFiles = [
   "scripts/verify-manual-plan.ts",
   "docs/test-cases/manual-native-results.json",
 ] as const;
+const expectedNativeUnblockerSourceSnapshotFiles = [
+  "scripts/verify-native-unblocker.ts",
+  "docs/test-cases/native-launch-attempt-report.json",
+] as const;
+const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
+  "scripts/verify-native-device-evidence.ts",
+] as const;
+const expectedNativeReadinessSourceSnapshotFiles = [
+  "scripts/verify-native-readiness.ts",
+  "package.json",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/android-emulator-probe-report.json",
+] as const;
 const expectedCompletionNoticeEvidence = [
   {
     id: "inventory-edit",
@@ -476,6 +489,7 @@ const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contrac
   limitation: string;
 };
 const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readiness-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   automatedNativeReady: boolean;
   manualExpoStartReady: boolean;
   readiness: {
@@ -892,6 +906,7 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
   limitation: string;
 };
 const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unblocker-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   currentEnvironment: {
     adbExists: boolean;
@@ -925,6 +940,7 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
   limitation: string;
 };
 const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-device-evidence-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   status: "blocked" | "evidence_collected";
   selectedSerial: string;
@@ -2101,6 +2117,11 @@ assert(
     /quick UI capture retry reached sys.boot_completed=1/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
+assertSourceSnapshotsCurrent(
+  "native unblocker report",
+  nativeUnblockerReport.sourceSnapshots,
+  expectedNativeUnblockerSourceSnapshotFiles,
+);
 assert.equal(nativeUnblockerReport.passed, true, "native unblocker report must pass");
 assert.equal(nativeUnblockerReport.currentEnvironment.adbExists, true, "native unblocker report must find adb");
 assert.equal(nativeUnblockerReport.currentEnvironment.emulatorExists, true, "native unblocker report must find emulator");
@@ -2147,6 +2168,11 @@ assert.equal(
 assert(
   /does not launch the app/.test(nativeUnblockerReport.limitation),
   "native unblocker limitation must keep runtime validation gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native device evidence report",
+  nativeDeviceEvidenceReport.sourceSnapshots,
+  expectedNativeDeviceEvidenceSourceSnapshotFiles,
 );
 assert.equal(nativeDeviceEvidenceReport.passed, true, "native device evidence report must pass");
 assert.equal(nativeDeviceEvidenceReport.adb.adbExists, true, "native device evidence report must find adb");
@@ -2430,6 +2456,11 @@ assert(
 assert(
   /does not install or launch the Expo app/.test(androidEmulatorProbeReport.limitation),
   "Android emulator probe limitation must keep app execution gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native readiness report",
+  nativeReadinessReport.sourceSnapshots,
+  expectedNativeReadinessSourceSnapshotFiles,
 );
 assert.equal(
   nativeReadinessReport.automatedNativeReady,
@@ -3067,6 +3098,9 @@ const report = {
       manualPlanNegative: manualPlanNegativeReport.sourceSnapshots,
       nativeManualRunbook: nativeManualRunbookReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
+      nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
+      nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
+      nativeReadiness: nativeReadinessReport.sourceSnapshots,
     },
     core: {
       inventory: coreReport.inventoryResults,
