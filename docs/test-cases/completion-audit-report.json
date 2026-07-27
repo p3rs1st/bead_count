@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T17:47:03.662Z",
+  "generatedAt": "2026-07-27T18:03:35.761Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -105,6 +105,7 @@
       "evidence": [
         "App.tsx uses busy labels and disables long-action buttons while busy",
         "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
+        "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
         "src/lib/patternRecognition.ts yields during long recognition loops",
         "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
         "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",
@@ -370,7 +371,7 @@
     "visualReviewLimitation": "This automated visual review checks saved screenshot substance and variation. It does not replace final human visual judgment on aesthetics.",
     "webVisualReviewScreenshots": 18,
     "webVisualReviewLimitation": "This is a Web-only visual review based on saved screenshots and layout reports. It does not replace native screen review, touch gesture review, or real-device visual judgment.",
-    "nativeContractChecks": 11,
+    "nativeContractChecks": 13,
     "nativeContractLimitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
     "nativeReadinessLimitation": "This readiness report only checks whether this machine can launch or support native validation. It does not execute picker, share-sheet, gesture, or responsiveness cases.",
     "nativeFileHelperChecks": 4,

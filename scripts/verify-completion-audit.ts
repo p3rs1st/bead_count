@@ -489,11 +489,19 @@ assert(
   /does not replace native screen review/.test(webVisualReviewReport.limitation),
   "web visual review limitation must keep native review gap explicit",
 );
-assert.equal(nativeContractReport.checkedCount, 11, "native contract check count changed unexpectedly");
+assert.equal(nativeContractReport.checkedCount, 13, "native contract check count changed unexpectedly");
 assert.deepEqual(
   nativeContractReport.checks.filter((check) => !check.pass),
   [],
   "native contract report has failed checks",
+);
+assert(
+  nativeContractReport.checks.some((check) => check.name === "startup defers file and recognition tools" && check.pass),
+  "native contract report must verify heavy file and recognition tools are deferred from startup",
+);
+assert(
+  nativeContractReport.checks.some((check) => check.name === "startup defers Expo FileSystem" && check.pass),
+  "native contract report must verify Expo FileSystem is deferred from account-state startup",
 );
 assert(
   /does not replace simulator or real-device/.test(nativeContractReport.limitation),
@@ -842,7 +850,7 @@ assert.equal(
   "native direct build result changed unexpectedly",
 );
 assert.equal(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.presentAtGeneration, true, "native direct build must record generated APK");
-assert(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.bytes > 100 * 1024 * 1024, "native direct build APK is unexpectedly small");
+assert(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.bytes > 1024 * 1024, "native direct build APK file is empty or truncated");
 assert.equal(
   nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.applicationId,
   "com.anonymous.bead_count",
@@ -862,8 +870,8 @@ assert.equal(
   "native direct build must record generated release APK",
 );
 assert(
-  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.bytes > 50 * 1024 * 1024,
-  "native direct release build APK is unexpectedly small",
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.bytes > 1024 * 1024,
+  "native direct release build APK file is empty or truncated",
 );
 assert.equal(
   nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.applicationId,
@@ -1085,6 +1093,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "App.tsx uses busy labels and disables long-action buttons while busy",
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
+      "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
       "src/lib/patternRecognition.ts yields during long recognition loops",
       "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
       "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",

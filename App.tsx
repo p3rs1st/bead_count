@@ -20,9 +20,7 @@ import {
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { applyDeltas, buildBeadDelta, displayCode, getPatternShortage, patternToDeltas } from './src/lib/inventory';
-import { exportInventoryExcel, exportPatternExcel, buildBackupZip, parseBackupZip, parseBackupZipBase64, parseExcelDeltas, parseExcelDeltasBase64 } from './src/lib/files';
-import { copyPatternImage, createAccount, createEntityId, emptyAccountData, loadState, saveState, writePatternImageBase64 } from './src/lib/storage';
-import { recognizePatternImage, recognizePatternImageBase64 } from './src/lib/patternRecognition';
+import { createAccount, createEntityId, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
 
@@ -89,6 +87,10 @@ const uniqueSorted = (values: string[]) =>
   Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
 
 const isWeb = Platform.OS === 'web';
+
+const loadFileTools = () => import('./src/lib/files');
+const loadPatternStorageTools = () => import('./src/lib/storage');
+const loadRecognitionTools = () => import('./src/lib/patternRecognition');
 
 const extensionFromFileName = (fileName: string, fallback = 'jpg') =>
   fileName.split('.').pop()?.split('?')[0]?.replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || fallback;
@@ -508,6 +510,7 @@ export default function App() {
 
   const onImportExcel = async () => {
     await runBusy('导入 Excel', async () => {
+      const { parseExcelDeltas, parseExcelDeltasBase64 } = await loadFileTools();
       const deltas = isWeb
         ? await (async () => {
           const browserFile = await pickBrowserFileAsBase64('.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv');
@@ -565,6 +568,7 @@ export default function App() {
           return;
         }
         const asset = result.assets[0];
+        const { copyPatternImage } = await loadPatternStorageTools();
         const ext = extensionFromFileName(asset.uri, 'jpg');
         imageUri = await copyPatternImage(asset.uri, ext);
         assetFileName = asset.fileName ?? '';
@@ -595,6 +599,7 @@ export default function App() {
       }));
       setPatternName('');
       setBusy('识别图纸');
+      const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
       const recognition = recognitionBase64
         ? await recognizePatternImageBase64(recognitionBase64)
         : await recognizePatternImage(imageUri);
@@ -696,6 +701,7 @@ export default function App() {
     await runBusy(
       '导出数据',
       async () => {
+        const { buildBackupZip } = await loadFileTools();
         await buildBackupZip(activeAccount, activeData);
       },
       { kind: 'success', title: '导出完整数据备份完成', message: '备份文件已生成。' },
@@ -706,6 +712,7 @@ export default function App() {
     await runBusy(
       '导出库存',
       async () => {
+        const { exportInventoryExcel } = await loadFileTools();
         await exportInventoryExcel(activeData);
       },
       { kind: 'success', title: '导出库存 Excel 完成', message: '库存文件已生成。' },
@@ -716,6 +723,7 @@ export default function App() {
     await runBusy(
       '导出图纸',
       async () => {
+        const { exportPatternExcel } = await loadFileTools();
         await exportPatternExcel(pattern);
       },
       { kind: 'success', title: '导出图纸 Excel 完成', message: pattern.name },
@@ -724,6 +732,7 @@ export default function App() {
 
   const onImportBackup = async () => {
     await runBusy('导入数据', async () => {
+      const { parseBackupZip, parseBackupZipBase64 } = await loadFileTools();
       const backupFile = isWeb
         ? await pickBrowserFileAsBase64('.zip,application/zip,application/x-zip-compressed')
         : null;
@@ -759,7 +768,10 @@ export default function App() {
         const fileName = zipPath.split('/').pop() || `${pattern.id}.jpg`;
         const imageUri = isWeb
           ? `data:${imageMimeFromFileName(fileName)};base64,${base64}`
-          : await writePatternImageBase64(fileName, base64);
+          : await (async () => {
+            const { writePatternImageBase64 } = await loadPatternStorageTools();
+            return writePatternImageBase64(fileName, base64);
+          })();
         return { ...pattern, id: createEntityId('pattern'), imageUri };
       }));
       await updateActiveData((data) => ({

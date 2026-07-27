@@ -9,9 +9,26 @@ const readSource = (filePath: string) => readFileSync(path.join(process.cwd(), f
 
 const appSource = readSource("App.tsx");
 const filesSource = readSource("src/lib/files.ts");
+const storageSource = readSource("src/lib/storage.ts");
 const verificationSource = readSource("docs/verification.md");
 
 const checks = [
+  {
+    name: "startup defers file and recognition tools",
+    file: "App.tsx",
+    assertion: "App startup uses dynamic imports for Excel, backup, and recognition helpers instead of static heavy-module imports",
+    pass: !/from ['"]\.\/src\/lib\/files['"]/.test(appSource) &&
+      !/from ['"]\.\/src\/lib\/patternRecognition['"]/.test(appSource) &&
+      /const loadFileTools = \(\) => import\(['"]\.\/src\/lib\/files['"]\)/.test(appSource) &&
+      /const loadRecognitionTools = \(\) => import\(['"]\.\/src\/lib\/patternRecognition['"]\)/.test(appSource),
+  },
+  {
+    name: "startup defers Expo FileSystem",
+    file: "src/lib/storage.ts",
+    assertion: "Account state helpers can load without a top-level expo-file-system import",
+    pass: !/import \* as FileSystem from ['"]expo-file-system\/legacy['"]/.test(storageSource) &&
+      /const loadFileSystem = \(\) => import\(['"]expo-file-system\/legacy['"]\)/.test(storageSource),
+  },
   {
     name: "native Excel import uses DocumentPicker",
     file: "App.tsx",

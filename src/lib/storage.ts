@@ -1,10 +1,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import * as FileSystem from "expo-file-system/legacy";
 import { sanitizeInventory } from "./inventory";
 import { Account, AccountData, AppState, Pattern } from "./types";
 
 const STORAGE_KEY = "bead-count/state/v1";
-const PATTERN_DIR = `${FileSystem.documentDirectory ?? ""}patterns/`;
+
+const loadFileSystem = () => import("expo-file-system/legacy");
 
 const createId = (prefix: string) =>
   `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
@@ -77,30 +77,36 @@ export const saveState = (state: AppState) =>
 export const createEntityId = createId;
 
 export const ensurePatternDir = async () => {
+  const FileSystem = await loadFileSystem();
   if (!FileSystem.documentDirectory) {
     return;
   }
-  const info = await FileSystem.getInfoAsync(PATTERN_DIR);
+  const patternDir = `${FileSystem.documentDirectory}patterns/`;
+  const info = await FileSystem.getInfoAsync(patternDir);
   if (!info.exists) {
-    await FileSystem.makeDirectoryAsync(PATTERN_DIR, { intermediates: true });
+    await FileSystem.makeDirectoryAsync(patternDir, { intermediates: true });
   }
 };
 
 export const copyPatternImage = async (uri: string, extension = "jpg") => {
+  const FileSystem = await loadFileSystem();
   if (!FileSystem.documentDirectory) {
     return uri;
   }
   await ensurePatternDir();
   const normalizedExt = extension.replace(/^\./, "") || "jpg";
-  const target = `${PATTERN_DIR}${createId("pattern_img")}.${normalizedExt}`;
+  const target = `${FileSystem.documentDirectory}patterns/${createId("pattern_img")}.${normalizedExt}`;
   await FileSystem.copyAsync({ from: uri, to: target });
   return target;
 };
 
-export const readFileAsBase64 = async (uri: string) =>
-  FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
+export const readFileAsBase64 = async (uri: string) => {
+  const FileSystem = await loadFileSystem();
+  return FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
+};
 
 export const writeTextFile = async (fileName: string, text: string) => {
+  const FileSystem = await loadFileSystem();
   const target = `${FileSystem.cacheDirectory ?? FileSystem.documentDirectory}${fileName}`;
   await FileSystem.writeAsStringAsync(target, text, {
     encoding: FileSystem.EncodingType.UTF8,
@@ -109,6 +115,7 @@ export const writeTextFile = async (fileName: string, text: string) => {
 };
 
 export const writeBase64File = async (fileName: string, base64: string) => {
+  const FileSystem = await loadFileSystem();
   const target = `${FileSystem.cacheDirectory ?? FileSystem.documentDirectory}${fileName}`;
   await FileSystem.writeAsStringAsync(target, base64, {
     encoding: FileSystem.EncodingType.Base64,
@@ -117,12 +124,13 @@ export const writeBase64File = async (fileName: string, base64: string) => {
 };
 
 export const writePatternImageBase64 = async (fileName: string, base64: string) => {
+  const FileSystem = await loadFileSystem();
   if (!FileSystem.documentDirectory) {
     return writeBase64File(fileName, base64);
   }
   await ensurePatternDir();
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]+/g, "_");
-  const target = `${PATTERN_DIR}${safeName}`;
+  const target = `${FileSystem.documentDirectory}patterns/${safeName}`;
   await FileSystem.writeAsStringAsync(target, base64, {
     encoding: FileSystem.EncodingType.Base64,
   });

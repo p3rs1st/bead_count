@@ -1,7 +1,19 @@
 {
-  "generatedAt": "2026-07-27T14:31:08.135Z",
-  "checkedCount": 11,
+  "generatedAt": "2026-07-27T17:58:57.738Z",
+  "checkedCount": 13,
   "checks": [
+    {
+      "name": "startup defers file and recognition tools",
+      "file": "App.tsx",
+      "assertion": "App startup uses dynamic imports for Excel, backup, and recognition helpers instead of static heavy-module imports",
+      "pass": true
+    },
+    {
+      "name": "startup defers Expo FileSystem",
+      "file": "src/lib/storage.ts",
+      "assertion": "Account state helpers can load without a top-level expo-file-system import",
+      "pass": true
+    },
     {
       "name": "native Excel import uses DocumentPicker",
       "file": "App.tsx",
