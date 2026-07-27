@@ -3,7 +3,7 @@
   "updatedAt": "2026-07-28",
   "summary": {
     "overallStatus": "blocked",
-    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the API 30 Expo Go path crashes, the API 30 direct release APK install breaks package service before launch, the API 35 debug APK reaches MainActivity but becomes non-responsive with an app ANR, the API 35 release APK reaches ReactNativeJS main but is blocked by system UI ANR in the no-KVM emulator, the smaller x86_64-only release APK still cannot reach usable app foreground validation because launcher/SystemUI ANRs take focus, direct am start reaches ReactNativeJS main but runtime services time out before usable interaction, the optimized current-source x86_64 release APK first hits emulator instability before install, a later headless API 35 direct-start retry installs and foregrounds MainActivity, but 100% janky frames, system ANR pressure, and a follow-up adb-shell UI smoke hang still block native interaction, and no real-device evidence has been recorded.",
+    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the API 30 Expo Go path crashes, the API 30 direct release APK install breaks package service before launch, the API 35 debug APK reaches MainActivity but becomes non-responsive with an app ANR, the API 35 release APK reaches ReactNativeJS main but is blocked by system UI ANR in the no-KVM emulator, the smaller x86_64-only release APK still cannot reach usable app foreground validation because launcher/SystemUI ANRs take focus, direct am start reaches ReactNativeJS main but runtime services time out before usable interaction, the optimized current-source x86_64 release APK first hits emulator instability before install, a later headless API 35 direct-start retry installs and foregrounds MainActivity, but 100% janky frames, system ANR pressure, and a follow-up adb-shell UI smoke hang and a persisted-package FallbackHome probe still block native interaction, and no real-device evidence has been recorded.",
     "testedBy": "TRAE CLI",
     "executionWindow": "2026-07-27T11:38:50Z/2026-07-28T00:28:30Z",
     "environments": [
@@ -27,7 +27,7 @@
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -46,6 +46,9 @@
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
         "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/completion-audit-report.json"
       ],
@@ -56,7 +59,7 @@
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -75,6 +78,9 @@
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
         "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/patterns/pixelbeads-cute-cat.webp"
       ],
@@ -85,7 +91,7 @@
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -104,17 +110,20 @@
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
         "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/ui/web-import-backup.zip"
       ],
-      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, and direct debug/release APK install succeeded, but the debug APK became non-responsive, the release APK was blocked by systemui ANR, the x86_64-only release APK stayed behind launcher/SystemUI ANR, direct am start still timed out before native picker interaction, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell."
+      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, and direct debug/release APK install succeeded, but the debug APK became non-responsive, the release APK was blocked by systemui ANR, the x86_64-only release APK stayed behind launcher/SystemUI ANR, direct am start still timed out before native picker interaction, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome."
     },
     {
       "caseId": "native-export-share-sheets",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -133,17 +142,20 @@
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
         "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
         "docs/test-cases/manual-native-plan.json",
         "src/lib/files.ts"
       ],
-      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, and direct debug/release APK build/install succeeded, but the debug APK became non-responsive, the release APK was blocked by systemui ANR, the x86_64-only release APK stayed behind launcher/SystemUI ANR, direct am start still timed out before share-sheet actions could be triggered, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell."
+      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, and direct debug/release APK build/install succeeded, but the debug APK became non-responsive, the release APK was blocked by systemui ANR, the x86_64-only release APK stayed behind launcher/SystemUI ANR, direct am start still timed out before share-sheet actions could be triggered, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome."
     },
     {
       "caseId": "native-runtime-responsiveness",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -163,17 +175,20 @@
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
         "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
         "docs/test-cases/manual-native-plan.json",
         "src/lib/patternRecognition.ts"
       ],
-      "observations": "Native runtime responsiveness was probed on API 35 after direct APK install. The debug APK reached MainActivity, but dumpsys marked com.anonymous.bead_count mNotResponding=true and gfxinfo recorded Janky frames: 6 (100.00%). The release APK reached ReactNativeJS main and hasShownUi=true with no bead_count mNotResponding flag in the captured process dump, but systemui was marked mNotResponding=true and gfxinfo recorded Janky frames: 7 (100.00%). The x86_64-only release APK reduced install size but did not reach bead_count foreground process evidence through monkey. Direct am start reached Displayed MainActivity and ReactNativeJS main, but activity/gfxinfo services timed out, CPU pressure was saturated, and pidof found no live bead_count process after the wait window. The optimized current-source x86_64 release APK built successfully after startup lazy-loading; a later headless retry installed and foregrounded MainActivity with pid and focus evidence, but gfxinfo still recorded 100% janky frames and the follow-up UI smoke run hung in adb shell. Long-action responsiveness remains blocked rather than passed."
+      "observations": "Native runtime responsiveness was probed on API 35 after direct APK install. The debug APK reached MainActivity, but dumpsys marked com.anonymous.bead_count mNotResponding=true and gfxinfo recorded Janky frames: 6 (100.00%). The release APK reached ReactNativeJS main and hasShownUi=true with no bead_count mNotResponding flag in the captured process dump, but systemui was marked mNotResponding=true and gfxinfo recorded Janky frames: 7 (100.00%). The x86_64-only release APK reduced install size but did not reach bead_count foreground process evidence through monkey. Direct am start reached Displayed MainActivity and ReactNativeJS main, but activity/gfxinfo services timed out, CPU pressure was saturated, and pidof found no live bead_count process after the wait window. The optimized current-source x86_64 release APK built successfully after startup lazy-loading; a later headless retry installed and foregrounded MainActivity with pid and focus evidence, but gfxinfo still recorded 100% janky frames and the follow-up UI smoke run hung in adb shell, and a persisted-package probe captured only Android FallbackHome. Long-action responsiveness remains blocked rather than passed."
     },
     {
       "caseId": "native-zoom-gesture",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-28T00:28:30Z",
-      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell; no real-device evidence was recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch; API 35 debug APK installed and launched MainActivity but hit an app ANR; API 35 release APK installed and reached ReactNativeJS main, but systemui ANR blocked interaction; x86_64-only release APK installed into package manager but launcher/SystemUI ANR blocked app foreground validation; direct am start reached ReactNativeJS main but runtime services timed out; optimized current-source x86_64 release APK first hit emulator instability before install, then a headless direct-start retry installed and foregrounded MainActivity but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome; no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
@@ -192,10 +207,13 @@
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
         "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
         "docs/test-cases/manual-native-plan.json",
         "App.tsx"
       ],
-      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but the debug APK runtime became non-responsive, the release APK run was blocked by systemui ANR, the x86_64-only release run stayed behind launcher/SystemUI ANR, direct am start did not stay in a usable app foreground state before touch gesture behavior could be tested, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell."
+      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but the debug APK runtime became non-responsive, the release APK run was blocked by systemui ANR, the x86_64-only release run stayed behind launcher/SystemUI ANR, direct am start did not stay in a usable app foreground state before touch gesture behavior could be tested, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but the UI smoke run hung in adb shell, and a persisted-package probe stayed on Android FallbackHome."
     },
     {
       "caseId": "human-visual-review",
@@ -221,9 +239,12 @@
         "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-install.txt",
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
         "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
-        "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt"
+        "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
+        "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png"
       ],
-      "observations": "Automated screenshot-substance and layout audits exist for Web. API 35 debug, release, x86_64-only release, and direct-start native launch screenshots were captured, but ANR dialogs and runtime-service timeouts blocked usable native interaction. The optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but 100% janky frames and the follow-up adb-shell UI smoke hang still blocked usable native screens, so final human visual review cannot be completed until stable native execution is available."
+      "observations": "Automated screenshot-substance and layout audits exist for Web. API 35 debug, release, x86_64-only release, and direct-start native launch screenshots were captured, but ANR dialogs and runtime-service timeouts blocked usable native interaction. The optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but 100% janky frames and the follow-up adb-shell UI smoke hang plus persisted-package FallbackHome screenshot still blocked usable native screens, so final human visual review cannot be completed until stable native execution is available."
     }
   ]
 }

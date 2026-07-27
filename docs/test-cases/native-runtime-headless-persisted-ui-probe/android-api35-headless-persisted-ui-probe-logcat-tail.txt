@@ -1,0 +1,305 @@
+--------- beginning of kernel
+07-28 02:57:45.759     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+07-28 02:57:45.761     0     0 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+--------- beginning of main
+07-28 02:57:45.734   809   809 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+07-28 02:57:45.754   918   922 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+--------- beginning of system
+07-28 02:57:45.808  1155  1379 D ActivityThread: Too many transaction errors, throttling freezer binder callback.
+07-28 02:57:45.809   405   405 I adbd    : Remote process closed the socket (on MSG_PEEK)
+07-28 02:57:45.837  1007  1030 D EGL_emulation: app_time_stats: avg=44.34ms min=18.64ms max=128.13ms count=24
+07-28 02:57:45.854     0     0 I init    : Service 'vendor.biometrics.fingerprint-service.ranchu' (pid 809) exited with status 0 oneshot service took 230.091003 seconds in background
+07-28 02:57:45.855     0     0 I init    : Sending signal 9 to service 'vendor.biometrics.fingerprint-service.ranchu' (pid 809) process group...
+07-28 02:57:45.857     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_809
+07-28 02:57:45.894     0     0 I binder  : undelivered death notification, 000079f6a895a770
+07-28 02:57:45.908     0     0 I init    : Service 'wpa_supplicant' (pid 841) exited with status 0 oneshot service took 223.856003 seconds in background
+07-28 02:57:45.908     0     0 I init    : Sending signal 9 to service 'wpa_supplicant' (pid 841) process group...
+07-28 02:57:45.909     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_841
+07-28 02:57:45.934   332   332 E Zygote  : Zygote failed to write to system_server FD: Connection refused
+07-28 02:57:45.948     0     0 I init    : Service 'apexd' (pid 191) exited with status 0 oneshot service took 361.195007 seconds in background
+07-28 02:57:45.948     0     0 I init    : Sending signal 9 to service 'apexd' (pid 191) process group...
+07-28 02:57:45.962     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_191
+07-28 02:57:45.975     0     0 I init    : Service 'vendor.gnss.ranchu' (pid 918) exited with status 0 oneshot service took 211.927994 seconds in background
+07-28 02:57:45.976     0     0 I init    : Sending signal 9 to service 'vendor.gnss.ranchu' (pid 918) process group...
+07-28 02:57:45.977     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1021/pid_918
+07-28 02:57:45.997   332   332 I Zygote  : Process 1107 exited due to signal 9 (Killed)
+07-28 02:57:46.125     0     0 I binder  : 1361:1155 cannot find target node
+07-28 02:57:46.125     0     0 I binder  : 1155:1361 transaction call to 0:0 failed 76109/29189/-22, size 388-8 line 3344
+07-28 02:57:46.215  1155  1155 W .apps.wellbeing: Long monitor contention with owner GoogleApiHandler (1379) at void ify.uncaughtException(java.lang.Thread, java.lang.Throwable)(PG:27) waiters=0 in void ify.uncaughtException(java.lang.Thread, java.lang.Throwable) for 255ms
+07-28 02:57:46.233  1155  1392 D ActivityThread: Too many transaction errors, throttling freezer binder callback.
+07-28 02:57:46.251  1155  1155 D ActivityThread: Too many transaction errors, throttling freezer binder callback.
+07-28 02:57:46.287   332   332 E Zygote  : Zygote failed to write to system_server FD: Connection refused
+07-28 02:57:46.288   332   332 I Zygote  : Process 564 exited due to signal 9 (Killed)
+07-28 02:57:46.288   332   332 E Zygote  : Exit zygote because system server (pid 564) has terminated
+07-28 02:57:46.330  1155  1155 W CrashMetricFactory: Failed to get process stats.
+07-28 02:57:46.330  1155  1155 W CrashMetricFactory: DeadSystemException: The system died; earlier logs will point to the root cause
+07-28 02:57:46.753  1155  1361 E IPCThreadState: Binder transaction failure. id: 76109, BR_*: 29189, error: -22 (Invalid argument)
+07-28 02:57:46.753  1155  1361 D ActivityThread: Too many transaction errors, throttling freezer binder callback.
+07-28 02:57:46.857  1007  1030 D EGL_emulation: app_time_stats: avg=44.01ms min=22.78ms max=75.71ms count=21
+07-28 02:57:47.228  1155  1354 W Sampler : Couldn't get sampling strategy
+07-28 02:57:47.228  1155  1354 W Sampler : DeadSystemException: The system died; earlier logs will point to the root cause
+07-28 02:57:47.869  1007  1030 D EGL_emulation: app_time_stats: avg=39.09ms min=22.15ms max=66.96ms count=24
+07-28 02:57:48.062     0     0 I init    : Service 'zygote' (pid 332) received signal 9
+07-28 02:57:48.062     0     0 I init    : Sending signal 9 to service 'zygote' (pid 332) process group...
+07-28 02:57:48.065     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_332
+07-28 02:57:48.210     0     0 I init    : starting service 'exec 23 (/system/bin/vdc volume abort_fuse)'...
+07-28 02:57:48.306     0     0 I init    : ... started service 'exec 23 (/system/bin/vdc volume abort_fuse)' has pid 1426
+07-28 02:57:48.308     0     0 I init    : Command 'exec_background - system system -- /system/bin/vdc volume abort_fuse' action=onrestart (<Service 'zygote' onrestart>:1) took 112ms and succeeded
+07-28 02:57:48.332     0     0 I init    : Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 23ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+07-28 02:57:48.355     0     0 I init    : Sending signal 9 to service 'audioserver' (pid 388) process group...
+07-28 02:57:48.522     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1041/pid_388
+07-28 02:57:48.535     0     0 I init    : Command 'restart audioserver' action=onrestart (<Service 'zygote' onrestart>:4) took 177ms and succeeded
+07-28 02:57:48.536     0     0 I init    : Sending signal 9 to service 'cameraserver' (pid 435) process group...
+07-28 02:57:48.556   340   532 I r_submix: adev_close()
+07-28 02:57:48.662     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1047/pid_435
+07-28 02:57:48.667     0     0 I init    : Command 'restart cameraserver' action=onrestart (<Service 'zygote' onrestart>:5) took 131ms and succeeded
+07-28 02:57:48.668     0     0 I init    : Sending signal 9 to service 'media' (pid 447) process group...
+07-28 02:57:48.782     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1013/pid_447
+07-28 02:57:48.788     0     0 I init    : Command 'restart media' action=onrestart (<Service 'zygote' onrestart>:6) took 120ms and succeeded
+07-28 02:57:48.789     0     0 I init    : Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+07-28 02:57:48.789     0     0 I init    : Sending signal 9 to service 'netd' (pid 331) process group...
+07-28 02:57:48.847     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_0/pid_331
+07-28 02:57:48.856     0     0 I init    : Command 'restart netd' action=onrestart (<Service 'zygote' onrestart>:8) took 66ms and succeeded
+07-28 02:57:48.856     0     0 I init    : Sending signal 9 to service 'wificond' (pid 451) process group...
+07-28 02:57:48.888     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1010/pid_451
+07-28 02:57:48.904     0     0 I init    : Service 'netd' (pid 331) received signal 9
+07-28 02:57:48.905     0     0 I init    : Sending signal 9 to service 'netd' (pid 331) process group...
+07-28 02:57:48.905     0     0 E libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_0/pid_331/cgroup.kill: No such file or directory
+07-28 02:57:48.918     0     0 E libprocessgroup: Failed to open /sys/fs/cgroup/uid_0/pid_331/cgroup.procs: No such file or directory
+07-28 02:57:48.919     0     0 I init    : Command 'restart zygote_secondary' action=onrestart (<Service 'netd' onrestart>:2) took 0ms and failed: service zygote_secondary not found
+07-28 02:57:48.933     0     0 I init    : Service 'audioserver' (pid 388) received signal 9
+07-28 02:57:48.933     0     0 I init    : Sending signal 9 to service 'audioserver' (pid 388) process group...
+07-28 02:57:48.946     0     0 E libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1041/pid_388/cgroup.kill: No such file or directory
+07-28 02:57:48.946     0     0 E libprocessgroup: Failed to open /sys/fs/cgroup/uid_1041/pid_388/cgroup.procs: No such file or directory
+07-28 02:57:48.946     0     0 I init    : Sending signal 9 to service 'vendor.audio-hal' (pid 340) process group...
+07-28 02:57:48.994     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1041/pid_340
+07-28 02:57:49.015     0     0 I init    : Command 'restart vendor.audio-hal' action=onrestart (<Service 'audioserver' onrestart>:1) took 68ms and succeeded
+07-28 02:57:49.016     0     0 I init    : Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+07-28 02:57:49.016     0     0 I init    : Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+07-28 02:57:49.016     0     0 I init    : Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+07-28 02:57:49.017     0     0 I init    : Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+07-28 02:57:49.032     0     0 I init    : Service 'vendor.audio-hal' (pid 340) received signal 9
+07-28 02:57:49.033     0     0 I init    : Sending signal 9 to service 'vendor.audio-hal' (pid 340) process group...
+07-28 02:57:49.033     0     0 E libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1041/pid_340/cgroup.kill: No such file or directory
+07-28 02:57:49.033     0     0 E libprocessgroup: Failed to open /sys/fs/cgroup/uid_1041/pid_340/cgroup.procs: No such file or directory
+07-28 02:57:49.090     0     0 I init    : Service 'cameraserver' (pid 435) received signal 9
+07-28 02:57:49.090     0     0 I init    : Sending signal 9 to service 'cameraserver' (pid 435) process group...
+07-28 02:57:49.091     0     0 E libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1047/pid_435/cgroup.kill: No such file or directory
+07-28 02:57:49.091     0     0 E libprocessgroup: Failed to open /sys/fs/cgroup/uid_1047/pid_435/cgroup.procs: No such file or directory
+07-28 02:57:49.116     0     0 I init    : Service 'media' (pid 447) received signal 9
+07-28 02:57:49.116     0     0 I init    : Sending signal 9 to service 'media' (pid 447) process group...
+07-28 02:57:49.147     0     0 E libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1013/pid_447/cgroup.kill: No such file or directory
+07-28 02:57:49.148     0     0 E libprocessgroup: Failed to open /sys/fs/cgroup/uid_1013/pid_447/cgroup.procs: No such file or directory
+07-28 02:57:49.178     0     0 I init    : Service 'wificond' (pid 451) received signal 9
+07-28 02:57:49.178     0     0 I init    : Sending signal 9 to service 'wificond' (pid 451) process group...
+07-28 02:57:49.179     0     0 E libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1010/pid_451/cgroup.kill: No such file or directory
+07-28 02:57:49.179     0     0 E libprocessgroup: Failed to open /sys/fs/cgroup/uid_1010/pid_451/cgroup.procs: No such file or directory
+07-28 02:57:49.188     0     0 I init    : Untracked pid 892 received signal 9
+07-28 02:57:49.188     0     0 I init    : Untracked pid 892 did not have an associated service entry and will not be reaped
+07-28 02:57:49.195     0     0 I init    : Untracked pid 1099 received signal 9
+07-28 02:57:49.195     0     0 I init    : Untracked pid 1099 did not have an associated service entry and will not be reaped
+07-28 02:57:49.203     0     0 I init    : Untracked pid 1270 received signal 9
+07-28 02:57:49.203     0     0 I init    : Untracked pid 1270 did not have an associated service entry and will not be reaped
+07-28 02:57:49.204     0     0 I init    : Untracked pid 1336 received signal 9
+07-28 02:57:49.204     0     0 I init    : Untracked pid 1336 did not have an associated service entry and will not be reaped
+07-28 02:57:49.204     0     0 I init    : Untracked pid 351 received signal 9
+07-28 02:57:49.204     0     0 I init    : Untracked pid 351 did not have an associated service entry and will not be reaped
+07-28 02:57:49.205     0     0 I init    : Untracked pid 352 received signal 9
+07-28 02:57:49.205     0     0 I init    : Untracked pid 352 did not have an associated service entry and will not be reaped
+07-28 02:57:49.209   405   405 I adbd    : Remote process closed the socket (on MSG_PEEK)
+07-28 02:57:49.224     0     0 I init    : processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+07-28 02:57:49.237     0     0 I init    : starting service 'zygote'...
+07-28 02:57:49.257     0     0 I init    : Created socket '/dev/socket/zygote', mode 660, user 0, group 1000
+07-28 02:57:49.285     0     0 I init    : Created socket '/dev/socket/usap_pool_primary', mode 660, user 0, group 1000
+07-28 02:57:49.397     0     0 I init    : ... started service 'zygote' has pid 1428
+07-28 02:57:49.407     0     0 I init    : starting service 'audioserver'...
+07-28 02:57:49.503     0     0 I init    : ... started service 'audioserver' has pid 1429
+07-28 02:57:49.505     0     0 I init    : starting service 'cameraserver'...
+07-28 02:57:49.599     0     0 I init    : ... started service 'cameraserver' has pid 1430
+07-28 02:57:49.607     0     0 I init    : starting service 'media'...
+07-28 02:57:49.946   455   858 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+07-28 02:57:50.088   347   695 E SensorsMultiHal: Dropping 1 events after blockingWrite failed.
+07-28 02:57:50.154     0     0 I init    : ... started service 'media' has pid 1431
+07-28 02:57:50.156     0     0 I init    : starting service 'netd'...
+07-28 02:57:50.175     0     0 I init    : Created socket '/dev/socket/dnsproxyd', mode 660, user 0, group 3003
+07-28 02:57:50.177     0     0 I init    : Created socket '/dev/socket/mdns', mode 660, user 0, group 1000
+07-28 02:57:50.196     0     0 I init    : Created socket '/dev/socket/fwmarkd', mode 660, user 0, group 3003
+07-28 02:57:50.282     0     0 I init    : ... started service 'netd' has pid 1432
+07-28 02:57:50.287     0     0 I init    : starting service 'wificond'...
+07-28 02:57:50.394     0     0 I init    : ... started service 'wificond' has pid 1433
+07-28 02:57:50.396     0     0 I init    : starting service 'vendor.audio-hal'...
+07-28 02:57:50.518     0     0 I init    : ... started service 'vendor.audio-hal' has pid 1434
+07-28 02:57:50.518     0     0 I init    : Untracked pid 855 received signal 9
+07-28 02:57:50.519     0     0 I init    : Untracked pid 855 did not have an associated service entry and will not be reaped
+07-28 02:57:50.530     0     0 I init    : Untracked pid 942 received signal 9
+07-28 02:57:50.530     0     0 I init    : Untracked pid 942 did not have an associated service entry and will not be reaped
+07-28 02:57:50.538     0     0 I init    : Untracked pid 987 received signal 9
+07-28 02:57:50.538     0     0 I init    : Untracked pid 987 did not have an associated service entry and will not be reaped
+07-28 02:57:50.543     0     0 I init    : Untracked pid 988 received signal 9
+07-28 02:57:50.543     0     0 I init    : Untracked pid 988 did not have an associated service entry and will not be reaped
+07-28 02:57:50.546     0     0 I init    : Untracked pid 1144 received signal 9
+07-28 02:57:50.546     0     0 I init    : Untracked pid 1144 did not have an associated service entry and will not be reaped
+07-28 02:57:50.554     0     0 I init    : Untracked pid 1155 received signal 9
+07-28 02:57:50.554     0     0 I init    : Untracked pid 1155 did not have an associated service entry and will not be reaped
+07-28 02:57:50.555     0     0 I init    : Service 'exec 23 (/system/bin/vdc volume abort_fuse)' (pid 1426) exited with status 0 oneshot service took 2.321000 seconds in background
+07-28 02:57:50.556     0     0 I init    : Sending signal 9 to service 'exec 23 (/system/bin/vdc volume abort_fuse)' (pid 1426) process group...
+07-28 02:57:50.557     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_1426
+07-28 02:57:50.583     0     0 I init    : processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+07-28 02:57:50.610     0     0 I init    : processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:37)
+07-28 02:57:50.611     0     0 I init    : service 'vendor.audio-hal' requested start, but it is already running (flags: 4)
+07-28 02:57:50.611     0     0 I init    : Command 'start vendor.audio-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:39) took 0ms and failed: service vendor.audio-hal-aidl not found
+07-28 02:57:50.612     0     0 I init    : Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:40) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+07-28 02:57:50.612     0     0 I init    : Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:41) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+07-28 02:57:50.612     0     0 I init    : Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:42) took 0ms and failed: service audio_proxy_service not found
+07-28 02:57:50.613     0     0 I init    : processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+07-28 02:57:51.423  1408  1408 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+07-28 02:57:51.438  1408  1408 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+07-28 02:57:51.555     0     0 I servicemanager: Caller(pid=1408,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+07-28 02:57:51.670  1432  1432 I netdClient: Skipping libnetd_client init since *we* are netd
+07-28 02:57:51.714  1433  1433 I wificond: wificond is starting up...
+07-28 02:57:51.715   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+07-28 02:57:51.775  1408  1435 I Gralloc4: mapper 4.x is not supported
+07-28 02:57:51.800     0     0 I servicemanager: Caller(pid=1433,uid=1010,sid=u:r:wificond:s0) Could not find android.hardware.net.nlinterceptor.IInterceptor/default in the VINTF manifest. No alternative instances declared in VINTF.
+07-28 02:57:51.937  1433  1433 I HidlServiceManagement: Registered android.system.wifi.keystore@1.0::IKeystore/default
+07-28 02:57:52.027  1432  1432 I netd    : netd 1.0 starting
+07-28 02:57:52.074  1432  1432 I netd    : Pid file removed
+07-28 02:57:52.077  1432  1432 I netd    : SIGPIPE is blocked
+07-28 02:57:52.079  1432  1432 I netd    : setCloseOnExec(dnsproxyd)
+07-28 02:57:52.093  1432  1432 I netd    : setCloseOnExec(fwmarkd)
+07-28 02:57:52.109  1432  1432 I NetdUpdatable: libnetd_updatable_init: Initializing
+07-28 02:57:52.110  1432  1432 I NetdUpdatable: BPF programs are loaded
+07-28 02:57:52.163  1432  1432 I NetdUpdatable: initMaps successfully
+07-28 02:57:52.178  1432  1432 I netd    : libnetd_updatable_init success
+07-28 02:57:52.178  1432  1432 I netd    : NetlinkManager instanced
+07-28 02:57:52.179  1432  1432 I netd    : enter NetworkController ctor
+07-28 02:57:52.198  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.202  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.204  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.215  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.221  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.222  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.223  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.224  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.241  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.242  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.242  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.243  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.244  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.261  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.262  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.263  1432  1432 E TcUtils : NLMSG_ERROR message return error: -2
+07-28 02:57:52.263  1432  1432 I netd    : leave NetworkController ctor
+07-28 02:57:52.263  1432  1432 I netd    : enter TetherController ctor
+07-28 02:57:52.264  1432  1432 D TetherController: Setting IP forward enable = 0
+07-28 02:57:52.315  1432  1432 I netd    : leave TetherController ctor
+07-28 02:57:53.405  1432  1432 I netd    : Creating child chains: 722825us
+07-28 02:57:53.408  1432  1432 I netd    : Setting up OEM hooks: 3396us
+07-28 02:57:53.423  1432  1432 I netd    : Setting up FirewallController hooks: 14581us
+07-28 02:57:53.485  1432  1432 I netd    : Setting up TetherController hooks: 62014us
+07-28 02:57:53.561  1432  1432 I netd    : Setting up BandwidthController hooks: 76014us
+07-28 02:57:53.561  1432  1432 I netd    : Setting up IdletimerController hooks: 409us
+07-28 02:57:53.644  1432  1432 I netd    : Setting up StrictController hooks: 82557us
+07-28 02:57:53.659  1432  1432 I netd    : Setting up connmark hooks: 15361us
+07-28 02:57:53.770  1432  1432 I netd    : Enabling bandwidth control: 108979us
+07-28 02:57:53.839  1432  1432 E netd    : Error adding route 0.0.0.0/0 -> (null) dummy0 to table 1002: File exists
+07-28 02:57:53.869  1432  1432 I netd    : Initializing RouteController: 98543us
+07-28 02:57:53.870  1432  1432 D XfrmController: XfrmController::ipSecAddXfrmInterface, line=1495
+07-28 02:57:53.932  1432  1432 D XfrmController: XfrmController::ipSecRemoveTunnelInterface, line=1708
+07-28 02:57:53.932  1432  1432 D XfrmController: deviceName=ipsec_test
+07-28 02:57:53.979  1432  1432 D XfrmController: Sending Netlink XFRM Message: XFRM_MSG_FLUSHSA
+07-28 02:57:53.980  1432  1432 D XfrmController: Sending Netlink XFRM Message: XFRM_MSG_FLUSHPOLICY
+07-28 02:57:53.987  1432  1432 I netd    : Initializing XfrmController: 118441us
+07-28 02:57:54.052  1432  1432 I resolv  : resolv_init: Initializing resolver
+07-28 02:57:54.234  1432  1432 I netd    : Registering NetdNativeService: 3496us
+07-28 02:57:54.245  1432  1432 I netd    : Registering MDnsService: 10966us
+07-28 02:57:54.295     0     0 I servicemanager: Caller(pid=1432,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+07-28 02:57:54.307  1432  1432 I HidlServiceManagement: Registered android.system.net.netd@1.1::INetd/default
+07-28 02:57:54.323  1432  1432 I netd    : Registering NetdHwService: 77976us
+07-28 02:57:54.329  1432  1432 I netd    : Netd started in 2303194us
+07-28 02:57:55.101   347   695 E SensorsMultiHal: Dropping 1 events after blockingWrite failed.
+07-28 02:57:55.462     0     0 I init    : Untracked pid 1007 received signal 9
+07-28 02:57:55.463     0     0 I init    : Untracked pid 1007 did not have an associated service entry and will not be reaped
+07-28 02:57:55.473   397   397 E BpTransactionCompletedListener: Failed to transact (-32)
+07-28 02:57:55.631  1434  1434 I HidlServiceManagement: Registered android.hardware.audio@7.1::IDevicesFactory/default
+07-28 02:57:55.720  1434  1434 I HidlServiceManagement: Removing namespace from process name android.hardware.audio.service to audio.service.
+07-28 02:57:55.724  1434  1434 I LegacySupport: Registration complete for android.hardware.audio@7.1::IDevicesFactory/default.
+07-28 02:57:56.087  1434  1434 I HidlServiceManagement: Registered android.hardware.audio.effect@7.0::IEffectsFactory/default
+07-28 02:57:56.088  1434  1434 I LegacySupport: Registration complete for android.hardware.audio.effect@7.0::IEffectsFactory/default.
+07-28 02:57:56.093   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.soundtrigger@2.3::ISoundTriggerHw/default in either framework or device VINTF manifest.
+07-28 02:57:56.114  1434  1434 E LegacySupport: Could not get passthrough implementation for android.hardware.soundtrigger@2.3::ISoundTriggerHw/default.
+07-28 02:57:56.130   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.soundtrigger@2.2::ISoundTriggerHw/default in either framework or device VINTF manifest.
+07-28 02:57:56.131  1434  1434 E LegacySupport: Could not get passthrough implementation for android.hardware.soundtrigger@2.2::ISoundTriggerHw/default.
+07-28 02:57:56.146   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.soundtrigger@2.1::ISoundTriggerHw/default in either framework or device VINTF manifest.
+07-28 02:57:56.158  1434  1434 E LegacySupport: Could not get passthrough implementation for android.hardware.soundtrigger@2.1::ISoundTriggerHw/default.
+07-28 02:57:56.159   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.soundtrigger@2.0::ISoundTriggerHw/default in either framework or device VINTF manifest.
+07-28 02:57:56.179  1434  1434 E LegacySupport: Could not get passthrough implementation for android.hardware.soundtrigger@2.0::ISoundTriggerHw/default.
+07-28 02:57:56.203  1434  1434 W audiohalservice: Could not register Soundtrigger API
+07-28 02:57:56.211   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default in either framework or device VINTF manifest.
+07-28 02:57:56.215  1434  1434 E LegacySupport: Could not get passthrough implementation for android.hardware.bluetooth.audio@2.2::IBluetoothAudioProvidersFactory/default.
+07-28 02:57:56.222   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default in either framework or device VINTF manifest.
+07-28 02:57:56.255  1434  1434 E LegacySupport: Could not get passthrough implementation for android.hardware.bluetooth.audio@2.1::IBluetoothAudioProvidersFactory/default.
+07-28 02:57:56.274   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.bluetooth.audio@2.0::IBluetoothAudioProvidersFactory/default in either framework or device VINTF manifest.
+07-28 02:57:56.290  1434  1434 E LegacySupport: Could not get passthrough implementation for android.hardware.bluetooth.audio@2.0::IBluetoothAudioProvidersFactory/default.
+07-28 02:57:56.291  1434  1434 W audiohalservice: Could not register Bluetooth Audio API
+07-28 02:57:56.293   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.bluetooth.a2dp@1.0::IBluetoothAudioOffload/default in either framework or device VINTF manifest.
+07-28 02:57:56.298  1434  1434 E LegacySupport: Could not get passthrough implementation for android.hardware.bluetooth.a2dp@1.0::IBluetoothAudioOffload/default.
+07-28 02:57:56.320  1434  1434 W audiohalservice: Could not register Bluetooth Audio Offload API
+07-28 02:57:57.012     0     0 I servicemanager: Caller(pid=1434,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+07-28 02:57:57.015  1428  1428 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+07-28 02:57:57.020  1434  1434 I audiohalservice: createIBluetoothAudioProviderFactory() from android.hardware.bluetooth.audio-impl success
+07-28 02:57:57.038  1434  1434 E audiohalservice: Failed to dlopen android.hardware.audio.sounddose-vendor-impl.so: dlopen failed: library "android.hardware.audio.sounddose-vendor-impl.so" not found
+07-28 02:57:57.041  1434  1434 W audiohalservice: createISoundDoseFactory() from android.hardware.audio.sounddose-vendor-impl failed
+07-28 02:57:57.344  1428  1428 I AndroidRuntime: Using default boot image
+07-28 02:57:57.348  1428  1428 I AndroidRuntime: Leaving lock profiling enabled
+07-28 02:57:57.443  1428  1428 I zygote64: option[0]=-Xzygote
+07-28 02:57:57.449  1428  1428 I zygote64: option[1]=exit
+07-28 02:57:57.449  1428  1428 I zygote64: option[2]=vfprintf
+07-28 02:57:57.449  1428  1428 I zygote64: option[3]=sensitiveThread
+07-28 02:57:57.450  1428  1428 I zygote64: option[4]=-verbose:gc
+07-28 02:57:57.450  1428  1428 I zygote64: option[5]=-XX:PerfettoHprof=true
+07-28 02:57:57.450  1428  1428 I zygote64: option[6]=-XX:PerfettoJavaHeapStackProf=true
+07-28 02:57:57.450  1428  1428 I zygote64: option[7]=-Xprimaryzygote
+07-28 02:57:57.450  1428  1428 I zygote64: option[8]=-Xms8m
+07-28 02:57:57.451  1428  1428 I zygote64: option[9]=-Xmx576m
+07-28 02:57:57.451  1428  1428 I zygote64: option[10]=-XX:HeapGrowthLimit=192m
+07-28 02:57:57.451  1428  1428 I zygote64: option[11]=-XX:HeapMinFree=512k
+07-28 02:57:57.451  1428  1428 I zygote64: option[12]=-XX:HeapMaxFree=8m
+07-28 02:57:57.451  1428  1428 I zygote64: option[13]=-XX:HeapTargetUtilization=0.75
+07-28 02:57:57.451  1428  1428 I zygote64: option[14]=-Xusejit:true
+07-28 02:57:57.452  1428  1428 I zygote64: option[15]=-Xjitsaveprofilinginfo
+07-28 02:57:57.452  1428  1428 I zygote64: option[16]=-XMadviseWillNeedVdexFileSize:104857600
+07-28 02:57:57.452  1428  1428 I zygote64: option[17]=-XMadviseWillNeedOdexFileSize:104857600
+07-28 02:57:57.452  1428  1428 I zygote64: option[18]=-XMadviseWillNeedArtFileSize:4294967295
+07-28 02:57:57.452  1428  1428 I zygote64: option[19]=-XjdwpOptions:suspend=n,server=y
+07-28 02:57:57.452  1428  1428 I zygote64: option[20]=-XjdwpProvider:default
+07-28 02:57:57.465  1428  1428 I zygote64: option[21]=-Xopaque-jni-ids:swapable
+07-28 02:57:57.469  1428  1428 I zygote64: option[22]=-Xlockprofthreshold:500
+07-28 02:57:57.469  1428  1428 I zygote64: option[23]=-Xcompiler-option
+07-28 02:57:57.473  1428  1428 I zygote64: option[24]=--instruction-set-variant=x86_64
+07-28 02:57:57.473  1428  1428 I zygote64: option[25]=-Xcompiler-option
+07-28 02:57:57.473  1428  1428 I zygote64: option[26]=--instruction-set-features=default
+07-28 02:57:57.473  1428  1428 I zygote64: option[27]=-Xcompiler-option
+07-28 02:57:57.474  1428  1428 I zygote64: option[28]=--generate-mini-debug-info
+07-28 02:57:57.474  1428  1428 I zygote64: option[29]=-Ximage-compiler-option
+07-28 02:57:57.474  1428  1428 I zygote64: option[30]=--runtime-arg
+07-28 02:57:57.474  1428  1428 I zygote64: option[31]=-Ximage-compiler-option
+07-28 02:57:57.474  1428  1428 I zygote64: option[32]=-Xms64m
+07-28 02:57:57.474  1428  1428 I zygote64: option[33]=-Ximage-compiler-option
+07-28 02:57:57.475  1428  1428 I zygote64: option[34]=--runtime-arg
+07-28 02:57:57.475  1428  1428 I zygote64: option[35]=-Ximage-compiler-option
+07-28 02:57:57.475  1428  1428 I zygote64: option[36]=-Xmx64m
+07-28 02:57:57.475  1428  1428 I zygote64: option[37]=-Ximage-compiler-option
+07-28 02:57:57.475  1428  1428 I zygote64: option[38]=--dirty-image-objects=/system/etc/dirty-image-objects
+07-28 02:57:57.475  1428  1428 I zygote64: option[39]=-Ximage-compiler-option
+07-28 02:57:57.475  1428  1428 I zygote64: option[40]=--instruction-set-variant=x86_64
+07-28 02:57:57.476  1428  1428 I zygote64: option[41]=-Ximage-compiler-option
+07-28 02:57:57.476  1428  1428 I zygote64: option[42]=--instruction-set-features=default
+07-28 02:57:57.476  1428  1428 I zygote64: option[43]=-Ximage-compiler-option
+07-28 02:57:57.476  1428  1428 I zygote64: option[44]=--generate-mini-debug-info
+07-28 02:57:57.476  1428  1428 I zygote64: option[45]=-Duser.locale=en-US
+07-28 02:57:57.476  1428  1428 I zygote64: option[46]=-XX:NativeBridge=libndk_translation.so
+07-28 02:57:57.486  1428  1428 I zygote64: option[47]=--cpu-abilist=x86_64,arm64-v8a
+07-28 02:57:57.486  1428  1428 I zygote64: option[48]=-Xcore-platform-api-policy:just-warn
+07-28 02:57:57.487  1428  1428 I zygote64: option[49]=-Xfingerprint:google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+07-28 02:57:57.691  1428  1428 I zygote64: Core platform API reporting enabled, enforcing=false
+07-28 02:57:57.729  1428  1428 I zygote64: Using CollectorTypeCMC GC.

@@ -1,0 +1,568 @@
+ACTIVITY MANAGER SETTINGS (dumpsys activity settings) activity_manager_constants:
+  max_cached_processes=1024
+  background_settle_time=60000
+  fgservice_min_shown_time=2000
+  fgservice_min_report_time=3000
+  fgservice_screen_on_before_time=1000
+  fgservice_screen_on_after_time=5000
+  fgs_boot_completed_allowlist=1073743640
+  content_provider_retain_time=20000
+  gc_timeout=5000
+  gc_min_interval=60000
+  force_bg_check_on_restricted=true
+  full_pss_min_interval=1200000
+  full_pss_lowered_interval=300000
+  power_check_interval=300000
+  power_check_max_cpu_1=25
+  power_check_max_cpu_2=25
+  power_check_max_cpu_3=10
+  power_check_max_cpu_4=2
+  service_usage_interaction_time=1800000
+  service_usage_interaction_time_post_s=60000
+  usage_stats_interaction_interval=7200000
+  usage_stats_interaction_interval_post_s=600000
+  service_restart_duration=1000
+  service_reset_run_duration=60000
+  service_restart_duration_factor=4
+  service_min_restart_time_between=10000
+  service_max_inactivity=1800000
+  service_bg_start_timeout=15000
+  service_bg_activity_start_timeout=10000
+  service_crash_restart_duration=1800000
+  service_crash_max_retry=16
+  process_start_async=true
+  memory_info_throttle_time=300000
+  top_to_fgs_grace_duration=15000
+  top_to_almost_perceptible_grace_duration=15000
+  min_crash_interval=120000
+  process_crash_count_reset_interval=43200000
+  process_crash_count_limit=12
+  imperceptible_kill_exempt_proc_states=[0, 1, 2, 4, 12]
+  imperceptible_kill_exempt_packages=[]
+  min_assoc_log_duration=300000
+  binder_heavy_hitter_watcher_enabled=false
+  binder_heavy_hitter_watcher_batchsize=2000
+  binder_heavy_hitter_watcher_threshold=0.333
+  binder_heavy_hitter_auto_sampler_enabled=false
+  binder_heavy_hitter_auto_sampler_batchsize=400
+  binder_heavy_hitter_auto_sampler_threshold=0.333
+  max_phantom_processes=32
+  boot_time_temp_allowlist_duration=20000
+  fg_to_bg_fgs_grace_duration=5000
+  fgs_start_foreground_timeout=10000
+  default_background_activity_starts_enabled=false
+  default_background_fgs_starts_restriction_enabled=true
+  default_fgs_starts_restriction_enabled=true
+  default_fgs_starts_restriction_notification_enabled=false
+  default_fgs_starts_restriction_check_caller_target_sdk=true
+  fgs_atom_sample_rate=1.0
+  fgs_start_allowed_log_sample_rate=0.25
+  fgs_start_denied_log_sample_rate=1.0
+  push_messaging_over_quota_behavior=1
+  fgs_allow_opt_out=false
+  enable_experimental_component_alias=false
+  component_alias_overrides=
+  defer_boot_completed_broadcast=6
+  prioritize_alarm_broadcasts=true
+  no_kill_cached_processes_until_boot_completed=true
+  no_kill_cached_processes_post_boot_completed_duration_millis=600000
+  max_empty_time_millis=3600000000
+  service_start_foreground_timeout_ms=30000
+  service_start_foreground_anr_delay_ms=10000
+  service_bind_almost_perceptible_timeout_ms=15000
+  network_access_timeout_ms=200
+  max_service_connections_per_process=3000
+  proactive_kills_enabled=false
+  low_swap_threshold_percent=0.1
+  deferred_fgs_notifications_enabled=true
+  deferred_fgs_notifications_api_gated=false
+  deferred_fgs_notification_interval=10000
+  deferred_fgs_notification_interval_for_short=10000
+  deferred_fgs_notification_exclusion_time=120000
+  deferred_fgs_notification_exclusion_time_for_short=120000
+  system_exempt_power_restrictions_enabled=true
+  short_fgs_timeout_duration=180000
+  short_fgs_proc_state_extra_wait_duration=5000
+  short_fgs_anr_extra_wait_duration=10000
+  media_processing_fgs_timeout_duration=21600000
+  data_sync_fgs_timeout_duration=21600000
+  fgs_crash_extra_wait_duration=10000
+  use_tiered_cached_adj=false
+  tiered_cached_adj_decay_time=60000
+  enable_new_oom_adj=true
+  disable_app_profiler_pss_profiling=false
+  pss_to_rss_threshold_modifier=1.5
+  max_previous_time=60000
+  enable_batching_oom_adj=false
+
+  mCustomizedMaxCachedProcesses=32
+  CUR_MAX_CACHED_PROCESSES=32
+  CUR_MAX_EMPTY_PROCESSES=16
+  CUR_TRIM_EMPTY_PROCESSES=8
+  CUR_TRIM_CACHED_PROCESSES=5
+  OOMADJ_UPDATE_QUICK=true
+  ENABLE_WAIT_FOR_FINISH_ATTACH_APPLICATION=true
+  follow_up_oomadj_update_wait_duration=1000
+  proc_state_debug_uids={}
+    uid-state-delay=0
+    proc-state-delay=0
+CachedAppOptimizer settings
+  use_compaction=true
+  compact_throttle_1=5000
+  compact_throttle_2=10000
+  compact_throttle_3=500
+  compact_throttle_4=10000
+  compact_throttle_min_oom_adj=900
+  compact_throttle_max_oom_adj=999
+  compact_statsd_sample_rate=0.1
+  compact_full_rss_throttle_kb=12000
+  compact_full_delta_rss_throttle_kb=8000
+  compact_proc_state_throttle=[11]
+ Per-Process Compaction Stats
+
+ Per-Source Compaction Stats
+
+Total Compactions Performed by profile: 0 some, 0 full
+Total compactions downgraded: 0
+Total compactions cancelled by reason: 
+
+ System Compaction Memory Stats
+    Compactions Performed: 0
+    Total Memory Freed (KB): 0
+    Avg Mem Freed per Compact (KB): 0.0
+
+  Tracking last compaction stats for 0 processes.
+Last Compaction per process stats:
+    (ProcessName,Source,DeltaAnonRssKBs,ZramConsumedKBs,AnonMemFreedKBs,CompactEfficiency,CompactCost(ms/MB),procState,oomAdj,oomAdjReason)
+
+Last 20 Compactions Stats:
+    (ProcessName,Source,DeltaAnonRssKBs,ZramConsumedKBs,AnonMemFreedKBs,CompactEfficiency,CompactCost(ms/MB),procState,oomAdj,oomAdjReason)
+
+  use_freezer=true
+  freeze_statsd_sample_rate=0.1
+  freeze_debounce_timeout=10000
+  freeze_exempt_inst_pkg=false
+  freeze_binder_enabled=true
+  freeze_binder_threshold=1000
+  freeze_binder_divisor=4
+  freeze_binder_offset=500
+  freeze_binder_callback_enabled=true
+  freeze_binder_callback_throttle=10000
+  freeze_binder_async_threshold=1024
+  Apps frozen: 0
+CacheOomRanker settings
+  use_oom_re_ranking=false
+  oom_re_ranking_number_to_re_rank=8
+  oom_re_ranking_lru_weight=0.35
+  oom_re_ranking_uses_weight=0.5
+  oom_re_ranking_rss_weight=0.15
+
+ACTIVITY MANAGER ALLOWED ASSOCIATION STATE (dumpsys activity allowed-associations)
+  Allowed associations (by restricted package):
+  * com.google.android.as:
+      Allow: com.android.bluetooth.services
+      Allow: com.android.providers.telephony
+      Allow: com.android.providers.media
+      Allow: com.google.android.providers.media.module
+      Allow: com.google.android.bluetooth
+      Allow: com.google.android.as.oss
+      Allow: com.google.android.bluetooth.services
+      Allow: com.android.systemui
+      Allow: com.android.bluetooth
+      Allow: com.android.providers.contacts
+  * com.google.android.as.oss:
+      Allow: com.google.android.as
+      Allow: com.google.android.aicore
+      Allow: com.google.android.apps.nexuslauncher
+
+ACTIVITY MANAGER PENDING INTENTS (dumpsys activity intents)
+  * android: 10 items
+    #0: PendingIntentRecord{1ef2702 android startActivity}
+    #1: PendingIntentRecord{e426813 android broadcastIntent}
+    #2: PendingIntentRecord{fae4a50 android broadcastIntent}
+    #3: PendingIntentRecord{1ba3449 android startActivity}
+    #4: PendingIntentRecord{1acb14e android broadcastIntent}
+    #5: PendingIntentRecord{4e1726f android startActivity}
+    #6: PendingIntentRecord{5b5bb7c android broadcastIntent}
+    #7: PendingIntentRecord{b68cc05 android startActivity}
+    #8: PendingIntentRecord{aa6945a android broadcastIntent}
+    #9: PendingIntentRecord{1bcc68b android broadcastIntent}
+  * com.android.systemui: 4 items
+    #0: PendingIntentRecord{c611368 com.android.systemui broadcastIntent}
+    #1: PendingIntentRecord{3af2381 com.android.systemui broadcastIntent}
+    #2: PendingIntentRecord{5299c26 com.android.systemui broadcastIntent}
+    #3: PendingIntentRecord{baf4067 com.android.systemui broadcastIntent}
+  * UID: 1000 total: 10
+  * UID: 10181 total: 4
+
+ACTIVITY MANAGER BROADCAST STATE (dumpsys activity broadcasts)
+  
+  📋 Per-process queues:
+    bba74e7 564:system/1000 runnable at -2m24s13ms because PERSISTENT
+      state:PER
+      runningOomAdjusted:true
+      e:12 d:12 f:0 fd:0 o:0 a:0 p:9 pd:9 int:0 rt:1 ins:0 m:0 csi:25 adcsi:24 ccu:0 ccn:0
+      -45s354ms 49cae83 android.intent.action.LOCKED_BOOT_COMPLETED/u0
+          SCHEDULED at -24s47ms ACTIVE for registered d4da797
+      -24s13ms f8354b2 android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED/u0
+          PENDING for registered 2496397
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered 3016f35
+          blocked until 0, currently at 0 of 11
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered 407db2a
+          blocked until 0, currently at 0 of 11
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered 18ffe45
+          blocked until 0, currently at 0 of 11
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered 75b844a
+          blocked until 0, currently at 0 of 11
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered 17a4fde
+          blocked until 5, currently at 0 of 11
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered a7024e3
+          blocked until 5, currently at 0 of 11
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered b915848
+          blocked until 5, currently at 0 of 11
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered ce29566
+          blocked until 5, currently at 0 of 11
+      -10s814ms 2657c03 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING for registered 9030d5d
+          blocked until 5, currently at 0 of 11
+      -10s257ms f8dc075 android.intent.action.BATTERY_LEVEL_CHANGED/u-1
+          PENDING for registered 518f1f9
+      -45s354ms 49cae83 android.intent.action.LOCKED_BOOT_COMPLETED/u0
+          PENDING OFFLOAD for registered bd6065a
+    
+    f7cc80a 1007:com.android.settings/1000 runnable at -2m10s257ms because TOP_PROCESS
+      e:1 d:1 f:0 fd:0 o:0 a:0 p:0 pd:0 int:0 rt:0 ins:0 m:1 csi:0 adcsi:0 ccu:0 ccn:0
+      -10s257ms f8dc075 android.intent.action.BATTERY_LEVEL_CHANGED/u-1
+          PENDING for manifest com.android.settings.fuelgauge.batteryusage.BatteryUsageBroadcastReceiver
+    
+    ed0687b ?:com.android.emulator.multidisplay/1000 runnable at -2m0s833ms because CONTAINS_INSTRUMENTED
+      e:1 d:0 f:0 fd:0 o:1 a:0 p:0 pd:0 int:0 rt:1 ins:1 m:1 csi:0 adcsi:0 ccu:0 ccn:0
+      -833ms 8b42698 com.android.emulator.multidisplay.START/u0
+          PENDING for manifest com.android.emulator.multidisplay.MultiDisplayServiceReceiver
+    
+    925c132 988:com.android.phone/1001 not runnable because EMPTY
+      state:PER
+      runningOomAdjusted:true
+      e:0 d:0 f:0 fd:0 o:0 a:0 p:0 pd:0 int:0 rt:0 ins:0 m:0 csi:1 adcsi:0 ccu:0 ccn:0
+      -45s354ms 49cae83 android.intent.action.LOCKED_BOOT_COMPLETED/u0
+          SCHEDULED at -38s876ms ACTIVE for manifest com.android.ons.ONSAutoBoot
+    
+    f376fd 1155:com.google.android.apps.wellbeing/u0a142 not runnable because EMPTY
+      runningOomAdjusted:true
+      e:0 d:0 f:0 fd:0 o:0 a:0 p:0 pd:0 int:0 rt:0 ins:0 m:0 csi:1 adcsi:0 ccu:0 ccn:0
+      -45s354ms 49cae83 android.intent.action.LOCKED_BOOT_COMPLETED/u0
+          SCHEDULED at -31s781ms ACTIVE for manifest com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.LockedBootCompletedCoalescedBroadcast_Receiver
+    
+    62fc98d 1144:com.google.android.gms.persistent/u0a144 runnable at -45s354ms because CONTAINS_MANIFEST
+      runningOomAdjusted:true
+      e:1 d:1 f:0 fd:0 o:0 a:0 p:0 pd:0 int:0 rt:1 ins:0 m:1 csi:1 adcsi:0 ccu:1 ccn:0
+      -53s370ms a06eef1 android.intent.action.DOMAINS_NEED_VERIFICATION/u0
+          PENDING ACTIVE for manifest com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+      -45s354ms 49cae83 android.intent.action.LOCKED_BOOT_COMPLETED/u0
+          PENDING OFFLOAD for manifest com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+    
+    1275ad6 855:com.android.systemui/u0a181 runnable at -2m10s850ms because PERSISTENT
+      state:PER
+      e:2 d:2 f:2 fd:2 o:0 a:0 p:2 pd:2 int:0 rt:0 ins:0 m:0 csi:0 adcsi:0 ccu:0 ccn:0
+      -10s850ms 2f31157 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING URGENT for registered 1bc3ada
+          blocked until 0, currently at 0 of 2
+      -10s850ms 2f31157 android.intent.action.BATTERY_CHANGED/u-1
+          PENDING URGENT for registered b91373d
+          blocked until 1, currently at 0 of 2
+    
+    5164e62 ?:com.google.android.devicelockcontroller/u0a203 runnable at -45s354ms because CONTAINS_MANIFEST
+      e:1 d:1 f:0 fd:0 o:0 a:0 p:0 pd:0 int:0 rt:1 ins:0 m:1 csi:0 adcsi:0 ccu:0 ccn:0
+      -45s354ms 49cae83 android.intent.action.LOCKED_BOOT_COMPLETED/u0
+          PENDING OFFLOAD for manifest com.android.devicelockcontroller.receivers.RecordBootTimestampReceiver
+    
+  
+  🧍 Runnable:
+    -2m10s850ms PERSISTENT 1275ad6 855:com.android.systemui/u0a181
+    -2m10s257ms TOP_PROCESS f7cc80a 1007:com.android.settings/1000
+    -2m0s833ms CONTAINS_INSTRUMENTED ed0687b ?:com.android.emulator.multidisplay/1000
+    -45s354ms CONTAINS_MANIFEST 5164e62 ?:com.google.android.devicelockcontroller/u0a203
+  
+  🏃 Running:
+    　 bba74e7 564:system/1000
+    🥶 62fc98d 1144:com.google.android.gms.persistent/u0a144
+    　 925c132 988:com.android.phone/1001
+    　 f376fd 1155:com.google.android.apps.wellbeing/u0a142
+    　 (none)
+  
+  Broadcasts with ignored delivery group policies:
+    {}
+  
+  Foreground UIDs:
+    {}
+  
+  Broadcast parameters (key=bcast_fg_constants, observing=true):
+    bcast_timeout=+10s0ms 
+    bcast_allow_bg_activity_start_timeout=+10s0ms 
+  
+  Broadcast parameters (namespace=activity_manager_native_boot):
+    bcast_max_running_process_queues=4 
+    bcast_max_running_active_broadcasts=16 
+    bcast_max_core_running_blocking_broadcasts=16 
+    bcast_max_core_running_non_blocking_broadcasts=64 
+    bcast_max_pending_broadcasts=256 
+    bcast_delay_normal_millis=+500ms 
+    bcast_delay_cached_millis=+2m0s0ms 
+    bcast_delay_urgent_millis=-2m0s0ms 
+    bcast_delay_foreground_proc_millis=-2m0s0ms 
+    bcast_delay_persistent_proc_millis=-2m0s0ms 
+    bcast_max_history_complete_size=256 
+    bcast_max_history_summary_size=1024 
+    bcast_max_consecutive_urgent_dispatches=3 
+    bcast_max_consecutive_normal_dispatches=10 
+    bcast_core_defer_until_active=true 
+    pending_cold_start_check_interval_millis=30000 
+    max_frozen_outgoing_broadcasts=32 
+  
+    Frozen broadcasts:
+      <empty>
+    Pending broadcasts:
+  Pending  broadcast #6:
+      BroadcastRecord{8b42698 com.android.emulator.multidisplay.START/u0} to user 0
+      Intent { act=com.android.emulator.multidisplay.START flg=0x400010 cmp=com.android.emulator.multidisplay/.MultiDisplayServiceReceiver }
+      caller=null null pid=1265 uid=2000
+      enqueueClockTime=2026-07-28 02:56:07.198 dispatchClockTime=1970-01-01 08:00:00.000
+      dispatchTime=-- (-4m50s298ms since enq) receiverTime=--
+      resultTo=com.android.server.am.ActivityManagerShellCommand$IntentReceiver@5cd179d resultCode=0 resultData=null
+      resultAbort=false ordered=true sticky=false initialSticky=false originalStickyCallingUid=-1
+      terminalCount=0
+      PENDING (-1) #0: (manifest)
+        priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false
+        ActivityInfo:
+          name=com.android.emulator.multidisplay.MultiDisplayServiceReceiver
+          packageName=com.android.emulator.multidisplay
+          enabled=true exported=true directBootAware=false
+          launchMode=LAUNCH_MULTIPLE flags=0x10000 privateFlags=0x0 theme=0x0
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          knownActivityEmbeddingCerts={}
+  Pending  broadcast #5:
+      BroadcastRecord{f8dc075 android.intent.action.BATTERY_LEVEL_CHANGED/u-1} to user -1
+      Intent { act=android.intent.action.BATTERY_LEVEL_CHANGED flg=0x1000010 (has extras) }
+        extras: Bundle[{android.os.extra.EVENTS=[Bundle[{android.os.extra.EVENT_TIMESTAMP=141893, health=2, status=2, plugged=1, present=true, android.os.extra.CHARGING_STATUS=0, seq=2, charge_counter=10000, level=100, scale=100, temperature=250, voltage=5000, android.os.extra.CYCLE_COUNT=10, battery_low=false}]]}]
+      caller=android 564:system/1000 pid=564 uid=1000
+      requiredPermissions=[android.permission.BATTERY_STATS]  appOp=-1
+      enqueueClockTime=2026-07-28 02:55:57.775 dispatchClockTime=1970-01-01 08:00:00.000
+      dispatchTime=-- (-4m40s874ms since enq) receiverTime=--
+      terminalCount=0
+      PENDING (-1) #0: BroadcastFilter{518f1f9 1000/u0 ReceiverList{5fb0c0 564 system/1000/u0 local:438a243}}
+      PENDING (-1) #1: (manifest)
+        priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+        ActivityInfo:
+          name=com.android.settings.fuelgauge.batteryusage.BatteryUsageBroadcastReceiver
+          packageName=com.android.settings
+          enabled=true exported=true directBootAware=true
+          launchMode=LAUNCH_MULTIPLE flags=0x10000 privateFlags=0x0 theme=0x0
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          knownActivityEmbeddingCerts={}
+  Pending  broadcast #4:
+      BroadcastRecord{2657c03 android.intent.action.BATTERY_CHANGED/u-1} to user -1
+      Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) }
+        extras: Bundle[{technology=Li-ion, icon-small=17303884, max_charging_voltage=5000000, health=2, max_charging_current=5000000, status=2, plugged=1, present=true, android.os.extra.CHARGING_STATUS=0, seq=2, charge_counter=10000, level=100, scale=100, temperature=250, voltage=5000, android.os.extra.CYCLE_COUNT=10, invalid_charger=0, battery_low=false}]
+      caller=null null pid=564 uid=1000
+      excludedPackages=[com.android.systemui]    options=Bundle[{android:broadcast.deferralPolicy=2, android:broadcast.deliveryGroupPolicy=1}]
+      enqueueClockTime=2026-07-28 02:55:57.218 dispatchClockTime=1970-01-01 08:00:00.000
+      dispatchTime=-- (-4m40s317ms since enq) receiverTime=--
+      resultAbort=false ordered=false sticky=true initialSticky=false originalStickyCallingUid=-1
+      terminalCount=2
+      PENDING (0) #0: BroadcastFilter{3016f35 1000/u0 ReceiverList{6b2d6c 564 system/1000/u0 local:47eb61f}}
+      PENDING (0) #1: BroadcastFilter{407db2a 1000/u0 ReceiverList{71aac15 564 system/1000/u0 local:721d1cc}}
+      PENDING (0) #2: BroadcastFilter{18ffe45 1000/u0 ReceiverList{e8d4ebc 564 system/1000/u0 local:f5a4aaf}}
+      PENDING (0) #3: BroadcastFilter{75b844a 1000/u0 ReceiverList{b7cc5b5 564 system/1000/u0 local:3fbcdec}}
+      SKIPPED terminal +4m40s365ms (0) #4: BroadcastFilter{1bc3ada 10181/u0 ReceiverList{94afc85 855 com.android.systemui/10181/u0 remote:ef85dfc}}
+        requiredPermission=com.google.android.systemui.permission.WIRELESS_CHARGER_STATUS
+        reason: skipped by policy at enqueue: Skipping delivery of excluded package Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) } to ProcessRecord{e3f162e 855:com.android.systemui/u0a181} (pid=855, uid=10181) excludes package com.android.systemui due to sender null (uid 1000)
+      PENDING (5) #5: BroadcastFilter{17a4fde 1000/u0 ReceiverList{477f319 564 system/1000/u0 local:7038260}}
+      PENDING (5) #6: BroadcastFilter{a7024e3 1000/u0 ReceiverList{e9d9512 564 system/1000/u0 local:e7cfc9d}}
+      PENDING (5) #7: BroadcastFilter{b915848 1000/u0 ReceiverList{4e192eb 564 system/1000/u0 local:127563a}}
+      PENDING (5) #8: BroadcastFilter{ce29566 1000/u0 ReceiverList{bb739c1 564 system/1000/u0 local:83e9aa8}}
+      SKIPPED terminal +4m40s470ms (5) #9: BroadcastFilter{b91373d 10181/u0 ReceiverList{b8c7094 855 com.android.systemui/10181/u0 remote:92bece7}}
+        reason: skipped by policy at enqueue: Skipping delivery of excluded package Intent { act=android.intent.action.BATTERY_CHANGED flg=0x60000010 (has extras) } to ProcessRecord{e3f162e 855:com.android.systemui/u0a181} (pid=855, uid=10181) excludes package com.android.systemui due to sender null (uid 1000)
+      PENDING (5) #10: BroadcastFilter{9030d5d 1000/u0 ReceiverList{6254b34 564 system/1000/u0 local:5cb0e07}}
+  Pending  broadcast #3:
+      BroadcastRecord{2f31157 android.intent.action.BATTERY_CHANGED/u-1} to user -1
+      Intent { act=android.intent.action.BATTERY_CHANGED flg=0x70000010 pkg=com.android.systemui (has extras) }
+        extras: Bundle[{technology=Li-ion, icon-small=17303884, max_charging_voltage=5000000, health=2, max_charging_current=5000000, status=2, plugged=1, present=true, android.os.extra.CHARGING_STATUS=0, seq=2, charge_counter=10000, level=100, scale=100, temperature=250, voltage=5000, android.os.extra.CYCLE_COUNT=10, invalid_charger=0, battery_low=false}]
+      caller=android 564:system/1000 pid=564 uid=1000
+      options=Bundle[{android:broadcast.deferralPolicy=2, android:broadcast.deliveryGroupPolicy=1}]
+      enqueueClockTime=2026-07-28 02:55:57.182 dispatchClockTime=1970-01-01 08:00:00.000
+      dispatchTime=-- (-4m40s281ms since enq) receiverTime=--
+      terminalCount=0
+      PENDING (0) #0: BroadcastFilter{1bc3ada 10181/u0 ReceiverList{94afc85 855 com.android.systemui/10181/u0 remote:ef85dfc}}
+        requiredPermission=com.google.android.systemui.permission.WIRELESS_CHARGER_STATUS
+      PENDING (1) #1: BroadcastFilter{b91373d 10181/u0 ReceiverList{b8c7094 855 com.android.systemui/10181/u0 remote:92bece7}}
+  Pending  broadcast #2:
+      BroadcastRecord{f8354b2 android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED/u0} to user 0
+      Intent { act=android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED flg=0x40000010 }
+      caller=android 564:system/1000 pid=564 uid=1000
+      options=Bundle[{android:broadcast.deferralPolicy=2, android:broadcast.deliveryGroupPolicy=1}]
+      enqueueClockTime=2026-07-28 02:55:44.018 dispatchClockTime=1970-01-01 08:00:00.000
+      dispatchTime=-- (-4m27s118ms since enq) receiverTime=--
+      terminalCount=0
+      PENDING (-1) #0: BroadcastFilter{2496397 1000/u-1 ReceiverList{bf68e16 564 system/1000/u-1 local:b11e731}}
+  Pending  broadcast #1:
+      BroadcastRecord{49cae83 android.intent.action.LOCKED_BOOT_COMPLETED/u0} to user 0
+      Intent { act=android.intent.action.LOCKED_BOOT_COMPLETED flg=0x89000010 (has extras) }
+        extras: Bundle[{android.intent.extra.user_handle=0}]
+      caller=null null pid=564 uid=1000
+      requiredPermissions=[android.permission.RECEIVE_BOOT_COMPLETED]  appOp=-1
+      options=Bundle[{android:broadcast.temporaryAppAllowlistReasonCode=202, android:broadcast.temporaryAppAllowlistDuration=20000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0}]
+      enqueueClockTime=2026-07-28 02:55:22.678 dispatchClockTime=2026-07-28 02:55:43.707
+      dispatchTime=-29s470ms (+21s29ms since enq) receiverTime=--
+      resultTo=com.android.server.am.ActivityManagerService$9@273c05b resultCode=0 resultData=null
+      terminalCount=0
+      SCHEDULED scheduled +21s307ms (-1) #0: BroadcastFilter{d4da797 1000/u0 ReceiverList{3116216 564 system/1000/u0 local:d438b31}}
+        reason: scheduleReceiverWarmLocked
+      PENDING (-1) #1: BroadcastFilter{bd6065a 1000/u0 ReceiverList{2c6c605 564 system/1000/u0 local:c475d7c}}
+      SCHEDULED scheduled +6s478ms (-1) #2: (manifest)
+        priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+        ActivityInfo:
+          name=com.android.ons.ONSAutoBoot
+          packageName=com.android.ons
+          processName=com.android.phone
+          enabled=true exported=true directBootAware=true
+          launchMode=LAUNCH_MULTIPLE flags=0x20010000 privateFlags=0x0 theme=0x0
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          knownActivityEmbeddingCerts={}
+        reason: scheduleReceiverWarmLocked
+      SCHEDULED scheduled +13s573ms (-1) #3: (manifest)
+        priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+        ActivityInfo:
+          name=com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.LockedBootCompletedCoalescedBroadcast_Receiver
+          packageName=com.google.android.apps.wellbeing
+          enabled=true exported=false directBootAware=true
+          launchMode=LAUNCH_MULTIPLE flags=0x10000 privateFlags=0x0 theme=0x0
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          knownActivityEmbeddingCerts={}
+        reason: scheduleReceiverWarmLocked
+      PENDING (-1) #4: (manifest)
+        priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+        ActivityInfo:
+          name=com.android.devicelockcontroller.receivers.RecordBootTimestampReceiver
+          packageName=com.google.android.devicelockcontroller
+          enabled=true exported=false directBootAware=true
+          launchMode=LAUNCH_MULTIPLE flags=0x10000 privateFlags=0x0 theme=0x0
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          knownActivityEmbeddingCerts={}
+      PENDING (-1) #5: (manifest)
+        priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+        ActivityInfo:
+          name=com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+          packageName=com.google.android.gms
+          processName=com.google.android.gms.persistent
+          attributionTags=[gms_broadcast_receiver]
+          enabled=true exported=true directBootAware=true
+          launchMode=LAUNCH_MULTIPLE flags=0x10000 privateFlags=0x0 theme=0x0
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          knownActivityEmbeddingCerts={}
+  Pending  broadcast #0:
+      BroadcastRecord{a06eef1 android.intent.action.DOMAINS_NEED_VERIFICATION/u0} to user 0
+      Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+        extras: Bundle[{android.content.pm.verify.domain.extra.VERIFICATION_REQUEST=android.content.pm.verify.domain.DomainVerificationRequest@e10e6e31}]
+      caller=android 564:system/1000 pid=564 uid=1000
+      options=Bundle[{android:broadcast.temporaryAppAllowlistReasonCode=308, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0}]
+      enqueueClockTime=2026-07-28 02:55:14.662 dispatchClockTime=1970-01-01 08:00:00.000
+      dispatchTime=-- (-3m57s761ms since enq) receiverTime=--
+      terminalCount=0
+      PENDING (-1) #0: (manifest)
+        priority=0 preferredOrder=0 match=0x0 specificIndex=-1 isDefault=false
+        ActivityInfo:
+          name=com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+          packageName=com.google.android.gms
+          processName=com.google.android.gms.persistent
+          attributionTags=[gms_broadcast_receiver]
+          enabled=true exported=true directBootAware=true
+          launchMode=LAUNCH_MULTIPLE flags=0x10000 privateFlags=0x0 theme=0x0
+          resizeMode=RESIZE_MODE_RESIZEABLE
+          knownActivityEmbeddingCerts={}
+    Historical broadcasts [modern]:
+    #0: BroadcastRecord{e24a5c2 android.intent.action.DROPBOX_ENTRY_ADDED/u-1}
+      act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras)
+      extras: Bundle[{tag=system_server_strictmode, time=1785178539268, android.os.extra.DROPPED_COUNT=9}]
+    #1: BroadcastRecord{e24a5c2 android.intent.action.DROPBOX_ENTRY_ADDED/u-1}
+      act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras)
+      extras: Bundle[{tag=system_server_strictmode, time=1785178539268, android.os.extra.DROPPED_COUNT=9}]
+    #2: BroadcastRecord{627dfd3 android.intent.action.DROPBOX_ENTRY_ADDED/u-1}
+      act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras)
+      extras: Bundle[{tag=system_server_strictmode, time=1785178539268, android.os.extra.DROPPED_COUNT=9}]
+    #3: BroadcastRecord{627dfd3 android.intent.action.DROPBOX_ENTRY_ADDED/u-1}
+      act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras)
+      extras: Bundle[{tag=system_server_strictmode, time=1785178539268, android.os.extra.DROPPED_COUNT=9}]
+    #4: BroadcastRecord{83fd24d android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED/u0}
+      act=android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED flg=0x40000010
+    #5: BroadcastRecord{3574de4 android.net.wifi.WIFI_STATE_CHANGED/u-1}
+      act=android.net.wifi.WIFI_STATE_CHANGED flg=0x44000010 (has extras)
+      extras: Bundle[{previous_wifi_state=2, wifi_state=3}]
+    #6: BroadcastRecord{cf4d2ac android.hardware.usb.action.USB_STATE/u-1}
+      act=android.hardware.usb.action.USB_STATE flg=0x31000010 (has extras)
+      extras: Bundle[{host_connected=false, connected=false, unlocked=false, adb=true, configured=false}]
+    #7: BroadcastRecord{746391c android.intent.action.USER_SWITCHED/u-1}
+      act=android.intent.action.USER_SWITCHED flg=0x50000010 (has extras)
+      extras: Bundle[{android.intent.extra.USER=UserHandle{0}, android.intent.extra.user_handle=0}]
+    #8: BroadcastRecord{dc54dee android.intent.action.USER_FOREGROUND/u0}
+      act=android.intent.action.USER_FOREGROUND flg=0x50000010 (has extras)
+      extras: Bundle[{android.intent.extra.USER=UserHandle{0}, android.intent.extra.user_handle=0}]
+    #9: BroadcastRecord{75bbc79 android.intent.action.USER_STARTING/u-1}
+      act=android.intent.action.USER_STARTING flg=0x40000010 (has extras)
+      extras: Bundle[{android.intent.extra.user_handle=0}]
+    #10: BroadcastRecord{a61764b android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED/u0}
+      act=android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED flg=0x40000010
+    #11: BroadcastRecord{68c6828 android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED/u0}
+      act=android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED flg=0x40000010
+    #12: BroadcastRecord{cb2c8c3 android.intent.action.USER_STARTED/u0}
+      act=android.intent.action.USER_STARTED flg=0x50000010 (has extras)
+      extras: Bundle[{android.intent.extra.user_handle=0}]
+    #13: BroadcastRecord{8ce7b74 com.android.server.action.NETWORK_STATS_POLL/u0}
+      act=com.android.server.action.NETWORK_STATS_POLL flg=0x10
+    #14: BroadcastRecord{490e980 android.intent.action.CONFIGURATION_CHANGED/u-1}
+      act=android.intent.action.CONFIGURATION_CHANGED flg=0x70200010
+    #15: BroadcastRecord{eb8b961 android.net.wifi.WIFI_STATE_CHANGED/u-1}
+      act=android.net.wifi.WIFI_STATE_CHANGED flg=0x44000010 (has extras)
+      extras: Bundle[{previous_wifi_state=2, wifi_state=3}]
+    #16: BroadcastRecord{54da820 android.net.wifi.WIFI_STATE_CHANGED/u-1}
+      act=android.net.wifi.WIFI_STATE_CHANGED flg=0x44000010 (has extras)
+      extras: Bundle[{previous_wifi_state=1, wifi_state=2}]
+    #17: BroadcastRecord{136f3bf android.intent.action.CONFIGURATION_CHANGED/u-1}
+      act=android.intent.action.CONFIGURATION_CHANGED flg=0x70200010
+    #18: BroadcastRecord{fac5894 android.media.INTERNAL_RINGER_MODE_CHANGED_ACTION/u-1}
+      act=android.media.INTERNAL_RINGER_MODE_CHANGED_ACTION flg=0x74000010 (has extras)
+      extras: Bundle[{android.media.EXTRA_RINGER_MODE=2}]
+    #19: act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras)
+      -20661d18h55m58s493ms dispatch +20661d18h55m58s495ms finish
+      enq=2026-07-28 02:55:58.493 disp=1970-01-01 08:00:00.000 fin=2026-07-28 02:55:58.495
+      extras: Bundle[{tag=system_server_strictmode, time=1785178539268, android.os.extra.DROPPED_COUNT=9}]
+    #20: act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras)
+      -20661d18h55m58s493ms dispatch +20661d18h55m58s494ms finish
+      enq=2026-07-28 02:55:58.493 disp=1970-01-01 08:00:00.000 fin=2026-07-28 02:55:58.494
+      extras: Bundle[{tag=system_server_strictmode, time=1785178539268, android.os.extra.DROPPED_COUNT=9}]
+    #21: act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras)
+      -20661d18h55m57s568ms dispatch +20661d18h55m57s767ms finish
+      enq=2026-07-28 02:55:57.568 disp=1970-01-01 08:00:00.000 fin=2026-07-28 02:55:57.767
+      extras: Bundle[{tag=system_server_strictmode, time=1785178539268, android.os.extra.DROPPED_COUNT=9}]
+    #22: act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras)
+      -20661d18h55m57s568ms dispatch +20661d18h55m57s767ms finish
+      enq=2026-07-28 02:55:57.568 disp=1970-01-01 08:00:00.000 fin=2026-07-28 02:55:57.767
+      extras: Bundle[{tag=system_server_strictmode, time=1785178539268, android.os.extra.DROPPED_COUNT=9}]
+    #23: act=android.os.action.POWER_SAVE_TEMP_WHITELIST_CHANGED flg=0x40000010
+      +7s185ms dispatch 0 finish
+      enq=2026-07-28 02:55:36.522 disp=2026-07-28 02:55:43.707 fin=2026-07-28 02:55:43.707
+    #24: act=android.net.wifi.WIFI_STATE_CHANGED flg=0x44000010 (has extras)
+      
+*** SERVICE 'activity' DUMP TIMEOUT (10000ms) EXPIRED ***
+
+
+*** SERVICE 'activity' DUMP TIMEOUT (10000ms) EXPIRED ***
+
+exit_code=0

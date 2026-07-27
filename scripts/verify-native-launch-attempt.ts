@@ -168,6 +168,40 @@ const HEADLESS_UI_SMOKE_RUNTIME_FILES = {
   finalStatus: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-final-status.txt"),
   cleanup: headlessUiSmokeRuntimeFile("android-api35-headless-ui-smoke-cleanup.txt"),
 };
+const HEADLESS_PERSISTED_UI_PROBE_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-headless-persisted-ui-probe");
+const headlessPersistedUiProbeRuntimeFile = (name: string) =>
+  path.join(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_DIR, name);
+const HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES = {
+  observedAt: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-observed-at.txt"),
+  preflight: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-preflight.txt"),
+  localLibsPath: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-local-libs-path.txt"),
+  adbWait: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-adb-wait.txt"),
+  bootWait: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-boot-wait.txt"),
+  pmPathBeforeInstall: headlessPersistedUiProbeRuntimeFile(
+    "android-api35-headless-persisted-ui-probe-pm-path-before-install.txt",
+  ),
+  install: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-install.txt"),
+  pmPathAfterInstall: headlessPersistedUiProbeRuntimeFile(
+    "android-api35-headless-persisted-ui-probe-pm-path-after-install.txt",
+  ),
+  amStart: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-am-start.txt"),
+  pidofApp: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-pidof-app.txt"),
+  activity: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-dumpsys-activity.txt"),
+  window: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-dumpsys-window.txt"),
+  gfxinfo: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-gfxinfo.txt"),
+  uiautomatorStatus: headlessPersistedUiProbeRuntimeFile(
+    "android-api35-headless-persisted-ui-probe-uiautomator-initial-status.txt",
+  ),
+  uiautomatorPull: headlessPersistedUiProbeRuntimeFile(
+    "android-api35-headless-persisted-ui-probe-uiautomator-initial-pull.txt",
+  ),
+  screenshot: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-initial.png"),
+  screencapStatus: headlessPersistedUiProbeRuntimeFile(
+    "android-api35-headless-persisted-ui-probe-screencap-initial-status.txt",
+  ),
+  logcat: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-logcat-tail.txt"),
+  finalStatus: headlessPersistedUiProbeRuntimeFile("android-api35-headless-persisted-ui-probe-final-status.txt"),
+};
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const localLibPath = () => {
@@ -339,6 +373,31 @@ const headlessUiSmokeInstall = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.inst
 const headlessUiSmokeEmulatorLog = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.emulatorLog);
 const headlessUiSmokeFinalStatus = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.finalStatus);
 const headlessUiSmokeCleanup = readIfExists(HEADLESS_UI_SMOKE_RUNTIME_FILES.cleanup);
+const headlessPersistedUiProbeObservedAt = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.observedAt);
+const headlessPersistedUiProbeAdbWait = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.adbWait);
+const headlessPersistedUiProbeBootWait = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.bootWait);
+const headlessPersistedUiProbePmPathBeforeInstall = readIfExists(
+  HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.pmPathBeforeInstall,
+);
+const headlessPersistedUiProbeInstall = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.install);
+const headlessPersistedUiProbePmPathAfterInstall = readIfExists(
+  HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.pmPathAfterInstall,
+);
+const headlessPersistedUiProbeAmStart = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.amStart);
+const headlessPersistedUiProbePidofApp = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.pidofApp);
+const headlessPersistedUiProbeActivity = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.activity);
+const headlessPersistedUiProbeWindow = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.window);
+const headlessPersistedUiProbeGfxinfo = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.gfxinfo);
+const headlessPersistedUiProbeUiautomatorStatus = readIfExists(
+  HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.uiautomatorStatus,
+);
+const headlessPersistedUiProbeUiautomatorPull = readIfExists(
+  HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.uiautomatorPull,
+);
+const headlessPersistedUiProbeScreencapStatus = readIfExists(
+  HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.screencapStatus,
+);
+const headlessPersistedUiProbeFinalStatus = readIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.finalStatus);
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -867,6 +926,58 @@ const headlessUiSmokeAttempt = {
   ],
 };
 
+const headlessPersistedUiProbeAttempt = {
+  observedAt: headlessPersistedUiProbeObservedAt.trim() || "2026-07-28T02:51:12+08:00",
+  avdName: "bead_count_api35_light",
+  serial: "emulator-5590",
+  packageName: "com.anonymous.bead_count",
+  bootEvidence: {
+    reachedAdbDevice: /emulator-5590\s+device/.test(headlessPersistedUiProbeAdbWait),
+    sysBootCompletedReached: /^.+sys\.boot_completed=1 bootanim=stopped$/m.test(headlessPersistedUiProbeBootWait),
+  },
+  packageEvidence: {
+    packagePersistedBeforeInstall: /package:\/data\/app\/.+\/com\.anonymous\.bead_count-.+\/base\.apk/.test(
+      headlessPersistedUiProbePmPathBeforeInstall,
+    ),
+    skippedInstallBecausePackageAlreadyPresent: /skipped_install=package_already_present/.test(
+      headlessPersistedUiProbeInstall,
+    ),
+    packageStillPresentAfterSkippedInstall: /package:\/data\/app\/.+\/com\.anonymous\.bead_count-.+\/base\.apk/.test(
+      headlessPersistedUiProbePmPathAfterInstall,
+    ),
+  },
+  launchEvidence: {
+    command: "adb -s emulator-5590 shell am start -W -n com.anonymous.bead_count/.MainActivity",
+    exitCode: Number(headlessPersistedUiProbeAmStart.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    errorType: headlessPersistedUiProbeAmStart.match(/^Error type (\d+)$/m)?.[1] ?? "unknown",
+    errorMessage: headlessPersistedUiProbeAmStart.match(/^Error: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    appPidFound: /^(\d+)$/m.test(headlessPersistedUiProbePidofApp),
+    pidofExitCode: Number(headlessPersistedUiProbePidofApp.match(/exit_code=(\d+)/)?.[1] ?? -1),
+  },
+  uiEvidence: {
+    fallbackHomeVisible: /com\.android\.settings\/com\.android\.settings\.FallbackHome/.test(
+      headlessPersistedUiProbeWindow,
+    ),
+    mainActivityVisible: /com\.anonymous\.bead_count\/\.MainActivity/.test(headlessPersistedUiProbeActivity),
+    activityDumpTimedOut: /SERVICE 'activity' DUMP TIMEOUT/.test(headlessPersistedUiProbeActivity),
+    gfxinfoTimedOut: /SERVICE 'gfxinfo' DUMP TIMEOUT/.test(headlessPersistedUiProbeGfxinfo),
+    uiautomatorExitCode: Number(headlessPersistedUiProbeUiautomatorStatus.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    uiautomatorPullExitCode: Number(headlessPersistedUiProbeUiautomatorPull.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    screencapExitCode: Number(headlessPersistedUiProbeScreencapStatus.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    screenshotBytes: fileSizeIfExists(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES.screenshot),
+    finalAdbDevicePresent: /emulator-5590\s+device/.test(headlessPersistedUiProbeFinalStatus),
+    result: "persisted_package_probe_captured_system_screenshot_but_activity_start_failed",
+  },
+  artifacts: artifactEntries(HEADLESS_PERSISTED_UI_PROBE_RUNTIME_FILES),
+  checks: [
+    "A later no-snapshot headless boot found the optimized APK still present in emulator userdata before reinstall",
+    "The probe skipped reinstall and confirmed the package path remained visible afterward",
+    "Direct am start failed with Error type 3: Activity class does not exist despite pm path being present",
+    "The foreground window remained Android FallbackHome, not bead_count MainActivity",
+    "screencap produced a 720x1280 PNG, but UIAutomator and gfxinfo did not produce usable app UI evidence",
+  ],
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -913,6 +1024,7 @@ const report = {
   optimizedDirectStartAttempt,
   headlessDirectStartAttempt,
   headlessUiSmokeAttempt,
+  headlessPersistedUiProbeAttempt,
   observedLog: {
     path: OBSERVED_LOG_PATH,
     presentAtGeneration: Boolean(observedLog),
@@ -933,9 +1045,10 @@ const report = {
     "After startup lazy-loading, a fresh optimized x86_64 release APK built successfully, but the no-KVM emulator disappeared before install and direct start could not be retried",
     "A headless API 35 direct-start retry with SDK local-libs later installed the optimized APK and foregrounded MainActivity",
     "The headless direct-start evidence still showed 100% janky frames and system ANR pressure, and a follow-up UI smoke run hung in adb shell before UIAutomator/screenshot/tap validation",
+    "A persisted-package headless probe showed the package can remain in userdata and system screenshots can be captured, but direct activity start failed and foreground stayed on FallbackHome",
   ],
   limitation:
-    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run.",
+    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI.",
 };
 
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
@@ -1395,9 +1508,75 @@ assert.equal(
   true,
   "headless UI smoke cleanup evidence is missing",
 );
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.bootEvidence.sysBootCompletedReached,
+  true,
+  "headless persisted UI probe boot-completed evidence is missing",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.packageEvidence.packagePersistedBeforeInstall,
+  true,
+  "headless persisted UI probe must record package persistence before reinstall",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.packageEvidence.skippedInstallBecausePackageAlreadyPresent,
+  true,
+  "headless persisted UI probe must record skipped reinstall",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.packageEvidence.packageStillPresentAfterSkippedInstall,
+  true,
+  "headless persisted UI probe must record package path after skipped reinstall",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.launchEvidence.exitCode,
+  1,
+  "headless persisted UI probe am start exit code changed",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.launchEvidence.errorType,
+  "3",
+  "headless persisted UI probe am start error type changed",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.launchEvidence.appPidFound,
+  false,
+  "headless persisted UI probe must not claim a live app pid",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.uiEvidence.fallbackHomeVisible,
+  true,
+  "headless persisted UI probe must record FallbackHome foreground",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.uiEvidence.mainActivityVisible,
+  false,
+  "headless persisted UI probe must not claim MainActivity visibility",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.uiEvidence.gfxinfoTimedOut,
+  true,
+  "headless persisted UI probe must record gfxinfo timeout",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.uiEvidence.uiautomatorExitCode,
+  137,
+  "headless persisted UI probe UIAutomator exit code changed",
+);
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.uiEvidence.screencapExitCode,
+  0,
+  "headless persisted UI probe screencap should succeed",
+);
+assert(report.headlessPersistedUiProbeAttempt.uiEvidence.screenshotBytes > 1024, "headless persisted UI screenshot is empty");
+assert.equal(
+  report.headlessPersistedUiProbeAttempt.uiEvidence.result,
+  "persisted_package_probe_captured_system_screenshot_but_activity_start_failed",
+  "unexpected headless persisted UI probe result",
+);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
-  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, direct am start runtime-service blocker, optimized x86_64 emulator-instability blocker, headless optimized direct-start foreground evidence, and headless UI smoke adb-shell blocker.",
+  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, direct am start runtime-service blocker, optimized x86_64 emulator-instability blocker, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker, and persisted package FallbackHome blocker.",
 );

@@ -439,6 +439,36 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
       result: string;
     };
   };
+  headlessPersistedUiProbeAttempt: {
+    bootEvidence: {
+      reachedAdbDevice: boolean;
+      sysBootCompletedReached: boolean;
+    };
+    packageEvidence: {
+      packagePersistedBeforeInstall: boolean;
+      skippedInstallBecausePackageAlreadyPresent: boolean;
+      packageStillPresentAfterSkippedInstall: boolean;
+    };
+    launchEvidence: {
+      exitCode: number;
+      errorType: string;
+      errorMessage: string;
+      appPidFound: boolean;
+      pidofExitCode: number;
+    };
+    uiEvidence: {
+      fallbackHomeVisible: boolean;
+      mainActivityVisible: boolean;
+      activityDumpTimedOut: boolean;
+      gfxinfoTimedOut: boolean;
+      uiautomatorExitCode: number;
+      uiautomatorPullExitCode: number;
+      screencapExitCode: number;
+      screenshotBytes: number;
+      finalAdbDevicePresent: boolean;
+      result: string;
+    };
+  };
   checks: string[];
   limitation: string;
 };
@@ -1155,9 +1185,73 @@ assert.equal(
   "headless_ui_smoke_blocked_by_unstable_adb_shell_after_boot_and_apk_push",
   "headless UI smoke result changed unexpectedly",
 );
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.bootEvidence.sysBootCompletedReached,
+  true,
+  "headless persisted UI probe boot completion evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.packageEvidence.packagePersistedBeforeInstall,
+  true,
+  "headless persisted UI probe package persistence evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.packageEvidence.skippedInstallBecausePackageAlreadyPresent,
+  true,
+  "headless persisted UI probe skipped-install evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.launchEvidence.exitCode,
+  1,
+  "headless persisted UI probe am start exit code changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.launchEvidence.errorType,
+  "3",
+  "headless persisted UI probe am start error type changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.launchEvidence.appPidFound,
+  false,
+  "headless persisted UI probe must not claim app pid evidence",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.uiEvidence.fallbackHomeVisible,
+  true,
+  "headless persisted UI probe FallbackHome evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.uiEvidence.mainActivityVisible,
+  false,
+  "headless persisted UI probe must not claim MainActivity visibility",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.uiEvidence.gfxinfoTimedOut,
+  true,
+  "headless persisted UI probe gfxinfo timeout evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.uiEvidence.uiautomatorExitCode,
+  137,
+  "headless persisted UI probe UIAutomator blocker evidence changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.uiEvidence.screencapExitCode,
+  0,
+  "headless persisted UI probe screencap evidence must be recorded",
+);
+assert(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.uiEvidence.screenshotBytes > 1024,
+  "headless persisted UI probe screenshot evidence must be non-empty",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessPersistedUiProbeAttempt.uiEvidence.result,
+  "persisted_package_probe_captured_system_screenshot_but_activity_start_failed",
+  "headless persisted UI probe result changed unexpectedly",
+);
 assert(
   /later headless API 35 direct-start retry installed the optimized APK/.test(nativeLaunchAttemptReport.limitation) &&
-    /follow-up UI smoke run hung in adb shell/.test(nativeLaunchAttemptReport.limitation),
+    /persisted-package probe found the APK still visible/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
@@ -1363,6 +1457,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker execution",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 direct release APK install broke package service before app launch",
       "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but the follow-up UI smoke run hung before picker execution",
+      "docs/test-cases/native-launch-attempt-report.json records that persisted package probing found the APK but am start failed before picker execution",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -1408,6 +1503,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that release APK install and launch reached ReactNativeJS main but systemui ANR blocked native backup/share-sheet interaction",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK direct install failed before backup/share-sheet execution because package service died",
       "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but a follow-up adb-shell hang blocked backup/share-sheet interaction",
+      "docs/test-cases/native-launch-attempt-report.json records that persisted package probing stayed on FallbackHome instead of app UI",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -1433,6 +1529,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK launch reached ReactNativeJS main and hasShownUi=true, but the emulator still showed a systemui ANR with 100% janky frames",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not be launched because install broke package service",
       "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but still showed 100% janky frames and system ANR pressure",
+      "docs/test-cases/native-launch-attempt-report.json records that persisted package probing captured a system screenshot but could not launch bead_count UI",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -1452,6 +1549,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records saved API 35 debug and release native launch screenshots, but focused ANR dialogs prevent visual approval",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not produce native screenshots because install failed before launch",
       "docs/test-cases/native-launch-attempt-report.json records that the headless optimized direct-start run had focus/pid evidence but no usable screenshot or touch-flow evidence because the UI smoke run hung in adb shell",
+      "docs/test-cases/native-launch-attempt-report.json records that persisted package probing produced only FallbackHome system UI, not usable app screens",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -1473,7 +1571,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
-      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, and headless UI smoke adb-shell blocker evidence",
+      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, and persisted package am-start failure evidence",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
