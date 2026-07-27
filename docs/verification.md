@@ -1,6 +1,6 @@
 # Bead Count Verification
 
-Updated: 2026-07-27
+Updated: 2026-07-28
 
 ## Objective Checklist
 
@@ -259,6 +259,10 @@ Generated cases in `scripts/verify-core.ts`:
    - Records the later API 35 direct APK attempt where `app-debug.apk` installed successfully and launched `com.anonymous.bead_count/.MainActivity`.
    - Records the blocker result from that direct APK launch: the software-emulated runtime focused an `Application Not Responding` dialog for `com.anonymous.bead_count`, and `gfxinfo` recorded `Janky frames: 6 (100.00%)`.
    - Saves API 35 screenshots, window/activity/process dumps, `gfxinfo`, package info, `pm path`, and logcat tail under `docs/test-cases/native-runtime/`.
+   - Records the API 35 release APK attempt where `app-release.apk` installed successfully with `adb install --no-streaming -r -t` after a streamed install hit `Broken pipe (32)`.
+   - Records the release launch improvement: `ReactNativeJS: Running "main"`, `hasShownUi=true`, foreground activity state, and no `mNotResponding=true` flag in the captured `com.anonymous.bead_count` process block.
+   - Records the remaining release blocker: the no-KVM emulator focused `Application Not Responding: com.android.systemui`, `com.android.systemui` was marked `mNotResponding=true`, UIAutomator failed to connect, and `gfxinfo` recorded `Janky frames: 7 (100.00%)`.
+   - Saves release APK screenshots, window/activity/process dumps, `gfxinfo`, package info, `pm path`, and logcat tail under `docs/test-cases/native-runtime-release/`.
    - Saves `docs/test-cases/native-launch-attempt-report.json`.
    - This is blocker evidence, not native runtime validation evidence.
 
@@ -267,6 +271,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Records that the generated project uses application id `com.anonymous.bead_count` and Gradle wrapper `gradle-9.3.1-bin.zip`.
    - Records the resolved direct APK build path: the disposable wrapper uses the Tencent Cloud Gradle mirror, the disposable top-level Gradle file uses Tencent Cloud and Aliyun Maven mirrors, and the build runs with a user-local JDK 17.
    - Records `BUILD SUCCESSFUL in 4m 46s`, `193 actionable tasks: 86 executed, 107 up-to-date`, and generated `/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk`.
+   - Records `assembleRelease` success in the same disposable project: `BUILD SUCCESSFUL in 1m 50s`, `289 actionable tasks: 255 executed, 34 up-to-date`, generated `/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk`, and ran `:app:createBundleReleaseJsAndAssets` with `expo export:embed --platform android --dev false --reset-cache`.
    - Retains the original network blocker as resolved evidence: `services.gradle.org` redirects Gradle 9.3.1 to GitHub, where the bounded wrapper download had left only a partial zip.
    - Saves `docs/test-cases/native-direct-build-attempt-report.json`.
    - This proves APK build feasibility only; picker, share-sheet, gesture, responsiveness, and visual review evidence are recorded separately and still require a usable native runtime.
@@ -292,7 +297,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
    - Records required fixtures, code paths, execution steps, expected results, and evidence fields.
    - Uses `docs/test-cases/manual-native-results.template.json` as the result shape for future device evidence.
-   - Records the current workstation attempt in `docs/test-cases/manual-native-results.json`, with native cases blocked by emulator launch crash and no device evidence.
+   - Records the current workstation attempt in `docs/test-cases/manual-native-results.json`, with native cases blocked by the Expo Go emulator crash, debug APK app ANR, release APK system UI ANR, and no real-device evidence.
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
@@ -317,7 +322,7 @@ Generated cases in `scripts/verify-core.ts`:
 
 These items still need a device, simulator, or direct manual run before final completion:
 
-The executable plan is saved in `docs/test-cases/manual-native-plan.json`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because native execution evidence is not available here. After device execution, update that same results file with tester, execution time, environment, evidence, observations, and passed status for each completed case. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
+The executable plan is saved in `docs/test-cases/manual-native-plan.json`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because the available Android emulator evidence still does not allow reliable native interaction. After device execution, update that same results file with tester, execution time, environment, evidence, observations, and passed status for each completed case. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
 
 Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. Re-run `npm run test:native-readiness` before starting native/manual execution.
 
@@ -325,9 +330,11 @@ Android SDK tools, an API 35 x86_64 system image, the original `bead_count_api35
 
 Android API 30 platform and Google APIs x86_64 image are also installed, with reduced `bead_count_api30_light` AVD. The recorded launch attempt in `docs/test-cases/native-launch-attempt-report.json` reached `sys.boot_completed=1` and Expo Go fetch, then the emulator crashed with a segmentation fault before the app installed or opened.
 
-The direct native build path was also tested in a disposable prebuild copy. `docs/test-cases/native-direct-build-attempt-report.json` records that Android prebuild and `assembleDebug` now succeed after using a Tencent Cloud Gradle wrapper mirror, Tencent Cloud and Aliyun Maven mirrors, and a user-local JDK 17. The generated debug APK is `/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk`, with application id `com.anonymous.bead_count`, versionCode `1`, and size `136872173` bytes.
+The direct native build path was also tested in a disposable prebuild copy. `docs/test-cases/native-direct-build-attempt-report.json` records that Android prebuild, `assembleDebug`, and `assembleRelease` now succeed after using a Tencent Cloud Gradle wrapper mirror, Tencent Cloud and Aliyun Maven mirrors, and a user-local JDK 17. The generated debug APK is `/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk`, with application id `com.anonymous.bead_count`, versionCode `1`, and size `136872173` bytes. The generated release APK is `/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk`, with application id `com.anonymous.bead_count`, versionCode `1`, size `70643370` bytes, and an embedded Android JS bundle from `:app:createBundleReleaseJsAndAssets`.
 
 The direct APK install path was then tested on `bead_count_api35_light`. `docs/test-cases/native-launch-attempt-report.json` records `adb install -r -t` success and a launcher start of `com.anonymous.bead_count/.MainActivity`; detailed evidence is saved under `docs/test-cases/native-runtime/`. The app reached native Activity/window creation, but the emulator/runtime became non-responsive: `dumpsys window` focused an `Application Not Responding: com.anonymous.bead_count` dialog, `dumpsys activity processes` marked `mNotResponding=true`, and `gfxinfo` recorded `Janky frames: 6 (100.00%)`. Native picker, share-sheet, gesture, responsiveness, and native screen review therefore remain blocked on a stable simulator or real device.
+
+The release APK install path was also tested on `bead_count_api35_light`. `docs/test-cases/native-launch-attempt-report.json` records the first streamed install failure as `Broken pipe (32)`, followed by successful `adb install --no-streaming -r -t`, launcher start, `ReactNativeJS: Running "main"`, `hasShownUi=true`, and foreground activity evidence for `com.anonymous.bead_count`. Detailed release evidence is saved under `docs/test-cases/native-runtime-release/`. This is better than the debug APK path, but it still does not complete native validation: `dumpsys window` focused `Application Not Responding: com.android.systemui`, the captured system UI process had `mNotResponding=true`, UIAutomator failed to connect, and `gfxinfo` recorded `Janky frames: 7 (100.00%)`. Native picker, share-sheet, gesture, responsiveness, and native screen review therefore still remain blocked on a stable simulator or real device.
 
 1. Patterns tab:
    - Import a clean grid pattern image on a native device or simulator.

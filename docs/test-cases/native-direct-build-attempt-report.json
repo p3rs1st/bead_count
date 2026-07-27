@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T15:56:47.975Z",
+  "generatedAt": "2026-07-27T16:52:18.541Z",
   "passed": true,
   "environment": {
     "javaVersion": [
@@ -80,40 +80,52 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Mon, 27 Jul 2026 15:56:26 GMT",
+            "Date: Mon, 27 Jul 2026 16:52:12 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a21cd58acca62efe-LAX"
+            "CF-RAY: a21d27399e3c2ac3-LAX"
           ],
           "stderrTail": []
         },
         "redirectLocation": "https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
         "followProbe": {
           "command": "curl -L --max-time 20 --connect-timeout 10 --range 0-0 -o /dev/null -w 'http_code=%{http_code}\\nurl_effective=%{url_effective}\\nremote_ip=%{remote_ip}\\ntime_total=%{time_total}\\n' -sS https://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
-          "exitCode": 28,
+          "exitCode": 0,
           "signal": null,
           "stdoutTail": [
-            "http_code=307",
-            "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=104.16.73.101",
-            "time_total=11.137688"
+            "http_code=206",
+            "url_effective=https://release-assets.githubusercontent.com/...redacted...",
+            "remote_ip=185.199.108.133",
+            "time_total=5.695559"
           ],
-          "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
-          ]
+          "stderrTail": []
         },
         "githubReleaseProbe": {
           "command": "curl -I --max-time 20 --connect-timeout 10 -sS https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-          "exitCode": 28,
+          "exitCode": 0,
           "signal": null,
-          "stdoutTail": [],
-          "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
-          ]
+          "stdoutTail": [
+            "HTTP/2 302 ",
+            "date: Mon, 27 Jul 2026 16:52:15 GMT",
+            "content-type: text/html; charset=utf-8",
+            "vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With",
+            "location: https://release-assets.githubusercontent.com/...redacted...",
+            "cache-control: no-cache",
+            "strict-transport-security: max-age=31536000; includeSubdomains; preload",
+            "x-frame-options: deny",
+            "x-content-type-options: nosniff",
+            "x-xss-protection: 0",
+            "referrer-policy: no-referrer-when-downgrade",
+            "content-security-policy: default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com; script-src github.githubassets.com; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
+            "server: github.com",
+            "content-length: 0",
+            "x-github-request-id: 9573:A3D24:26872C8:2962985:6A678CC2"
+          ],
+          "stderrTail": []
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
         "partialZipBytes": 661504,
@@ -125,6 +137,37 @@
         "bytes": 118814,
         "recordsVersionCode": true
       }
+    },
+    "releaseGradleBuild": {
+      "command": "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
+      "exitCode": 0,
+      "result": "release_apk_built_with_embedded_js_bundle",
+      "duration": "1m 50s",
+      "taskSummary": "289 actionable tasks: 255 executed, 34 up-to-date",
+      "apk": {
+        "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+        "presentAtGeneration": true,
+        "bytes": 70643370,
+        "metadataPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/output-metadata.json",
+        "metadataPresent": true,
+        "applicationId": "com.anonymous.bead_count",
+        "variantName": "release",
+        "versionCode": 1,
+        "versionName": "1.0.0",
+        "outputFile": "app-release.apk",
+        "baselineProfileCount": 2,
+        "minSdkVersionForDexing": 24
+      },
+      "buildLog": {
+        "path": "/tmp/bead_count_assemble_release_mirror_1785168060.log",
+        "presentAtGeneration": true,
+        "buildSuccessful": true,
+        "actionableTasks": "289 actionable tasks: 255 executed, 34 up-to-date",
+        "usedTencentMavenMirror": true,
+        "completedAssembleRelease": true,
+        "createdEmbeddedJsBundle": true,
+        "expoExportEmbedCommand": true
+      }
     }
   },
   "checks": [
@@ -132,10 +175,14 @@
     "Generated Android project uses applicationId com.anonymous.bead_count",
     "Generated Gradle wrapper requires gradle-9.3.1-bin.zip",
     "Direct assembleDebug reached BUILD SUCCESSFUL after the disposable wrapper was pointed at the Tencent Cloud Gradle mirror",
+    "Direct assembleRelease reached BUILD SUCCESSFUL after the same Gradle and Maven mirror workaround",
+    "The release APK build ran :app:createBundleReleaseJsAndAssets with expo export:embed --platform android --dev false",
     "The disposable Android build.gradle uses Tencent Cloud and Aliyun Maven mirrors before google() and mavenCentral()",
     "The generated debug APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+    "The generated release APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
     "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
+    "The release APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-release.apk",
     "The earlier services.gradle.org to GitHub wrapper download blocker is retained as resolved network evidence"
   ],
-  "limitation": "This records direct native APK build feasibility and the generated debug APK. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json."
+  "limitation": "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json."
 }

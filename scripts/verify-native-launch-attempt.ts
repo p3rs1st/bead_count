@@ -18,6 +18,7 @@ const AVD_NAME = "bead_count_api30_light";
 const AVD_CONFIG_PATH = path.join(process.env.HOME ?? "", ".android", "avd", `${AVD_NAME}.avd`, "config.ini");
 const OBSERVED_LOG_PATH = "/tmp/bead_count_api30_clean_launch.log";
 const DIRECT_APK_PATH = "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk";
+const RELEASE_APK_PATH = "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk";
 const DIRECT_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime");
 const directRuntimeFile = (name: string) => path.join(DIRECT_RUNTIME_DIR, name);
 const DIRECT_RUNTIME_FILES = {
@@ -30,6 +31,20 @@ const DIRECT_RUNTIME_FILES = {
   package: directRuntimeFile("android-api35-package.txt"),
   pmPath: directRuntimeFile("android-api35-pm-path.txt"),
   logcat: directRuntimeFile("android-api35-logcat-tail.txt"),
+};
+const RELEASE_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-release");
+const releaseRuntimeFile = (name: string) => path.join(RELEASE_RUNTIME_DIR, name);
+const RELEASE_RUNTIME_FILES = {
+  launchAfter45sScreenshot: releaseRuntimeFile("android-api35-release-launch-after-45s.png"),
+  afterWaitScreenshot: releaseRuntimeFile("android-api35-release-after-wait.png"),
+  window: releaseRuntimeFile("android-api35-release-dumpsys-window.txt"),
+  activity: releaseRuntimeFile("android-api35-release-dumpsys-activity.txt"),
+  processes: releaseRuntimeFile("android-api35-release-dumpsys-processes.txt"),
+  gfxinfo: releaseRuntimeFile("android-api35-release-gfxinfo.txt"),
+  package: releaseRuntimeFile("android-api35-release-package.txt"),
+  pmPath: releaseRuntimeFile("android-api35-release-pm-path.txt"),
+  appStartupLogcat: releaseRuntimeFile("android-api35-release-logcat-app-startup.txt"),
+  logcat: releaseRuntimeFile("android-api35-release-logcat-tail.txt"),
 };
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
@@ -72,6 +87,15 @@ const readIfExists = (filePath: string) => (existsSync(filePath) ? readFileSync(
 const fileSizeIfExists = (filePath: string) => (existsSync(filePath) ? statSync(filePath).size : 0);
 const readConfigValue = (config: string, key: string) =>
   config.match(new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*=\\s*(.+)$`, "m"))?.[1]?.trim() ?? "unknown";
+const processBlock = (processes: string, packageName: string) => {
+  const header = new RegExp(`\\n  \\*(?:APP|PERS)\\* UID \\d+ ProcessRecord\\{[^\\n]+:${packageName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\/[^\\n]+\\}`);
+  const match = processes.match(header);
+  if (!match?.index) return "";
+  const start = match.index + 1;
+  if (start < 0) return "";
+  const next = processes.slice(start + 1).search(/\n  \*(?:APP|PERS)\* UID /);
+  return next < 0 ? processes.slice(start) : processes.slice(start, start + 1 + next);
+};
 
 const sdkManagerVersion = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --version`);
 const installedPackages = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --list_installed`, 30000);
@@ -90,6 +114,16 @@ const directGfxinfo = readIfExists(DIRECT_RUNTIME_FILES.gfxinfo);
 const directPackage = readIfExists(DIRECT_RUNTIME_FILES.package);
 const directPmPath = readIfExists(DIRECT_RUNTIME_FILES.pmPath);
 const directLogcat = readIfExists(DIRECT_RUNTIME_FILES.logcat);
+const releaseWindow = readIfExists(RELEASE_RUNTIME_FILES.window);
+const releaseActivity = readIfExists(RELEASE_RUNTIME_FILES.activity);
+const releaseProcesses = readIfExists(RELEASE_RUNTIME_FILES.processes);
+const releaseGfxinfo = readIfExists(RELEASE_RUNTIME_FILES.gfxinfo);
+const releasePackage = readIfExists(RELEASE_RUNTIME_FILES.package);
+const releasePmPath = readIfExists(RELEASE_RUNTIME_FILES.pmPath);
+const releaseAppStartupLogcat = readIfExists(RELEASE_RUNTIME_FILES.appStartupLogcat);
+const releaseLogcat = readIfExists(RELEASE_RUNTIME_FILES.logcat);
+const releaseAppProcessBlock = processBlock(releaseProcesses, "com.anonymous.bead_count");
+const releaseSystemUiProcessBlock = processBlock(releaseProcesses, "com.android.systemui");
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -182,6 +216,84 @@ const directApkAttempt = {
   ],
 };
 
+const releaseApkAttempt = {
+  observedAt: "2026-07-28",
+  avdName: "bead_count_api35_light",
+  serial: "emulator-5584",
+  packageName: "com.anonymous.bead_count",
+  apk: {
+    path: RELEASE_APK_PATH,
+    presentAtGeneration: existsSync(RELEASE_APK_PATH),
+    bytes: fileSizeIfExists(RELEASE_APK_PATH),
+  },
+  deviceEvidence: {
+    androidRelease: "15",
+    abi: "x86_64",
+    wmSize: "720x1280",
+    wmDensity: "320",
+    sysBootCompleted: "1",
+  },
+  installEvidence: {
+    firstStreamedInstall: {
+      command: `adb -s emulator-5584 install -r -t ${RELEASE_APK_PATH}`,
+      result: "cmd: Failure calling service package: Broken pipe (32)",
+      conclusion: "The APK parsed and signature-verified, but the no-KVM emulator package service became unstable.",
+    },
+    successfulInstall: {
+      command: `adb -s emulator-5584 install --no-streaming -r -t ${RELEASE_APK_PATH}`,
+      result: "Success",
+    },
+    packagePath: releasePmPath.trim() || "unknown",
+    packagePathPresent: /package:\/data\/app\/.+\/com\.anonymous\.bead_count-.+\/base\.apk/.test(releasePmPath),
+    packageDumpPresent: /pkg=Package\{[^}]+ com\.anonymous\.bead_count\}/.test(releasePackage),
+    versionCodeTargetSdk: releasePackage.match(/versionCode=1 minSdk=24 targetSdk=36/)?.[0] ?? "unknown",
+    firstInstallTime: releasePackage.match(/firstInstallTime=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+  },
+  launchEvidence: {
+    command: "adb -s emulator-5584 shell monkey -p com.anonymous.bead_count -c android.intent.category.LAUNCHER 1",
+    monkeyEventsInjected: 1,
+    pid: releaseActivity.match(/app=ProcessRecord\{[^}]+ (\d+):com\.anonymous\.bead_count\/u0a209\}/)?.[1] ?? "unknown",
+    focusedApp: releaseWindow.match(/mFocusedApp=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    currentFocus: releaseWindow.match(/mCurrentFocus=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    obscuringWindow: releaseWindow.match(/mObscuringWindow=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    mainActivityVisible: /com\.anonymous\.bead_count\/\.MainActivity/.test(releaseActivity),
+    mainActivityWindowPresent:
+      /Window\{[^}]+ u0 com\.anonymous\.bead_count\/com\.anonymous\.bead_count\.MainActivity\}/.test(releaseWindow),
+    displayedMainActivity: /Displayed com\.anonymous\.bead_count\/\.MainActivity/.test(releaseAppStartupLogcat),
+    reactNativeMainStarted: /ReactNativeJS: Running "main"/.test(releaseAppStartupLogcat),
+  },
+  responsivenessEvidence: {
+    appProcessMarkedNotResponding: /mCrashing=false null mNotResponding=true/.test(releaseAppProcessBlock),
+    appHasShownUi: /hasShownUi=true/.test(releaseAppProcessBlock),
+    appForegroundActivities: /foregroundActivities=true/.test(releaseAppProcessBlock),
+    systemUiMarkedNotResponding: /mCrashing=false null mNotResponding=true/.test(releaseSystemUiProcessBlock),
+    systemAnrDialogFocused: /Application Not Responding: com\.android\.systemui/.test(releaseWindow),
+    appAnrDialogFocused: /Application Not Responding: com\.anonymous\.bead_count/.test(releaseWindow),
+    totalFramesRendered: Number(releaseGfxinfo.match(/Total frames rendered: (\d+)/)?.[1] ?? 0),
+    jankyFramesLine: releaseGfxinfo.match(/Janky frames: [^\n]+/)?.[0] ?? "unknown",
+    p50FrameTime: releaseGfxinfo.match(/50th percentile: [^\n]+/)?.[0] ?? "unknown",
+    uiAutomatorBlockedBySystemAnr: /UiAutomationShellWrapper\.connect/.test(releaseLogcat),
+    result: "release_started_main_but_native_interaction_blocked_by_emulator_system_anr",
+  },
+  artifacts: Object.fromEntries(
+    Object.entries(RELEASE_RUNTIME_FILES).map(([key, filePath]) => [
+      key,
+      {
+        path: path.relative(process.cwd(), filePath),
+        presentAtGeneration: existsSync(filePath),
+        bytes: fileSizeIfExists(filePath),
+      },
+    ]),
+  ),
+  checks: [
+    "Release APK installed successfully with adb install --no-streaming -r -t after a streamed install failed on package-service Broken pipe",
+    "Launcher intent started com.anonymous.bead_count/.MainActivity and logcat recorded ReactNativeJS: Running \"main\"",
+    "dumpsys activity/process evidence recorded hasShownUi=true and foreground activities for com.anonymous.bead_count",
+    "The bead_count process was not marked mNotResponding=true in the captured release process dump",
+    "The no-KVM emulator still blocked interaction with a systemui ANR dialog and 100% janky frames, so picker/share/gesture/native visual validation did not pass",
+  ],
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -221,6 +333,7 @@ const report = {
   },
   observedAttempt,
   directApkAttempt,
+  releaseApkAttempt,
   observedLog: {
     path: OBSERVED_LOG_PATH,
     presentAtGeneration: Boolean(observedLog),
@@ -233,9 +346,11 @@ const report = {
     "The emulator process crashed before app installation, launch, picker, share-sheet, gesture, or native responsiveness validation could be recorded",
     "A direct debug APK later installed and launched on bead_count_api35_light",
     "The direct APK launch produced native Activity evidence, but the app/runtime became non-responsive before picker, share-sheet, gesture, or visual validation could be executed",
+    "A direct release APK built with embedded JS installed and launched on bead_count_api35_light",
+    "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation",
   ],
   limitation:
-    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 35 direct APK launch installed and displayed MainActivity, but the software-emulated runtime became non-responsive with an ANR dialog and 100% janky recorded frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
+    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
 };
 
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
@@ -269,7 +384,80 @@ for (const artifact of Object.values(report.directApkAttempt.artifacts)) {
   assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
   assert(artifact.bytes > 0, `${artifact.path} is empty`);
 }
+assert.equal(report.releaseApkAttempt.apk.presentAtGeneration, true, "release APK is missing");
+assert(report.releaseApkAttempt.apk.bytes > 50 * 1024 * 1024, "release APK is unexpectedly small");
+assert.equal(
+  report.releaseApkAttempt.installEvidence.firstStreamedInstall.result,
+  "cmd: Failure calling service package: Broken pipe (32)",
+  "release streamed install blocker evidence changed unexpectedly",
+);
+assert.equal(report.releaseApkAttempt.installEvidence.successfulInstall.result, "Success", "release APK install did not succeed");
+assert.equal(
+  report.releaseApkAttempt.installEvidence.packagePathPresent,
+  true,
+  "release APK package path was not recorded",
+);
+assert.equal(
+  report.releaseApkAttempt.installEvidence.packageDumpPresent,
+  true,
+  "release APK package dump was not recorded",
+);
+assert.equal(report.releaseApkAttempt.launchEvidence.mainActivityVisible, true, "release MainActivity was not visible");
+assert.equal(
+  report.releaseApkAttempt.launchEvidence.mainActivityWindowPresent,
+  true,
+  "release MainActivity window was not recorded",
+);
+assert.equal(
+  report.releaseApkAttempt.launchEvidence.reactNativeMainStarted,
+  true,
+  "release ReactNativeJS main startup was not recorded",
+);
+assert.equal(
+  report.releaseApkAttempt.responsivenessEvidence.appProcessMarkedNotResponding,
+  false,
+  "release app process unexpectedly has mNotResponding=true in captured evidence",
+);
+assert.equal(
+  report.releaseApkAttempt.responsivenessEvidence.appHasShownUi,
+  true,
+  "release app process hasShownUi evidence is missing",
+);
+assert.equal(
+  report.releaseApkAttempt.responsivenessEvidence.appForegroundActivities,
+  true,
+  "release app foreground activity evidence is missing",
+);
+assert.equal(
+  report.releaseApkAttempt.responsivenessEvidence.systemUiMarkedNotResponding,
+  true,
+  "release systemui ANR process evidence is missing",
+);
+assert.equal(
+  report.releaseApkAttempt.responsivenessEvidence.systemAnrDialogFocused,
+  true,
+  "release systemui ANR dialog evidence is missing",
+);
+assert.equal(
+  report.releaseApkAttempt.responsivenessEvidence.appAnrDialogFocused,
+  false,
+  "release evidence should not claim a bead_count ANR dialog",
+);
+assert.equal(
+  report.releaseApkAttempt.responsivenessEvidence.jankyFramesLine,
+  "Janky frames: 7 (100.00%)",
+  "release jank evidence changed unexpectedly",
+);
+assert.equal(
+  report.releaseApkAttempt.responsivenessEvidence.result,
+  "release_started_main_but_native_interaction_blocked_by_emulator_system_anr",
+  "unexpected release APK launch result",
+);
+for (const artifact of Object.values(report.releaseApkAttempt.artifacts)) {
+  assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
+  assert(artifact.bytes > 0, `${artifact.path} is empty`);
+}
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log("Native launch attempts recorded: API 30 Expo Go crash and API 35 direct APK ANR.");
+console.log("Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, and API 35 release APK system-ANR blocker.");

@@ -236,6 +236,40 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
       result: string;
     };
   };
+  releaseApkAttempt: {
+    apk: {
+      presentAtGeneration: boolean;
+      bytes: number;
+    };
+    installEvidence: {
+      firstStreamedInstall: {
+        result: string;
+      };
+      successfulInstall: {
+        result: string;
+      };
+      packagePathPresent: boolean;
+      packageDumpPresent: boolean;
+      versionCodeTargetSdk: string;
+    };
+    launchEvidence: {
+      pid: string;
+      currentFocus: string;
+      mainActivityVisible: boolean;
+      mainActivityWindowPresent: boolean;
+      reactNativeMainStarted: boolean;
+    };
+    responsivenessEvidence: {
+      appProcessMarkedNotResponding: boolean;
+      appHasShownUi: boolean;
+      appForegroundActivities: boolean;
+      systemUiMarkedNotResponding: boolean;
+      systemAnrDialogFocused: boolean;
+      appAnrDialogFocused: boolean;
+      jankyFramesLine: string;
+      result: string;
+    };
+  };
   checks: string[];
   limitation: string;
 };
@@ -273,6 +307,23 @@ const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/nati
       networkProbe?: {
         redirectLocation: string;
         partialZipBytes: number;
+      };
+    };
+    releaseGradleBuild: {
+      exitCode: number;
+      result: string;
+      apk: {
+        presentAtGeneration: boolean;
+        bytes: number;
+        applicationId: string;
+        variantName: string;
+        outputFile: string;
+      };
+      buildLog: {
+        buildSuccessful: boolean;
+        completedAssembleRelease: boolean;
+        createdEmbeddedJsBundle: boolean;
+        expoExportEmbedCommand: boolean;
       };
     };
   };
@@ -457,8 +508,70 @@ assert.equal(
   "launched_but_native_runtime_not_responsive",
   "direct APK runtime result changed unexpectedly",
 );
+assert.equal(nativeLaunchAttemptReport.releaseApkAttempt.apk.presentAtGeneration, true, "release APK launch report must record generated APK");
+assert(nativeLaunchAttemptReport.releaseApkAttempt.apk.bytes > 50 * 1024 * 1024, "release APK launch report APK is unexpectedly small");
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.installEvidence.firstStreamedInstall.result,
+  "cmd: Failure calling service package: Broken pipe (32)",
+  "release APK streamed install blocker evidence changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.installEvidence.successfulInstall.result,
+  "Success",
+  "release APK install must succeed with no-streaming",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.installEvidence.packagePathPresent,
+  true,
+  "release APK package path must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.installEvidence.packageDumpPresent,
+  true,
+  "release APK package dump must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.launchEvidence.mainActivityVisible,
+  true,
+  "release APK MainActivity must be visible in activity dump",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.launchEvidence.mainActivityWindowPresent,
+  true,
+  "release APK MainActivity window must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.launchEvidence.reactNativeMainStarted,
+  true,
+  "release APK must record ReactNativeJS main startup",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.responsivenessEvidence.appProcessMarkedNotResponding,
+  false,
+  "release app process should not be marked mNotResponding in captured evidence",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.responsivenessEvidence.appHasShownUi,
+  true,
+  "release app hasShownUi evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.responsivenessEvidence.systemUiMarkedNotResponding,
+  true,
+  "release systemui ANR process evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.responsivenessEvidence.systemAnrDialogFocused,
+  true,
+  "release systemui ANR dialog evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.releaseApkAttempt.responsivenessEvidence.result,
+  "release_started_main_but_native_interaction_blocked_by_emulator_system_anr",
+  "release APK runtime result changed unexpectedly",
+);
 assert(
-  /API 35 direct APK launch installed and displayed MainActivity/.test(nativeLaunchAttemptReport.limitation),
+  /API 35 direct release APK reached ReactNativeJS main/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
@@ -488,6 +601,45 @@ assert.equal(
 assert.equal(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.apk.outputFile, "app-debug.apk", "native direct build output file mismatch");
 assert.equal(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.buildLog.buildSuccessful, true, "native direct build must record BUILD SUCCESSFUL");
 assert.equal(nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.buildLog.completedAssembleDebug, true, "native direct build must record assembleDebug");
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.result,
+  "release_apk_built_with_embedded_js_bundle",
+  "native direct release build result changed unexpectedly",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.presentAtGeneration,
+  true,
+  "native direct build must record generated release APK",
+);
+assert(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.bytes > 50 * 1024 * 1024,
+  "native direct release build APK is unexpectedly small",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.applicationId,
+  "com.anonymous.bead_count",
+  "native direct release build APK applicationId mismatch",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.apk.outputFile,
+  "app-release.apk",
+  "native direct release build output file mismatch",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.buildLog.buildSuccessful,
+  true,
+  "native direct build must record release BUILD SUCCESSFUL",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.buildLog.completedAssembleRelease,
+  true,
+  "native direct build must record assembleRelease",
+);
+assert.equal(
+  nativeDirectBuildAttemptReport.observedAttempt.releaseGradleBuild.buildLog.createdEmbeddedJsBundle,
+  true,
+  "native direct build must record release embedded JS bundle creation",
+);
 assert.equal(
   nativeDirectBuildAttemptReport.observedAttempt.gradleBuild.workaround.gradleWrapperChangedInDisposableCopy,
   true,
@@ -620,8 +772,9 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
       "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 emulator app launch crashed during Expo Go fetch",
-      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build now produces app-debug.apk with mirror/JDK workarounds",
-      "docs/test-cases/native-launch-attempt-report.json records that API 35 direct APK install and MainActivity launch reached an ANR before picker execution",
+      "docs/test-cases/native-direct-build-attempt-report.json records that direct debug and release APK builds succeed with mirror/JDK workarounds",
+      "docs/test-cases/native-launch-attempt-report.json records that API 35 debug APK install and MainActivity launch reached an ANR before picker execution",
+      "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK reached ReactNativeJS main and hasShownUi=true, but systemui ANR blocked picker execution",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -662,8 +815,9 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
       "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
       "docs/test-cases/native-launch-attempt-report.json records that the Expo Android launch attempt did not install or open the app",
-      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced a debug APK",
-      "docs/test-cases/native-launch-attempt-report.json records that direct APK install and launch reached ANR before native backup or share-sheet execution",
+      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced debug and release APKs",
+      "docs/test-cases/native-launch-attempt-report.json records that debug APK install and launch reached ANR before native backup or share-sheet execution",
+      "docs/test-cases/native-launch-attempt-report.json records that release APK install and launch reached ReactNativeJS main but systemui ANR blocked native backup/share-sheet interaction",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -683,8 +837,9 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
       "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",
       "docs/test-cases/native-launch-attempt-report.json records that API 30 emulator launch crashed before runtime observation",
-      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build succeeded",
-      "docs/test-cases/native-launch-attempt-report.json records that API 35 direct APK launch reached MainActivity but was marked not responding with 100% janky frames",
+      "docs/test-cases/native-direct-build-attempt-report.json records that direct debug and release APK builds succeeded",
+      "docs/test-cases/native-launch-attempt-report.json records that API 35 debug APK launch reached MainActivity but was marked not responding with 100% janky frames",
+      "docs/test-cases/native-launch-attempt-report.json records that API 35 release APK launch reached ReactNativeJS main and hasShownUi=true, but the emulator still showed a systemui ANR with 100% janky frames",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -700,8 +855,8 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
       "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
       "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
-      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced app-debug.apk",
-      "docs/test-cases/native-launch-attempt-report.json records saved API 35 native launch screenshots, but the focused ANR prevents visual approval",
+      "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced app-debug.apk and app-release.apk",
+      "docs/test-cases/native-launch-attempt-report.json records saved API 35 debug and release native launch screenshots, but focused ANR dialogs prevent visual approval",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -723,8 +878,8 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
-      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence and API 35 direct APK ANR evidence",
-      "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle build success, and generated APK evidence",
+      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 35 debug APK ANR evidence, and API 35 release APK system-ANR blocker evidence",
+      "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
     status: "covered",

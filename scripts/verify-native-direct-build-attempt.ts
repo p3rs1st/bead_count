@@ -18,8 +18,7 @@ const DISPOSABLE_PREBUILD_DIR = "/tmp/bead_count_prebuild_1785160650";
 const WRAPPER_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "gradle", "wrapper", "gradle-wrapper.properties");
 const ROOT_BUILD_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "build.gradle");
 const APP_BUILD_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "app", "build.gradle");
-const APK_PATH = path.join(DISPOSABLE_PREBUILD_DIR, "android", "app", "build", "outputs", "apk", "debug", "app-debug.apk");
-const APK_METADATA_PATH = path.join(
+const DEBUG_APK_PATH = path.join(
   DISPOSABLE_PREBUILD_DIR,
   "android",
   "app",
@@ -27,6 +26,36 @@ const APK_METADATA_PATH = path.join(
   "outputs",
   "apk",
   "debug",
+  "app-debug.apk",
+);
+const DEBUG_APK_METADATA_PATH = path.join(
+  DISPOSABLE_PREBUILD_DIR,
+  "android",
+  "app",
+  "build",
+  "outputs",
+  "apk",
+  "debug",
+  "output-metadata.json",
+);
+const RELEASE_APK_PATH = path.join(
+  DISPOSABLE_PREBUILD_DIR,
+  "android",
+  "app",
+  "build",
+  "outputs",
+  "apk",
+  "release",
+  "app-release.apk",
+);
+const RELEASE_APK_METADATA_PATH = path.join(
+  DISPOSABLE_PREBUILD_DIR,
+  "android",
+  "app",
+  "build",
+  "outputs",
+  "apk",
+  "release",
   "output-metadata.json",
 );
 const MANIFEST_MERGER_REPORT_PATH = path.join(
@@ -38,7 +67,8 @@ const MANIFEST_MERGER_REPORT_PATH = path.join(
   "logs",
   "manifest-merger-debug-report.txt",
 );
-const BUILD_LOG_PATH = "/tmp/bead_count_assemble_debug_mirror_1785166300.log";
+const DEBUG_BUILD_LOG_PATH = "/tmp/bead_count_assemble_debug_mirror_1785166300.log";
+const RELEASE_BUILD_LOG_PATH = "/tmp/bead_count_assemble_release_mirror_1785168060.log";
 const JDK17_HOME = "/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64";
 const GRADLE_DISTRIBUTION_URL = "https://services.gradle.org/distributions/gradle-9.3.1-bin.zip";
 const GRADLE_MIRROR_DISTRIBUTION_URL = "https://mirrors.cloud.tencent.com/gradle/gradle-9.3.1-bin.zip";
@@ -92,15 +122,26 @@ const wrapperProperties = readIfExists(WRAPPER_PATH);
 const rootBuildGradle = readIfExists(ROOT_BUILD_PATH);
 const appBuildGradle = readIfExists(APP_BUILD_PATH);
 const generatedPackageJson = readIfExists(path.join(DISPOSABLE_PREBUILD_DIR, "package.json"));
-const apkMetadataText = readIfExists(APK_METADATA_PATH);
-const apkMetadata = apkMetadataText
-  ? (JSON.parse(apkMetadataText) as {
+const debugApkMetadataText = readIfExists(DEBUG_APK_METADATA_PATH);
+const debugApkMetadata = debugApkMetadataText
+  ? (JSON.parse(debugApkMetadataText) as {
       applicationId: string;
       variantName: string;
       elements: Array<{ versionCode: number; versionName: string; outputFile: string }>;
     })
   : undefined;
-const buildLog = readIfExists(BUILD_LOG_PATH);
+const releaseApkMetadataText = readIfExists(RELEASE_APK_METADATA_PATH);
+const releaseApkMetadata = releaseApkMetadataText
+  ? (JSON.parse(releaseApkMetadataText) as {
+      applicationId: string;
+      variantName: string;
+      elements: Array<{ versionCode: number; versionName: string; outputFile: string }>;
+      baselineProfiles?: unknown[];
+      minSdkVersionForDexing?: number;
+    })
+  : undefined;
+const debugBuildLog = readIfExists(DEBUG_BUILD_LOG_PATH);
+const releaseBuildLog = readIfExists(RELEASE_BUILD_LOG_PATH);
 const manifestMergerReport = readIfExists(MANIFEST_MERGER_REPORT_PATH);
 const gradleDistributionHeaderProbe = run(
   `curl -I --max-time 20 --connect-timeout 10 -sS ${GRADLE_DISTRIBUTION_URL}`,
@@ -138,27 +179,27 @@ const observedAttempt = {
       "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleDebug --no-daemon --stacktrace --console=plain --info --max-workers=4",
     exitCode: 0,
     result: "apk_built_with_mirrors",
-    duration: buildLog.match(/BUILD SUCCESSFUL in (.+)$/m)?.[1] ?? "unknown",
-    taskSummary: buildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
+    duration: debugBuildLog.match(/BUILD SUCCESSFUL in (.+)$/m)?.[1] ?? "unknown",
+    taskSummary: debugBuildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
     apk: {
-      path: APK_PATH,
-      presentAtGeneration: existsSync(APK_PATH),
-      bytes: fileSizeIfExists(APK_PATH),
-      metadataPath: APK_METADATA_PATH,
-      metadataPresent: existsSync(APK_METADATA_PATH),
-      applicationId: apkMetadata?.applicationId ?? "unknown",
-      variantName: apkMetadata?.variantName ?? "unknown",
-      versionCode: apkMetadata?.elements[0]?.versionCode ?? 0,
-      versionName: apkMetadata?.elements[0]?.versionName ?? "unknown",
-      outputFile: apkMetadata?.elements[0]?.outputFile ?? "unknown",
+      path: DEBUG_APK_PATH,
+      presentAtGeneration: existsSync(DEBUG_APK_PATH),
+      bytes: fileSizeIfExists(DEBUG_APK_PATH),
+      metadataPath: DEBUG_APK_METADATA_PATH,
+      metadataPresent: existsSync(DEBUG_APK_METADATA_PATH),
+      applicationId: debugApkMetadata?.applicationId ?? "unknown",
+      variantName: debugApkMetadata?.variantName ?? "unknown",
+      versionCode: debugApkMetadata?.elements[0]?.versionCode ?? 0,
+      versionName: debugApkMetadata?.elements[0]?.versionName ?? "unknown",
+      outputFile: debugApkMetadata?.elements[0]?.outputFile ?? "unknown",
     },
     buildLog: {
-      path: BUILD_LOG_PATH,
-      presentAtGeneration: existsSync(BUILD_LOG_PATH),
-      buildSuccessful: /BUILD SUCCESSFUL in 4m 46s/.test(buildLog),
-      actionableTasks: buildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
-      usedTencentMavenMirror: buildLog.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/"),
-      completedAssembleDebug: /^> Task :app:assembleDebug$/m.test(buildLog),
+      path: DEBUG_BUILD_LOG_PATH,
+      presentAtGeneration: existsSync(DEBUG_BUILD_LOG_PATH),
+      buildSuccessful: /BUILD SUCCESSFUL in 4m 46s/.test(debugBuildLog),
+      actionableTasks: debugBuildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
+      usedTencentMavenMirror: debugBuildLog.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/"),
+      completedAssembleDebug: /^> Task :app:assembleDebug$/m.test(debugBuildLog),
     },
     workaround: {
       gradleDistributionMirror: GRADLE_MIRROR_DISTRIBUTION_URL,
@@ -197,6 +238,38 @@ const observedAttempt = {
       recordsVersionCode: /android:versionCode/.test(manifestMergerReport),
     },
   },
+  releaseGradleBuild: {
+    command:
+      "JAVA_HOME=/data00/home/liucaiyu/.local/jdks/openjdk-17-deb12/usr/lib/jvm/java-17-openjdk-amd64 PATH=\"$JAVA_HOME/bin:$PATH\" NODE_ENV=production GRADLE_OPTS='-Xmx4096m -Dorg.gradle.jvmargs=-Xmx4096m' ANDROID_HOME=/data00/home/liucaiyu/Android/Sdk ANDROID_SDK_ROOT=/data00/home/liucaiyu/Android/Sdk EXPO_NO_TELEMETRY=1 timeout --kill-after=10s 1200s ./gradlew :app:assembleRelease --no-daemon --stacktrace --console=plain --info --max-workers=4",
+    exitCode: 0,
+    result: "release_apk_built_with_embedded_js_bundle",
+    duration: releaseBuildLog.match(/BUILD SUCCESSFUL in (.+)$/m)?.[1] ?? "unknown",
+    taskSummary: releaseBuildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
+    apk: {
+      path: RELEASE_APK_PATH,
+      presentAtGeneration: existsSync(RELEASE_APK_PATH),
+      bytes: fileSizeIfExists(RELEASE_APK_PATH),
+      metadataPath: RELEASE_APK_METADATA_PATH,
+      metadataPresent: existsSync(RELEASE_APK_METADATA_PATH),
+      applicationId: releaseApkMetadata?.applicationId ?? "unknown",
+      variantName: releaseApkMetadata?.variantName ?? "unknown",
+      versionCode: releaseApkMetadata?.elements[0]?.versionCode ?? 0,
+      versionName: releaseApkMetadata?.elements[0]?.versionName ?? "unknown",
+      outputFile: releaseApkMetadata?.elements[0]?.outputFile ?? "unknown",
+      baselineProfileCount: releaseApkMetadata?.baselineProfiles?.length ?? 0,
+      minSdkVersionForDexing: releaseApkMetadata?.minSdkVersionForDexing ?? 0,
+    },
+    buildLog: {
+      path: RELEASE_BUILD_LOG_PATH,
+      presentAtGeneration: existsSync(RELEASE_BUILD_LOG_PATH),
+      buildSuccessful: /BUILD SUCCESSFUL in 1m 50s/.test(releaseBuildLog),
+      actionableTasks: releaseBuildLog.match(/^(\d+ actionable tasks: .+)$/m)?.[1] ?? "unknown",
+      usedTencentMavenMirror: releaseBuildLog.includes("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/"),
+      completedAssembleRelease: /^> Task :app:assembleRelease$/m.test(releaseBuildLog),
+      createdEmbeddedJsBundle: /^> Task :app:createBundleReleaseJsAndAssets$/m.test(releaseBuildLog),
+      expoExportEmbedCommand: releaseBuildLog.includes("export:embed --platform android --dev false --reset-cache"),
+    },
+  },
 };
 
 const report = {
@@ -225,13 +298,17 @@ const report = {
     "Generated Android project uses applicationId com.anonymous.bead_count",
     "Generated Gradle wrapper requires gradle-9.3.1-bin.zip",
     "Direct assembleDebug reached BUILD SUCCESSFUL after the disposable wrapper was pointed at the Tencent Cloud Gradle mirror",
+    "Direct assembleRelease reached BUILD SUCCESSFUL after the same Gradle and Maven mirror workaround",
+    "The release APK build ran :app:createBundleReleaseJsAndAssets with expo export:embed --platform android --dev false",
     "The disposable Android build.gradle uses Tencent Cloud and Aliyun Maven mirrors before google() and mavenCentral()",
     "The generated debug APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+    "The generated release APK exists at /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
     "The APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-debug.apk",
+    "The release APK metadata records applicationId com.anonymous.bead_count, versionCode 1, versionName 1.0.0, and outputFile app-release.apk",
     "The earlier services.gradle.org to GitHub wrapper download blocker is retained as resolved network evidence",
   ],
   limitation:
-    "This records direct native APK build feasibility and the generated debug APK. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
+    "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
 };
 
 assert.equal(report.disposablePrebuild.androidDirPresent, true, "disposable Expo prebuild did not create android/");
@@ -252,6 +329,40 @@ assert.equal(observedAttempt.gradleBuild.apk.applicationId, "com.anonymous.bead_
 assert.equal(observedAttempt.gradleBuild.apk.outputFile, "app-debug.apk", "APK output filename mismatch");
 assert.equal(observedAttempt.gradleBuild.buildLog.buildSuccessful, true, "successful Gradle build log is missing");
 assert.equal(observedAttempt.gradleBuild.buildLog.completedAssembleDebug, true, "assembleDebug task was not recorded");
+assert.equal(
+  observedAttempt.releaseGradleBuild.result,
+  "release_apk_built_with_embedded_js_bundle",
+  "release build result changed unexpectedly",
+);
+assert.equal(observedAttempt.releaseGradleBuild.apk.presentAtGeneration, true, "release APK was not generated");
+assert(observedAttempt.releaseGradleBuild.apk.bytes > 50 * 1024 * 1024, "release APK is unexpectedly small");
+assert.equal(
+  observedAttempt.releaseGradleBuild.apk.applicationId,
+  "com.anonymous.bead_count",
+  "release APK applicationId mismatch",
+);
+assert.equal(observedAttempt.releaseGradleBuild.apk.variantName, "release", "release APK variant mismatch");
+assert.equal(observedAttempt.releaseGradleBuild.apk.outputFile, "app-release.apk", "release APK output filename mismatch");
+assert.equal(
+  observedAttempt.releaseGradleBuild.buildLog.buildSuccessful,
+  true,
+  "successful release Gradle build log is missing",
+);
+assert.equal(
+  observedAttempt.releaseGradleBuild.buildLog.completedAssembleRelease,
+  true,
+  "assembleRelease task was not recorded",
+);
+assert.equal(
+  observedAttempt.releaseGradleBuild.buildLog.createdEmbeddedJsBundle,
+  true,
+  "release embedded JS bundle task was not recorded",
+);
+assert.equal(
+  observedAttempt.releaseGradleBuild.buildLog.expoExportEmbedCommand,
+  true,
+  "release expo export:embed command was not recorded",
+);
 assert.equal(observedAttempt.gradleBuild.workaround.gradleWrapperChangedInDisposableCopy, true, "Gradle mirror was not recorded");
 assert.equal(observedAttempt.gradleBuild.workaround.mavenMirrorsChangedInDisposableCopy, true, "Maven mirrors were not recorded");
 assert.equal(

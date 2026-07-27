@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T15:55:41.168Z",
+  "generatedAt": "2026-07-27T16:52:12.828Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -97,7 +97,7 @@
       "signal": null,
       "stdoutTail": [
         "List of devices attached",
-        "emulator-5584          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:7"
+        "emulator-5584          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:9"
       ],
       "stderrTail": []
     }
@@ -224,6 +224,124 @@
       "Runtime did not become usable: dumpsys focused an Application Not Responding dialog for com.anonymous.bead_count and gfxinfo recorded 100% janky frames"
     ]
   },
+  "releaseApkAttempt": {
+    "observedAt": "2026-07-28",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5584",
+    "packageName": "com.anonymous.bead_count",
+    "apk": {
+      "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+      "presentAtGeneration": true,
+      "bytes": 70643370
+    },
+    "deviceEvidence": {
+      "androidRelease": "15",
+      "abi": "x86_64",
+      "wmSize": "720x1280",
+      "wmDensity": "320",
+      "sysBootCompleted": "1"
+    },
+    "installEvidence": {
+      "firstStreamedInstall": {
+        "command": "adb -s emulator-5584 install -r -t /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+        "result": "cmd: Failure calling service package: Broken pipe (32)",
+        "conclusion": "The APK parsed and signature-verified, but the no-KVM emulator package service became unstable."
+      },
+      "successfulInstall": {
+        "command": "adb -s emulator-5584 install --no-streaming -r -t /tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk",
+        "result": "Success"
+      },
+      "packagePath": "package:/data/app/~~8h89cIAT3yozK6K5Q84qVQ==/com.anonymous.bead_count-IO7yz56QqnHfbUsJF9zpUA==/base.apk",
+      "packagePathPresent": true,
+      "packageDumpPresent": true,
+      "versionCodeTargetSdk": "versionCode=1 minSdk=24 targetSdk=36",
+      "firstInstallTime": "2026-07-28 00:23:24"
+    },
+    "launchEvidence": {
+      "command": "adb -s emulator-5584 shell monkey -p com.anonymous.bead_count -c android.intent.category.LAUNCHER 1",
+      "monkeyEventsInjected": 1,
+      "pid": "2338",
+      "focusedApp": "ActivityRecord{103f50e u0 com.anonymous.bead_count/.MainActivity t7}",
+      "currentFocus": "Window{ff08cd4 u0 Application Not Responding: com.android.systemui}",
+      "obscuringWindow": "Window{241dab6 u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}",
+      "mainActivityVisible": true,
+      "mainActivityWindowPresent": true,
+      "displayedMainActivity": true,
+      "reactNativeMainStarted": true
+    },
+    "responsivenessEvidence": {
+      "appProcessMarkedNotResponding": false,
+      "appHasShownUi": true,
+      "appForegroundActivities": true,
+      "systemUiMarkedNotResponding": true,
+      "systemAnrDialogFocused": true,
+      "appAnrDialogFocused": false,
+      "totalFramesRendered": 7,
+      "jankyFramesLine": "Janky frames: 7 (100.00%)",
+      "p50FrameTime": "50th percentile: 1050ms",
+      "uiAutomatorBlockedBySystemAnr": false,
+      "result": "release_started_main_but_native_interaction_blocked_by_emulator_system_anr"
+    },
+    "artifacts": {
+      "launchAfter45sScreenshot": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-launch-after-45s.png",
+        "presentAtGeneration": true,
+        "bytes": 93465
+      },
+      "afterWaitScreenshot": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-after-wait.png",
+        "presentAtGeneration": true,
+        "bytes": 87773
+      },
+      "window": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
+        "presentAtGeneration": true,
+        "bytes": 37298
+      },
+      "activity": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-activity.txt",
+        "presentAtGeneration": true,
+        "bytes": 29239
+      },
+      "processes": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-processes.txt",
+        "presentAtGeneration": true,
+        "bytes": 235599
+      },
+      "gfxinfo": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
+        "presentAtGeneration": true,
+        "bytes": 3733
+      },
+      "package": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-package.txt",
+        "presentAtGeneration": true,
+        "bytes": 9676
+      },
+      "pmPath": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-pm-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 104
+      },
+      "appStartupLogcat": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-logcat-app-startup.txt",
+        "presentAtGeneration": true,
+        "bytes": 458
+      },
+      "logcat": {
+        "path": "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 334703
+      }
+    },
+    "checks": [
+      "Release APK installed successfully with adb install --no-streaming -r -t after a streamed install failed on package-service Broken pipe",
+      "Launcher intent started com.anonymous.bead_count/.MainActivity and logcat recorded ReactNativeJS: Running \"main\"",
+      "dumpsys activity/process evidence recorded hasShownUi=true and foreground activities for com.anonymous.bead_count",
+      "The bead_count process was not marked mNotResponding=true in the captured release process dump",
+      "The no-KVM emulator still blocked interaction with a systemui ANR dialog and 100% janky frames, so picker/share/gesture/native visual validation did not pass"
+    ]
+  },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
     "presentAtGeneration": true,
@@ -296,7 +414,9 @@
     "A bounded Expo Android launch attempt reached Expo Go fetch on the booted API 30 emulator",
     "The emulator process crashed before app installation, launch, picker, share-sheet, gesture, or native responsiveness validation could be recorded",
     "A direct debug APK later installed and launched on bead_count_api35_light",
-    "The direct APK launch produced native Activity evidence, but the app/runtime became non-responsive before picker, share-sheet, gesture, or visual validation could be executed"
+    "The direct APK launch produced native Activity evidence, but the app/runtime became non-responsive before picker, share-sheet, gesture, or visual validation could be executed",
+    "A direct release APK built with embedded JS installed and launched on bead_count_api35_light",
+    "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation"
   ],
-  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 35 direct APK launch installed and displayed MainActivity, but the software-emulated runtime became non-responsive with an ANR dialog and 100% janky recorded frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
 }
