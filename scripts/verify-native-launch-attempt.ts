@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import zlib from "node:zlib";
 
 type RunResult = {
   command: string;
@@ -221,6 +222,24 @@ const HEADLESS_RECOMMENDED_UI_PROBE_RUNTIME_FILES = {
   prekill: headlessRecommendedUiProbeRuntimeFile("android-api35-headless-recommended-ui-probe-prekill.txt"),
   finalStatus: headlessRecommendedUiProbeRuntimeFile("android-api35-headless-recommended-ui-probe-final-status.txt"),
 };
+const HEADLESS_QUICK_UI_CAPTURE_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-headless-quick-ui-capture");
+const headlessQuickUiCaptureRuntimeFile = (name: string) => path.join(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_DIR, name);
+const HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES = {
+  observedAt: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-observed-at.txt"),
+  preflight: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-preflight.txt"),
+  localLibsPath: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-local-libs-path.txt"),
+  adbWait: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-adb-wait.txt"),
+  bootWait: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-boot-wait.txt"),
+  install: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-install.txt"),
+  amStart: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-am-start.txt"),
+  screenshot: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-initial.png"),
+  screencapStatus: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-screencap-initial-status.txt"),
+  uiautomatorStatus: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-uiautomator-status.txt"),
+  emulatorLog: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-emulator.log"),
+  emulatorErr: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-emulator.err"),
+  finalStatus: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-final-status.txt"),
+  cleanup: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-cleanup.txt"),
+};
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const localLibPath = () => {
@@ -260,6 +279,87 @@ const run = (command: string, timeout = 15000): RunResult => {
 
 const readIfExists = (filePath: string) => (existsSync(filePath) ? readFileSync(filePath, "utf8") : "");
 const fileSizeIfExists = (filePath: string) => (existsSync(filePath) ? statSync(filePath).size : 0);
+const pngStats = (filePath: string) => {
+  if (!existsSync(filePath)) {
+    return { width: 0, height: 0, bytes: 0, darkRatio: 0, lightRatio: 0, quantizedColorBuckets: 0 };
+  }
+  const png = readFileSync(filePath);
+  let offset = 8;
+  let width = 0;
+  let height = 0;
+  const idatChunks: Buffer[] = [];
+  while (offset < png.length) {
+    const length = png.readUInt32BE(offset);
+    const type = png.toString("ascii", offset + 4, offset + 8);
+    const data = png.subarray(offset + 8, offset + 8 + length);
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+    } else if (type === "IDAT") {
+      idatChunks.push(data);
+    } else if (type === "IEND") {
+      break;
+    }
+    offset += length + 12;
+  }
+  const raw = zlib.inflateSync(Buffer.concat(idatChunks));
+  const bytesPerPixel = 4;
+  const stride = width * bytesPerPixel;
+  let position = 0;
+  let previous = Buffer.alloc(stride);
+  let dark = 0;
+  let light = 0;
+  let total = 0;
+  const colors = new Set<string>();
+  for (let y = 0; y < height; y += 1) {
+    const filter = raw[position];
+    position += 1;
+    const row = Buffer.from(raw.subarray(position, position + stride));
+    position += stride;
+    for (let x = 0; x < stride; x += 1) {
+      const left = x >= bytesPerPixel ? row[x - bytesPerPixel] : 0;
+      const up = previous[x];
+      const upperLeft = x >= bytesPerPixel ? previous[x - bytesPerPixel] : 0;
+      let value = row[x];
+      if (filter === 1) value = (value + left) & 255;
+      else if (filter === 2) value = (value + up) & 255;
+      else if (filter === 3) value = (value + Math.floor((left + up) / 2)) & 255;
+      else if (filter === 4) {
+        const prediction = left + up - upperLeft;
+        const leftDistance = Math.abs(prediction - left);
+        const upDistance = Math.abs(prediction - up);
+        const upperLeftDistance = Math.abs(prediction - upperLeft);
+        const paeth =
+          leftDistance <= upDistance && leftDistance <= upperLeftDistance
+            ? left
+            : upDistance <= upperLeftDistance
+              ? up
+              : upperLeft;
+        value = (value + paeth) & 255;
+      }
+      row[x] = value;
+    }
+    for (let x = 0; x < stride; x += bytesPerPixel) {
+      const red = row[x];
+      const green = row[x + 1];
+      const blue = row[x + 2];
+      const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      total += 1;
+      if (luminance < 80) dark += 1;
+      if (luminance > 230) light += 1;
+      colors.add(`${red >> 4},${green >> 4},${blue >> 4}`);
+    }
+    previous = row;
+  }
+  return {
+    width,
+    height,
+    bytes: png.length,
+    darkRatio: Number((dark / total).toFixed(4)),
+    lightRatio: Number((light / total).toFixed(4)),
+    quantizedColorBuckets: colors.size,
+  };
+};
 const artifactEntries = (files: Record<string, string>) =>
   Object.fromEntries(
     Object.entries(files).map(([key, filePath]) => [
@@ -425,6 +525,17 @@ const headlessRecommendedUiProbeBootWait = readIfExists(HEADLESS_RECOMMENDED_UI_
 const headlessRecommendedUiProbeEmulatorLog = readIfExists(HEADLESS_RECOMMENDED_UI_PROBE_RUNTIME_FILES.emulatorLog);
 const headlessRecommendedUiProbeEmulatorErr = readIfExists(HEADLESS_RECOMMENDED_UI_PROBE_RUNTIME_FILES.emulatorErr);
 const headlessRecommendedUiProbeFinalStatus = readIfExists(HEADLESS_RECOMMENDED_UI_PROBE_RUNTIME_FILES.finalStatus);
+const headlessQuickUiCaptureObservedAt = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.observedAt);
+const headlessQuickUiCapturePreflight = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.preflight);
+const headlessQuickUiCaptureAdbWait = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.adbWait);
+const headlessQuickUiCaptureBootWait = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.bootWait);
+const headlessQuickUiCaptureInstall = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.install);
+const headlessQuickUiCaptureAmStart = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.amStart);
+const headlessQuickUiCaptureScreencapStatus = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.screencapStatus);
+const headlessQuickUiCaptureUiautomatorStatus = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.uiautomatorStatus);
+const headlessQuickUiCaptureEmulatorLog = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.emulatorLog);
+const headlessQuickUiCaptureFinalStatus = readIfExists(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.finalStatus);
+const headlessQuickUiCapturePngStats = pngStats(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES.screenshot);
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -1052,6 +1163,60 @@ const headlessRecommendedUiProbeAttempt = {
   ],
 };
 
+const headlessQuickUiCaptureAttempt = {
+  observedAt: headlessQuickUiCaptureObservedAt.trim() || "2026-07-28T03:12:17+08:00",
+  avdName: "bead_count_api35_light",
+  serial: "emulator-5586",
+  packageName: "com.anonymous.bead_count",
+  command:
+    "emulator @bead_count_api35_light -port 5586 -no-window -no-audio -no-boot-anim -no-snapshot -no-accel -gpu swiftshader_indirect -verbose",
+  apk: {
+    path: OPTIMIZED_X86_RELEASE_APK_PATH,
+    presentAtGeneration: existsSync(OPTIMIZED_X86_RELEASE_APK_PATH),
+    bytes: Number(headlessQuickUiCapturePreflight.match(/^apk_bytes=(\d+)$/m)?.[1] ?? 0),
+  },
+  bootEvidence: {
+    reachedAdbDevice: /emulator-5586\s+device/.test(headlessQuickUiCaptureAdbWait),
+    sysBootCompletedReached: /^.+sys\.boot_completed=1 bootanim=stopped$/m.test(headlessQuickUiCaptureBootWait),
+    emulatorBootCompletedLine: /Boot completed in 266860 ms/.test(headlessQuickUiCaptureEmulatorLog),
+  },
+  installEvidence: {
+    command: `adb -s emulator-5586 install --no-streaming -r -t ${OPTIMIZED_X86_RELEASE_APK_PATH}`,
+    pushedApk: /1 file pushed/.test(headlessQuickUiCaptureInstall),
+    pushedBytes: Number(headlessQuickUiCaptureInstall.match(/\((\d+) bytes in/)?.[1] ?? 0),
+    exitCode: Number(headlessQuickUiCaptureInstall.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    installCompleted: /Success/.test(headlessQuickUiCaptureInstall),
+    result: "install_timed_out_after_apk_push",
+  },
+  launchEvidence: {
+    command: "adb -s emulator-5586 shell am start -W -n com.anonymous.bead_count/.MainActivity",
+    exitCode: Number(headlessQuickUiCaptureAmStart.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    status: headlessQuickUiCaptureAmStart.match(/^Status: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    launchState: headlessQuickUiCaptureAmStart.match(/^LaunchState: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    activity: headlessQuickUiCaptureAmStart.match(/^Activity: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    waitTimeMs: Number(headlessQuickUiCaptureAmStart.match(/^WaitTime: (\d+)/m)?.[1] ?? 0),
+  },
+  uiEvidence: {
+    screencapExitCode: Number(headlessQuickUiCaptureScreencapStatus.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    screenshotBytes: Number(headlessQuickUiCaptureScreencapStatus.match(/bytes=(\d+)/)?.[1] ?? 0),
+    png: headlessQuickUiCapturePngStats,
+    mostlyDark: headlessQuickUiCapturePngStats.darkRatio > 0.85,
+    uiautomatorExitCode: Number(headlessQuickUiCaptureUiautomatorStatus.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    finalStatusResult:
+      headlessQuickUiCaptureFinalStatus.match(/^result=(.+)$/m)?.[1]?.trim() ??
+      "headless_quick_ui_capture_start_ok_screenshot_captured_but_not_usable_app_ui",
+    result: "start_ok_screenshot_captured_but_not_usable_app_ui",
+  },
+  artifacts: artifactEntries(HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES),
+  checks: [
+    "A quick capture retry reached sys.boot_completed=1 on emulator-5586",
+    "adb install pushed the optimized APK but timed out before Success",
+    "Direct am start still returned Status: ok for MainActivity",
+    "screencap captured a valid 720x1280 PNG, but pixel analysis shows a mostly dark transition/system screen rather than usable bead_count UI",
+    "UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked",
+  ],
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -1100,6 +1265,7 @@ const report = {
   headlessUiSmokeAttempt,
   headlessPersistedUiProbeAttempt,
   headlessRecommendedUiProbeAttempt,
+  headlessQuickUiCaptureAttempt,
   observedLog: {
     path: OBSERVED_LOG_PATH,
     presentAtGeneration: Boolean(observedLog),
@@ -1122,9 +1288,10 @@ const report = {
     "The headless direct-start evidence still showed 100% janky frames and system ANR pressure, and a follow-up UI smoke run hung in adb shell before UIAutomator/screenshot/tap validation",
     "A persisted-package headless probe showed the package can remain in userdata and system screenshots can be captured, but direct activity start failed and foreground stayed on FallbackHome",
     "A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but boot did not complete and no install or UI evidence was captured",
+    "A quick UI capture retry reached boot completion, returned Status: ok from am start, and captured a PNG, but the screenshot was not usable bead_count app UI",
   ],
   limitation:
-    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI. A final recommended-port probe on emulator-5582 avoided the prior outside-range adb port warning, but boot did not complete and no install, am start, picker, share-sheet, gesture, screenshot, or native visual validation ran.",
+    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI. A final recommended-port probe on emulator-5582 avoided the prior outside-range adb port warning, but boot did not complete and no install, am start, picker, share-sheet, gesture, screenshot, or native visual validation ran. A quick UI capture retry reached sys.boot_completed=1, got Status: ok from direct am start, and captured a valid PNG, but the screenshot is a mostly dark transition/system screen rather than usable bead_count inventory UI, and UIAutomator/tap-flow/native picker/share/gesture/manual visual validation still did not run.",
 };
 
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
@@ -1700,9 +1867,67 @@ assert.equal(
   "recommended_port_probe_boot_incomplete_before_install_or_ui_capture",
   "unexpected headless recommended-port probe result",
 );
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.apk.bytes,
+  28519447,
+  "headless quick UI capture APK size evidence changed",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.bootEvidence.sysBootCompletedReached,
+  true,
+  "headless quick UI capture boot-completed evidence is missing",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.installEvidence.pushedApk,
+  true,
+  "headless quick UI capture APK push evidence is missing",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.installEvidence.installCompleted,
+  false,
+  "headless quick UI capture must not claim install Success",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.installEvidence.exitCode,
+  124,
+  "headless quick UI capture install timeout evidence changed",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.launchEvidence.exitCode,
+  0,
+  "headless quick UI capture am start should return successfully",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.launchEvidence.status,
+  "ok",
+  "headless quick UI capture am start status changed",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.launchEvidence.activity,
+  "com.anonymous.bead_count/.MainActivity",
+  "headless quick UI capture activity changed",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.uiEvidence.screencapExitCode,
+  0,
+  "headless quick UI capture screencap should succeed",
+);
+assert.equal(report.headlessQuickUiCaptureAttempt.uiEvidence.png.width, 720, "quick UI screenshot width changed");
+assert.equal(report.headlessQuickUiCaptureAttempt.uiEvidence.png.height, 1280, "quick UI screenshot height changed");
+assert(report.headlessQuickUiCaptureAttempt.uiEvidence.screenshotBytes > 1024, "quick UI screenshot is empty");
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.uiEvidence.mostlyDark,
+  true,
+  "quick UI screenshot classification changed; review whether app UI became usable",
+);
+assert.equal(
+  report.headlessQuickUiCaptureAttempt.uiEvidence.result,
+  "start_ok_screenshot_captured_but_not_usable_app_ui",
+  "unexpected headless quick UI capture result",
+);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
-  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, direct am start runtime-service blocker, optimized x86_64 emulator-instability blocker, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker, persisted package FallbackHome blocker, and recommended-port boot-incomplete blocker.",
+  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, direct am start runtime-service blocker, optimized x86_64 emulator-instability blocker, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker, persisted package FallbackHome blocker, recommended-port boot-incomplete blocker, and quick screenshot non-usable-UI blocker.",
 );

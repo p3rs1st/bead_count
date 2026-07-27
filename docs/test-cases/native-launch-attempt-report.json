@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T19:10:37.453Z",
+  "generatedAt": "2026-07-27T19:25:55.718Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -1370,6 +1370,134 @@
       "No install, am start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, or native visual evidence was captured"
     ]
   },
+  "headlessQuickUiCaptureAttempt": {
+    "observedAt": "2026-07-28T03:12:17+08:00",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5586",
+    "packageName": "com.anonymous.bead_count",
+    "command": "emulator @bead_count_api35_light -port 5586 -no-window -no-audio -no-boot-anim -no-snapshot -no-accel -gpu swiftshader_indirect -verbose",
+    "apk": {
+      "path": "/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk",
+      "presentAtGeneration": true,
+      "bytes": 28519447
+    },
+    "bootEvidence": {
+      "reachedAdbDevice": true,
+      "sysBootCompletedReached": true,
+      "emulatorBootCompletedLine": true
+    },
+    "installEvidence": {
+      "command": "adb -s emulator-5586 install --no-streaming -r -t /tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk",
+      "pushedApk": true,
+      "pushedBytes": 28519447,
+      "exitCode": 124,
+      "installCompleted": false,
+      "result": "install_timed_out_after_apk_push"
+    },
+    "launchEvidence": {
+      "command": "adb -s emulator-5586 shell am start -W -n com.anonymous.bead_count/.MainActivity",
+      "exitCode": 0,
+      "status": "ok",
+      "launchState": "UNKNOWN (0)",
+      "activity": "com.anonymous.bead_count/.MainActivity",
+      "waitTimeMs": 4561
+    },
+    "uiEvidence": {
+      "screencapExitCode": 0,
+      "screenshotBytes": 42157,
+      "png": {
+        "width": 720,
+        "height": 1280,
+        "bytes": 42157,
+        "darkRatio": 0.8997,
+        "lightRatio": 0.081,
+        "quantizedColorBuckets": 337
+      },
+      "mostlyDark": true,
+      "uiautomatorExitCode": -1,
+      "finalStatusResult": "headless_quick_ui_capture_start_ok_screenshot_captured_but_not_usable_app_ui",
+      "result": "start_ok_screenshot_captured_but_not_usable_app_ui"
+    },
+    "artifacts": {
+      "observedAt": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 26
+      },
+      "preflight": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-preflight.txt",
+        "presentAtGeneration": true,
+        "bytes": 183
+      },
+      "localLibsPath": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-local-libs-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 1066
+      },
+      "adbWait": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-adb-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 1610
+      },
+      "bootWait": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-boot-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 2875
+      },
+      "install": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 142
+      },
+      "amStart": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-am-start.txt",
+        "presentAtGeneration": true,
+        "bytes": 185
+      },
+      "screenshot": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-initial.png",
+        "presentAtGeneration": true,
+        "bytes": 42157
+      },
+      "screencapStatus": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 24
+      },
+      "uiautomatorStatus": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-uiautomator-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 0
+      },
+      "emulatorLog": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-emulator.log",
+        "presentAtGeneration": true,
+        "bytes": 104358
+      },
+      "emulatorErr": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-emulator.err",
+        "presentAtGeneration": true,
+        "bytes": 224
+      },
+      "finalStatus": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-final-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 940
+      },
+      "cleanup": {
+        "path": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-cleanup.txt",
+        "presentAtGeneration": true,
+        "bytes": 62
+      }
+    },
+    "checks": [
+      "A quick capture retry reached sys.boot_completed=1 on emulator-5586",
+      "adb install pushed the optimized APK but timed out before Success",
+      "Direct am start still returned Status: ok for MainActivity",
+      "screencap captured a valid 720x1280 PNG, but pixel analysis shows a mostly dark transition/system screen rather than usable bead_count UI",
+      "UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked"
+    ]
+  },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
     "presentAtGeneration": true,
@@ -1452,7 +1580,8 @@
     "A headless API 35 direct-start retry with SDK local-libs later installed the optimized APK and foregrounded MainActivity",
     "The headless direct-start evidence still showed 100% janky frames and system ANR pressure, and a follow-up UI smoke run hung in adb shell before UIAutomator/screenshot/tap validation",
     "A persisted-package headless probe showed the package can remain in userdata and system screenshots can be captured, but direct activity start failed and foreground stayed on FallbackHome",
-    "A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but boot did not complete and no install or UI evidence was captured"
+    "A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but boot did not complete and no install or UI evidence was captured",
+    "A quick UI capture retry reached boot completion, returned Status: ok from am start, and captured a PNG, but the screenshot was not usable bead_count app UI"
   ],
-  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI. A final recommended-port probe on emulator-5582 avoided the prior outside-range adb port warning, but boot did not complete and no install, am start, picker, share-sheet, gesture, screenshot, or native visual validation ran."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI. A final recommended-port probe on emulator-5582 avoided the prior outside-range adb port warning, but boot did not complete and no install, am start, picker, share-sheet, gesture, screenshot, or native visual validation ran. A quick UI capture retry reached sys.boot_completed=1, got Status: ok from direct am start, and captured a valid PNG, but the screenshot is a mostly dark transition/system screen rather than usable bead_count inventory UI, and UIAutomator/tap-flow/native picker/share/gesture/manual visual validation still did not run."
 }
