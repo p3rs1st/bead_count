@@ -222,6 +222,7 @@ const requiredScripts = [
   "test:native-readiness",
   "test:native-file-helpers",
   "test:native-bundles",
+  "test:native-launch-attempt",
   "test:android-emulator-probe",
   "test:manual-plan",
 ];

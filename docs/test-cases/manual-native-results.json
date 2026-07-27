@@ -3,14 +3,14 @@
   "updatedAt": "2026-07-27",
   "summary": {
     "overallStatus": "blocked",
-    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because automated native tooling is unavailable and no real-device evidence has been recorded.",
+    "completionClaim": "Native/manual validation was attempted from this workstation but cannot be completed here because the software-emulated Android launch path crashes before app validation and no real-device evidence has been recorded.",
     "testedBy": "TRAE CLI",
-    "executionWindow": "2026-07-27T11:38:50Z",
+    "executionWindow": "2026-07-27T11:38:50Z/2026-07-27T17:40:00Z",
     "environments": [
       "Workstation /data00/home/liucaiyu/bead_count",
       "npx expo available",
-      "adb unavailable",
-      "emulator unavailable",
+      "Android SDK adb/emulator available under /data00/home/liucaiyu/Android/Sdk",
+      "bead_count_api30_light reached sys.boot_completed=1 but crashed during Expo Go fetch",
       "xcrun unavailable"
     ]
   },
@@ -20,91 +20,98 @@
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo available, but adb/emulator/xcrun unavailable and no simulator or real-device evidence recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/completion-audit-report.json"
       ],
-      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The fixture and plan are ready, but simulator or real-device execution is still required."
+      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened, so simulator or real-device execution is still required."
     },
     {
       "caseId": "native-pattern-downloaded-webp",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo available, but adb/emulator/xcrun unavailable and no simulator or real-device evidence recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/patterns/pixelbeads-cute-cat.webp"
       ],
-      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. Platform picker behavior remains unverified."
+      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. The emulator launch path did not reach the app, so platform picker behavior remains unverified."
     },
     {
       "caseId": "native-backup-import",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo available, but adb/emulator/xcrun unavailable and no simulator or real-device evidence recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/ui/web-import-backup.zip"
       ],
-      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, but native picker and merge behavior still need device or simulator evidence."
+      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, but native picker and merge behavior still need a stable device or simulator target."
     },
     {
       "caseId": "native-export-share-sheets",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo available, but adb/emulator/xcrun unavailable and no simulator or real-device evidence recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/manual-native-plan.json",
         "src/lib/files.ts"
       ],
-      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, but native share-sheet behavior remains unverified."
+      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, but the emulator launch path crashed before app execution, so native share-sheet behavior remains unverified."
     },
     {
       "caseId": "native-runtime-responsiveness",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo available, but adb/emulator/xcrun unavailable and no simulator or real-device evidence recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/manual-native-plan.json",
         "src/lib/patternRecognition.ts"
       ],
-      "observations": "Cannot observe native runtime responsiveness during pattern recognition, backup import, or export on this machine. Web and static evidence exists, but device or simulator observation remains required."
+      "observations": "Cannot observe native runtime responsiveness during pattern recognition, backup import, or export on this machine. Web and static evidence exists, but the emulator crashed before app runtime observation."
     },
     {
       "caseId": "native-zoom-gesture",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with npx expo available, but adb/emulator/xcrun unavailable and no simulator or real-device evidence recorded.",
+      "environment": "Workstation with npx expo and Android SDK available; API 30 software-emulated launch crashed during Expo Go fetch, and no real-device evidence was recorded.",
       "evidence": [
         "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/manual-native-plan.json",
         "App.tsx"
       ],
-      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but touch gesture behavior still needs native execution evidence."
+      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but touch gesture behavior still needs stable native execution evidence."
     },
     {
       "caseId": "human-visual-review",
       "status": "blocked",
       "tester": "TRAE CLI",
       "executedAt": "2026-07-27T11:38:50Z",
-      "environment": "Workstation with saved Web screenshots available, but native screens unavailable for review because no simulator or real-device run was completed.",
+      "environment": "Workstation with saved Web screenshots available, but native screens unavailable for review because the emulator launch attempt crashed and no real-device run was completed.",
       "evidence": [
         "docs/test-cases/visual-review-report.json",
         "docs/test-cases/ui-artifact-report.json",
-        "docs/test-cases/native-readiness-report.json"
+        "docs/test-cases/native-readiness-report.json",
+        "docs/test-cases/native-launch-attempt-report.json"
       ],
-      "observations": "Automated screenshot-substance and layout audits exist for Web, but final human visual review including native screens cannot be completed until native execution is available."
+      "observations": "Automated screenshot-substance and layout audits exist for Web, but final human visual review including native screens cannot be completed until stable native execution is available."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T12:56:23.284Z",
+  "generatedAt": "2026-07-27T13:55:55.007Z",
   "resultSource": "docs/test-cases/manual-native-results.json",
   "resultKind": "actual-results",
   "manualCompletionAchieved": false,
@@ -29,37 +29,37 @@
     {
       "caseId": "native-pattern-generated-grid",
       "status": "blocked",
-      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The fixture and plan are ready, but simulator or real-device execution is still required."
+      "observations": "Cannot execute native ImagePicker import of generated-grid-pattern on this machine. The API 30 emulator booted, but the Expo Android launch attempt crashed before the app opened, so simulator or real-device execution is still required."
     },
     {
       "caseId": "native-pattern-downloaded-webp",
       "status": "blocked",
-      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. Platform picker behavior remains unverified."
+      "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. The emulator launch path did not reach the app, so platform picker behavior remains unverified."
     },
     {
       "caseId": "native-backup-import",
       "status": "blocked",
-      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, but native picker and merge behavior still need device or simulator evidence."
+      "observations": "Cannot execute native DocumentPicker backup ZIP import on this machine. The backup fixture exists, but native picker and merge behavior still need a stable device or simulator target."
     },
     {
       "caseId": "native-export-share-sheets",
       "status": "blocked",
-      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, but native share-sheet behavior remains unverified."
+      "observations": "Cannot execute native inventory, backup, or pattern export share sheets on this machine. Static contract coverage exists, but the emulator launch path crashed before app execution, so native share-sheet behavior remains unverified."
     },
     {
       "caseId": "native-runtime-responsiveness",
       "status": "blocked",
-      "observations": "Cannot observe native runtime responsiveness during pattern recognition, backup import, or export on this machine. Web and static evidence exists, but device or simulator observation remains required."
+      "observations": "Cannot observe native runtime responsiveness during pattern recognition, backup import, or export on this machine. Web and static evidence exists, but the emulator crashed before app runtime observation."
     },
     {
       "caseId": "native-zoom-gesture",
       "status": "blocked",
-      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but touch gesture behavior still needs native execution evidence."
+      "observations": "Cannot execute native pinch zoom or drag gesture on this machine. Static ScrollView zoom contract exists, but touch gesture behavior still needs stable native execution evidence."
     },
     {
       "caseId": "human-visual-review",
       "status": "blocked",
-      "observations": "Automated screenshot-substance and layout audits exist for Web, but final human visual review including native screens cannot be completed until native execution is available."
+      "observations": "Automated screenshot-substance and layout audits exist for Web, but final human visual review including native screens cannot be completed until stable native execution is available."
     }
   ],
   "limitation": "This verifier validates that the manual/native plan and result evidence are complete enough to trust. Pending or blocked results intentionally keep final completion blocked."

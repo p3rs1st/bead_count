@@ -31,6 +31,7 @@ const requiredFiles = [
   "scripts/verify-native-readiness.ts",
   "scripts/verify-native-file-helpers.ts",
   "scripts/verify-native-bundles.ts",
+  "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-manual-plan.ts",
   "docs/verification.md",
@@ -44,6 +45,7 @@ const requiredFiles = [
   "docs/test-cases/native-readiness-report.json",
   "docs/test-cases/native-file-helper-report.json",
   "docs/test-cases/native-bundle-report.json",
+  "docs/test-cases/native-launch-attempt-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.template.json",
@@ -176,6 +178,38 @@ const nativeBundleReport = JSON.parse(readText("docs/test-cases/native-bundle-re
       bytes: number;
     };
   }>;
+  checks: string[];
+  limitation: string;
+};
+const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-launch-attempt-report.json")) as {
+  passed: boolean;
+  sdk: {
+    api30PlatformInstalled: boolean;
+    api30SystemImageInstalled: boolean;
+  };
+  avd: {
+    name: string;
+    configExists: boolean;
+    listed: boolean;
+    configSummary: {
+      api: string;
+      device: string;
+    };
+  };
+  observedAttempt: {
+    bootEvidence: {
+      sysBootCompleted: string;
+      packageManagerPreflight: string;
+    };
+    expoEvidence: {
+      startedMetro: boolean;
+      reachedExpoGoFetch: boolean;
+      installedOrOpenedApp: boolean;
+      postLaunchPackageService: string;
+      emulatorProcessFailure: string;
+      result: string;
+    };
+  };
   checks: string[];
   limitation: string;
 };
@@ -312,6 +346,25 @@ assert(
   /does not install or launch the app/.test(nativeBundleReport.limitation),
   "native bundle limitation must keep runtime execution gap explicit",
 );
+assert.equal(nativeLaunchAttemptReport.passed, true, "native launch attempt report must pass");
+assert.equal(nativeLaunchAttemptReport.sdk.api30PlatformInstalled, true, "native launch attempt must record API 30 platform");
+assert.equal(nativeLaunchAttemptReport.sdk.api30SystemImageInstalled, true, "native launch attempt must record API 30 system image");
+assert.equal(nativeLaunchAttemptReport.avd.name, "bead_count_api30_light", "native launch attempt AVD name changed unexpectedly");
+assert.equal(nativeLaunchAttemptReport.avd.configExists, true, "native launch attempt must find API 30 AVD config");
+assert.equal(nativeLaunchAttemptReport.avd.listed, true, "native launch attempt AVD must be listed");
+assert.equal(nativeLaunchAttemptReport.observedAttempt.bootEvidence.sysBootCompleted, "1", "native launch attempt must record boot-completed emulator state");
+assert.equal(nativeLaunchAttemptReport.observedAttempt.expoEvidence.startedMetro, true, "native launch attempt must record Expo Metro startup");
+assert.equal(nativeLaunchAttemptReport.observedAttempt.expoEvidence.reachedExpoGoFetch, true, "native launch attempt must record Expo Go fetch step");
+assert.equal(nativeLaunchAttemptReport.observedAttempt.expoEvidence.installedOrOpenedApp, false, "native launch attempt must not claim app launch");
+assert.equal(
+  nativeLaunchAttemptReport.observedAttempt.expoEvidence.result,
+  "emulator_crashed_during_expo_go_fetch",
+  "native launch attempt result changed unexpectedly",
+);
+assert(
+  /blocker evidence rather than native runtime validation evidence/.test(nativeLaunchAttemptReport.limitation),
+  "native launch attempt limitation must keep runtime validation gap explicit",
+);
 assert.equal(androidEmulatorProbeReport.passed, true, "Android emulator probe report must pass");
 assert.equal(androidEmulatorProbeReport.sdk.adbExists, true, "Android emulator probe must find adb");
 assert.equal(androidEmulatorProbeReport.sdk.emulatorExists, true, "Android emulator probe must find emulator");
@@ -416,6 +469,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
       "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
+      "docs/test-cases/native-launch-attempt-report.json records that API 30 emulator app launch crashed during Expo Go fetch",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -455,6 +509,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
       "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
+      "docs/test-cases/native-launch-attempt-report.json records that the Expo Android launch attempt did not install or open the app",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -473,6 +528,7 @@ const checklist: ChecklistItem[] = [
       "src/lib/patternRecognition.ts yields during long recognition loops",
       "docs/test-cases/native-bundle-report.json verifies native-platform JS bundle generation succeeds",
       "docs/test-cases/android-emulator-probe-report.json records that this lightweight emulator reaches adb-online but does not run the app",
+      "docs/test-cases/native-launch-attempt-report.json records that API 30 emulator launch crashed before runtime observation",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -487,6 +543,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
       "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
+      "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -508,6 +565,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
+      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed and Expo launch failure evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
     status: "covered",
@@ -587,6 +645,8 @@ const report = {
     nativeFileHelperLimitation: nativeFileHelperReport.limitation,
     nativeBundlePlatforms: nativeBundleReport.exports.map((item) => item.platform),
     nativeBundleLimitation: nativeBundleReport.limitation,
+    nativeLaunchAttemptResult: nativeLaunchAttemptReport.observedAttempt.expoEvidence.result,
+    nativeLaunchAttemptLimitation: nativeLaunchAttemptReport.limitation,
     androidEmulatorProbeResult: androidEmulatorProbeReport.bootProbe.result,
     androidEmulatorProbeLimitation: androidEmulatorProbeReport.limitation,
     manualPlanCases: manualPlanReport.plan.caseCount,

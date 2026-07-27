@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T12:56:23.002Z",
+  "generatedAt": "2026-07-27T13:55:54.728Z",
   "automatedNativeReady": false,
   "manualExpoStartReady": true,
   "readiness": {
@@ -295,17 +295,17 @@
         "INFO         | setDisplayActiveConfig: id:0, 720x1280",
         "INFO         | emulatorSetupEnvironment: Environment scene is not required",
         "USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.",
-        "INFO         | Wait for emulator (pid 2459819) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
+        "INFO         | Wait for emulator (pid 2560505) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
         "USER_INFO    | Snapshots have been disabled by the user, save request is ignored.",
-        "INFO         | Saving snapshot 'default_boot' using 0 ms",
+        "INFO         | Saving snapshot 'default_boot' using 1 ms",
         "ERROR        | stop: Not implemented",
         "WARNING      | Emulator client has not yet been configured.. Call configure me first!",
         "INFO         | removeAll",
-        "WARNING      | Netsim Wifi localhost:22059 is gone due to CANCELLED"
+        "WARNING      | Netsim Wifi localhost:24249 is gone due to CANCELLED"
       ],
       "stderrTail": [
-        "WARNING: cannnot unmap ptr 0x7f91a8176000 as it is in the protected range from 0x7f91a8176000 to 0x7f9248376000",
-        "WARNING: cannnot unmap ptr 0x7f9248201000 as it is in the protected range from 0x7f91a8176000 to 0x7f9248376000"
+        "WARNING: cannnot unmap ptr 0x7f8e24354000 as it is in the protected range from 0x7f8e24354000 to 0x7f8ec4554000",
+        "WARNING: cannnot unmap ptr 0x7f8ec4401000 as it is in the protected range from 0x7f8e24354000 to 0x7f8ec4554000"
       ]
     },
     "limitation": "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases."
@@ -367,6 +367,11 @@
       "name": "test:native-bundles",
       "present": true,
       "command": "tsx scripts/verify-native-bundles.ts"
+    },
+    {
+      "name": "test:native-launch-attempt",
+      "present": true,
+      "command": "tsx scripts/verify-native-launch-attempt.ts"
     },
     {
       "name": "test:android-emulator-probe",

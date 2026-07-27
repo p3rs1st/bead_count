@@ -1,0 +1,190 @@
+{
+  "generatedAt": "2026-07-27T13:52:05.581Z",
+  "passed": true,
+  "sdk": {
+    "root": "/data00/home/liucaiyu/Android/Sdk",
+    "localLibsPresent": true,
+    "api30PlatformInstalled": true,
+    "api30SystemImageInstalled": true,
+    "api35PlatformInstalled": true,
+    "api35SystemImageInstalled": true
+  },
+  "avd": {
+    "name": "bead_count_api30_light",
+    "configPath": "/home/liucaiyu/.android/avd/bead_count_api30_light.avd/config.ini",
+    "configExists": true,
+    "listed": true,
+    "configSummary": {
+      "api": "android-30/google_apis/x86_64",
+      "device": "Nexus 5",
+      "cpuCores": "1",
+      "ramSize": "1024M",
+      "lcd": {
+        "width": "720",
+        "height": "1280",
+        "density": "320"
+      },
+      "gpuEnabled": "no"
+    }
+  },
+  "commands": {
+    "sdkManagerVersion": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/data00/home/liucaiyu/Android/Sdk --version",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "7.0"
+      ],
+      "stderrTail": []
+    },
+    "installedPackages": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/data00/home/liucaiyu/Android/Sdk --list_installed",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "Loading package information...                                                  \rLoading local repository...                                                     \r[=========                              ] 25% Loading local repository...       \r[=========                              ] 25% Fetch remote repository...        \r[=======================================] 100% Fetch remote repository...       \rInstalled packages:",
+        "  Path                                        | Version | Description                                | Location                                   ",
+        "  -------                                     | ------- | -------                                    | -------                                    ",
+        "  emulator                                    | 36.6.11 | Android Emulator                           | emulator                                   ",
+        "  platform-tools                              | 37.0.0  | Android SDK Platform-Tools                 | platform-tools                             ",
+        "  platforms;android-30                        | 3       | Android SDK Platform 30                    | platforms/android-30                       ",
+        "  platforms;android-35                        | 2       | Android SDK Platform 35                    | platforms/android-35                       ",
+        "  system-images;android-30;google_apis;x86_64 | 16      | Google APIs Intel x86_64 Atom System Image | system-images/android-30/google_apis/x86_64",
+        "  system-images;android-35;google_apis;x86_64 | 9       | Google APIs Intel x86_64 Atom System Image | system-images/android-35/google_apis/x86_64"
+      ],
+      "stderrTail": []
+    },
+    "avdList": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/cmdline-tools/latest/bin/avdmanager list avd",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "    Name: bead_count_api30_light",
+        "  Device: Nexus 5 (Google)",
+        "    Path: /home/liucaiyu/.android/avd/bead_count_api30_light.avd",
+        "  Target: Google APIs (Google Inc.)",
+        "          Based on: Android 11.0 (R) Tag/ABI: google_apis/x86_64",
+        "  Sdcard: 512 MB",
+        "---------",
+        "    Name: bead_count_api35",
+        "  Device: pixel_5 (Google)",
+        "    Path: /home/liucaiyu/.android/avd/bead_count_api35.avd",
+        "  Target: Google APIs (Google Inc.)",
+        "          Based on: Android API 35 Tag/ABI: google_apis/x86_64",
+        "  Sdcard: 512 MB",
+        "---------",
+        "    Name: bead_count_api35_light",
+        "  Device: Nexus 5 (Google)",
+        "    Path: /home/liucaiyu/.android/avd/bead_count_api35_light.avd",
+        "  Target: Google APIs (Google Inc.)",
+        "          Based on: Android API 35 Tag/ABI: google_apis/x86_64",
+        "  Sdcard: 512 MB"
+      ],
+      "stderrTail": []
+    },
+    "adbDevices": {
+      "command": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "List of devices attached"
+      ],
+      "stderrTail": []
+    }
+  },
+  "observedAttempt": {
+    "observedAt": "2026-07-27",
+    "avdName": "bead_count_api30_light",
+    "command": "CI=1 ANDROID_SERIAL=emulator-5584 timeout --kill-after=10s 240s npx expo start --android --port 8084 --localhost",
+    "bootEvidence": {
+      "adbState": "device",
+      "sysBootCompleted": "1",
+      "setupComplete": "1",
+      "packageManagerPreflight": "package:com.google.android.networkstack.tethering",
+      "emulatorLogBootLine": "INFO         | Boot completed in 253916 ms"
+    },
+    "expoEvidence": {
+      "startedMetro": true,
+      "openingUrl": "exp://127.0.0.1:8084",
+      "target": "bead_count_api30_light",
+      "reachedExpoGoFetch": true,
+      "installedOrOpenedApp": false,
+      "postLaunchPackageService": "cmd: Can't find service: package",
+      "emulatorProcessFailure": "Segmentation fault (core dumped)",
+      "result": "emulator_crashed_during_expo_go_fetch"
+    }
+  },
+  "observedLog": {
+    "path": "/tmp/bead_count_api30_clean_launch.log",
+    "presentAtGeneration": true,
+    "tail": [
+      "INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ",
+      "INFO         | Graphics Device Extensions N/A",
+      "INFO         | Disabling sparse binding feature support",
+      "ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'",
+      "INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'",
+      "INFO         | Userspace boot properties:",
+      "INFO         |   android.bootanim=0",
+      "INFO         |   android.qemud=1",
+      "INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0",
+      "INFO         |   androidboot.hardware=ranchu",
+      "INFO         |   androidboot.hardware.vulkan=ranchu",
+      "INFO         |   androidboot.serialno=EMULATOR36X6X11X0",
+      "INFO         |   androidboot.vbmeta.digest=fe75c2a5d8acc56679b9ff248d9bbb4830bcd72c5bca68461d9e9de20914a4e1",
+      "INFO         |   androidboot.vbmeta.hash_alg=sha256",
+      "INFO         |   androidboot.vbmeta.size=6144",
+      "INFO         |   qemu=1",
+      "INFO         |   qemu.avd_name=bead_count_api30_light",
+      "INFO         |   qemu.camera_hq_edge_processing=0",
+      "INFO         |   qemu.camera_protocol_ver=1",
+      "INFO         |   qemu.dalvik.vm.heapsize=512m",
+      "INFO         |   qemu.encrypt=1",
+      "INFO         |   qemu.gles=1",
+      "INFO         |   qemu.gltransport=pipe",
+      "INFO         |   qemu.gltransport.drawFlushInterval=800",
+      "INFO         |   qemu.hwcodec.avcdec=2",
+      "INFO         |   qemu.hwcodec.hevcdec=2",
+      "INFO         |   qemu.hwcodec.vpxdec=2",
+      "INFO         |   qemu.opengles.version=196608",
+      "INFO         |   qemu.settings.system.screen_off_timeout=2147483647",
+      "INFO         |   qemu.skin=720x1280",
+      "INFO         |   qemu.uirenderer=skiagl",
+      "INFO         |   qemu.virtiowifi=1",
+      "INFO         |   qemu.vsync=60",
+      "TCG doesn't support requested feature: CPUID.01H:ECX.avx [bit 28]",
+      "TCG doesn't support requested feature: CPUID.01H:ECX.f16c [bit 29]",
+      "WARNING: cannnot unmap ptr 0x7f66fa63a000 as it is in the protected range from 0x7f66fa63a000 to 0x7f677a83a000",
+      "WARNING: cannnot unmap ptr 0x7f677a801000 as it is in the protected range from 0x7f66fa63a000 to 0x7f677a83a000",
+      "INFO         | Monitoring duration of emulator setup.",
+      "INFO         | Successfully initialized netsim WiFi",
+      "INFO         | Setting display: 0 configuration to: 720x1280, dpi: 320x320 ",
+      "INFO         | setDisplayActiveConfig: id:0, 720x1280",
+      "INFO         | emulatorSetupEnvironment: Environment scene is not required",
+      "USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.",
+      "INFO         | Boot completed in 253916 ms",
+      "INFO         | Increasing screen off timeout, logcat buffer size to 2M.",
+      "WARNING      | adb command '/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell settings put system screen_off_timeout 2147483647 ' failed: 'cmd: Can't find service: settings'",
+      "WARNING      | adb command '/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell settings put system screen_off_timeout 2147483647 ' failed: 'cmd: Can't find service: settings'",
+      "WARNING      | adb command '/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell settings put system screen_off_timeout 2147483647 ' failed: 'cmd: Can't find service: settings'",
+      "WARNING      | adb command '/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell settings put system screen_off_timeout 2147483647 ' failed: 'cmd: Can't find service: settings'",
+      "WARNING      | adb command '/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell settings put system screen_off_timeout 2147483647 ' failed: 'cmd: Can't find service: settings'",
+      "WARNING      | adb command '/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell settings put system screen_off_timeout 2147483647 ' failed: 'cmd: Can't find service: settings'",
+      "WARNING      | adb command '/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell settings put system screen_off_timeout 2147483647 ' failed: 'cmd: Can't find service: settings'",
+      "WARNING      | adb command '/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5584 shell settings put system screen_off_timeout 2147483647 ' failed: 'cmd: Can't find service: settings'",
+      "INFO         | Wait for emulator (pid 2540647) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
+      "USER_INFO    | Snapshots have been disabled by the user, save request is ignored.",
+      "INFO         | Saving snapshot 'default_boot' using 0 ms",
+      "ERROR        | stop: Not implemented",
+      "WARNING      | Emulator client has not yet been configured.. Call configure me first!",
+      "INFO         | removeAll",
+      "WARNING      | Netsim Wifi localhost:12141 is gone due to CANCELLED"
+    ]
+  },
+  "checks": [
+    "Android API 30 platform and Google APIs x86_64 system image are installed",
+    "bead_count_api30_light AVD exists with a reduced display, RAM, and CPU profile",
+    "A bounded Expo Android launch attempt reached Expo Go fetch on the booted API 30 emulator",
+    "The emulator process crashed before app installation, launch, picker, share-sheet, gesture, or native responsiveness validation could be recorded"
+  ],
+  "limitation": "This records the native app launch attempt only. The emulator crashed during Expo Go fetch, so this is blocker evidence rather than native runtime validation evidence."
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T12:56:21.710Z",
+  "generatedAt": "2026-07-27T13:55:53.739Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -48,7 +48,9 @@
         "  -------                                     | ------- | -------                                    | -------                                    ",
         "  emulator                                    | 36.6.11 | Android Emulator                           | emulator                                   ",
         "  platform-tools                              | 37.0.0  | Android SDK Platform-Tools                 | platform-tools                             ",
+        "  platforms;android-30                        | 3       | Android SDK Platform 30                    | platforms/android-30                       ",
         "  platforms;android-35                        | 2       | Android SDK Platform 35                    | platforms/android-35                       ",
+        "  system-images;android-30;google_apis;x86_64 | 16      | Google APIs Intel x86_64 Atom System Image | system-images/android-30/google_apis/x86_64",
         "  system-images;android-35;google_apis;x86_64 | 9       | Google APIs Intel x86_64 Atom System Image | system-images/android-35/google_apis/x86_64"
       ],
       "stderrTail": []
@@ -100,7 +102,9 @@
       "exitCode": 0,
       "signal": null,
       "stdoutTail": [
-        "Available Android Virtual Devices:",
+        "          Based on: Android 11.0 (R) Tag/ABI: google_apis/x86_64",
+        "  Sdcard: 512 MB",
+        "---------",
         "    Name: bead_count_api35",
         "  Device: pixel_5 (Google)",
         "    Path: /home/liucaiyu/.android/avd/bead_count_api35.avd",
@@ -291,17 +295,17 @@
       "INFO         | setDisplayActiveConfig: id:0, 720x1280",
       "INFO         | emulatorSetupEnvironment: Environment scene is not required",
       "USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.",
-      "INFO         | Wait for emulator (pid 2459819) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
+      "INFO         | Wait for emulator (pid 2560505) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)",
       "USER_INFO    | Snapshots have been disabled by the user, save request is ignored.",
-      "INFO         | Saving snapshot 'default_boot' using 0 ms",
+      "INFO         | Saving snapshot 'default_boot' using 1 ms",
       "ERROR        | stop: Not implemented",
       "WARNING      | Emulator client has not yet been configured.. Call configure me first!",
       "INFO         | removeAll",
-      "WARNING      | Netsim Wifi localhost:22059 is gone due to CANCELLED"
+      "WARNING      | Netsim Wifi localhost:24249 is gone due to CANCELLED"
     ],
     "stderrTail": [
-      "WARNING: cannnot unmap ptr 0x7f91a8176000 as it is in the protected range from 0x7f91a8176000 to 0x7f9248376000",
-      "WARNING: cannnot unmap ptr 0x7f9248201000 as it is in the protected range from 0x7f91a8176000 to 0x7f9248376000"
+      "WARNING: cannnot unmap ptr 0x7f8e24354000 as it is in the protected range from 0x7f8e24354000 to 0x7f8ec4554000",
+      "WARNING: cannnot unmap ptr 0x7f8ec4401000 as it is in the protected range from 0x7f8e24354000 to 0x7f8ec4554000"
     ]
   },
   "checks": [

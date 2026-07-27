@@ -71,6 +71,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-bundle-report.json"],
   },
   {
+    id: "native-launch-attempt",
+    command: "npm run test:native-launch-attempt",
+    purpose: "Record the bounded Android emulator app launch attempt and its blocker result.",
+    requiredArtifacts: ["docs/test-cases/native-launch-attempt-report.json"],
+  },
+  {
     id: "android-emulator-probe",
     command: "npm run test:android-emulator-probe",
     purpose: "Record Android SDK, AVD, emulator acceleration, and boot probe status.",
