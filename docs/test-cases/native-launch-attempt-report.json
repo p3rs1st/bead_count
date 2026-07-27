@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T19:01:44.527Z",
+  "generatedAt": "2026-07-27T19:10:37.453Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -1274,6 +1274,102 @@
       "screencap produced a 720x1280 PNG, but UIAutomator and gfxinfo did not produce usable app UI evidence"
     ]
   },
+  "headlessRecommendedUiProbeAttempt": {
+    "observedAt": "2026-07-28T03:03:45+08:00",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5582",
+    "packageName": "com.anonymous.bead_count",
+    "command": "emulator @bead_count_api35_light -port 5582 -no-window -no-audio -no-boot-anim -no-snapshot -no-accel -gpu swiftshader_indirect -verbose",
+    "apk": {
+      "path": "/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk",
+      "presentAtGeneration": true,
+      "bytes": 28519447
+    },
+    "bootEvidence": {
+      "reachedAdbDevice": true,
+      "sawDeviceStateDuringBootPoll": true,
+      "sysBootCompletedReached": false,
+      "localLibsPathIncludesX11Xcb": true,
+      "recommendedPortRangeUsed": true
+    },
+    "runtimeEvidence": {
+      "emulatorStartedHeadless": true,
+      "fullStartupAttempted": true,
+      "emulatorErrWarnings": [
+        "WARNING: cannnot unmap ptr 0x7fc515b2b000 as it is in the protected range from 0x7fc515b2b000 to 0x7fc5b5d2b000",
+        "WARNING: cannnot unmap ptr 0x7fc5b5c01000 as it is in the protected range from 0x7fc515b2b000 to 0x7fc5b5d2b000"
+      ],
+      "finalStatusResult": "recommended_port_probe_boot_incomplete",
+      "installAttempted": false,
+      "activityStartAttempted": false,
+      "uiEvidenceCaptured": false,
+      "blocker": "native runtime/manual picker share gesture and visual validation remain incomplete",
+      "result": "recommended_port_probe_boot_incomplete_before_install_or_ui_capture"
+    },
+    "artifacts": {
+      "observedAt": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 26
+      },
+      "preflight": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-preflight.txt",
+        "presentAtGeneration": true,
+        "bytes": 1206
+      },
+      "localLibsPath": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-local-libs-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 1066
+      },
+      "adbStartServer": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-adb-start-server.txt",
+        "presentAtGeneration": true,
+        "bytes": 0
+      },
+      "adbWait": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-adb-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 17
+      },
+      "bootWait": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-boot-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 518
+      },
+      "emulatorLog": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.log",
+        "presentAtGeneration": true,
+        "bytes": 97232
+      },
+      "emulatorErr": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.err",
+        "presentAtGeneration": true,
+        "bytes": 224
+      },
+      "emulatorPid": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.pid",
+        "presentAtGeneration": true,
+        "bytes": 8
+      },
+      "prekill": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-prekill.txt",
+        "presentAtGeneration": true,
+        "bytes": 62
+      },
+      "finalStatus": {
+        "path": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-final-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 498
+      }
+    },
+    "checks": [
+      "A follow-up headless API 35 probe used recommended emulator port 5582 to avoid the earlier outside-range adb warning",
+      "The emulator launched headlessly with SDK local-libs and reached an adb wait exit code of 0",
+      "Boot polling observed device state, but sys.boot_completed stayed empty before the probe stopped progressing",
+      "No install, am start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, or native visual evidence was captured"
+    ]
+  },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
     "presentAtGeneration": true,
@@ -1355,7 +1451,8 @@
     "After startup lazy-loading, a fresh optimized x86_64 release APK built successfully, but the no-KVM emulator disappeared before install and direct start could not be retried",
     "A headless API 35 direct-start retry with SDK local-libs later installed the optimized APK and foregrounded MainActivity",
     "The headless direct-start evidence still showed 100% janky frames and system ANR pressure, and a follow-up UI smoke run hung in adb shell before UIAutomator/screenshot/tap validation",
-    "A persisted-package headless probe showed the package can remain in userdata and system screenshots can be captured, but direct activity start failed and foreground stayed on FallbackHome"
+    "A persisted-package headless probe showed the package can remain in userdata and system screenshots can be captured, but direct activity start failed and foreground stayed on FallbackHome",
+    "A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but boot did not complete and no install or UI evidence was captured"
   ],
-  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI. A final recommended-port probe on emulator-5582 avoided the prior outside-range adb port warning, but boot did not complete and no install, am start, picker, share-sheet, gesture, screenshot, or native visual validation ran."
 }

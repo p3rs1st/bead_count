@@ -279,6 +279,8 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves the headless UI smoke blocker under `docs/test-cases/native-runtime-headless-ui-smoke/`.
    - Records a persisted-package headless probe. It booted a no-snapshot emulator where `pm path com.anonymous.bead_count` still showed the optimized APK in `/data/app`, skipped reinstall, and captured a 720 x 1280 PNG screenshot, but `am start` returned `Error type 3` and the foreground stayed on Android `FallbackHome` instead of the app.
    - Saves the persisted-package probe under `docs/test-cases/native-runtime-headless-persisted-ui-probe/`.
+   - Records a recommended-port headless probe on `emulator-5582` to remove the earlier outside-recommended-range adb port variable. It launched the headless API 35 emulator with SDK local-libs and observed early `state=device` polling, but `sys.boot_completed` stayed empty and the run stopped before install, `am start`, UIAutomator, screenshot, taps, pickers, share sheets, gestures, or native visual review.
+   - Saves the recommended-port boot-incomplete blocker under `docs/test-cases/native-runtime-headless-recommended-ui-probe/`.
    - Saves `docs/test-cases/native-launch-attempt-report.json`.
    - This is blocker evidence, not native runtime validation evidence.
 
@@ -313,7 +315,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
    - Records required fixtures, code paths, execution steps, expected results, and evidence fields.
    - Uses `docs/test-cases/manual-native-results.template.json` as the result shape for future device evidence.
-   - Records the current workstation attempt in `docs/test-cases/manual-native-results.json`, with native cases blocked by the Expo Go emulator crash, debug APK app ANR, release APK system UI ANR, optimized APK emulator instability before install, and no real-device evidence.
+   - Records the current workstation attempt in `docs/test-cases/manual-native-results.json`, with native cases blocked by the Expo Go emulator crash, debug APK app ANR, release APK system UI ANR, optimized APK emulator instability before install, headless direct-start jank/system ANR, UI smoke adb-shell hang, persisted-package FallbackHome probe, recommended-port boot-incomplete probe, and no real-device evidence.
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
@@ -367,6 +369,8 @@ A later headless API 35 retry with SDK local-libs did get farther. `docs/test-ca
 The same headless direct-start evidence still does not complete native validation. `gfxinfo` recorded `Total frames rendered: 7`, `Janky frames: 7 (100.00%)`, and `50th percentile: 550ms`; `dumpsys window` still contained `Application Not Responding: com.android.systemui`; logcat showed system ANR pressure and CPU pressure with `com.anonymous.bead_count` present. A follow-up headless UI smoke attempt under `docs/test-cases/native-runtime-headless-ui-smoke/` reached `sys.boot_completed=1` and pushed the optimized APK, but install hung at `- waiting for device -`; the emulator log recorded timed-out internal adb shell `settings put` and multidisplay commands, and additional `adb shell getprop sys.boot_completed` status checks hung. The emulator was killed cleanly afterward. Native picker, share-sheet, gesture, responsiveness, UIAutomator, screenshot, tap-flow, and native screen review still remain blocked on stable native execution.
 
 A narrower persisted-package probe then tried to avoid another install. `docs/test-cases/native-runtime-headless-persisted-ui-probe/` records `emulator-5590` reaching `sys.boot_completed=1`, `pm path com.anonymous.bead_count` returning the existing `/data/app/.../base.apk`, and reinstall being skipped because the package was already present. This did not produce app UI validation: `am start -W -n com.anonymous.bead_count/.MainActivity` returned `Error type 3` / `Activity class ... does not exist`, `pidof` found no app process, `dumpsys window` showed `com.android.settings/.FallbackHome`, `gfxinfo` timed out, and UIAutomator exited without an XML dump. The probe did capture a valid 720 x 1280 PNG screenshot, but it is a system/FallbackHome screen rather than usable bead_count UI. Native picker, share-sheet, gesture, responsiveness, and native screen review still remain blocked on stable native execution.
+
+The latest recommended-port probe then removed the `5590` outside-range port variable by using `emulator-5582`. `docs/test-cases/native-runtime-headless-recommended-ui-probe/` records the optimized APK path and size, SDK local-libs, emulator startup logs, early adb/boot polling, and final status. The emulator used the recommended console/adb ports, but `sys.boot_completed` stayed empty and the probe did not reach install, direct activity start, screenshot, UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. This keeps native validation blocked rather than passing.
 
 1. Patterns tab:
    - Import a clean grid pattern image on a native device or simulator.

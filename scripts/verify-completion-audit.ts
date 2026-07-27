@@ -469,6 +469,24 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
       result: string;
     };
   };
+  headlessRecommendedUiProbeAttempt: {
+    apk: {
+      presentAtGeneration: boolean;
+      bytes: number;
+    };
+    bootEvidence: {
+      reachedAdbDevice: boolean;
+      sawDeviceStateDuringBootPoll: boolean;
+      sysBootCompletedReached: boolean;
+      recommendedPortRangeUsed: boolean;
+    };
+    runtimeEvidence: {
+      installAttempted: boolean;
+      activityStartAttempted: boolean;
+      uiEvidenceCaptured: boolean;
+      result: string;
+    };
+  };
   checks: string[];
   limitation: string;
 };
@@ -1249,9 +1267,60 @@ assert.equal(
   "persisted_package_probe_captured_system_screenshot_but_activity_start_failed",
   "headless persisted UI probe result changed unexpectedly",
 );
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.apk.presentAtGeneration,
+  true,
+  "headless recommended-port probe must record generated optimized APK",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.apk.bytes,
+  28519447,
+  "headless recommended-port probe APK size evidence changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.bootEvidence.reachedAdbDevice,
+  true,
+  "headless recommended-port probe adb wait evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.bootEvidence.sawDeviceStateDuringBootPoll,
+  true,
+  "headless recommended-port probe early device-state evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.bootEvidence.sysBootCompletedReached,
+  false,
+  "headless recommended-port probe must not claim boot completion",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.bootEvidence.recommendedPortRangeUsed,
+  true,
+  "headless recommended-port probe must record recommended port usage",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.runtimeEvidence.installAttempted,
+  false,
+  "headless recommended-port probe must not claim install attempt",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.runtimeEvidence.activityStartAttempted,
+  false,
+  "headless recommended-port probe must not claim activity start attempt",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.runtimeEvidence.uiEvidenceCaptured,
+  false,
+  "headless recommended-port probe must not claim UI evidence capture",
+);
+assert.equal(
+  nativeLaunchAttemptReport.headlessRecommendedUiProbeAttempt.runtimeEvidence.result,
+  "recommended_port_probe_boot_incomplete_before_install_or_ui_capture",
+  "headless recommended-port probe result changed unexpectedly",
+);
 assert(
   /later headless API 35 direct-start retry installed the optimized APK/.test(nativeLaunchAttemptReport.limitation) &&
-    /persisted-package probe found the APK still visible/.test(nativeLaunchAttemptReport.limitation),
+    /persisted-package probe found the APK still visible/.test(nativeLaunchAttemptReport.limitation) &&
+    /recommended-port probe on emulator-5582/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
@@ -1458,6 +1527,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that API 30 direct release APK install broke package service before app launch",
       "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but the follow-up UI smoke run hung before picker execution",
       "docs/test-cases/native-launch-attempt-report.json records that persisted package probing found the APK but am start failed before picker execution",
+      "docs/test-cases/native-launch-attempt-report.json records that a recommended-port headless probe avoided the outside-range port warning but did not complete boot or reach picker execution",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
@@ -1504,6 +1574,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK direct install failed before backup/share-sheet execution because package service died",
       "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but a follow-up adb-shell hang blocked backup/share-sheet interaction",
       "docs/test-cases/native-launch-attempt-report.json records that persisted package probing stayed on FallbackHome instead of app UI",
+      "docs/test-cases/native-launch-attempt-report.json records that a recommended-port headless probe stopped before install, backup, or share-sheet interaction",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
       "docs/test-cases/native-file-helper-report.json validates file:// Excel and backup parsing helpers with injected base64 reader",
       "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
@@ -1530,6 +1601,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not be launched because install broke package service",
       "docs/test-cases/native-launch-attempt-report.json records that a headless optimized APK direct start reached foreground MainActivity, but still showed 100% janky frames and system ANR pressure",
       "docs/test-cases/native-launch-attempt-report.json records that persisted package probing captured a system screenshot but could not launch bead_count UI",
+      "docs/test-cases/native-launch-attempt-report.json records that a recommended-port headless probe did not reach sys.boot_completed=1, install, or runtime responsiveness observation",
       "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
@@ -1550,6 +1622,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json records that API 30 release APK could not produce native screenshots because install failed before launch",
       "docs/test-cases/native-launch-attempt-report.json records that the headless optimized direct-start run had focus/pid evidence but no usable screenshot or touch-flow evidence because the UI smoke run hung in adb shell",
       "docs/test-cases/native-launch-attempt-report.json records that persisted package probing produced only FallbackHome system UI, not usable app screens",
+      "docs/test-cases/native-launch-attempt-report.json records that a recommended-port headless probe produced no app screenshot or native visual evidence",
       "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
@@ -1571,7 +1644,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/test-cases/native-bundle-report.json stores Android and iOS native-platform bundle generation evidence",
       "docs/test-cases/android-emulator-probe-report.json stores Android SDK, AVD, acceleration, adb-online, and boot probe evidence",
-      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, and persisted package am-start failure evidence",
+      "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, persisted package am-start failure evidence, and recommended-port boot-incomplete evidence",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
