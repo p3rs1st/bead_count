@@ -26,12 +26,14 @@ const requiredFiles = [
   "scripts/verify-core.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-native-contracts.ts",
+  "scripts/verify-native-readiness.ts",
   "scripts/verify-manual-plan.ts",
   "docs/verification.md",
   "docs/test-cases/core-report.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
   "docs/test-cases/native-contract-report.json",
+  "docs/test-cases/native-readiness-report.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -61,6 +63,18 @@ const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-re
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
   checkedCount: number;
   checks: Array<{ name: string; pass: boolean }>;
+  limitation: string;
+};
+const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readiness-report.json")) as {
+  automatedNativeReady: boolean;
+  manualExpoStartReady: boolean;
+  readiness: {
+    androidAutomatedReady: boolean;
+    iosAutomatedReady: boolean;
+    manualExpoStartReady: boolean;
+  };
+  commands: Record<string, { available: boolean }>;
+  blockers: Array<{ area: string; reason: string }>;
   limitation: string;
 };
 const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan-report.json")) as {
@@ -98,6 +112,20 @@ assert.deepEqual(
 assert(
   /does not replace simulator or real-device/.test(nativeContractReport.limitation),
   "native contract limitation must stay explicit",
+);
+assert(
+  /does not execute picker, share-sheet, gesture, or responsiveness cases/.test(nativeReadinessReport.limitation),
+  "native readiness limitation must stay explicit",
+);
+assert.equal(
+  nativeReadinessReport.automatedNativeReady,
+  nativeReadinessReport.readiness.androidAutomatedReady || nativeReadinessReport.readiness.iosAutomatedReady,
+  "native readiness aggregate does not match platform readiness",
+);
+assert.equal(
+  nativeReadinessReport.manualExpoStartReady,
+  nativeReadinessReport.readiness.manualExpoStartReady,
+  "native manual readiness aggregate does not match detailed readiness",
 );
 assert(manualPlanReport.plan.caseCount >= 7, "manual/native plan must include all required cases");
 assert.equal(
@@ -163,6 +191,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
       "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
       "scripts/verify-native-contracts.ts statically checks the native ImagePicker branch",
+      "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native ImagePicker execution cases",
     ],
     status: manualNativeCovered ? "covered" : "partial",
@@ -199,6 +228,7 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
       "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
       "scripts/verify-native-contracts.ts statically checks native DocumentPicker and share-sheet branches",
+      "docs/test-cases/native-readiness-report.json records whether this machine can launch native validation",
       "docs/test-cases/manual-native-plan-report.json enumerates required native backup import and export share-sheet cases",
     ],
     status: manualNativeCovered ? "covered" : "partial",
@@ -212,6 +242,7 @@ const checklist: ChecklistItem[] = [
       "App.tsx uses busy labels and disables long-action buttons while busy",
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
       "src/lib/patternRecognition.ts yields during long recognition loops",
+      "docs/test-cases/native-readiness-report.json records whether native runtime observation can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required native responsiveness observations",
     ],
     status: manualNativeCovered ? "covered" : "partial",
@@ -224,6 +255,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
       "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
+      "docs/test-cases/native-readiness-report.json records whether native screen review can be launched here",
       "docs/test-cases/manual-native-plan-report.json enumerates required human visual review evidence",
     ],
     status: manualNativeCovered ? "covered" : "partial",
@@ -238,6 +270,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
       "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
       "docs/test-cases/manual-native-plan.json and manual-native-results.template.json store the native/manual verification plan",
+      "docs/test-cases/native-readiness-report.json stores current native validation environment readiness",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
     status: "covered",
@@ -286,6 +319,12 @@ const report = {
   checklist,
   blockers,
   nativeTooling,
+  nativeReadiness: {
+    automatedNativeReady: nativeReadinessReport.automatedNativeReady,
+    manualExpoStartReady: nativeReadinessReport.manualExpoStartReady,
+    blockers: nativeReadinessReport.blockers,
+    commands: nativeReadinessReport.commands,
+  },
   manualNativePlan: {
     completionAchieved: manualPlanReport.manualCompletionAchieved,
     resultStatus: manualPlanReport.results,
@@ -300,6 +339,7 @@ const report = {
     visualReviewLimitation: visualReviewReport.limitation,
     nativeContractChecks: nativeContractReport.checkedCount,
     nativeContractLimitation: nativeContractReport.limitation,
+    nativeReadinessLimitation: nativeReadinessReport.limitation,
     manualPlanCases: manualPlanReport.plan.caseCount,
     manualPlanRequiredCases: manualPlanReport.plan.requiredCaseCount,
     manualPlanLimitation: manualPlanReport.limitation,
