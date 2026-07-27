@@ -397,6 +397,33 @@ const negativeCases: NegativeCase[] = [
       target.evidence = [TEMPLATE_EVIDENCE, ...target.evidence];
     },
   },
+  {
+    id: "passed-notes-template-warning",
+    expectedError: /notes-template placeholder/,
+    mutate: (results) => {
+      results.summary.overallStatus = "passed";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Fill these fields after executing the native/manual workflow. Do not use this TODO template as passed evidence.",
+            "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15.",
+          ].join("\n"),
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
 ];
 
 mkdirSync(TEMP_DIR, { recursive: true });

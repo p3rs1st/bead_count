@@ -3043,6 +3043,7 @@ const requiredManualNegativeCases = [
   "passed-human-review-without-native-screen",
   "passed-missing-semantic-outcome",
   "passed-template-evidence",
+  "passed-notes-template-warning",
 ];
 assert.equal(
   manualPlanNegativeReport.caseCount,
