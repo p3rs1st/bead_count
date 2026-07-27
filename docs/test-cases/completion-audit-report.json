@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T21:10:51.605Z",
+  "generatedAt": "2026-07-27T21:13:12.115Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -538,6 +538,17 @@
     "nativeBundleLimitation": "This verifies Android and iOS native-platform bundle generation only. It does not install or launch the app, execute OS pickers, execute share sheets, verify touch gestures, or observe runtime responsiveness on a simulator or real device.",
     "nativeLaunchAttemptResult": "emulator_crashed_during_expo_go_fetch",
     "nativeLaunchAttemptLimitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully. The first optimized local-libs retry still lost the emulator before install, but a later headless API 35 direct-start retry installed the optimized APK, returned Status: ok from am start, and recorded MainActivity resumed/current focus plus a live app pid. That is a real native launch breakthrough, but it is still not native UI validation because gfxinfo recorded 100% janky frames, system ANR pressure remained, and the follow-up UI smoke run hung in adb shell after APK push before UIAutomator, screenshot, picker, share-sheet, gesture, responsiveness, or native visual review could run. A later persisted-package probe found the APK still visible through pm path and captured a system screenshot, but direct am start then returned Error type 3 and the foreground stayed on Android FallbackHome, so package persistence also does not establish usable native app UI. A final recommended-port probe on emulator-5582 avoided the prior outside-range adb port warning, but boot did not complete and no install, am start, picker, share-sheet, gesture, screenshot, or native visual validation ran. A quick UI capture retry reached sys.boot_completed=1, got Status: ok from direct am start, and captured a valid PNG, but the screenshot is a mostly dark transition/system screen rather than usable bead_count inventory UI, and UIAutomator/tap-flow/native picker/share/gesture/manual visual validation still did not run.",
+    "downloadedPatternFixture": {
+      "name": "Pixelbeads Cute Cat Perler Bead Pattern",
+      "sourcePage": "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
+      "sourceImage": "https://assets.pixelbeads.org/patterns/cute-cat-perler-bead-pattern.webp?v=2026-05-19T06%3A18%3A46.646049%2B00%3A00",
+      "localImage": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "format": "webp",
+      "totalBeads": 680,
+      "colorCount": 15,
+      "gridSize": "28 x 32",
+      "automationStatus": "Covered by Web UI automation through the browser file picker. Native device or simulator import still needs direct validation because the native path uses Expo image tooling."
+    },
     "nativeUnblockerResult": "no_current_local_native_unblocker_available",
     "nativeUnblockerLimitation": "This is a lightweight native unblocker assessment. It does not launch the app, run OS pickers, run share sheets, test gestures, or replace manual/native validation.",
     "nativeDeviceEvidenceResult": "no_adb_device_online_for_native_device_evidence",

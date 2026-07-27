@@ -16,6 +16,27 @@ type PackageJson = {
   scripts: Record<string, string>;
 };
 
+type PixelbeadsPatternMetadata = {
+  name: string;
+  sourcePage: string;
+  sourceImage: string;
+  localImage: string;
+  downloadedAt: string;
+  format: "webp";
+  manualTestPurpose: string;
+  expectedSummaryFromSourcePage: {
+    totalBeads: number;
+    colorCount: number;
+    gridSize: string;
+  };
+  expectedCountsFromSourcePage: Array<{
+    mard: string;
+    hex: string;
+    count: number;
+  }>;
+  automationStatus: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-report.json");
 
@@ -763,6 +784,27 @@ const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-nat
   cases: Array<{ id: string; passed: boolean; expectedError: string }>;
   limitation: string;
 };
+const pixelbeadsPatternMetadata = JSON.parse(
+  readText("docs/test-cases/patterns/pixelbeads-cute-cat.json"),
+) as PixelbeadsPatternMetadata;
+
+const expectedPixelbeadsCounts = [
+  { mard: "H1", hex: "#FFFFFF", count: 209 },
+  { mard: "M7", hex: "#B0A796", count: 170 },
+  { mard: "H7", hex: "#010101", count: 160 },
+  { mard: "H2", hex: "#FBFBFB", count: 52 },
+  { mard: "E1", hex: "#F6D4CB", count: 21 },
+  { mard: "G18", hex: "#FFE3D5", count: 20 },
+  { mard: "M9", hex: "#A68862", count: 19 },
+  { mard: "E14", hex: "#FAD4BF", count: 8 },
+  { mard: "A23", hex: "#E4C8BA", count: 7 },
+  { mard: "E16", hex: "#FBF4EC", count: 6 },
+  { mard: "M4", hex: "#E0D4BC", count: 3 },
+  { mard: "H19", hex: "#F2EEE5", count: 2 },
+  { mard: "G21", hex: "#B38561", count: 1 },
+  { mard: "H10", hex: "#EBEBEB", count: 1 },
+  { mard: "H12", hex: "#FDF6EE", count: 1 },
+];
 
 assert.equal(localAuditReport.passed, true, "local audit report must pass");
 assert(localAuditReport.steps.length >= 11, "local audit must include all locally executable prerequisite steps");
@@ -1999,6 +2041,81 @@ assert(
   /rejects inconsistent or placeholder native\/manual results/.test(manualPlanNegativeReport.limitation),
   "manual negative verification limitation must describe rejected result shapes",
 );
+assert.equal(
+  pixelbeadsPatternMetadata.name,
+  "Pixelbeads Cute Cat Perler Bead Pattern",
+  "Pixelbeads fixture name changed unexpectedly",
+);
+assert.equal(
+  pixelbeadsPatternMetadata.sourcePage,
+  "https://pixelbeads.org/patterns/cute-cat-perler-bead-pattern",
+  "Pixelbeads fixture source page changed unexpectedly",
+);
+assert.equal(
+  pixelbeadsPatternMetadata.sourceImage,
+  "https://assets.pixelbeads.org/patterns/cute-cat-perler-bead-pattern.webp?v=2026-05-19T06%3A18%3A46.646049%2B00%3A00",
+  "Pixelbeads fixture source image changed unexpectedly",
+);
+assert.equal(
+  pixelbeadsPatternMetadata.localImage,
+  "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+  "Pixelbeads fixture local image path changed unexpectedly",
+);
+assert.equal(pixelbeadsPatternMetadata.format, "webp", "Pixelbeads fixture format must stay WebP");
+assert(fileExists(pixelbeadsPatternMetadata.localImage), "Pixelbeads fixture local image is missing");
+assert(isWebpArtifact(pixelbeadsPatternMetadata.localImage), "Pixelbeads fixture local image must be a valid WebP");
+assert.equal(
+  pixelbeadsPatternMetadata.downloadedAt,
+  "2026-07-27T09:56:00.000Z",
+  "Pixelbeads fixture download timestamp changed unexpectedly",
+);
+assert(
+  !Number.isNaN(Date.parse(pixelbeadsPatternMetadata.downloadedAt)),
+  "Pixelbeads fixture download timestamp must be parseable",
+);
+assert(
+  /real public pattern image/.test(pixelbeadsPatternMetadata.manualTestPurpose),
+  "Pixelbeads fixture purpose must describe real public pattern usage",
+);
+assert.deepEqual(
+  pixelbeadsPatternMetadata.expectedSummaryFromSourcePage,
+  {
+    totalBeads: 680,
+    colorCount: 15,
+    gridSize: "28 x 32",
+  },
+  "Pixelbeads fixture source summary changed unexpectedly",
+);
+assert.deepEqual(
+  pixelbeadsPatternMetadata.expectedCountsFromSourcePage,
+  expectedPixelbeadsCounts,
+  "Pixelbeads fixture source counts changed unexpectedly",
+);
+assert.equal(
+  pixelbeadsPatternMetadata.expectedCountsFromSourcePage.length,
+  pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.colorCount,
+  "Pixelbeads fixture color-count summary must match count rows",
+);
+assert.equal(
+  pixelbeadsPatternMetadata.expectedCountsFromSourcePage.reduce((total, item) => total + item.count, 0),
+  pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
+  "Pixelbeads fixture bead-count summary must match count rows",
+);
+assert.equal(
+  new Set(pixelbeadsPatternMetadata.expectedCountsFromSourcePage.map((item) => item.mard)).size,
+  pixelbeadsPatternMetadata.expectedCountsFromSourcePage.length,
+  "Pixelbeads fixture MARD rows must be unique",
+);
+for (const countRow of pixelbeadsPatternMetadata.expectedCountsFromSourcePage) {
+  assert(/^[A-Z]\d+$/.test(countRow.mard), `Pixelbeads fixture MARD code is invalid: ${countRow.mard}`);
+  assert(/^#[0-9A-F]{6}$/.test(countRow.hex), `Pixelbeads fixture hex code is invalid: ${countRow.hex}`);
+  assert(countRow.count > 0, `Pixelbeads fixture count must be positive: ${countRow.mard}`);
+}
+assert(
+  /Covered by Web UI automation/.test(pixelbeadsPatternMetadata.automationStatus) &&
+    /Native device or simulator import still needs direct validation/.test(pixelbeadsPatternMetadata.automationStatus),
+  "Pixelbeads fixture automation status must keep Web coverage and native gap explicit",
+);
 if (manualPlanReport.manualCompletionAchieved) {
   assert.equal(manualPlanReport.blockers.length, 0, "passed manual/native plan cannot have blockers");
   assert.equal(
@@ -2443,6 +2560,17 @@ const report = {
     nativeBundleLimitation: nativeBundleReport.limitation,
     nativeLaunchAttemptResult: nativeLaunchAttemptReport.observedAttempt.expoEvidence.result,
     nativeLaunchAttemptLimitation: nativeLaunchAttemptReport.limitation,
+    downloadedPatternFixture: {
+      name: pixelbeadsPatternMetadata.name,
+      sourcePage: pixelbeadsPatternMetadata.sourcePage,
+      sourceImage: pixelbeadsPatternMetadata.sourceImage,
+      localImage: pixelbeadsPatternMetadata.localImage,
+      format: pixelbeadsPatternMetadata.format,
+      totalBeads: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.totalBeads,
+      colorCount: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.colorCount,
+      gridSize: pixelbeadsPatternMetadata.expectedSummaryFromSourcePage.gridSize,
+      automationStatus: pixelbeadsPatternMetadata.automationStatus,
+    },
     nativeUnblockerResult: nativeUnblockerReport.assessment.result,
     nativeUnblockerLimitation: nativeUnblockerReport.limitation,
     nativeDeviceEvidenceResult: nativeDeviceEvidenceReport.assessment.result,
