@@ -36,6 +36,7 @@
     "test:ui-artifacts": "tsx scripts/verify-ui-artifacts.ts",
     "test:native-contracts": "tsx scripts/verify-native-contracts.ts",
     "test:completion-audit": "tsx scripts/verify-completion-audit.ts",
+    "test:visual-review": "tsx scripts/verify-visual-review.ts",
     "test:web": "APP_URL=${APP_URL:-http://localhost:8082} playwright test"
   },
   "private": true

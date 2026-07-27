@@ -31,6 +31,7 @@ npm run test:core
 npm run web -- --port 8082
 npm run test:web
 npm run test:ui-artifacts
+npm run test:visual-review
 npm run test:native-contracts
 npm run test:completion-audit
 ```
@@ -83,6 +84,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/web-import-deltas.xlsx`
 - `docs/test-cases/ui/web-import-backup.zip`
 - `docs/test-cases/ui-artifact-report.json`
+- `docs/test-cases/visual-review-report.json`
 - `docs/test-cases/native-contract-report.json`
 - `docs/test-cases/completion-audit-report.json`
 
@@ -186,7 +188,15 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies each report records a coverage checklist and has no console errors or unexpected dialogs.
    - Verifies the Web backup-import ZIP fixture exists and is non-empty.
 
-13. Web UI layout audit test:
+13. Visual review verification:
+   - Decodes every required desktop and mobile PNG screenshot from saved pixel data.
+   - Verifies screenshots are not mostly blank white space.
+   - Verifies screenshots contain visible dark detail or text and enough color variation to catch flat or empty renders.
+   - Verifies desktop and mobile screenshot matrices cover the same required views.
+   - Saves `docs/test-cases/visual-review-report.json`.
+   - This does not replace final human visual judgment on aesthetics.
+
+14. Web UI layout audit test:
    - Runs against desktop and mobile projects.
    - Traverses inventory, patterns, pattern action dialog, pattern detail modal, data, and accounts states.
    - Verifies visible text nodes do not overflow their rendered boxes.
@@ -195,7 +205,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies sibling interactive controls do not substantially overlap.
    - Saves layout audit reports with empty `issues` arrays under `docs/test-cases/ui/`.
 
-14. Native contract verification:
+15. Native contract verification:
    - Statically verifies the native Excel import branch still uses `DocumentPicker`.
    - Statically verifies the native pattern import branch still uses `ImagePicker` and copies the image into app storage.
    - Statically verifies the native backup import branch still uses `DocumentPicker`.
@@ -204,7 +214,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Statically verifies Web import/export branches bypass Expo FileSystem where browser file APIs are required.
    - Saves `docs/test-cases/native-contract-report.json`.
 
-15. Completion audit:
+16. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
    - Records remaining blocker groups for native runtime execution and manual visual/gesture review.

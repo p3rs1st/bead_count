@@ -734,12 +734,12 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
   await expect(page.getByText("12", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("M H7 / C B09")).toBeVisible();
-  await page.getByLabel("关闭图纸明细").click();
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import.png`),
     fullPage: true,
   });
+  await page.getByLabel("关闭图纸明细").click();
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import-report.json`),
@@ -781,12 +781,12 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   await page.getByLabel("真实猫咪图纸 明细").click();
   await expect(page.getByText("真实猫咪图纸 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。")).toBeVisible();
   await expect(page.getByText("M H7 / C B09")).toBeVisible();
-  await page.getByLabel("关闭图纸明细").click();
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-real-pattern-import.png`),
     fullPage: true,
   });
+  await page.getByLabel("关闭图纸明细").click();
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-real-pattern-import-report.json`),
@@ -844,16 +844,15 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByLabel("备份导入图纸 明细").click();
   await expect(page.getByText("备份导入测试图纸。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import.png`),
+    fullPage: true,
+  });
   await page.getByLabel("关闭图纸明细").click();
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByText("主账号", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
-
-  await page.screenshot({
-    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import.png`),
-    fullPage: true,
-  });
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import-report.json`),

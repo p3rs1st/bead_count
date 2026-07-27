@@ -29,6 +29,7 @@ const requiredFiles = [
   "docs/verification.md",
   "docs/test-cases/core-report.json",
   "docs/test-cases/ui-artifact-report.json",
+  "docs/test-cases/visual-review-report.json",
   "docs/test-cases/native-contract-report.json",
   "docs/test-cases/ui/desktop-real-pattern-import-report.json",
   "docs/test-cases/ui/mobile-real-pattern-import-report.json",
@@ -48,6 +49,11 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
   reports: unknown[];
   assertions: string[];
 };
+const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-report.json")) as {
+  screenshots: unknown[];
+  assertions: string[];
+  limitation: string;
+};
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
   checkedCount: number;
   checks: Array<{ name: string; pass: boolean }>;
@@ -56,6 +62,11 @@ const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contrac
 
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
+assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
+assert(
+  /does not replace final human visual judgment/.test(visualReviewReport.limitation),
+  "visual review limitation must stay explicit",
+);
 assert.equal(nativeContractReport.checkedCount, 11, "native contract check count changed unexpectedly");
 assert.deepEqual(
   nativeContractReport.checks.filter((check) => !check.pass),
@@ -159,9 +170,10 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
       "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
+      "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
     ],
     status: "partial",
-    gap: "Saved screenshots still need human visual review beyond automated layout and contrast checks.",
+    gap: "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks.",
   },
   {
     requirement: "自行生成并保存测试用例、方式和结果",
@@ -221,6 +233,9 @@ const report = {
     uiScreenshots: uiArtifactReport.screenshots.length,
     uiReports: uiArtifactReport.reports.length,
     uiArtifactAssertions: uiArtifactReport.assertions,
+    visualReviewScreenshots: visualReviewReport.screenshots.length,
+    visualReviewAssertions: visualReviewReport.assertions,
+    visualReviewLimitation: visualReviewReport.limitation,
     nativeContractChecks: nativeContractReport.checkedCount,
     nativeContractLimitation: nativeContractReport.limitation,
   },

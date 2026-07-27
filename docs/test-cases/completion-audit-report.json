@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T11:18:53.660Z",
+  "generatedAt": "2026-07-27T11:24:56.798Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -96,10 +96,11 @@
       "evidence": [
         "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
         "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
-        "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports"
+        "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
+        "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied"
       ],
       "status": "partial",
-      "gap": "Saved screenshots still need human visual review beyond automated layout and contrast checks."
+      "gap": "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks."
     },
     {
       "requirement": "自行生成并保存测试用例、方式和结果",
@@ -140,7 +141,7 @@
     {
       "requirement": "UI 符合现代审美且可读",
       "status": "partial",
-      "gap": "Saved screenshots still need human visual review beyond automated layout and contrast checks."
+      "gap": "Saved screenshots still need human visual review beyond automated layout, contrast, and screenshot-substance checks."
     }
   ],
   "nativeTooling": {
@@ -161,6 +162,15 @@
       "web Excel import fixture exists and is non-empty",
       "web backup import ZIP fixture exists and is non-empty"
     ],
+    "visualReviewScreenshots": 18,
+    "visualReviewAssertions": [
+      "all required desktop and mobile screenshots are decoded from PNG pixel data",
+      "screenshots are not mostly blank white space",
+      "screenshots contain visible dark detail or text",
+      "screenshots contain enough color variation to catch flat or empty renders",
+      "desktop and mobile screenshot matrices cover the same required views"
+    ],
+    "visualReviewLimitation": "This automated visual review checks saved screenshot substance and variation. It does not replace final human visual judgment on aesthetics.",
     "nativeContractChecks": 11,
     "nativeContractLimitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation."
   },
