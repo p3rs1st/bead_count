@@ -1915,19 +1915,33 @@ for (const [caseId, evidenceCount] of Object.entries(manualPlanReport.results.ev
   assert(evidenceCount >= 3, `${caseId} must retain saved evidence paths`);
 }
 assert.equal(manualPlanNegativeReport.passed, true, "manual negative verification report must pass");
-assert(manualPlanNegativeReport.caseCount >= 6, "manual negative verification must cover multiple invalid result shapes");
+const requiredManualNegativeCases = [
+  "summary-status-mismatch",
+  "executed-at-not-iso",
+  "todo-placeholder-in-executed-result",
+  "duplicate-evidence",
+  "passed-still-blocked",
+  "passed-flat-png-evidence",
+  "passed-missing-base-device-evidence",
+  "passed-only-notes-case-specific-evidence",
+];
+assert.equal(
+  manualPlanNegativeReport.caseCount,
+  requiredManualNegativeCases.length,
+  "manual negative verification must keep every required invalid result shape",
+);
 assert.deepEqual(
   manualPlanNegativeReport.cases.filter((negativeCase) => !negativeCase.passed),
   [],
   "manual negative verification has failed cases",
 );
-assert(
-  manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "summary-status-mismatch") &&
-    manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "passed-still-blocked") &&
-    manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "duplicate-evidence") &&
-    manualPlanNegativeReport.cases.some((negativeCase) => negativeCase.id === "passed-flat-png-evidence"),
-  "manual negative verification must cover summary mismatch, bad passed blockers, duplicate evidence, and flat PNG evidence",
-);
+const actualManualNegativeCases = new Set(manualPlanNegativeReport.cases.map((negativeCase) => negativeCase.id));
+for (const requiredCase of requiredManualNegativeCases) {
+  assert(
+    actualManualNegativeCases.has(requiredCase),
+    `manual negative verification must cover invalid result shape: ${requiredCase}`,
+  );
+}
 assert(
   /rejects inconsistent or placeholder native\/manual results/.test(manualPlanNegativeReport.limitation),
   "manual negative verification limitation must describe rejected result shapes",
