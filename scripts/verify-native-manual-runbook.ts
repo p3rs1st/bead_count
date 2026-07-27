@@ -22,6 +22,7 @@ const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
+const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const FIXTURE_STAGING_REPORT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const APP_LAUNCH_PREP_REPORT_PATH = path.join(ARTIFACT_DIR, "native-app-launch-prep-report.json");
 const CASE_EVIDENCE_CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
@@ -45,6 +46,7 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-plan.json",
     "docs/test-cases/manual-native-results.device-draft.json",
     "docs/test-cases/native-manual-result-draft-report.json",
+    "docs/test-cases/native-manual-result-apply-report.json",
     "docs/test-cases/native-fixture-staging-report.json",
     "docs/test-cases/native-app-launch-prep-report.json",
     "docs/test-cases/native-case-evidence-capture-report.json",
@@ -57,6 +59,7 @@ assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(RUNBOOK_PATH), "native-manual-runbook.md is missing");
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
+assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
 assert(existsSync(FIXTURE_STAGING_REPORT_PATH), "native-fixture-staging-report.json is missing");
 assert(existsSync(APP_LAUNCH_PREP_REPORT_PATH), "native-app-launch-prep-report.json is missing");
 assert(existsSync(CASE_EVIDENCE_CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
@@ -84,6 +87,16 @@ const draftReport = readJson<{
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>(DRAFT_REPORT_PATH);
+const applyReport = readJson<{
+  passed: boolean;
+  status: "not_requested" | "rejected" | "applied";
+  applied: boolean;
+  candidate: string | null;
+  target: string;
+  validationCommand: string;
+  applyCommand: string;
+  limitation: string;
+}>(APPLY_REPORT_PATH);
 const fixtureStagingReport = readJson<{
   passed: boolean;
   deviceDirectory: string;
@@ -147,6 +160,7 @@ const requiredFiles = [
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-device-evidence/",
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
@@ -177,6 +191,7 @@ const requiredCommands = [
   "npm run test:native-app-launch-prep",
   "npm run test:native-case-evidence",
   "npm run test:native-result-draft",
+  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run typecheck",
   "npm run test:manual-plan",
   "npm run test:completion-audit",
@@ -220,6 +235,8 @@ const requiredLiterals = [
   "summary.overallStatus",
   "summary.completionClaim",
   "manual-native-results.device-draft.json",
+  "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
+  "rejects `manual-native-results.template.json`, `manual-native-results.device-draft.json`, and the live `manual-native-results.json` as direct sources",
   "manualCompletionAchieved",
   "completionAchieved",
 ];
@@ -354,6 +371,24 @@ assert(
     /must not be treated as completion evidence/.test(draftReport.limitation),
   "native manual result draft report limitation must keep completion boundary explicit",
 );
+assert.equal(applyReport.passed, true, "native manual result apply report must pass");
+assert.equal(applyReport.status, "not_requested", "native manual result apply report must stay no-op without a candidate");
+assert.equal(applyReport.applied, false, "native manual result apply report must not apply without a candidate");
+assert.equal(
+  applyReport.target,
+  "docs/test-cases/manual-native-results.json",
+  "native manual result apply target changed unexpectedly",
+);
+assert(
+  applyReport.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
+    applyReport.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+  "native manual result apply report must document the candidate validation commands",
+);
+assert(
+  /only applies a tester-supplied candidate result file/.test(applyReport.limitation) &&
+    /rejects the generated template and device draft/.test(applyReport.limitation),
+  "native manual result apply report limitation must keep the result write boundary explicit",
+);
 assert.equal(fixtureStagingReport.passed, true, "native fixture staging report must pass");
 assert.equal(
   fixtureStagingReport.deviceDirectory,
@@ -482,6 +517,12 @@ const report = {
     evidenceCounts: draftReport.evidenceCounts,
     requiredOutcomeNotes: draftReport.requiredOutcomeNotes,
     evidenceCoverage: draftEvidenceCoverage,
+  },
+  apply: {
+    file: path.relative(process.cwd(), APPLY_REPORT_PATH),
+    status: applyReport.status,
+    applied: applyReport.applied,
+    target: applyReport.target,
   },
   limitation:
     "This verifier checks that the real-device manual runbook stays synchronized with the manual/native plan and preserves the manual execution boundary. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases.",

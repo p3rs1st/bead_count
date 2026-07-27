@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T23:06:21.458Z",
+  "generatedAt": "2026-07-27T23:17:13.176Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "636ad9f3928ab3c790b0099f7696f255d4e6444d1aae1416b9bb8aa1343b7b64"
+      "sha256": "6f7585338c0c7e41a0e5fa14394814ad253279a7015587784991671f79410164"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "67c86c5d40628659e7ff8c1502a1568ea143c1431f5689acefe4a6a10d53e819"
+      "sha256": "1a803300ddaa92ce91b5d8083b1b5ab04e8a6c3d41a90576271a9bde0df3f5ca"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,19 +19,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "91e5b8beb16b65989685629cb343ba0437d0a68278b2a9f5e657dc384f0ffc8f"
+      "sha256": "2a29067365f01c27bf39cc8358f18dbce3f7815a5f670e959364f3c01d13cba1"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-apply-report.json",
+      "sha256": "6435a48c0b255606baba3ade484cd1f923b25c68cfdc818fdc0cb73d6211505d"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "65962bbed0bddc255db60e6d9aa1df2a009fedec8b2f868b735e763ed109ec0e"
+      "sha256": "9c7876a783132b6c8dcdd20878a3e2e06ad0f4988aaf25964f6557b8891d78d4"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "86120371da32f0078979193efa53559e45ff5904857f05ab8704117e3d0a5220"
+      "sha256": "81b2b911a7be6f92079ee60474dd3fbb0e658cce96d8d3fe57dcdc1829cc364e"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "c4b8ba45af5fc71dca5ef6228127dde3303b6a2b65315f4396d6c1ca7051a110"
+      "sha256": "adb8a830d9face34b897e74837350ce8f1ac4f9e2578f6bf17040072de5d5254"
     }
   ],
   "passed": true,
@@ -105,6 +109,7 @@
       "docs/test-cases/manual-native-results.template.json",
       "docs/test-cases/manual-native-results.device-draft.json",
       "docs/test-cases/native-manual-result-draft-report.json",
+      "docs/test-cases/native-manual-result-apply-report.json",
       "docs/test-cases/native-device-evidence/",
       "docs/test-cases/native-unblocker-report.json",
       "docs/test-cases/native-device-evidence-report.json",
@@ -127,6 +132,7 @@
       "npm run test:native-app-launch-prep",
       "npm run test:native-case-evidence",
       "npm run test:native-result-draft",
+      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
       "npm run typecheck",
       "npm run test:manual-plan",
       "npm run test:completion-audit",
@@ -265,6 +271,12 @@
         "caseSpecificEvidenceCount": 1
       }
     ]
+  },
+  "apply": {
+    "file": "docs/test-cases/native-manual-result-apply-report.json",
+    "status": "not_requested",
+    "applied": false,
+    "target": "docs/test-cases/manual-native-results.json"
   },
   "limitation": "This verifier checks that the real-device manual runbook stays synchronized with the manual/native plan and preserves the manual execution boundary. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases."
 }

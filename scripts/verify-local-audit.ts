@@ -138,6 +138,12 @@ const steps: Step[] = [
     ],
   },
   {
+    id: "native-result-apply-noop",
+    command: "npm run test:native-result-apply",
+    purpose: "Verify the safe manual/native result apply helper stays a no-op unless a candidate file is supplied.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-apply-report.json"],
+  },
+  {
     id: "native-manual-runbook",
     command: "npm run test:native-manual-runbook",
     purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",

@@ -54,6 +54,7 @@ const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const RESULTS_OVERRIDE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
+const ALLOW_OVERRIDE_COMPLETION = process.env.MANUAL_NATIVE_RESULTS_ALLOW_OVERRIDE_COMPLETION === "1";
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
@@ -578,7 +579,10 @@ if (results.summary.overallStatus === "passed") {
   assert(manualCompletionAchieved, "manual summary cannot be passed while required cases remain unpassed");
 }
 if (manualCompletionAchieved) {
-  assert(resultKind === "actual-results", "manual completion cannot be claimed from the template file");
+  assert(
+    resultKind === "actual-results" || ALLOW_OVERRIDE_COMPLETION,
+    "manual completion cannot be claimed from the template file",
+  );
 }
 
 const report = {

@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-07-27T23:17:12.895Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/apply-native-manual-results.ts",
+      "sha256": "8a1ce996f0e9cd41b2fc379be4b32f8bdc0db8ec951e7ea112a99a3f6518a6e0"
+    },
+    {
+      "file": "scripts/verify-manual-plan.ts",
+      "sha256": "aa6342771f37190dd9d25d290fdc2de5065c3e90fd087cdee466b12593c92d7f"
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.template.json",
+      "sha256": "fb7346904255eeeabceb4de5ed807cb677fe666bb1a05f962a57b78e38802b8b"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.device-draft.json",
+      "sha256": "deb67b3205b6b287af03495973df547dfe04e18ddd6bd364d7dccd112d9c9bb0"
+    }
+  ],
+  "passed": true,
+  "status": "not_requested",
+  "applied": false,
+  "candidate": null,
+  "target": "docs/test-cases/manual-native-results.json",
+  "validationCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
+  "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+  "validationStdoutTail": [],
+  "validationStderrTail": [],
+  "postApplyStdoutTail": [],
+  "postApplyStderrTail": [],
+  "limitation": "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects the generated template and device draft as direct sources."
+}

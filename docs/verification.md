@@ -44,6 +44,7 @@ npm run test:native-fixture-staging
 npm run test:native-app-launch-prep
 npm run test:native-case-evidence
 npm run test:native-result-draft
+npm run test:native-result-apply
 npm run test:native-manual-runbook
 npm run test:manual-plan
 npm run test:manual-plan-negative
@@ -120,6 +121,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/native-manual-runbook-report.json`
 - `docs/test-cases/manual-native-results.device-draft.json`
 - `docs/test-cases/native-manual-result-draft-report.json`
+- `docs/test-cases/native-manual-result-apply-report.json`
 - `docs/test-cases/manual-native-results.template.json`
 - `docs/test-cases/manual-native-results.json`
 - `docs/test-cases/manual-native-plan-report.json`
@@ -366,6 +368,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Records required fixtures, code paths, execution steps, expected results, and evidence fields.
    - Provides a device execution runbook in `docs/test-cases/native-manual-runbook.md` with adb preflight, evidence naming, case-by-case capture expectations, result-filling rules, and final verification commands.
    - Generates a pending device-result draft with `npm run test:native-result-draft`, which saves `docs/test-cases/manual-native-results.device-draft.json` and `docs/test-cases/native-manual-result-draft-report.json`.
+   - Verifies the safe result-application helper with `npm run test:native-result-apply`, which saves `docs/test-cases/native-manual-result-apply-report.json` as a no-op report when no `MANUAL_NATIVE_RESULTS_PATH` candidate is supplied.
    - Verifies that runbook with `npm run test:native-manual-runbook`, which saves `docs/test-cases/native-manual-runbook-report.json`.
    - Verifies the manual result guardrails with `npm run test:manual-plan-negative`, which mutates temporary invalid result files and saves `docs/test-cases/manual-native-plan-negative-report.json`.
    - Uses `docs/test-cases/manual-native-results.template.json` as the result shape for future device evidence.
@@ -374,7 +377,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
 29. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native manual runbook, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
+   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native result apply no-op verification, native manual runbook, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
    - Reuses the existing `docs/test-cases/android-emulator-probe-report.json` instead of repeating the known no-KVM headless emulator launch.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
@@ -397,7 +400,7 @@ Generated cases in `scripts/verify-core.ts`:
 
 These items still need a device, simulator, or direct manual run before final completion:
 
-The executable plan is saved in `docs/test-cases/manual-native-plan.json`. The execution checklist for a real device or stable simulator is saved in `docs/test-cases/native-manual-runbook.md`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because the available Android emulator evidence still does not allow reliable native interaction. After device execution, update that same results file with tester, execution time, environment, evidence, observations, and passed status for each completed case. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
+The executable plan is saved in `docs/test-cases/manual-native-plan.json`. The execution checklist for a real device or stable simulator is saved in `docs/test-cases/native-manual-runbook.md`. Result placeholders are saved in `docs/test-cases/manual-native-results.template.json`. The current attempted result file is `docs/test-cases/manual-native-results.json`; it records this workstation's native/manual cases as blocked because the available Android emulator evidence still does not allow reliable native interaction. After device execution, update that same results file with tester, execution time, environment, evidence, observations, and passed status for each completed case. For a safer write path, save the completed result JSON as a separate candidate and run `MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply`; the helper verifies the candidate with `npm run test:manual-plan` before replacing the live result file and rejects the template, generated draft, and live result file as direct sources. `npm run test:manual-plan` will keep completion blocked while required cases are still pending or blocked.
 
 Current native readiness is saved in `docs/test-cases/native-readiness-report.json`. This machine can invoke the local Expo CLI through `npx`, so it can start the manual Expo-device validation flow, but direct automated native validation still depends on Android `adb`/`emulator` or iOS `xcrun` availability plus a stable boot-completed emulator, visible device, or simulator. Re-run `npm run test:native-readiness` before starting native/manual execution.
 
@@ -411,7 +414,7 @@ Current native app launch preparation is saved in `docs/test-cases/native-app-la
 
 Current native case evidence capture setup is saved in `docs/test-cases/native-case-evidence-capture-report.json`. Run `CASE_ID=<manual-case-id> CAPTURE_LABEL=<short-label> npm run test:native-case-evidence` at each relevant native screen to save case-specific screenshot, focus/activity, and logcat evidence. This helper does not replace the manual observations and does not mark cases passed.
 
-The native manual execution runbook is saved in `docs/test-cases/native-manual-runbook.md` and checked by `npm run test:native-manual-runbook`. Its report, `docs/test-cases/native-manual-runbook-report.json`, verifies that the runbook still references every required manual case, fixture, evidence directory, result file, and final verification command. `npm run test:native-result-draft` generates `docs/test-cases/manual-native-results.device-draft.json` and `docs/test-cases/native-manual-result-draft-report.json` as a pending result-entry aid for future device execution. These checks do not execute the native/manual cases and the draft must not be treated as completion evidence.
+The native manual execution runbook is saved in `docs/test-cases/native-manual-runbook.md` and checked by `npm run test:native-manual-runbook`. Its report, `docs/test-cases/native-manual-runbook-report.json`, verifies that the runbook still references every required manual case, fixture, evidence directory, result file, safe result apply report, and final verification command. `npm run test:native-result-draft` generates `docs/test-cases/manual-native-results.device-draft.json` and `docs/test-cases/native-manual-result-draft-report.json` as a pending result-entry aid for future device execution. `npm run test:native-result-apply` without `MANUAL_NATIVE_RESULTS_PATH` writes `docs/test-cases/native-manual-result-apply-report.json` as a no-op guardrail report and does not update `manual-native-results.json`. These checks do not execute the native/manual cases and the draft must not be treated as completion evidence.
 
 Android SDK tools, an API 35 x86_64 system image, the original `bead_count_api35` AVD, and the reduced `bead_count_api35_light` AVD are installed under `/data00/home/liucaiyu/Android/Sdk`. The current probe in `docs/test-cases/android-emulator-probe-report.json` reaches adb-online state on the reduced AVD under software acceleration, but this host lacks KVM hardware virtualization and the recorded probe does not establish app launch or native/manual execution evidence.
 
