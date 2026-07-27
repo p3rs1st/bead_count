@@ -23,6 +23,7 @@ const isRepoRelativePath = (relativePath: string) =>
   relativePath.trim() === relativePath && !path.isAbsolute(relativePath) && !relativePath.split(/[\\/]+/).includes("..");
 const fileExists = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const fileIsRegularFile = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).isFile();
+const fileHasContent = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).size > 0;
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const commandAvailable = (name: string) =>
   spawnSync("bash", ["-lc", `command -v ${name}`], { encoding: "utf8" }).status === 0;
@@ -2314,6 +2315,7 @@ for (const item of checklist) {
     assert(isRepoRelativePath(artifact), `${item.requirement} checklist artifact must be a repo-relative path: ${artifact}`);
     assert(fileExists(artifact), `${item.requirement} checklist artifact is missing: ${artifact}`);
     assert(fileIsRegularFile(artifact), `${item.requirement} checklist artifact must be a file: ${artifact}`);
+    assert(fileHasContent(artifact), `${item.requirement} checklist artifact must not be empty: ${artifact}`);
   }
   for (const command of item.commands) {
     const scriptName = npmRunScriptName(command);
