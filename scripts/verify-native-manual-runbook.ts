@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -32,6 +33,19 @@ const BASE_DEVICE_EVIDENCE = [
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const countMatches = (text: string, needle: string) => text.split(needle).length - 1;
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  [
+    "scripts/verify-native-manual-runbook.ts",
+    "docs/test-cases/native-manual-runbook.md",
+    "docs/test-cases/manual-native-plan.json",
+    "docs/test-cases/manual-native-results.device-draft.json",
+    "docs/test-cases/native-manual-result-draft-report.json",
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(RUNBOOK_PATH), "native-manual-runbook.md is missing");
@@ -245,6 +259,7 @@ assert(
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   runbook: path.relative(process.cwd(), RUNBOOK_PATH),
   plan: path.relative(process.cwd(), PLAN_PATH),

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -46,6 +47,17 @@ const BASE_DEVICE_EVIDENCE = [
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  [
+    "scripts/verify-manual-plan-negative.ts",
+    "scripts/verify-manual-plan.ts",
+    "docs/test-cases/manual-native-results.json",
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 const baseResults = readJson<ManualResults>(LIVE_RESULTS_PATH);
 assert(baseResults.results[0], "manual native results must include at least one result");
@@ -350,6 +362,7 @@ try {
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   sourceResults: path.relative(process.cwd(), LIVE_RESULTS_PATH),
   caseCount: caseResults.length,

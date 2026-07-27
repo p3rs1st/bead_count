@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T21:44:46.469Z",
+  "generatedAt": "2026-07-27T21:50:45.354Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -560,6 +560,70 @@
         {
           "file": "src/lib/patternRecognition.ts",
           "sha256": "62ac2cc5b22fb11d350cf5d0b8e09b9eabb3814b7c80c36e8c01a7f4b0c5b3e4"
+        }
+      ],
+      "manualPlan": [
+        {
+          "file": "scripts/verify-manual-plan.ts",
+          "sha256": "39673dc55f07ba111ddc5c52d631ecbcaaff94be6fb6cd1a3d242976f327fcae"
+        },
+        {
+          "file": "docs/test-cases/manual-native-plan.json",
+          "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
+        },
+        {
+          "file": "docs/test-cases/manual-native-results.template.json",
+          "sha256": "fb7346904255eeeabceb4de5ed807cb677fe666bb1a05f962a57b78e38802b8b"
+        },
+        {
+          "file": "docs/test-cases/manual-native-results.json",
+          "sha256": "caf8aaacfdcc561c6f9d27d82c5f3ec790c1e8fd5e54bde675fc4cb8001cc3a4"
+        }
+      ],
+      "manualPlanNegative": [
+        {
+          "file": "scripts/verify-manual-plan-negative.ts",
+          "sha256": "939c0d109c1c22c2d42173809ff020ab8d2ae1bce66e469b73e6f8e7040613dd"
+        },
+        {
+          "file": "scripts/verify-manual-plan.ts",
+          "sha256": "39673dc55f07ba111ddc5c52d631ecbcaaff94be6fb6cd1a3d242976f327fcae"
+        },
+        {
+          "file": "docs/test-cases/manual-native-results.json",
+          "sha256": "caf8aaacfdcc561c6f9d27d82c5f3ec790c1e8fd5e54bde675fc4cb8001cc3a4"
+        }
+      ],
+      "nativeManualRunbook": [
+        {
+          "file": "scripts/verify-native-manual-runbook.ts",
+          "sha256": "e69164eb48d58c625e397cad096c79d6221bd6fb95a5d133df3fba428e4597cb"
+        },
+        {
+          "file": "docs/test-cases/native-manual-runbook.md",
+          "sha256": "aa855354047e2edefe4397dae0bcaa777551206f62e1f8a52e0e9f63d4ed7d70"
+        },
+        {
+          "file": "docs/test-cases/manual-native-plan.json",
+          "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
+        },
+        {
+          "file": "docs/test-cases/manual-native-results.device-draft.json",
+          "sha256": "62c15764fe1ee6929dbd6359a4b542dab9020785802d86453cf16c46172344d4"
+        },
+        {
+          "file": "docs/test-cases/native-manual-result-draft-report.json",
+          "sha256": "f57c3f31619b72300c9631abd7c3806251518db09d6761a6d52a49660b19139c"
+        }
+      ],
+      "nativeManualResultDraft": [
+        {
+          "file": "scripts/generate-native-manual-result-draft.ts",
+          "sha256": "6f614cb2af399939f4d189758663b5c3e46af5f12e95bef1929dca134ee1d1e9"
+        },
+        {
+          "file": "docs/test-cases/manual-native-plan.json",
+          "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
         }
       ]
     },

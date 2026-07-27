@@ -1,5 +1,19 @@
 {
-  "generatedAt": "2026-07-27T21:44:37.786Z",
+  "generatedAt": "2026-07-27T21:50:33.034Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-manual-plan-negative.ts",
+      "sha256": "939c0d109c1c22c2d42173809ff020ab8d2ae1bce66e469b73e6f8e7040613dd"
+    },
+    {
+      "file": "scripts/verify-manual-plan.ts",
+      "sha256": "39673dc55f07ba111ddc5c52d631ecbcaaff94be6fb6cd1a3d242976f327fcae"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.json",
+      "sha256": "caf8aaacfdcc561c6f9d27d82c5f3ec790c1e8fd5e54bde675fc4cb8001cc3a4"
+    }
+  ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "caseCount": 13,
@@ -125,7 +139,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:514:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:528:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",

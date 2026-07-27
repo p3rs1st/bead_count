@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { inflateSync } from "node:zlib";
@@ -63,6 +64,18 @@ const BASE_DEVICE_EVIDENCE = [
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const unique = (values: string[]) => Array.from(new Set(values));
+const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
+const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const buildSourceSnapshots = (resultSourcePath: string) =>
+  [
+    "scripts/verify-manual-plan.ts",
+    "docs/test-cases/manual-native-plan.json",
+    "docs/test-cases/manual-native-results.template.json",
+    repoRelative(resultSourcePath),
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256Path(path.join(process.cwd(), relativePath)),
+  }));
 const isRepoEvidencePath = (value: string) =>
   value === "App.tsx" || value.startsWith("docs/") || value.startsWith("src/") || value.startsWith("scripts/");
 const TEXT_EVIDENCE_EXTENSIONS = new Set([".csv", ".log", ".md", ".txt", ".ts", ".tsx", ".xml"]);
@@ -482,6 +495,7 @@ if (manualCompletionAchieved) {
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(resultSource),
   resultSource: path.relative(process.cwd(), resultSource),
   resultKind,
   manualCompletionAchieved,

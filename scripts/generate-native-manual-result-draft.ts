@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -37,6 +38,16 @@ const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const unique = (values: string[]) => Array.from(new Set(values));
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  [
+    "scripts/generate-native-manual-result-draft.ts",
+    "docs/test-cases/manual-native-plan.json",
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 const suggestedEvidenceByCase: Record<string, string[]> = {
   "native-pattern-generated-grid": [
@@ -155,6 +166,7 @@ assert(
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   draft: path.relative(process.cwd(), DRAFT_PATH),
   plan: path.relative(process.cwd(), PLAN_PATH),

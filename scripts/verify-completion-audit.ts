@@ -131,6 +131,28 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "package.json",
 ] as const;
+const expectedManualPlanSourceSnapshotFiles = [
+  "scripts/verify-manual-plan.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.template.json",
+  "docs/test-cases/manual-native-results.json",
+] as const;
+const expectedNativeManualRunbookSourceSnapshotFiles = [
+  "scripts/verify-native-manual-runbook.ts",
+  "docs/test-cases/native-manual-runbook.md",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-manual-result-draft-report.json",
+] as const;
+const expectedNativeManualDraftSourceSnapshotFiles = [
+  "scripts/generate-native-manual-result-draft.ts",
+  "docs/test-cases/manual-native-plan.json",
+] as const;
+const expectedManualPlanNegativeSourceSnapshotFiles = [
+  "scripts/verify-manual-plan-negative.ts",
+  "scripts/verify-manual-plan.ts",
+  "docs/test-cases/manual-native-results.json",
+] as const;
 const expectedCompletionNoticeEvidence = [
   {
     id: "inventory-edit",
@@ -933,6 +955,7 @@ const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-d
   limitation: string;
 };
 const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-manual-runbook-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   runbook: string;
   plan: string;
@@ -962,6 +985,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
   limitation: string;
 };
 const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   draft: string;
   plan: string;
@@ -1060,6 +1084,7 @@ const androidEmulatorProbeReport = JSON.parse(readText("docs/test-cases/android-
   limitation: string;
 };
 const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   manualCompletionAchieved: boolean;
   plan: {
     caseCount: number;
@@ -1079,6 +1104,7 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
   limitation: string;
 };
 const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-native-plan-negative-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   caseCount: number;
   cases: Array<{ id: string; passed: boolean; expectedError: string }>;
@@ -2182,6 +2208,11 @@ assert(
   /does not execute the manual native picker/.test(nativeDeviceEvidenceReport.limitation),
   "native device evidence limitation must keep manual execution gap explicit",
 );
+assertSourceSnapshotsCurrent(
+  "native manual runbook report",
+  nativeManualRunbookReport.sourceSnapshots,
+  expectedNativeManualRunbookSourceSnapshotFiles,
+);
 assert.equal(nativeManualRunbookReport.passed, true, "native manual runbook report must pass");
 assert.equal(
   nativeManualRunbookReport.runbook,
@@ -2248,6 +2279,11 @@ assert(
     nativeManualRunbookReport.limitation,
   ),
   "native manual runbook limitation must keep manual execution gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native manual result draft report",
+  nativeManualDraftReport.sourceSnapshots,
+  expectedNativeManualDraftSourceSnapshotFiles,
 );
 assert.equal(nativeManualDraftReport.passed, true, "native manual result draft report must pass");
 assert.equal(
@@ -2418,6 +2454,16 @@ assert.equal(
   nativeReadinessReport.androidEmulatorProbe.bootProbe.bootCompleted,
   androidEmulatorProbeReport.bootProbe.bootCompleted,
   "native readiness emulator probe summary must match the saved probe report",
+);
+assertSourceSnapshotsCurrent(
+  "manual native plan report",
+  manualPlanReport.sourceSnapshots,
+  expectedManualPlanSourceSnapshotFiles,
+);
+assertSourceSnapshotsCurrent(
+  "manual native negative report",
+  manualPlanNegativeReport.sourceSnapshots,
+  expectedManualPlanNegativeSourceSnapshotFiles,
 );
 assert(manualPlanReport.plan.caseCount >= 7, "manual/native plan must include all required cases");
 assert.equal(
@@ -3017,6 +3063,10 @@ const report = {
       localAudit: localAuditReport.sourceSnapshots,
       core: coreReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
+      manualPlan: manualPlanReport.sourceSnapshots,
+      manualPlanNegative: manualPlanNegativeReport.sourceSnapshots,
+      nativeManualRunbook: nativeManualRunbookReport.sourceSnapshots,
+      nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
     },
     core: {
       inventory: coreReport.inventoryResults,
