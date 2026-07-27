@@ -123,6 +123,7 @@ assert(["pending", "blocked", "failed", "passed"].includes(results.summary.overa
 const resultByCase = new Map(results.results.map((result) => [result.caseId, result]));
 assert.equal(resultByCase.size, results.results.length, "duplicate manual result case ids");
 const plannedCaseIds = new Set(plan.cases.map((manualCase) => manualCase.id));
+const plannedCaseById = new Map(plan.cases.map((manualCase) => [manualCase.id, manualCase]));
 
 for (const manualCase of plan.cases) {
   assert(resultByCase.has(manualCase.id), `missing manual result entry for ${manualCase.id}`);
@@ -130,6 +131,7 @@ for (const manualCase of plan.cases) {
 
 for (const result of results.results) {
   assert(plannedCaseIds.has(result.caseId), `${result.caseId} result is not linked to a known plan case`);
+  const plannedCase = plannedCaseById.get(result.caseId) as ManualCase;
   assert(["pending", "blocked", "failed", "passed"].includes(result.status), `${result.caseId} has invalid status`);
   assert.equal(typeof result.observations, "string", `${result.caseId} observations must be a string`);
 
@@ -146,6 +148,20 @@ for (const result of results.results) {
       }
     }
     assert(result.observations.trim().length > 0, `${result.caseId} ${result.status} without observations`);
+    if (result.status === "passed") {
+      assert(
+        result.evidence.length >= plannedCase.requiredEvidence.length,
+        `${result.caseId} passed without enough evidence entries for the plan`,
+      );
+      assert(
+        !/blocked|pending|cannot execute|could not execute|仍.*阻塞|无法执行|未完成/i.test(result.observations),
+        `${result.caseId} passed observations still describe a blocker`,
+      );
+      assert(
+        !/no real-device evidence|no adb device|FallbackHome|ANR|not usable/i.test(result.environment),
+        `${result.caseId} passed environment still describes blocked runtime evidence`,
+      );
+    }
   } else {
     assert(
       result.observations.trim().length > 0,
