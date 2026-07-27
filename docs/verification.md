@@ -271,6 +271,8 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves the x86_64-only build/install/launch blocker under `docs/test-cases/native-runtime-x86-release/`.
    - Records a direct `am start -W -n com.anonymous.bead_count/.MainActivity` probe on API 35 to bypass Launcher. This reached `Status: ok`, `Displayed com.anonymous.bead_count/.MainActivity`, and `ReactNativeJS: Running "main"`, but runtime services then timed out and native interaction still could not be validated.
    - Saves the direct-start blocker under `docs/test-cases/native-runtime-direct-start/`.
+   - Records a post-startup-lazy-loading optimized x86_64 release retry from current source. The APK built successfully, but the no-KVM API 35 emulator exited before adb on the first try, hit missing `libX11-xcb.so.1` on a wipe retry, and after SDK local-libs were added only reached adb device briefly before disappearing before install.
+   - Saves the optimized direct-start blocker under `docs/test-cases/native-runtime-optimized-direct-start/`.
    - Saves `docs/test-cases/native-launch-attempt-report.json`.
    - This is blocker evidence, not native runtime validation evidence.
 
@@ -305,7 +307,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
    - Records required fixtures, code paths, execution steps, expected results, and evidence fields.
    - Uses `docs/test-cases/manual-native-results.template.json` as the result shape for future device evidence.
-   - Records the current workstation attempt in `docs/test-cases/manual-native-results.json`, with native cases blocked by the Expo Go emulator crash, debug APK app ANR, release APK system UI ANR, and no real-device evidence.
+   - Records the current workstation attempt in `docs/test-cases/manual-native-results.json`, with native cases blocked by the Expo Go emulator crash, debug APK app ANR, release APK system UI ANR, optimized APK emulator instability before install, and no real-device evidence.
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
@@ -351,6 +353,8 @@ A direct Activity start path was then tested on `bead_count_api35_light` to bypa
 After that evidence, the app startup path was tightened so the initial render no longer statically imports the Excel/ZIP file tools, JPEG recognition pipeline, or Expo FileSystem helper module. `npm run test:native-contracts` now verifies those modules are loaded lazily from the relevant import/export/recognition workflows. This should reduce native cold-start pressure, but it is not itself native runtime validation; a stable simulator or real device still has to execute picker, share-sheet, gesture, responsiveness, and screen review cases.
 
 The same release APK was then tried directly on `bead_count_api30_light` to avoid the API 35 system UI ANR path. The API 30 package service was available before install, and the APK push completed, but install failed during package manager execution with `cmd: Failure calling service package: Broken pipe (32)`. After the failure, `pm`/`cmd package` calls returned `cmd: Can't find service: package`, and the device moved into an offline/closed state during shutdown. Detailed evidence is saved under `docs/test-cases/native-runtime-api30-release/`. Native picker, share-sheet, gesture, responsiveness, and native screen review therefore still remain blocked on a stable simulator or real device.
+
+After startup lazy-loading, a fresh current-source optimized x86_64 release APK was built from `/tmp/bead_count_prebuild_1785175504` and copied to `/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk`. The build succeeded with `BUILD SUCCESSFUL in 1m 1s`, application id `com.anonymous.bead_count`, versionCode `1`, and APK size `28519447` bytes. The first API 35 optimized direct-start retry exited before adb reported a device. A wipe-data retry failed while loading emulator graphics dependencies with `Could not open libX11-xcb.so.1, give up`. Adding SDK local-libs to `LD_LIBRARY_PATH` allowed `libX11-xcb.so.1` to load and reached `emulator-5584 device` once, but `sys.boot_completed` stayed empty, the emulator disappeared from adb before install, and `adb install` failed with `device 'emulator-5584' not found` / `exit_code=255`. Detailed evidence is saved under `docs/test-cases/native-runtime-optimized-direct-start/`. This confirms the startup optimization built successfully, but native picker, share-sheet, gesture, responsiveness, and native screen review still remain blocked on stable native execution.
 
 1. Patterns tab:
    - Import a clean grid pattern image on a native device or simulator.

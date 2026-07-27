@@ -348,6 +348,40 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
       result: string;
     };
   };
+  optimizedDirectStartAttempt: {
+    apk: {
+      presentAtGeneration: boolean;
+      bytes: number;
+    };
+    buildEvidence: {
+      buildSuccessful: boolean;
+      applicationId: string;
+      variantName: string;
+      versionCode: number;
+      outputFile: string;
+    };
+    firstEmulatorAttempt: {
+      exitedBeforeAdbDevice: boolean;
+    };
+    wipeAttempt: {
+      exitedBeforeAdbDevice: boolean;
+      missingLibX11Xcb: boolean;
+    };
+    localLibsAttempt: {
+      ldLibraryPathIncludesX11Xcb: boolean;
+      libX11XcbOpened: boolean;
+      reachedAdbDevice: boolean;
+      sysBootCompletedReached: boolean;
+      sysBootCompletedStayedEmpty: boolean;
+      finalAdbDevicesEmpty: boolean;
+    };
+    installEvidence: {
+      exitCode: number;
+      result: string;
+      pushedApk: boolean;
+    };
+    result: string;
+  };
   checks: string[];
   limitation: string;
 };
@@ -828,8 +862,97 @@ assert.equal(
   "direct_am_start_reached_rn_main_but_runtime_services_timed_out",
   "direct-start runtime result changed unexpectedly",
 );
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.apk.presentAtGeneration,
+  true,
+  "optimized x86_64 direct-start report must record generated APK",
+);
 assert(
-  /direct am start probe bypassed monkey and reached MainActivity display/.test(nativeLaunchAttemptReport.limitation),
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.apk.bytes > 20 * 1024 * 1024,
+  "optimized x86_64 direct-start APK is unexpectedly small",
+);
+assert(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.apk.bytes < 40 * 1024 * 1024,
+  "optimized x86_64 direct-start APK is unexpectedly large",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.buildEvidence.buildSuccessful,
+  true,
+  "optimized x86_64 release build success must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.buildEvidence.applicationId,
+  "com.anonymous.bead_count",
+  "optimized x86_64 release applicationId mismatch",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.buildEvidence.variantName,
+  "release",
+  "optimized x86_64 release variant mismatch",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.firstEmulatorAttempt.exitedBeforeAdbDevice,
+  true,
+  "optimized first emulator attempt must record exit before adb device",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.wipeAttempt.missingLibX11Xcb,
+  true,
+  "optimized wipe retry must record missing libX11-xcb.so.1",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.localLibsAttempt.ldLibraryPathIncludesX11Xcb,
+  true,
+  "optimized local-libs retry must include libx11-xcb1 path",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.localLibsAttempt.libX11XcbOpened,
+  true,
+  "optimized local-libs retry must record libX11-xcb.so.1 loading",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.localLibsAttempt.reachedAdbDevice,
+  true,
+  "optimized local-libs retry must reach adb device once",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.localLibsAttempt.sysBootCompletedReached,
+  false,
+  "optimized local-libs retry must not claim stable sys.boot_completed",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.localLibsAttempt.sysBootCompletedStayedEmpty,
+  true,
+  "optimized local-libs retry must record empty sys.boot_completed polling",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.localLibsAttempt.finalAdbDevicesEmpty,
+  true,
+  "optimized local-libs retry must record final adb device disappearance",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.installEvidence.pushedApk,
+  false,
+  "optimized direct-start install must not claim APK push",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.installEvidence.exitCode,
+  255,
+  "optimized direct-start install exit code changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.installEvidence.result,
+  "device_not_found_before_install",
+  "optimized direct-start install result changed unexpectedly",
+);
+assert.equal(
+  nativeLaunchAttemptReport.optimizedDirectStartAttempt.result,
+  "optimized_x86_release_built_but_emulator_unstable_before_install",
+  "optimized direct-start runtime result changed unexpectedly",
+);
+assert(
+  /direct am start probe bypassed monkey and reached MainActivity display/.test(nativeLaunchAttemptReport.limitation) &&
+    /fresh optimized x86_64 release APK built successfully/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");

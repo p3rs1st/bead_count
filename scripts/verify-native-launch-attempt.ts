@@ -21,6 +21,9 @@ const DIRECT_APK_PATH = "/tmp/bead_count_prebuild_1785160650/android/app/build/o
 const RELEASE_APK_PATH = "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/release/app-release.apk";
 const RECORDED_UNIVERSAL_RELEASE_APK_BYTES = 70643370;
 const X86_RELEASE_APK_PATH = "/tmp/bead_count_apks/app-release-x86_64.apk";
+const OPTIMIZED_X86_RELEASE_APK_PATH = "/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk";
+const OPTIMIZED_X86_RELEASE_METADATA_PATH = "/tmp/bead_count_apks_optimized/output-metadata-optimized-x86_64.json";
+const OPTIMIZED_X86_RELEASE_BUILD_LOG_PATH = "/tmp/bead_count_assemble_release_optimized_1785175504.log";
 const DIRECT_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime");
 const directRuntimeFile = (name: string) => path.join(DIRECT_RUNTIME_DIR, name);
 const DIRECT_RUNTIME_FILES = {
@@ -110,6 +113,27 @@ const DIRECT_START_RUNTIME_FILES = {
   pidofApp: directStartRuntimeFile("android-api35-direct-start-pidof-app.txt"),
   logcat: directStartRuntimeFile("android-api35-direct-start-logcat-tail.txt"),
   appRelatedLogcat: directStartRuntimeFile("android-api35-direct-start-logcat-app-related.txt"),
+};
+const OPTIMIZED_DIRECT_START_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-optimized-direct-start");
+const optimizedDirectStartRuntimeFile = (name: string) => path.join(OPTIMIZED_DIRECT_START_RUNTIME_DIR, name);
+const OPTIMIZED_DIRECT_START_RUNTIME_FILES = {
+  observedAt: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-observed-at.txt"),
+  preflight: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-preflight.txt"),
+  firstAdbWait: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-adb-wait.txt"),
+  firstEmulatorExitStatus: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-emulator-exit-status.txt"),
+  firstEmulatorLogTail: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-emulator-log-tail.txt"),
+  wipeAdbWait: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-adb-wait-wipe.txt"),
+  wipeStatus: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-emulator-wipe-status.txt"),
+  wipeLogTail: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-emulator-wipe-log-tail.txt"),
+  localLibsPath: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-local-libs-path.txt"),
+  localLibsAdbWait: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-adb-wait-local-libs.txt"),
+  localLibsBootWait: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-boot-wait-local-libs.txt"),
+  localLibsFinalLogTail: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-emulator-local-libs-final-log-tail.txt"),
+  localLibsFinalErrTail: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-emulator-local-libs-final-err-tail.txt"),
+  servicePreinstall: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-service-preinstall.txt"),
+  installAttempt: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-install.txt"),
+  postinstall: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-postinstall.txt"),
+  finalStatus: optimizedDirectStartRuntimeFile("android-api35-optimized-direct-start-final-status.txt"),
 };
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
@@ -244,6 +268,25 @@ const directStartPackage = readIfExists(DIRECT_START_RUNTIME_FILES.package);
 const directStartPidofApp = readIfExists(DIRECT_START_RUNTIME_FILES.pidofApp);
 const directStartLogcat = readIfExists(DIRECT_START_RUNTIME_FILES.logcat);
 const directStartAppRelatedLogcat = readIfExists(DIRECT_START_RUNTIME_FILES.appRelatedLogcat);
+const optimizedMetadataText = readIfExists(OPTIMIZED_X86_RELEASE_METADATA_PATH);
+const optimizedMetadata = optimizedMetadataText ? JSON.parse(optimizedMetadataText) : {};
+const optimizedBuildLog = readIfExists(OPTIMIZED_X86_RELEASE_BUILD_LOG_PATH);
+const optimizedPreflight = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.preflight);
+const optimizedFirstAdbWait = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.firstAdbWait);
+const optimizedFirstEmulatorExitStatus = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.firstEmulatorExitStatus);
+const optimizedFirstEmulatorLogTail = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.firstEmulatorLogTail);
+const optimizedWipeAdbWait = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.wipeAdbWait);
+const optimizedWipeStatus = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.wipeStatus);
+const optimizedWipeLogTail = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.wipeLogTail);
+const optimizedLocalLibsPath = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.localLibsPath);
+const optimizedLocalLibsAdbWait = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.localLibsAdbWait);
+const optimizedLocalLibsBootWait = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.localLibsBootWait);
+const optimizedLocalLibsFinalLogTail = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.localLibsFinalLogTail);
+const optimizedLocalLibsFinalErrTail = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.localLibsFinalErrTail);
+const optimizedServicePreinstall = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.servicePreinstall);
+const optimizedInstallAttempt = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.installAttempt);
+const optimizedPostinstall = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.postinstall);
+const optimizedFinalStatus = readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.finalStatus);
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -591,6 +634,75 @@ const directStartAttempt = {
   ],
 };
 
+const optimizedDirectStartAttempt = {
+  observedAt: readIfExists(OPTIMIZED_DIRECT_START_RUNTIME_FILES.observedAt).trim() || "2026-07-28T02:09:17+08:00",
+  avdName: "bead_count_api35_light",
+  serial: "emulator-5584",
+  packageName: "com.anonymous.bead_count",
+  apk: {
+    path: OPTIMIZED_X86_RELEASE_APK_PATH,
+    presentAtGeneration: existsSync(OPTIMIZED_X86_RELEASE_APK_PATH),
+    bytes: fileSizeIfExists(OPTIMIZED_X86_RELEASE_APK_PATH),
+  },
+  buildEvidence: {
+    command:
+      "./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace --console=plain --info --max-workers=4",
+    prebuildDir: "/tmp/bead_count_prebuild_1785175504",
+    buildLogPath: OPTIMIZED_X86_RELEASE_BUILD_LOG_PATH,
+    buildSuccessful: /BUILD SUCCESSFUL in 1m 1s/.test([optimizedPreflight, optimizedBuildLog].join("\n")),
+    actionableTasksLine:
+      [optimizedPreflight, optimizedBuildLog].join("\n").match(/277 actionable tasks: 249 executed, 28 up-to-date/)?.[0] ??
+      "unknown",
+    applicationId: optimizedMetadata.applicationId ?? "unknown",
+    variantName: optimizedMetadata.variantName ?? "unknown",
+    versionCode: optimizedMetadata.elements?.[0]?.versionCode ?? 0,
+    versionName: optimizedMetadata.elements?.[0]?.versionName ?? "unknown",
+    outputFile: optimizedMetadata.elements?.[0]?.outputFile ?? "unknown",
+  },
+  firstEmulatorAttempt: {
+    reachedAdbDevice: /emulator-5584\s+device/.test(optimizedFirstAdbWait),
+    exitedBeforeAdbDevice:
+      !/emulator-5584\s+device/.test(optimizedFirstAdbWait) && /List of devices attached/.test(optimizedFirstEmulatorExitStatus),
+    logStoppedAtGraphicsInit:
+      /Initializing gfxstream backend/.test(optimizedFirstEmulatorLogTail) &&
+      /Added library: .+libvulkan\.so/.test(optimizedFirstEmulatorLogTail),
+  },
+  wipeAttempt: {
+    exitedBeforeAdbDevice:
+      /emulator process exited before adb device/.test(optimizedWipeAdbWait) &&
+      /List of devices attached/.test(optimizedWipeStatus),
+    missingLibX11Xcb: /Could not open libX11-xcb\.so\.1, give up/.test(optimizedWipeLogTail),
+  },
+  localLibsAttempt: {
+    ldLibraryPathIncludesX11Xcb: /libx11-xcb1\/usr\/lib\/x86_64-linux-gnu/.test(optimizedLocalLibsPath),
+    libX11XcbOpened: /SharedLibrary::open for \[libX11-xcb\.so\.1\]/.test(optimizedLocalLibsFinalLogTail),
+    reachedAdbDevice: /emulator-5584\s+device/.test(optimizedLocalLibsAdbWait),
+    sysBootCompletedReached: /^.+sys\.boot_completed=1$/m.test(optimizedLocalLibsBootWait),
+    sysBootCompletedStayedEmpty: /^.+sys\.boot_completed=$/m.test(optimizedLocalLibsBootWait),
+    deviceMissingBeforeInstall: /device 'emulator-5584' not found/.test(optimizedServicePreinstall),
+    finalAdbDevicesEmpty:
+      /adb_devices:\nList of devices attached\s*$/m.test(optimizedFinalStatus) && !/emulator-5584\s+device/.test(optimizedFinalStatus),
+    finalErrTail: tail(optimizedLocalLibsFinalErrTail, 4),
+  },
+  installEvidence: {
+    command: `adb -s emulator-5584 install --no-streaming -r -t ${OPTIMIZED_X86_RELEASE_APK_PATH}`,
+    exitCode: Number(optimizedInstallAttempt.match(/exit_code=(\d+)/)?.[1] ?? -1),
+    result: /device 'emulator-5584' not found/.test(optimizedInstallAttempt) ? "device_not_found_before_install" : "unknown",
+    pushedApk: /1 file pushed/.test(optimizedInstallAttempt),
+    postinstallPackageMissing: /adb: device 'emulator-5584' not found/.test(optimizedPostinstall),
+  },
+  artifacts: artifactEntries(OPTIMIZED_DIRECT_START_RUNTIME_FILES),
+  checks: [
+    "After lazy-loading startup modules, a fresh optimized x86_64 release APK built successfully from the current source",
+    "The first optimized emulator retry exited before adb reported a usable device",
+    "A wipe-data retry failed at emulator startup with missing libX11-xcb.so.1",
+    "Adding SDK local-libs to LD_LIBRARY_PATH allowed libX11-xcb.so.1 to load and reached emulator-5584 device once",
+    "The local-libs retry never reached stable sys.boot_completed=1 and the emulator disappeared from adb before install",
+    "adb install therefore failed with device_not_found_before_install, so no optimized APK native interaction evidence was produced",
+  ],
+  result: "optimized_x86_release_built_but_emulator_unstable_before_install",
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -634,6 +746,7 @@ const report = {
   api30DirectReleaseAttempt,
   x86OnlyReleaseAttempt,
   directStartAttempt,
+  optimizedDirectStartAttempt,
   observedLog: {
     path: OBSERVED_LOG_PATH,
     presentAtGeneration: Boolean(observedLog),
@@ -651,9 +764,10 @@ const report = {
     "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch",
     "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation",
     "A direct am start attempt reached MainActivity display and ReactNativeJS main, but activity/gfxinfo services timed out before usable native validation",
+    "After startup lazy-loading, a fresh optimized x86_64 release APK built successfully, but the no-KVM emulator disappeared before install and direct start could not be retried",
   ],
   limitation:
-    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out, the app process was not alive at the final pidof probe, and native picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
+    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully and SDK local-libs got the emulator as far as adb device, but sys.boot_completed never stabilized and the device disappeared before install. Native picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
 };
 
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
@@ -935,9 +1049,96 @@ for (const artifact of Object.values(report.directStartAttempt.artifacts)) {
   assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
   assert(artifact.bytes > 0, `${artifact.path} is empty`);
 }
+assert.equal(report.optimizedDirectStartAttempt.apk.presentAtGeneration, true, "optimized x86_64 release APK is missing");
+assert(report.optimizedDirectStartAttempt.apk.bytes > 20 * 1024 * 1024, "optimized x86_64 release APK is unexpectedly small");
+assert(report.optimizedDirectStartAttempt.apk.bytes < 40 * 1024 * 1024, "optimized x86_64 release APK is unexpectedly large");
+assert.equal(
+  report.optimizedDirectStartAttempt.buildEvidence.buildSuccessful,
+  true,
+  "optimized x86_64 release build success is missing",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.buildEvidence.applicationId,
+  "com.anonymous.bead_count",
+  "optimized x86_64 release applicationId changed unexpectedly",
+);
+assert.equal(report.optimizedDirectStartAttempt.buildEvidence.variantName, "release", "optimized release variant is missing");
+assert.equal(report.optimizedDirectStartAttempt.buildEvidence.versionCode, 1, "optimized release versionCode mismatch");
+assert.equal(report.optimizedDirectStartAttempt.buildEvidence.outputFile, "app-release.apk", "optimized release output file mismatch");
+assert.equal(
+  report.optimizedDirectStartAttempt.firstEmulatorAttempt.exitedBeforeAdbDevice,
+  true,
+  "optimized first emulator attempt should record exit before adb device",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.wipeAttempt.exitedBeforeAdbDevice,
+  true,
+  "optimized wipe retry should record exit before adb device",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.wipeAttempt.missingLibX11Xcb,
+  true,
+  "optimized wipe retry should record missing libX11-xcb.so.1",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.localLibsAttempt.ldLibraryPathIncludesX11Xcb,
+  true,
+  "optimized local-libs path must include libx11-xcb1",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.localLibsAttempt.libX11XcbOpened,
+  true,
+  "optimized local-libs retry should record libX11-xcb.so.1 loading",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.localLibsAttempt.reachedAdbDevice,
+  true,
+  "optimized local-libs retry should reach adb device once",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.localLibsAttempt.sysBootCompletedReached,
+  false,
+  "optimized local-libs retry should not claim sys.boot_completed=1",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.localLibsAttempt.sysBootCompletedStayedEmpty,
+  true,
+  "optimized local-libs retry should record empty sys.boot_completed polling",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.localLibsAttempt.finalAdbDevicesEmpty,
+  true,
+  "optimized local-libs retry should record final adb device disappearance",
+);
+assert.equal(report.optimizedDirectStartAttempt.installEvidence.exitCode, 255, "optimized install exit code changed unexpectedly");
+assert.equal(
+  report.optimizedDirectStartAttempt.installEvidence.result,
+  "device_not_found_before_install",
+  "unexpected optimized install result",
+);
+assert.equal(
+  report.optimizedDirectStartAttempt.result,
+  "optimized_x86_release_built_but_emulator_unstable_before_install",
+  "unexpected optimized direct-start result",
+);
+for (const artifact of Object.values(report.optimizedDirectStartAttempt.artifacts)) {
+  assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
+}
+for (const artifact of [
+  report.optimizedDirectStartAttempt.artifacts.preflight,
+  report.optimizedDirectStartAttempt.artifacts.wipeLogTail,
+  report.optimizedDirectStartAttempt.artifacts.localLibsPath,
+  report.optimizedDirectStartAttempt.artifacts.localLibsAdbWait,
+  report.optimizedDirectStartAttempt.artifacts.localLibsBootWait,
+  report.optimizedDirectStartAttempt.artifacts.servicePreinstall,
+  report.optimizedDirectStartAttempt.artifacts.installAttempt,
+  report.optimizedDirectStartAttempt.artifacts.finalStatus,
+]) {
+  assert(artifact.bytes > 0, `${artifact.path} is empty`);
+}
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
-  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, and direct am start runtime-service blocker.",
+  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, direct am start runtime-service blocker, and optimized x86_64 emulator-instability blocker.",
 );

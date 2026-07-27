@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T17:59:15.929Z",
+  "generatedAt": "2026-07-27T18:25:00.614Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -763,6 +763,154 @@
       "Direct am start is closer than monkey launch but still does not provide usable picker/share/gesture/native visual validation"
     ]
   },
+  "optimizedDirectStartAttempt": {
+    "observedAt": "2026-07-28T02:09:17+08:00",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5584",
+    "packageName": "com.anonymous.bead_count",
+    "apk": {
+      "path": "/tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk",
+      "presentAtGeneration": true,
+      "bytes": 28519447
+    },
+    "buildEvidence": {
+      "command": "./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace --console=plain --info --max-workers=4",
+      "prebuildDir": "/tmp/bead_count_prebuild_1785175504",
+      "buildLogPath": "/tmp/bead_count_assemble_release_optimized_1785175504.log",
+      "buildSuccessful": true,
+      "actionableTasksLine": "277 actionable tasks: 249 executed, 28 up-to-date",
+      "applicationId": "com.anonymous.bead_count",
+      "variantName": "release",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "outputFile": "app-release.apk"
+    },
+    "firstEmulatorAttempt": {
+      "reachedAdbDevice": false,
+      "exitedBeforeAdbDevice": true,
+      "logStoppedAtGraphicsInit": true
+    },
+    "wipeAttempt": {
+      "exitedBeforeAdbDevice": true,
+      "missingLibX11Xcb": true
+    },
+    "localLibsAttempt": {
+      "ldLibraryPathIncludesX11Xcb": true,
+      "libX11XcbOpened": true,
+      "reachedAdbDevice": true,
+      "sysBootCompletedReached": false,
+      "sysBootCompletedStayedEmpty": true,
+      "deviceMissingBeforeInstall": true,
+      "finalAdbDevicesEmpty": true,
+      "finalErrTail": [
+        "WARNING: cannnot unmap ptr 0x7f6e025f9000 as it is in the protected range from 0x7f6e025f9000 to 0x7f6ea27f9000",
+        "WARNING: cannnot unmap ptr 0x7f6ea2601000 as it is in the protected range from 0x7f6e025f9000 to 0x7f6ea27f9000"
+      ]
+    },
+    "installEvidence": {
+      "command": "adb -s emulator-5584 install --no-streaming -r -t /tmp/bead_count_apks_optimized/app-release-optimized-x86_64.apk",
+      "exitCode": 255,
+      "result": "device_not_found_before_install",
+      "pushedApk": false,
+      "postinstallPackageMissing": true
+    },
+    "artifacts": {
+      "observedAt": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 26
+      },
+      "preflight": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-preflight.txt",
+        "presentAtGeneration": true,
+        "bytes": 566
+      },
+      "firstAdbWait": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-adb-wait.txt",
+        "presentAtGeneration": true,
+        "bytes": 1566
+      },
+      "firstEmulatorExitStatus": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-exit-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 89
+      },
+      "firstEmulatorLogTail": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-log-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 2028
+      },
+      "wipeAdbWait": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-adb-wait-wipe.txt",
+        "presentAtGeneration": true,
+        "bytes": 122
+      },
+      "wipeStatus": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 89
+      },
+      "wipeLogTail": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe-log-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 2640
+      },
+      "localLibsPath": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-local-libs-path.txt",
+        "presentAtGeneration": true,
+        "bytes": 1066
+      },
+      "localLibsAdbWait": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-adb-wait-local-libs.txt",
+        "presentAtGeneration": true,
+        "bytes": 2138
+      },
+      "localLibsBootWait": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-boot-wait-local-libs.txt",
+        "presentAtGeneration": true,
+        "bytes": 3680
+      },
+      "localLibsFinalLogTail": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-local-libs-final-log-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 8389
+      },
+      "localLibsFinalErrTail": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-local-libs-final-err-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 224
+      },
+      "servicePreinstall": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-service-preinstall.txt",
+        "presentAtGeneration": true,
+        "bytes": 308
+      },
+      "installAttempt": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 110
+      },
+      "postinstall": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-postinstall.txt",
+        "presentAtGeneration": true,
+        "bytes": 114
+      },
+      "finalStatus": {
+        "path": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-final-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 99
+      }
+    },
+    "checks": [
+      "After lazy-loading startup modules, a fresh optimized x86_64 release APK built successfully from the current source",
+      "The first optimized emulator retry exited before adb reported a usable device",
+      "A wipe-data retry failed at emulator startup with missing libX11-xcb.so.1",
+      "Adding SDK local-libs to LD_LIBRARY_PATH allowed libX11-xcb.so.1 to load and reached emulator-5584 device once",
+      "The local-libs retry never reached stable sys.boot_completed=1 and the emulator disappeared from adb before install",
+      "adb install therefore failed with device_not_found_before_install, so no optimized APK native interaction evidence was produced"
+    ],
+    "result": "optimized_x86_release_built_but_emulator_unstable_before_install"
+  },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
     "presentAtGeneration": true,
@@ -840,7 +988,8 @@
     "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation",
     "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch",
     "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation",
-    "A direct am start attempt reached MainActivity display and ReactNativeJS main, but activity/gfxinfo services timed out before usable native validation"
+    "A direct am start attempt reached MainActivity display and ReactNativeJS main, but activity/gfxinfo services timed out before usable native validation",
+    "After startup lazy-loading, a fresh optimized x86_64 release APK built successfully, but the no-KVM emulator disappeared before install and direct start could not be retried"
   ],
-  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out, the app process was not alive at the final pidof probe, and native picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out and the app process was not alive at the final pidof probe. After startup lazy-loading, a fresh optimized x86_64 release APK built successfully and SDK local-libs got the emulator as far as adb device, but sys.boot_completed never stabilized and the device disappeared before install. Native picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
 }
