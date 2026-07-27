@@ -1,0 +1,562 @@
+07-28 01:41:20.197   589  1658 W ActivityManager: Dumping Java threads failed, initiating native stack dump.
+07-28 01:41:20.285   589   774 W ActivityManager: Slow operation: 308ms so far, now at startProcess: done creating new process record
+07-28 01:41:20.285   589   774 W ActivityManager: Slow operation: 308ms so far, now at startProcess: stepping in to startProcess
+07-28 01:41:20.385   589   774 W ActivityManager: Slow operation: 408ms so far, now at startProcess: done starting proc!
+07-28 01:41:20.433   589   645 W ActivityManager: Slow operation: 147ms so far, now at startProcess: asking zygote to start proc
+07-28 01:41:21.346  1667  1709 D nativeloader: Load /data/app/~~ITztk4fJcTMiFWJNjO6UrQ==/com.anonymous.bead_count-7hjkQ5qThsPqszG_3sfdtg==/base.apk!/lib/x86_64/libexpo-modules-core.so using ns clns-7 from class loader (caller=/data/app/~~ITztk4fJcTMiFWJNjO6UrQ==/com.anonymous.bead_count-7hjkQ5qThsPqszG_3sfdtg==/base.apk!classes2.dex): ok
+07-28 01:41:21.410   589   644 W system_server: Long monitor contention with owner android.imms (774) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=4 in void com.android.server.am.ServiceRecord.signalForegroundServiceNotification(java.lang.String, int, int, boolean) for 540ms
+07-28 01:41:21.424   589   778 W system_server: Long monitor contention with owner android.imms (774) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=5 in boolean com.android.server.am.ActivityManagerService.unbindService(android.app.IServiceConnection) for 1.288s
+07-28 01:41:21.668   589   629 I ActivityTaskManager: Displayed com.anonymous.bead_count/.MainActivity for user 0: +40s436ms
+07-28 01:41:22.521   589  1660 E ActivityManager: ANR in com.google.android.apps.nexuslauncher
+07-28 01:41:22.521   589  1660 E ActivityManager: PID: 1444
+07-28 01:41:22.521   589  1660 E ActivityManager: Reason: executing service com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService, waited 45350ms
+07-28 01:41:22.521   589  1660 E ActivityManager: ErrorId: 5400e822-5d2c-49dd-8a3b-a1e275122f7b
+07-28 01:41:22.521   589  1660 E ActivityManager: Frozen: false
+07-28 01:41:22.521   589  1660 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+07-28 01:41:22.521   589  1660 E ActivityManager: ----- Output from /proc/pressure/memory -----
+07-28 01:41:22.521   589  1660 E ActivityManager: some avg10=0.00 avg60=0.16 avg300=0.14 total=951371
+07-28 01:41:22.521   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=23448
+07-28 01:41:22.521   589  1660 E ActivityManager: ----- End output from /proc/pressure/memory -----
+07-28 01:41:22.521   589  1660 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+07-28 01:41:22.521   589  1660 E ActivityManager: some avg10=100.00 avg60=99.81 avg300=75.37 total=414177059
+07-28 01:41:22.521   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+07-28 01:41:22.521   589  1660 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+07-28 01:41:22.521   589  1660 E ActivityManager: ----- Output from /proc/pressure/io -----
+07-28 01:41:22.521   589  1660 E ActivityManager: some avg10=0.19 avg60=0.79 avg300=2.84 total=26829984
+07-28 01:41:22.521   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=69491
+07-28 01:41:22.521   589  1660 E ActivityManager: ----- End output from /proc/pressure/io -----
+07-28 01:41:22.521   589  1660 E ActivityManager: 
+07-28 01:41:22.521   589  1660 E ActivityManager: CPU usage from 388ms to 11575ms later (2026-07-28 01:41:02.703 to 2026-07-28 01:41:13.891):
+07-28 01:41:22.521   589  1660 E ActivityManager:   28% 1667/com.anonymous.bead_count: 21% user + 6.7% kernel / faults: 7335 minor 107 major
+07-28 01:41:22.521   589  1660 E ActivityManager:   18% 589/system_server: 11% user + 7.8% kernel / faults: 1070 minor
+07-28 01:41:22.521   589  1660 E ActivityManager:   6.3% 1473/com.google.android.googlequicksearchbox:interactor: 3.9% user + 2.4% kernel / faults: 1262 minor 26 major
+07-28 01:41:22.521   589  1660 E ActivityManager:   5.1% 401/surfaceflinger: 1.8% user + 3.3% kernel
+07-28 01:41:22.521   589  1660 E ActivityManager:   3.4% 351/android.hardware.sensors-service.multihal: 1% user + 2.3% kernel
+07-28 01:41:22.521   589  1660 E ActivityManager:   3.3% 362/android.hardware.graphics.composer3-service.ranchu: 1.3% user + 2% kernel
+07-28 01:41:22.521   589  1660 E ActivityManager:   3.2% 1432/com.google.android.as: 2.4% user + 0.7% kernel / faults: 1137 minor 3 major
+07-28 01:41:22.521   589  1660 E ActivityManager:   3.2% 191/kworker/u3:2-fscrypt_read_queue: 0% user + 3.2% kernel
+07-28 01:41:22.521   589  1660 E ActivityManager:   2.4% 925/com.android.systemui: 1.8% user + 0.6% kernel / faults: 309 minor
+07-28 01:41:22.521   589  1660 E ActivityManager:   2% 1417/com.android.phone: 1.7% user + 0.3% kernel / faults: 152 minor
+07-28 01:41:22.521   589  1660 E ActivityManager: 100% TOTAL: 52% user + 42% kernel + 3.8% irq + 0.6% softirq
+07-28 01:41:22.521   589  1660 E ActivityManager: CPU usage from 432531ms to 432531ms ago (1970-01-01 08:00:00.000 to 1970-01-01 08:00:00.000) with 0% awake:
+07-28 01:41:22.521   589  1660 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+07-28 01:41:22.572   589  1466 W ActivityManager: Slow operation: 177ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:41:22.585   589   645 W ActivityManager: Slow operation: 459ms so far, now at startProcess: returned from zygote!
+07-28 01:41:22.969   589  1466 W ActivityManager: Slow operation: 761ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:41:22.969   589  1466 W ActivityManager: Slow operation: 956ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:41:23.151   589  1484 D CoreBackPreview: Window{d1fc250 u0 Splash Screen com.anonymous.bead_count EXITING}: Setting back callback null
+07-28 01:41:23.231   589  1466 W ActivityManager: Slow operation: 1218ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:41:23.325   589  1484 W InputManager-JNI: Input channel object 'd1fc250 Splash Screen com.anonymous.bead_count (client)' was disposed without first being removed with the input manager!
+07-28 01:41:23.450   589   645 W system_server: Long monitor contention with owner binder:589_12 (1466) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=3 in void com.android.server.am.ProcessList.lambda$handleProcessStart$1(com.android.server.am.ProcessRecord, java.lang.String, int[], int, int, int, java.lang.String, java.lang.String, java.lang.String, long) for 864ms
+07-28 01:41:23.498   589  1686 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_3558780234003121859.txt
+07-28 01:41:23.653   589  1686 I ActivityManager: Collecting stacks for pid 1581 into temporary file temp_anr_3558780234003121859.txt
+07-28 01:41:23.793   589   645 W ActivityManager: Slow operation: 3289ms so far, now at startProcess: done updating battery stats
+07-28 01:41:23.793   589   645 W ActivityManager: Slow operation: 3508ms so far, now at startProcess: building log message
+07-28 01:41:23.794   589   645 I ActivityManager: Start proc 1744:com.google.android.inputmethod.latin/u0a151 for service {com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME}
+07-28 01:41:23.794   589   645 W ActivityManager: Slow operation: 3508ms so far, now at startProcess: starting to update pids map
+07-28 01:41:23.869   589   645 W ActivityManager: Slow operation: 3583ms so far, now at startProcess: done updating pids map
+07-28 01:41:24.001   589  1658 W ActivityManager: Native stack dump failed!
+07-28 01:41:24.003   589  1658 E ActivityManager: Aborted stack trace dump (current primary pid=1432); deadline exceeded.
+07-28 01:41:24.777   589  1660 I ActivityManager: Killing 1444:com.google.android.apps.nexuslauncher/u0a178 (adj 0): bg anr
+07-28 01:41:25.548   589  1017 W system_server: Long monitor contention with owner binder:589_17 (1483) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=4 in java.util.List com.android.server.am.ActivityManagerService.getServices(int, int) for 1.007s
+07-28 01:41:25.677   589   629 W system_server: Long monitor contention with owner binder:589_17 (1483) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=3 in int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int) for 1.364s
+07-28 01:41:25.681   589  1660 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 23386ms, latency 391ms (expired, only dump ANR app)
+07-28 01:41:25.686   589   644 I ActivityManager: Extending process start timeout by 14756ms for ProcessRecord{3e19de0 1638:com.google.android.devicelockcontroller/u0a203}
+07-28 01:41:26.474   589  1483 W ActivityManager: Slow operation: 145ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:41:26.570   589  1483 W ActivityManager: Slow operation: 241ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:41:26.570   589  1483 W ActivityManager: Slow operation: 242ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:41:26.649   589  1483 W ActivityManager: Slow operation: 320ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:41:26.721   589   629 W system_server: Long monitor contention with owner StorageManagerService (778) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=3 in int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int) for 788ms
+07-28 01:41:27.064   589   629 I ActivityManager: Broadcast completed: result=0
+07-28 01:41:27.068   589   615 W ActivityManager: pid 589 system sent binder code 1 with flags 1 to frozen apps and got error -32
+07-28 01:41:27.068   589   615 D ActivityManager: Too many transaction errors, throttling freezer binder callback.
+07-28 01:41:27.625   589   630 W Looper  : Slow dispatch took 972ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@dcb59e3 m=0
+07-28 01:41:27.654   589   630 W Looper  : Slow delivery took 943ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@dcb59e3 m=0
+07-28 01:41:28.162   589   629 I ActivityManager: Broadcast completed: result=0
+07-28 01:41:28.182   589  1660 I ActivityManager: dumpStackTraces pids=null
+07-28 01:41:28.302   589   616 W ActivityManager: pid 589 system sent binder code 1 with flags 1 to frozen apps and got error -32
+07-28 01:41:28.302   589   616 D ActivityManager: Too many transaction errors, throttling freezer binder callback.
+07-28 01:41:29.670  1667  1709 I ReactNativeJS: Running "main"
+07-28 01:41:29.754   589  1660 I ActivityManager: Dumping to /data/anr/anr_2026-07-28-01-41-28-253
+07-28 01:41:31.381   589   629 W system_server: Long monitor contention with owner binder:589_2 (616) at void com.android.server.am.ContentProviderHelper.publishContentProviders(android.app.IApplicationThread, java.util.List)(ContentProviderHelper.java:817) waiters=0 in int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int) for 374ms
+07-28 01:41:32.068   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 589
+07-28 01:41:32.157   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 401
+07-28 01:41:32.158   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 351
+07-28 01:41:32.217   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 362
+07-28 01:41:32.217   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 191
+07-28 01:41:32.217   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 132
+07-28 01:41:32.217   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 16
+07-28 01:41:32.217   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 925
+07-28 01:41:32.217   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1417
+07-28 01:41:32.218   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1638
+07-28 01:41:32.218   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1581
+07-28 01:41:32.218   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 144
+07-28 01:41:32.218   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 435
+07-28 01:41:32.218   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1596
+07-28 01:41:32.218   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 154
+07-28 01:41:32.219   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1432
+07-28 01:41:32.219   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 11
+07-28 01:41:32.219   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 170
+07-28 01:41:32.219   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 334
+07-28 01:41:32.219   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 336
+07-28 01:41:32.219   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1396
+07-28 01:41:32.220   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 606
+07-28 01:41:32.220   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1462
+07-28 01:41:32.220   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1
+07-28 01:41:32.220   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 15
+07-28 01:41:32.407   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 134
+07-28 01:41:32.407   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 180
+07-28 01:41:32.408   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1295
+07-28 01:41:32.408   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 72
+07-28 01:41:32.408   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 135
+07-28 01:41:32.408   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 187
+07-28 01:41:32.482   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 335
+07-28 01:41:32.483   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1473
+07-28 01:41:32.483   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 133
+07-28 01:41:32.483   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 153
+07-28 01:41:32.484   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 279
+07-28 01:41:32.484   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 355
+07-28 01:41:32.484   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 356
+07-28 01:41:32.484   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 392
+07-28 01:41:32.542   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 408
+07-28 01:41:32.545   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 447
+07-28 01:41:32.546   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1444
+07-28 01:41:32.546   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1653
+07-28 01:41:32.546   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1667
+07-28 01:41:32.546   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1719
+07-28 01:41:32.547   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1744
+07-28 01:41:32.547   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1759
+07-28 01:41:32.547   589   635 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1773
+07-28 01:41:32.552   589  1660 I ActivityManager: dumpStackTraces nativepids=null
+07-28 01:41:32.553   589  1660 I ActivityManager: dumpStackTraces extraPids=null
+07-28 01:41:32.882   589   635 I ActivityManager: Dumping to /data/anr/anr_2026-07-28-01-41-32-547
+07-28 01:41:32.941   589   635 I ActivityManager: Collecting stacks for pid 589
+07-28 01:41:32.963   589  1660 I ActivityManager: Done dumping
+07-28 01:41:33.676   589   616 W system_server: Long monitor contention with owner android.fg (629) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=2 in void com.android.server.am.ActivityManagerService.finishAttachApplicationInner(long, int, int) for 2.223s
+07-28 01:41:33.944   589   670 I PackageManager: Update package com.anonymous.bead_count code path from /data/app/~~ITztk4fJcTMiFWJNjO6UrQ==/com.anonymous.bead_count-7hjkQ5qThsPqszG_3sfdtg== to /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==; Retain data and using new
+07-28 01:41:34.492   589   616 W ActivityManager: Slow operation: 3039ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+07-28 01:41:34.493   589   616 W ActivityManager: Slow operation: 3040ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+07-28 01:41:34.675   589   670 I AppsFilter: interaction: PackageSetting{f71481e com.android.microdroid.empty_payload/10198} -> PackageSetting{8262540 com.anonymous.bead_count/10209} BLOCKED
+07-28 01:41:34.742   589   670 I AppsFilter: interaction: PackageSetting{f71481e com.android.microdroid.empty_payload/10198} -> PackageSetting{d65b129 com.anonymous.bead_count/10209} BLOCKED
+07-28 01:41:38.711  1667  1709 W ReactNativeJS: SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/AppAndFlow/react-native-safe-area-context
+07-28 01:41:42.713   589   646 I ActivityManager: Process PhantomProcessRecord {a6c50cd 1759:925:trigger_perfetto/u0a181} died
+07-28 01:41:42.751   589   646 I ActivityManager: Process PhantomProcessRecord {c4b0d82 1773:1432:crash_dump64/u0a138} died
+07-28 01:41:43.893   589   635 I ActivityManager: Collecting stacks for pid 1396
+07-28 01:41:45.261   589  1660 E ActivityManager: ANR in com.android.phone
+07-28 01:41:45.261   589  1660 E ActivityManager: PID: 1417
+07-28 01:41:45.261   589  1660 E ActivityManager: Reason: Process ProcessRecord{dcb754 1417:com.android.phone/1001} failed to complete startup
+07-28 01:41:45.261   589  1660 E ActivityManager: ErrorId: f66137ee-1dab-40ac-8c05-dc6915393101
+07-28 01:41:45.261   589  1660 E ActivityManager: Frozen: false
+07-28 01:41:45.261   589  1660 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+07-28 01:41:45.261   589  1660 E ActivityManager: ----- Output from /proc/pressure/memory -----
+07-28 01:41:45.261   589  1660 E ActivityManager: some avg10=0.00 avg60=0.11 avg300=0.13 total=952133
+07-28 01:41:45.261   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=24209
+07-28 01:41:45.261   589  1660 E ActivityManager: ----- End output from /proc/pressure/memory -----
+07-28 01:41:45.261   589  1660 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+07-28 01:41:45.261   589  1660 E ActivityManager: some avg10=99.97 avg60=99.84 avg300=77.16 total=435987088
+07-28 01:41:45.261   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+07-28 01:41:45.261   589  1660 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+07-28 01:41:45.261   589  1660 E ActivityManager: ----- Output from /proc/pressure/io -----
+07-28 01:41:45.261   589  1660 E ActivityManager: some avg10=1.16 avg60=0.99 avg300=2.74 total=27242065
+07-28 01:41:45.261   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=69491
+07-28 01:41:45.261   589  1660 E ActivityManager: ----- End output from /proc/pressure/io -----
+07-28 01:41:45.261   589  1660 E ActivityManager: 
+07-28 01:41:45.261   589  1660 E ActivityManager: CPU usage from 98ms to 10134ms later (2026-07-28 01:41:25.810 to 2026-07-28 01:41:35.847):
+07-28 01:41:45.261   589  1660 E ActivityManager:   26% 1667/com.anonymous.bead_count: 20% user + 5.2% kernel / faults: 3182 minor 16 major
+07-28 01:41:45.261   589  1660 E ActivityManager:   23% 589/system_server: 13% user + 9.6% kernel / faults: 4062 minor 1 major
+07-28 01:41:45.261   589  1660 E ActivityManager:   8.1% 401/surfaceflinger: 2.5% user + 5.5% kernel
+07-28 01:41:45.261   589  1660 E ActivityManager:   3.9% 1417/com.android.phone: 3.4% user + 0.4% kernel / faults: 596 minor
+07-28 01:41:45.261   589  1660 E ActivityManager:   3.4% 351/android.hardware.sensors-service.multihal: 1.1% user + 2.3% kernel
+07-28 01:41:45.261   589  1660 E ActivityManager:   3.3% 1432/com.google.android.as: 2.3% user + 0.9% kernel / faults: 1906 minor 7 major
+07-28 01:41:45.261   589  1660 E ActivityManager:   2.6% 362/android.hardware.graphics.composer3-service.ranchu: 0.9% user + 1.7% kernel
+07-28 01:41:45.261   589  1660 E ActivityManager:   2.2% 925/com.android.systemui: 1.9% user + 0.2% kernel / faults: 367 minor
+07-28 01:41:45.261   589  1660 E ActivityManager:   1.7% 1744/com.google.android.inputmethod.latin: 1% user + 0.7% kernel / faults: 811 minor 7 major
+07-28 01:41:45.261   589  1660 E ActivityManager:   1.4% 1295/com.google.android.apps.wellbeing: 1.1% user + 0.2% kernel / faults: 227 minor
+07-28 01:41:45.261   589  1660 E ActivityManager: 100% TOTAL: 62% user + 33% kernel + 3.4% irq + 0.5% softirq
+07-28 01:41:45.261   589  1660 E ActivityManager: CPU usage from 455928ms to 455928ms ago (1970-01-01 08:00:00.000 to 1970-01-01 08:00:00.000) with 0% awake:
+07-28 01:41:45.261   589  1660 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+07-28 01:41:46.180   589   635 I ActivityManager: Collecting stacks for pid 1417
+07-28 01:41:46.694   589   646 I ActivityManager: Process PhantomProcessRecord {261f165 1792:1432:crash_dump64/u0a138} died
+07-28 01:41:46.838   589   635 I ActivityManager: dumpStackTraces nativepids=[386, 134, 392, 461, 334, 335, 144, 401, 344, 345, 153, 346, 154, 349, 350, 351, 864, 993, 866, 358, 362, 364, 428, 365, 368, 369, 438, 375, 376, 442, 443, 445, 382]
+07-28 01:41:46.839   589   635 I ActivityManager: Collecting stacks for native pid 386
+07-28 01:41:46.944   589   646 I ActivityManager: Process PhantomProcessRecord {1db0048 1812:1432:com.google.android.as/u0a138} died
+07-28 01:41:47.735   589   635 I ActivityManager: Collecting stacks for native pid 134
+07-28 01:41:47.966   589   643 W ActivityManager: Slow operation: 435ms so far, now at startProcess: done creating new process record
+07-28 01:41:47.966   589   643 W ActivityManager: Slow operation: 435ms so far, now at startProcess: stepping in to startProcess
+07-28 01:41:48.133   589   643 W ActivityManager: Slow operation: 603ms so far, now at startProcess: done starting proc!
+07-28 01:41:48.150   589   645 W ActivityManager: Slow operation: 184ms so far, now at startProcess: asking zygote to start proc
+07-28 01:41:48.313   589   645 W ActivityManager: Slow operation: 347ms so far, now at startProcess: returned from zygote!
+07-28 01:41:49.311   589  1460 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService in 1000ms for connection
+07-28 01:41:49.314   589  1460 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener in 10844ms for connection
+07-28 01:41:49.345   589   635 I ActivityManager: Collecting stacks for native pid 392
+07-28 01:41:49.809   589   645 W ActivityManager: Slow operation: 1770ms so far, now at startProcess: done updating battery stats
+07-28 01:41:49.810   589   645 W ActivityManager: Slow operation: 1844ms so far, now at startProcess: building log message
+07-28 01:41:49.810   589   645 I ActivityManager: Start proc 1832:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+07-28 01:41:49.810   589   645 W ActivityManager: Slow operation: 1845ms so far, now at startProcess: starting to update pids map
+07-28 01:41:49.840   589   645 W ActivityManager: Slow operation: 1874ms so far, now at startProcess: done updating pids map
+07-28 01:41:50.101   589   670 I ArtService: Adjusting the compiler filter for 'com.anonymous.bead_count' from 'speed-profile' to 'verify' because there is no valid profile
+07-28 01:41:51.868  1800  1800 I artd    : Dex parent of /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.apk is not writable: Permission denied
+07-28 01:41:51.881  1800  1800 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.dex)
+07-28 01:41:51.882  1800  1800 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.dex with executable: 0
+07-28 01:41:51.886  1800  1800 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex does not exist.
+07-28 01:41:51.891  1800  1800 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex)
+07-28 01:41:51.891  1800  1800 I artd    : Loading /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex with executable: 0
+07-28 01:41:51.891  1800  1800 I artd    : OatFileAssistant test for existing oat file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex: File /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex does not exist.
+07-28 01:41:51.892  1800  1800 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex)
+07-28 01:41:51.892  1800  1800 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex does not exist.
+07-28 01:41:51.902  1800  1800 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex does not exist.
+07-28 01:41:51.902  1800  1800 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex)
+07-28 01:41:51.902  1800  1800 I artd    : unable to open vdex file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex: File /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex does not exist.
+07-28 01:41:51.902  1800  1800 I artd    : OatFileAssistant test for existing oat file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex: File /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex does not exist.
+07-28 01:41:51.903  1800  1800 I artd    : GetBestInfo checking dm (/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm)
+07-28 01:41:51.903  1800  1800 W ziparchive: Unable to open '/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm': No such file or directory
+07-28 01:41:51.903  1800  1800 I artd    : OatFileAssistant test for existing oat file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm: I/O error
+07-28 01:41:51.903  1800  1800 I artd    : GetBestInfo checking dm (/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm)
+07-28 01:41:51.904  1800  1800 W ziparchive: Unable to open '/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm': No such file or directory
+07-28 01:41:51.904  1800  1800 I artd    : OatFileAssistant test for existing oat file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm: I/O error
+07-28 01:41:52.066   589   635 I ActivityManager: Collecting stacks for native pid 461
+07-28 01:41:52.107   589  1660 I ActivityManager: Killing 1417:com.android.phone/1001 (adj -800): bg anr
+07-28 01:41:52.166   589  1660 D ActivityManager: Completed ANR of com.android.phone in 26485ms, latency 19291ms (expired, only dump ANR app)
+07-28 01:41:52.351  1800  1800 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.apk --oat-fd=8 --oat-location=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.anonymous.bead_count,app-version-name:1.0.0,app-version-code:1,art-version:350820300
+07-28 01:41:52.351  1800  1800 I artd    : Opened FDs: 7:/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.apk 8:/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex.BiMp10.tmp 9:/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex.h2qWV9.tmp 10:/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex.swap.eZ1KCG.tmp 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 
+07-28 01:41:52.358   589   644 I ActivityManager: Force stopping com.anonymous.bead_count appid=10209 user=-1: installPackageLI
+07-28 01:41:52.662   589   644 I ActivityManager: Killing 1667:com.anonymous.bead_count/u0a209 (adj 0): stop com.anonymous.bead_count due to installPackageLI
+07-28 01:41:53.093   589   725 I ImeTracker: com.anonymous.bead_count:bab7cdf: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false
+07-28 01:41:53.094   589   725 I ImeTracker: com.anonymous.bead_count:bab7cdf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+07-28 01:41:53.101   589  1395 I WindowManager: WIN DEATH: Window{dfc40ec u0 com.anonymous.bead_count/com.anonymous.bead_count.MainActivity}
+07-28 01:41:53.102   589  1395 W InputManager-JNI: Input channel object 'dfc40ec com.anonymous.bead_count/com.anonymous.bead_count.MainActivity (client)' was disposed without first being removed with the input manager!
+07-28 01:41:53.117   589   644 W ActivityTaskManager: Force removing ActivityRecord{46ad554 u0 com.anonymous.bead_count/.MainActivity t6 f}}: app died, no saved state
+07-28 01:41:53.171   925   961 V WindowManagerShell: Transition requested (#4): android.os.BinderProxy@b1f6708 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=6 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.anonymous.bead_count/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} numActivities=0 lastActiveTime=443073 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@5f37ea1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 4 }
+07-28 01:41:53.344   589   644 W ActivityTaskManager: callingPackage for (uid=-1, pid=0) has no WPC
+07-28 01:41:54.123   589   644 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+07-28 01:41:54.151   589   725 W system_server: Long monitor contention with owner ActivityManager (644) at int com.android.server.wm.ActivityStarter.execute()(ActivityStarter.java:737) waiters=1 in android.os.IBinder com.android.server.wm.WindowOrganizerController.startTransition(int, android.os.IBinder, android.window.WindowContainerTransaction) for 966ms
+07-28 01:41:54.313   589  1790 W system_server: Long monitor contention with owner ActivityManager (644) at void com.android.server.am.ProcessRecord.killLocked(java.lang.String, java.lang.String, int, int, boolean, boolean)(ProcessRecord.java:1308) waiters=0 in boolean com.android.server.am.ActivityManagerService.isUidActive(int, java.lang.String) for 1.563s
+07-28 01:41:54.516  1858  1858 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.apk --oat-fd=8 --oat-location=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.anonymous.bead_count,app-version-name:1.0.0,app-version-code:1,art-version:350820300
+07-28 01:41:54.531  1858  1858 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-name:com.anonymous.bead_count,app-version-name:1.0.0,app-version-code:1,art-version:350820300
+07-28 01:41:54.532   589   616 W ActivityManager: Slow operation: 90ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:41:54.870   589   616 W ActivityManager: Slow operation: 276ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:41:54.871   589   616 W ActivityManager: Slow operation: 429ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:41:54.921   589   616 W ActivityManager: Slow operation: 479ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:41:55.552   589  1856 W ActivityManager: Stale PhantomProcessRecord {b480214 1816:1473:/u0a143}, removing
+07-28 01:41:55.621   589  1856 E ActivityManager: Error in reading cgroup procs from ProcessRecord{dcb754 1417:com.android.phone/1001}
+07-28 01:41:55.621   589  1856 E ActivityManager: java.io.IOException: read failed: ENODEV (No such device)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at libcore.io.IoBridge.read(IoBridge.java:614)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at java.io.FileInputStream.read(FileInputStream.java:353)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.PhantomProcessList$Injector.readCgroupProcs(PhantomProcessList.java:601)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.PhantomProcessList.lookForPhantomProcessesLocked(PhantomProcessList.java:178)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.PhantomProcessList.lookForPhantomProcessesLocked(PhantomProcessList.java:143)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.PhantomProcessList.updateProcessCpuStatesLocked(PhantomProcessList.java:545)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.AppProfiler.updateCpuStatsNow(AppProfiler.java:2190)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.ActivityManagerService.updateCpuStatsNow(ActivityManagerService.java:2833)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.ProcessErrorStateRecord.lambda$appNotResponding$1(ProcessErrorStateRecord.java:330)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.ProcessErrorStateRecord.$r8$lambda$iJnj86igrSWbTddnzSwFSnBtv04(ProcessErrorStateRecord.java:0)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at com.android.server.am.ProcessErrorStateRecord$$ExternalSyntheticLambda1.run(R8$$SyntheticClass:0)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at java.lang.Thread.run(Thread.java:1012)
+07-28 01:41:55.621   589  1856 E ActivityManager: Caused by: android.system.ErrnoException: read failed: ENODEV (No such device)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at libcore.io.Linux.readBytes(Native Method)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at libcore.io.Linux.read(Linux.java:190)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	at libcore.io.IoBridge.read(IoBridge.java:604)
+07-28 01:41:55.621   589  1856 E ActivityManager: 	... 15 more
+07-28 01:41:55.990   589   629 I ActivityManager: Broadcast completed: result=0
+07-28 01:41:56.136   589  1385 W ActivityManager: pid 589 system sent binder code 1 with flags 1 to frozen apps and got error -32
+07-28 01:41:56.542   589   797 W system_server: Long monitor contention with owner binder:589_9 (1311) at void com.android.server.am.OomAdjusterModernImpl.performUpdateOomAdjPendingTargetsLocked(int)(OomAdjusterModernImpl.java:919) waiters=0 in void com.android.server.am.ActivityManagerService$LocalService.notifyNetworkPolicyRulesUpdated(int, long) for 452ms
+07-28 01:41:56.663   589   632 W ActivityManager: setHasOverlayUi called on unknown pid: 1667
+07-28 01:41:56.706   589  1460 I ActivityManager: Process com.android.phone (pid 1417) has died: pers PER 
+07-28 01:41:56.737   589  1460 W ActivityManager: Re-adding persistent process ProcessRecord{dcb754 1417:com.android.phone/1001}
+07-28 01:41:56.821   589  1356 V ActivityManager: Got obituary of 1667:com.anonymous.bead_count
+07-28 01:41:56.832   589   645 W ActivityManager: Slow operation: 79ms so far, now at startProcess: asking zygote to start proc
+07-28 01:41:57.596   589   645 W ActivityManager: Slow operation: 216ms so far, now at startProcess: returned from zygote!
+07-28 01:41:57.597   589   630 W Looper  : Slow dispatch took 210ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@dcb59e3 m=0
+07-28 01:41:57.686   589  1660 I ActivityManager: dumpStackTraces pids=null
+07-28 01:41:57.756   589   644 W system_server: Long monitor contention with owner android.fg (629) at int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int)(ActivityManagerService.java:16332) waiters=0 in void com.android.server.am.ServiceRecord.signalForegroundServiceNotification(java.lang.String, int, int, boolean) for 479ms
+07-28 01:41:57.833   589  1356 W system_server: Long monitor contention with owner android.fg (629) at int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int)(ActivityManagerService.java:16332) waiters=1 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeatureTraced(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 472ms
+07-28 01:41:57.845   589   645 W system_server: Long monitor contention with owner android.fg (629) at int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int)(ActivityManagerService.java:16332) waiters=2 in void com.android.server.am.ProcessList.lambda$handleProcessStart$1(com.android.server.am.ProcessRecord, java.lang.String, int[], int, int, int, java.lang.String, java.lang.String, java.lang.String, long) for 248ms
+07-28 01:41:57.920   589   645 W ActivityManager: Slow operation: 1171ms so far, now at startProcess: done updating battery stats
+07-28 01:41:57.954   589   645 W ActivityManager: Slow operation: 1205ms so far, now at startProcess: building log message
+07-28 01:41:57.954   589   645 I ActivityManager: Start proc 1877:com.android.phone/1001 for restart com.android.phone
+07-28 01:41:57.973   589   645 W ActivityManager: Slow operation: 1224ms so far, now at startProcess: starting to update pids map
+07-28 01:41:58.045   589  1660 I ActivityManager: Dumping to /data/anr/anr_2026-07-28-01-41-57-686
+07-28 01:41:58.118   589   645 W ActivityManager: Slow operation: 1369ms so far, now at startProcess: done updating pids map
+07-28 01:41:58.119   589   645 W ActivityManager: Slow operation: 1322ms so far, now at startProcess: asking zygote to start proc
+07-28 01:41:58.244   589   629 I ActivityManager: Broadcast completed: result=0
+07-28 01:41:58.353   589   727 W ActivityManager: pid 589 system sent binder code 1 with flags 1 to frozen apps and got error -32
+07-28 01:41:58.355   589   727 D ActivityManager: Too many transaction errors, throttling freezer binder callback.
+07-28 01:41:58.381   589   645 W ActivityManager: Slow operation: 1445ms so far, now at startProcess: returned from zygote!
+07-28 01:41:58.462   589  1660 I ActivityManager: dumpStackTraces nativepids=null
+07-28 01:41:58.462   589  1660 I ActivityManager: dumpStackTraces extraPids=null
+07-28 01:41:58.463   589  1660 I ActivityManager: Done dumping
+07-28 01:41:58.469   589   644 W system_server: Long monitor contention with owner ActivityManager:procStart (645) at void com.android.server.am.ProcessList.lambda$handleProcessStart$1(com.android.server.am.ProcessRecord, java.lang.String, int[], int, int, int, java.lang.String, java.lang.String, java.lang.String, long)(ProcessList.java:2202) waiters=0 in void com.android.server.am.BroadcastQueueModernImpl.deliveryTimeout(com.android.server.am.BroadcastProcessQueue) for 290ms
+07-28 01:41:58.508   589   644 I ActivityManager: Skip queued ANR, pid=1581 Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+07-28 01:41:58.551   589   644 I ActivityManager: Extending process start timeout by 15000ms for ProcessRecord{df02887 1719:com.google.android.gms/u0a144}
+07-28 01:41:58.641   589   645 W ActivityManager: Slow operation: 1845ms so far, now at startProcess: done updating battery stats
+07-28 01:41:58.669   589   645 W ActivityManager: Slow operation: 1872ms so far, now at startProcess: building log message
+07-28 01:41:58.669   589   645 I ActivityManager: Start proc 1888:com.google.android.apps.nexuslauncher/u0a178 for top-activity {com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+07-28 01:41:58.669   589   645 W ActivityManager: Slow operation: 1873ms so far, now at startProcess: starting to update pids map
+07-28 01:41:58.708   589   645 W ActivityManager: Slow operation: 1911ms so far, now at startProcess: done updating pids map
+07-28 01:41:58.729   589   629 W system_server: Long monitor contention with owner ActivityManager:procStart (645) at void com.android.server.am.ProcessList.lambda$handleProcessStart$1(com.android.server.am.ProcessRecord, java.lang.String, int[], int, int, int, java.lang.String, java.lang.String, java.lang.String, long)(ProcessList.java:2202) waiters=2 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 152ms
+07-28 01:41:58.794   589   644 I ActivityManager: Extending process start timeout by 15000ms for ProcessRecord{b7bffd1 1744:com.google.android.inputmethod.latin/u0a151}
+07-28 01:41:59.893   589  1395 W ActivityManager: Slow operation: 83ms so far, now at attachApplicationLocked: before bindApplication
+07-28 01:41:59.961   589  1395 W ActivityManager: Slow operation: 542ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:42:00.070   589  1395 W ActivityManager: Slow operation: 652ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:42:00.071   589  1395 W ActivityManager: Slow operation: 652ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:42:00.234   589  1395 W ActivityManager: Slow operation: 815ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:42:00.237   589  1460 W system_server: Long monitor contention with owner binder:589_E (1395) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=0 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeatureTraced(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 661ms
+07-28 01:42:00.262   589   616 W system_server: Long monitor contention with owner binder:589_E (1395) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=1 in void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long) for 562ms
+07-28 01:42:00.508   589   616 W ActivityManager: Slow operation: 245ms so far, now at attachApplicationLocked: before bindApplication
+07-28 01:42:00.725   589   616 W ActivityManager: Slow operation: 462ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:42:00.865   589   616 W ActivityManager: Slow operation: 602ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:42:00.882   589   616 W ActivityManager: Slow operation: 619ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:42:00.923   589   616 W ActivityManager: Slow operation: 661ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:42:01.068   589  1395 W system_server: Long monitor contention with owner binder:589_2 (616) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=1 in void com.android.server.am.ContentProviderHelper.publishContentProviders(android.app.IApplicationThread, java.util.List) for 170ms
+07-28 01:42:01.264   589   896 D ActivityManager: sync unfroze 1209 com.google.android.permissioncontroller for 6
+07-28 01:42:01.538   589   629 W system_server: Long monitor contention with owner android.perm (896) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=0 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 440ms
+07-28 01:42:01.585   589  1395 W system_server: Long monitor contention with owner android.perm (896) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=1 in android.app.ContentProviderHolder com.android.server.am.ContentProviderHelper.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, int, java.lang.String, java.lang.String, boolean, int) for 413ms
+07-28 01:42:01.617   589   616 W system_server: Long monitor contention with owner android.perm (896) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=2 in void com.android.server.am.ActivityManagerService.finishAttachApplicationInner(long, int, int) for 356ms
+07-28 01:42:01.965   589   633 W system_server: Long monitor contention with owner binder:589_2 (616) at boolean com.android.server.wm.ActivityTaskManagerService$LocalService.attachApplication(com.android.server.wm.WindowProcessController)(ActivityTaskManagerService.java:6704) waiters=0 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 257ms
+07-28 01:42:01.977   589   616 W ActivityManager: Slow operation: 702ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+07-28 01:42:01.981   589   616 W ActivityManager: Slow operation: 720ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+07-28 01:42:02.332   589   629 V WindowManager: Sent Transition (#4) createdAt=07-28 01:41:53.118 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=6 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.anonymous.bead_count/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.anonymous.bead_count/com.anonymous.bead_count.MainActivity} numActivities=0 lastActiveTime=443073 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6d82aa0 Task{cf30bf9 #6 type=standard A=10209:com.anonymous.bead_count}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 4 }
+07-28 01:42:02.449   589   727 W ActivityManager: Slow operation: 331ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+07-28 01:42:02.450   589   727 W ActivityManager: Slow operation: 534ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+07-28 01:42:02.517   589   632 W system_server: Long monitor contention with owner binder:589_5 (727) at void com.android.server.am.ActivityManagerService.finishAttachApplicationInner(long, int, int)(ActivityManagerService.java:5051) waiters=0 in void com.android.server.am.ProcessRecord.onStartActivity(int, boolean, java.lang.String, long) for 484ms
+07-28 01:42:06.197   589   749 D ActivityManager: freezing 1638 com.google.android.devicelockcontroller
+07-28 01:42:06.901   589   727 W system_server: Long monitor contention with owner binder:589_E (1395) at void com.android.server.am.OomAdjusterModernImpl.performUpdateOomAdjPendingTargetsLocked(int)(OomAdjusterModernImpl.java:919) waiters=1 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeatureTraced(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 289ms
+07-28 01:42:06.937   589   644 W system_server: Long monitor contention with owner binder:589_E (1395) at void com.android.server.am.OomAdjusterModernImpl.performUpdateOomAdjPendingTargetsLocked(int)(OomAdjusterModernImpl.java:919) waiters=0 in void com.android.server.am.ActivityManagerService.lambda$scheduleBinderHeavyHitterAutoSampler$36() for 359ms
+07-28 01:42:08.905   589  1483 W system_server: Long monitor contention with owner android.bg (643) at android.util.Pair com.android.server.am.ProcessList.getNumForegroundServices()(ProcessList.java:5630) waiters=1 in void com.android.server.am.ActivityManagerService.serviceDoneExecuting(android.os.IBinder, int, int, int, android.content.Intent) for 920ms
+07-28 01:42:09.651   589  1660 E ActivityManager: ANR in com.google.android.as
+07-28 01:42:09.651   589  1660 E ActivityManager: PID: 1432
+07-28 01:42:09.651   589  1660 E ActivityManager: Reason: Process ProcessRecord{cc07541 1432:com.google.android.as/u0a138} failed to complete startup
+07-28 01:42:09.651   589  1660 E ActivityManager: ErrorId: e315b1fd-833b-481a-ba55-f7dafdfdea4c
+07-28 01:42:09.651   589  1660 E ActivityManager: Frozen: false
+07-28 01:42:09.651   589  1660 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+07-28 01:42:09.651   589  1660 E ActivityManager: ----- Output from /proc/pressure/memory -----
+07-28 01:42:09.651   589  1660 E ActivityManager: some avg10=0.00 avg60=0.06 avg300=0.12 total=959913
+07-28 01:42:09.651   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=24881
+07-28 01:42:09.651   589  1660 E ActivityManager: ----- End output from /proc/pressure/memory -----
+07-28 01:42:09.651   589  1660 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+07-28 01:42:09.651   589  1660 E ActivityManager: some avg10=99.90 avg60=99.86 avg300=79.38 total=465076945
+07-28 01:42:09.651   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+07-28 01:42:09.651   589  1660 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+07-28 01:42:09.651   589  1660 E ActivityManager: ----- Output from /proc/pressure/io -----
+07-28 01:42:09.651   589  1660 E ActivityManager: some avg10=1.68 avg60=1.16 avg300=2.60 total=27771433
+07-28 01:42:09.651   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=69491
+07-28 01:42:09.651   589  1660 E ActivityManager: ----- End output from /proc/pressure/io -----
+07-28 01:42:09.651   589  1660 E ActivityManager: 
+07-28 01:42:09.651   589  1660 E ActivityManager: CPU usage from 101ms to 8876ms later (2026-07-28 01:41:52.302 to 2026-07-28 01:42:01.077):
+07-28 01:42:09.651   589  1660 E ActivityManager:   15% 589/system_server: 10% user + 4.7% kernel / faults: 1334 minor
+07-28 01:42:09.651   589  1660 E ActivityManager:   3.8% 401/surfaceflinger: 0.8% user + 2.9% kernel / faults: 7 minor
+07-28 01:42:09.651   589  1660 E ActivityManager:   3.3% 351/android.hardware.sensors-service.multihal: 0.8% user + 2.4% kernel
+07-28 01:42:09.651   589  1660 E ActivityManager:   3% 606/kworker/0:11H-fsverity_read_queue: 0% user + 3% kernel
+07-28 01:42:09.651   589  1660 E ActivityManager:   2.6% 362/android.hardware.graphics.composer3-service.ranchu: 0.9% user + 1.6% kernel
+07-28 01:42:09.651   589  1660 E ActivityManager:   2.1% 925/com.android.systemui: 1.8% user + 0.2% kernel / faults: 518 minor 1 major
+07-28 01:42:09.651   589  1660 E ActivityManager:   1.9% 1432/com.google.android.as: 1.5% user + 0.4% kernel / faults: 460 minor 15 major
+07-28 01:42:09.651   589  1660 E ActivityManager:   1.9% 461/media.swcodec: 0.5% user + 1.3% kernel / faults: 919 minor
+07-28 01:42:09.651   589  1660 E ActivityManager:   1.8% 1581/com.google.android.gms.persistent: 1.5% user + 0.2% kernel / faults: 508 minor
+07-28 01:42:09.651   589  1660 E ActivityManager:   1.8% 132/logd: 0.7% user + 1.1% kernel / faults: 43 minor
+07-28 01:42:09.651   589  1660 E ActivityManager: 100% TOTAL: 47% user + 48% kernel + 3% irq + 0.6% softirq
+07-28 01:42:09.651   589  1660 E ActivityManager: CPU usage from 482416ms to 482416ms ago (1970-01-01 08:00:00.000 to 1970-01-01 08:00:00.000) with 0% awake:
+07-28 01:42:09.651   589  1660 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+07-28 01:42:11.969   589  1660 I ActivityManager: Killing 1432:com.google.android.as/u0a138 (adj 0): bg anr
+07-28 01:42:12.204   589  1660 D ActivityManager: Completed ANR of com.google.android.as in 19897ms, latency 45775ms (expired, only dump ANR app)
+07-28 01:42:12.282   589   629 W system_server: Long monitor contention with owner AnrConsumer (1660) at void com.android.server.am.ProcessErrorStateRecord.appNotResponding(java.lang.String, android.content.pm.ApplicationInfo, java.lang.String, com.android.server.wm.WindowProcessController, boolean, com.android.internal.os.TimeoutRecord, java.util.concurrent.ExecutorService, boolean, boolean, java.util.concurrent.Future)(ProcessErrorStateRecord.java:674) waiters=0 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 1.196s
+07-28 01:42:14.313   589   630 W Looper  : Slow dispatch took 1066ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=68
+07-28 01:42:14.323   589  1460 W system_server: Long monitor contention with owner binder:589_D (1385) at int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int)(ActivityManagerService.java:16332) waiters=3 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeatureTraced(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 210ms
+07-28 01:42:14.328   589   630 W Looper  : Slow delivery took 909ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@dcb59e3 m=0
+07-28 01:42:15.187   589  1940 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_2305058727681750491.txt
+07-28 01:42:15.374   589  1940 I ActivityManager: Collecting stacks for pid 1719 into temporary file temp_anr_2305058727681750491.txt
+07-28 01:42:16.572   589   644 I ActivityManager: Extending process start timeout by 11131ms for ProcessRecord{dcb754 1877:com.android.phone/1001}
+07-28 01:42:16.578   589  1941 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_2619122285420501682.txt
+07-28 01:42:16.578   589  1941 I ActivityManager: Collecting stacks for pid 1744 into temporary file temp_anr_2619122285420501682.txt
+07-28 01:42:16.866   589  1660 I ActivityManager: dumpStackTraces pids=null
+07-28 01:42:17.110   589  1660 I ActivityManager: Dumping to /data/anr/anr_2026-07-28-01-42-16-867
+07-28 01:42:18.733   589   749 D ActivityManager: freezing 1653 com.android.printspooler
+07-28 01:42:19.770   589   749 D ActivityManager: freezing 1832 com.android.keychain
+07-28 01:42:22.125   589  1660 I ActivityManager: dumpStackTraces nativepids=null
+07-28 01:42:22.125   589  1660 I ActivityManager: dumpStackTraces extraPids=null
+07-28 01:42:22.127   589  1660 I ActivityManager: Done dumping
+07-28 01:42:22.896   589   646 I ActivityManager: Process PhantomProcessRecord {446953d 1894:1596:crash_dump64/1002} died
+07-28 01:42:22.897   589   646 I ActivityManager: Process PhantomProcessRecord {52ffe83 1942:1596:/1002} died
+07-28 01:42:26.504   589   727 W system_server: Long monitor contention with owner android.perm (896) at void com.android.server.am.OomAdjusterModernImpl.performUpdateOomAdjPendingTargetsLocked(int)(OomAdjusterModernImpl.java:919) waiters=0 in int com.android.server.am.ActivityManagerService.getUidState(int) for 260ms
+07-28 01:42:27.954   589  1941 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_1932963140115652382.txt
+07-28 01:42:28.065   589  1941 I ActivityManager: Collecting stacks for pid 1877 into temporary file temp_anr_1932963140115652382.txt
+07-28 01:42:31.608   589  1461 W ActivityManager: Slow operation: 94ms so far, now at startProcess: done creating new process record
+07-28 01:42:31.608   589  1461 W ActivityManager: Slow operation: 94ms so far, now at startProcess: stepping in to startProcess
+07-28 01:42:31.736   589  1461 W ActivityManager: Slow operation: 128ms so far, now at startProcess: getting gids from package manager
+07-28 01:42:31.865   589  1461 W ActivityManager: Slow operation: 203ms so far, now at startProcess: building args
+07-28 01:42:31.915   589  1461 W ActivityManager: Slow operation: 401ms so far, now at startProcess: done starting proc!
+07-28 01:42:31.958   589   645 W ActivityManager: Slow operation: 350ms so far, now at startProcess: asking zygote to start proc
+07-28 01:42:32.009   589   632 W system_server: Long monitor contention with owner backup-0 (1461) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=0 in void com.android.server.am.ProcessRecord.setRunningRemoteAnimation(boolean) for 625ms
+07-28 01:42:32.074   589   644 W system_server: Long monitor contention with owner backup-0 (1461) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=1 in void com.android.server.am.BroadcastQueueModernImpl.deliveryTimeout(com.android.server.am.BroadcastProcessQueue) for 567ms
+07-28 01:42:32.141   589   644 I ActivityManager: Skip ANR being predumped, pid=1581 Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+07-28 01:42:32.225   589   645 W ActivityManager: Slow operation: 617ms so far, now at startProcess: returned from zygote!
+07-28 01:42:32.793   589   645 W ActivityManager: Slow operation: 1185ms so far, now at startProcess: done updating battery stats
+07-28 01:42:32.794   589   645 W ActivityManager: Slow operation: 1186ms so far, now at startProcess: building log message
+07-28 01:42:32.794   589   645 I ActivityManager: Start proc 1961:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+07-28 01:42:32.795   589   645 W ActivityManager: Slow operation: 1187ms so far, now at startProcess: starting to update pids map
+07-28 01:42:32.853   589   645 W ActivityManager: Slow operation: 1245ms so far, now at startProcess: done updating pids map
+07-28 01:42:32.857   589   644 W system_server: Long monitor contention with owner ActivityManager:procStart (645) at void com.android.server.am.ProcessList.lambda$handleProcessStart$1(com.android.server.am.ProcessRecord, java.lang.String, int[], int, int, int, java.lang.String, java.lang.String, java.lang.String, long)(ProcessList.java:2202) waiters=0 in void com.android.server.am.BroadcastQueueModernImpl.updateRunningList() for 450ms
+07-28 01:42:33.234   589   727 W ActivityManager: Slow operation: 171ms so far, now at startProcess: done creating new process record
+07-28 01:42:33.274   589   727 W ActivityManager: Slow operation: 211ms so far, now at startProcess: stepping in to startProcess
+07-28 01:42:33.333   589   727 W ActivityManager: Slow operation: 59ms so far, now at startProcess: building args
+07-28 01:42:33.785   589   727 W ActivityManager: Slow operation: 722ms so far, now at startProcess: done starting proc!
+07-28 01:42:33.841   589   645 W ActivityManager: Slow operation: 567ms so far, now at startProcess: asking zygote to start proc
+07-28 01:42:34.236   589   645 W ActivityManager: Slow operation: 814ms so far, now at startProcess: returned from zygote!
+07-28 01:42:34.313   589   645 W ActivityManager: Slow operation: 1038ms so far, now at startProcess: done updating battery stats
+07-28 01:42:34.315   589   645 W ActivityManager: Slow operation: 1040ms so far, now at startProcess: building log message
+07-28 01:42:34.315   589   645 I ActivityManager: Start proc 1970:com.google.android.googlequicksearchbox:search/u0a143 for service {com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService}
+07-28 01:42:34.315   589   645 W ActivityManager: Slow operation: 1041ms so far, now at startProcess: starting to update pids map
+07-28 01:42:34.357   589   652 W system_server: Long monitor contention with owner ActivityManager:procStart (645) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 119ms
+07-28 01:42:34.877   589   645 W ActivityManager: Slow operation: 1133ms so far, now at startProcess: done updating pids map
+07-28 01:42:37.097   589   727 W system_server: Long monitor contention with owner AnrConsumer (1660) at boolean com.android.server.am.PhantomProcessList.isAppProcess(int)(PhantomProcessList.java:363) waiters=0 in void com.android.server.am.ActivityManagerService.attachApplicationLocked(android.app.IApplicationThread, int, int, long) for 320ms
+07-28 01:42:37.287   589   727 W ActivityManager: Slow operation: 510ms so far, now at attachApplicationLocked: before bindApplication
+07-28 01:42:37.621   589   727 W ActivityManager: Slow operation: 709ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:42:37.898   589   727 W ActivityManager: Slow operation: 1103ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:42:37.899   589   727 W ActivityManager: Slow operation: 1122ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:42:37.957   589  1660 E ActivityManager: ANR in com.google.android.googlequicksearchbox:interactor
+07-28 01:42:37.957   589  1660 E ActivityManager: PID: 1473
+07-28 01:42:37.957   589  1660 E ActivityManager: Reason: Process ProcessRecord{76c934e 1473:com.google.android.googlequicksearchbox:interactor/u0a143} failed to complete startup
+07-28 01:42:37.957   589  1660 E ActivityManager: ErrorId: 55b7fc7f-4e82-4fbf-b385-13b4cca88bff
+07-28 01:42:37.957   589  1660 E ActivityManager: Frozen: false
+07-28 01:42:37.957   589  1660 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- Output from /proc/pressure/memory -----
+07-28 01:42:37.957   589  1660 E ActivityManager: some avg10=32.75 avg60=9.59 avg300=2.29 total=7991440
+07-28 01:42:37.957   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=74365
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- End output from /proc/pressure/memory -----
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+07-28 01:42:37.957   589  1660 E ActivityManager: some avg10=99.91 avg60=99.87 avg300=80.61 total=484464249
+07-28 01:42:37.957   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- Output from /proc/pressure/io -----
+07-28 01:42:37.957   589  1660 E ActivityManager: some avg10=1.44 avg60=1.35 avg300=2.56 total=28246003
+07-28 01:42:37.957   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=69491
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- End output from /proc/pressure/io -----
+07-28 01:42:37.957   589  1660 E ActivityManager: 
+07-28 01:42:37.957   589  1660 E ActivityManager: CPU usage from 103ms to 15382ms later (2026-07-28 01:42:12.379 to 2026-07-28 01:42:27.659):
+07-28 01:42:37.957   589  1660 E ActivityManager:   22% 1858/dex2oat64: 21% user + 1.1% kernel / faults: 1286 minor
+07-28 01:42:37.957   589  1660 E ActivityManager:   19% 1888/com.google.android.apps.nexuslauncher: 13% user + 5.5% kernel / faults: 10274 minor 28 major
+07-28 01:42:37.957   589  1660 E ActivityManager:   10% 589/system_server: 6% user + 4.2% kernel / faults: 1056 minor
+07-28 01:42:37.957   589  1660 E ActivityManager:   5.8% 401/surfaceflinger: 1.9% user + 3.9% kernel / faults: 1666 minor
+07-28 01:42:37.957   589  1660 E ActivityManager:   3.3% 351/android.hardware.sensors-service.multihal: 1% user + 2.3% kernel
+07-28 01:42:37.957   589  1660 E ActivityManager:   2.7% 1877/com.android.phone: 1.5% user + 1.1% kernel / faults: 1489 minor
+07-28 01:42:37.957   589  1660 E ActivityManager:   2.7% 362/android.hardware.graphics.composer3-service.ranchu: 0.7% user + 2% kernel
+07-28 01:42:37.957   589  1660 E ActivityManager:   2.2% 1744/com.google.android.inputmethod.latin: 1.6% user + 0.5% kernel / faults: 1092 minor 13 major
+07-28 01:42:37.957   589  1660 E ActivityManager:   2.1% 11/kworker/u2:1-events_unbound: 0% user + 2.1% kernel
+07-28 01:42:37.957   589  1660 E ActivityManager:   0.6% 1719/com.google.android.gms: 0.4% user + 0.1% kernel / faults: 930 minor
+07-28 01:42:37.957   589  1660 E ActivityManager: 100% TOTAL: 63% user + 33% kernel + 3.1% irq + 0.5% softirq
+07-28 01:42:37.957   589  1660 E ActivityManager: CPU usage from 502492ms to 502492ms ago (1970-01-01 08:00:00.000 to 1970-01-01 08:00:00.000) with 0% awake:
+07-28 01:42:37.957   589  1660 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+07-28 01:42:37.972   589   727 W ActivityManager: Slow operation: 1195ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:42:37.975   589  1457 W system_server: Long monitor contention with owner binder:589_5 (727) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=0 in void com.android.server.am.ActivityManagerService.unregisterReceiverTraced(android.content.IIntentReceiver) for 299ms
+07-28 01:42:37.982   589   635 E ActivityManager: Aborting stack trace dump (current native pid=461); deadline exceeded.
+07-28 01:42:38.023   589  1460 W system_server: Long monitor contention with owner binder:589_5 (727) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=1 in void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long) for 126ms
+07-28 01:42:38.230   589  1460 W ActivityManager: Slow operation: 206ms so far, now at attachApplicationLocked: before bindApplication
+07-28 01:42:38.310   589  1460 W ActivityManager: Slow operation: 286ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:42:38.449   589  1460 W ActivityManager: Slow operation: 425ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:42:38.449   589  1460 W ActivityManager: Slow operation: 426ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:42:38.493   589  1460 W ActivityManager: Slow operation: 470ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:42:38.781   589  1660 W system_server: Long monitor contention with owner binder:589_11 (1460) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=1 in void com.android.server.am.ProcessErrorStateRecord.appNotResponding(java.lang.String, android.content.pm.ApplicationInfo, java.lang.String, com.android.server.wm.WindowProcessController, boolean, com.android.internal.os.TimeoutRecord, java.util.concurrent.ExecutorService, boolean, boolean, java.util.concurrent.Future) for 550ms
+07-28 01:42:39.039   589  1660 I ActivityManager: Killing 1473:com.google.android.googlequicksearchbox:interactor/u0a143 (adj 0): bg anr
+07-28 01:42:39.154   589  1457 W system_server: Long monitor contention with owner AnrConsumer (1660) at void com.android.server.am.ProcessErrorStateRecord.appNotResponding(java.lang.String, android.content.pm.ApplicationInfo, java.lang.String, com.android.server.wm.WindowProcessController, boolean, com.android.internal.os.TimeoutRecord, java.util.concurrent.ExecutorService, boolean, boolean, java.util.concurrent.Future)(ProcessErrorStateRecord.java:674) waiters=0 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeatureTraced(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 285ms
+07-28 01:42:39.233   589  1660 D ActivityManager: Completed ANR of com.google.android.googlequicksearchbox:interactor in 27026ms, latency 65815ms (expired, only dump ANR app)
+07-28 01:42:39.414   589  1460 W ActivityManager: Slow operation: 225ms so far, now at startProcess: done creating new process record
+07-28 01:42:39.421   589  1460 W ActivityManager: Slow operation: 231ms so far, now at startProcess: stepping in to startProcess
+07-28 01:42:39.665   589  1460 W ActivityManager: Slow operation: 475ms so far, now at startProcess: done starting proc!
+07-28 01:42:39.801   589   645 W ActivityManager: Slow operation: 269ms so far, now at startProcess: asking zygote to start proc
+07-28 01:42:40.007   589   645 W ActivityManager: Slow operation: 586ms so far, now at startProcess: returned from zygote!
+07-28 01:42:46.062   589   646 I ActivityManager: Process PhantomProcessRecord {fdb195e 1935:1596:crash_dump64/1002} died
+07-28 01:42:46.670   589   646 I ActivityManager: Process PhantomProcessRecord {1bb6d6a 1816:1473:crash_dump64/u0a143} died
+07-28 01:42:47.283   589   646 I ActivityManager: Process PhantomProcessRecord {220125b 1946:1596:com.google.android.bluetooth/1002} died
+07-28 01:42:48.113   589  1790 W system_server: Long monitor contention with owner android.anim (633) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=4 in void com.android.server.wm.ActivityTaskManagerService$LocalService.dump(java.lang.String, java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[], int, boolean, boolean, java.lang.String, int) for 303ms
+07-28 01:42:48.229   589   645 W ActivityManager: Slow operation: 8808ms so far, now at startProcess: done updating battery stats
+07-28 01:42:48.291   589   645 W ActivityManager: Slow operation: 8870ms so far, now at startProcess: building log message
+07-28 01:42:48.291   589   645 I ActivityManager: Start proc 1989:com.google.android.apps.wallpaper/u0a177 for content provider {com.google.android.apps.wallpaper/com.google.android.apps.wallpaper.provider.RecentWallpapersProvider}
+07-28 01:42:48.291   589   645 W ActivityManager: Slow operation: 8871ms so far, now at startProcess: starting to update pids map
+07-28 01:42:48.394   589  1483 W system_server: Long monitor contention with owner ActivityManager:procStart (645) at void com.android.server.am.BatteryStatsService.noteProcessStart(java.lang.String, int)(BatteryStatsService.java:994) waiters=1 in void com.android.server.am.BatteryStatsService.setBatteryState(int, int, int, int, int, int, int, int, long) for 141ms
+07-28 01:42:50.395   589  1660 I ActivityManager: dumpStackTraces pids=null
+07-28 01:42:51.042   589  1660 I ActivityManager: Dumping to /data/anr/anr_2026-07-28-01-42-50-396
+07-28 01:42:51.482   589  1660 I ActivityManager: dumpStackTraces nativepids=null
+07-28 01:42:51.543   589  1660 I ActivityManager: dumpStackTraces extraPids=null
+07-28 01:42:51.544   589  1660 I ActivityManager: Done dumping
+07-28 01:42:52.115  1800  1804 I artd    : Dex parent of /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.apk is not writable: Permission denied
+07-28 01:42:52.126  1800  1804 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.dex)
+07-28 01:42:52.127  1800  1804 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.dex with executable: 0
+07-28 01:42:52.134  1800  1804 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex does not exist.
+07-28 01:42:52.137  1800  1804 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex)
+07-28 01:42:52.137  1800  1804 I artd    : Loading /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex with executable: 0
+07-28 01:42:52.139  1800  1804 I artd    : OatFileAssistant test for existing oat file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.odex: File /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex does not exist.
+07-28 01:42:52.140  1800  1804 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex)
+07-28 01:42:52.144  1800  1804 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex does not exist.
+07-28 01:42:52.145  1800  1804 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~6-6iStOFcSScTeweXGJJnA==@com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==@base.apk@classes.vdex does not exist.
+07-28 01:42:52.145  1800  1804 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex)
+07-28 01:42:52.145  1800  1804 I artd    : unable to open vdex file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex: File /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex does not exist.
+07-28 01:42:52.146  1800  1804 I artd    : OatFileAssistant test for existing oat file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex: File /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/oat/x86_64/base.vdex does not exist.
+07-28 01:42:52.146  1800  1804 I artd    : GetBestInfo checking dm (/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm)
+07-28 01:42:52.147  1800  1804 W ziparchive: Unable to open '/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm': No such file or directory
+07-28 01:42:52.147  1800  1804 I artd    : OatFileAssistant test for existing oat file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm: I/O error
+07-28 01:42:52.147  1800  1804 I artd    : GetBestInfo checking dm (/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm)
+07-28 01:42:52.147  1800  1804 W ziparchive: Unable to open '/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm': No such file or directory
+07-28 01:42:52.148  1800  1804 I artd    : OatFileAssistant test for existing oat file /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.dm: I/O error
+07-28 01:42:54.513   589   645 W ActivityManager: Slow operation: 15092ms so far, now at startProcess: done updating pids map
+07-28 01:42:54.832   589  1460 D ActivityManager: freezer override set to true
+07-28 01:42:54.874   589  1460 D ActivityManager: sync unfroze 1172 com.google.android.ext.services for 19
+07-28 01:42:54.917   589  1460 D ActivityManager: sync unfroze 1638 com.google.android.devicelockcontroller for 19
+07-28 01:42:54.977   589  1460 D ActivityManager: sync unfroze 1653 com.android.printspooler for 19
+07-28 01:42:54.984   589  1460 D ActivityManager: sync unfroze 1832 com.android.keychain for 19
+07-28 01:42:55.083   589  1470 W ActivityManager: Slow operation: 54ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:42:55.171   589  1470 W ActivityManager: Slow operation: 141ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:42:55.229   589  1470 W ActivityManager: Slow operation: 199ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:42:55.501   589  1470 W ActivityManager: Slow operation: 472ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:42:55.739   589   629 I ActivityTaskManager: Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity for user 0: +48s773ms
+07-28 01:42:56.220   589  1356 W FastPrintWriter: 	at com.android.server.am.ActivityManagerService.doDump(ActivityManagerService.java:10923)
+07-28 01:42:56.220   589  1356 W FastPrintWriter: 	at com.android.server.am.ActivityManagerService.-$$Nest$mdoDump(ActivityManagerService.java:0)
+07-28 01:42:56.220   589  1356 W FastPrintWriter: 	at com.android.server.am.ActivityManagerService$1.dump(ActivityManagerService.java:804)
+07-28 01:42:56.220   589  1356 W FastPrintWriter: 	at com.android.server.am.ActivityManagerService.dump(ActivityManagerService.java:10477)
+07-28 01:42:56.220   589  1356 W FastPrintWriter: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5675)
+07-28 01:42:56.220   589  1356 W FastPrintWriter: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)
+07-28 01:42:56.923   589  1660 E ActivityManager: ANR in com.google.android.gms.persistent
+07-28 01:42:56.923   589  1660 E ActivityManager: PID: 1581
+07-28 01:42:56.923   589  1660 E ActivityManager: Reason: Process ProcessRecord{8700d28 1581:com.google.android.gms.persistent/u0a144} failed to complete startup
+07-28 01:42:56.923   589  1660 E ActivityManager: ErrorId: c022cc10-4581-4dbe-91ba-a76e98def59e
+07-28 01:42:56.923   589  1660 E ActivityManager: Frozen: false
+07-28 01:42:56.923   589  1660 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+07-28 01:42:56.923   589  1660 E ActivityManager: ----- Output from /proc/pressure/memory -----
+07-28 01:42:56.923   589  1660 E ActivityManager: some avg10=1.59 avg60=6.29 avg300=2.29 total=8411768
+07-28 01:42:56.923   589  1660 E ActivityManager: full avg10=0.02 avg60=0.02 avg300=0.00 total=109766
+07-28 01:42:56.923   589  1660 E ActivityManager: ----- End output from /proc/pressure/memory -----
+07-28 01:42:56.923   589  1660 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+07-28 01:42:56.923   589  1660 E ActivityManager: some avg10=99.93 avg60=99.82 avg300=82.72 total=518291200
+07-28 01:42:56.923   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+07-28 01:42:56.923   589  1660 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+07-28 01:42:56.923   589  1660 E ActivityManager: ----- Output from /proc/pressure/io -----
+07-28 01:42:56.923   589  1660 E ActivityManager: some avg10=0.25 avg60=0.99 avg300=2.34 total=28622225
+07-28 01:42:56.923   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=69491
+07-28 01:42:56.923   589  1660 E ActivityManager: ----- End output from /proc/pressure/io -----
+07-28 01:42:56.923   589  1660 E ActivityManager: 
+07-28 01:42:56.923   589  1660 E ActivityManager: CPU usage from 248ms to 14197ms later (2026-07-28 01:42:39.537 to 2026-07-28 01:42:53.487):
+07-28 01:42:56.923   589  1660 E ActivityManager:   30% 1858/dex2oat64: 29% user + 1% kernel / faults: 938 minor
+07-28 01:42:56.923   589  1660 E ActivityManager:   19% 589/system_server: 13% user + 6% kernel / faults: 1818 minor 1 major
+07-28 01:42:56.923   589  1660 E ActivityManager:   14% 1888/com.google.android.apps.nexuslauncher: 12% user + 1.9% kernel / faults: 1028 minor
+07-28 01:42:56.923   589  1660 E ActivityManager:   3.8% 401/surfaceflinger: 0.7% user + 3% kernel / faults: 5 minor
+07-28 01:42:56.923   589  1660 E ActivityManager:   3.2% 351/android.hardware.sensors-service.multihal: 1% user + 2.2% kernel
+07-28 01:42:56.923   589  1660 E ActivityManager:   2.9% 1581/com.google.android.gms.persistent: 2% user + 0.9% kernel / faults: 653 minor
+07-28 01:42:56.923   589  1660 E ActivityManager:   2.6% 362/android.hardware.graphics.composer3-service.ranchu: 0.8% user + 1.7% kernel
+07-28 01:42:56.923   589  1660 E ActivityManager:   2.4% 1877/com.android.phone: 2.2% user + 0.2% kernel / faults: 352 minor
+07-28 01:42:56.923   589  1660 E ActivityManager:   2.2% 1970/com.google.android.googlequicksearchbox:search: 1.4% user + 0.8% kernel / faults: 905 minor
+07-28 01:42:56.923   589  1660 E ActivityManager:   1.8% 132/logd: 0.4% user + 1.4% kernel / faults: 125 minor
+07-28 01:42:56.923   589  1660 E ActivityManager: 100% TOTAL: 67% user + 28% kernel + 3.1% irq + 0.6% softirq
+07-28 01:42:56.923   589  1660 E ActivityManager: CPU usage from 529505ms to 529505ms ago (1970-01-01 08:00:00.000 to 1970-01-01 08:00:00.000) with 0% awake:
+07-28 01:42:56.923   589  1660 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+07-28 01:43:09.509  1888  1913 E AndroidRuntime: FATAL EXCEPTION: UiThreadHelper
+07-28 01:43:09.695   445  1064 E ResourceManagerMetrics: UidObserver: ActivityManager has died
+07-28 01:43:09.952  1961  1961 E AndroidRuntime: FATAL EXCEPTION: main
+07-28 01:43:10.094  1970  1970 E AndroidRuntime: FATAL EXCEPTION: main
+07-28 01:43:10.154   925   925 E AndroidRuntime: FATAL EXCEPTION: main
+07-28 01:43:10.174  1744  1744 E AndroidRuntime: FATAL EXCEPTION: main
+07-28 01:43:10.201  1989  1989 E AndroidRuntime: FATAL EXCEPTION: main
+exit_code: 0

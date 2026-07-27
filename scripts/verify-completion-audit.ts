@@ -317,6 +317,37 @@ const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-la
       result: string;
     };
   };
+  directStartAttempt: {
+    installEvidence: {
+      pushedApk: boolean;
+      exitCode: number;
+      packagePathPresent: boolean;
+      packageDumpPresent: boolean;
+      resolveActivity: boolean;
+      sysBootCompletedAfterInstall: string;
+    };
+    launchEvidence: {
+      exitCode: number;
+      status: string;
+      launchState: string;
+      activity: string;
+      totalTimeMs: number;
+      displayedMainActivity: boolean;
+      reactNativeMainStarted: boolean;
+    };
+    postLaunchEvidence: {
+      mainActivityVisibleAfter45s: boolean;
+      pidofExitCode: number;
+      activityDumpTimedOut: boolean;
+      gfxinfoTimedOut: boolean;
+      activityServiceMissingInTopDump: boolean;
+      systemUiAnrDialogPresent: boolean;
+      launcherFocusedAfter45s: boolean;
+      cpuPressureSaturated: boolean;
+      appCpuObservedInAnr: boolean;
+      result: string;
+    };
+  };
   checks: string[];
   limitation: string;
 };
@@ -722,8 +753,75 @@ assert.equal(
   "x86_release_installed_but_launcher_system_anr_prevented_app_foreground_validation",
   "x86_64 release runtime result changed unexpectedly",
 );
+assert.equal(nativeLaunchAttemptReport.directStartAttempt.installEvidence.pushedApk, true, "direct-start APK push evidence must be recorded");
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.installEvidence.packagePathPresent,
+  true,
+  "direct-start package path must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.installEvidence.packageDumpPresent,
+  true,
+  "direct-start package dump must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.installEvidence.resolveActivity,
+  true,
+  "direct-start MainActivity resolve evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.installEvidence.sysBootCompletedAfterInstall,
+  "1",
+  "direct-start boot-completed evidence must be recorded",
+);
+assert.equal(nativeLaunchAttemptReport.directStartAttempt.launchEvidence.exitCode, 0, "direct am start command must return successfully");
+assert.equal(nativeLaunchAttemptReport.directStartAttempt.launchEvidence.status, "ok", "direct am start status changed unexpectedly");
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.launchEvidence.activity,
+  "com.anonymous.bead_count/.MainActivity",
+  "direct am start activity mismatch",
+);
 assert(
-  /x86_64-only release APK reduced package size/.test(nativeLaunchAttemptReport.limitation),
+  nativeLaunchAttemptReport.directStartAttempt.launchEvidence.totalTimeMs > 30000,
+  "direct am start should record slow startup timing",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.launchEvidence.displayedMainActivity,
+  true,
+  "direct-start displayed MainActivity evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.launchEvidence.reactNativeMainStarted,
+  true,
+  "direct-start ReactNativeJS main evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.postLaunchEvidence.mainActivityVisibleAfter45s,
+  false,
+  "direct-start must not claim MainActivity stayed visible",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.postLaunchEvidence.activityDumpTimedOut,
+  true,
+  "direct-start activity dump timeout evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.postLaunchEvidence.gfxinfoTimedOut,
+  true,
+  "direct-start gfxinfo timeout evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.postLaunchEvidence.systemUiAnrDialogPresent,
+  true,
+  "direct-start systemui ANR evidence must be recorded",
+);
+assert.equal(
+  nativeLaunchAttemptReport.directStartAttempt.postLaunchEvidence.result,
+  "direct_am_start_reached_rn_main_but_runtime_services_timed_out",
+  "direct-start runtime result changed unexpectedly",
+);
+assert(
+  /direct am start probe bypassed monkey and reached MainActivity display/.test(nativeLaunchAttemptReport.limitation),
   "native launch attempt limitation must keep runtime validation gap explicit",
 );
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");

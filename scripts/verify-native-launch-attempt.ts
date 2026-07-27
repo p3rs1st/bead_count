@@ -89,6 +89,28 @@ const X86_RELEASE_RUNTIME_FILES = {
   api35Logcat: x86ReleaseRuntimeFile("android-api35-x86-release-logcat-tail.txt"),
   api35AppRelatedLogcat: x86ReleaseRuntimeFile("android-api35-x86-release-logcat-app-related.txt"),
 };
+const DIRECT_START_RUNTIME_DIR = path.join(ARTIFACT_DIR, "native-runtime-direct-start");
+const directStartRuntimeFile = (name: string) => path.join(DIRECT_START_RUNTIME_DIR, name);
+const DIRECT_START_RUNTIME_FILES = {
+  observedAt: directStartRuntimeFile("android-api35-direct-start-observed-at.txt"),
+  preflight: directStartRuntimeFile("android-api35-direct-start-preflight.txt"),
+  installAttempt: directStartRuntimeFile("android-api35-direct-start-install-attempt.txt"),
+  pmAppAfterInstall: directStartRuntimeFile("android-api35-direct-start-pm-app-after-install.txt"),
+  resolveActivity: directStartRuntimeFile("android-api35-direct-start-resolve-activity.txt"),
+  sysBootCompletedAfterInstall: directStartRuntimeFile("android-api35-direct-start-sys-boot-completed-after-install.txt"),
+  amStart: directStartRuntimeFile("android-api35-direct-start-am-start.txt"),
+  after45sScreenshot: directStartRuntimeFile("android-api35-direct-start-after-45s.png"),
+  screencapStatus: directStartRuntimeFile("android-api35-direct-start-screencap-after-45s-status.txt"),
+  window: directStartRuntimeFile("android-api35-direct-start-dumpsys-window.txt"),
+  activity: directStartRuntimeFile("android-api35-direct-start-dumpsys-activity.txt"),
+  activityTop: directStartRuntimeFile("android-api35-direct-start-dumpsys-activity-top.txt"),
+  processes: directStartRuntimeFile("android-api35-direct-start-dumpsys-processes.txt"),
+  gfxinfo: directStartRuntimeFile("android-api35-direct-start-gfxinfo.txt"),
+  package: directStartRuntimeFile("android-api35-direct-start-package.txt"),
+  pidofApp: directStartRuntimeFile("android-api35-direct-start-pidof-app.txt"),
+  logcat: directStartRuntimeFile("android-api35-direct-start-logcat-tail.txt"),
+  appRelatedLogcat: directStartRuntimeFile("android-api35-direct-start-logcat-app-related.txt"),
+};
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const localLibPath = () => {
@@ -206,6 +228,22 @@ const x86ReleaseApi35Logcat = readIfExists(X86_RELEASE_RUNTIME_FILES.api35Logcat
 const x86ReleaseApi35AppRelatedLogcat = readIfExists(X86_RELEASE_RUNTIME_FILES.api35AppRelatedLogcat);
 const x86ReleaseApi35SystemUiProcessBlock = processBlock(x86ReleaseApi35Processes, "com.android.systemui");
 const x86ReleaseApi35LauncherProcessBlock = processBlock(x86ReleaseApi35Processes, "com.google.android.apps.nexuslauncher");
+const directStartPreflight = readIfExists(DIRECT_START_RUNTIME_FILES.preflight);
+const directStartInstallAttempt = readIfExists(DIRECT_START_RUNTIME_FILES.installAttempt);
+const directStartPmAppAfterInstall = readIfExists(DIRECT_START_RUNTIME_FILES.pmAppAfterInstall);
+const directStartResolveActivity = readIfExists(DIRECT_START_RUNTIME_FILES.resolveActivity);
+const directStartSysBootCompletedAfterInstall = readIfExists(DIRECT_START_RUNTIME_FILES.sysBootCompletedAfterInstall);
+const directStartAmStart = readIfExists(DIRECT_START_RUNTIME_FILES.amStart);
+const directStartScreencapStatus = readIfExists(DIRECT_START_RUNTIME_FILES.screencapStatus);
+const directStartWindow = readIfExists(DIRECT_START_RUNTIME_FILES.window);
+const directStartActivity = readIfExists(DIRECT_START_RUNTIME_FILES.activity);
+const directStartActivityTop = readIfExists(DIRECT_START_RUNTIME_FILES.activityTop);
+const directStartProcesses = readIfExists(DIRECT_START_RUNTIME_FILES.processes);
+const directStartGfxinfo = readIfExists(DIRECT_START_RUNTIME_FILES.gfxinfo);
+const directStartPackage = readIfExists(DIRECT_START_RUNTIME_FILES.package);
+const directStartPidofApp = readIfExists(DIRECT_START_RUNTIME_FILES.pidofApp);
+const directStartLogcat = readIfExists(DIRECT_START_RUNTIME_FILES.logcat);
+const directStartAppRelatedLogcat = readIfExists(DIRECT_START_RUNTIME_FILES.appRelatedLogcat);
 
 const observedAttempt = {
   observedAt: "2026-07-27",
@@ -495,6 +533,64 @@ const x86OnlyReleaseAttempt = {
   ],
 };
 
+const directStartAttempt = {
+  observedAt: "2026-07-28",
+  avdName: "bead_count_api35_light",
+  serial: "emulator-5584",
+  packageName: "com.anonymous.bead_count",
+  installEvidence: {
+    command: `adb -s emulator-5584 install --no-streaming -r -t ${X86_RELEASE_APK_PATH}`,
+    pushedApk: /1 file pushed/.test(directStartInstallAttempt),
+    exitCode: Number(directStartInstallAttempt.match(/exit_code: (\d+)/)?.[1] ?? -1),
+    result: /exit_code: 124/.test(directStartInstallAttempt) ? "timed_out_after_push" : "unknown",
+    packagePath: directStartPmAppAfterInstall.match(/^package:.+$/m)?.[0] ?? "unknown",
+    packagePathPresent: /package:\/data\/app\/.+\/com\.anonymous\.bead_count-.+\/base\.apk/.test(
+      directStartPmAppAfterInstall,
+    ),
+    packageDumpPresent: /pkg=Package\{[^}]+ com\.anonymous\.bead_count\}/.test(directStartPackage),
+    resolveActivity: /com\.anonymous\.bead_count\/\.MainActivity/.test(directStartResolveActivity),
+    preflightPackageManagerAvailable: /settings_pm_before=package:/.test(directStartPreflight),
+    sysBootCompletedAfterInstall: directStartSysBootCompletedAfterInstall.match(/^1$/m)?.[0] ?? "unknown",
+  },
+  launchEvidence: {
+    command: "adb -s emulator-5584 shell am start -W -n com.anonymous.bead_count/.MainActivity",
+    exitCode: Number(directStartAmStart.match(/exit_code: (\d+)/)?.[1] ?? -1),
+    status: directStartAmStart.match(/^Status: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    launchState: directStartAmStart.match(/^LaunchState: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    activity: directStartAmStart.match(/^Activity: (.+)$/m)?.[1]?.trim() ?? "unknown",
+    totalTimeMs: Number(directStartAmStart.match(/^TotalTime: (\d+)/m)?.[1] ?? 0),
+    waitTimeMs: Number(directStartAmStart.match(/^WaitTime: (\d+)/m)?.[1] ?? 0),
+    displayedMainActivity: /Displayed com\.anonymous\.bead_count\/\.MainActivity/.test(directStartAppRelatedLogcat),
+    reactNativeMainStarted: /ReactNativeJS: Running "main"/.test(directStartAppRelatedLogcat),
+    safeAreaWarningAfterMain: /ReactNativeJS: SafeAreaView has been deprecated/.test(directStartAppRelatedLogcat),
+  },
+  postLaunchEvidence: {
+    focusedApp: directStartWindow.match(/mFocusedApp=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    currentFocus: directStartWindow.match(/mCurrentFocus=([^\n]+)/)?.[1]?.trim() ?? "unknown",
+    mainActivityVisibleAfter45s: /com\.anonymous\.bead_count\/\.MainActivity/.test(directStartActivity),
+    appPidAfter45s: directStartPidofApp.trim() || "unknown",
+    pidofExitCode: Number(directStartPidofApp.match(/exit_code: (\d+)/)?.[1] ?? -1),
+    activityDumpTimedOut: /SERVICE 'activity' DUMP TIMEOUT/.test(directStartProcesses),
+    gfxinfoTimedOut: /SERVICE 'gfxinfo' DUMP TIMEOUT/.test(directStartGfxinfo),
+    activityServiceMissingInTopDump: /Can't find service: activity/.test(directStartActivityTop),
+    screencapExitCode: Number(directStartScreencapStatus.match(/screencap_exit_code: (\d+)/)?.[1] ?? -1),
+    systemUiAnrDialogPresent: /Application Not Responding: com\.android\.systemui/.test(directStartWindow),
+    launcherFocusedAfter45s: /com\.google\.android\.apps\.nexuslauncher/.test(directStartWindow),
+    cpuPressureSaturated: /some avg10=100\.00/.test(directStartAppRelatedLogcat),
+    appCpuObservedInAnr: /\d+% \d+\/com\.anonymous\.bead_count/.test(directStartAppRelatedLogcat),
+    result: "direct_am_start_reached_rn_main_but_runtime_services_timed_out",
+  },
+  artifacts: artifactEntries(DIRECT_START_RUNTIME_FILES),
+  checks: [
+    "Direct am start resolved com.anonymous.bead_count/.MainActivity and returned Status: ok",
+    "ActivityTaskManager logged Displayed com.anonymous.bead_count/.MainActivity and ReactNativeJS logged Running \"main\"",
+    "The direct start took about 40 seconds in the no-KVM emulator",
+    "After 45 seconds, focus had returned to Nexus Launcher while SystemUI ANR was still present",
+    "activity and gfxinfo dumps timed out or became unavailable, and pidof did not find a live bead_count process",
+    "Direct am start is closer than monkey launch but still does not provide usable picker/share/gesture/native visual validation",
+  ],
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
@@ -537,6 +633,7 @@ const report = {
   releaseApkAttempt,
   api30DirectReleaseAttempt,
   x86OnlyReleaseAttempt,
+  directStartAttempt,
   observedLog: {
     path: OBSERVED_LOG_PATH,
     presentAtGeneration: Boolean(observedLog),
@@ -553,9 +650,10 @@ const report = {
     "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation",
     "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch",
     "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation",
+    "A direct am start attempt reached MainActivity display and ReactNativeJS main, but activity/gfxinfo services timed out before usable native validation",
   ],
   limitation:
-    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
+    "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out, the app process was not alive at the final pidof probe, and native picker, share-sheet, gesture, responsiveness, and native visual review remain blocked.",
 };
 
 assert.equal(report.sdk.localLibsPresent, true, "local Android emulator libraries are missing");
@@ -758,9 +856,88 @@ for (const artifact of Object.values(report.x86OnlyReleaseAttempt.artifacts)) {
   assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
   assert(artifact.bytes > 0, `${artifact.path} is empty`);
 }
+assert.equal(report.directStartAttempt.installEvidence.pushedApk, true, "direct-start APK push evidence is missing");
+assert.equal(report.directStartAttempt.installEvidence.exitCode, 124, "direct-start install timeout exit code changed unexpectedly");
+assert.equal(report.directStartAttempt.installEvidence.packagePathPresent, true, "direct-start package path was not recorded");
+assert.equal(report.directStartAttempt.installEvidence.packageDumpPresent, true, "direct-start package dump was not recorded");
+assert.equal(report.directStartAttempt.installEvidence.resolveActivity, true, "direct-start MainActivity resolve evidence is missing");
+assert.equal(
+  report.directStartAttempt.installEvidence.sysBootCompletedAfterInstall,
+  "1",
+  "direct-start boot-completed evidence is missing",
+);
+assert.equal(report.directStartAttempt.launchEvidence.exitCode, 0, "direct am start command failed");
+assert.equal(report.directStartAttempt.launchEvidence.status, "ok", "direct am start status changed unexpectedly");
+assert.equal(report.directStartAttempt.launchEvidence.launchState, "COLD", "direct am start launch state changed unexpectedly");
+assert.equal(
+  report.directStartAttempt.launchEvidence.activity,
+  "com.anonymous.bead_count/.MainActivity",
+  "direct am start activity changed unexpectedly",
+);
+assert(report.directStartAttempt.launchEvidence.totalTimeMs > 30000, "direct am start total time should record slow startup");
+assert.equal(
+  report.directStartAttempt.launchEvidence.displayedMainActivity,
+  true,
+  "direct-start displayed MainActivity log is missing",
+);
+assert.equal(
+  report.directStartAttempt.launchEvidence.reactNativeMainStarted,
+  true,
+  "direct-start ReactNativeJS main log is missing",
+);
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.mainActivityVisibleAfter45s,
+  false,
+  "direct-start should not claim MainActivity stayed visible after 45s",
+);
+assert.equal(report.directStartAttempt.postLaunchEvidence.pidofExitCode, 1, "direct-start pidof result changed unexpectedly");
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.activityDumpTimedOut,
+  true,
+  "direct-start activity dump timeout evidence is missing",
+);
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.gfxinfoTimedOut,
+  true,
+  "direct-start gfxinfo timeout evidence is missing",
+);
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.activityServiceMissingInTopDump,
+  true,
+  "direct-start activity service failure evidence is missing",
+);
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.systemUiAnrDialogPresent,
+  true,
+  "direct-start systemui ANR evidence is missing",
+);
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.launcherFocusedAfter45s,
+  true,
+  "direct-start launcher focus evidence is missing",
+);
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.cpuPressureSaturated,
+  true,
+  "direct-start CPU pressure evidence is missing",
+);
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.appCpuObservedInAnr,
+  true,
+  "direct-start app CPU observation is missing",
+);
+assert.equal(
+  report.directStartAttempt.postLaunchEvidence.result,
+  "direct_am_start_reached_rn_main_but_runtime_services_timed_out",
+  "unexpected direct-start result",
+);
+for (const artifact of Object.values(report.directStartAttempt.artifacts)) {
+  assert.equal(artifact.presentAtGeneration, true, `${artifact.path} is missing`);
+  assert(artifact.bytes > 0, `${artifact.path} is empty`);
+}
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
-  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, and x86_64-only release launcher/system ANR blocker.",
+  "Native launch attempts recorded: API 30 Expo Go crash, API 35 debug APK ANR, API 35 release APK system-ANR blocker, x86_64-only release launcher/system ANR blocker, and direct am start runtime-service blocker.",
 );

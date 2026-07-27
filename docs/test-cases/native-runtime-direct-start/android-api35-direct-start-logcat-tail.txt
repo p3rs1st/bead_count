@@ -1,0 +1,1059 @@
+--------- beginning of system
+07-28 01:42:23.719  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.asl_in_apk_app_metadata_source = true
+07-28 01:42:23.719  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.component_state_changed_metrics = true
+07-28 01:42:23.719  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.disallow_sdk_libs_to_be_apps = false
+07-28 01:42:23.719  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.emergency_install_permission = true
+07-28 01:42:23.720  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.encode_app_intent = true
+07-28 01:42:23.720  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.fix_duplicated_flags = true
+07-28 01:42:23.720  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.fix_system_apps_first_install_time = true
+07-28 01:42:23.720  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.force_multi_arch_native_libs_match = true
+--------- beginning of main
+07-28 01:42:23.868   589  1940 I system_server: libdebuggerd_client: done dumping process 1719
+07-28 01:42:24.025  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.get_package_info = true
+07-28 01:42:24.026  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.get_package_info_with_fd = false
+07-28 01:42:24.026  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.get_package_storage_stats = true
+07-28 01:42:24.026  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.get_resolved_apk_path = true
+07-28 01:42:24.026  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.improve_home_app_behavior = true
+07-28 01:42:24.027  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.improve_install_dont_kill = true
+07-28 01:42:24.027  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.improve_install_freeze = false
+07-28 01:42:24.027  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.introduce_media_processing_type = true
+07-28 01:42:24.027  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.lightweight_invisible_label_detection = true
+07-28 01:42:24.027  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.min_target_sdk_24 = true
+07-28 01:42:24.027  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.nullable_data_dir = true
+07-28 01:42:24.028  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.package_restart_query_disabled_by_default = false
+07-28 01:42:24.028  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.provide_info_of_apk_in_apex = true
+07-28 01:42:24.028  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.quarantined_enabled = false
+07-28 01:42:24.116  1888  1949 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+07-28 01:42:24.227  1888  1888 D TouchInteractionService: disposeEventHandlers: Reason: Initializing input monitor due to: onNavigationModeChanged()
+07-28 01:42:24.248   589   736 D OomAdjuster: Not killing cached processes
+07-28 01:42:24.350  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.read_install_info = true
+07-28 01:42:24.350  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.recoverability_detection = true
+07-28 01:42:24.350  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.relative_reference_intent_filters = true
+07-28 01:42:24.350  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.restrict_nonpreloads_system_shareduids = true
+07-28 01:42:24.351  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.rollback_lifetime = true
+07-28 01:42:24.351  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.sdk_lib_independence = false
+07-28 01:42:24.351  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.set_pre_verified_domains = true
+07-28 01:42:24.351  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.stay_stopped = true
+07-28 01:42:24.351  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.use_art_service_v2 = true
+07-28 01:42:24.352  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.use_pia_v2 = false
+07-28 01:42:24.352  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.pm.wait_application_killed = false
+07-28 01:42:24.352  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.res.asset_file_descriptor_frro = true
+07-28 01:42:24.352  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.res.default_locale = true
+07-28 01:42:24.430  1888  1888 D InputMonitorCompat: Input monitor (swipe-up-disp0) created
+07-28 01:42:24.437  1888  1888 D InputMonitorCompat: Input event receiver for monitor (swipe-up-disp0) created
+07-28 01:42:24.465  1888  1888 D TouchInteractionService: Touch service connected: user=0
+07-28 01:42:24.538   589   629 W Looper  : Drained
+07-28 01:42:24.594   589   589 V NotificationManagerService$NotificationListeners: 0 notification listener service connected: ComponentInfo{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener}
+07-28 01:42:24.697  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.res.font_scale_converter_public = true
+07-28 01:42:24.697  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.res.manifest_flagging = true
+07-28 01:42:24.697  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.res.nine_patch_frro = true
+07-28 01:42:24.697  1581  1581 V AconfigFlags: Read Aconfig default flag value android.content.res.register_resource_paths = true
+07-28 01:42:24.697  1581  1581 V AconfigFlags: Read Aconfig default flag value android.crashrecovery.flags.allow_rescue_party_flag_resets = false
+07-28 01:42:24.698  1581  1581 V AconfigFlags: Read Aconfig default flag value android.crashrecovery.flags.enable_crashrecovery = false
+07-28 01:42:24.698  1581  1581 V AconfigFlags: Read Aconfig default flag value android.crashrecovery.flags.recoverability_detection = true
+07-28 01:42:24.698  1581  1581 V AconfigFlags: Read Aconfig default flag value android.crashrecovery.flags.reenable_settings_resets = false
+07-28 01:42:24.698  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.clear_credentials_fix_enabled = true
+07-28 01:42:24.698  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.clear_session_enabled = true
+07-28 01:42:24.699  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.configurable_selector_ui_enabled = true
+07-28 01:42:24.699  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.credman_biometric_api_enabled = true
+07-28 01:42:24.699  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.hybrid_filter_opt_fix_enabled = true
+07-28 01:42:24.699  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.instant_apps_enabled = true
+07-28 01:42:24.699  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.new_framework_metrics = false
+07-28 01:42:24.699  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.new_settings_intents = true
+07-28 01:42:24.700  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.new_settings_ui = true
+07-28 01:42:24.700  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.selector_ui_improvements_enabled = true
+07-28 01:42:24.700  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.settings_activity_enabled = true
+07-28 01:42:24.829  1888  1888 I Choreographer: Skipped 867 frames!  The application may be doing too much work on its main thread.
+07-28 01:42:24.993   589  1385 D CoreBackPreview: Window{5e781d2 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f6d532e, mPriority=-1, mIsAnimationCallback=false}
+07-28 01:42:25.023   589  1385 D CoreBackPreview: Window{5e781d2 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4789ecf, mPriority=0, mIsAnimationCallback=true}
+07-28 01:42:25.024  1888  1932 W s.nexuslauncher: Long monitor contention with owner ViewPool-init (1931) at android.content.res.XmlBlock android.content.res.AssetManager.openXmlBlockAsset(int, java.lang.String)(AssetManager.java:1209) waiters=1 in boolean android.content.res.AssetManager.getResourceValue(int, int, android.util.TypedValue, boolean) for 179ms
+07-28 01:42:25.043  1877  1877 D CarrierIdProvider: onCreate
+07-28 01:42:25.113  1581  1581 V AconfigFlags: Read Aconfig default flag value android.credentials.flags.wear_credential_manager_enabled = false
+07-28 01:42:25.113  1581  1581 V AconfigFlags: Read Aconfig default flag value android.database.sqlite.simple_sql_comment_scanner = true
+07-28 01:42:25.114  1581  1581 V AconfigFlags: Read Aconfig default flag value android.database.sqlite.sqlite_allow_temp_tables = true
+07-28 01:42:25.114  1581  1581 V AconfigFlags: Read Aconfig default flag value android.database.sqlite.sqlite_apis_35 = true
+07-28 01:42:25.114  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.biometrics.add_key_agreement_crypto_object = false
+07-28 01:42:25.114  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.biometrics.custom_biometric_prompt = true
+07-28 01:42:25.114  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.biometrics.get_op_id_crypto_object = true
+07-28 01:42:25.115  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.biometrics.last_authentication_time = true
+07-28 01:42:25.115  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.biometrics.mandatory_biometrics = false
+07-28 01:42:25.115  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.devicestate.feature.flags.device_state_property_api = true
+07-28 01:42:25.115  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.flags.overlayproperties_class_api = true
+07-28 01:42:25.115  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.radio.hd_radio_improved = true
+07-28 01:42:25.115  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.usb.flags.enable_input_power_limited_warning = true
+07-28 01:42:25.116  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.usb.flags.enable_interface_name_device_filter = false
+07-28 01:42:25.116  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.usb.flags.enable_is_mode_change_supported_api = true
+07-28 01:42:25.116  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.usb.flags.enable_is_pd_compliant_api = true
+07-28 01:42:25.210  1888  1888 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+07-28 01:42:25.309   589   589 W Looper  : Drained
+07-28 01:42:25.422  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.usb.flags.enable_report_usb_data_compliance_warning = true
+07-28 01:42:25.422  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.usb.flags.enable_usb_data_compliance_warning = true
+07-28 01:42:25.423  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.usb.flags.enable_usb_data_signal_staking = true
+07-28 01:42:25.423  1581  1581 V AconfigFlags: Read Aconfig default flag value android.hardware.usb.flags.enable_usb_sysfs_midi_identification = false
+07-28 01:42:25.423  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.enable_location_bypass = false
+07-28 01:42:25.423  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.fix_service_watcher = true
+07-28 01:42:25.423  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.geoid_heights_via_altitude_hal = true
+07-28 01:42:25.424  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.gnss_api_measurement_request_work_source = true
+07-28 01:42:25.424  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.gnss_api_navic_l1 = true
+07-28 01:42:25.424  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.gnss_call_stop_before_set_position_mode = true
+07-28 01:42:25.424  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.gnss_configuration_from_resource = true
+07-28 01:42:25.513  1858  1858 W dex2oat64: Verification of void com.canhub.cropper.CropImageOptions.<init>(boolean, boolean, com.canhub.cropper.CropImageView$CropShape, com.canhub.cropper.CropImageView$CropCornerShape, float, float, float, com.canhub.cropper.CropImageView$Guidelines, com.canhub.cropper.CropImageView$ScaleType, boolean, boolean, boolean, int, boolean, boolean, boolean, boolean, int, float, boolean, int, int, float, int, float, float, float, int, int, float, int, int, int, int, int, int, int, int, java.lang.CharSequence, int, java.lang.Integer, android.net.Uri, android.graphics.Bitmap$CompressFormat, int, int, int, com.canhub.cropper.CropImageView$RequestSizeOptions, boolean, android.graphics.Rect, int, boolean, boolean, boolean, int, boolean, boolean, java.lang.CharSequence, int, boolean, boolean, java.lang.String, java.util.List, float, int, java.lang.String, int, java.lang.Integer, java.lang.Integer, java.lang.Integer, java.lang.Integer, int, int, int, kotlin.jvm.internal.DefaultConstructorMarker) took 112.842ms (9561.98 bytecodes/s) (59432B approximate peak alloc)
+07-28 01:42:25.557   589   589 W Looper  : Slow dispatch took 717ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ServiceDispatcher$RunConnection@6609a06 m=0
+07-28 01:42:25.626  1877  1877 D CarrierIdProvider$CarrierIdDatabaseHelper: CarrierIdDatabaseHelper: 5
+07-28 01:42:25.639   589   589 W Looper  : Slow delivery took 725ms main h=android.os.Handler c=ServiceConnector@572(Intent { act=android.permission.PermissionControllerService cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl }, user: 0)[Unbinding...] m=0
+07-28 01:42:25.681  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.location_bypass = true
+07-28 01:42:25.681  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.location_validation = true
+07-28 01:42:25.681  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.new_geocoder = true
+07-28 01:42:25.681  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.release_supl_connection_on_timeout = true
+07-28 01:42:25.681  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.replace_future_elapsed_realtime_jni = true
+07-28 01:42:25.682  1581  1581 V AconfigFlags: Read Aconfig default flag value android.location.flags.subscriptions_changed_listener_thread = false
+07-28 01:42:25.682  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.auto_public_volume_api_hardening = false
+07-28 01:42:25.682  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.automatic_bt_device_type = true
+07-28 01:42:25.682  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.feature_spatial_audio_headtracking_low_latency = false
+07-28 01:42:25.682  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.focus_exclusive_with_recording = true
+07-28 01:42:25.683  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.focus_freeze_test_api = true
+07-28 01:42:25.683  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.foreground_audio_control = false
+07-28 01:42:25.683  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.loudness_configurator_api = true
+07-28 01:42:25.683  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.mute_background_audio = false
+07-28 01:42:25.683  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.ro_foreground_audio_control = true
+07-28 01:42:25.683  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.ro_volume_ringer_api_hardening = false
+07-28 01:42:25.684  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.sco_managed_by_audio = false
+07-28 01:42:25.684  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.supported_device_types_api = true
+07-28 01:42:25.684  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audio.volume_ringer_api_hardening = false
+07-28 01:42:25.860   589   778 I StorageSessionController: Notifying volume state changed for session with id: emulated;0
+07-28 01:42:25.957   589  1460 W system_server: Long monitor contention with owner bgres-controller (655) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:1007) waiters=1 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 220ms
+07-28 01:42:25.980   589   589 W Looper  : Slow dispatch took 106ms main h=android.app.ActivityThread$H c=android.os.storage.StorageManager$StorageEventListenerDelegate$$ExternalSyntheticLambda3@5be5719 m=0
+07-28 01:42:25.324  1396  1631 W Looper  : Slow dispatch took 10118ms android.bg h=android.os.Handler c=android.service.storage.ExternalStorageService$ExternalStorageServiceWrapper$$ExternalSyntheticLambda0@323dfd9 m=0
+07-28 01:42:26.069  1396  1631 V MediaProvider: attachVolume() called for external_primary with state:mounted
+07-28 01:42:26.125   589  1039 W system_server: Long monitor contention with owner bgres-controller (655) at java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object)(PropertyInvalidatedCache.java:1007) waiters=0 in java.lang.Object android.app.PropertyInvalidatedCache.query(java.lang.Object) for 719ms
+07-28 01:42:26.167  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audiopolicy.audio_mix_ownership = true
+07-28 01:42:26.167  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audiopolicy.audio_mix_policy_ordering = false
+07-28 01:42:26.167  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audiopolicy.audio_mix_test_api = true
+07-28 01:42:26.167  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audiopolicy.audio_policy_update_mixing_rules_api = true
+07-28 01:42:26.167  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audiopolicy.enable_fade_manager_configuration = true
+07-28 01:42:26.168  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audiopolicy.multi_zone_audio = false
+07-28 01:42:26.168  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.audiopolicy.record_audio_device_aware_permission = true
+07-28 01:42:26.168  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.aidl_hal_input_surface = false
+07-28 01:42:26.270   589   896 W Looper  : Slow dispatch took 553ms android.perm h=android.os.Handler c=com.android.internal.infra.ServiceConnector$Impl$$ExternalSyntheticLambda0@f24d9bf m=0
+07-28 01:42:26.437   589  1460 W system_server: Long monitor contention with owner android.perm (896) at android.util.Pair com.android.server.am.ProcessList.getNumForegroundServices()(ProcessList.java:5630) waiters=1 in android.app.ContentProviderHolder com.android.server.am.ContentProviderHelper.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, int, java.lang.String, java.lang.String, boolean, int) for 317ms
+07-28 01:42:26.448  1888  1888 D OverviewActionsView: updateActionButtonsVisibility() called: showSingleTaskActions = [true], showGroupActions = [false]
+07-28 01:42:26.481  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.dynamic_color_aspects = true
+07-28 01:42:26.482  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.hlg_editing = true
+07-28 01:42:26.482  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.in_process_sw_audio_codec = false
+07-28 01:42:26.482  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.in_process_sw_audio_codec_support = false
+07-28 01:42:26.482  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.input_surface_throttle = true
+07-28 01:42:26.483  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.large_audio_frame_finish = true
+07-28 01:42:26.483  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.native_capabilites = false
+07-28 01:42:26.483  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.null_output_surface = true
+07-28 01:42:26.483  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.null_output_surface_support = true
+07-28 01:42:26.483  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.region_of_interest = true
+07-28 01:42:26.484  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.region_of_interest_support = true
+07-28 01:42:26.484  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.set_callback_stall = false
+07-28 01:42:26.484  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.set_state_early = true
+07-28 01:42:26.408   925   961 W Looper  : Slow dispatch took 267ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.DisplayInsetsController$PerDisplay$DisplayWindowInsetsControllerImpl$$ExternalSyntheticLambda3@8379c98 m=0
+07-28 01:42:26.504   589   727 W system_server: Long monitor contention with owner android.perm (896) at void com.android.server.am.OomAdjusterModernImpl.performUpdateOomAdjPendingTargetsLocked(int)(OomAdjusterModernImpl.java:919) waiters=0 in int com.android.server.am.ActivityManagerService.getUidState(int) for 260ms
+07-28 01:42:26.521   589  1460 W ContentProviderHelper: Slow operation: 83ms so far, now at getContentProviderImpl: before checkContentProviderPermission
+07-28 01:42:26.521   589  1460 W ContentProviderHelper: Slow operation: 84ms so far, now at getContentProviderImpl: after checkContentProviderPermission
+07-28 01:42:26.522   589  1460 W ContentProviderHelper: Slow operation: 84ms so far, now at getContentProviderImpl: incProviderCountLocked
+07-28 01:42:26.522   589  1460 W ContentProviderHelper: Slow operation: 84ms so far, now at getContentProviderImpl: before updateLruProcess
+07-28 01:42:26.522   589  1460 W ContentProviderHelper: Slow operation: 85ms so far, now at getContentProviderImpl: after updateLruProcess
+07-28 01:42:26.523   589  1460 W ContentProviderHelper: Slow operation: 85ms so far, now at getContentProviderImpl: before updateOomAdj
+07-28 01:42:26.529   925   961 V WindowManagerShell: Transition requested (#5): android.os.BinderProxy@6f42cf1 TransitionRequestInfo { type = CHANGE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f0ec0d6, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 5 }
+07-28 01:42:26.530   925   961 V WindowManagerShell: RemoteTransition directly requested for (#5) android.os.BinderProxy@6f42cf1: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f0ec0d6, appThread = null, debugName = null }
+07-28 01:42:26.569   589  1790 W system_server: Long monitor contention with owner binder:589_B (1356) at void com.android.server.wm.TaskFragmentOrganizerController.applyTransaction(android.window.WindowContainerTransaction, int, boolean, android.window.RemoteTransition)(TaskFragmentOrganizerController.java:625) waiters=0 in void com.android.server.wm.WindowManagerService.registerSystemGestureExclusionListener(android.view.ISystemGestureExclusionListener, int) for 1.392s
+07-28 01:42:26.659   335   335 I netd    : tetherGetStats() -> {[]} <22.96ms>
+07-28 01:42:26.685   589  1460 W ContentProviderHelper: Slow operation: 247ms so far, now at getContentProviderImpl: after updateOomAdj
+07-28 01:42:26.724   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+07-28 01:42:26.777   925   961 W Looper  : Slow dispatch took 248ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@38d7f57 m=0
+07-28 01:42:26.801   589  1460 W ContentProviderHelper: Slow operation: 363ms so far, now at getContentProviderImpl: done!
+07-28 01:42:26.484  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.stop_hal_before_surface = true
+07-28 01:42:26.929  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.codec.teamfood = false
+07-28 01:42:26.929  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.midi.virtual_ump = true
+07-28 01:42:26.929  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.soundtrigger.sound_trigger_generic_model_api = false
+07-28 01:42:26.930  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.tv.flags.broadcast_visibility_types = false
+07-28 01:42:26.930  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.tv.flags.enable_ad_service_fw = false
+07-28 01:42:26.930  1581  1581 V AconfigFlags: Read Aconfig default flag value android.media.tv.flags.tiaf_v_apis = false
+07-28 01:42:26.930  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.add_ui_for_sounds_from_background_users = false
+07-28 01:42:26.930  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.allow_main_user_to_access_blocked_number_provider = false
+07-28 01:42:26.930  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.allow_resolver_sheet_for_private_space = true
+07-28 01:42:26.931  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.avatar_sync = true
+07-28 01:42:26.931  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.bind_wallpaper_service_on_its_own_thread_during_a_user_switch = true
+07-28 01:42:26.931  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.block_private_space_creation = true
+07-28 01:42:26.931  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.delete_private_space_from_reset = true
+07-28 01:42:26.931  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.disable_private_space_items_on_home = true
+07-28 01:42:26.932  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_biometrics_to_unlock_private_space = true
+07-28 01:42:26.932  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_hiding_profiles = true
+07-28 01:42:26.932  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_launcher_apps_hidden_profile_checks = true
+07-28 01:42:27.039   589   632 W BLASTSyncEngine: Sync group 5 timeout
+07-28 01:42:27.039   589   632 W BLASTSyncEngine: Sync group 5 timed-out because not ready. If you see this, please file a bug.
+07-28 01:42:27.040   589   632 E Transition: #5 readiness timeout, used=true deferReadyDepth=1 group={Display{#0 state=ON size=720x1280 ROTATION_0}=false}
+07-28 01:42:27.041   401   479 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10178 pid=1888
+07-28 01:42:27.042   401   479 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10178 => denied (24068 us)
+07-28 01:42:27.044   401   479 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10178 => granted (1891 us)
+07-28 01:42:27.049   401   479 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10178 => granted (5003 us)
+07-28 01:42:27.154  1888  1888 I SsCardPagerAdapter: [rmv] Rendering flag - enabled: false 
+07-28 01:42:27.155   925  1876 V WindowManagerShell: onTransitionReady(transaction=2529735737679)
+07-28 01:42:27.172  1888  1888 I SsCardPagerAdapter: Use UI template for the feature: 1
+07-28 01:42:27.226   589  1790 W system_server: Long monitor contention with owner android.anim (633) at void com.android.server.wm.WindowAnimator.lambda$new$1(long)(WindowAnimator.java:103) waiters=2 in void com.android.server.wm.ActivityClientController.setRequestedOrientation(android.os.IBinder, int) for 631ms
+07-28 01:42:27.243   925   961 V WindowManagerShell: onTransitionReady (#5) android.os.BinderProxy@6f42cf1: {id=5 t=CHANGE f=0x0 trk=0 r=[] c=[]}
+07-28 01:42:27.244   925   961 V WindowManagerShell: No transition roots in (#5) android.os.BinderProxy@6f42cf1@0 so abort
+07-28 01:42:27.289   925   961 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#5) android.os.BinderProxy@6f42cf1@0
+07-28 01:42:26.932  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_permission_to_access_hidden_profiles = true
+07-28 01:42:27.290  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_private_space_autolock_on_restarts = true
+07-28 01:42:27.290  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_private_space_features = true
+07-28 01:42:27.291  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_private_space_intent_redirection = true
+07-28 01:42:27.291  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_ps_sensitive_notifications_toggle = true
+07-28 01:42:27.291  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.enable_system_user_only_for_services_and_providers = true
+07-28 01:42:27.291  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.fix_avatar_concurrent_file_write = false
+07-28 01:42:27.291  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.fix_avatar_picker_read_back_order = true
+07-28 01:42:27.292  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.fix_avatar_picker_selected_read_back = true
+07-28 01:42:27.292  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.handle_interleaved_settings_for_private_space = true
+07-28 01:42:27.292  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.move_quiet_mode_operations_to_separate_thread = true
+07-28 01:42:27.292  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.new_multiuser_settings_ux = false
+07-28 01:42:27.334   589  1790 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_IGNORE_REQUESTED_ORIENTATION
+07-28 01:42:27.335   589  1790 W OptProp : Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_IGNORING_ORIENTATION_REQUEST_WHEN_LOOP_DETECTED
+07-28 01:42:27.373   589   629 V WindowManager: Sent Transition (#5) createdAt=07-28 01:42:25.030 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@1ad051, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 5 }
+07-28 01:42:27.374   589   629 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+07-28 01:42:27.374   589   629 V WindowManager:     info={id=5 t=CHANGE f=0x0 trk=0 r=[] c=[]}
+07-28 01:42:27.374   589   629 W Looper  : Slow dispatch took 140ms android.fg h=android.os.Handler c=com.android.server.wm.TransitionController$Logger@68990b6 m=0
+07-28 01:42:27.573  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.reorder_wallpaper_during_user_switch = true
+07-28 01:42:27.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.restrict_quiet_mode_credential_bug_fix_to_managed_profiles = true
+07-28 01:42:27.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.save_global_and_guest_restrictions_on_system_user_xml = false
+07-28 01:42:27.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.save_global_and_guest_restrictions_on_system_user_xml_read_only = false
+07-28 01:42:27.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.schedule_stop_of_background_user = false
+07-28 01:42:27.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.set_power_mode_during_user_switch = true
+07-28 01:42:27.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.show_set_screen_lock_dialog = true
+07-28 01:42:27.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.start_user_before_scheduled_alarms = false
+07-28 01:42:27.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.support_autolock_for_private_space = true
+07-28 01:42:27.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.support_communal_profile = false
+07-28 01:42:27.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.support_communal_profile_nextgen = false
+07-28 01:42:27.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.use_all_cpus_during_user_switch = true
+07-28 01:42:27.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.multiuser.use_private_space_icon_in_biometric_prompt = true
+07-28 01:42:27.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.platform.flags.ipsec_transform_state = false
+07-28 01:42:27.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.platform.flags.powered_off_finding_platform = true
+07-28 01:42:27.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.platform.flags.register_nsd_offload_engine = false
+07-28 01:42:27.580  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.vcn.allow_disable_ipsec_loss_detector = true
+07-28 01:42:27.580  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.vcn.enforce_main_user = true
+07-28 01:42:27.580  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.vcn.evaluate_ipsec_loss_on_lp_nc_change = true
+07-28 01:42:27.609   589  1356 W system_server: Long monitor contention with owner binder:589_1C (1790) at void com.android.server.wm.ActivityClientController.setRequestedOrientation(android.os.IBinder, int)(ActivityClientController.java:832) waiters=0 in void com.android.server.wm.BLASTSyncEngine$SyncGroup$1CommitCallback.onCommitted(android.view.SurfaceControl$Transaction) for 335ms
+07-28 01:42:27.655   589  1460 W system_server: Long monitor contention with owner binder:589_1C (1790) at void com.android.server.wm.ActivityClientController.setRequestedOrientation(android.os.IBinder, int)(ActivityClientController.java:832) waiters=1 in void com.android.server.wm.WindowOrganizerController.finishTransition(android.os.IBinder, android.window.WindowContainerTransaction) for 342ms
+07-28 01:42:27.728   925   961 V WindowManagerShell: Track 0 became idle
+07-28 01:42:27.728   925   961 V WindowManagerShell: All active transition animations finished
+07-28 01:42:27.738   925   961 W Looper  : Slow dispatch took 495ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@a8da72d m=0
+07-28 01:42:27.797   925   961 W Looper  : Slow dispatch took 58ms wmshell.main h=android.os.Handler c=null m=13
+07-28 01:42:27.819   589   629 V WindowManager: Finish Transition (#5): created at 07-28 01:42:25.030 collect-started=25.364ms request-sent=1420.692ms started=1677.943ms ready=-515245.867ms sent=2063.693ms finished=2642.32ms
+07-28 01:42:27.855  1888  1932 W s.nexuslauncher: Long monitor contention with owner ViewPool-init (1931) at void android.content.res.XmlBlock$Parser.close()(XmlBlock.java:613) waiters=0 in void android.content.res.XmlBlock$Parser.close() for 340ms
+07-28 01:42:27.936  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.vcn.handle_seq_num_leap = true
+07-28 01:42:27.936  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.vcn.network_metric_monitor = true
+07-28 01:42:27.936  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.vcn.safe_mode_config = true
+07-28 01:42:27.937  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.vcn.safe_mode_timeout_config = true
+07-28 01:42:27.937  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.vcn.validate_network_on_ipsec_loss = true
+07-28 01:42:27.937  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.wifi.flags.get_device_cross_akm_roaming_support = true
+07-28 01:42:27.937  1581  1581 V AconfigFlags: Read Aconfig default flag value android.net.wifi.flags.network_provider_battery_charging_status = true
+07-28 01:42:27.937  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.enable_nfc_charging = false
+07-28 01:42:27.938  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.enable_nfc_mainline = true
+07-28 01:42:27.946   589   629 W Looper  : Slow dispatch took 128ms android.fg h=android.os.Handler c=com.android.server.wm.Transition$$ExternalSyntheticLambda0@d5f6fc1 m=0
+07-28 01:42:27.954   589  1941 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_1932963140115652382.txt
+07-28 01:42:27.979  1888  1888 D SsBaseTemplateCard: No text view can be set up
+07-28 01:42:27.983  1888  1888 D SsBaseTemplateCard: Passed-in item info is null
+07-28 01:42:27.984  1888  1888 D SsBaseTemplateCard: Passed-in item info is null
+07-28 01:42:27.985  1888  1888 D SsBaseTemplateCard: Passed-in item info is null
+07-28 01:42:27.985  1888  1888 I SsBaseTemplateCard: Secondary card pane is null
+07-28 01:42:28.049  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.enable_nfc_reader_option = true
+07-28 01:42:28.049  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.enable_nfc_set_discovery_tech = true
+07-28 01:42:28.049  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.enable_nfc_user_restriction = true
+07-28 01:42:28.049  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.enable_tag_detection_broadcasts = false
+07-28 01:42:28.050  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.nfc_observe_mode = true
+07-28 01:42:28.050  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.nfc_observe_mode_st_shim = true
+07-28 01:42:28.050  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.nfc_oem_extension = false
+07-28 01:42:28.050  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.nfc_read_polling_loop = true
+07-28 01:42:28.050  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.nfc_read_polling_loop_st_shim = true
+07-28 01:42:28.051  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.nfc_set_default_disc_tech = false
+07-28 01:42:28.051  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.nfc_state_change = false
+07-28 01:42:28.051  1581  1581 V AconfigFlags: Read Aconfig default flag value android.nfc.nfc_vendor_cmd = true
+07-28 01:42:28.051  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_fmq_eager_send = false
+07-28 01:42:28.051  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_gpu_report_actual_work_duration = true
+07-28 01:42:28.051  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_hwui_gpu = false
+07-28 01:42:28.052  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_measure_during_input_event_boost = false
+07-28 01:42:28.052  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_obtainview_boost = false
+07-28 01:42:28.052  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_platform_power_efficiency = false
+07-28 01:42:28.065   589  1941 I ActivityManager: Collecting stacks for pid 1877 into temporary file temp_anr_1932963140115652382.txt
+07-28 01:42:28.052  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_prefer_power_efficiency = true
+07-28 01:42:28.313  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_use_fmq_channel = true
+07-28 01:42:28.313  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.adpf_use_fmq_channel_fixed = false
+07-28 01:42:28.314  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.allow_private_profile = true
+07-28 01:42:28.314  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.allow_thermal_headroom_thresholds = true
+07-28 01:42:28.314  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.android_os_build_vanilla_ice_cream = false
+07-28 01:42:28.314  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.battery_part_status_api = true
+07-28 01:42:28.314  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.battery_saver_supported_check_api = false
+07-28 01:42:28.315  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.battery_service_support_current_adb_command = false
+07-28 01:42:28.315  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.bugreport_mode_max_value = true
+07-28 01:42:28.315  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.disallow_cellular_null_ciphers_restriction = false
+07-28 01:42:28.315  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.message_queue_tail_tracking = true
+07-28 01:42:28.315  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.perfetto_sdk_tracing = false
+07-28 01:42:28.315  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.remove_app_profiler_pss_collection = true
+07-28 01:42:28.316  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.security_state_service = true
+07-28 01:42:28.316  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.state_of_health_public = false
+07-28 01:42:28.316  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.storage_lifetime_api = true
+07-28 01:42:28.319  1888  1913 D InputMonitorCompat: Input monitor (minus-one-disp0) created
+07-28 01:42:28.331   589  1941 E android.os.Debug: Failed to get binder state info for pid: 1877 status: -2: Socket operation on non-socket
+07-28 01:42:28.400  1888  1913 D InputMonitorCompat: Input event receiver for monitor (minus-one-disp0) created
+07-28 01:42:28.430  1877  1877 D CarrierIdProvider: update database from pb file
+07-28 01:42:28.316  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.strict_mode_restricted_network = false
+07-28 01:42:28.569  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.telemetry_apis_framework_initialization = true
+07-28 01:42:28.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.vibrator.adaptive_haptics_enabled = true
+07-28 01:42:28.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.vibrator.haptic_feedback_vibration_oem_customization_enabled = true
+07-28 01:42:28.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.vibrator.keyboard_category_enabled = true
+07-28 01:42:28.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.os.vibrator.use_vibrator_haptic_feedback = true
+07-28 01:42:28.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.apex_signature_permission_allowlist_enabled = true
+07-28 01:42:28.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.device_aware_app_op_new_schema_enabled = false
+07-28 01:42:28.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.device_aware_permission_apis_enabled = true
+07-28 01:42:28.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.device_aware_permissions_enabled = true
+07-28 01:42:28.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.device_id_in_op_proxy_info_enabled = false
+07-28 01:42:28.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.enhanced_confirmation_mode_apis_enabled = true
+07-28 01:42:28.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.factory_reset_prep_permission_apis = true
+07-28 01:42:28.604   589  1941 I system_server: libdebuggerd_client: started dumping process 1877
+07-28 01:42:28.702  1935  1935 E DEBUG   : failed to read process info: failed to open /proc/1596: No such file or directory
+07-28 01:42:28.721  1396  1404 W FuseDaemon: Missing inline cache for void com.android.providers.media.util.UserCache.update()
+07-28 01:42:28.741  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.finish_running_ops_for_killed_packages = true
+07-28 01:42:28.742  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.get_emergency_role_holder_api_enabled = true
+07-28 01:42:28.742  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.ignore_process_text = false
+07-28 01:42:28.742  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.op_enable_mobile_data_by_user = true
+07-28 01:42:28.743  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.retail_demo_role_enabled = true
+07-28 01:42:28.743  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.runtime_permission_appops_mapping_enabled = true
+07-28 01:42:28.743  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.sensitive_content_improvements = true
+07-28 01:42:28.743  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.sensitive_content_metrics_bugfix = true
+07-28 01:42:28.743  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.sensitive_content_recents_screenshot_bugfix = true
+07-28 01:42:28.744  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.sensitive_notification_app_protection = true
+07-28 01:42:28.744  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.server_side_attribution_registration = true
+07-28 01:42:28.744  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.set_next_attribution_source = false
+07-28 01:42:28.845   187   187 I tombstoned: registered intercept for pid 1877 and type kDebuggerdJavaBacktrace
+07-28 01:42:28.962  1877  1881 I m.android.phone: Thread[2,tid=1881,WaitingInMainSignalCatcherLoop,Thread*=0x7b37e48ee2c0,peer=0x14090020,"Signal Catcher"]: reacting to signal 3
+07-28 01:42:28.963  1877  1881 I m.android.phone: 
+07-28 01:42:28.989   401   479 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=10178 => granted (4913 us)
+07-28 01:42:28.744  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.should_register_attribution_source = true
+07-28 01:42:28.995  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.signature_permission_allowlist_enabled = true
+07-28 01:42:28.995  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.system_server_role_controller_enabled = true
+07-28 01:42:28.995  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.voice_activation_permission_apis = false
+07-28 01:42:28.995  1581  1581 V AconfigFlags: Read Aconfig default flag value android.permission.flags.wallet_role_enabled = true
+07-28 01:42:28.996  1581  1581 V AconfigFlags: Read Aconfig default flag value android.provider.a11y_standalone_gesture_enabled = false
+07-28 01:42:28.996  1581  1581 V AconfigFlags: Read Aconfig default flag value android.provider.backup_tasks_settings_screen = false
+07-28 01:42:28.996  1581  1581 V AconfigFlags: Read Aconfig default flag value android.provider.system_settings_default = true
+07-28 01:42:29.277  1888  1888 D TouchInteractionService: Touch service connected: user=0
+07-28 01:42:29.289   589  1457 D OomAdjuster: Not killing cached processes
+07-28 01:42:29.305   589  1483 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10178 pid=0
+07-28 01:42:29.306   589  1483 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10178 => denied (16468 us)
+07-28 01:42:29.314   589  1483 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10178 => granted (332 us)
+07-28 01:42:29.316  1888  1888 D StatsLog: LAUNCHER_ONRESUME
+07-28 01:42:29.317   589  1483 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10178 => granted (330 us)
+07-28 01:42:29.361  1888  1928 I HWUI    : Davey! duration=18871ms; Flags=1, FrameTimelineVsyncId=68590, IntendedVsync=500587816754, Vsync=515037816176, InputEventId=0, HandleInputStart=515065010021, AnimationStart=515065020589, PerformTraversalsStart=515075303561, DrawStart=519273861236, FrameDeadline=500604483420, FrameInterval=515044744649, FrameStartTime=16666666, SyncQueued=519284286459, SyncStart=519285145173, IssueDrawCommandsStart=519330296773, SwapBuffers=519409462613, FrameCompleted=519459790036, DequeueBufferDuration=52762, QueueBufferDuration=10389586, GpuCompleted=519459476678, SwapBuffersCompleted=519459790036, DisplayPresentTime=72904454231359566, CommandSubmissionCompleted=519409462613, 
+07-28 01:42:29.405  1888  1888 I Choreographer: Skipped 272 frames!  The application may be doing too much work on its main thread.
+07-28 01:42:29.618   589  1494 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+07-28 01:42:29.643  1888  1888 D TISBindHelper: TIS service connected
+07-28 01:42:29.670   589  1460 W system_server: Long monitor contention with owner android.anim (633) at void com.android.server.wm.WindowAnimator.lambda$new$1(long)(WindowAnimator.java:103) waiters=0 in int com.android.server.wm.WindowManagerService.relayoutWindowInner(com.android.server.wm.Session, android.view.IWindow, android.view.WindowManager$LayoutParams, int, int, int, int, int, int, android.window.ClientWindowFrames, android.util.MergedConfiguration, android.view.SurfaceControl, android.view.InsetsState, android.view.InsetsSourceControl$Array, android.os.Bundle, android.view.WindowRelayoutResult) for 179ms
+07-28 01:42:29.676  1888  1902 I HWUI    : Davey! duration=4670ms; Flags=0, FrameTimelineVsyncId=68686, IntendedVsync=515071149508, Vsync=519604482660, InputEventId=0, HandleInputStart=519643247878, AnimationStart=519643253535, PerformTraversalsStart=519643880751, DrawStart=519667097086, FrameDeadline=519487815998, FrameInterval=519612903488, FrameStartTime=16666666, SyncQueued=519667865567, SyncStart=519677149788, IssueDrawCommandsStart=519687469899, SwapBuffers=519716469489, FrameCompleted=519751175401, DequeueBufferDuration=51940, QueueBufferDuration=30253437, GpuCompleted=519750788026, SwapBuffersCompleted=519751175401, DisplayPresentTime=144115222452437076, CommandSubmissionCompleted=519716469489, 
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+07-28 01:42:29.772  1888  1927 D OneSearchSuggestProvider: 	... 8 more
+07-28 01:42:28.996  1581  1581 V AconfigFlags: Read Aconfig default flag value android.provider.user_keys = true
+07-28 01:42:29.817  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.asm_opt_system_into_enforcement = false
+07-28 01:42:29.817  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.asm_restrictions_enabled = true
+07-28 01:42:29.817  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.asm_toasts_enabled = false
+07-28 01:42:29.818  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.binary_transparency_sepolicy_hash = true
+07-28 01:42:29.818  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.block_null_action_intents = false
+07-28 01:42:29.818  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.certificate_transparency_configuration = false
+07-28 01:42:29.818  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.content_uri_permission_apis = true
+07-28 01:42:29.818  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.deprecate_fsv_sig = true
+07-28 01:42:29.818  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.dump_attestation_verifications = true
+07-28 01:42:29.819  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.enforce_intent_filter_match = true
+07-28 01:42:29.819  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.extend_ecm_to_all_settings = true
+07-28 01:42:29.819  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.extend_vb_chain_to_updated_apk = true
+07-28 01:42:29.819  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.fix_unlocked_device_required_keys_v2 = true
+07-28 01:42:29.819  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.flag.deprecate_fsverity_init = true
+07-28 01:42:29.819  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.frp_enforcement = true
+07-28 01:42:29.820  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.fsverity_api = true
+07-28 01:42:29.820  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.keyinfo_unlocked_device_required = false
+07-28 01:42:29.820  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.keystore2.database_loop_timeout = false
+07-28 01:42:29.875   925   961 W Looper  : Slow dispatch took 928ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.DisplayInsetsController$PerDisplay$DisplayWindowInsetsControllerImpl$$ExternalSyntheticLambda3@54fd009 m=0
+07-28 01:42:30.213   589   632 W system_server: Long monitor contention with owner binder:589_B (1356) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 212ms
+07-28 01:42:30.767  1888  1927 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=i1{delegate=f{logId=1, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=l2.Z@69e3225
+07-28 01:42:30.813  1888  1898 W s.nexuslauncher: Suspending all threads took: 34.658ms
+07-28 01:42:30.909  1888  1888 W s.nexuslauncher: Weak pointer dereference blocked for 35 milliseconds.
+07-28 01:42:30.937  1295  1295 W .apps.wellbeing: Long monitor contention with owner BG Thread #1 (1495) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 2.652s
+07-28 01:42:30.940  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.keystore2.disable_legacy_keystore_put_v2 = false
+07-28 01:42:30.940  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.keystore2.import_previously_emulated_keys = false
+07-28 01:42:31.038   589   633 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+07-28 01:42:30.940  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.keystore2.wal_db_journalmode_v3 = false
+07-28 01:42:31.088  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.mgf1_digest_setter_v2 = true
+07-28 01:42:31.089  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.report_primary_auth_attempts = true
+07-28 01:42:31.091   925   961 V WindowManagerShell: Transition requested (#6): android.os.BinderProxy@454820e TransitionRequestInfo { type = CLOSE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c6fd42f, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 6 }
+07-28 01:42:31.165   589  1457 W system_server: Long monitor contention with owner binder:589_B (1356) at void com.android.server.wm.TaskFragmentOrganizerController.applyTransaction(android.window.WindowContainerTransaction, int, boolean, android.window.RemoteTransition)(TaskFragmentOrganizerController.java:625) waiters=1 in void com.android.server.wm.WindowManagerService.reportSystemGestureExclusionChanged(com.android.server.wm.Session, android.view.IWindow, java.util.List) for 1.168s
+07-28 01:42:31.177   925   961 V WindowManagerShell: RemoteTransition directly requested for (#6) android.os.BinderProxy@454820e: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@c6fd42f, appThread = null, debugName = null }
+07-28 01:42:31.185  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.significant_places = false
+07-28 01:42:31.185  1581  1581 V AconfigFlags: Read Aconfig default flag value android.security.unlocked_storage_api = false
+07-28 01:42:31.185  1581  1581 V AconfigFlags: Read Aconfig default flag value android.server.app.disable_game_mode_when_app_top = true
+07-28 01:42:31.186  1581  1581 V AconfigFlags: Read Aconfig default flag value android.server.app.game_default_frame_rate = true
+07-28 01:42:31.186  1581  1581 V AconfigFlags: Read Aconfig default flag value android.server.remove_text_service = false
+07-28 01:42:31.186  1581  1581 V AconfigFlags: Read Aconfig default flag value android.server.telemetry_apis_service = true
+07-28 01:42:31.186  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.appprediction.flags.service_features_api = false
+07-28 01:42:31.186  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.add_last_focused_id_to_client_state = false
+07-28 01:42:31.187  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.add_session_id_to_client_state = false
+07-28 01:42:31.187  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.autofill_credman_dev_integration = true
+07-28 01:42:31.187  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.autofill_credman_integration = true
+07-28 01:42:31.187  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.autofill_credman_integration_phase2 = false
+07-28 01:42:31.187  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.fill_fields_from_current_session_only = false
+07-28 01:42:31.187  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.include_invisible_view_group_in_assist_structure = false
+07-28 01:42:31.188  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.relayout = false
+07-28 01:42:31.253   589   589 W Looper  : Drained
+07-28 01:42:31.307   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+07-28 01:42:31.337   925   961 W Looper  : Slow dispatch took 246ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@99dda3c m=0
+07-28 01:42:31.408  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.remote_fill_service_use_weak_reference = true
+07-28 01:42:31.408  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.autofill.test = false
+07-28 01:42:31.414  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.chooser.chooser_album_text = true
+07-28 01:42:31.482   589   629 V WindowManager: Sent Transition (#6) createdAt=07-28 01:42:29.980 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, pipTask = null, remoteTransition = RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@6a31b4a, appThread = null, debugName = null }, displayChange = null, flags = 0, debugId = 6 }
+07-28 01:42:31.501   925   936 V WindowManagerShell: onTransitionReady(transaction=2529735737697)
+07-28 01:42:31.507  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.chooser.chooser_payload_toggling = true
+07-28 01:42:31.508  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.chooser.enable_chooser_result = true
+07-28 01:42:31.508  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.chooser.enable_sharesheet_metadata_extra = true
+07-28 01:42:31.508  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.chooser.fix_resolver_memory_leak = true
+07-28 01:42:31.561   925   961 V WindowManagerShell: onTransitionReady (#6) android.os.BinderProxy@454820e: {id=6 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+07-28 01:42:31.562   925   961 V WindowManagerShell: No transition roots in (#6) android.os.BinderProxy@454820e@0 so abort
+07-28 01:42:31.569   589   629 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+07-28 01:42:31.569   589   629 V WindowManager:     info={id=6 t=CLOSE f=0x0 trk=0 r=[] c=[]}
+07-28 01:42:31.508  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.controls.flags.home_panel_dream = true
+07-28 01:42:31.577  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.dreams.dismiss_dream_on_keyguard_dismiss = true
+07-28 01:42:31.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.dreams.dream_handles_being_obscured = false
+07-28 01:42:31.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.dreams.dream_handles_confirm_keys = false
+07-28 01:42:31.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.dreams.dream_overlay_host = false
+07-28 01:42:31.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.dreams.dream_wake_redirect = false
+07-28 01:42:31.578  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.notification.callstyle_callback_api = true
+07-28 01:42:31.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.notification.ranking_update_ashmem = true
+07-28 01:42:31.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.notification.redact_sensitive_notifications_big_text_style = true
+07-28 01:42:31.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.notification.redact_sensitive_notifications_from_untrusted_listeners = true
+07-28 01:42:31.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.voice.flags.allow_foreground_activities_in_on_show = true
+07-28 01:42:31.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.voice.flags.allow_hotword_bump_egress = true
+07-28 01:42:31.579  1581  1581 V AconfigFlags: Read Aconfig default flag value android.service.voice.flags.allow_training_data_egress_from_hds = false
+07-28 01:42:31.580  1581  1581 V AconfigFlags: Read Aconfig default flag value android.speech.flags.multilang_extra_launch = true
+07-28 01:42:31.580  1581  1581 V AconfigFlags: Read Aconfig default flag value android.tracing.perfetto_ime = false
+07-28 01:42:31.580  1581  1581 V AconfigFlags: Read Aconfig default flag value android.tracing.perfetto_ime_tracing = false
+07-28 01:42:31.580  1581  1581 V AconfigFlags: Read Aconfig default flag value android.tracing.perfetto_protolog_tracing = false
+07-28 01:42:31.607   589  1461 D CompatChangeReporter: Compat change id reported: 151861875; UID 1000; state: ENABLED
+07-28 01:42:31.608   589  1461 W ActivityManager: Slow operation: 94ms so far, now at startProcess: done creating new process record
+07-28 01:42:31.608   589  1461 W ActivityManager: Slow operation: 94ms so far, now at startProcess: stepping in to startProcess
+07-28 01:42:31.614   925   961 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#6) android.os.BinderProxy@454820e@0
+07-28 01:42:31.680  1396  1631 D MediaProvider: Received db backup Fuse Daemon for: external_primary
+07-28 01:42:31.736   589  1461 W ActivityManager: Slow operation: 128ms so far, now at startProcess: getting gids from package manager
+07-28 01:42:31.748   589   629 V WindowManager: Finish Transition (#6): created at 07-28 01:42:29.980 collect-started=216.963ms request-sent=981.493ms started=1321.478ms ready=1321.353ms sent=1401.965ms finished=1683.532ms
+07-28 01:42:31.766   925   961 V WindowManagerShell: Track 0 became idle
+07-28 01:42:31.791   925   961 V WindowManagerShell: All active transition animations finished
+07-28 01:42:31.791   925   961 W Looper  : Drained
+07-28 01:42:31.792   925   961 W Looper  : Slow dispatch took 236ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@71c63c5 m=0
+07-28 01:42:31.861   589   629 W Looper  : Slow dispatch took 115ms android.fg h=android.os.Handler c=com.android.server.wm.Transition$$ExternalSyntheticLambda0@846af69 m=0
+07-28 01:42:31.865   589  1461 W ActivityManager: Slow operation: 203ms so far, now at startProcess: building args
+07-28 01:42:31.879  1581  1581 V AconfigFlags: Read Aconfig default flag value android.tracing.perfetto_transition_tracing = false
+07-28 01:42:31.879  1581  1581 V AconfigFlags: Read Aconfig default flag value android.tracing.perfetto_view_capture_tracing = false
+07-28 01:42:31.880  1581  1581 V AconfigFlags: Read Aconfig default flag value android.uprobestats.flags.enable_uprobestats = false
+07-28 01:42:31.880  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.a11y_overlay_callbacks = false
+07-28 01:42:31.880  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.a11y_qs_shortcut = true
+07-28 01:42:31.915   589  1461 W ActivityManager: Slow operation: 401ms so far, now at startProcess: done starting proc!
+07-28 01:42:31.958   589   645 W ActivityManager: Slow operation: 350ms so far, now at startProcess: asking zygote to start proc
+07-28 01:42:31.880  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.add_type_window_control = false
+07-28 01:42:31.984  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.allow_shortcut_chooser_on_lockscreen = false
+07-28 01:42:31.984  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.braille_display_hid = true
+07-28 01:42:32.009   589   632 W system_server: Long monitor contention with owner backup-0 (1461) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=0 in void com.android.server.am.ProcessRecord.setRunningRemoteAnimation(boolean) for 625ms
+07-28 01:42:32.045  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.cleanup_accessibility_warning_dialog = false
+07-28 01:42:32.045  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.collection_info_item_counts = true
+07-28 01:42:32.045  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.copy_events_for_gesture_detection = false
+07-28 01:42:32.045  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.enable_system_pinch_zoom_gesture = false
+07-28 01:42:32.046  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.fix_merged_content_change_event_v2 = true
+07-28 01:42:32.046  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.flash_notification_system_api = true
+07-28 01:42:32.046  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.force_invert_color = false
+07-28 01:42:32.046  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.granular_scrolling = true
+07-28 01:42:32.074   589   644 W system_server: Long monitor contention with owner backup-0 (1461) at int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int)(ActivityManagerService.java:14231) waiters=1 in void com.android.server.am.BroadcastQueueModernImpl.deliveryTimeout(com.android.server.am.BroadcastProcessQueue) for 567ms
+07-28 01:42:32.141   589   644 I ActivityManager: Skip ANR being predumped, pid=1581 Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+07-28 01:42:32.179  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.migrate_enable_shortcuts = false
+07-28 01:42:32.179  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.motion_event_observing = true
+07-28 01:42:32.179  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.prevent_leaking_viewrootimpl = false
+07-28 01:42:32.179  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.reduce_window_content_changed_event_throttle = false
+07-28 01:42:32.180  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.restore_a11y_shortcut_target_service = true
+07-28 01:42:32.180  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.skip_accessibility_warning_dialog_for_trusted_services = true
+07-28 01:42:32.180  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.support_system_pinch_zoom_opt_out_apis = false
+07-28 01:42:32.218   336   336 D Zygote  : Forked child process 1961
+07-28 01:42:32.225   589   645 W ActivityManager: Slow operation: 617ms so far, now at startProcess: returned from zygote!
+07-28 01:42:32.180  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.accessibility.update_always_on_a11y_service = false
+07-28 01:42:32.337  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.contentcapture.flags.run_on_background_thread_enabled = true
+07-28 01:42:32.337  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.contentprotection.flags.blocklist_update_enabled = true
+07-28 01:42:32.337  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.contentprotection.flags.create_accessibility_overlay_app_op_enabled = true
+07-28 01:42:32.337  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.contentprotection.flags.manage_device_policy_enabled = true
+07-28 01:42:32.338  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.contentprotection.flags.parse_groups_config_enabled = true
+07-28 01:42:32.440  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.contentprotection.flags.rapid_clear_notifications_by_listener_app_op_enabled = true
+07-28 01:42:32.440  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.contentprotection.flags.setting_ui_enabled = true
+07-28 01:42:32.501  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.add_schandle_to_vri_surface = true
+07-28 01:42:32.501  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.customizable_window_headers = true
+07-28 01:42:32.501  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.enable_arrow_icon_on_hover_when_clickable = true
+07-28 01:42:32.501  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.enable_invalidate_check_thread = false
+07-28 01:42:32.502  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.enable_surface_native_alloc_registration_ro = true
+07-28 01:42:32.502  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.enable_use_measure_cache_during_force_layout = false
+07-28 01:42:32.502  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.enable_vector_cursor_a11y_settings = false
+07-28 01:42:32.502  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.enable_vector_cursors = true
+07-28 01:42:32.502  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.expected_presentation_time_api = false
+07-28 01:42:32.502  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.expected_presentation_time_read_only = false
+07-28 01:42:32.503  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.scroll_feedback_api = true
+07-28 01:42:32.503  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.sensitive_content_app_protection = true
+07-28 01:42:32.503  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.sensitive_content_app_protection_api = true
+07-28 01:42:32.503  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.sensitive_content_premature_protection_removed_fix = true
+07-28 01:42:32.503  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.set_frame_rate_callback = false
+07-28 01:42:32.504  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_frame_rate_by_size_read_only = false
+07-28 01:42:32.504  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_frame_rate_default_normal_read_only = false
+07-28 01:42:32.504  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_frame_rate_function_enabling_read_only = false
+07-28 01:42:32.504  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_frame_rate_small_uses_percent_read_only = false
+07-28 01:42:32.613   589   645 W system_server: Long monitor contention with owner RoleControllerService (1039) at java.util.List com.android.server.pm.UserManagerService.getUsersInternal(boolean, boolean, boolean)(UserManagerService.java:1432) waiters=0 in android.content.pm.UserInfo com.android.server.pm.UserManagerService.getUserInfoNoChecks(int) for 212ms
+07-28 01:42:32.691  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_frame_rate_typing_read_only = false
+07-28 01:42:32.693  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_frame_rate_velocity_mapping_read_only = false
+07-28 01:42:32.693  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_frame_rate_view_enabling_read_only = false
+07-28 01:42:32.693  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_metrics_for_frame_rate_decision = false
+07-28 01:42:32.693  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_set_frame_rate = false
+07-28 01:42:32.694  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.toolkit_set_frame_rate_read_only = true
+07-28 01:42:32.694  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.use_view_based_rotary_encoder_scroll_haptics = true
+07-28 01:42:32.694  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.flags.view_velocity_api = true
+07-28 01:42:32.710   589   736 W system_server: Long monitor contention with owner RoleControllerService (1039) at java.util.List com.android.server.pm.UserManagerService.getUsersInternal(boolean, boolean, boolean)(UserManagerService.java:1432) waiters=1 in java.util.List com.android.server.pm.UserManagerService.getUsersInternal(boolean, boolean, boolean) for 308ms
+07-28 01:42:32.793   589   645 W ActivityManager: Slow operation: 1185ms so far, now at startProcess: done updating battery stats
+07-28 01:42:32.794   589   645 W ActivityManager: Slow operation: 1186ms so far, now at startProcess: building log message
+07-28 01:42:32.794   589   645 I ActivityManager: Start proc 1961:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+07-28 01:42:32.795   589   645 W ActivityManager: Slow operation: 1187ms so far, now at startProcess: starting to update pids map
+07-28 01:42:32.821  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.concurrent_input_methods = false
+07-28 01:42:32.823  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.connectionless_handwriting = true
+07-28 01:42:32.823  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.ctrl_shift_shortcut = false
+07-28 01:42:32.823  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.defer_show_soft_input_until_session_creation = true
+07-28 01:42:32.824  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.editorinfo_handwriting_enabled = true
+07-28 01:42:32.824  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.home_screen_handwriting_delegator = true
+07-28 01:42:32.824  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.ime_switcher_revamp = false
+07-28 01:42:32.853   589   645 W ActivityManager: Slow operation: 1245ms so far, now at startProcess: done updating pids map
+07-28 01:42:32.857   589   644 W system_server: Long monitor contention with owner ActivityManager:procStart (645) at void com.android.server.am.ProcessList.lambda$handleProcessStart$1(com.android.server.am.ProcessRecord, java.lang.String, int[], int, int, int, java.lang.String, java.lang.String, java.lang.String, long)(ProcessList.java:2202) waiters=0 in void com.android.server.am.BroadcastQueueModernImpl.updateRunningList() for 450ms
+07-28 01:42:32.937  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.imm_userhandle_hostsidetests = false
+07-28 01:42:32.937  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.initiation_without_input_connection = true
+07-28 01:42:32.937  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.predictive_back_ime = false
+07-28 01:42:32.938  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.refactor_insets_controller = false
+07-28 01:42:32.969  1888  1898 I s.nexuslauncher: Background concurrent mark compact GC freed 4749KB AllocSpace bytes, 8(156KB) LOS objects, 49% free, 5178KB/10MB, paused 93.981ms,27.664ms total 8.049s
+07-28 01:42:32.938  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.use_handwriting_listener_for_tooltype = true
+07-28 01:42:33.030  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.use_input_method_info_safe_list = true
+07-28 01:42:33.030  1581  1581 V AconfigFlags: Read Aconfig default flag value android.view.inputmethod.use_zero_jank_proxy = true
+07-28 01:42:33.030  1581  1581 V AconfigFlags: Read Aconfig default flag value android.webkit.update_service_ipc_wrapper = false
+07-28 01:42:33.030  1581  1581 V AconfigFlags: Read Aconfig default flag value android.webkit.update_service_v2 = true
+07-28 01:42:33.031  1581  1581 V AconfigFlags: Read Aconfig default flag value android.widget.flags.big_picture_style_discard_empty_icon_bitmap_drawables = true
+07-28 01:42:33.031  1581  1581 V AconfigFlags: Read Aconfig default flag value android.widget.flags.call_style_set_data_async = true
+07-28 01:42:33.031  1581  1581 V AconfigFlags: Read Aconfig default flag value android.widget.flags.conversation_style_set_avatar_async = true
+07-28 01:42:33.031  1581  1581 V AconfigFlags: Read Aconfig default flag value android.widget.flags.enable_platform_widget_differential_motion_fling = true
+07-28 01:42:33.031  1581  1581 V AconfigFlags: Read Aconfig default flag value android.widget.flags.messaging_child_request_layout = false
+07-28 01:42:33.031  1581  1581 V AconfigFlags: Read Aconfig default flag value android.widget.flags.notif_linearlayout_optimized = true
+07-28 01:42:33.032  1581  1581 V AconfigFlags: Read Aconfig default flag value android.widget.flags.toast_no_weakref = true
+07-28 01:42:33.032  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.aconfig_new_storage.enable_aconfig_storage_daemon = false
+07-28 01:42:33.032  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.deviceaswebcam.flags.high_quality_toggle = true
+07-28 01:42:33.186   589   727 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10143, packageName = null, attributionTag = null, token = android.os.Binder@1d4c9e1, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+07-28 01:42:33.201  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.egg.flags.flag_flag = true
+07-28 01:42:33.201  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.frameworks.sensorservice.flags.dynamic_sensor_hal_reconnect_handling = true
+07-28 01:42:33.201  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.frameworks.sensorservice.flags.sensor_device_on_dynamic_sensor_disconnected = false
+07-28 01:42:33.201  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.frameworks.sensorservice.flags.sensor_event_connection_send_event_require_nonnull_scratch = false
+07-28 01:42:33.202  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.frameworks.sensorservice.flags.sensor_service_clear_dynamic_sensor_data_at_the_end = false
+07-28 01:42:33.202  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.flags.exact_compute_bounds = false
+07-28 01:42:33.202  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.flags.icon_load_drawable_return_null_when_uri_decode_fails = false
+07-28 01:42:33.202  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.flags.ok_lab_colorspace = false
+07-28 01:42:33.202  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.flags.yuv_image_compress_to_ultra_hdr = false
+07-28 01:42:33.203  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.animate_hdr_transitions = true
+07-28 01:42:33.203  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.clip_shader = true
+07-28 01:42:33.203  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.clip_surfaceviews = false
+07-28 01:42:33.203  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.draw_region = false
+07-28 01:42:33.203  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.gainmap_animations = true
+07-28 01:42:33.203  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.gainmap_constructor_with_metadata = true
+07-28 01:42:33.204  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.hdr_10bit_plus = false
+07-28 01:42:33.204  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.high_contrast_text_luminance = true
+07-28 01:42:33.204  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.high_contrast_text_small_text_rect = false
+07-28 01:42:33.234   589   727 W ActivityManager: Slow operation: 171ms so far, now at startProcess: done creating new process record
+07-28 01:42:33.274   589   727 W ActivityManager: Slow operation: 211ms so far, now at startProcess: stepping in to startProcess
+07-28 01:42:33.304  1888  1900 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+07-28 01:42:33.333   589   727 W ActivityManager: Slow operation: 59ms so far, now at startProcess: building args
+07-28 01:42:33.475  1961  1961 I .localtransport: Using CollectorTypeCMC GC.
+07-28 01:42:33.527  1961  1961 W .localtransport: Unexpected CPU variant for x86: x86_64.
+07-28 01:42:33.527  1961  1961 W .localtransport: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+07-28 01:42:33.619  1961  1961 E .localtransport: Not starting debugger since process cannot load the jdwp agent.
+07-28 01:42:33.701  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.initialize_gl_always = false
+07-28 01:42:33.701  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.limited_hdr = true
+07-28 01:42:33.701  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.matrix_44 = true
+07-28 01:42:33.701  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.hwui.flags.requested_formats_v = true
+07-28 01:42:33.702  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.libgui.flags.bq_extendedallocate = false
+07-28 01:42:33.702  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.libgui.flags.bq_setframerate = true
+07-28 01:42:33.702  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.libgui.flags.frametimestamps_previousrelease = true
+07-28 01:42:33.702  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.libgui.flags.trace_frame_rate_override = false
+07-28 01:42:33.702  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.add_sf_skipped_frames_to_trace = true
+07-28 01:42:33.702  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.adpf_gpu_sf = true
+07-28 01:42:33.703  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.allow_n_vsyncs_in_targeter = false
+07-28 01:42:33.703  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.cache_when_source_crop_layer_only_moved = false
+07-28 01:42:33.703  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.ce_fence_promise = true
+07-28 01:42:33.703  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.commit_not_composited = false
+07-28 01:42:33.703  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.connected_display = true
+07-28 01:42:33.703  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.deprecate_vsync_sf = false
+07-28 01:42:33.704  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.detached_mirror = true
+07-28 01:42:33.704  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.display_protected = true
+07-28 01:42:33.704  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.dont_skip_on_early_ro = true
+07-28 01:42:33.785   589   727 W ActivityManager: Slow operation: 722ms so far, now at startProcess: done starting proc!
+07-28 01:42:33.841   589   645 W ActivityManager: Slow operation: 567ms so far, now at startProcess: asking zygote to start proc
+07-28 01:42:33.934  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.enable_fro_dependent_features = true
+07-28 01:42:33.935  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.enable_layer_command_batching = true
+07-28 01:42:33.935  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.enable_small_area_detection = true
+07-28 01:42:33.935  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.flush_buffer_slots_to_uncache = true
+07-28 01:42:33.935  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.force_compile_graphite_renderengine = false
+07-28 01:42:33.935  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.fp16_client_target = false
+07-28 01:42:33.936  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.frame_rate_category_mrr = false
+07-28 01:42:33.936  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.game_default_frame_rate = true
+07-28 01:42:33.936  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.graphite_renderengine = false
+07-28 01:42:34.001   589   655 W system_server: Long monitor contention with owner RoleControllerService (1039) at int com.android.server.appop.AppOpsService.checkOperationUnchecked(int, int, java.lang.String, java.lang.String, int, boolean)(AppOpsService.java:2883) waiters=0 in int com.android.server.appop.AppOpsService.checkOperationUnchecked(int, int, java.lang.String, java.lang.String, int, boolean) for 408ms
+07-28 01:42:33.936  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.hdcp_level_hal = false
+07-28 01:42:34.057  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.hotplug2 = true
+07-28 01:42:34.059   336   336 D Zygote  : Forked child process 1970
+07-28 01:42:34.060  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.latch_unsignaled_with_auto_refresh_changed = true
+07-28 01:42:34.060  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.local_tonemap_screenshots = false
+07-28 01:42:34.060  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.misc1 = true
+07-28 01:42:34.236   589   645 W ActivityManager: Slow operation: 814ms so far, now at startProcess: returned from zygote!
+07-28 01:42:34.276  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.multithreaded_present = true
+07-28 01:42:34.276  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.override_trusted_overlay = true
+07-28 01:42:34.296   187   187 I tombstoned: received crash request for pid 1877
+07-28 01:42:34.296   187   187 I tombstoned: found intercept fd 512 for pid 1877 and type kDebuggerdJavaBacktrace
+07-28 01:42:34.313   589   645 W ActivityManager: Slow operation: 1038ms so far, now at startProcess: done updating battery stats
+07-28 01:42:34.315   589   645 W ActivityManager: Slow operation: 1040ms so far, now at startProcess: building log message
+07-28 01:42:34.315   589   645 I ActivityManager: Start proc 1970:com.google.android.googlequicksearchbox:search/u0a143 for service {com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService}
+07-28 01:42:34.315   589   645 W ActivityManager: Slow operation: 1041ms so far, now at startProcess: starting to update pids map
+07-28 01:42:34.329  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.protected_if_client = true
+07-28 01:42:34.329  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.refresh_rate_overlay_on_external_display = false
+07-28 01:42:34.329  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.renderable_buffer_usage = false
+07-28 01:42:34.329  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.restore_blur_step = true
+07-28 01:42:34.330  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.screenshot_fence_preservation = true
+07-28 01:42:34.330  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.single_hop_screenshot = true
+07-28 01:42:34.330  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.use_known_refresh_rate_for_fps_consistency = false
+07-28 01:42:34.330  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.vrr_bugfix_24q4 = false
+07-28 01:42:34.330  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.vrr_config = true
+07-28 01:42:34.331  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.graphics.surfaceflinger.flags.vulkan_renderengine = false
+07-28 01:42:34.331  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.input.emoji_and_screenshot_keycodes_available = true
+07-28 01:42:34.331  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.input.keyboard_a11y_bounce_keys_flag = true
+07-28 01:42:34.331  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.input.keyboard_a11y_slow_keys_flag = true
+07-28 01:42:34.331  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.input.keyboard_a11y_sticky_keys_flag = true
+07-28 01:42:34.331  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.input.keyboard_layout_preview_flag = true
+07-28 01:42:34.332  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.input.pointer_coords_is_resampled_api = true
+07-28 01:42:34.332  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.input.touchpad_tap_dragging = true
+07-28 01:42:34.332  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.libsensor.flags.sensor_event_queue_report_sensor_usage_in_tracing = false
+07-28 01:42:34.357   589   652 W system_server: Long monitor contention with owner ActivityManager:procStart (645) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 119ms
+07-28 01:42:34.362  1877  1881 I m.android.phone: Wrote stack traces to tombstoned
+07-28 01:42:34.365   187   187 W tombstoned: skipping tombstone file creation due to intercept
+07-28 01:42:34.384   589  1941 I system_server: libdebuggerd_client: done dumping process 1877
+07-28 01:42:34.571  1970  1970 I earchbox:search: Using CollectorTypeCMC GC.
+07-28 01:42:34.618  1970  1970 W earchbox:search: Unexpected CPU variant for x86: x86_64.
+07-28 01:42:34.618  1970  1970 W earchbox:search: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+07-28 01:42:34.687  1970  1970 E earchbox:search: Not starting debugger since process cannot load the jdwp agent.
+07-28 01:42:34.725  1396  1631 E FuseDaemon: Leveldb setup is missing for: internal
+07-28 01:42:34.877   589   645 W ActivityManager: Slow operation: 1133ms so far, now at startProcess: done updating pids map
+07-28 01:42:34.878  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.hardware.libsensor.flags.sensormanager_ping_binder = true
+07-28 01:42:34.881  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.icu.icu74 = false
+07-28 01:42:34.881  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.icu.icu_v_api = true
+07-28 01:42:34.881  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.a11y_crash_on_inconsistent_event_stream = false
+07-28 01:42:34.881  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.device_associations = false
+07-28 01:42:34.881  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.disable_reject_touch_on_stylus_hover = false
+07-28 01:42:34.882  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_gestures_library_timer_provider = true
+07-28 01:42:34.882  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_inbound_event_verification = false
+07-28 01:42:34.882  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_input_event_tracing = true
+07-28 01:42:34.882  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_input_filter_rust_impl = true
+07-28 01:42:34.882  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_keyboard_classifier = false
+07-28 01:42:34.882  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_multi_device_input = true
+07-28 01:42:34.883  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_multi_device_same_window_stream = false
+07-28 01:42:34.883  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_new_mouse_pointer_ballistics = true
+07-28 01:42:34.883  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_outbound_event_verification = false
+07-28 01:42:34.883  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_prediction_pruning_via_jerk_thresholding = true
+07-28 01:42:34.883  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_touchpad_fling_stop = false
+07-28 01:42:34.884  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_touchpad_typing_palm_rejection = true
+07-28 01:42:34.884  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.enable_v2_touchpad_typing_palm_rejection = false
+07-28 01:42:34.884  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.hide_pointer_indicators_for_secure_windows = false
+07-28 01:42:34.884  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.input_device_view_behavior_api = true
+07-28 01:42:35.142  1961  1961 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+07-28 01:42:35.226  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.override_key_behavior_permission_apis = true
+07-28 01:42:35.226  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.rate_limit_user_activity_poke_in_dispatcher = false
+07-28 01:42:35.226  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.remove_pointer_event_tracking_in_wm = true
+07-28 01:42:35.227  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.input.flags.report_palms_to_gestures_library = true
+07-28 01:42:35.227  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.bespoke_label_view = true
+07-28 01:42:35.227  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.enable_private_profile = true
+07-28 01:42:35.227  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_empty_state_padding = false
+07-28 01:42:35.227  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_empty_state_padding_bug = true
+07-28 01:42:35.227  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_partial_image_edit_transition = true
+07-28 01:42:35.228  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_private_space_locked_on_restart = true
+07-28 01:42:35.228  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.fix_target_list_footer = true
+07-28 01:42:35.249  1888  1914 D LoaderTask: loadWorkspace
+07-28 01:42:35.250  1888  1914 D LoaderTask: Cancelled
+07-28 01:42:35.279   925   925 D NavigationModeController: getCurrentInteractionMode: mode=2 contextUser=0
+07-28 01:42:35.333  1888  1914 D LauncherProvider: migrateGridIfNeeded: no grid migration needed
+07-28 01:42:35.334  1888  1914 D LoaderTask: loadWorkspace: loading default favorites
+07-28 01:42:35.380  1888  1914 D LoaderTask: loadWorkspace: Packages with active install sessions: []
+07-28 01:42:35.483  1581  1587 W .gms.persistent: Suspending all threads took: 75.509ms
+07-28 01:42:35.507   589   727 D ShortcutService: Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=null
+07-28 01:42:35.587   925   925 D NavigationModeController: getCurrentInteractionMode: mode=2 contextUser=0
+07-28 01:42:35.597  1888  1914 D LoaderTask: No pinned shortcuts found for user UserHandle{0}
+07-28 01:42:35.729  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.modular_framework = true
+07-28 01:42:35.729  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.refine_system_actions = true
+07-28 01:42:35.729  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.intentresolver.target_data_caching = false
+07-28 01:42:35.729  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.analytics_24q3 = true
+07-28 01:42:35.730  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.cache_permission_services = true
+07-28 01:42:35.730  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.calculate_perf_override_during_session_support = true
+07-28 01:42:35.730  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.camera_ae_mode_low_light_boost = true
+07-28 01:42:35.730  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.camera_device_setup = true
+07-28 01:42:35.730  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.camera_extensions_characteristics_get = true
+07-28 01:42:35.731  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.camera_hsum_permission = true
+07-28 01:42:35.731  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.camera_manual_flash_strength_control = true
+07-28 01:42:35.731  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.camera_privacy_allowlist = true
+07-28 01:42:35.731  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.check_session_support_before_session_char = true
+07-28 01:42:35.731  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.concert_mode = true
+07-28 01:42:35.731  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.concert_mode_api = false
+07-28 01:42:35.732  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.delay_lazy_hal_instantiation = true
+07-28 01:42:35.732  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.extension_10_bit = true
+07-28 01:42:35.732  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.feature_combination_query = true
+07-28 01:42:35.870  1970  1970 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+07-28 01:42:36.359  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.inject_session_params = true
+07-28 01:42:36.762  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.lazy_aidl_wait_for_service = true
+07-28 01:42:36.763  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.log_ultrawide_usage = true
+07-28 01:42:36.763  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.log_zoom_override_usage = true
+07-28 01:42:36.763  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.multi_res_raw_reprocessing = false
+07-28 01:42:36.764  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.multiresolution_imagereader_usage_config = true
+07-28 01:42:36.764  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.realtime_priority_bump = true
+07-28 01:42:36.764  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.return_buffers_outside_locks = true
+07-28 01:42:36.764  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.session_hal_buf_manager = true
+07-28 01:42:36.941  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.single_thread_executor = true
+07-28 01:42:36.941  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.surface_ipc = true
+07-28 01:42:36.941  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.surface_leak_fix = true
+07-28 01:42:36.941  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.use_ro_board_api_level_for_vndk_version = true
+07-28 01:42:36.942  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.use_system_api_for_vndk_version = true
+07-28 01:42:36.942  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.camera.flags.watch_foreground_changes = true
+07-28 01:42:36.942  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.compat.flags.skip_old_and_disabled_compat_logging = true
+07-28 01:42:36.942  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.foldables.flags.fold_grace_period_enabled = true
+07-28 01:42:36.942  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.foldables.flags.fold_lock_setting_enabled = true
+07-28 01:42:36.942  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.os.enable_apache_http_legacy_preload = true
+07-28 01:42:36.943  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.pm.pkg.component.flags.enable_per_process_use_embedded_dex_attr = true
+07-28 01:42:36.943  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.add_anomaly_when_notify_config_changed_with_invalid_phone = true
+07-28 01:42:36.943  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.add_rat_related_suggested_action_to_ims_registration = false
+07-28 01:42:36.943  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.allow_mmtel_in_non_vops = true
+07-28 01:42:36.943  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.answer_audio_only_when_answering_via_mmi_code = true
+07-28 01:42:36.944  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.ap_domain_selection_enabled = false
+07-28 01:42:36.944  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.apn_setting_field_support_flag = true
+07-28 01:42:36.944  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.auto_data_switch_allow_roaming = true
+07-28 01:42:36.944  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.auto_data_switch_uses_data_enabled = true
+07-28 01:42:37.097   589   727 W system_server: Long monitor contention with owner AnrConsumer (1660) at boolean com.android.server.am.PhantomProcessList.isAppProcess(int)(PhantomProcessList.java:363) waiters=0 in void com.android.server.am.ActivityManagerService.attachApplicationLocked(android.app.IApplicationThread, int, int, long) for 320ms
+07-28 01:42:37.287   589   727 W ActivityManager: Slow operation: 510ms so far, now at attachApplicationLocked: before bindApplication
+07-28 01:42:37.301  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.backup_and_restore_for_enable_2g = true
+07-28 01:42:37.301  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.call_extra_for_non_hold_supported_carriers = true
+07-28 01:42:37.301  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.carrier_enabled_satellite_flag = true
+07-28 01:42:37.301  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.carrier_restriction_rules_enhancement = true
+07-28 01:42:37.302  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.carrier_restriction_status = false
+07-28 01:42:37.302  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.change_method_of_obtaining_ims_registration_radio_tech = true
+07-28 01:42:37.302  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.cleanup_open_logical_channel_record_on_dispose = true
+07-28 01:42:37.302  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.clear_cached_ims_phone_number_when_device_lost_ims_registration = true
+07-28 01:42:37.302  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.combine_ril_death_handle = true
+07-28 01:42:37.303  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.conference_hold_unhold_changed_to_send_message = true
+07-28 01:42:37.303  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.data_call_session_stats_captures_cross_sim_calling = true
+07-28 01:42:37.303  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.data_only_cellular_service = true
+07-28 01:42:37.303  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.data_only_service_allow_emergency_call_only = true
+07-28 01:42:37.303  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.data_rat_metric_enabled = true
+07-28 01:42:37.303  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.dismiss_network_selection_notification_on_sim_disable = true
+07-28 01:42:37.304  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.do_not_override_precise_label = true
+07-28 01:42:37.304  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.domain_selection_metrics_enabled = false
+07-28 01:42:37.304  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.dsrs_diagnostics_enabled = true
+07-28 01:42:37.335  1888  1914 D LoaderTask: loadWorkspace
+07-28 01:42:37.381   589  1457 I AppWidgetServiceImpl: getAppWidgetIdsForHost() 0
+07-28 01:42:37.403   589  1460 D ShortcutService: Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=null
+07-28 01:42:37.621   589   727 W ActivityManager: Slow operation: 709ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:42:37.627  1888  1914 D LoaderTask: sanitizeData
+07-28 01:42:37.662  1888  1914 D LoaderTask: bindWorkspace
+07-28 01:42:37.833  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.emergency_registration_state = false
+07-28 01:42:37.833  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_aead_algorithms = true
+07-28 01:42:37.833  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_carrier_config_n1_control_attempt2 = false
+07-28 01:42:37.833  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_identifier_disclosure_transparency = true
+07-28 01:42:37.833  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_identifier_disclosure_transparency_unsol_events = true
+07-28 01:42:37.834  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_modem_cipher_transparency = true
+07-28 01:42:37.834  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_modem_cipher_transparency_unsol_events = true
+07-28 01:42:37.834  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_multiple_sa_proposals = true
+07-28 01:42:37.834  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_sip_subscribe_retry = true
+07-28 01:42:37.834  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_telephony_analytics = true
+07-28 01:42:37.835  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enable_wps_check_api_flag = true
+07-28 01:42:37.835  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enforce_subscription_user_filter = false
+07-28 01:42:37.835  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enforce_telephony_feature_mapping = true
+07-28 01:42:37.835  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.enforce_telephony_feature_mapping_for_public_apis = true
+07-28 01:42:37.835  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.ensure_access_to_call_settings_is_restricted = false
+07-28 01:42:37.836  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.esim_available_memory = true
+07-28 01:42:37.836  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.esim_bootstrap_provisioning_flag = true
+07-28 01:42:37.836  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.fix_crash_on_getting_config_when_phone_is_gone = true
+07-28 01:42:37.836  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.force_iwlan_mms = true
+07-28 01:42:37.852   589   635 I system_server: libdebuggerd_client: done dumping process 461
+07-28 01:42:37.898   589   727 W ActivityManager: Slow operation: 1103ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:42:37.899   589   727 W ActivityManager: Slow operation: 1122ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:42:37.899   589   727 D OomAdjuster: Not killing cached processes
+07-28 01:42:37.957   589  1660 E ActivityManager: ANR in com.google.android.googlequicksearchbox:interactor
+07-28 01:42:37.957   589  1660 E ActivityManager: PID: 1473
+07-28 01:42:37.957   589  1660 E ActivityManager: Reason: Process ProcessRecord{76c934e 1473:com.google.android.googlequicksearchbox:interactor/u0a143} failed to complete startup
+07-28 01:42:37.957   589  1660 E ActivityManager: ErrorId: 55b7fc7f-4e82-4fbf-b385-13b4cca88bff
+07-28 01:42:37.957   589  1660 E ActivityManager: Frozen: false
+07-28 01:42:37.957   589  1660 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- Output from /proc/pressure/memory -----
+07-28 01:42:37.957   589  1660 E ActivityManager: some avg10=32.75 avg60=9.59 avg300=2.29 total=7991440
+07-28 01:42:37.957   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=74365
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- End output from /proc/pressure/memory -----
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+07-28 01:42:37.957   589  1660 E ActivityManager: some avg10=99.91 avg60=99.87 avg300=80.61 total=484464249
+07-28 01:42:37.957   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- Output from /proc/pressure/io -----
+07-28 01:42:37.957   589  1660 E ActivityManager: some avg10=1.44 avg60=1.35 avg300=2.56 total=28246003
+07-28 01:42:37.957   589  1660 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=69491
+07-28 01:42:37.957   589  1660 E ActivityManager: ----- End output from /proc/pressure/io -----
+07-28 01:42:37.957   589  1660 E ActivityManager: 
+07-28 01:42:37.957   589  1660 E ActivityManager: CPU usage from 103ms to 15382ms later (2026-07-28 01:42:12.379 to 2026-07-28 01:42:27.659):
+07-28 01:42:37.957   589  1660 E ActivityManager:   22% 1858/dex2oat64: 21% user + 1.1% kernel / faults: 1286 minor
+07-28 01:42:37.957   589  1660 E ActivityManager:   19% 1888/com.google.android.apps.nexuslauncher: 13% user + 5.5% kernel / faults: 10274 minor 28 major
+07-28 01:42:37.957   589  1660 E ActivityManager:   10% 589/system_server: 6% user + 4.2% kernel / faults: 1056 minor
+07-28 01:42:37.957   589  1660 E ActivityManager:   5.8% 401/surfaceflinger: 1.9% user + 3.9% kernel / faults: 1666 minor
+07-28 01:42:37.957   589  1660 E ActivityManager:   3.3% 351/android.hardware.sensors-service.multihal: 1% user + 2.3% kernel
+07-28 01:42:37.957   589  1660 E ActivityManager:   2.7% 1877/com.android.phone: 1.5% user + 1.1% kernel / faults: 1489 minor
+07-28 01:42:37.957   589  1660 E ActivityManager:   2.7% 362/android.hardware.graphics.composer3-service.ranchu: 0.7% user + 2% kernel
+07-28 01:42:37.957   589  1660 E ActivityManager:   2.2% 1744/com.google.android.inputmethod.latin: 1.6% user + 0.5% kernel / faults: 1092 minor 13 major
+07-28 01:42:37.957   589  1660 E ActivityManager:   2.1% 11/kworker/u2:1-events_unbound: 0% user + 2.1% kernel
+07-28 01:42:37.957   589  1660 E ActivityManager:   0.6% 1719/com.google.android.gms: 0.4% user + 0.1% kernel / faults: 930 minor
+07-28 01:42:37.957   589  1660 E ActivityManager: 100% TOTAL: 63% user + 33% kernel + 3.1% irq + 0.5% softirq
+07-28 01:42:37.957   589  1660 E ActivityManager: CPU usage from 502492ms to 502492ms ago (1970-01-01 08:00:00.000 to 1970-01-01 08:00:00.000) with 0% awake:
+07-28 01:42:37.957   589  1660 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+07-28 01:42:37.972   589   727 W ActivityManager: Slow operation: 1195ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:42:37.975   589  1457 W system_server: Long monitor contention with owner binder:589_5 (727) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=0 in void com.android.server.am.ActivityManagerService.unregisterReceiverTraced(android.content.IIntentReceiver) for 299ms
+07-28 01:42:37.982   589   635 E ActivityManager: Aborting stack trace dump (current native pid=461); deadline exceeded.
+07-28 01:42:38.023   589  1460 W system_server: Long monitor contention with owner binder:589_5 (727) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=1 in void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long) for 126ms
+07-28 01:42:38.030  1888  1888 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+07-28 01:42:38.080  1888  1888 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+07-28 01:42:38.086  1888  1888 D ModelCallbacks: startBinding: hotseat layout was vertical: false and is setting to false
+07-28 01:42:38.113  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.hide_prefer_3g_item = true
+07-28 01:42:38.113  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.hide_preinstalled_carrier_app_at_most_once = true
+07-28 01:42:38.113  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.hide_roaming_icon = true
+07-28 01:42:38.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.ignore_already_terminated_incoming_call_before_registering_listener = true
+07-28 01:42:38.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.ignore_existing_networks_for_internet_allowed_checking = true
+07-28 01:42:38.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.imsi_key_retry_download_on_phone_unlock = true
+07-28 01:42:38.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.keep_empty_requests_network = true
+07-28 01:42:38.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.log_mms_sms_database_access_info = true
+07-28 01:42:38.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.metered_embb_urlcc = true
+07-28 01:42:38.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.minimal_telephony_cdm_check = true
+07-28 01:42:38.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.minimal_telephony_managers_conditional_on_features = true
+07-28 01:42:38.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.mms_disabled_error = true
+07-28 01:42:38.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.mms_get_apn_from_pdsc = false
+07-28 01:42:38.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.network_registration_info_reject_cause = true
+07-28 01:42:38.116  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.network_validation = true
+07-28 01:42:38.116  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.notify_data_activity_changed_with_slot = true
+07-28 01:42:38.116  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.notify_initial_ims_provisioning_status = true
+07-28 01:42:38.160  1888  1888 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 0 and y = 0
+07-28 01:42:38.182  1888  1888 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 1 and y = 0
+07-28 01:42:38.183  1888  1888 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 3 and y = 0
+07-28 01:42:38.189  1888  1888 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 4 and y = 0
+07-28 01:42:38.230   589  1460 W ActivityManager: Slow operation: 206ms so far, now at attachApplicationLocked: before bindApplication
+07-28 01:42:38.280  1888  1888 D Launcher.Workspace: addInScreenFromBind: hotseat inflation with x = 2 and y = 0
+07-28 01:42:38.310   589  1460 W ActivityManager: Slow operation: 286ms so far, now at attachApplicationLocked: immediately before bindApplication
+07-28 01:42:38.325  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.oem_enabled_satellite_flag = true
+07-28 01:42:38.325  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.prevent_invocation_repeat_of_ril_call_when_device_does_not_support_voice = true
+07-28 01:42:38.326  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.prevent_system_server_and_phone_deadlock = true
+07-28 01:42:38.326  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.reconnect_qualified_network = true
+07-28 01:42:38.326  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.refine_preferred_data_profile_selection = true
+07-28 01:42:38.326  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.relax_ho_teardown = true
+07-28 01:42:38.326  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.remove_country_code_from_local_singapore_calls = true
+07-28 01:42:38.327  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.reorganize_roaming_notification = true
+07-28 01:42:38.327  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.reset_mobile_network_settings = true
+07-28 01:42:38.327  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.reset_primary_sim_default_values = true
+07-28 01:42:38.327  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.roaming_notification_for_single_data_network = true
+07-28 01:42:38.327  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.safer_get_phone_number = false
+07-28 01:42:38.327  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.satellite_internet = true
+07-28 01:42:38.328  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.satellite_persistent_logging = false
+07-28 01:42:38.328  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.set_carrier_restriction_status = false
+07-28 01:42:38.328  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.set_no_reply_timer_for_cfnry = true
+07-28 01:42:38.449   589  1460 W ActivityManager: Slow operation: 425ms so far, now at attachApplicationLocked: immediately after bindApplication
+07-28 01:42:38.449   589  1460 W ActivityManager: Slow operation: 426ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+07-28 01:42:38.493   589  1460 W ActivityManager: Slow operation: 470ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+07-28 01:42:38.507  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.set_number_of_sim_for_ims_enable = true
+07-28 01:42:38.507  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.show_call_fail_notification_for_2g_toggle = true
+07-28 01:42:38.507  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.show_call_id_and_call_waiting_in_additional_settings_menu = true
+07-28 01:42:38.507  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.simultaneous_calling_indications = true
+07-28 01:42:38.508  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.slicing_additional_error_codes = true
+07-28 01:42:38.508  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.sms_domain_selection_enabled = true
+07-28 01:42:38.508  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.stop_spamming_emergency_notification = false
+07-28 01:42:38.555   589   630 W Looper  : Drained
+07-28 01:42:38.508  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.subscription_user_association_query = false
+07-28 01:42:38.633  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.support_nr_sa_rrc_idle = true
+07-28 01:42:38.633  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.support_psim_to_esim_conversion = true
+07-28 01:42:38.633  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.terminate_active_video_call_when_accepting_second_video_call_as_audio_only = true
+07-28 01:42:38.633  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.unregister_sms_broadcast_receiver_from_cat_service = false
+07-28 01:42:38.634  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.unthrottle_check_transport = true
+07-28 01:42:38.634  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.update_ims_service_by_gathering_provisioning_changes = true
+07-28 01:42:38.634  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.update_roaming_state_to_set_wfc_mode = true
+07-28 01:42:38.634  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.use_alarm_callback = true
+07-28 01:42:38.634  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.use_aosp_domain_selection_service = false
+07-28 01:42:38.635  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.use_oem_domain_selection_service = true
+07-28 01:42:38.635  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.use_relaxed_id_match = true
+07-28 01:42:38.635  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.vonr_enabled_metric = true
+07-28 01:42:38.635  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.internal.telephony.flags.work_profile_api_split = false
+07-28 01:42:38.635  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.managedprovisioning.flags.is_cosmic_ray_enabled = false
+07-28 01:42:38.635  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.aaudio.sample_rate_conversion = true
+07-28 01:42:38.636  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.aaudio.start_stop_client_from_command_thread = false
+07-28 01:42:38.636  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.abs_volume_index_fix = false
+07-28 01:42:38.636  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.alarm_min_volume_zero = true
+07-28 01:42:38.781   589  1660 W system_server: Long monitor contention with owner binder:589_11 (1460) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread, long)(ActivityManagerService.java:4925) waiters=1 in void com.android.server.am.ProcessErrorStateRecord.appNotResponding(java.lang.String, android.content.pm.ApplicationInfo, java.lang.String, com.android.server.wm.WindowProcessController, boolean, com.android.internal.os.TimeoutRecord, java.util.concurrent.ExecutorService, boolean, boolean, java.util.concurrent.Future) for 550ms
+07-28 01:42:38.794   589  1982 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+07-28 01:42:38.807  1888  1888 I Choreographer: Skipped 68 frames!  The application may be doing too much work on its main thread.
+07-28 01:42:38.819  1888  1888 I SsCardPagerAdapter: [rmv] Rendering flag - enabled: false 
+07-28 01:42:38.822  1888  1888 I SsCardPagerAdapter: Use UI template for the feature: 1
+07-28 01:42:38.636  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.as_device_connection_failure = false
+07-28 01:42:38.937  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.audioserver_permissions = false
+07-28 01:42:38.937  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.bluetooth_mac_address_anonymization = true
+07-28 01:42:38.937  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.disable_prescale_absolute_volume = true
+07-28 01:42:38.937  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.dsa_over_bt_le_audio = true
+07-28 01:42:38.938  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.music_fx_edge_to_edge = true
+07-28 01:42:39.013  1888  1914 D LoaderTask: sendFirstScreenBroadcast
+07-28 01:42:39.039   589  1660 I ActivityManager: Killing 1473:com.google.android.googlequicksearchbox:interactor/u0a143 (adj 0): bg anr
+07-28 01:42:39.105  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.port_to_piid_simplification = false
+07-28 01:42:39.106  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.replace_stream_bt_sco = false
+07-28 01:42:39.106  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.ringer_mode_affects_alarm = true
+07-28 01:42:39.106  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.set_stream_volume_order = true
+07-28 01:42:39.106  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.spatializer_offload = false
+07-28 01:42:39.106  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.spatializer_upmix = false
+07-28 01:42:39.107  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.stereo_spatialization = false
+07-28 01:42:39.107  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.vgs_vss_sync_mute_order = true
+07-28 01:42:39.107  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audio.volume_refactoring = false
+07-28 01:42:39.107  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audioclient.audiosystem_service_acquisition = false
+07-28 01:42:39.107  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audioserver.direct_track_reprioritization = true
+07-28 01:42:39.108  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audioserver.effect_chain_callback_improve = false
+07-28 01:42:39.108  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audioserver.fdtostring_timeout_fix = true
+07-28 01:42:39.108  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audioserver.fix_concurrent_playback_behavior_with_bit_perfect_client = false
+07-28 01:42:39.154   589  1457 W system_server: Long monitor contention with owner AnrConsumer (1660) at void com.android.server.am.ProcessErrorStateRecord.appNotResponding(java.lang.String, android.content.pm.ApplicationInfo, java.lang.String, com.android.server.wm.WindowProcessController, boolean, com.android.internal.os.TimeoutRecord, java.util.concurrent.ExecutorService, boolean, boolean, java.util.concurrent.Future)(ProcessErrorStateRecord.java:674) waiters=0 in android.content.Intent com.android.server.am.ActivityManagerService.registerReceiverWithFeatureTraced(android.app.IApplicationThread, java.lang.String, java.lang.String, java.lang.String, android.content.IIntentReceiver, android.content.IntentFilter, java.lang.String, int, int) for 285ms
+07-28 01:42:39.173   589   836 W system_server: Long monitor contention with owner android.bg (643) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 1.060s
+07-28 01:42:39.199  1888  1888 D SsBaseTemplateCard: No text view can be set up
+07-28 01:42:39.209  1888  1888 D SsBaseTemplateCard: Passed-in item info is null
+07-28 01:42:39.209  1888  1888 D SsBaseTemplateCard: Passed-in item info is null
+07-28 01:42:39.209  1888  1888 D SsBaseTemplateCard: Passed-in item info is null
+07-28 01:42:39.210  1888  1888 I SsBaseTemplateCard: Secondary card pane is null
+07-28 01:42:39.233   589  1660 D ActivityManager: Completed ANR of com.google.android.googlequicksearchbox:interactor in 27026ms, latency 65815ms (expired, only dump ANR app)
+07-28 01:42:39.249   589  1460 D CompatChangeReporter: Compat change id reported: 151861875; UID 10177; state: ENABLED
+07-28 01:42:39.253   589  1460 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10177, packageName = null, attributionTag = null, token = android.os.Binder@1d4c9e1, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+07-28 01:42:39.286  1396  1925 V MediaProvider: onConfigure() for internal.db
+07-28 01:42:39.108  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audioserver.fix_input_sharing_logic = false
+07-28 01:42:39.333  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audioserver.mutex_priority_inheritance = true
+07-28 01:42:39.333  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.audioserver.use_bt_sco_for_media = false
+07-28 01:42:39.334  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.codec.flags.aidl_hal = true
+07-28 01:42:39.334  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.codec.flags.codec_importance = true
+07-28 01:42:39.334  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.codec.flags.large_audio_frame = true
+07-28 01:42:39.334  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.editing.flags.add_media_metrics_editing = true
+07-28 01:42:39.334  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.adjust_volume_for_foreground_app_playing_audio_without_media_session = true
+07-28 01:42:39.335  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_audio_policies_device_and_bluetooth_controller = true
+07-28 01:42:39.335  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_built_in_speaker_route_suitability_statuses = true
+07-28 01:42:39.335  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_cross_user_routing_in_media_router2 = true
+07-28 01:42:39.335  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_full_scan_with_media_content_control = true
+07-28 01:42:39.335  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_get_transferable_routes = true
+07-28 01:42:39.335  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_mr2_service_non_main_bg_thread = true
+07-28 01:42:39.336  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_new_media_route_2_info_types = true
+07-28 01:42:39.336  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_notifying_activity_manager_with_media_session_status_change = false
+07-28 01:42:39.336  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_null_session_in_media_browser_service = true
+07-28 01:42:39.361  1970  1970 D CompatChangeReporter: Compat change id reported: 242716250; UID 10143; state: ENABLED
+07-28 01:42:39.414   589  1460 W ActivityManager: Slow operation: 225ms so far, now at startProcess: done creating new process record
+07-28 01:42:39.421   589  1460 W ActivityManager: Slow operation: 231ms so far, now at startProcess: stepping in to startProcess
+07-28 01:42:39.439  1877  1884 W m.android.phone: Suspending all threads took: 675.824ms
+07-28 01:42:39.463   589   652 W system_server: Long monitor contention with owner binder:589_11 (1460) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 207ms
+07-28 01:42:39.517  1888  1888 D BaseDepthController: setSurface:
+07-28 01:42:39.517  1888  1888 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+07-28 01:42:39.517  1888  1888 D BaseDepthController: 	mSurface: Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)/@0x42932e
+07-28 01:42:39.336  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_prevention_of_keep_alive_route_providers = true
+07-28 01:42:39.625  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_prevention_of_manager_scans_when_no_apps_scan = true
+07-28 01:42:39.626  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_privileged_routing_for_media_routing_control = true
+07-28 01:42:39.626  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_rlp_callbacks_in_media_router2 = true
+07-28 01:42:39.626  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_screen_off_scanning = true
+07-28 01:42:39.626  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_use_of_bluetooth_device_get_alias_for_mr2info_get_name = true
+07-28 01:42:39.626  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.enable_waiting_state_for_system_session_creation_request = true
+07-28 01:42:39.627  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.flags.fallback_to_default_handling_when_media_session_has_fixed_volume_handling = true
+07-28 01:42:39.627  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.performance.flags.media_description_ashmem_bitmap = true
+07-28 01:42:39.627  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.playback.flags.mediametadataretriever_default_rgba8888 = true
+07-28 01:42:39.627  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.media.projection.flags.limit_manage_media_projection = false
+07-28 01:42:39.627  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.net.thread.platform.flags.thread_enabled_platform = false
+07-28 01:42:39.628  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.net.thread.platform.flags.thread_user_restriction_enabled = false
+07-28 01:42:39.628  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.nfc.flags.auto_disable_observe_mode = false
+07-28 01:42:39.628  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.nfc.flags.reduce_state_transition = true
+07-28 01:42:39.628  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.nfc.flags.statsd_ce_events_flag = true
+07-28 01:42:39.665   589  1460 W ActivityManager: Slow operation: 475ms so far, now at startProcess: done starting proc!
+07-28 01:42:39.794  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.nfc.flags.test_flag = false
+07-28 01:42:39.795  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.nfc.nci.flags.t5t_no_getsysinfo = false
+07-28 01:42:39.795  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.providers.contactkeys.flags.contactkeys_strip_fix = true
+07-28 01:42:39.796  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.providers.settings.ignore_xml_for_read_only_flags = true
+07-28 01:42:39.796  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.providers.settings.load_aconfig_defaults = true
+07-28 01:42:39.798   589  1460 W ContentProviderHelper: Slow operation: 613ms so far, now at getContentProviderImpl: after start process
+07-28 01:42:39.801   589   645 W ActivityManager: Slow operation: 269ms so far, now at startProcess: asking zygote to start proc
+07-28 01:42:39.850   589  1460 W ContentProviderHelper: Slow operation: 664ms so far, now at getContentProviderImpl: updating data structures
+07-28 01:42:39.905   589  1460 W ContentProviderHelper: Slow operation: 719ms so far, now at getContentProviderImpl: done!
+07-28 01:42:39.796  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.providers.settings.load_apex_aconfig_protobufs = true
+07-28 01:42:39.937  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.providers.settings.stage_all_aconfig_flags = true
+07-28 01:42:39.937  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.providers.settings.storage_test_mission_1 = false
+07-28 01:42:39.937  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.providers.settings.support_overrides = false
+07-28 01:42:39.938  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.add_window_token_without_lock = false
+07-28 01:42:39.966   336   336 D Zygote  : Forked child process 1989
+07-28 01:42:40.007   589   645 W ActivityManager: Slow operation: 586ms so far, now at startProcess: returned from zygote!
+07-28 01:42:39.938  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.cleanup_a11y_overlays = false
+07-28 01:42:40.031  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.clear_default_from_a11y_shortcut_target_service_restore = true
+07-28 01:42:40.031  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.compute_window_changes_on_a11y_v2 = true
+07-28 01:42:40.031  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.deprecate_package_list_observer = false
+07-28 01:42:40.031  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.disable_continuous_shortcut_on_force_stop = false
+07-28 01:42:40.032  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.do_not_reset_key_event_state = true
+07-28 01:42:40.032  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.enable_a11y_checker_logging = false
+07-28 01:42:40.032  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.enable_color_correction_saturation = false
+07-28 01:42:40.032  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.enable_hardware_shortcut_disables_warning = false
+07-28 01:42:40.237   335   335 I netd    : tetherGetStats() -> {[]} <39.99ms>
+07-28 01:42:40.361   589  1039 W system_server: Long monitor contention with owner bgres-controller (655) at int com.android.server.appop.AppOpsService.checkOperationUnchecked(int, int, java.lang.String, java.lang.String, int, boolean)(AppOpsService.java:2883) waiters=1 in com.android.server.appop.AppOpsService$PackageVerificationResult com.android.server.appop.AppOpsService.verifyAndGetBypass(int, java.lang.String, java.lang.String, java.lang.String, boolean) for 720ms
+07-28 01:42:40.437  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.enable_magnification_joystick = false
+07-28 01:42:40.438  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.enable_magnification_multiple_finger_multiple_tap_gesture = false
+07-28 01:42:40.537  1888  1955 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[NexusLauncherActivity]#4) as ready
+07-28 01:42:40.560  1888  1955 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[NexusLauncherActivity]#5) as ready
+07-28 01:42:40.760  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.enable_magnification_one_finger_panning_gesture = false
+07-28 01:42:40.778  1858  1858 W dex2oat64: Verification of android.graphics.drawable.Drawable com.google.android.material.navigation.NavigationBarItemView.getActiveIndicatorDrawable() took 141.285ms (49.54 bytecodes/s) (2296B approximate peak alloc)
+07-28 01:42:41.575  1989  1989 I .apps.wallpaper: Using CollectorTypeCMC GC.
+07-28 01:42:41.924  1989  1989 W .apps.wallpaper: Unexpected CPU variant for x86: x86_64.
+07-28 01:42:41.924  1989  1989 W .apps.wallpaper: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+07-28 01:42:42.070   589   644 W system_server: Long monitor contention with owner android.fg (629) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 1.200s
+07-28 01:42:42.398  1989  1989 E .apps.wallpaper: Not starting debugger since process cannot load the jdwp agent.
+07-28 01:42:42.971  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.fix_drag_pointer_when_ending_drag = false
+07-28 01:42:42.972  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.focus_click_point_window_bounds_from_a11y_window_info = false
+07-28 01:42:42.972  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.fullscreen_fling_gesture = false
+07-28 01:42:43.113  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.handle_multi_device_input = false
+07-28 01:42:43.113  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.manager_avoid_receiver_timeout = true
+07-28 01:42:43.113  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.manager_package_monitor_logic_fix = true
+07-28 01:42:43.113  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.pinch_zoom_zero_min_span = true
+07-28 01:42:43.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.proxy_use_apps_on_virtual_device_listener = true
+07-28 01:42:43.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.remove_on_window_infos_changed_handler = false
+07-28 01:42:43.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.reset_hover_event_timer_on_action_up = false
+07-28 01:42:43.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.resettable_dynamic_properties = false
+07-28 01:42:43.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.scan_packages_without_lock = true
+07-28 01:42:43.114  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.send_a11y_events_based_on_state = false
+07-28 01:42:43.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.send_hover_events_based_on_event_stream = true
+07-28 01:42:43.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.accessibility.skip_package_change_before_user_switch = false
+07-28 01:42:43.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.alarm.start_user_before_scheduled_alarms = false
+07-28 01:42:43.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.alarm.use_frozen_state_to_drop_listener_alarms = true
+07-28 01:42:43.115  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.am.avoid_repeated_bcast_re_enqueues = true
+07-28 01:42:43.116  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.am.avoid_resolving_type = true
+07-28 01:42:43.116  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.am.batching_oom_adj = false
+07-28 01:42:43.116  1581  1581 V AconfigFlags: Read Aconfig default flag value com.android.server.am.bfgs_managed_network_access = false
+07-28 01:42:43.174   589   643 W system_server: Long monitor contention with owner bgres-controller (655) at int com.android.server.appop.AppOpsService.checkOperationUnchecked(int, int, java.lang.String, java.lang.String, int, boolean)(AppOpsService.java:2883) waiters=0 in com.android.server.appop.AppOpsService$PackageVerificationResult com.android.server.appop.AppOpsService.verifyAndGetBypass(int, java.lang.String, java.lang.String, java.lang.String, boolean) for 3.648s
+exit_code: 0

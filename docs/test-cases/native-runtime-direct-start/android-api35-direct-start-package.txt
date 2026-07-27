@@ -1,0 +1,179 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        2e0d834 com.anonymous.bead_count/.MainActivity filter 7d4165d
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        d0c0bd2 com.anonymous.bead_count/androidx.profileinstaller.ProfileInstallReceiver filter ec0bb59
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        d0c0bd2 com.anonymous.bead_count/androidx.profileinstaller.ProfileInstallReceiver filter 2734a3
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        d0c0bd2 com.anonymous.bead_count/androidx.profileinstaller.ProfileInstallReceiver filter bcd43a0
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        d0c0bd2 com.anonymous.bead_count/androidx.profileinstaller.ProfileInstallReceiver filter fb131e
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Service Resolver Table:
+  Non-Data Actions:
+      com.google.android.gms.metadata.MODULE_DEPENDENCIES:
+        1ee77ff com.anonymous.bead_count/com.google.android.gms.metadata.ModuleDependencies filter 952f9cc
+          Action: "com.google.android.gms.metadata.MODULE_DEPENDENCIES"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.anonymous.bead_count.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (f67ec35):
+    sourcePackage=com.anonymous.bead_count
+    uid=10209 gids=[] type=0 prot=signature
+    perm=PermissionInfo{f35e8ca com.anonymous.bead_count.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.anonymous.bead_count/com.canhub.cropper.CropFileProvider:
+    Provider{d1dda3b com.anonymous.bead_count/com.canhub.cropper.CropFileProvider}
+  com.anonymous.bead_count/androidx.startup.InitializationProvider:
+    Provider{2d61558 com.anonymous.bead_count/androidx.startup.InitializationProvider}
+  com.anonymous.bead_count/expo.modules.sharing.SharingFileProvider:
+    Provider{c05df17 com.anonymous.bead_count/expo.modules.sharing.SharingFileProvider}
+  com.anonymous.bead_count/expo.modules.filesystem.FileSystemFileProvider:
+    Provider{b432f04 com.anonymous.bead_count/expo.modules.filesystem.FileSystemFileProvider}
+  com.anonymous.bead_count/expo.modules.imagepicker.fileprovider.ImagePickerFileProvider:
+    Provider{5066ced com.anonymous.bead_count/expo.modules.imagepicker.fileprovider.ImagePickerFileProvider}
+
+ContentProvider Authorities:
+  [com.anonymous.bead_count.cropper.fileprovider]:
+    Provider{d1dda3b com.anonymous.bead_count/com.canhub.cropper.CropFileProvider}
+      applicationInfo=ApplicationInfo{53ac722 com.anonymous.bead_count}
+  [com.anonymous.bead_count.androidx-startup]:
+    Provider{2d61558 com.anonymous.bead_count/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{8ff55b3 com.anonymous.bead_count}
+  [com.anonymous.bead_count.FileSystemFileProvider]:
+    Provider{b432f04 com.anonymous.bead_count/expo.modules.filesystem.FileSystemFileProvider}
+      applicationInfo=ApplicationInfo{c463770 com.anonymous.bead_count}
+  [com.anonymous.bead_count.ImagePickerFileProvider]:
+    Provider{5066ced com.anonymous.bead_count/expo.modules.imagepicker.fileprovider.ImagePickerFileProvider}
+      applicationInfo=ApplicationInfo{f69eae9 com.anonymous.bead_count}
+  [com.anonymous.bead_count.SharingFileProvider]:
+    Provider{c05df17 com.anonymous.bead_count/expo.modules.sharing.SharingFileProvider}
+      applicationInfo=ApplicationInfo{ee2336e com.anonymous.bead_count}
+
+Key Set Manager:
+  [com.anonymous.bead_count]
+      Signing KeySets: 60
+
+Packages:
+  Package [com.anonymous.bead_count] (76d4ca5):
+    appId=10209
+    pkg=Package{382187a com.anonymous.bead_count}
+    codePath=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==
+    resourcePath=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==
+    legacyNativeLibraryDir=/data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=x86_64
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=24 targetSdk=36
+    minExtensionVersions=[]
+    versionName=1.0.0
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesIntents=[Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https:/... }, Intent { act=android.intent.action.OPEN_DOCUMENT_TREE }, Intent { act=android.intent.action.SEND dat=content://*/... typ=*/* }, Intent { act=android.intent.action.OPEN_DOCUMENT cat=[android.intent.category.DEFAULT,android.intent.category.OPENABLE] dat=content://*/... typ=*/* }, Intent { act=android.media.action.IMAGE_CAPTURE }, Intent { act=android.media.action.ACTION_VIDEO_CAPTURE }, Intent { act=android.intent.action.GET_CONTENT cat=[android.intent.category.OPENABLE] dat=content://*/... typ=*/* }]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-07-28 01:39:55
+    lastUpdateTime=2026-07-28 01:41:34
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{d46bc07 version:2, signatures:[51ed3f60], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.anonymous.bead_count.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.INTERNET
+      android.permission.CAMERA
+      com.anonymous.bead_count.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.VIBRATE
+      android.permission.RECORD_AUDIO
+    install permissions:
+      android.permission.INTERNET: granted=true
+      com.anonymous.bead_count.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.VIBRATE: granted=true
+    User 0: ceDataInode=352792 deDataInode=90679 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.anonymous.bead_count
+      firstInstallTime=2026-07-28 00:23:24
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-jGsj.frro
+        /data/resource-cache/com.android.systemui-accent-Jwyr.frro
+        /data/resource-cache/com.android.systemui-dynamic-gzFe.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      gids=[3003]
+      runtime permissions:
+        android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.google.android.as:
+      com.anonymous.bead_count
+    com.google.android.settings.intelligence:
+      com.anonymous.bead_count
+    com.anonymous.bead_count:
+      [com.android.bluetooth,com.google.android.bluetooth]
+      com.google.android.documentsui
+      com.google.android.apps.messaging
+      com.google.android.googlequicksearchbox
+      com.android.chrome
+      com.google.android.apps.maps
+      com.android.camera2
+      com.google.android.gm
+      com.google.android.apps.docs
+      com.google.android.youtube
+      com.google.android.apps.photos
+  queryable via interaction:
+    User 0:
+  queryable via uses-library:
+
+Dexopt state:
+  [com.anonymous.bead_count]
+    path: /data/app/~~6-6iStOFcSScTeweXGJJnA==/com.anonymous.bead_count-pEst_x8RbcejVtuAF5m0qg==/base.apk
+      x86_64: [status=run-from-apk] [reason=unknown] [primary-abi]
+        [location is error]
+
+Compiler stats:
+  [com.anonymous.bead_count]
+    (No recorded stats)
+exit_code: 0

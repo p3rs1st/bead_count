@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T17:31:58.083Z",
+  "generatedAt": "2026-07-27T17:46:47.670Z",
   "passed": true,
   "sdk": {
     "root": "/data00/home/liucaiyu/Android/Sdk",
@@ -617,6 +617,152 @@
       "No com.anonymous.bead_count process or gfxinfo frames were available, so picker/share/gesture/native visual validation still did not run"
     ]
   },
+  "directStartAttempt": {
+    "observedAt": "2026-07-28",
+    "avdName": "bead_count_api35_light",
+    "serial": "emulator-5584",
+    "packageName": "com.anonymous.bead_count",
+    "installEvidence": {
+      "command": "adb -s emulator-5584 install --no-streaming -r -t /tmp/bead_count_apks/app-release-x86_64.apk",
+      "pushedApk": true,
+      "exitCode": 124,
+      "result": "timed_out_after_push",
+      "packagePath": "package:/data/app/~~ITztk4fJcTMiFWJNjO6UrQ==/com.anonymous.bead_count-7hjkQ5qThsPqszG_3sfdtg==/base.apk",
+      "packagePathPresent": true,
+      "packageDumpPresent": true,
+      "resolveActivity": true,
+      "preflightPackageManagerAvailable": true,
+      "sysBootCompletedAfterInstall": "1"
+    },
+    "launchEvidence": {
+      "command": "adb -s emulator-5584 shell am start -W -n com.anonymous.bead_count/.MainActivity",
+      "exitCode": 0,
+      "status": "ok",
+      "launchState": "COLD",
+      "activity": "com.anonymous.bead_count/.MainActivity",
+      "totalTimeMs": 40436,
+      "waitTimeMs": 40686,
+      "displayedMainActivity": true,
+      "reactNativeMainStarted": true,
+      "safeAreaWarningAfterMain": true
+    },
+    "postLaunchEvidence": {
+      "focusedApp": "ActivityRecord{769d0aa u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t8}",
+      "currentFocus": "Window{5e781d2 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}",
+      "mainActivityVisibleAfter45s": false,
+      "appPidAfter45s": "exit_code: 1",
+      "pidofExitCode": 1,
+      "activityDumpTimedOut": true,
+      "gfxinfoTimedOut": true,
+      "activityServiceMissingInTopDump": true,
+      "screencapExitCode": 0,
+      "systemUiAnrDialogPresent": true,
+      "launcherFocusedAfter45s": true,
+      "cpuPressureSaturated": true,
+      "appCpuObservedInAnr": true,
+      "result": "direct_am_start_reached_rn_main_but_runtime_services_timed_out"
+    },
+    "artifacts": {
+      "observedAt": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-observed-at.txt",
+        "presentAtGeneration": true,
+        "bytes": 25
+      },
+      "preflight": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-preflight.txt",
+        "presentAtGeneration": true,
+        "bytes": 275
+      },
+      "installAttempt": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-install-attempt.txt",
+        "presentAtGeneration": true,
+        "bytes": 226
+      },
+      "pmAppAfterInstall": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-pm-app-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 117
+      },
+      "resolveActivity": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-resolve-activity.txt",
+        "presentAtGeneration": true,
+        "bytes": 123
+      },
+      "sysBootCompletedAfterInstall": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-sys-boot-completed-after-install.txt",
+        "presentAtGeneration": true,
+        "bytes": 15
+      },
+      "amStart": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-am-start.txt",
+        "presentAtGeneration": true,
+        "bytes": 287
+      },
+      "after45sScreenshot": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-after-45s.png",
+        "presentAtGeneration": true,
+        "bytes": 6358
+      },
+      "screencapStatus": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-screencap-after-45s-status.txt",
+        "presentAtGeneration": true,
+        "bytes": 23
+      },
+      "window": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-window.txt",
+        "presentAtGeneration": true,
+        "bytes": 30889
+      },
+      "activity": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-activity.txt",
+        "presentAtGeneration": true,
+        "bytes": 21988
+      },
+      "activityTop": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-activity-top.txt",
+        "presentAtGeneration": true,
+        "bytes": 42
+      },
+      "processes": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-processes.txt",
+        "presentAtGeneration": true,
+        "bytes": 133
+      },
+      "gfxinfo": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-gfxinfo.txt",
+        "presentAtGeneration": true,
+        "bytes": 131
+      },
+      "package": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-package.txt",
+        "presentAtGeneration": true,
+        "bytes": 9196
+      },
+      "pidofApp": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-pidof-app.txt",
+        "presentAtGeneration": true,
+        "bytes": 13
+      },
+      "logcat": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-logcat-tail.txt",
+        "presentAtGeneration": true,
+        "bytes": 158339
+      },
+      "appRelatedLogcat": {
+        "path": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-logcat-app-related.txt",
+        "presentAtGeneration": true,
+        "bytes": 95656
+      }
+    },
+    "checks": [
+      "Direct am start resolved com.anonymous.bead_count/.MainActivity and returned Status: ok",
+      "ActivityTaskManager logged Displayed com.anonymous.bead_count/.MainActivity and ReactNativeJS logged Running \"main\"",
+      "The direct start took about 40 seconds in the no-KVM emulator",
+      "After 45 seconds, focus had returned to Nexus Launcher while SystemUI ANR was still present",
+      "activity and gfxinfo dumps timed out or became unavailable, and pidof did not find a live bead_count process",
+      "Direct am start is closer than monkey launch but still does not provide usable picker/share/gesture/native visual validation"
+    ]
+  },
   "observedLog": {
     "path": "/tmp/bead_count_api30_clean_launch.log",
     "presentAtGeneration": true,
@@ -693,7 +839,8 @@
     "A direct release APK built with embedded JS installed and launched on bead_count_api35_light",
     "The release APK reached ReactNativeJS main and showed app UI, but emulator system UI ANR prevented reliable native interaction validation",
     "A direct release APK install attempt on bead_count_api30_light pushed the APK, then failed in package service with Broken pipe before app launch",
-    "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation"
+    "A smaller x86_64-only release APK built successfully and installed on API 35, but launcher/systemui ANRs still prevented app foreground validation",
+    "A direct am start attempt reached MainActivity display and ReactNativeJS main, but activity/gfxinfo services timed out before usable native validation"
   ],
-  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available, so picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
+  "limitation": "This records native launch attempts only. API 30 Expo Go launch crashed before app installation. API 30 direct release APK install pushed the APK but broke the package service with Broken pipe before launch. API 35 direct debug APK launch installed and displayed MainActivity, but the app/runtime became non-responsive with an ANR dialog and 100% janky recorded frames. API 35 direct universal release APK reached ReactNativeJS main and hasShownUi=true, but the software-emulated no-KVM environment focused a systemui ANR dialog and still recorded 100% janky frames. A follow-up x86_64-only release APK reduced package size and registered with package manager, but launcher/systemui ANRs prevented app foreground validation and no bead_count process frames were available. A direct am start probe bypassed monkey and reached MainActivity display plus ReactNativeJS main, but activity/gfxinfo services timed out, the app process was not alive at the final pidof probe, and native picker, share-sheet, gesture, responsiveness, and native visual review remain blocked."
 }
