@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-27T22:31:22.321Z",
+  "generatedAt": "2026-07-27T22:40:07.196Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "7628e420e42d01daff2cc67a10136a47f886b9c4c88fe80f17adaa409695a848"
+      "sha256": "6a607de6810e2ed0670eb7b636b88a0509ce350fb7321c8ab77b3b124d9a0672"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "08aafe2f5d0770a1b964972704609731f13daa5df86d001fda5ea88945bf486c"
+      "sha256": "10242f7489d25379fa81e3310849a74ba781f414e800277d020f139a3432e936"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,15 +19,19 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "1702a58cdbba369223cf77eaf50d3342f97d32df76b93256e3b81600036e8bca"
+      "sha256": "51a4388a0ad7d1b031fde297db31d295852174c2944c47965aec2e1f9a52d637"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "44d2d62b8a046bc137709e8ad3158882636ebb9d684369778ba4e98c69140929"
+      "sha256": "fae62ebe9c88a47cf786698e3e8e8e794f83719f09be104418c80652bb73e907"
+    },
+    {
+      "file": "docs/test-cases/native-app-launch-prep-report.json",
+      "sha256": "c4dedefb3df9cd2b818c0fe2e45a32ee2afcee408439b670b6c1528a859675b1"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "2f20aee939fcbe9e56b995490fc42b80fafec35cddd873f1e3c232fc07eceefc"
+      "sha256": "128d7c4eaac08d5566d2e7d559607d6e21a8d9d73c4c761e69f2a575704c93cf"
     }
   ],
   "passed": true,
@@ -105,6 +109,7 @@
       "docs/test-cases/native-unblocker-report.json",
       "docs/test-cases/native-device-evidence-report.json",
       "docs/test-cases/native-fixture-staging-report.json",
+      "docs/test-cases/native-app-launch-prep-report.json",
       "docs/test-cases/native-case-evidence-capture-report.json",
       "docs/test-cases/manual-native-plan-report.json",
       "docs/test-cases/completion-audit-report.json"
@@ -119,6 +124,7 @@
       "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
       "npm run test:native-device-evidence",
       "npm run test:native-fixture-staging",
+      "npm run test:native-app-launch-prep",
       "npm run test:native-case-evidence",
       "npm run test:native-result-draft",
       "npm run typecheck",
@@ -132,6 +138,13 @@
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
     "fixturesReadyOnDevice": false,
     "result": "no_adb_device_online_for_native_fixture_staging"
+  },
+  "appLaunchPrep": {
+    "file": "docs/test-cases/native-app-launch-prep-report.json",
+    "apkPath": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+    "status": "blocked",
+    "launchReady": false,
+    "result": "no_adb_device_online_for_native_app_launch"
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",

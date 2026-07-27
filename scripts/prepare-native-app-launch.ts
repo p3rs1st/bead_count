@@ -1,0 +1,358 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+type RunResult = {
+  command: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  stdout: string;
+  stderr: string;
+  stdoutTail: string[];
+  stderrTail: string[];
+};
+
+type AdbDevice = {
+  serial: string;
+  state: string;
+  raw: string;
+};
+
+type PngArtifact = {
+  path: string;
+  present: boolean;
+  bytes: number;
+  validPng: boolean;
+  width?: number;
+  height?: number;
+};
+
+type DirectBuildReport = {
+  passed: boolean;
+  observedAttempt?: {
+    gradleBuild?: {
+      apk?: {
+        path: string;
+        presentAtGeneration: boolean;
+        bytes: number;
+        applicationId: string;
+        variantName: string;
+      };
+    };
+  };
+};
+
+type NativeAppLaunchPrepReport = {
+  generatedAt: string;
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
+  passed: boolean;
+  status: "blocked" | "launched";
+  apk: {
+    path: string;
+    source: "APK_PATH" | "native-direct-build-attempt-report";
+    present: boolean;
+    bytes: number;
+  };
+  adb: {
+    adbExists: boolean;
+    devices: AdbDevice[];
+    onlineDeviceCount: number;
+    selectedSerial: string;
+    commandArtifact: string;
+  };
+  app: {
+    packageName: string;
+    mainActivity: string;
+    packageInstalled: boolean;
+    mainActivityForeground: boolean;
+    currentFocus?: string[];
+    pidof?: string;
+  };
+  evidenceArtifacts: Record<string, string>;
+  screenshot?: PngArtifact;
+  assessment: {
+    launchReady: boolean;
+    result:
+      | "apk_missing_for_native_app_launch"
+      | "no_adb_device_online_for_native_app_launch"
+      | "adb_device_online_but_install_failed"
+      | "adb_device_online_but_app_not_foreground_after_launch"
+      | "adb_device_online_but_launch_screenshot_invalid"
+      | "native_app_installed_and_foregrounded_manual_cases_still_required";
+    reason: string;
+  };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-app-launch-prep-report.json");
+const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
+const DIRECT_BUILD_REPORT_PATH = path.join(ARTIFACT_DIR, "native-direct-build-attempt-report.json");
+const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
+const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
+const PACKAGE_NAME = "com.anonymous.bead_count";
+const MAIN_ACTIVITY = `${PACKAGE_NAME}/.MainActivity`;
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const sourceSnapshotPaths = [
+  "scripts/prepare-native-app-launch.ts",
+  "docs/test-cases/native-direct-build-attempt-report.json",
+] as const;
+
+const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
+
+const run = (command: string, timeout = 15000): RunResult => {
+  const result = spawnSync("bash", ["-lc", command], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+
+  return {
+    command,
+    exitCode: result.status,
+    signal: result.signal,
+    stdout: result.stdout,
+    stderr: result.stderr,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+};
+
+const writeCommand = (fileName: string, result: RunResult) => {
+  const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
+  writeFileSync(
+    filePath,
+    [
+      `$ ${result.command}`,
+      `exitCode=${result.exitCode ?? "null"}`,
+      `signal=${result.signal ?? "null"}`,
+      "",
+      "stdout:",
+      result.stdout.trim(),
+      "",
+      "stderr:",
+      result.stderr.trim(),
+      "",
+    ].join("\n"),
+  );
+  return path.relative(process.cwd(), filePath);
+};
+
+const parseAdbDevices = (output: string) =>
+  output
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith("List of devices"))
+    .map((line) => {
+      const [serial = "unknown", state = "unknown"] = line.split(/\s+/);
+      return { serial, state, raw: line };
+    });
+
+const pngArtifact = (relativePath: string): PngArtifact => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  if (!existsSync(absolutePath)) {
+    return { path: relativePath, present: false, bytes: 0, validPng: false };
+  }
+
+  const bytes = readFileSync(absolutePath);
+  const validPng =
+    bytes.length >= 24 &&
+    bytes.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE) &&
+    bytes.subarray(12, 16).toString("ascii") === "IHDR";
+  if (!validPng) {
+    return {
+      path: relativePath,
+      present: true,
+      bytes: statSync(absolutePath).size,
+      validPng: false,
+    };
+  }
+
+  return {
+    path: relativePath,
+    present: true,
+    bytes: statSync(absolutePath).size,
+    validPng: true,
+    width: bytes.readUInt32BE(16),
+    height: bytes.readUInt32BE(20),
+  };
+};
+
+const pngIsSubstantive = (artifact?: PngArtifact) =>
+  Boolean(artifact?.present && artifact.validPng && artifact.bytes > 1024 && (artifact.width ?? 0) > 0 && (artifact.height ?? 0) > 0);
+
+assert(existsSync(DIRECT_BUILD_REPORT_PATH), "native-direct-build-attempt-report.json is missing");
+const directBuildReport = readJson<DirectBuildReport>(DIRECT_BUILD_REPORT_PATH);
+assert.equal(directBuildReport.passed, true, "native direct build report must pass before app launch prep");
+const reportedApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
+assert(reportedApk?.path, "native direct build report must expose a debug APK path");
+assert.equal(reportedApk.applicationId, PACKAGE_NAME, "native direct build report application id changed unexpectedly");
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+
+const apkPath = process.env.APK_PATH || reportedApk.path;
+const apkSource = process.env.APK_PATH ? "APK_PATH" : "native-direct-build-attempt-report";
+const apkPresent = existsSync(apkPath);
+const apkBytes = apkPresent ? statSync(apkPath).size : 0;
+const adbExists = existsSync(ADB);
+const adbDevicesResult = run(`${ADB} devices -l`);
+const adbDevices = parseAdbDevices(adbDevicesResult.stdout);
+const onlineDevices = adbDevices.filter((device) => device.state === "device");
+const selectedSerial = process.env.ANDROID_SERIAL || onlineDevices[0]?.serial || "";
+const commandArtifacts = {
+  adbDevices: writeCommand("adb-devices.txt", adbDevicesResult),
+};
+
+const baseReport = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  apk: {
+    path: apkPath,
+    source: apkSource,
+    present: apkPresent,
+    bytes: apkBytes,
+  },
+  adb: {
+    adbExists,
+    devices: adbDevices,
+    onlineDeviceCount: onlineDevices.length,
+    selectedSerial,
+    commandArtifact: commandArtifacts.adbDevices,
+  },
+  app: {
+    packageName: PACKAGE_NAME,
+    mainActivity: MAIN_ACTIVITY,
+    packageInstalled: false,
+    mainActivityForeground: false,
+  },
+  evidenceArtifacts: commandArtifacts,
+  manualCasesStillRequired: true,
+  limitation:
+    "This helper only installs and foregrounds the current Android APK on an already connected adb target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
+} satisfies Omit<NativeAppLaunchPrepReport, "status" | "assessment">;
+
+let report: NativeAppLaunchPrepReport;
+
+if (!apkPresent) {
+  report = {
+    ...baseReport,
+    status: "blocked",
+    assessment: {
+      launchReady: false,
+      result: "apk_missing_for_native_app_launch",
+      reason: `APK is missing at ${apkPath}. Re-run npm run test:native-direct-build-attempt or provide APK_PATH.`,
+    },
+  };
+} else if (!selectedSerial) {
+  report = {
+    ...baseReport,
+    status: "blocked",
+    assessment: {
+      launchReady: false,
+      result: "no_adb_device_online_for_native_app_launch",
+      reason: "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation.",
+    },
+  };
+} else {
+  const adbPrefix = `${ADB} -s ${selectedSerial}`;
+  const shell = (command: string, timeout = 15000) => run(`${adbPrefix} shell ${command}`, timeout);
+  const install = run(`${adbPrefix} install -r -d ${shellQuote(apkPath)}`, 180000);
+  const launch = shell(`am start -W -n ${MAIN_ACTIVITY}`, 30000);
+  const packagePath = shell(`pm path ${PACKAGE_NAME}`);
+  const currentFocus = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true", 15000);
+  const topActivity = shell("dumpsys activity top | head -120", 15000);
+  const pidofApp = shell(`pidof ${PACKAGE_NAME} || true`, 10000);
+  const logcat = run(`${adbPrefix} logcat -d -t 250 | grep -iE 'bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL' || true`, 15000);
+  const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, "native-app-launch-prep.png");
+  const screenshotResult = run(`${adbPrefix} exec-out screencap -p > ${shellQuote(screenshotPath)}`, 20000);
+  const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
+  const screenshot = pngArtifact(screenshotRelativePath);
+  const packageInstalled = /^package:/m.test(packagePath.stdout);
+  const mainActivityForeground = currentFocus.stdout.includes(PACKAGE_NAME) || topActivity.stdout.includes(PACKAGE_NAME);
+  const launchReady = install.exitCode === 0 && packageInstalled && mainActivityForeground && pngIsSubstantive(screenshot);
+  const richArtifacts = {
+    ...commandArtifacts,
+    install: writeCommand("native-app-launch-prep-install.txt", install),
+    launch: writeCommand("native-app-launch-prep-am-start.txt", launch),
+    packagePath: writeCommand("native-app-launch-prep-pm-path.txt", packagePath),
+    currentFocus: writeCommand("native-app-launch-prep-focus.txt", currentFocus),
+    topActivity: writeCommand("native-app-launch-prep-activity-top.txt", topActivity),
+    pidofApp: writeCommand("native-app-launch-prep-pidof.txt", pidofApp),
+    logcat: writeCommand("native-app-launch-prep-logcat.txt", logcat),
+    screenshotStatus: writeCommand("native-app-launch-prep-screenshot-status.txt", screenshotResult),
+    screenshot: screenshotRelativePath,
+  };
+
+  report = {
+    ...baseReport,
+    status: launchReady ? "launched" : "blocked",
+    app: {
+      packageName: PACKAGE_NAME,
+      mainActivity: MAIN_ACTIVITY,
+      packageInstalled,
+      mainActivityForeground,
+      currentFocus: currentFocus.stdoutTail,
+      pidof: pidofApp.stdout.trim(),
+    },
+    evidenceArtifacts: richArtifacts,
+    screenshot,
+    assessment: {
+      launchReady,
+      result: launchReady
+        ? "native_app_installed_and_foregrounded_manual_cases_still_required"
+        : install.exitCode !== 0
+          ? "adb_device_online_but_install_failed"
+          : !mainActivityForeground
+            ? "adb_device_online_but_app_not_foreground_after_launch"
+            : "adb_device_online_but_launch_screenshot_invalid",
+      reason: launchReady
+        ? "The APK installed, MainActivity reached foreground, and a valid screenshot was captured. Manual picker, share-sheet, gesture, responsiveness, and visual cases still need execution."
+        : install.exitCode !== 0
+          ? `A native target is online (${selectedSerial}), but adb install did not succeed.`
+          : !mainActivityForeground
+            ? `A native target is online (${selectedSerial}) and the package is installed, but ${PACKAGE_NAME} is not foregrounded after launch.`
+            : `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} launched, but the screenshot was not a valid substantive PNG.`,
+    },
+  };
+}
+
+assert.equal(report.passed, true, "native app launch prep report must be generated");
+assert.equal(report.adb.adbExists, true, "native app launch prep must find adb");
+assert.equal(report.app.packageName, PACKAGE_NAME, "native app launch prep package changed unexpectedly");
+assert.equal(report.app.mainActivity, MAIN_ACTIVITY, "native app launch prep activity changed unexpectedly");
+assert(report.evidenceArtifacts.adbDevices, "native app launch prep must save adb devices output");
+assert.equal(report.manualCasesStillRequired, true, "native app launch prep must not replace manual native cases");
+assert(
+  /does not execute native picker/.test(report.limitation) && /must not be treated as completion evidence/.test(report.limitation),
+  "native app launch prep limitation must keep manual execution gap explicit",
+);
+if (report.status === "launched") {
+  assert(report.adb.selectedSerial, "launched native app prep must record selected serial");
+  assert.equal(report.app.packageInstalled, true, "launched native app prep must record installed package");
+  assert.equal(report.app.mainActivityForeground, true, "launched native app prep must record foreground app");
+  assert(pngIsSubstantive(report.screenshot), "launched native app prep must save a substantive screenshot");
+} else {
+  assert.equal(report.assessment.launchReady, false, "blocked native app launch prep must not be ready");
+}
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native app launch prep generated: ${report.assessment.result}.`);

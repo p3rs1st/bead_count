@@ -144,6 +144,7 @@ const expectedNativeManualRunbookSourceSnapshotFiles = [
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
 ] as const;
 const expectedNativeManualDraftSourceSnapshotFiles = [
@@ -164,6 +165,10 @@ const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
 ] as const;
 const expectedNativeFixtureStagingSourceSnapshotFiles = [
   "scripts/stage-native-fixtures.ts",
+] as const;
+const expectedNativeAppLaunchPrepSourceSnapshotFiles = [
+  "scripts/prepare-native-app-launch.ts",
+  "docs/test-cases/native-direct-build-attempt-report.json",
 ] as const;
 const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
   "scripts/capture-native-case-evidence.ts",
@@ -341,6 +346,7 @@ const requiredFiles = [
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-device-evidence.ts",
   "scripts/stage-native-fixtures.ts",
+  "scripts/prepare-native-app-launch.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/generate-native-manual-result-draft.ts",
@@ -363,6 +369,7 @@ const requiredFiles = [
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-runbook-report.json",
@@ -1019,6 +1026,13 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     fixturesReadyOnDevice: boolean;
     result: string;
   };
+  appLaunchPrep: {
+    file: string;
+    apkPath: string;
+    status: string;
+    launchReady: boolean;
+    result: string;
+  };
   caseEvidenceCapture: {
     file: string;
     status: string;
@@ -1057,6 +1071,43 @@ const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-f
   pushResults: Array<{ id: string; devicePath: string; exitCode: number | null }>;
   assessment: {
     fixturesReadyOnDevice: boolean;
+    result: string;
+    reason: string;
+  };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+};
+const nativeAppLaunchPrepReport = JSON.parse(readText("docs/test-cases/native-app-launch-prep-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "blocked" | "launched";
+  apk: {
+    path: string;
+    source: string;
+    present: boolean;
+    bytes: number;
+  };
+  adb: {
+    adbExists: boolean;
+    onlineDeviceCount: number;
+    selectedSerial: string;
+  };
+  app: {
+    packageName: string;
+    mainActivity: string;
+    packageInstalled: boolean;
+    mainActivityForeground: boolean;
+  };
+  evidenceArtifacts: Record<string, string>;
+  screenshot?: {
+    present: boolean;
+    bytes: number;
+    validPng?: boolean;
+    width?: number;
+    height?: number;
+  };
+  assessment: {
+    launchReady: boolean;
     result: string;
     reason: string;
   };
@@ -2405,6 +2456,57 @@ if (nativeFixtureStagingReport.status === "staged") {
   );
 }
 assertSourceSnapshotsCurrent(
+  "native app launch prep report",
+  nativeAppLaunchPrepReport.sourceSnapshots,
+  expectedNativeAppLaunchPrepSourceSnapshotFiles,
+);
+assert.equal(nativeAppLaunchPrepReport.passed, true, "native app launch prep report must pass");
+assert.equal(nativeAppLaunchPrepReport.adb.adbExists, true, "native app launch prep must find adb");
+assert.equal(nativeAppLaunchPrepReport.app.packageName, "com.anonymous.bead_count", "native app launch prep package changed unexpectedly");
+assert.equal(
+  nativeAppLaunchPrepReport.app.mainActivity,
+  "com.anonymous.bead_count/.MainActivity",
+  "native app launch prep activity changed unexpectedly",
+);
+assert(nativeAppLaunchPrepReport.apk.path.length > 0, "native app launch prep must expose APK path");
+assert(nativeAppLaunchPrepReport.evidenceArtifacts.adbDevices, "native app launch prep must save adb devices output");
+assert.equal(
+  nativeAppLaunchPrepReport.manualCasesStillRequired,
+  true,
+  "native app launch prep must not replace manual native cases",
+);
+assert(
+  /does not execute native picker/.test(nativeAppLaunchPrepReport.limitation) &&
+    /must not be treated as completion evidence/.test(nativeAppLaunchPrepReport.limitation),
+  "native app launch prep limitation must keep manual execution gap explicit",
+);
+if (nativeAppLaunchPrepReport.status === "launched") {
+  assert(nativeAppLaunchPrepReport.adb.selectedSerial, "launched native app prep must record selected serial");
+  assert.equal(nativeAppLaunchPrepReport.app.packageInstalled, true, "launched native app prep must install package");
+  assert.equal(nativeAppLaunchPrepReport.app.mainActivityForeground, true, "launched native app prep must foreground app");
+  assert.equal(nativeAppLaunchPrepReport.assessment.launchReady, true, "launched native app prep must be ready");
+  assert(nativeAppLaunchPrepReport.screenshot?.present, "launched native app prep must save a screenshot");
+  assert.equal(nativeAppLaunchPrepReport.screenshot.validPng, true, "launched native app prep screenshot must be valid PNG");
+  assert((nativeAppLaunchPrepReport.screenshot.width ?? 0) > 0, "launched native app prep screenshot width must be positive");
+  assert((nativeAppLaunchPrepReport.screenshot.height ?? 0) > 0, "launched native app prep screenshot height must be positive");
+} else {
+  assert.equal(
+    nativeAppLaunchPrepReport.assessment.launchReady,
+    false,
+    "blocked native app launch prep must not be marked ready",
+  );
+  assert(
+    [
+      "apk_missing_for_native_app_launch",
+      "no_adb_device_online_for_native_app_launch",
+      "adb_device_online_but_install_failed",
+      "adb_device_online_but_app_not_foreground_after_launch",
+      "adb_device_online_but_launch_screenshot_invalid",
+    ].includes(nativeAppLaunchPrepReport.assessment.result),
+    "blocked native app launch prep result changed unexpectedly",
+  );
+}
+assertSourceSnapshotsCurrent(
   "native case evidence capture report",
   nativeCaseEvidenceCaptureReport.sourceSnapshots,
   expectedNativeCaseEvidenceCaptureSourceSnapshotFiles,
@@ -2530,6 +2632,7 @@ for (const draftCase of nativeManualRunbookReport.draft.evidenceCoverage) {
 assert(
   nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-device-evidence") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-fixture-staging") &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-app-launch-prep") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-case-evidence") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:completion-audit") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("git diff --check"),
@@ -2539,6 +2642,7 @@ assert(
   nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/manual-native-results.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-device-evidence/") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-fixture-staging-report.json") &&
+    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-app-launch-prep-report.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-case-evidence-capture-report.json"),
   "native manual runbook must reference result and evidence locations",
 );
@@ -2551,6 +2655,16 @@ assert.equal(
   nativeManualRunbookReport.fixtureStaging.deviceDirectory,
   nativeFixtureStagingReport.deviceDirectory,
   "native manual runbook fixture staging directory mismatch",
+);
+assert.equal(
+  nativeManualRunbookReport.appLaunchPrep.file,
+  "docs/test-cases/native-app-launch-prep-report.json",
+  "native manual runbook must expose app launch prep report",
+);
+assert.equal(
+  nativeManualRunbookReport.appLaunchPrep.result,
+  nativeAppLaunchPrepReport.assessment.result,
+  "native manual runbook app launch prep result mismatch",
 );
 assert.equal(
   nativeManualRunbookReport.caseEvidenceCapture.file,
@@ -3191,6 +3305,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-launch-attempt-report.json stores Android API 30 boot-completed Expo launch failure evidence, API 30 direct release install package-service failure evidence, API 35 debug APK ANR evidence, API 35 release APK system-ANR blocker evidence, headless optimized direct-start foreground evidence, headless UI smoke adb-shell blocker evidence, persisted package FallbackHome screenshot evidence, persisted package am-start failure evidence, recommended-port boot-incomplete evidence, and quick screenshot non-usable-UI evidence",
       "docs/test-cases/native-unblocker-report.json stores the current no-device/no-KVM native unblocker assessment",
       "docs/test-cases/native-device-evidence-report.json stores the current connected-device evidence collection result",
+      "docs/test-cases/native-app-launch-prep-report.json stores APK install and foreground-launch readiness for a connected adb target",
       "docs/test-cases/native-case-evidence-capture-report.json stores per-case native screenshot/focus/logcat capture readiness and command examples",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
@@ -3199,6 +3314,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/local-audit-report.json",
       "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/native-manual-runbook.md",
+      "docs/test-cases/native-app-launch-prep-report.json",
       "docs/test-cases/native-case-evidence-capture-report.json",
       "docs/test-cases/native-direct-build-attempt-report.json",
       "docs/verification.md",
@@ -3373,6 +3489,7 @@ const report = {
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
+      nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
       nativeCaseEvidenceCapture: nativeCaseEvidenceCaptureReport.sourceSnapshots,
       nativeReadiness: nativeReadinessReport.sourceSnapshots,
     },
@@ -3427,6 +3544,8 @@ const report = {
     nativeDeviceEvidenceLimitation: nativeDeviceEvidenceReport.limitation,
     nativeFixtureStagingResult: nativeFixtureStagingReport.assessment.result,
     nativeFixtureStagingLimitation: nativeFixtureStagingReport.limitation,
+    nativeAppLaunchPrepResult: nativeAppLaunchPrepReport.assessment.result,
+    nativeAppLaunchPrepLimitation: nativeAppLaunchPrepReport.limitation,
     nativeCaseEvidenceCaptureResult: nativeCaseEvidenceCaptureReport.assessment.result,
     nativeCaseEvidenceCaptureLimitation: nativeCaseEvidenceCaptureReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,

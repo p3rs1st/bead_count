@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-07-27T22:40:06.359Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/prepare-native-app-launch.ts",
+      "sha256": "de872ae56988a794b521b63cd139341b26d53c215d5817dd39e285eb0942f2ca"
+    },
+    {
+      "file": "docs/test-cases/native-direct-build-attempt-report.json",
+      "sha256": "031cd5e46a6e5391380fb2c3c2669f946198eb7a692017a1f00e55e165718a68"
+    }
+  ],
+  "passed": true,
+  "apk": {
+    "path": "/tmp/bead_count_prebuild_1785160650/android/app/build/outputs/apk/debug/app-debug.apk",
+    "source": "native-direct-build-attempt-report",
+    "present": true,
+    "bytes": 136872173
+  },
+  "adb": {
+    "adbExists": true,
+    "devices": [],
+    "onlineDeviceCount": 0,
+    "selectedSerial": "",
+    "commandArtifact": "docs/test-cases/native-device-evidence/adb-devices.txt"
+  },
+  "app": {
+    "packageName": "com.anonymous.bead_count",
+    "mainActivity": "com.anonymous.bead_count/.MainActivity",
+    "packageInstalled": false,
+    "mainActivityForeground": false
+  },
+  "evidenceArtifacts": {
+    "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+  },
+  "manualCasesStillRequired": true,
+  "limitation": "This helper only installs and foregrounds the current Android APK on an already connected adb target. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
+  "status": "blocked",
+  "assessment": {
+    "launchReady": false,
+    "result": "no_adb_device_online_for_native_app_launch",
+    "reason": "No adb device is currently online, so the APK cannot be installed or foregrounded from this workstation."
+  }
+}

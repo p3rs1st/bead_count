@@ -28,6 +28,7 @@ Current local blocker reports remain useful context, but they do not satisfy the
 - `docs/test-cases/native-unblocker-report.json`
 - `docs/test-cases/native-device-evidence-report.json`
 - `docs/test-cases/native-fixture-staging-report.json`
+- `docs/test-cases/native-app-launch-prep-report.json`
 - `docs/test-cases/native-case-evidence-capture-report.json`
 - `docs/test-cases/manual-native-plan-report.json`
 - `docs/test-cases/completion-audit-report.json`
@@ -41,14 +42,24 @@ Current local blocker reports remain useful context, but they do not satisfy the
 /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l
 ```
 
-3. Install or launch the app on that target. The package and activity expected by the evidence collector are:
+3. Build or reuse the debug APK recorded by `docs/test-cases/native-direct-build-attempt-report.json`. The default current-source APK path used by the launch helper is read from that report. To use another APK, set `APK_PATH=/absolute/path/to/app.apk`.
+
+4. Install or launch the app on that target. The package and activity expected by the evidence collector are:
 
 ```text
 com.anonymous.bead_count
 com.anonymous.bead_count/.MainActivity
 ```
 
-4. Run the base evidence collector:
+Run the audited install and foreground helper:
+
+```bash
+npm run test:native-app-launch-prep
+```
+
+When an adb target is online, this installs the APK, starts `com.anonymous.bead_count/.MainActivity`, captures focus/activity/logcat/screenshot artifacts under `docs/test-cases/native-device-evidence/`, and writes `docs/test-cases/native-app-launch-prep-report.json`. It does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows.
+
+5. Run the base evidence collector:
 
 ```bash
 npm run test:native-device-evidence
@@ -56,7 +67,7 @@ npm run test:native-device-evidence
 
 This collector records adb, device, package, foreground, screenshot, and logcat artifacts when a device is online. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself.
 
-5. Stage the required fixture files into the Android Download directory:
+6. Stage the required fixture files into the Android Download directory:
 
 ```bash
 npm run test:native-fixture-staging
@@ -64,7 +75,7 @@ npm run test:native-fixture-staging
 
 When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, and `web-import-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
 
-6. Regenerate the pending result-entry draft:
+7. Regenerate the pending result-entry draft:
 
 ```bash
 npm run test:native-result-draft
@@ -72,7 +83,7 @@ npm run test:native-result-draft
 
 The draft pre-fills case ids, suggested evidence paths, and TODO fields in `manual-native-results.device-draft.json`. It is not the live result file and must not be treated as execution evidence.
 
-7. When a manual case reaches a relevant screen, capture case-specific device artifacts:
+8. When a manual case reaches a relevant screen, capture case-specific device artifacts:
 
 ```bash
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
@@ -205,6 +216,7 @@ Run these after updating results and adding evidence files:
 
 ```bash
 npm run typecheck
+npm run test:native-app-launch-prep
 npm run test:native-device-evidence
 npm run test:native-result-draft
 npm run test:native-case-evidence

@@ -40,6 +40,9 @@ npm run test:android-emulator-probe
 npm run test:native-readiness
 npm run test:native-unblocker
 npm run test:native-device-evidence
+npm run test:native-fixture-staging
+npm run test:native-app-launch-prep
+npm run test:native-case-evidence
 npm run test:native-result-draft
 npm run test:native-manual-runbook
 npm run test:manual-plan
@@ -109,6 +112,9 @@ Artifacts written by the verification commands:
 - `docs/test-cases/native-readiness-report.json`
 - `docs/test-cases/native-unblocker-report.json`
 - `docs/test-cases/native-device-evidence-report.json`
+- `docs/test-cases/native-fixture-staging-report.json`
+- `docs/test-cases/native-app-launch-prep-report.json`
+- `docs/test-cases/native-case-evidence-capture-report.json`
 - `docs/test-cases/manual-native-plan.json`
 - `docs/test-cases/native-manual-runbook.md`
 - `docs/test-cases/native-manual-runbook-report.json`
@@ -336,7 +342,24 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/native-device-evidence-report.json`.
    - This does not execute native picker, share-sheet, gesture, responsiveness, or visual review cases by itself; it only prepares concrete evidence for filling the manual/native results after a usable device is connected.
 
-25. Manual/native verification plan:
+25. Native fixture staging:
+   - Pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, and `web-import-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/` when an Android target is online.
+   - When no device is online, records a blocked no-device result while still verifying local fixture presence and hashes.
+   - Saves `docs/test-cases/native-fixture-staging-report.json`.
+   - This only prepares picker/document-picker fixture files and does not execute manual cases.
+
+26. Native app launch preparation:
+   - Reads the current debug APK path from `docs/test-cases/native-direct-build-attempt-report.json`, or accepts `APK_PATH=/absolute/path/to/app.apk`.
+   - Installs the APK, starts `com.anonymous.bead_count/.MainActivity`, and captures focus/activity/logcat/screenshot artifacts when a target is online.
+   - Saves `docs/test-cases/native-app-launch-prep-report.json`.
+   - This does not execute native picker, share-sheet, gesture, responsiveness, or visual review cases.
+
+27. Native case evidence capture:
+   - Uses `CASE_ID=<manual-case-id> CAPTURE_LABEL=<short-label> npm run test:native-case-evidence` to capture current-screen, focus/activity, and logcat artifacts for a specific manual case.
+   - Saves `docs/test-cases/native-case-evidence-capture-report.json`.
+   - This is an evidence capture helper only; it does not update `manual-native-results.json` or mark cases as passed.
+
+28. Manual/native verification plan:
    - Defines the required native simulator or real-device cases that Web automation cannot prove.
    - Covers native pattern import with the generated grid JPEG and downloaded Pixelbeads WebP fixture.
    - Covers native backup import, inventory/backup/pattern export share sheets, long-action responsiveness, full-screen image pinch/drag gestures, and human visual review.
@@ -350,8 +373,8 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/manual-native-plan-report.json`.
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
-26. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native result draft generation, native manual runbook, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
+29. Local audit:
+   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native manual runbook, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
    - Reuses the existing `docs/test-cases/android-emulator-probe-report.json` instead of repeating the known no-KVM headless emulator launch.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
@@ -359,7 +382,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/local-audit-report.json`.
    - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
 
-27. Completion audit:
+30. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
    - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
@@ -381,6 +404,12 @@ Current native readiness is saved in `docs/test-cases/native-readiness-report.js
 Current native unblocker assessment is saved in `docs/test-cases/native-unblocker-report.json`. It records that no adb device is currently online, `/dev/kvm` is unavailable, emulator acceleration check fails, and the already-recorded persisted-package reuse plus quick UI capture probes did not produce usable bead_count app UI. Further native/manual progress therefore needs a KVM-capable host, a stable simulator, or a real Android device rather than another identical local headless retry.
 
 Current native device evidence collection is saved in `docs/test-cases/native-device-evidence-report.json`. With no device connected, it records a blocked no-device result. After connecting a real Android device or stable emulator, run `npm run test:native-device-evidence` to capture device properties, package state, foreground focus, screenshot, and logcat artifacts under `docs/test-cases/native-device-evidence/`; then execute the manual cases and update `docs/test-cases/manual-native-results.json`.
+
+Current native fixture staging is saved in `docs/test-cases/native-fixture-staging-report.json`. With no device connected, it records a blocked no-device result while verifying the local fixture files. After connecting a target, run `npm run test:native-fixture-staging` so the image and backup fixtures are available under `/sdcard/Download/bead-count-test-fixtures/` for native picker selection.
+
+Current native app launch preparation is saved in `docs/test-cases/native-app-launch-prep-report.json`. With no device connected, it records a blocked no-device result. After connecting a target, run `npm run test:native-app-launch-prep` to install the current APK, foreground `com.anonymous.bead_count/.MainActivity`, and capture launch artifacts before running the manual cases.
+
+Current native case evidence capture setup is saved in `docs/test-cases/native-case-evidence-capture-report.json`. Run `CASE_ID=<manual-case-id> CAPTURE_LABEL=<short-label> npm run test:native-case-evidence` at each relevant native screen to save case-specific screenshot, focus/activity, and logcat evidence. This helper does not replace the manual observations and does not mark cases passed.
 
 The native manual execution runbook is saved in `docs/test-cases/native-manual-runbook.md` and checked by `npm run test:native-manual-runbook`. Its report, `docs/test-cases/native-manual-runbook-report.json`, verifies that the runbook still references every required manual case, fixture, evidence directory, result file, and final verification command. `npm run test:native-result-draft` generates `docs/test-cases/manual-native-results.device-draft.json` and `docs/test-cases/native-manual-result-draft-report.json` as a pending result-entry aid for future device execution. These checks do not execute the native/manual cases and the draft must not be treated as completion evidence.
 

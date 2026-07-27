@@ -23,6 +23,7 @@ const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const FIXTURE_STAGING_REPORT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
+const APP_LAUNCH_PREP_REPORT_PATH = path.join(ARTIFACT_DIR, "native-app-launch-prep-report.json");
 const CASE_EVIDENCE_CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
@@ -45,6 +46,7 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-results.device-draft.json",
     "docs/test-cases/native-manual-result-draft-report.json",
     "docs/test-cases/native-fixture-staging-report.json",
+    "docs/test-cases/native-app-launch-prep-report.json",
     "docs/test-cases/native-case-evidence-capture-report.json",
   ].map((relativePath) => ({
     file: relativePath,
@@ -56,6 +58,7 @@ assert(existsSync(RUNBOOK_PATH), "native-manual-runbook.md is missing");
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
 assert(existsSync(FIXTURE_STAGING_REPORT_PATH), "native-fixture-staging-report.json is missing");
+assert(existsSync(APP_LAUNCH_PREP_REPORT_PATH), "native-app-launch-prep-report.json is missing");
 assert(existsSync(CASE_EVIDENCE_CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
@@ -92,6 +95,27 @@ const fixtureStagingReport = readJson<{
   manualCasesStillRequired: boolean;
   limitation: string;
 }>(FIXTURE_STAGING_REPORT_PATH);
+const appLaunchPrepReport = readJson<{
+  passed: boolean;
+  status: string;
+  apk: {
+    path: string;
+    present: boolean;
+    bytes: number;
+  };
+  app: {
+    packageName: string;
+    mainActivity: string;
+    packageInstalled: boolean;
+    mainActivityForeground: boolean;
+  };
+  assessment: {
+    launchReady: boolean;
+    result: string;
+  };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>(APP_LAUNCH_PREP_REPORT_PATH);
 const caseEvidenceCaptureReport = readJson<{
   sourceSnapshots: Array<{ file: string; sha256: string }>;
   passed: boolean;
@@ -126,6 +150,7 @@ const requiredFiles = [
   "docs/test-cases/native-unblocker-report.json",
   "docs/test-cases/native-device-evidence-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/completion-audit-report.json",
@@ -148,6 +173,7 @@ const requiredCommands = [
   "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
   "npm run test:native-device-evidence",
   "npm run test:native-fixture-staging",
+  "npm run test:native-app-launch-prep",
   "npm run test:native-case-evidence",
   "npm run test:native-result-draft",
   "npm run typecheck",
@@ -164,6 +190,8 @@ const requiredLiterals = [
   "com.anonymous.bead_count/.MainActivity",
   "does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself",
   "does not execute the manual cases",
+  "APK_PATH=/absolute/path/to/app.apk",
+  "does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows",
   "never updates `manual-native-results.json` or marks a case as passed",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
   "/sdcard/Download/bead-count-test-fixtures/",
@@ -342,6 +370,31 @@ assert(
   /does not execute native picker/.test(fixtureStagingReport.limitation),
   "native fixture staging limitation must keep manual execution gap explicit",
 );
+assert.equal(appLaunchPrepReport.passed, true, "native app launch prep report must pass");
+assert.equal(appLaunchPrepReport.app.packageName, "com.anonymous.bead_count", "native app launch prep package changed unexpectedly");
+assert.equal(
+  appLaunchPrepReport.app.mainActivity,
+  "com.anonymous.bead_count/.MainActivity",
+  "native app launch prep activity changed unexpectedly",
+);
+assert(appLaunchPrepReport.apk.path.length > 0, "native app launch prep report must expose APK path");
+if (appLaunchPrepReport.status === "launched") {
+  assert.equal(appLaunchPrepReport.assessment.launchReady, true, "launched native app prep must be ready");
+  assert.equal(appLaunchPrepReport.app.packageInstalled, true, "launched native app prep must install package");
+  assert.equal(appLaunchPrepReport.app.mainActivityForeground, true, "launched native app prep must foreground app");
+} else {
+  assert.equal(appLaunchPrepReport.assessment.launchReady, false, "blocked native app prep must not be ready");
+}
+assert.equal(
+  appLaunchPrepReport.manualCasesStillRequired,
+  true,
+  "native app launch prep must not replace manual native cases",
+);
+assert(
+  /does not execute native picker/.test(appLaunchPrepReport.limitation) &&
+    /must not be treated as completion evidence/.test(appLaunchPrepReport.limitation),
+  "native app launch prep limitation must keep manual execution gap explicit",
+);
 assert.equal(caseEvidenceCaptureReport.passed, true, "native case evidence capture report must pass");
 assert.equal(
   caseEvidenceCaptureReport.plan,
@@ -394,6 +447,13 @@ const report = {
     deviceDirectory: fixtureStagingReport.deviceDirectory,
     fixturesReadyOnDevice: fixtureStagingReport.assessment.fixturesReadyOnDevice,
     result: fixtureStagingReport.assessment.result,
+  },
+  appLaunchPrep: {
+    file: path.relative(process.cwd(), APP_LAUNCH_PREP_REPORT_PATH),
+    apkPath: appLaunchPrepReport.apk.path,
+    status: appLaunchPrepReport.status,
+    launchReady: appLaunchPrepReport.assessment.launchReady,
+    result: appLaunchPrepReport.assessment.result,
   },
   caseEvidenceCapture: {
     file: path.relative(process.cwd(), CASE_EVIDENCE_CAPTURE_REPORT_PATH),
