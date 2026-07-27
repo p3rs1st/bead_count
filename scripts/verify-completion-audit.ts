@@ -160,6 +160,15 @@ const expectedNativeUnblockerSourceSnapshotFiles = [
 const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
   "scripts/verify-native-device-evidence.ts",
 ] as const;
+const expectedNativeDeviceCaseIds = [
+  "native-pattern-generated-grid",
+  "native-pattern-downloaded-webp",
+  "native-backup-import",
+  "native-export-share-sheets",
+  "native-runtime-responsiveness",
+  "native-zoom-gesture",
+  "human-visual-review",
+] as const;
 const expectedNativeReadinessSourceSnapshotFiles = [
   "scripts/verify-native-readiness.ts",
   "package.json",
@@ -955,6 +964,7 @@ const nativeDeviceEvidenceReport = JSON.parse(readText("docs/test-cases/native-d
     mainActivityForeground: boolean;
   };
   evidenceArtifacts: Record<string, string>;
+  caseNoteTemplates: Record<string, string>;
   screenshot?: {
     present: boolean;
     bytes: number;
@@ -2187,6 +2197,24 @@ assert.equal(
   "native device evidence main activity changed unexpectedly",
 );
 assert(nativeDeviceEvidenceReport.evidenceArtifacts.adbDevices, "native device evidence must save adb device output");
+assert.equal(
+  Object.keys(nativeDeviceEvidenceReport.caseNoteTemplates).length,
+  expectedNativeDeviceCaseIds.length,
+  "native device evidence must expose a notes template for every manual/native case",
+);
+for (const caseId of expectedNativeDeviceCaseIds) {
+  const templatePath = nativeDeviceEvidenceReport.caseNoteTemplates[caseId];
+  assert(templatePath, `native device evidence is missing notes template for ${caseId}`);
+  assert(
+    templatePath.endsWith(`${caseId}-notes.template.txt`),
+    `${caseId} notes template must remain clearly separate from passed notes evidence`,
+  );
+  assert(fileExists(templatePath), `${caseId} notes template file is missing`);
+  assert(
+    readText(templatePath).includes("Do not list this template as passed evidence"),
+    `${caseId} notes template must keep evidence boundary explicit`,
+  );
+}
 assert.equal(
   nativeDeviceEvidenceReport.manualCasesStillRequired,
   true,

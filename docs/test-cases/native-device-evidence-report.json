@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-27T22:08:18.793Z",
+  "generatedAt": "2026-07-27T22:13:00.133Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-device-evidence.ts",
-      "sha256": "611137d19e3020d28ffbd5d92f4c57e4658e8471d5c9a069d317c800f18bb5e7"
+      "sha256": "dfa3c92816fbb1efc59fa6d248c1884e2ae6bc4f9140bbbbda014d45faa86f51"
     }
   ],
   "passed": true,
@@ -23,6 +23,15 @@
   },
   "evidenceArtifacts": {
     "adbDevices": "docs/test-cases/native-device-evidence/adb-devices.txt"
+  },
+  "caseNoteTemplates": {
+    "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+    "native-pattern-downloaded-webp": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+    "native-backup-import": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+    "native-export-share-sheets": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+    "native-runtime-responsiveness": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+    "native-zoom-gesture": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+    "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
   },
   "assessment": {
     "deviceEvidenceReady": false,

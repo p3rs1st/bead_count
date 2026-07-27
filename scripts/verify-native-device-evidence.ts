@@ -55,6 +55,7 @@ type NativeDeviceEvidenceReport = {
     wmDensity: string[];
   };
   evidenceArtifacts: Record<string, string>;
+  caseNoteTemplates: Record<string, string>;
   screenshot?: ArtifactInfo;
   assessment: {
     deviceEvidenceReady: boolean;
@@ -79,6 +80,42 @@ const PACKAGE_NAME = "com.anonymous.bead_count";
 const MAIN_ACTIVITY = `${PACKAGE_NAME}/.MainActivity`;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const sourceSnapshotPaths = ["scripts/verify-native-device-evidence.ts"] as const;
+const requiredOutcomeNotesByCase: Record<string, string[]> = {
+  "native-pattern-generated-grid": [
+    "Mention grid-color-count as the recognized method.",
+    "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+  ],
+  "native-pattern-downloaded-webp": [
+    "Describe the native picker WebP behavior.",
+    "Record the user-visible success or failure state.",
+    "State that no silent hang occurred, or mark the case failed/blocked.",
+  ],
+  "native-backup-import": [
+    "Record the backup import completion notice.",
+    "Describe the imported inventory or pattern merge result.",
+    "State whether other accounts remained isolated.",
+  ],
+  "native-export-share-sheets": [
+    "List inventory export, backup export, and pattern export outcomes.",
+    "Confirm a native share sheet opened.",
+    "Record the app completion notice after returning.",
+  ],
+  "native-runtime-responsiveness": [
+    "Record recognition, backup import, and backup export responsiveness.",
+    "Mention visible busy state and disabled conflicting buttons.",
+    "Record completion or failure feedback and observed delay or duration.",
+  ],
+  "native-zoom-gesture": [
+    "Confirm pinch zoom changed image scale.",
+    "Confirm drag worked while zoomed.",
+    "Confirm the close control remained usable.",
+  ],
+  "human-visual-review": [
+    "Record reviewer identity.",
+    "List saved Web screenshots and native screens reviewed.",
+    "State the pass/fail visual criteria, including clipping, overlap, and hidden controls.",
+  ],
+};
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const sha256File = (relativePath: string) =>
@@ -130,6 +167,31 @@ const writeCommand = (fileName: string, result: RunResult) => {
   );
   return path.relative(process.cwd(), filePath);
 };
+
+const writeCaseNoteTemplates = () =>
+  Object.fromEntries(
+    Object.entries(requiredOutcomeNotesByCase).map(([caseId, notes]) => {
+      const filePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.template.txt`);
+      writeFileSync(
+        filePath,
+        [
+          `Case: ${caseId}`,
+          "",
+          "This is a template for real-device execution notes. Do not list this template as passed evidence.",
+          `After executing the case, copy the completed observations into ${caseId}-notes.txt and replace every TODO.`,
+          "",
+          "Required outcome details:",
+          ...notes.map((note) => `- TODO: ${note}`),
+          "",
+          "Observed result:",
+          "- TODO: Record the real device or simulator result here.",
+          "",
+        ].join("\n"),
+      );
+      return [caseId, path.relative(process.cwd(), filePath)];
+    }),
+  );
+const caseNoteTemplates = writeCaseNoteTemplates();
 
 const parseAdbDevices = (output: string) =>
   output
@@ -210,6 +272,7 @@ const blockedReport: NativeDeviceEvidenceReport = {
     mainActivityForeground: false,
   },
   evidenceArtifacts: commandArtifacts,
+  caseNoteTemplates,
   assessment: {
     deviceEvidenceReady: false,
     result: "no_adb_device_online_for_native_device_evidence",
@@ -288,6 +351,7 @@ if (selectedSerial) {
       wmDensity: wmDensity.stdoutTail,
     },
     evidenceArtifacts: richArtifacts,
+    caseNoteTemplates,
     screenshot: screenshotArtifact,
     assessment: {
       deviceEvidenceReady,
@@ -309,6 +373,18 @@ if (selectedSerial) {
 assert.equal(report.passed, true, "native device evidence report must be generated");
 assert.equal(report.adb.adbExists, true, "native device evidence collector must find adb");
 assert(report.evidenceArtifacts.adbDevices, "native device evidence collector must save adb device output");
+assert.equal(
+  Object.keys(report.caseNoteTemplates).length,
+  Object.keys(requiredOutcomeNotesByCase).length,
+  "native device evidence collector must write every case notes template",
+);
+for (const [caseId, templatePath] of Object.entries(report.caseNoteTemplates)) {
+  assert(templatePath.endsWith(`${caseId}-notes.template.txt`), `${caseId} notes template must not masquerade as passed evidence`);
+  assert(existsSync(path.join(process.cwd(), templatePath)), `${caseId} notes template was not written`);
+  const templateText = readFileSync(path.join(process.cwd(), templatePath), "utf8");
+  assert(templateText.includes("Do not list this template as passed evidence"), `${caseId} template must keep evidence boundary explicit`);
+  assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} template must point to the real notes evidence name`);
+}
 assert.equal(report.manualCasesStillRequired, true, "device evidence collection must not replace manual native cases");
 assert(
   /does not execute the manual native picker/.test(report.limitation),
