@@ -1298,6 +1298,10 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "重置" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "图纸", exact: true })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "图纸", exact: true }).click({ force: true });
+  await expect(page.getByText("单色增删")).toBeVisible();
+  await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("Excel 已导入");
 
@@ -1322,18 +1326,11 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：导入数据")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
-  await page.getByText("图纸", { exact: true }).click();
-  await expect(page.getByLabel("优先级测试图纸 选择")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("优先级测试图纸 删除")).toHaveAttribute("aria-disabled", "true");
-  await page.getByText("账号", { exact: true }).click();
-  await expect(accountNameInput(page)).not.toBeEditable();
-  await expect(page.getByPlaceholder("新账号名称")).not.toBeEditable();
-  await expect(page.getByRole("button", { name: "取消" })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "保存" })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("主账号 切换")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("主账号 重命名")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("主账号 删除")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "创建并切换" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "图纸", exact: true })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "账号", exact: true })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "图纸", exact: true }).click({ force: true });
+  await expect(page.getByText("导入导出")).toBeVisible();
+  await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("数据已导入");
 
@@ -1379,12 +1376,11 @@ test("busy states disable long-action controls before file selection completes",
         "inventory edit inputs are read-only while a file action is pending",
         "query inputs and clear action are disabled while a file action is pending",
         "batch reset is disabled while a file action is pending",
+        "bottom tabs are disabled while a long action is pending",
+        "busy bottom tabs do not switch the active screen",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
-        "pattern mutating controls are disabled while a file action is pending",
-        "account mutating controls are disabled while a file action is pending",
-        "account rename edit controls are disabled while a file action is pending",
-        "account creation input is read-only while a file action is pending",
+        "backup import disables access to other tabs while the file picker is pending",
         "pattern import shows busy live region before image selection completes",
         "pattern name input is read-only while image selection is pending",
         "pattern import button is disabled while the file picker is pending",
@@ -1634,7 +1630,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 70 个")).toBeVisible();
-  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByLabel("清空查询颜色").click();
+  await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("0", { exact: true }).first()).toBeVisible();

@@ -2064,8 +2064,17 @@ export default function App() {
 
       <View style={styles.tabs}>
         {TABS.map((item) => (
-          <Pressable key={item.key} style={[styles.tab, tab === item.key && styles.tabActive]} onPress={() => setTab(item.key)}>
-            <Text style={[styles.tabText, tab === item.key && styles.tabTextActive]}>{item.label}</Text>
+          <Pressable
+            key={item.key}
+            style={[styles.tab, tab === item.key && styles.tabActive, isBusy && styles.disabledButton]}
+            disabled={isBusy}
+            accessibilityRole="button"
+            accessibilityState={{ selected: tab === item.key, disabled: isBusy, busy: isBusy }}
+            onPress={() => setTab(item.key)}
+          >
+            <Text style={[styles.tabText, tab === item.key && styles.tabTextActive, isBusy && styles.disabledButtonText]}>
+              {item.label}
+            </Text>
           </Pressable>
         ))}
       </View>
