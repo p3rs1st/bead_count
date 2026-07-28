@@ -599,6 +599,13 @@ export default function App() {
     notify('已选择颜色', displayCode(mard, coco), 'info');
   };
 
+  const selectQueryColorForEdit = () => {
+    if (!queryColor) {
+      return;
+    }
+    selectInventoryItemForEdit(queryColor.mard, queryColor.coco);
+  };
+
   const onImportExcel = async () => {
     if (isActionBusy()) {
       return;
@@ -1190,6 +1197,16 @@ export default function App() {
             <View style={styles.queryResultCard}>
               <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
               <Text style={styles.queryResultCount}>{queryResultCount}</Text>
+              <Pressable
+                style={[styles.compactSecondaryButton, (!queryColor || isBusy) && styles.disabledButton]}
+                disabled={!queryColor || isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="编辑查询颜色"
+                accessibilityState={{ disabled: !queryColor || isBusy, busy: isBusy }}
+                onPress={selectQueryColorForEdit}
+              >
+                <Text style={[styles.compactSecondaryButtonText, (!queryColor || isBusy) && styles.disabledButtonText]}>编辑</Text>
+              </Pressable>
             </View>
 
             <Text style={styles.sectionTitle}>批量增删</Text>

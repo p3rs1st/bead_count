@@ -83,6 +83,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "invalid single inventory edit shows failure notice and preserves inventory",
     "invalid batch inventory edit shows failure notice and preserves inventory",
     "COCO query through UI",
+    "query result fills single-edit inputs",
     "unknown color query shows an explicit empty state",
     "account creation and switch through UI",
     "transient inventory inputs reset after account switch",
@@ -519,7 +520,12 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     requirement: "query a specific color by MARD or COCO",
     screenshots: ["desktop-inventory.png", "mobile-inventory.png", "desktop-direct-actions.png", "mobile-direct-actions.png"],
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItems: ["query by MARD", "COCO query through UI", "unknown color query shows an explicit empty state"],
+    checkedItems: [
+      "query by MARD",
+      "COCO query through UI",
+      "query result fills single-edit inputs",
+      "unknown color query shows an explicit empty state",
+    ],
   },
   {
     id: "pattern-detail-and-zoom",
