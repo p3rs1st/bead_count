@@ -385,6 +385,10 @@ export default function App() {
     () => activeData.inventory.filter((item) => item.count <= lowStockThreshold).length,
     [activeData.inventory],
   );
+  const lowStockReplenishTotal = useMemo(
+    () => activeData.inventory.reduce((sum, item) => sum + Math.max(0, lowStockThreshold - item.count), 0),
+    [activeData.inventory],
+  );
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard)),
     [],
@@ -1345,6 +1349,9 @@ export default function App() {
                     {lowStockTotal ? `${lowStockTotal} 色 ≤ ${lowStockThreshold} 个` : '全部充足'}
                   </Text>
                 </View>
+                {lowStockTotal ? (
+                  <Text style={styles.note}>补到 {lowStockThreshold} 个还需 {lowStockReplenishTotal} 个。</Text>
+                ) : null}
                 {lowStockItems.length ? (
                   <>
                     <View style={styles.lowStockList}>

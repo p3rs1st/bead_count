@@ -654,6 +654,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   const lowStockPanel = page.getByLabel("低库存预警");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
+  await expect(lowStockPanel).toContainText("补到 10 个还需 0 个。");
   await expect(lowStockPanel).toContainText("M B2 / C F08");
   await expect(lowStockPanel).toContainText("M C5 / C H07");
 
@@ -674,6 +675,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("7", { exact: true }).first()).toBeVisible();
+  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
 
   await page.getByText("补到 10 个", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
@@ -753,6 +755,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch preview summarizes valid rows before applying",
         "batch inventory supports per-row quantities",
         "low stock warning highlights colors at or below threshold",
+        "low stock warning shows total replenishment amount",
         "low stock warning can generate replenishment batch rows",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch reset clears palette rows and amount",
