@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type ApplyStatus = "not_requested" | "rejected" | "applied";
@@ -68,7 +68,7 @@ const writeReport = (
     postApplyStderrTail: fields.postApplyStderr ? commandTail(fields.postApplyStderr) : [],
     appliedSha256: fields.appliedSha256,
     limitation:
-      "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects the generated template, device draft, report-shaped files, and malformed manual result objects.",
+      "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink candidates, the generated template, device draft, report-shaped files, and malformed manual result objects.",
   };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 };
@@ -159,6 +159,9 @@ if (disallowedReason) {
 
 if (!existsSync(candidatePath)) {
   rejectCandidate(candidate, `manual native result candidate is missing: ${candidatePath}`);
+}
+if (lstatSync(candidatePath).isSymbolicLink()) {
+  rejectCandidate(candidate, `manual native result candidate must be a regular file, not a symlink: ${candidatePath}`);
 }
 if (!statSync(candidatePath).isFile()) {
   rejectCandidate(candidate, `manual native result candidate must be a file: ${candidatePath}`);

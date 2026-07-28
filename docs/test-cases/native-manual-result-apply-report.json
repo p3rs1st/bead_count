@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T00:21:45.491Z",
+  "generatedAt": "2026-07-28T00:25:28.532Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "650cccff8ae8e8761258b31fead0439517aeb877235f860c3e3ae33bfc5c87d0"
+      "sha256": "425580e321c1bf6cda726f35b812ead58b6228c7882c45c0f4dc5098271df462"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -34,5 +34,5 @@
   "validationStderrTail": [],
   "postApplyStdoutTail": [],
   "postApplyStderrTail": [],
-  "limitation": "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects the generated template, device draft, report-shaped files, and malformed manual result objects."
+  "limitation": "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink candidates, the generated template, device draft, report-shaped files, and malformed manual result objects."
 }

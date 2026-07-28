@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type NegativeCase = {
@@ -50,6 +50,7 @@ const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.jso
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
+const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 
 const negativeCases: NegativeCase[] = [
   {
@@ -89,6 +90,14 @@ const negativeCases: NegativeCase[] = [
     expectedError: /candidate must be valid JSON/,
     prepare: () => {
       writeFileSync(invalidJsonCandidatePath, "{not-json");
+    },
+  },
+  {
+    id: "reject-symlink-candidate",
+    candidatePath: symlinkCandidatePath,
+    expectedError: /manual native result candidate must be a regular file, not a symlink/,
+    prepare: () => {
+      symlinkSync(LIVE_RESULTS_PATH, symlinkCandidatePath);
     },
   },
   {
@@ -235,7 +244,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, malformed-result, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

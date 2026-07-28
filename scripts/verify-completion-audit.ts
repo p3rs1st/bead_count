@@ -2964,7 +2964,7 @@ assert(
 assert(
   /only applies a tester-supplied candidate result file/.test(nativeManualResultApplyReport.limitation) &&
     /does not execute native picker/.test(nativeManualResultApplyReport.limitation) &&
-    /rejects the generated template, device draft, report-shaped files, and malformed manual result objects/.test(
+    /rejects symlink candidates, the generated template, device draft, report-shaped files, and malformed manual result objects/.test(
       nativeManualResultApplyReport.limitation,
     ),
   "native manual result apply limitation must keep result writes and native execution boundaries explicit",
@@ -2987,7 +2987,7 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, malformed-result, and missing candidates/.test(
+  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&
