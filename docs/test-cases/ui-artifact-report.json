@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T04:56:30.119Z",
+  "generatedAt": "2026-07-28T05:02:24.241Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "157da1d2c06f59b96d5639c31381709413cc8c0235e2b53bde715bc27e4d7c60"
+      "sha256": "2fe9cf02d368cfe5fac33f0cb660f6ed51d6343731c075e995c77ebb19c9fab7"
     },
     {
       "file": "App.tsx",
-      "sha256": "f9fce9215c1ffe671786ebb2ffb3826f00f9fcca19a48d34383d5aaabf515612"
+      "sha256": "f460494482b1575da9d1fa409931c31ef5628bca4899c3fc915a7cef4bd21529"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "558f13bd65a193b9bfbc30716f9c0448cb50d3fd71f6c0028e619fba546ef0a1"
+      "sha256": "0e76ae0e1e5971b4ecee1a1bf46d2e5ce6190cc56ba32a29c1fde7b00bec1cc0"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32860,
+      "bytes": 32692,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 27506,
+      "bytes": 27937,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30456,
+      "bytes": 30570,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 18690,
+      "bytes": 18275,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 17603,
+      "bytes": 19345,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 77661,
+      "bytes": 76357,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 45096,
+      "bytes": 49289,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 13,
+      "checkedCount": 14,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 13,
+      "checkedCount": 14,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -819,6 +819,7 @@
           "pattern full-screen zoom modal",
           "pattern detail action entry through UI",
           "pattern list shows stock readiness before opening the action dialog",
+          "pattern list shows first missing color and amount before opening the action dialog",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",
           "rolled back pattern re-enables deduct and disables rollback"

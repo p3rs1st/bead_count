@@ -868,9 +868,9 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(operationNotice(page)).toContainText("Web 导入图纸 识别成功");
   await page.getByLabel("Web 导入图纸 明细").click();
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
-  await expect(page.getByText("M F2 / C C02")).toBeVisible();
+  await expect(page.getByText("M F2 / C C02", { exact: true })).toBeVisible();
   await expect(page.getByText("12", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("M H7 / C B09")).toBeVisible();
+  await expect(page.getByText("M H7 / C B09", { exact: true })).toBeVisible();
 
   await page.getByLabel("关闭图纸明细").click();
   await page.getByPlaceholder("图纸名称").fill("坏图纸");
@@ -1289,7 +1289,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toBeVisible();
   await expect(page.getByText("库存充足", { exact: true })).toBeVisible();
-  await expect(page.getByText("库存不足 1 种", { exact: true })).toBeVisible();
+  await expect(page.getByText("库存不足 1 种 · M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
 
@@ -1318,7 +1318,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 选择").click();
   await expect(page.getByText("库存不足 1 种，可强制扣减到 0。")).toBeVisible();
-  await expect(page.getByText("M C5 / C H07 缺 4")).toBeVisible();
+  await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await page.getByText("数量强制扣减", { exact: true }).click();
   await expect(page.getByText("识别成功 · 1 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已强制扣减");
@@ -1362,6 +1362,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       checked: [
         "pattern detail action entry through UI",
         "pattern list shows stock readiness before opening the action dialog",
+        "pattern list shows first missing color and amount before opening the action dialog",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "deducted pattern disables repeat deduct and enables rollback",

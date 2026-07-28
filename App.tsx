@@ -1278,7 +1278,9 @@ export default function App() {
                     </Text>
                     {canDeduct ? (
                       <Text style={shortage.length ? styles.patternStockWarningText : styles.patternStockOkText}>
-                        {shortage.length ? `库存不足 ${shortage.length} 种` : '库存充足'}
+                        {shortage.length
+                          ? `库存不足 ${shortage.length} 种 · ${displayCode(shortage[0].bead.mard, shortage[0].bead.coco)} 缺 ${shortage[0].missing}`
+                          : '库存充足'}
                       </Text>
                     ) : null}
                     {pattern.recognitionStatus === 'failed' ? (

@@ -98,6 +98,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   "pattern-actions-report": [
     "pattern detail action entry through UI",
     "pattern list shows stock readiness before opening the action dialog",
+    "pattern list shows first missing color and amount before opening the action dialog",
     "available pattern enables deduct and disables rollback",
     "normal pattern deduct through UI",
     "deducted pattern disables repeat deduct and enables rollback",
@@ -513,6 +514,7 @@ const featureEntryCoverage = [
       "pattern full-screen zoom modal",
       "pattern detail action entry through UI",
       "pattern list shows stock readiness before opening the action dialog",
+      "pattern list shows first missing color and amount before opening the action dialog",
       "available pattern enables deduct and disables rollback",
       "deducted pattern disables repeat deduct and enables rollback",
       "rolled back pattern re-enables deduct and disables rollback",
