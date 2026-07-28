@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T05:23:34.336Z",
+  "generatedAt": "2026-07-28T05:26:50.422Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c1cc61e494761f4bfb788cfb8a8f7201b4b15c1726ffd15140e761581f74ad10"
+      "sha256": "45cf4bd3a48f6e5f58874ae21383c677066242d78fd163fec34e799856fa9cd8"
     },
     {
       "file": "App.tsx",
-      "sha256": "4dfbda760f15f58f52dfc93b4e960f81113483911205d89d79b9bce0dd92563b"
+      "sha256": "f8b3192a1b9f43ac2e46845edf617c12177ecdad8d87d6ad2f9ae1fc9fcbbbe3"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "69a8ff35a4e4542db5144fd659fc357a561d21d5c5a1276aa408bde2f8aa571d"
+      "sha256": "86f315b8052cdc6a8f7321185413c4c91e379e4881e312f80a866b7f9ce70177"
     },
     {
       "file": "src/lib/files.ts",
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88505,
+      "bytes": 88039,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 76506,
+      "bytes": 76714,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 478024,
+      "bytes": 463270,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 16,
+      "checkedCount": 17,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 16,
+      "checkedCount": 17,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -828,7 +828,8 @@
           "pattern detail rows show current stock and shortage",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",
-          "rolled back pattern re-enables deduct and disables rollback"
+          "rolled back pattern re-enables deduct and disables rollback",
+          "shortage can be copied into batch inventory input"
         ],
         "screenshotCount": 2,
         "reportCount": 4

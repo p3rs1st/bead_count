@@ -549,6 +549,7 @@ const expectedFeatureEntryEvidence = [
       "available pattern enables deduct and disables rollback",
       "deducted pattern disables repeat deduct and enables rollback",
       "rolled back pattern re-enables deduct and disables rollback",
+      "shortage can be copied into batch inventory input",
     ],
     screenshotCount: 2,
     reportCount: 4,

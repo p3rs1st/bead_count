@@ -792,6 +792,22 @@ export default function App() {
     notify('已回退图纸', '图纸用量已经加回库存。');
   };
 
+  const fillShortageToBatch = (pattern: Pattern) => {
+    if (isActionBusy()) {
+      return;
+    }
+    const shortage = getPatternShortage(activeData.inventory, pattern.beads);
+    if (!shortage.length) {
+      notify('库存已充足', '当前库存满足该图纸。', 'info');
+      return;
+    }
+    setBatchCodes(shortage.map((item) => `${item.bead.mard} ${item.bead.coco} ${item.missing}`).join('\n'));
+    setBatchDelta('');
+    setPatternActionId(null);
+    setTab('inventory');
+    notify('已填入缺口', `已生成 ${shortage.length} 种缺少拼豆的批量补库存记录。`, 'info');
+  };
+
   const confirmDeletePattern = async (pattern: Pattern) => {
     if (isActionBusy()) {
       return;
@@ -1631,6 +1647,17 @@ export default function App() {
               <Pressable style={styles.compactSecondaryButton} onPress={() => setPatternActionId(null)}>
                 <Text style={styles.compactSecondaryButtonText}>取消</Text>
               </Pressable>
+              {patternActionShortage.length ? (
+                <Pressable
+                  style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+                  disabled={!patternAction || isBusy}
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: !patternAction || isBusy, busy: isBusy }}
+                  onPress={() => patternAction && fillShortageToBatch(patternAction)}
+                >
+                  <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>补齐缺口</Text>
+                </Pressable>
+              ) : null}
               <Pressable
                 style={[styles.primaryButton, (patternActionShortage.length > 0 || isBusy) && styles.disabledButton]}
                 disabled={patternActionShortage.length > 0 || !patternAction || isBusy}

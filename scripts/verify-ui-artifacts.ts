@@ -115,6 +115,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern rollback through UI",
     "rolled back pattern re-enables deduct and disables rollback",
     "shortage explanation through UI",
+    "shortage can be copied into batch inventory input",
     "force pattern deduct clamps missing inventory through UI",
     "pattern workbook download through UI",
     "pattern workbook downloaded content matches selected pattern beads",
@@ -534,6 +535,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "available pattern enables deduct and disables rollback",
       "deducted pattern disables repeat deduct and enables rollback",
       "rolled back pattern re-enables deduct and disables rollback",
+      "shortage can be copied into batch inventory input",
     ],
   },
   {

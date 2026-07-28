@@ -1346,6 +1346,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 选择").click();
   await expect(page.getByText("库存不足 1 种，可强制扣减到 0。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
+  await page.getByText("补齐缺口", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("已填入缺口");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByLabel("库存不足图纸 选择").click();
+  await expect(page.getByText("库存不足 1 种，可强制扣减到 0。")).toBeVisible();
   await page.getByText("数量强制扣减", { exact: true }).click();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已强制扣减");
@@ -1398,6 +1406,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern rollback through UI",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
+        "shortage can be copied into batch inventory input",
         "force pattern deduct clamps missing inventory through UI",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
