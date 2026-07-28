@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-28T16:43:10.368Z",
+  "generatedAt": "2026-07-28T16:48:39.177Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "2e2b1d0b66c94a407b240205090abf587d137edb9fcdd960693c321161455ad6"
+      "sha256": "d7a67e7f42a8daa0a687c0278683c6943faf2bc60feea589401e39661bb0bc6e"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "fc2d012ec7e85fee20147e6dd47de7d905fae6b67181110c8bc11de4a7f5d127"
+      "sha256": "162fe0dedb5b94a4ac7a2a1e407f564b1fca3857324ad47f4671aea535cd30b2"
     }
   ],
   "contracts": [
@@ -223,6 +223,7 @@
           ],
           "checkedItems": [
             "pattern workbook download through UI",
+            "pattern deduct save failure keeps action dialog and restores inventory",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
             "pattern rollback shows busy state while local persistence is pending",

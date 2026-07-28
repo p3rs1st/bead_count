@@ -377,6 +377,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "pattern-deduct-save-failure",
+    action: "pattern deduct save failure",
+    reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItem: "pattern deduct save failure keeps action dialog and restores inventory",
+    reportCount: 2,
+  },
+  {
     id: "generated-pattern-import",
     action: "generated pattern image import",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],

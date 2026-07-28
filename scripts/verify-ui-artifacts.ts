@@ -168,6 +168,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern detail rows can fill inventory edit inputs",
     "available pattern enables deduct and disables rollback",
     "normal pattern deduct through UI",
+    "pattern deduct save failure keeps action dialog and restores inventory",
     "pattern deduct shows busy state while local persistence is pending",
     "pattern action cancel is disabled while local persistence is pending",
     "pattern detail and zoom entry points are disabled while local persistence is pending",
@@ -362,6 +363,12 @@ const completionNoticeCoverage = [
     action: "pattern deduct, rollback, force deduct, export, and delete",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
     checkedItem: "visible completion notices after pattern actions",
+  },
+  {
+    id: "pattern-deduct-save-failure",
+    action: "pattern deduct save failure",
+    reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItem: "pattern deduct save failure keeps action dialog and restores inventory",
   },
   {
     id: "generated-pattern-import",

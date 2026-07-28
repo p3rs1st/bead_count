@@ -330,6 +330,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern workbook download through UI",
+          "pattern deduct save failure keeps action dialog and restores inventory",
           "pattern deduct shows busy state while local persistence is pending",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "pattern rollback shows busy state while local persistence is pending",

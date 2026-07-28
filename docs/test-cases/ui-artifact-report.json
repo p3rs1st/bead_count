@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T16:43:08.780Z",
+  "generatedAt": "2026-07-28T16:48:37.612Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "733cd735192b235fafd4befed85eca4c7f97c3061c3de0f0542badc8f28a4c45"
+      "sha256": "e8c33efb1d3e05ffbdf5a647995ec027ee39b2313d280fe8a93ecdc1cbe28f81"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "fc2d012ec7e85fee20147e6dd47de7d905fae6b67181110c8bc11de4a7f5d127"
+      "sha256": "162fe0dedb5b94a4ac7a2a1e407f564b1fca3857324ad47f4671aea535cd30b2"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30707,
+      "bytes": 34180,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 22674,
+      "bytes": 23091,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125007,
+      "bytes": 129954,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 79417,
+      "bytes": 79049,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 34,
+      "checkedCount": 35,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 34,
+      "checkedCount": 35,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -564,6 +564,16 @@
           "mobile-pattern-actions-report.json"
         ],
         "checkedItem": "visible completion notices after pattern actions",
+        "reportCount": 2
+      },
+      {
+        "id": "pattern-deduct-save-failure",
+        "action": "pattern deduct save failure",
+        "reports": [
+          "desktop-pattern-actions-report.json",
+          "mobile-pattern-actions-report.json"
+        ],
+        "checkedItem": "pattern deduct save failure keeps action dialog and restores inventory",
         "reportCount": 2
       },
       {
