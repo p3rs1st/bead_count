@@ -1288,6 +1288,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toBeVisible();
+  await expect(page.getByText("库存充足", { exact: true })).toBeVisible();
+  await expect(page.getByText("库存不足 1 种", { exact: true })).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
 
@@ -1359,6 +1361,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       project: testInfo.project.name,
       checked: [
         "pattern detail action entry through UI",
+        "pattern list shows stock readiness before opening the action dialog",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "deducted pattern disables repeat deduct and enables rollback",

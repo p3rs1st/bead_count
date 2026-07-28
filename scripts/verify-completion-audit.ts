@@ -538,6 +538,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list and detail modal",
       "pattern full-screen zoom modal",
       "pattern detail action entry through UI",
+      "pattern list shows stock readiness before opening the action dialog",
       "available pattern enables deduct and disables rollback",
       "deducted pattern disables repeat deduct and enables rollback",
       "rolled back pattern re-enables deduct and disables rollback",

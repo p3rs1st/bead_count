@@ -1267,6 +1267,7 @@ export default function App() {
               const canInspect = canInspectPattern(pattern);
               const canDeduct = canDeductPattern(pattern);
               const canRollback = canRollbackPattern(pattern);
+              const shortage = canDeduct ? getPatternShortage(activeData.inventory, pattern.beads) : [];
               return (
                 <View key={pattern.id} style={styles.patternCard}>
                   {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
@@ -1275,6 +1276,11 @@ export default function App() {
                     <Text style={styles.itemMeta}>
                       {recognitionStatusLabel(pattern.recognitionStatus)} · {pattern.beads.length} 色 · {pattern.status === 'deducted' ? '已扣减' : '未扣减'}
                     </Text>
+                    {canDeduct ? (
+                      <Text style={shortage.length ? styles.patternStockWarningText : styles.patternStockOkText}>
+                        {shortage.length ? `库存不足 ${shortage.length} 种` : '库存充足'}
+                      </Text>
+                    ) : null}
                     {pattern.recognitionStatus === 'failed' ? (
                       <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
                     ) : null}
@@ -2077,6 +2083,20 @@ const styles = StyleSheet.create({
     marginTop: 6,
     color: '#B42318',
     fontSize: 12,
+    lineHeight: 17,
+  },
+  patternStockOkText: {
+    marginTop: 4,
+    color: '#1B5E20',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
+  },
+  patternStockWarningText: {
+    marginTop: 4,
+    color: '#8A4B00',
+    fontSize: 12,
+    fontWeight: '700',
     lineHeight: 17,
   },
   dangerSmallButton: {
