@@ -44,6 +44,7 @@ const WEB_INVALID_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-invalid-backup.z
 const WEB_CORRUPT_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-corrupt-manifest-backup.zip");
 const WEB_MISSING_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-manifest-backup.zip");
 const WEB_INCOMPATIBLE_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-incompatible-backup.zip");
+const WEB_INCOMPLETE_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-incomplete-backup.zip");
 const WEB_INVALID_PATTERN_PATH = path.join(UI_ARTIFACT_DIR, "invalid-pattern.txt");
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   GENERATED_LEGEND_PATTERN_PATH,
@@ -503,6 +504,13 @@ test.beforeAll(async () => {
   );
   const incompatibleBackupBase64 = await incompatibleBackupZip.generateAsync({ type: "base64" });
   writeFileSync(WEB_INCOMPATIBLE_BACKUP_PATH, Buffer.from(incompatibleBackupBase64, "base64"));
+  const incompleteBackupZip = new JSZip();
+  incompleteBackupZip.file(
+    "bead-count-backup.json",
+    JSON.stringify({ schema: "bead-count-backup", version: 1, account: { id: "broken", name: "坏备份" }, data: {} }),
+  );
+  const incompleteBackupBase64 = await incompleteBackupZip.generateAsync({ type: "base64" });
+  writeFileSync(WEB_INCOMPLETE_BACKUP_PATH, Buffer.from(incompleteBackupBase64, "base64"));
 });
 
 test("inventory, query, patterns, data, and accounts render without layout regressions", async ({ page }, testInfo) => {
@@ -1296,6 +1304,11 @@ test("full backup import merges inventory and patterns into the active web accou
     "备份文件缺少 bead-count-backup.json",
   );
   await importInvalidBackupAndExpectUnchangedInventory(page, WEB_INCOMPATIBLE_BACKUP_PATH, "备份文件格式不兼容");
+  await importInvalidBackupAndExpectUnchangedInventory(
+    page,
+    WEB_INCOMPLETE_BACKUP_PATH,
+    "备份文件内容不完整，请重新导出完整备份后再导入。",
+  );
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import-report.json`),
@@ -1313,6 +1326,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "corrupt backup manifest shows friendly failure notice and preserves account data",
         "missing backup manifest shows failure notice and preserves account data",
         "incompatible backup manifest shows failure notice and preserves account data",
+        "incomplete backup manifest shows failure notice and preserves account data",
       ],
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
@@ -1320,6 +1334,7 @@ test("full backup import merges inventory and patterns into the active web accou
       corruptManifestBackupFixture: path.relative(process.cwd(), WEB_CORRUPT_MANIFEST_BACKUP_PATH),
       missingManifestBackupFixture: path.relative(process.cwd(), WEB_MISSING_MANIFEST_BACKUP_PATH),
       incompatibleBackupFixture: path.relative(process.cwd(), WEB_INCOMPATIBLE_BACKUP_PATH),
+      incompleteBackupFixture: path.relative(process.cwd(), WEB_INCOMPLETE_BACKUP_PATH),
     }, null, 2)}\n`,
   );
 });

@@ -249,6 +249,9 @@ export const parseBackupZipBase64 = async (base64: string) => {
   if (manifest.schema !== "bead-count-backup" || manifest.version !== 1) {
     throw new Error("备份文件格式不兼容");
   }
+  if (!manifest.account || !Array.isArray(manifest.data?.inventory) || !Array.isArray(manifest.data?.patterns)) {
+    throw new Error("备份文件内容不完整，请重新导出完整备份后再导入。");
+  }
   await waitForFileTaskYield();
   return { manifest, zip };
 };

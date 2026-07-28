@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T09:29:21.888Z",
+  "generatedAt": "2026-07-28T09:39:15.840Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f74a7aa238aa9dbd6ef417a73951b96f7f4a12fd21506a161ada24e8d69f5923"
+      "sha256": "1798ddcde642650b7603ae2424cef15826b76b49b6b437ec2ee5a700c16dad81"
     },
     {
       "file": "App.tsx",
@@ -11,11 +11,11 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e156b20aada1cb5e70ee9a5445c71f9fd5970c592207e5e44c9bbbb4da895299"
+      "sha256": "128f051a00efb4412f02e93ae76a81195ebf52c137a8d0b2139e74a263b27736"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "86f099a31ec8487c918179c397cf5c5bd98811504c12e3ea810bc6376edc26ed"
+      "sha256": "4942b5ab4afad15de75d7426ac15452f9dc245708dc8a0c527c4c51d11c69f94"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34526,
+      "bytes": 28702,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 22523,
+      "bytes": 22582,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 132827,
+      "bytes": 128821,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24179,
+      "bytes": 22794,
       "width": 1280,
       "height": 900
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 54611,
+      "bytes": 63106,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 477590,
+      "bytes": 466078,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 43507,
+      "bytes": 45666,
       "width": 1081,
       "height": 1999
     }
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 11,
+      "checkedCount": 12,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 11,
+      "checkedCount": 12,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -400,6 +400,10 @@
     {
       "file": "docs/test-cases/ui/web-incompatible-backup.zip",
       "bytes": 236
+    },
+    {
+      "file": "docs/test-cases/ui/web-incomplete-backup.zip",
+      "bytes": 239
     },
     {
       "file": "docs/test-cases/ui/invalid-pattern.txt",
@@ -556,6 +560,16 @@
           "mobile-backup-import-report.json"
         ],
         "checkedItem": "incompatible backup manifest shows failure notice and preserves account data",
+        "reportCount": 2
+      },
+      {
+        "id": "incomplete-backup-import",
+        "action": "backup import with incomplete manifest data",
+        "reports": [
+          "desktop-backup-import-report.json",
+          "mobile-backup-import-report.json"
+        ],
+        "checkedItem": "incomplete backup manifest shows failure notice and preserves account data",
         "reportCount": 2
       }
     ],
@@ -933,6 +947,7 @@
     "web corrupt manifest backup fixture exists and is non-empty",
     "web missing manifest backup fixture exists and is non-empty",
     "web incompatible backup fixture exists and is non-empty",
+    "web incomplete backup fixture exists and is non-empty",
     "web invalid pattern fixture exists and is non-empty"
   ]
 }

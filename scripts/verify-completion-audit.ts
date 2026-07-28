@@ -342,6 +342,13 @@ const expectedCompletionNoticeEvidence = [
     checkedItem: "incompatible backup manifest shows failure notice and preserves account data",
     reportCount: 2,
   },
+  {
+    id: "incomplete-backup-import",
+    action: "backup import with incomplete manifest data",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "incomplete backup manifest shows failure notice and preserves account data",
+    reportCount: 2,
+  },
 ];
 const expectedBusyProtectedActionEvidence = [
   {
@@ -1932,6 +1939,7 @@ assert(
     uiArtifactReport.assertions.includes("web corrupt manifest backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web missing manifest backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web incompatible backup fixture exists and is non-empty") &&
+    uiArtifactReport.assertions.includes("web incomplete backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web invalid pattern fixture exists and is non-empty"),
   "UI artifact report must keep structured interaction assertions",
 );
@@ -1970,6 +1978,12 @@ assert(
     (fixture) => fixture.file === "docs/test-cases/ui/web-incompatible-backup.zip" && fixture.bytes > 0,
   ),
   "UI artifact report must record incompatible backup fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some(
+    (fixture) => fixture.file === "docs/test-cases/ui/web-incomplete-backup.zip" && fixture.bytes > 0,
+  ),
+  "UI artifact report must record incomplete backup fixture",
 );
 assert.deepEqual(
   actualVisualReviewScreenshotIds,

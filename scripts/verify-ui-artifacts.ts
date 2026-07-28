@@ -197,6 +197,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "corrupt backup manifest shows friendly failure notice and preserves account data",
     "missing backup manifest shows failure notice and preserves account data",
     "incompatible backup manifest shows failure notice and preserves account data",
+    "incomplete backup manifest shows failure notice and preserves account data",
   ],
   "busy-interactions-report": [
     "Excel import shows busy live region before file selection completes",
@@ -333,6 +334,12 @@ const completionNoticeCoverage = [
     action: "backup import with incompatible manifest",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
     checkedItem: "incompatible backup manifest shows failure notice and preserves account data",
+  },
+  {
+    id: "incomplete-backup-import",
+    action: "backup import with incomplete manifest data",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "incomplete backup manifest shows failure notice and preserves account data",
   },
 ] as const;
 
@@ -820,6 +827,7 @@ const summary = {
     "web corrupt manifest backup fixture exists and is non-empty",
     "web missing manifest backup fixture exists and is non-empty",
     "web incompatible backup fixture exists and is non-empty",
+    "web incomplete backup fixture exists and is non-empty",
     "web invalid pattern fixture exists and is non-empty",
   ],
 };
@@ -855,6 +863,7 @@ const invalidBackupFixturePath = path.join(UI_DIR, "web-invalid-backup.zip");
 const corruptManifestBackupFixturePath = path.join(UI_DIR, "web-corrupt-manifest-backup.zip");
 const missingManifestBackupFixturePath = path.join(UI_DIR, "web-missing-manifest-backup.zip");
 const incompatibleBackupFixturePath = path.join(UI_DIR, "web-incompatible-backup.zip");
+const incompleteBackupFixturePath = path.join(UI_DIR, "web-incomplete-backup.zip");
 const invalidPatternFixturePath = path.join(UI_DIR, "invalid-pattern.txt");
 const excelFixture = readFileSync(excelFixturePath);
 assert(excelFixture.length > 1024, "web Excel import fixture is unexpectedly small");
@@ -910,6 +919,13 @@ assert(incompatibleBackupFixture.length > 0, "web incompatible backup fixture is
 summary.fixtures.push({
   file: path.relative(process.cwd(), incompatibleBackupFixturePath),
   bytes: incompatibleBackupFixture.length,
+});
+
+const incompleteBackupFixture = readFileSync(incompleteBackupFixturePath);
+assert(incompleteBackupFixture.length > 0, "web incomplete backup fixture is empty");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), incompleteBackupFixturePath),
+  bytes: incompleteBackupFixture.length,
 });
 
 const invalidPatternFixture = readFileSync(invalidPatternFixturePath);

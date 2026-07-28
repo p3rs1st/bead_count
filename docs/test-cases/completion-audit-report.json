@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T09:30:04.597Z",
+  "generatedAt": "2026-07-28T09:39:29.598Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -695,7 +695,7 @@
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "86f099a31ec8487c918179c397cf5c5bd98811504c12e3ea810bc6376edc26ed"
+          "sha256": "4942b5ab4afad15de75d7426ac15452f9dc245708dc8a0c527c4c51d11c69f94"
         },
         {
           "file": "src/lib/patternRecognition.ts",
@@ -717,7 +717,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "e156b20aada1cb5e70ee9a5445c71f9fd5970c592207e5e44c9bbbb4da895299"
+          "sha256": "128f051a00efb4412f02e93ae76a81195ebf52c137a8d0b2139e74a263b27736"
         },
         {
           "file": "playwright.config.ts",
@@ -731,7 +731,7 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "f74a7aa238aa9dbd6ef417a73951b96f7f4a12fd21506a161ada24e8d69f5923"
+          "sha256": "1798ddcde642650b7603ae2424cef15826b76b49b6b437ec2ee5a700c16dad81"
         },
         {
           "file": "App.tsx",
@@ -739,11 +739,11 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "e156b20aada1cb5e70ee9a5445c71f9fd5970c592207e5e44c9bbbb4da895299"
+          "sha256": "128f051a00efb4412f02e93ae76a81195ebf52c137a8d0b2139e74a263b27736"
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "86f099a31ec8487c918179c397cf5c5bd98811504c12e3ea810bc6376edc26ed"
+          "sha256": "4942b5ab4afad15de75d7426ac15452f9dc245708dc8a0c527c4c51d11c69f94"
         },
         {
           "file": "src/lib/patternRecognition.ts",
@@ -813,7 +813,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "aa61899e280014de4240ada765c16db025bb5b5fff6b0e85297983b144392e43"
+          "sha256": "6c452519fcaad478c8dbec5abaaf44e003195a60fbc5aa4dfbd411678cab36a8"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -1150,6 +1150,7 @@
       "web corrupt manifest backup fixture exists and is non-empty",
       "web missing manifest backup fixture exists and is non-empty",
       "web incompatible backup fixture exists and is non-empty",
+      "web incomplete backup fixture exists and is non-empty",
       "web invalid pattern fixture exists and is non-empty"
     ],
     "visualReviewScreenshots": 18,
