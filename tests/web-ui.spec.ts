@@ -872,6 +872,64 @@ test("full backup import merges inventory and patterns into the active web accou
   );
 });
 
+test("busy states disable long-action controls before file selection completes", async ({ page }, testInfo) => {
+  await seedPageState(page, seededState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  const excelImportButton = page.getByRole("button", { name: "从 Excel 导入增删记录" });
+
+  const excelChooserPromise = page.waitForEvent("filechooser");
+  await excelImportButton.click();
+  await expect(page.getByLabel("正在处理：导入 Excel")).toBeVisible();
+  await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
+  await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
+  await expect(operationNotice(page)).toContainText("Excel 已导入");
+
+  await page.getByText("数据", { exact: true }).click();
+  const backupImportButton = page.getByRole("button", { name: "导入完整数据到当前账号" });
+  const inventoryExportButton = page.getByRole("button", { name: "导出库存 Excel" });
+  const backupChooserPromise = page.waitForEvent("filechooser");
+  await backupImportButton.click();
+  await expect(page.getByLabel("正在处理：导入数据")).toBeVisible();
+  await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
+  await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
+  await expect(operationNotice(page)).toContainText("数据已导入");
+
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByPlaceholder("图纸名称").fill("Busy 图纸");
+  const patternImportButton = page.getByRole("button", { name: "选择图片并识别" });
+  const patternChooserPromise = page.waitForEvent("filechooser");
+  await patternImportButton.click();
+  await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
+  await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
+  await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
+  await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
+  await expect(page.getByText("识别成功 · 5 色 · 未扣减")).toBeVisible();
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-busy-interactions-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "Excel import shows busy live region before file selection completes",
+        "Excel import button is disabled while the file picker is pending",
+        "backup import shows busy live region before file selection completes",
+        "backup import disables data action buttons while the file picker is pending",
+        "pattern import shows busy live region before image selection completes",
+        "pattern import button is disabled while the file picker is pending",
+        "long file-based actions still show completion notices after fixture selection",
+      ],
+      dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
 test("key screens pass automated layout quality checks", async ({ page }, testInfo) => {
   await seedPageState(page, patternActionState);
   const consoleErrors: string[] = [];

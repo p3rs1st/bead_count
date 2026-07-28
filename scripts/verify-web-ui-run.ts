@@ -51,6 +51,7 @@ const expectedTitles = [
   "pattern image import recognizes a local file from the web picker",
   "real downloaded WebP pattern imports through the web picker",
   "full backup import merges inventory and patterns into the active web account",
+  "busy states disable long-action controls before file selection completes",
   "key screens pass automated layout quality checks",
   "pattern deduct, rollback, force deduct, and delete work from UI controls",
 ] as const;

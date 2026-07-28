@@ -88,6 +88,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/desktop-real-pattern-import-report.json`
 - `docs/test-cases/ui/desktop-backup-import.png`
 - `docs/test-cases/ui/desktop-backup-import-report.json`
+- `docs/test-cases/ui/desktop-busy-interactions-report.json`
 - `docs/test-cases/ui/desktop-layout-audit-report.json`
 - `docs/test-cases/ui/mobile-inventory.png`
 - `docs/test-cases/ui/mobile-accounts.png`
@@ -106,6 +107,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-real-pattern-import-report.json`
 - `docs/test-cases/ui/mobile-backup-import.png`
 - `docs/test-cases/ui/mobile-backup-import-report.json`
+- `docs/test-cases/ui/mobile-busy-interactions-report.json`
 - `docs/test-cases/ui/mobile-layout-audit-report.json`
 - `docs/test-cases/ui/web-import-deltas.xlsx`
 - `docs/test-cases/ui/web-import-backup.zip`
@@ -398,7 +400,7 @@ Generated cases in `scripts/verify-core.ts`:
 30. Web UI run report:
    - Runs `npx playwright test --reporter=json` through `npm run test:web-run-report` against `APP_URL`, defaulting to `http://localhost:8082`.
    - Requires an already running Expo Web server, matching `npm run test:web`.
-   - Verifies the expected desktop/mobile project matrix and 9 Playwright UI test titles, for 18 total passed tests.
+   - Verifies the expected desktop/mobile project matrix and 10 Playwright UI test titles, for 20 total passed tests.
    - Saves `docs/test-cases/web-ui-run-report.json`.
    - This strengthens saved Web execution evidence but still does not execute native picker, share-sheet, gesture, or real-device visual review cases.
 

@@ -106,6 +106,7 @@ const expectedUiReportKinds = [
   "pattern-import-report",
   "real-pattern-import-report",
   "backup-import-report",
+  "busy-interactions-report",
   "layout-audit-report",
 ] as const;
 const expectedUiScreenshotIds = expectedUiProjects.flatMap((project) => expectedUiViews.map((view) => `${project}-${view}`));
@@ -120,6 +121,7 @@ const expectedWebUiRunTitles = [
   "pattern image import recognizes a local file from the web picker",
   "real downloaded WebP pattern imports through the web picker",
   "full backup import merges inventory and patterns into the active web account",
+  "busy states disable long-action controls before file selection completes",
   "key screens pass automated layout quality checks",
   "pattern deduct, rollback, force deduct, and delete work from UI controls",
 ] as const;
@@ -331,6 +333,23 @@ const expectedBusyProtectedActionEvidence = [
     disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
     completionFeedback: "导出图纸 Excel 完成",
     sourceCheckCount: 5,
+  },
+];
+const expectedBusyInteractionReportEvidence = [
+  {
+    id: "web-file-picker-busy-states",
+    action: "Excel, backup, and pattern file-picker flows expose busy states before fixture selection completes",
+    reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+    checkedItems: [
+      "Excel import shows busy live region before file selection completes",
+      "Excel import button is disabled while the file picker is pending",
+      "backup import shows busy live region before file selection completes",
+      "backup import disables data action buttons while the file picker is pending",
+      "pattern import shows busy live region before image selection completes",
+      "pattern import button is disabled while the file picker is pending",
+      "long file-based actions still show completion notices after fixture selection",
+    ],
+    reportCount: 2,
   },
 ];
 const expectedAccessibilityStateEvidence = [
@@ -571,6 +590,13 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
       disabledControl: string;
       completionFeedback: string;
       sourceCheckCount: number;
+    }>;
+    busyInteractionReports: Array<{
+      id: string;
+      action: string;
+      reports: string[];
+      checkedItems: string[];
+      reportCount: number;
     }>;
     accessibilityStates: Array<{
       id: string;
@@ -1658,6 +1684,11 @@ assert.deepEqual(
   "UI busy-protected action evidence matrix changed unexpectedly",
 );
 assert.deepEqual(
+  uiArtifactReport.interactionEvidence.busyInteractionReports,
+  expectedBusyInteractionReportEvidence,
+  "UI busy interaction report evidence matrix changed unexpectedly",
+);
+assert.deepEqual(
   uiArtifactReport.interactionEvidence.accessibilityStates,
   expectedAccessibilityStateEvidence,
   "UI accessible state evidence matrix changed unexpectedly",
@@ -1674,6 +1705,7 @@ assert.deepEqual(
 );
 assert(
   uiArtifactReport.assertions.includes("completion notice coverage is pinned for mutating and long-running Web UI actions") &&
+    uiArtifactReport.assertions.includes("busy state and disabled controls are observed during Web file-picker interactions") &&
     uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
@@ -3628,7 +3660,9 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "App.tsx uses busy labels and disables long-action buttons while busy",
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
+      "tests/web-ui.spec.ts verifies busy live regions and disabled file-action controls before Web file selection completes",
       "docs/test-cases/web-ui-run-report.json records fresh completion-notice Playwright tests",
+      "docs/test-cases/ui-artifact-report.json records saved Web busy-interaction reports for Excel, backup, and pattern imports",
       "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
       "src/lib/patternRecognition.ts yields during long recognition loops",
       "src/lib/files.ts yields around Excel parsing, workbook export, browser download conversion, backup ZIP generation, and backup ZIP parsing",
@@ -3669,7 +3703,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright UI run",
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
-      "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
+      "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 20 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
       "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
       "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",

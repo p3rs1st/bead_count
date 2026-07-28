@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T02:55:45.118Z",
+  "generatedAt": "2026-07-28T03:04:47.841Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2707d83204f2de352d9a145ea86584705d8f9b8a0412ace37be7eb9cfc50191e"
+      "sha256": "14cc7609d699ed88e5a7b35ebf9917e23c8cae30a4a208241e99fbd0340b440a"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e9bf3a2cd75a4de1a66ae9ea5a328184f17a6ae8ade6831ce5c6f261ba4e9267"
+      "sha256": "f1705b107daa5e0ae6540624ddb621abd62870d083f80f92f2b0d0059824fec0"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31358,
+      "bytes": 31296,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 77551,
+      "bytes": 71983,
       "width": 1081,
       "height": 1999
     },
@@ -242,6 +242,15 @@
       "hasIssuesField": false
     },
     {
+      "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
+      "project": "desktop",
+      "kind": "busy-interactions-report",
+      "checkedCount": 7,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
       "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
       "project": "desktop",
       "kind": "layout-audit-report",
@@ -318,6 +327,15 @@
       "project": "mobile",
       "kind": "backup-import-report",
       "checkedCount": 6,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
+      "project": "mobile",
+      "kind": "busy-interactions-report",
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -479,6 +497,26 @@
         "sourceCheckCount": 5
       }
     ],
+    "busyInteractionReports": [
+      {
+        "id": "web-file-picker-busy-states",
+        "action": "Excel, backup, and pattern file-picker flows expose busy states before fixture selection completes",
+        "reports": [
+          "desktop-busy-interactions-report.json",
+          "mobile-busy-interactions-report.json"
+        ],
+        "checkedItems": [
+          "Excel import shows busy live region before file selection completes",
+          "Excel import button is disabled while the file picker is pending",
+          "backup import shows busy live region before file selection completes",
+          "backup import disables data action buttons while the file picker is pending",
+          "pattern import shows busy live region before image selection completes",
+          "pattern import button is disabled while the file picker is pending",
+          "long file-based actions still show completion notices after fixture selection"
+        ],
+        "reportCount": 2
+      }
+    ],
     "accessibilityStates": [
       {
         "id": "busy-live-region",
@@ -621,6 +659,7 @@
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
+    "busy state and disabled controls are observed during Web file-picker interactions",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",

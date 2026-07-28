@@ -44,6 +44,7 @@ const requiredReports = [
   "pattern-import-report",
   "real-pattern-import-report",
   "backup-import-report",
+  "busy-interactions-report",
   "layout-audit-report",
 ] as const;
 
@@ -117,6 +118,15 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "imported pattern and image record appear in pattern management",
     "source account remains isolated after importing into the backup account",
     "visible completion notice after backup import",
+  ],
+  "busy-interactions-report": [
+    "Excel import shows busy live region before file selection completes",
+    "Excel import button is disabled while the file picker is pending",
+    "backup import shows busy live region before file selection completes",
+    "backup import disables data action buttons while the file picker is pending",
+    "pattern import shows busy live region before image selection completes",
+    "pattern import button is disabled while the file picker is pending",
+    "long file-based actions still show completion notices after fixture selection",
   ],
   "layout-audit-report": [
     "inventory screen text overflow",
@@ -449,6 +459,13 @@ const summary = {
       completionFeedback: string;
       sourceCheckCount: number;
     }>,
+    busyInteractionReports: [] as Array<{
+      id: string;
+      action: string;
+      reports: string[];
+      checkedItems: string[];
+      reportCount: number;
+    }>,
     accessibilityStates: [] as Array<{
       id: string;
       requirement: string;
@@ -478,6 +495,7 @@ const summary = {
     "reports with dialogMessages have no unexpected dialogs",
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
+    "busy state and disabled controls are observed during Web file-picker interactions",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
@@ -530,6 +548,8 @@ const reportByFileName = new Map(
   summary.reports.map((report) => [path.basename(report.file), readJson(path.join(process.cwd(), report.file))]),
 );
 const screenshotFileNames = new Set(summary.screenshots.map((screenshot) => path.basename(screenshot.file)));
+const busyInteractionReportNames = ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"];
+const busyInteractionCheckedItems = expectedCheckedByReport["busy-interactions-report"];
 
 for (const item of completionNoticeCoverage) {
   for (const reportFileName of item.reports) {
@@ -567,6 +587,23 @@ for (const item of busyProtectedActionCoverage) {
     sourceCheckCount: item.sourceChecks.length,
   });
 }
+
+for (const reportFileName of busyInteractionReportNames) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `busy interaction report is missing: ${reportFileName}`);
+  assert.deepEqual(
+    report.checked,
+    busyInteractionCheckedItems,
+    `${reportFileName} busy interaction checks changed unexpectedly`,
+  );
+}
+summary.interactionEvidence.busyInteractionReports.push({
+  id: "web-file-picker-busy-states",
+  action: "Excel, backup, and pattern file-picker flows expose busy states before fixture selection completes",
+  reports: busyInteractionReportNames,
+  checkedItems: busyInteractionCheckedItems,
+  reportCount: busyInteractionReportNames.length,
+});
 
 for (const item of accessibilityStateCoverage) {
   for (const sourceCheck of item.sourceChecks) {
