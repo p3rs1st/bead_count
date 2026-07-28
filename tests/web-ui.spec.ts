@@ -448,6 +448,7 @@ test.beforeAll(() => {
     missingAmountWorkbook,
     XLSX.utils.json_to_sheet([
       { mard: "F2", coco: "C02", 数量: "" },
+      { mard: "C5", coco: "H07", 数量: 0 },
       { mard: "A5", coco: "D03", 数量: 0.5 },
       { mard: "B2", coco: "F08", 数量: 6 },
     ]),
@@ -846,11 +847,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
 
   await batchCodesInput(page).fill("F2 C02 0\n无效行");
-  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +0");
-  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · 无效行");
+  await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行 · F2 C02 0");
   await page.getByText("批量应用", { exact: true }).click();
-  await expect(operationNotice(page)).toContainText("批量库存已更新");
-  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。已忽略 1 行，首行：无效行。");
+  await expect(operationNotice(page)).toContainText("没有可导入的记录");
+  await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0。");
   await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
 
   await batchCodesInput(page).fill("F2 C02");
@@ -910,11 +911,11 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("F2 C02 0.5\nB2 F08 0");
   await batchDeltaInput(page).fill("");
-  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +0");
-  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · F2 C02 0.5");
+  await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行 · F2 C02 0.5");
   await page.getByText("批量应用", { exact: true }).click();
-  await expect(operationNotice(page)).toContainText("批量库存已更新");
-  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。已忽略 1 行，首行：F2 C02 0.5。");
+  await expect(operationNotice(page)).toContainText("没有可导入的记录");
+  await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0.5。");
   await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
   await batchCodesInput(page).fill("C5 H07 3");
 
@@ -1003,7 +1004,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch apply notice reports ignored invalid rows",
         "batch inventory supports per-row quantities",
         "fractional single inventory amount is rejected without changing inventory",
-        "fractional batch row amount is ignored without changing inventory",
+        "fractional and zero batch row amounts are ignored without changing inventory",
         "batch preview rejects rows without shared or row quantities",
         "low stock warning highlights colors at or below threshold",
         "low stock warning shows total replenishment amount",
@@ -1212,7 +1213,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
         "xlsx fixture imports three inventory deltas",
         "positive imported deltas merge into existing inventory",
         "negative imported delta decrements existing inventory",
-        "Excel rows missing or fractional quantities are ignored without creating zero-delta records",
+        "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
         "visible completion notice after Excel import",
         "empty Excel import shows actionable failure notice and preserves inventory",
       ],

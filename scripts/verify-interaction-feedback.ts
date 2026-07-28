@@ -119,7 +119,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "batch apply notice reports ignored invalid rows" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid single inventory edit shows failure notice and preserves inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "fractional single inventory amount is rejected without changing inventory" },
-      { file: "tests/web-ui.spec.ts", snippet: "fractional batch row amount is ignored without changing inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "fractional and zero batch row amounts are ignored without changing inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid batch inventory edit shows actionable failure notice and preserves inventory" },
     ],
     reportEvidence: [
@@ -130,7 +130,7 @@ const contracts: FeedbackContract[] = [
           "batch apply notice reports ignored invalid rows",
           "invalid single inventory edit shows failure notice and preserves inventory",
           "fractional single inventory amount is rejected without changing inventory",
-          "fractional batch row amount is ignored without changing inventory",
+          "fractional and zero batch row amounts are ignored without changing inventory",
           "invalid batch inventory edit shows actionable failure notice and preserves inventory",
         ],
       },

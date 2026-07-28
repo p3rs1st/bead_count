@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-28T14:09:50.788Z",
+  "generatedAt": "2026-07-28T14:18:53.446Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "61cd7ee3730db721bd8231007ba98f5b9c9cf33e7318c7d5fb0484098eaefe89"
+      "sha256": "d60680474a64c30ec1a8b5090e81ebe133ba69f4dd8a9253989b65e43ded354c"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1e6b106d3de8dc344de2c5516edbffbcbd027188eb3233d7c88248ebec54198c"
+      "sha256": "b54d4d15d28fa99b4655ee2f91967c473ee14388baf70c1d68ed3381a46f98ff"
     }
   ],
   "contracts": [
@@ -71,7 +71,7 @@
             "batch apply notice reports ignored invalid rows",
             "invalid single inventory edit shows failure notice and preserves inventory",
             "fractional single inventory amount is rejected without changing inventory",
-            "fractional batch row amount is ignored without changing inventory",
+            "fractional and zero batch row amounts are ignored without changing inventory",
             "invalid batch inventory edit shows actionable failure notice and preserves inventory"
           ],
           "reportCount": 2

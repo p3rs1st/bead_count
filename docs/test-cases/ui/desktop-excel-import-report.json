@@ -5,7 +5,7 @@
     "xlsx fixture imports three inventory deltas",
     "positive imported deltas merge into existing inventory",
     "negative imported delta decrements existing inventory",
-    "Excel rows missing or fractional quantities are ignored without creating zero-delta records",
+    "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
     "visible completion notice after Excel import",
     "empty Excel import shows actionable failure notice and preserves inventory"
   ],

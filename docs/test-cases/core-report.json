@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T14:09:48.934Z",
+  "generatedAt": "2026-07-28T14:18:51.574Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "e28b8670d92151cbe76c0fa2001265add1433337b19abe74d75df86547a0c14f"
+      "sha256": "554fa8130e09e007052c2731b1a6e4161d42a08862c0037d68ace9a244a46dda"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "da6a763c875b56db9f98aa3456c5e338cf8aa1429e1898f4ee237d425e53352f"
+      "sha256": "b241ca833cab41ab806863cafbbad51d842c493c43c5f0bbfb4fdbbf3008198f"
     },
     {
       "file": "src/lib/files.ts",
@@ -35,6 +35,7 @@
       "F2 +120 by MARD",
       "F08 +80 by COCO completion",
       "A5 -15 clamps at zero",
+      "F2 0 is rejected as a no-op delta",
       "F2 -20 decrements existing stock",
       "B2 shortage is detected",
       "MARD suggestions, inventory, low-stock rows, and pattern shortages use natural prefix-number sorting"
@@ -82,6 +83,7 @@
     "acceptedDeltaCount": 3,
     "ignoredInvalidDelta": true,
     "rejectedFractionalDelta": true,
+    "rejectedZeroDelta": true,
     "afterInitialDeltas": {
       "F2": 120,
       "B2": 80,

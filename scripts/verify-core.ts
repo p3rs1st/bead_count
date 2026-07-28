@@ -644,6 +644,8 @@ const buildSourceSnapshots = () =>
 const runInventoryChecks = () => {
   const decimalDelta = buildBeadDelta("F2", "", 0.5);
   assert.equal(decimalDelta, null, "fractional inventory deltas are rejected instead of truncated");
+  const zeroDelta = buildBeadDelta("F2", "", 0);
+  assert.equal(zeroDelta, null, "zero inventory deltas are rejected instead of creating no-op records");
 
   const deltas = [
     buildBeadDelta("F2", "", 120),
@@ -699,6 +701,7 @@ const runInventoryChecks = () => {
     acceptedDeltaCount: deltas.length,
     ignoredInvalidDelta: true,
     rejectedFractionalDelta: decimalDelta === null,
+    rejectedZeroDelta: zeroDelta === null,
     afterInitialDeltas: {
       F2: inventoryCount(inventory, "F2"),
       B2: inventoryCount(inventory, "B2"),
@@ -799,13 +802,14 @@ const runFileChecks = async () => {
     importWorkbook,
     XLSX.utils.json_to_sheet([
       { mard: "F2", coco: "C02", 数量: "" },
+      { mard: "C5", coco: "H07", 数量: 0 },
       { mard: "A5", coco: "D03", 数量: 0.5 },
       { mard: "B2", coco: "F08", 数量: 6 },
     ]),
     "库存增删",
   );
   const parsedDeltas = parseExcelDeltasBase64(XLSX.write(importWorkbook, { type: "base64", bookType: "xlsx" }));
-  assert.deepEqual(parsedDeltas, [{ mard: "B2", coco: "F08", delta: 6 }], "Excel import ignores rows without integer quantities");
+  assert.deepEqual(parsedDeltas, [{ mard: "B2", coco: "F08", delta: 6 }], "Excel import ignores rows without positive or negative integer quantities");
 
   const backupBase64 = await createBackupZipBase64(account, data, async () => ({
     fileName: "pattern_test.jpg",
@@ -1035,6 +1039,7 @@ const saveArtifacts = (
           "F2 +120 by MARD",
           "F08 +80 by COCO completion",
           "A5 -15 clamps at zero",
+          "F2 0 is rejected as a no-op delta",
           "F2 -20 decrements existing stock",
           "B2 shortage is detected",
           "MARD suggestions, inventory, low-stock rows, and pattern shortages use natural prefix-number sorting",

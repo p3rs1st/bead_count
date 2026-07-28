@@ -302,7 +302,7 @@ const expectedCompletionNoticeEvidence = [
     id: "fractional-batch-inventory-edit",
     action: "fractional batch inventory edit",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "fractional batch row amount is ignored without changing inventory",
+    checkedItem: "fractional and zero batch row amounts are ignored without changing inventory",
     reportCount: 2,
   },
   {
@@ -614,7 +614,7 @@ const expectedFeatureEntryEvidence = [
       "batch apply notice reports ignored invalid rows",
       "batch inventory supports per-row quantities",
       "fractional single inventory amount is rejected without changing inventory",
-      "fractional batch row amount is ignored without changing inventory",
+      "fractional and zero batch row amounts are ignored without changing inventory",
       "batch preview rejects rows without shared or row quantities",
       "low stock warning highlights colors at or below threshold",
       "low stock warning shows total replenishment amount",
@@ -699,7 +699,7 @@ const expectedFeatureEntryEvidence = [
       "full backup downloaded content contains account, inventory, pattern, and image",
       "pattern workbook downloaded content matches selected pattern beads",
       "web file picker opens from the Excel import button",
-      "Excel rows missing or fractional quantities are ignored without creating zero-delta records",
+      "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",
@@ -829,6 +829,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     acceptedDeltaCount: number;
     ignoredInvalidDelta: boolean;
     rejectedFractionalDelta: boolean;
+    rejectedZeroDelta: boolean;
     afterInitialDeltas: Record<string, number>;
     afterUpdateDeltas: Record<string, number>;
     naturalMardSort: string[];
@@ -2008,6 +2009,7 @@ assert.deepEqual(
     "F2 +120 by MARD",
     "F08 +80 by COCO completion",
     "A5 -15 clamps at zero",
+    "F2 0 is rejected as a no-op delta",
     "F2 -20 decrements existing stock",
     "B2 shortage is detected",
     "MARD suggestions, inventory, low-stock rows, and pattern shortages use natural prefix-number sorting",
@@ -2091,6 +2093,7 @@ assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core ge
 assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory accepted delta count changed unexpectedly");
 assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
 assert.equal(coreReport.inventoryResults.rejectedFractionalDelta, true, "core inventory fractional-delta behavior changed unexpectedly");
+assert.equal(coreReport.inventoryResults.rejectedZeroDelta, true, "core inventory zero-delta behavior changed unexpectedly");
 assert.deepEqual(
   coreReport.inventoryResults.afterInitialDeltas,
   { F2: 120, B2: 80, A5: 0 },
