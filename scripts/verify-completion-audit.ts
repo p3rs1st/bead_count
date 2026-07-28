@@ -2855,7 +2855,7 @@ assert.equal(
   "docs/test-cases/native-manual-result-apply-negative-report.json",
   "native manual runbook must expose result apply negative report",
 );
-assert(nativeManualRunbookReport.apply.negativeCaseCount >= 8, "native manual runbook must expose result apply negative and rollback coverage");
+assert(nativeManualRunbookReport.apply.negativeCaseCount >= 9, "native manual runbook must expose result apply negative and rollback coverage");
 assert.equal(nativeManualRunbookReport.apply.status, nativeManualResultApplyReport.status, "native manual runbook apply status mismatch");
 assert.equal(
   nativeManualRunbookReport.apply.applied,
@@ -2964,7 +2964,9 @@ assert(
 assert(
   /only applies a tester-supplied candidate result file/.test(nativeManualResultApplyReport.limitation) &&
     /does not execute native picker/.test(nativeManualResultApplyReport.limitation) &&
-    /rejects the generated template and device draft/.test(nativeManualResultApplyReport.limitation),
+    /rejects the generated template, device draft, report-shaped files, and malformed manual result objects/.test(
+      nativeManualResultApplyReport.limitation,
+    ),
   "native manual result apply limitation must keep result writes and native execution boundaries explicit",
 );
 assertSourceSnapshotsCurrent(
@@ -2973,7 +2975,7 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualApplyNegativeSourceSnapshotFiles,
 );
 assert.equal(nativeManualResultApplyNegativeReport.passed, true, "native manual result apply negative report must pass");
-assert(nativeManualResultApplyNegativeReport.caseCount >= 8, "native manual result apply negative report must cover invalid candidates and rollback");
+assert(nativeManualResultApplyNegativeReport.caseCount >= 9, "native manual result apply negative report must cover invalid candidates and rollback");
 assert.deepEqual(
   nativeManualResultApplyNegativeReport.cases.filter((caseResult) => !caseResult.passed),
   [],
@@ -2985,7 +2987,7 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates/.test(
+  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&

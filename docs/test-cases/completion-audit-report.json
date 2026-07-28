@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-27T23:54:54.394Z",
+  "generatedAt": "2026-07-28T00:00:18.095Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -605,11 +605,11 @@
       "nativeManualRunbook": [
         {
           "file": "scripts/verify-native-manual-runbook.ts",
-          "sha256": "8a1dc7092a503f2bcb327cf3a5c6c309fda3b86884dc14a5f8a41aa01c553c13"
+          "sha256": "1d2c53640274521471b69de1f38e76522559fb1c4ecca85e10f006c4f2567136"
         },
         {
           "file": "docs/test-cases/native-manual-runbook.md",
-          "sha256": "5c369db22a64a558aa83bb6c999a66ea7295bdd62eb190f7564a87704633a0b1"
+          "sha256": "721256cd915bc587a467101f1082986ffd29901dd2083b8b7a59c2466d1e1103"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -621,27 +621,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "4a06d1f50232de701a1e5c6d5f0fc6826d69b5a182eec2d32bd99154eb19a223"
+          "sha256": "d62484bfbc20656c11b1e6d3275f41f7a07174c9dd96bb9d90779ba50ef81957"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "f41743f84b04e234af2dc9ae7afc5b3146578ff3e220ea91cfcb14f8242a1b08"
+          "sha256": "f74c43f9d1ed57ac2507df545a9496846a0d7f556dcb30b29a7880e6e6c6b879"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "60f8acfc75012fd24daef5fb2bbadab49725fbe740c052175f9887f0bc76ca75"
+          "sha256": "f570311c37c8f4317a6c2c05f3322f8f26caf300148843ad446874cef7ba5e9a"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "de6c49e92778e98a19d6b11657fc517369b8db9526d4634e2e7fd0a95ad7c3dc"
+          "sha256": "38e7e0ef0c4a18058dadbf5606031e1c4935b007293244e0ad73b8434ee4aa4d"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "b6048003bc7c12c7acf1084f27e7e2f76c22260da3f09f32a7e7cd83682f1781"
+          "sha256": "fdb07272e0e52d43ee51a4c2a10205f9499c7eb73669af9f5721aebb1721d94a"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "4527858000d03fd2d9a3310a397e728b2d0e5aa864e7daab34c117e350086cb3"
+          "sha256": "884b45bfaf40c3c00ea1872bb78ed7b8e262abae1d1e82934516e0e386459eee"
         }
       ],
       "nativeManualResultDraft": [
@@ -657,7 +657,7 @@
       "nativeManualResultApply": [
         {
           "file": "scripts/apply-native-manual-results.ts",
-          "sha256": "637c488721b76ffab434647bff8f2f419be83f35ac0e9bf0e186fc8aac66951c"
+          "sha256": "650cccff8ae8e8761258b31fead0439517aeb877235f860c3e3ae33bfc5c87d0"
         },
         {
           "file": "scripts/verify-manual-plan.ts",
@@ -679,11 +679,11 @@
       "nativeManualResultApplyNegative": [
         {
           "file": "scripts/verify-native-manual-result-apply-negative.ts",
-          "sha256": "0cbadb42f4dc1392f4ad6572106ae674dc1b899fade95330ff02296a5a6d3700"
+          "sha256": "1629f072c8e42bed5ab13f3a8373083984481b21c4888eaad4d688d44f3d743f"
         },
         {
           "file": "scripts/apply-native-manual-results.ts",
-          "sha256": "637c488721b76ffab434647bff8f2f419be83f35ac0e9bf0e186fc8aac66951c"
+          "sha256": "650cccff8ae8e8761258b31fead0439517aeb877235f860c3e3ae33bfc5c87d0"
         },
         {
           "file": "scripts/verify-manual-plan.ts",
@@ -709,7 +709,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "e90385792905e1f5fdc9e4fd31d4b5e82abbe1350af830530e505f2b6f85629c"
+          "sha256": "cf9ceeaf62e643ed35e8ff2ebddfb6eee1e17cb4a8ecce91a901383194928e02"
         }
       ],
       "nativeDeviceEvidence": [
@@ -731,7 +731,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "a49f9cef550af3cfdcd91ab093effa605ef09be4448cea3f66be49a508910bc5"
+          "sha256": "82847e136c4341415d345989883a911efd7fc84e29d4d84906b3eb8382327bfa"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -1021,13 +1021,13 @@
       "applied": false,
       "target": "docs/test-cases/manual-native-results.json"
     },
-    "nativeManualResultApplyLimitation": "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects the generated template and device draft as direct sources.",
+    "nativeManualResultApplyLimitation": "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects the generated template, device draft, report-shaped files, and malformed manual result objects.",
     "nativeManualResultApplyNegativeStatus": {
       "passed": true,
-      "caseCount": 8,
+      "caseCount": 9,
       "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json"
     },
-    "nativeManualResultApplyNegativeLimitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "nativeManualResultApplyNegativeLimitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
     "nativeDirectBuildAttemptResult": "apk_built_with_mirrors",
     "nativeDirectBuildAttemptLimitation": "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
     "androidEmulatorProbeResult": "adb_online_without_system_boot",

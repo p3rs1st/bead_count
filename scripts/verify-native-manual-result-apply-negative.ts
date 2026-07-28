@@ -46,6 +46,7 @@ mkdirSync(TEMP_DIR, { recursive: true });
 const copiedDraftPath = path.join(TEMP_DIR, "copied-device-draft.json");
 const copiedTemplatePath = path.join(TEMP_DIR, "copied-template.json");
 const invalidJsonCandidatePath = path.join(TEMP_DIR, "invalid-candidate.json");
+const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.json");
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 
@@ -87,6 +88,14 @@ const negativeCases: NegativeCase[] = [
     expectedError: /candidate must be valid JSON/,
     prepare: () => {
       writeFileSync(invalidJsonCandidatePath, "{not-json");
+    },
+  },
+  {
+    id: "reject-report-shape-candidate",
+    candidatePath: reportShapeCandidatePath,
+    expectedError: /candidate must have schemaVersion 1/,
+    prepare: () => {
+      writeFileSync(reportShapeCandidatePath, readFileSync(path.join(ARTIFACT_DIR, "manual-native-plan-report.json")));
     },
   },
   {
@@ -193,7 +202,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

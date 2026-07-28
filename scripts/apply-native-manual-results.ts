@@ -68,7 +68,7 @@ const writeReport = (
     postApplyStderrTail: fields.postApplyStderr ? commandTail(fields.postApplyStderr) : [],
     appliedSha256: fields.appliedSha256,
     limitation:
-      "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects the generated template and device draft as direct sources.",
+      "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects the generated template, device draft, report-shaped files, and malformed manual result objects.",
   };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 };
@@ -89,6 +89,49 @@ const hasPlaceholderText = (value: unknown): boolean => {
     return Object.values(value).some(hasPlaceholderText);
   }
   return false;
+};
+const assertManualResultsShape = (candidateResults: unknown): string | null => {
+  if (!candidateResults || typeof candidateResults !== "object" || Array.isArray(candidateResults)) {
+    return "candidate must be a manual native result object";
+  }
+  const candidateRecord = candidateResults as {
+    schemaVersion?: unknown;
+    summary?: unknown;
+    results?: unknown;
+  };
+  if (candidateRecord.schemaVersion !== 1) {
+    return "candidate must have schemaVersion 1";
+  }
+  if (!candidateRecord.summary || typeof candidateRecord.summary !== "object" || Array.isArray(candidateRecord.summary)) {
+    return "candidate must include a manual native summary object";
+  }
+  if (!Array.isArray(candidateRecord.results) || candidateRecord.results.length === 0) {
+    return "candidate must include manual native result entries";
+  }
+  for (const [index, result] of candidateRecord.results.entries()) {
+    if (!result || typeof result !== "object" || Array.isArray(result)) {
+      return `candidate result ${index} must be an object`;
+    }
+    const resultRecord = result as {
+      caseId?: unknown;
+      status?: unknown;
+      evidence?: unknown;
+      observations?: unknown;
+    };
+    if (typeof resultRecord.caseId !== "string" || !resultRecord.caseId.trim()) {
+      return `candidate result ${index} must include caseId`;
+    }
+    if (!["pending", "blocked", "failed", "passed"].includes(String(resultRecord.status))) {
+      return `candidate result ${resultRecord.caseId} has invalid status`;
+    }
+    if (!Array.isArray(resultRecord.evidence)) {
+      return `candidate result ${resultRecord.caseId} must include evidence paths`;
+    }
+    if (typeof resultRecord.observations !== "string") {
+      return `candidate result ${resultRecord.caseId} must include observations`;
+    }
+  }
+  return null;
 };
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
@@ -125,6 +168,10 @@ try {
   candidateResults = JSON.parse(readFileSync(candidatePath, "utf8"));
 } catch {
   rejectCandidate(candidate, "candidate must be valid JSON");
+}
+const shapeError = assertManualResultsShape(candidateResults);
+if (shapeError) {
+  rejectCandidate(candidate, shapeError);
 }
 if (hasPlaceholderText(candidateResults)) {
   rejectCandidate(candidate, "candidate must not contain generated draft, template, or TODO placeholder text");

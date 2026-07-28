@@ -203,9 +203,9 @@ For a safer write path, save the completed candidate result JSON outside the liv
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
 ```
 
-The apply helper first runs `MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan` with its apply-only completion gate, rejects `manual-native-results.template.json`, `manual-native-results.device-draft.json`, and the live `manual-native-results.json` as direct sources, and only then replaces `docs/test-cases/manual-native-results.json`. Without `MANUAL_NATIVE_RESULTS_PATH`, it writes a no-op report and does not update the live result file.
+The apply helper first runs `MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan` with its apply-only completion gate, rejects `manual-native-results.template.json`, `manual-native-results.device-draft.json`, the live `manual-native-results.json`, report-shaped files, and malformed manual result objects as direct sources, and only then replaces `docs/test-cases/manual-native-results.json`. Without `MANUAL_NATIVE_RESULTS_PATH`, it writes a no-op report and does not update the live result file.
 
-Run `npm run test:native-result-apply-negative` before relying on this write path. It rejects live, template, generated-draft, copied-placeholder, invalid-JSON, and missing candidates, verifies post-apply verification failures roll back, then resets the no-op apply report without modifying `manual-native-results.json`.
+Run `npm run test:native-result-apply-negative` before relying on this write path. It rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, and missing candidates, verifies post-apply verification failures roll back, then resets the no-op apply report without modifying `manual-native-results.json`.
 
 For every executed case:
 
