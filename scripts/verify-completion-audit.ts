@@ -374,7 +374,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 6,
+    sourceCheckCount: 7,
   },
   {
     id: "backup-export",
@@ -542,6 +542,7 @@ const expectedFeatureEntryEvidence = [
       "low stock warning can generate replenishment batch rows",
       "inventory filters show all, empty, low-stock, enough, and empty states",
       "inventory swatch fills single-edit inputs",
+      "missing single inventory amount shows failure notice and preserves inventory",
     ],
     screenshotCount: 2,
     reportCount: 4,
@@ -3760,7 +3761,7 @@ const checklist: ChecklistItem[] = [
     requirement: "单色/批量增删库存数量",
     evidence: [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
-      "tests/web-ui.spec.ts covers single MARD input, MARD suggestion selection with paired COCO fill, COCO-only input, negative edit, batch edit with shared or per-row quantities, missing batch amounts, batch palette shortcut/reset, and Excel deltas",
+      "tests/web-ui.spec.ts covers single MARD input, MARD suggestion selection with paired COCO fill, COCO-only input, missing and invalid single amounts, negative edit, batch edit with shared or per-row quantities, missing batch amounts, batch palette shortcut/reset, and Excel deltas",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
     artifacts: ["scripts/verify-core.ts", "tests/web-ui.spec.ts", "docs/test-cases/core-report.json", "docs/test-cases/web-ui-run-report.json"],

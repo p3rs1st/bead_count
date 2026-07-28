@@ -94,6 +94,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "batch palette shortcut fills all MARD/COCO rows",
     "batch reset clears palette rows and amount",
     "inventory swatch fills single-edit inputs",
+    "missing single inventory amount shows failure notice and preserves inventory",
     "invalid single inventory edit shows failure notice and preserves inventory",
     "invalid batch inventory edit shows failure notice and preserves inventory",
     "COCO query through UI",
@@ -401,7 +402,8 @@ const busyProtectedActionCoverage = [
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
     sourceChecks: [
-      "if (isActionBusy()) {\n      return;\n    }\n    const delta = buildBeadDelta",
+      "if (isActionBusy()) {\n      return;\n    }\n    if (!singleDelta.trim())",
+      "notify('无法操作', '请填写 mard 或 coco，并填写有效数量。', 'error');",
       "await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
       "await runBusy('保存库存', () => applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新'));",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
@@ -601,6 +603,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "low stock warning can generate replenishment batch rows",
       "inventory filters show all, empty, low-stock, enough, and empty states",
       "inventory swatch fills single-edit inputs",
+      "missing single inventory amount shows failure notice and preserves inventory",
     ],
   },
   {

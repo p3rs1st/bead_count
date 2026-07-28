@@ -784,6 +784,12 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("H07");
 
+  await page.getByPlaceholder("数量，负数为删").fill("");
+  await page.getByText("应用", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("无法操作");
+  await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写有效数量。");
+  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+
   await page.getByPlaceholder("mard").first().fill("");
   await page.getByPlaceholder("coco").first().fill("");
   await page.getByPlaceholder("数量，负数为删").fill("abc");
@@ -894,6 +900,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch palette shortcut fills all MARD/COCO rows",
         "batch reset clears palette rows and amount",
         "inventory swatch fills single-edit inputs",
+        "missing single inventory amount shows failure notice and preserves inventory",
         "invalid single inventory edit shows failure notice and preserves inventory",
         "invalid batch inventory edit shows failure notice and preserves inventory",
         "COCO query through UI",
