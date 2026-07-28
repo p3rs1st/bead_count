@@ -365,6 +365,17 @@ const isVisualReviewNativeMediaEvidencePath = (evidencePath: string) =>
   !BASE_DEVICE_EVIDENCE.includes(evidencePath);
 
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const BACKUP_IMPORT_EVIDENCE_LABELS = [
+  "before",
+  "after",
+  "missing-image-warning",
+  "dirty-sanitized",
+  "invalid-nonzip",
+  "corrupt-manifest",
+  "missing-manifest",
+  "incompatible-version",
+  "incomplete-failure",
+] as const;
 
 const commandStdoutLines = (value: string) => {
   const lines = value.split(/\r?\n/);
@@ -795,6 +806,18 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   }
   if (result.caseId === "native-runtime-responsiveness") {
     assertResponsivenessActionEvidence(result, nativeMediaEvidence, uiHierarchyEvidence, onlineSerials);
+  }
+  if (result.caseId === "native-backup-import") {
+    for (const label of BACKUP_IMPORT_EVIDENCE_LABELS) {
+      assert(
+        nativeMediaEvidence.some((evidencePath) => evidencePath.includes(`native-backup-import-${label}`)),
+        `native-backup-import passed evidence must include ${label} native media evidence`,
+      );
+      assert(
+        uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-backup-import-${label}`)),
+        `native-backup-import passed evidence must include ${label} UI hierarchy evidence`,
+      );
+    }
   }
 };
 

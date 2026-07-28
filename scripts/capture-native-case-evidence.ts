@@ -423,6 +423,8 @@ const commandExamples = Object.fromEntries(
     `CASE_ID=${caseId} CAPTURE_LABEL=${
       caseId === "native-export-share-sheets"
         ? "share-sheet"
+        : caseId === "native-backup-import"
+          ? "incomplete-failure"
         : caseId === "native-runtime-responsiveness"
           ? "backup-export"
           : caseId === "human-visual-review"

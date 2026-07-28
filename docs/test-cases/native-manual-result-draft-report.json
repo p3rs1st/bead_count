@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T20:00:53.517Z",
+  "generatedAt": "2026-07-28T20:10:12.547Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "8f3527417bf5d1b1d05577cf00cb942fdd57f054dd70ca95fc77bf2a98e3ea6e"
+      "sha256": "57691aecd13791f56a288f9f228c4f40bc9980aef9c0b2dbbd166e3a22832528"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -25,7 +25,7 @@
     "native-pattern-generated-grid": 13,
     "native-pattern-downloaded-webp": 13,
     "native-excel-import": 17,
-    "native-backup-import": 19,
+    "native-backup-import": 43,
     "native-export-share-sheets": 13,
     "native-runtime-responsiveness": 22,
     "native-zoom-gesture": 11,
@@ -51,7 +51,11 @@
       "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
       "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
       "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
-      "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-failures npm run test:native-case-evidence"
+      "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+      "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+      "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+      "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+      "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence"
     ],
     "native-export-share-sheets": [
       "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",

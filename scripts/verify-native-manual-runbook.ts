@@ -36,6 +36,17 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ];
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const BACKUP_IMPORT_EVIDENCE_LABELS = [
+  "before",
+  "after",
+  "missing-image-warning",
+  "dirty-sanitized",
+  "invalid-nonzip",
+  "corrupt-manifest",
+  "missing-manifest",
+  "incompatible-version",
+  "incomplete-failure",
+] as const;
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
@@ -293,9 +304,15 @@ const requiredLiterals = [
   "Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file",
   "Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file",
+  "A `passed` `native-backup-import` result must include native media and UI hierarchy XML evidence for before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure states",
   "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens under `docs/test-cases/native-device-evidence/`, using the `native-visual-review-inventory`, `native-visual-review-pattern-detail`, and `native-visual-review-account-export` evidence groups",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
+  "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+  "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+  "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+  "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+  "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
   "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
   "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
   "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -550,6 +567,32 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
       ),
       "native-runtime-responsiveness draft evidence must include gfxinfo performance evidence",
     );
+  }
+  if (manualCase.id === "native-backup-import") {
+    for (const label of BACKUP_IMPORT_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-backup-import-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-backup-import draft evidence must include ${label} native media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-backup-import-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-backup-import draft evidence must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-backup-import draft capture commands must include ${label}`,
+      );
+    }
   }
   return {
     id: manualCase.id,

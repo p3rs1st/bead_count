@@ -33,6 +33,17 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ] as const;
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const BACKUP_IMPORT_EVIDENCE_LABELS = [
+  "before",
+  "after",
+  "missing-image-warning",
+  "dirty-sanitized",
+  "invalid-nonzip",
+  "corrupt-manifest",
+  "missing-manifest",
+  "incompatible-version",
+  "incomplete-failure",
+] as const;
 const REQUIRED_CASE_IDS = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
@@ -389,6 +400,32 @@ for (const result of draft.results) {
       );
     }
   }
+  if (result.caseId === "native-backup-import") {
+    for (const label of BACKUP_IMPORT_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-backup-import-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-backup-import draft must include ${label} media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-backup-import-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-backup-import draft must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-backup-import draft must include ${label} capture command`,
+      );
+    }
+  }
 }
 
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
@@ -492,6 +529,7 @@ const boundaryLiterals = [
   "Every non-visual-review case must also include at least one case-specific image or video evidence path, one case-specific UI hierarchy XML path with its `-ui-hierarchy-status.txt` artifact, and one case-specific notes file",
   "UI hierarchy XML evidence must have an XML declaration, a `<hierarchy>` root, at least one `<node>`, and at least one `text`, `content-desc`, or `resource-id` attribute",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact",
+  "A `passed` `native-backup-import` result must include native media and UI hierarchy XML evidence for before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure states",
   "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens",
   "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",

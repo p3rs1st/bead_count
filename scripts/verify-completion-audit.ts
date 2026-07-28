@@ -299,6 +299,17 @@ const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDev
   "human-visual-review": [/reviewer identity/i, /review date/i, /saved Web screenshots/i, /native inventory/i, /pattern detail/i, /account\/export/i, /clipping/i, /long-action state clarity/i],
 };
 const expectedVisualReviewScreenLabels = ["inventory", "pattern-detail", "account-export"] as const;
+const expectedBackupImportEvidenceLabels = [
+  "before",
+  "after",
+  "missing-image-warning",
+  "dirty-sanitized",
+  "invalid-nonzip",
+  "corrupt-manifest",
+  "missing-manifest",
+  "incompatible-version",
+  "incomplete-failure",
+] as const;
 const expectedNativeReadinessSourceSnapshotFiles = [
   "scripts/verify-native-readiness.ts",
   "package.json",
@@ -4294,6 +4305,14 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       assert(
         commands.some((command) => command.includes(`CAPTURE_LABEL=native-visual-review-${label}`)),
         `human-visual-review native manual result draft capture command must include native-visual-review-${label}`,
+      );
+    }
+  }
+  if (caseId === "native-backup-import") {
+    for (const label of expectedBackupImportEvidenceLabels) {
+      assert(
+        commands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-backup-import native manual result draft capture command must include ${label}`,
       );
     }
   }
