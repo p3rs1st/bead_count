@@ -266,6 +266,15 @@ const assertPngEvidence = (caseId: string, evidencePath: string, bytes: Buffer) 
   assert(nonDarkPixels / sampledPixels >= 0.01, `${caseId} PNG evidence is mostly blank dark: ${evidencePath}`);
 };
 
+const assertMp4Evidence = (caseId: string, evidencePath: string, bytes: Buffer) => {
+  assert(bytes.length >= MIN_BINARY_EVIDENCE_BYTES, `${caseId} MP4 evidence is too small to be substantive: ${evidencePath}`);
+  assert(bytes.length >= 12, `${caseId} MP4 evidence is too small to contain an ftyp box: ${evidencePath}`);
+  const boxSize = bytes.readUInt32BE(0);
+  assert(boxSize >= 8 && boxSize <= bytes.length, `${caseId} MP4 evidence has invalid first box size: ${evidencePath}`);
+  assert.equal(bytes.subarray(4, 8).toString("ascii"), "ftyp", `${caseId} MP4 evidence is missing ftyp signature: ${evidencePath}`);
+  assert(bytes.subarray(8, 12).toString("ascii").trim().length > 0, `${caseId} MP4 evidence is missing major brand: ${evidencePath}`);
+};
+
 const assertStructurallyValidRepoEvidence = (caseId: string, evidencePath: string) => {
   const absolutePath = path.join(process.cwd(), evidencePath);
   const linkStats = lstatSync(absolutePath);
@@ -306,6 +315,11 @@ const assertStructurallyValidRepoEvidence = (caseId: string, evidencePath: strin
     return;
   }
 
+  if (extension === ".mp4") {
+    assertMp4Evidence(caseId, evidencePath, bytes);
+    return;
+  }
+
   assert(
     bytes.length >= MIN_BINARY_EVIDENCE_BYTES,
     `${caseId} binary evidence is too small to be substantive: ${evidencePath}`,
@@ -318,6 +332,11 @@ const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => 
 
   if (extension === ".png") {
     assertPngEvidence(caseId, evidencePath, bytes);
+    return;
+  }
+
+  if (extension === ".mp4") {
+    assertMp4Evidence(caseId, evidencePath, bytes);
     return;
   }
 

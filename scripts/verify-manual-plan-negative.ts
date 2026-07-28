@@ -236,6 +236,12 @@ const makeCaseSpecificTextEvidence = (caseId: string) => {
   createdTemporaryDeviceEvidencePaths.push(textPath);
   return path.relative(process.cwd(), textPath);
 };
+const makeFakeCaseSpecificMp4Evidence = (caseId: string) => {
+  const videoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp.mp4`);
+  writeFileSync(videoPath, Buffer.concat([Buffer.from("not-an-mp4\n"), Buffer.alloc(2048, 1)]));
+  createdTemporaryDeviceEvidencePaths.push(videoPath);
+  return path.relative(process.cwd(), videoPath);
+};
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
@@ -575,6 +581,29 @@ const negativeCases: NegativeCase[] = [
             ...cleanPassedEvidence,
             makeCaseNotesEvidence(result.caseId),
             makeCaseSpecificTextEvidence(result.caseId),
+          ];
+        }
+      }
+    },
+  },
+  {
+    id: "passed-fake-mp4-evidence",
+    expectedError: /MP4 evidence has invalid first box size|MP4 evidence is missing ftyp signature/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        if (result.caseId === "human-visual-review") {
+          result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+        } else {
+          ensureTemporaryBaseDeviceEvidence();
+          result.evidence = [
+            ...BASE_DEVICE_EVIDENCE,
+            ...cleanPassedEvidence,
+            makeCaseNotesEvidence(result.caseId),
+            makeFakeCaseSpecificMp4Evidence(result.caseId),
           ];
         }
       }

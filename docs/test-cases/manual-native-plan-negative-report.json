@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T01:04:36.543Z",
+  "generatedAt": "2026-07-28T01:08:16.275Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "8d23cdf4ddd63ba6a9c93d501ffdef4a0a888503ea5b19d77765a3484d16dc42"
+      "sha256": "81fef0daf7b667e6731635b503c112d05543a9b7e10eaedbcce022caf7baa6bd"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "7bc238c3e18d1bd003cdee120a3c507aef2d66807514de66530743b88eb2d779"
+      "sha256": "373b37509bfdcb56e486241546f44e188f75d52e47e83fd47c98130eac52f047"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 29,
+  "caseCount": 30,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:694:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:713:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -536,6 +536,28 @@
       ],
       "stderrTail": [
         "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-fake-mp4-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "MP4 evidence has invalid first box size|MP4 evidence is missing ftyp signature",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",

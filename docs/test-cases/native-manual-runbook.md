@@ -132,7 +132,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - `.json` evidence must be parseable JSON.
 - `.txt`, `.md`, `.csv`, `.log`, `.xml`, `.ts`, and `.tsx` evidence must contain nonblank text.
 - Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning.
-- `.mp4` and other binary evidence must be at least 1024 bytes.
+- `.mp4` evidence must be at least 1024 bytes and start with an MP4 `ftyp` box. Other binary evidence must be at least 1024 bytes.
 - Every `passed` result must list base device evidence with an online adb device, populated device properties, and the current native screen capture. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file under `docs/test-cases/native-device-evidence/`.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one native screen image or video under `docs/test-cases/native-device-evidence/`.
 - For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details. Record the literal outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.

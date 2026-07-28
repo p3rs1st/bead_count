@@ -248,6 +248,7 @@ const requiredLiterals = [
   "parseable JSON",
   "nonblank text",
   "at least 1024 bytes",
+  "start with an MP4 `ftyp` box",
   "For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details",
   "grid-color-count",
   "F2=40",
