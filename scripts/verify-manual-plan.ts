@@ -362,6 +362,9 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     `${result.caseId} passed evidence must include case-specific notes under native-device-evidence`,
   );
   assertPassedBaseDeviceEvidence(result.caseId);
+  for (const evidencePath of BASE_DEVICE_EVIDENCE) {
+    assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
+  }
   if (result.caseId === "human-visual-review") {
     assert(
       result.evidence.includes("docs/test-cases/visual-review-report.json") &&
@@ -380,9 +383,6 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     return;
   }
 
-  for (const evidencePath of BASE_DEVICE_EVIDENCE) {
-    assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
-  }
   assert(
     result.evidence.some(
       (evidencePath) =>

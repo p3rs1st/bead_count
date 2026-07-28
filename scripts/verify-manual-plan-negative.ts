@@ -489,6 +489,22 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-human-review-missing-current-screen",
+    expectedError: /human-visual-review passed evidence must include docs\/test-cases\/native-device-evidence\/current-screen\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "human-visual-review");
+      assert(target, "human-visual-review result must exist");
+      target.evidence = target.evidence.filter((evidencePath) => evidencePath !== BASE_DEVICE_EVIDENCE[2]);
+    },
+  },
+  {
     id: "passed-base-device-props-too-thin",
     expectedError: /passed base device evidence must include manufacturer, model, OS, SDK, and ABI/,
     mutate: (results) => {
@@ -546,6 +562,7 @@ const negativeCases: NegativeCase[] = [
         result.observations = "Passed with real-device evidence.";
         if (result.caseId === "human-visual-review") {
           result.evidence = [
+            ...BASE_DEVICE_EVIDENCE,
             ...cleanPassedEvidence,
             "docs/test-cases/visual-review-report.json",
             "docs/test-cases/web-visual-review-report.json",

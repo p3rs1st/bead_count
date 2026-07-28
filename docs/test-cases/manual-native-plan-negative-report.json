@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T00:46:52.510Z",
+  "generatedAt": "2026-07-28T00:52:11.196Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "1143813bfb9994b41642e9d9ea861276c843f299f1296124bb7f42dd49e06fcd"
+      "sha256": "ee042fbf40d0ecf6629da6cb575a317ece7c76af6776450985ca569d5fa0e404"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "61ab5e1c456c3bd8aa2a8e2340af83dd1c7d5d48e5bf779babfd0dd6d75909da"
+      "sha256": "8a9adf670a97d2536bf2ad5a93ac9f62ba79f0543758226f5422f382face0d9e"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 27,
+  "caseCount": 28,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -426,6 +426,28 @@
       ],
       "stderrTail": [
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-human-review-missing-current-screen",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "human-visual-review passed evidence must include docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
