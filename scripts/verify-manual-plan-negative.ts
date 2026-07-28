@@ -174,8 +174,9 @@ const makeCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseI
   return path.relative(process.cwd(), notesPath);
 };
 const makeCaseSpecificImageEvidence = (caseId: string) => {
-  const imagePath = path.join(TEMP_DIR, `${caseId}-detail.png`);
+  const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-detail.png`);
   writeSubstantivePng(imagePath);
+  createdTemporaryDeviceEvidencePaths.push(imagePath);
   return path.relative(process.cwd(), imagePath);
 };
 const makeNativeDeviceImageEvidence = (caseId: string) => {
@@ -383,7 +384,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-only-notes-case-specific-evidence",
-    expectedError: /passed evidence must include non-notes case-specific native evidence paths/,
+    expectedError: /passed evidence must include non-notes case-specific native device evidence paths/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
