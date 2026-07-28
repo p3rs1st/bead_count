@@ -449,6 +449,22 @@ export default function App() {
       ? '未找到该色号'
       : '请选择或输入 MARD/COCO 色号';
   const queryResultCount = queryColor ? String(queryInventoryItem?.count ?? 0) : '-';
+  const singlePreview = useMemo(() => {
+    const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
+    if (!delta || !String(singleDelta).trim()) {
+      return null;
+    }
+    const current = activeData.inventory.find((item) =>
+      normalizeMardCode(item.mard) === normalizeMardCode(delta.mard) ||
+      normalizeCocoCode(item.coco) === normalizeCocoCode(delta.coco),
+    )?.count ?? 0;
+    return {
+      code: displayCode(delta.mard, delta.coco),
+      current,
+      next: Math.max(0, current + delta.delta),
+      delta: delta.delta,
+    };
+  }, [activeData.inventory, singleMard, singleCoco, singleDelta]);
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
   const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
@@ -1196,6 +1212,14 @@ export default function App() {
                 <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>应用</Text>
               </Pressable>
             </View>
+            {singlePreview ? (
+              <View style={styles.batchPreviewCard} accessibilityLabel="单色预览">
+                <Text style={styles.batchPreviewLabel}>单色预览</Text>
+                <Text style={styles.batchPreviewText}>
+                  {singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.delta >= 0 ? '+' : ''}{singlePreview.delta} · 应用后 {singlePreview.next}
+                </Text>
+              </View>
+            ) : null}
 
             <Text style={styles.sectionTitle}>查询颜色数量</Text>
             <View style={[styles.row, styles.comboRow]}>

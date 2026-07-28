@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T05:41:04.693Z",
+  "generatedAt": "2026-07-28T05:45:07.246Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "56387348cfaa714d84da58207ae883cb527093bd4a254feef69f6e3e9a5cd11e"
+      "sha256": "b994d5b41c42954a80bb33b5905905749a65cdfab46e4f7151aa4f0d017af8a6"
     },
     {
       "file": "App.tsx",
-      "sha256": "2c9a5ca34d41bb7414352050213f74f47ce5ba0cd68b08f89407433938cca93c"
+      "sha256": "31e4deda73ad9f0996eefd1943eaac8fb4a919ce5f874e083d6e253f718c7320"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e432185ccb843ff2b12b53eb9442abe8ec63fc35037dd9041cd0126c02e5bfb5"
+      "sha256": "75c98199cccad3166d139b8f9989efdf4472cf07a377c3bf34ab785b8e01979d"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29409,
+      "bytes": 29895,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 32264,
+      "bytes": 31892,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 18705,
+      "bytes": 18290,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 78624,
+      "bytes": 77684,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 463270,
+      "bytes": 470280,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 19,
+      "checkedCount": 20,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 19,
+      "checkedCount": 20,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -776,6 +776,7 @@
         ],
         "checkedItems": [
           "inventory summary and swatches",
+          "single inventory preview shows current and next count",
           "batch preview summarizes valid rows before applying",
           "batch inventory supports per-row quantities",
           "low stock warning highlights colors at or below threshold",

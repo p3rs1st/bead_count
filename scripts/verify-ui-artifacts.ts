@@ -71,6 +71,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "direct-actions-report": [
     "single inventory add through UI",
+    "single inventory preview shows current and next count",
     "visible completion notice after inventory edit",
     "COCO-only single inventory add through UI",
     "negative inventory edit clamps through UI",
@@ -512,6 +513,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "inventory summary and swatches",
+      "single inventory preview shows current and next count",
       "batch preview summarizes valid rows before applying",
       "batch inventory supports per-row quantities",
       "low stock warning highlights colors at or below threshold",

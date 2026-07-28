@@ -623,6 +623,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.getByPlaceholder("mard").first().fill("F2");
   await page.getByPlaceholder("数量，负数为删").fill("25");
+  await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 · 应用后 25");
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存已更新");
@@ -636,6 +637,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.getByPlaceholder("coco").first().fill("F08");
   await page.getByPlaceholder("数量，负数为删").fill("-50");
+  await expect(page.getByLabel("单色预览")).toContainText("M B2 / C F08 · 当前 5 · 变化 -50 · 应用后 0");
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("F08");
@@ -740,6 +742,7 @@ test("single and batch inventory edits plus account creation work from UI contro
       project: testInfo.project.name,
       checked: [
         "single inventory add through UI",
+        "single inventory preview shows current and next count",
         "visible completion notice after inventory edit",
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
