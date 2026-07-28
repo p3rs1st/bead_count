@@ -137,7 +137,7 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
 };
 
 const buildEvidence = (manualCase: ManualCase) =>
-  unique([...(manualCase.id === "human-visual-review" ? [] : baseDeviceEvidence), ...suggestedEvidenceByCase[manualCase.id]]);
+  unique([...baseDeviceEvidence, ...suggestedEvidenceByCase[manualCase.id]]);
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);

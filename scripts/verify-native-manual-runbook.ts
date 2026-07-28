@@ -350,6 +350,7 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     assert(note.length > 20, `${manualCase.id} required outcome note is too thin`);
   }
   const baseEvidencePresent = BASE_DEVICE_EVIDENCE.every((evidencePath) => result.evidence.includes(evidencePath));
+  assert(baseEvidencePresent, `${manualCase.id} draft evidence must include base adb/device/current-screen evidence`);
   if (manualCase.id === "human-visual-review") {
     assert(
       result.evidence.includes("docs/test-cases/visual-review-report.json") &&
@@ -365,7 +366,6 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
       "human visual review draft evidence must include native screen image or video evidence",
     );
   } else {
-    assert(baseEvidencePresent, `${manualCase.id} draft evidence must include base adb/device/current-screen evidence`);
     assert(
       result.evidence.some((evidencePath) => evidencePath.includes(manualCase.id)),
       `${manualCase.id} draft evidence must include a case-specific path`,

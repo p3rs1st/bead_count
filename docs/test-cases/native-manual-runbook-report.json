@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T00:51:59.133Z",
+  "generatedAt": "2026-07-28T00:54:22.149Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "549ae78f73d62600c2801b77c33e4f3bfe52f5ab44be7f26a4808317411d7ac5"
+      "sha256": "d33b6d71d3ac019312f22b709eb4c7db897a9744acc0b89e615545f1bc2e8236"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "80e3f5734df91b8b0b23f13cab46fadf091364acde69de98b70976d1253e24b5"
+      "sha256": "d6b91fb68e1bb9cf432bba79ab4c18ba92cb63518a9a9fb9600ef91eec840465"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "35c333946f7bd15e1f4373e6f49d1a0cd31ca1a03cf55b25d1a8abeb8cb6983b"
+      "sha256": "493ad4342e3f753fea3274ac0bad2562e413b7f629cea0a85740ba9843cc3403"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "838463d6dd421716f17f783ae9427e6a3eb24e32d7b98873b455c3b3b33959da"
+      "sha256": "d6b22ecb3939ec670121a92201bbb660395bc0b27d2d09d0a27cef10e09fd333"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "b2e62ae2c74df2a157b7f1a77911c2f356c18a321f19f0f405eee48fbbfef80c"
+      "sha256": "a5e7f5342f22b9c5b027d6c7078eee2a9d4ab407f4dd6309cdd4707b1de46f0c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "e5d9ea80c54979bba503d6e6e1323dc2150971962d5b5514e87dda76c5040394"
+      "sha256": "bc6378892b78977fffe857f47aa455d20b0e1bfaecb3191ed1105c220cb13ff1"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "bf97a06f952436b97e96159f801f16580c999f8a13ccd0905dbb5b4f23763e5b"
+      "sha256": "d5b56a3ca94ad630aeaa9b1dc586ac77790709279237abfa0966d52d887d46ba"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "19be9ea9e1ed67d745a72955e590d3d82ce98d4a445fd19f1788138ecaa3289e"
+      "sha256": "fe0cc2be9ce9069c655abbd3e0a3281f88cc20b1c453e7b6ca86ed1248fed0ea"
     }
   ],
   "passed": true,
@@ -195,7 +195,7 @@
       "native-export-share-sheets": 6,
       "native-runtime-responsiveness": 6,
       "native-zoom-gesture": 5,
-      "human-visual-review": 4
+      "human-visual-review": 7
     },
     "requiredOutcomeNotes": {
       "native-pattern-generated-grid": [
@@ -277,8 +277,8 @@
       },
       {
         "id": "human-visual-review",
-        "evidenceCount": 4,
-        "baseEvidencePresent": false,
+        "evidenceCount": 7,
+        "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 1
       }
     ]

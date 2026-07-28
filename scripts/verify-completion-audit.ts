@@ -2784,8 +2784,8 @@ assert.equal(
 );
 for (const draftCase of nativeManualRunbookReport.draft.evidenceCoverage) {
   assert(draftCase.evidenceCount >= 4, `${draftCase.id} draft evidence must include enough suggested entries`);
+  assert.equal(draftCase.baseEvidencePresent, true, `${draftCase.id} draft evidence must include base device evidence`);
   if (draftCase.id !== "human-visual-review") {
-    assert.equal(draftCase.baseEvidencePresent, true, `${draftCase.id} draft evidence must include base device evidence`);
     assert(
       draftCase.caseSpecificEvidenceCount >= 1,
       `${draftCase.id} draft evidence must include case-specific evidence paths`,
