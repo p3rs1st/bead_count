@@ -160,6 +160,7 @@ const expectedInteractionFeedbackSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
   "App.tsx",
   "src/lib/files.ts",
+  "src/lib/storage.ts",
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedDesignSystemSourceSnapshotFiles = [
@@ -630,6 +631,7 @@ const expectedPersistenceReportEvidence = [
     reports: ["desktop-persistence-report.json", "mobile-persistence-report.json"],
     checkedItems: [
       "startup storage load failure recovers to editable default account",
+      "corrupt saved state recovers to editable default account with a visible notice",
       "inventory edit persists after page reload",
       "created account remains active after page reload",
       "imported pattern remains available after page reload",

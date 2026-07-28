@@ -524,7 +524,11 @@ export default function App() {
   };
 
   useEffect(() => {
-    loadState().then(setState).catch((error) => {
+    loadState({
+      onRecover: (error) => {
+        notify('加载失败', error instanceof Error ? error.message : String(error), 'error');
+      },
+    }).then(setState).catch((error) => {
       const fallbackState = createInitialState();
       setState(fallbackState);
       void saveState(fallbackState).catch(() => undefined);

@@ -16,7 +16,7 @@ type FeedbackContract = {
   id: string;
   requirement: string;
   sourceChecks: Array<{
-    file: "App.tsx" | "src/lib/files.ts" | "tests/web-ui.spec.ts";
+    file: "App.tsx" | "src/lib/files.ts" | "src/lib/storage.ts" | "tests/web-ui.spec.ts";
     snippet: string;
   }>;
   reportEvidence: ReportEvidence[];
@@ -30,6 +30,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-interaction-feedback.ts",
   "App.tsx",
   "src/lib/files.ts",
+  "src/lib/storage.ts",
   "tests/web-ui.spec.ts",
 ] as const;
 
@@ -44,10 +45,12 @@ const buildSourceSnapshots = () =>
 
 const appSource = readText("App.tsx");
 const fileToolsSource = readText("src/lib/files.ts");
+const storageSource = readText("src/lib/storage.ts");
 const webTestSource = readText("tests/web-ui.spec.ts");
 const sourceByFile = {
   "App.tsx": appSource,
   "src/lib/files.ts": fileToolsSource,
+  "src/lib/storage.ts": storageSource,
   "tests/web-ui.spec.ts": webTestSource,
 };
 
@@ -57,20 +60,27 @@ const readSavedUiReport = (reportFile: string) =>
 const contracts: FeedbackContract[] = [
   {
     id: "startup-load-failure-feedback",
-    requirement: "Startup storage load failure shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
+    requirement: "Startup storage load failure or corrupt saved state shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
     sourceChecks: [
-      { file: "App.tsx", snippet: "import { createAccount, createEntityId, createInitialState, emptyAccountData, loadState, saveState }" },
+      { file: "src/lib/storage.ts", snippet: "type LoadStateOptions = {\n  onRecover?: (error: unknown) => void;\n};" },
+      { file: "src/lib/storage.ts", snippet: "options.onRecover?.(error);" },
+      { file: "App.tsx", snippet: "loadState({\n      onRecover: (error) => {" },
       { file: "App.tsx", snippet: "const fallbackState = createInitialState();" },
       { file: "App.tsx", snippet: "setState(fallbackState);" },
       { file: "App.tsx", snippet: "void saveState(fallbackState).catch(() => undefined);" },
       { file: "App.tsx", snippet: "notify('加载失败', error instanceof Error ? error.message : String(error), 'error');" },
       { file: "tests/web-ui.spec.ts", snippet: "failNextStateLoadOnStartup(page, \"模拟启动读取失败\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "seedCorruptStateOnStartup(corruptPage, \"{坏掉的库存状态\");" },
       { file: "tests/web-ui.spec.ts", snippet: "startup storage load failure recovers to editable default account" },
+      { file: "tests/web-ui.spec.ts", snippet: "corrupt saved state recovers to editable default account with a visible notice" },
     ],
     reportEvidence: [
       {
         reports: ["desktop-persistence-report.json", "mobile-persistence-report.json"],
-        checkedItems: ["startup storage load failure recovers to editable default account"],
+        checkedItems: [
+          "startup storage load failure recovers to editable default account",
+          "corrupt saved state recovers to editable default account with a visible notice",
+        ],
       },
     ],
   },

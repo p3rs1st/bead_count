@@ -1,29 +1,33 @@
 {
-  "generatedAt": "2026-07-28T17:48:17.318Z",
+  "generatedAt": "2026-07-28T17:55:11.952Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "e50611e51bb87dc9ff05e5ee10d296c86285a3b07a824af2ae74d166856bfc6c"
+      "sha256": "778b25876f5336e779a90ffae22835c1c84fadd95a78efc1c4b55adeb1215e3e"
     },
     {
       "file": "App.tsx",
-      "sha256": "f94b004347fb1bd2e9140958668478ef5101f66f3268ab653554aa69a3dda306"
+      "sha256": "4150f1012dcde10201697dbccab47fab25c94a38162e448f26a0c92874aef5b7"
     },
     {
       "file": "src/lib/files.ts",
       "sha256": "0a56cbb5894e379683de3444d3b1397bc8fe50c8bf18f93d9763293206f2a9fe"
     },
     {
+      "file": "src/lib/storage.ts",
+      "sha256": "49465987ca1def495f50bc8ee3f8f07161d7135ffa46c459c8354f08cbbf5361"
+    },
+    {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "42294710835d0562af912a9c2183bac78529a5c94f84feabef597dd8594aec1c"
+      "sha256": "ccce63e3d8bc89939c89155ba5d2a34f14f785ff2a41419505cc2239d25bbabd"
     }
   ],
   "contracts": [
     {
       "id": "startup-load-failure-feedback",
-      "requirement": "Startup storage load failure shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
-      "sourceCheckCount": 7,
+      "requirement": "Startup storage load failure or corrupt saved state shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -31,7 +35,8 @@
             "mobile-persistence-report.json"
           ],
           "checkedItems": [
-            "startup storage load failure recovers to editable default account"
+            "startup storage load failure recovers to editable default account",
+            "corrupt saved state recovers to editable default account with a visible notice"
           ],
           "reportCount": 2
         }

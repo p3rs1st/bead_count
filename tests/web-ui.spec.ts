@@ -238,6 +238,11 @@ const failNextStateLoadOnStartup = async (page: Page, errorMessage: string) => {
     };
   }, { storageKey: STORAGE_KEY, message: errorMessage });
 };
+const seedCorruptStateOnStartup = async (page: Page, rawState: string) => {
+  await page.addInitScript(({ key, value }) => {
+    window.localStorage.setItem(key, value);
+  }, { key: STORAGE_KEY, value: rawState });
+};
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
 const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5");
@@ -2055,6 +2060,20 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await expect(operationNotice(page)).toContainText("加载失败");
   await expect(operationNotice(page)).toContainText("模拟启动读取失败");
   await expect(page.getByText("默认账号 · 0 色 · 0 个")).toBeVisible();
+
+  const corruptPage = await page.context().newPage();
+  await seedCorruptStateOnStartup(corruptPage, "{坏掉的库存状态");
+  await corruptPage.goto("/");
+  await expect(corruptPage.getByText("正在加载本地库存")).toHaveCount(0);
+  await expect(operationNotice(corruptPage)).toContainText("加载失败");
+  await expect(operationNotice(corruptPage)).toContainText("Expected property name or '}'");
+  await expect(corruptPage.getByText("默认账号 · 0 色 · 0 个")).toBeVisible();
+  await replaceInputValue(corruptPage.getByPlaceholder("mard").first(), "C5");
+  await replaceInputValue(corruptPage.getByPlaceholder("数量，负数为删"), "3");
+  await corruptPage.getByText("应用", { exact: true }).click();
+  await expect(corruptPage.getByText("默认账号 · 1 色 · 3 个")).toBeVisible();
+  await corruptPage.close();
+
   await replaceInputValue(page.getByPlaceholder("mard").first(), "F2");
   await replaceInputValue(page.getByPlaceholder("数量，负数为删"), "22");
   await page.getByText("应用", { exact: true }).click();
@@ -2104,6 +2123,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
       project: testInfo.project.name,
       checked: [
         "startup storage load failure recovers to editable default account",
+        "corrupt saved state recovers to editable default account with a visible notice",
         "inventory edit persists after page reload",
         "created account remains active after page reload",
         "imported pattern remains available after page reload",

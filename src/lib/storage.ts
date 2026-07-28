@@ -5,6 +5,9 @@ import type { Account, AccountData, AppState } from "./types";
 const STORAGE_KEY = "bead-count/state/v1";
 
 const loadFileSystem = () => import("expo-file-system/legacy");
+type LoadStateOptions = {
+  onRecover?: (error: unknown) => void;
+};
 
 const createId = (prefix: string) =>
   `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
@@ -56,7 +59,7 @@ export const normalizeAppState = (state: AppState): AppState => {
   };
 };
 
-export const loadState = async (): Promise<AppState> => {
+export const loadState = async (options: LoadStateOptions = {}): Promise<AppState> => {
   const raw = await AsyncStorage.getItem(STORAGE_KEY);
   if (!raw) {
     const initial = createInitialState();
@@ -68,7 +71,8 @@ export const loadState = async (): Promise<AppState> => {
     const normalized = normalizeAppState(parsed);
     await saveState(normalized);
     return normalized;
-  } catch {
+  } catch (error) {
+    options.onRecover?.(error);
     const initial = createInitialState();
     await saveState(initial);
     return initial;

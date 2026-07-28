@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T17:48:15.730Z",
+  "generatedAt": "2026-07-28T17:55:10.382Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "bc41ab4032d8965ea4ad24347ee04743d05631af37cc99f6392b2698ac74e0f3"
+      "sha256": "2af95fd4bf61d14c51363acfc08dc806f93fbf6ea9905e00eb7f73f2a6371860"
     },
     {
       "file": "App.tsx",
-      "sha256": "f94b004347fb1bd2e9140958668478ef5101f66f3268ab653554aa69a3dda306"
+      "sha256": "4150f1012dcde10201697dbccab47fab25c94a38162e448f26a0c92874aef5b7"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "42294710835d0562af912a9c2183bac78529a5c94f84feabef597dd8594aec1c"
+      "sha256": "ccce63e3d8bc89939c89155ba5d2a34f14f785ff2a41419505cc2239d25bbabd"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 30916,
+      "bytes": 31163,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30719,
+      "bytes": 39440,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92617,
+      "bytes": 92553,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 71481,
+      "bytes": 71926,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100374,
+      "bytes": 100984,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -254,7 +254,7 @@
       "file": "docs/test-cases/ui/desktop-persistence-report.json",
       "project": "desktop",
       "kind": "persistence-report",
-      "checkedCount": 6,
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -353,7 +353,7 @@
       "file": "docs/test-cases/ui/mobile-persistence-report.json",
       "project": "mobile",
       "kind": "persistence-report",
-      "checkedCount": 6,
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -935,6 +935,7 @@
         ],
         "checkedItems": [
           "startup storage load failure recovers to editable default account",
+          "corrupt saved state recovers to editable default account with a visible notice",
           "inventory edit persists after page reload",
           "created account remains active after page reload",
           "imported pattern remains available after page reload",

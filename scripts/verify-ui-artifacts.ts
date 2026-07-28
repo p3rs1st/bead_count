@@ -264,6 +264,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "persistence-report": [
     "startup storage load failure recovers to editable default account",
+    "corrupt saved state recovers to editable default account with a visible notice",
     "inventory edit persists after page reload",
     "created account remains active after page reload",
     "imported pattern remains available after page reload",
