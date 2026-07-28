@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T22:13:29.592Z",
+  "generatedAt": "2026-07-28T22:19:09.861Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "efece03c7be2be9951cc241c54fee5d12c6bd5e0c95649eac97f1c008d93e9ee"
+      "sha256": "0387fc5241685dc96eaa671a7a748a9d7a3386e917821ae8fd2d020e9cfe3f62"
     },
     {
       "file": "App.tsx",
-      "sha256": "fcc9bb4df3f18d3c014a93fe63cdb07c81c8f9be2783831c7da5aef6d5e31b59"
+      "sha256": "dc708078e462f3c9bd44f1ac359c0dc77b2c27648c9eb54516f5bbb2d0b73c87"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2d38829960afc2d5c119523755c0e0e426d82967e2b0df56ecac41527a596833"
+      "sha256": "3f9efc27a442dfdf9d11598096b7296a8b05e2d3abe54d0abb868544e47cf918"
     },
     {
       "file": "src/lib/files.ts",
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125425,
+      "bytes": 129954,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100948,
+      "bytes": 100380,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 457841,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 39,
+      "checkedCount": 40,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 39,
+      "checkedCount": 40,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -887,7 +887,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 23
+        "sourceCheckCount": 25
       },
       {
         "id": "account-mutating-actions",
@@ -1161,6 +1161,7 @@
           "pattern detail rows show current stock and shortage",
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail inventory edit also updates the query result",
+          "pattern deduct action is labelled as deduct instead of select",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",

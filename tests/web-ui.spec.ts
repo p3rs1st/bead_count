@@ -2291,7 +2291,7 @@ test("key screens pass automated layout quality checks", async ({ page }, testIn
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   issues.push(...await runLayoutAudit(page, "patterns"));
 
-  await page.getByLabel("库存不足图纸 选择").click();
+  await page.getByLabel("库存不足图纸 扣减").click();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
   issues.push(...await runLayoutAudit(page, "pattern-action-dialog"));
   await page.getByText("取消", { exact: true }).click();
@@ -2354,7 +2354,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("总用量 10 个", { exact: true })).toBeVisible();
   await expect(page.getByText("库存充足", { exact: true })).toBeVisible();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个 · M C5 / C H07 缺 4", { exact: true })).toBeVisible();
-  await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "筛选全部图纸" })).toContainText("全部 2");
   await expect(page.getByRole("button", { name: "筛选可开工图纸" })).toContainText("可开工 1");
@@ -2391,7 +2391,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await page.getByText("图纸", { exact: true }).click();
 
-  await page.getByLabel("库存充足图纸 选择").click();
+  await page.getByLabel("库存充足图纸 扣减").click();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
   const naturalPreviewOrder = (await page.getByLabel("图纸扣减预览").textContent()) ?? "";
   const previewB2Index = naturalPreviewOrder.indexOf("M B2 / C F08");
@@ -2410,7 +2410,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
-  await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
       activeAccountId?: string;
@@ -2431,7 +2431,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 放大")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
-  await expect(page.getByLabel("库存充足图纸 选择")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 扣减")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "筛选已扣减图纸" })).toContainText("已扣减 1");
   await page.getByRole("button", { name: "筛选已扣减图纸" }).click();
@@ -2471,14 +2471,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
-  await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();
-  await page.getByLabel("库存不足图纸 选择").click();
+  await page.getByLabel("库存不足图纸 扣减").click();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 10 个 · 实扣 6 个 · 扣后库存 70 个");
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M C5 / C H07 当前 6 · 需 10 · 扣后 0");
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
@@ -2489,7 +2489,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(batchDeltaInput(page)).toHaveValue("");
 
   await page.getByText("图纸", { exact: true }).click();
-  await page.getByLabel("库存不足图纸 选择").click();
+  await page.getByLabel("库存不足图纸 扣减").click();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
   await page.getByText("数量强制扣减", { exact: true }).click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
@@ -2589,6 +2589,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit also updates the query result",
+        "pattern deduct action is labelled as deduct instead of select",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "pattern deduct save failure keeps action dialog and restores inventory",

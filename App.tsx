@@ -2258,10 +2258,10 @@ export default function App() {
                         disabled={!canDeduct || isBusy}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !canDeduct || isBusy, busy: isBusy }}
-                        accessibilityLabel={`${pattern.name} 选择`}
+                        accessibilityLabel={`${pattern.name} 扣减`}
                         onPress={() => onPatternUsePress(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, (!canDeduct || isBusy) && styles.disabledButtonText]}>选择</Text>
+                        <Text style={[styles.smallButtonText, (!canDeduct || isBusy) && styles.disabledButtonText]}>扣减</Text>
                       </Pressable>
                       <Pressable
                         style={[styles.smallButton, (!canRollback || isBusy) && styles.disabledButton]}
