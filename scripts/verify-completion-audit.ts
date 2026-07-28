@@ -619,6 +619,7 @@ const expectedFeatureEntryEvidence = [
       "fractional and zero batch row amounts are ignored without changing inventory",
       "batch preview rejects rows without shared or row quantities",
       "invalid shared batch quantity shows a specific preview and notice",
+      "fractional and zero shared batch quantities preserve inventory",
       "low stock warning highlights colors at or below threshold",
       "low stock warning shows total replenishment amount",
       "low stock warning shows per-color replenishment amount",

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-28T14:59:56.534Z",
+  "generatedAt": "2026-07-28T15:05:09.340Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "c7ebf4b9feeb6299f2ecdf9d17992fc160ae4fad9f17091bfe0c01a0a04da346"
+      "sha256": "5f37a7fe5c573a88c9ee14b0ef17507e9fa55e03db5cc967f38201bf1f7fe708"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d187b94a9071d78fccbc47673ad04a2f1652d4004fe9a42549a878c5db1480ba"
+      "sha256": "83ece745111b6b4b9b9e1a680118f20d63c6ab6814bf08509dc90a9734389079"
     }
   ],
   "contracts": [
@@ -73,6 +73,7 @@
             "fractional single inventory amount is rejected without changing inventory",
             "fractional and zero batch row amounts are ignored without changing inventory",
             "invalid shared batch quantity shows a specific preview and notice",
+            "fractional and zero shared batch quantities preserve inventory",
             "invalid batch inventory edit shows actionable failure notice and preserves inventory"
           ],
           "reportCount": 2

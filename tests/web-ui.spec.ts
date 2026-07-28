@@ -918,6 +918,20 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("abc");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
 
+  await batchCodesInput(page).fill("F2\nC02");
+  await batchDeltaInput(page).fill("0.5");
+  await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
+  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await batchDeltaInput(page).fill("0");
+  await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
+  await expect(batchCodesInput(page)).toHaveValue("F2\nC02");
+  await expect(batchDeltaInput(page)).toHaveValue("0");
+  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+
   await batchCodesInput(page).fill("F2 C02 0.5\nB2 F08 0");
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
@@ -1018,6 +1032,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "fractional and zero batch row amounts are ignored without changing inventory",
         "batch preview rejects rows without shared or row quantities",
         "invalid shared batch quantity shows a specific preview and notice",
+        "fractional and zero shared batch quantities preserve inventory",
         "low stock warning highlights colors at or below threshold",
         "low stock warning shows total replenishment amount",
         "low stock warning shows per-color replenishment amount",

@@ -133,6 +133,7 @@ const contracts: FeedbackContract[] = [
           "fractional single inventory amount is rejected without changing inventory",
           "fractional and zero batch row amounts are ignored without changing inventory",
           "invalid shared batch quantity shows a specific preview and notice",
+          "fractional and zero shared batch quantities preserve inventory",
           "invalid batch inventory edit shows actionable failure notice and preserves inventory",
         ],
       },
