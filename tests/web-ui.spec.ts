@@ -648,7 +648,23 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
 
+  await page.getByPlaceholder("mard").first().fill("");
+  await page.getByPlaceholder("coco").first().fill("");
+  await page.getByPlaceholder("数量，负数为删").fill("abc");
+  await page.getByText("应用", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("无法操作");
+  await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写有效数量。");
+  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+
+  await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("bad line");
+  await page.getByPlaceholder("每种同增删数量").fill("abc");
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("没有可导入的记录");
+  await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
+  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+
   await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("Z999");
   await expect(page.getByText("未找到该色号")).toBeVisible();
   await expect(page.getByText("-", { exact: true }).first()).toBeVisible();
@@ -682,6 +698,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
+        "invalid single inventory edit shows failure notice and preserves inventory",
+        "invalid batch inventory edit shows failure notice and preserves inventory",
         "COCO query through UI",
         "unknown color query shows an explicit empty state",
         "account creation and switch through UI",

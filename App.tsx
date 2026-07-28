@@ -392,9 +392,7 @@ export default function App() {
     }
     const matchedColor = findPaletteColorByMard(value);
     setQueryMard(matchedColor?.mard ?? value);
-    if (matchedColor) {
-      setQueryCoco(matchedColor.coco);
-    }
+    setQueryCoco(matchedColor?.coco ?? '');
   };
 
   const onQueryCocoChange = (value: string) => {
@@ -405,9 +403,7 @@ export default function App() {
     }
     const matchedColor = findPaletteColorByCoco(value);
     setQueryCoco(matchedColor?.coco ?? value);
-    if (matchedColor) {
-      setQueryMard(matchedColor.mard);
-    }
+    setQueryMard(matchedColor?.mard ?? '');
   };
 
   const queryColor = findPaletteColorByMard(queryMard) ?? findPaletteColorByCoco(queryCoco);

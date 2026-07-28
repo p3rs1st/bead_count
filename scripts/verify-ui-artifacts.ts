@@ -69,6 +69,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "COCO-only single inventory add through UI",
     "negative inventory edit clamps through UI",
     "batch inventory add through UI",
+    "invalid single inventory edit shows failure notice and preserves inventory",
+    "invalid batch inventory edit shows failure notice and preserves inventory",
     "COCO query through UI",
     "unknown color query shows an explicit empty state",
     "account creation and switch through UI",
@@ -173,6 +175,18 @@ const completionNoticeCoverage = [
     action: "single, COCO-only, negative, and batch inventory edits",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "visible completion notice after inventory edit",
+  },
+  {
+    id: "invalid-single-inventory-edit",
+    action: "invalid single inventory edit",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "invalid single inventory edit shows failure notice and preserves inventory",
+  },
+  {
+    id: "invalid-batch-inventory-edit",
+    action: "invalid batch inventory edit",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "invalid batch inventory edit shows failure notice and preserves inventory",
   },
   {
     id: "account-management",

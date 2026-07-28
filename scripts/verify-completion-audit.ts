@@ -245,6 +245,20 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "invalid-single-inventory-edit",
+    action: "invalid single inventory edit",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "invalid single inventory edit shows failure notice and preserves inventory",
+    reportCount: 2,
+  },
+  {
+    id: "invalid-batch-inventory-edit",
+    action: "invalid batch inventory edit",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "invalid batch inventory edit shows failure notice and preserves inventory",
+    reportCount: 2,
+  },
+  {
     id: "account-management",
     action: "account rename and delete",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
