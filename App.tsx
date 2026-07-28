@@ -590,6 +590,15 @@ export default function App() {
     setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\n'));
   };
 
+  const selectInventoryItemForEdit = (mard: string, coco: string) => {
+    if (isActionBusy()) {
+      return;
+    }
+    setSingleMard(normalizeMardCode(mard));
+    setSingleCoco(normalizeCocoCode(coco));
+    notify('已选择颜色', displayCode(mard, coco), 'info');
+  };
+
   const onImportExcel = async () => {
     if (isActionBusy()) {
       return;
@@ -1280,7 +1289,15 @@ export default function App() {
                   const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
                   const textColor = readableTextColor(backgroundColor);
                   return (
-                    <View key={item.id} style={[styles.inventoryCell, { backgroundColor }]}>
+                    <Pressable
+                      key={item.id}
+                      style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
+                      disabled={isBusy}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${displayCode(item.mard, item.coco)} 选择编辑`}
+                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                      onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
+                    >
                       <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
                         {normalizeMardCode(item.mard) || '-'}
                       </Text>
@@ -1290,7 +1307,7 @@ export default function App() {
                       <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
                         {item.count}
                       </Text>
-                    </View>
+                    </Pressable>
                   );
                 })}
               </View>

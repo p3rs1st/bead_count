@@ -79,6 +79,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "low stock warning highlights colors at or below threshold",
     "batch palette shortcut fills all MARD/COCO rows",
     "batch reset clears palette rows and amount",
+    "inventory swatch fills single-edit inputs",
     "invalid single inventory edit shows failure notice and preserves inventory",
     "invalid batch inventory edit shows failure notice and preserves inventory",
     "COCO query through UI",
@@ -510,6 +511,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "inventory summary and swatches",
       "batch inventory supports per-row quantities",
       "low stock warning highlights colors at or below threshold",
+      "inventory swatch fills single-edit inputs",
     ],
   },
   {

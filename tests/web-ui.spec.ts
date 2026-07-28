@@ -676,6 +676,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
 
+  await page.getByLabel("M C5 / C H07 选择编辑").click();
+  await expect(operationNotice(page)).toContainText("已选择颜色");
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("H07");
+
   await page.getByPlaceholder("mard").first().fill("");
   await page.getByPlaceholder("coco").first().fill("");
   await page.getByPlaceholder("数量，负数为删").fill("abc");
@@ -730,6 +735,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning highlights colors at or below threshold",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch reset clears palette rows and amount",
+        "inventory swatch fills single-edit inputs",
         "invalid single inventory edit shows failure notice and preserves inventory",
         "invalid batch inventory edit shows failure notice and preserves inventory",
         "COCO query through UI",

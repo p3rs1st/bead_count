@@ -520,6 +520,7 @@ const expectedFeatureEntryEvidence = [
       "inventory summary and swatches",
       "batch inventory supports per-row quantities",
       "low stock warning highlights colors at or below threshold",
+      "inventory swatch fills single-edit inputs",
     ],
     screenshotCount: 2,
     reportCount: 4,
