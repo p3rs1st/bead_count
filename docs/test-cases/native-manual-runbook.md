@@ -233,6 +233,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Open a recognized pattern detail, then open the full-screen image viewer.
 - Pinch zoom, drag while zoomed, and close the viewer.
 - Suggested capture commands: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`, `CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`, `CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`, and `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`.
+- Keep the screenshot, matching screenshot status, UI hierarchy XML, and matching UI hierarchy status for viewer-open, pinch-zoomed, dragged-zoomed, and viewer-closed states.
 - Capture the opened viewer, zoomed state, dragged-while-zoomed state, and closed/returned state, then write notes confirming pinch, drag, close-control behavior, and any clipping or overlap.
 
 `human-visual-review`:
@@ -240,6 +241,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Review the saved Web screenshot matrix in `docs/test-cases/ui/`.
 - Review the native inventory, pattern detail, and account/export screens exercised above on the tested device or simulator.
 - Suggested capture commands: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`, `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`, and `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
+- Keep the screenshot or video, matching capture status, UI hierarchy XML, and matching UI hierarchy status for native inventory, pattern detail, and account/export screens. Videos must keep matching screenrecord status.
 - Record reviewer, date, reviewed Web screenshot groups, reviewed native inventory, pattern detail, and account/export screen groups, and any visual issues. If it passes, state why there is no material clipping, overlap, hidden control, or confusing long-action state.
 
 ## Filling `manual-native-results.json`

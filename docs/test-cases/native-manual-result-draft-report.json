@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T20:45:07.455Z",
+  "generatedAt": "2026-07-28T20:48:54.425Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
@@ -7,7 +7,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7ee11be4b0aca54934dcfa5ee51a2757fe3ca41c9d1cecfcf2231c9404df9d50"
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
     }
   ],
   "passed": true,
@@ -83,7 +83,7 @@
   "requiredEvidenceChecklist": {
     "native-pattern-generated-grid": [
       "E1: Device or simulator platform and OS version",
-      "E2: Screenshot and UI hierarchy of busy/import state or note explaining why it was too fast to capture",
+      "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
       "E3: Screenshot and UI hierarchy of pattern detail counts",
       "E4: Tester notes on responsiveness"
     ],
@@ -135,14 +135,21 @@
     ],
     "native-zoom-gesture": [
       "E1: Device or simulator platform and OS version",
-      "E2: Screenshot of full-screen viewer",
-      "E3: Tester notes confirming pinch and drag behavior"
+      "E2: Screenshot and UI hierarchy of full-screen viewer opened",
+      "E3: Screenshot and UI hierarchy after pinch zoom changes image scale",
+      "E4: Screenshot and UI hierarchy after dragging while zoomed",
+      "E5: Screenshot and UI hierarchy after closing the viewer",
+      "E6: Tester notes confirming pinch, drag, close-control behavior, and clipping or overlap observations"
     ],
     "human-visual-review": [
       "E1: Reviewer name",
       "E2: Review date",
       "E3: List of screenshot groups reviewed",
-      "E4: Notes for pass or each visual issue"
+      "E4: Saved Web visual review reports",
+      "E5: Native inventory screen screenshot or video and UI hierarchy",
+      "E6: Native pattern detail screen screenshot or video and UI hierarchy",
+      "E7: Native account/export screen screenshot or video and UI hierarchy",
+      "E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity"
     ]
   },
   "requiredOutcomeNotes": {

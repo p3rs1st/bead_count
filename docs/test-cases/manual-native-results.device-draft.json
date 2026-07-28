@@ -41,7 +41,7 @@
       ],
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot and UI hierarchy of busy/import state or note explaining why it was too fast to capture",
+        "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
         "E3: Screenshot and UI hierarchy of pattern detail counts",
         "E4: Tester notes on responsiveness"
       ],
@@ -389,8 +389,11 @@
       ],
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of full-screen viewer",
-        "E3: Tester notes confirming pinch and drag behavior"
+        "E2: Screenshot and UI hierarchy of full-screen viewer opened",
+        "E3: Screenshot and UI hierarchy after pinch zoom changes image scale",
+        "E4: Screenshot and UI hierarchy after dragging while zoomed",
+        "E5: Screenshot and UI hierarchy after closing the viewer",
+        "E6: Tester notes confirming pinch, drag, close-control behavior, and clipping or overlap observations"
       ],
       "requiredOutcomeNotes": [
         "Confirm pinch zoom changed image scale.",
@@ -438,7 +441,11 @@
         "E1: Reviewer name",
         "E2: Review date",
         "E3: List of screenshot groups reviewed",
-        "E4: Notes for pass or each visual issue"
+        "E4: Saved Web visual review reports",
+        "E5: Native inventory screen screenshot or video and UI hierarchy",
+        "E6: Native pattern detail screen screenshot or video and UI hierarchy",
+        "E7: Native account/export screen screenshot or video and UI hierarchy",
+        "E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity"
       ],
       "requiredOutcomeNotes": [
         "Record reviewer identity and review date.",

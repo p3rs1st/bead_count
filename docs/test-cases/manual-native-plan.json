@@ -120,7 +120,7 @@
       ],
       "requiredEvidence": [
         "Device or simulator platform and OS version",
-        "Screenshot and UI hierarchy of busy/import state or note explaining why it was too fast to capture",
+        "Screenshot and UI hierarchy of busy/import state during generated grid recognition",
         "Screenshot and UI hierarchy of pattern detail counts",
         "Tester notes on responsiveness"
       ]
@@ -340,8 +340,11 @@
       ],
       "requiredEvidence": [
         "Device or simulator platform and OS version",
-        "Screenshot of full-screen viewer",
-        "Tester notes confirming pinch and drag behavior"
+        "Screenshot and UI hierarchy of full-screen viewer opened",
+        "Screenshot and UI hierarchy after pinch zoom changes image scale",
+        "Screenshot and UI hierarchy after dragging while zoomed",
+        "Screenshot and UI hierarchy after closing the viewer",
+        "Tester notes confirming pinch, drag, close-control behavior, and clipping or overlap observations"
       ]
     },
     {
@@ -370,7 +373,11 @@
         "Reviewer name",
         "Review date",
         "List of screenshot groups reviewed",
-        "Notes for pass or each visual issue"
+        "Saved Web visual review reports",
+        "Native inventory screen screenshot or video and UI hierarchy",
+        "Native pattern detail screen screenshot or video and UI hierarchy",
+        "Native account/export screen screenshot or video and UI hierarchy",
+        "Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity"
       ]
     }
   ]

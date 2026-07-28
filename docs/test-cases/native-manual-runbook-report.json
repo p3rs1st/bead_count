@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T20:45:14.581Z",
+  "generatedAt": "2026-07-28T20:49:01.571Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -7,39 +7,39 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "910418ddc57cf376095cf3d5986eb6dd50a2596884faaa2e3881ba8c91c216e7"
+      "sha256": "4c6fef3bf0063b0cd1f3d4659a76f6033a64c7d568dbcfa7f7df0389a8bebf9f"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7ee11be4b0aca54934dcfa5ee51a2757fe3ca41c9d1cecfcf2231c9404df9d50"
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "c8d7316aa12eb3c44c4ceed48e9dd87c38de73fa1fdd97d0f03436044365af2f"
+      "sha256": "9d7a7a31d93b1e3a209c3dcdeb13fd7d268d02baff17e88bc677a378d18f4d3a"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "561ff7a37ef3ff5d01920e1e1a2e53b645a2d9cb6d4c63a16af411cc26e6de5f"
+      "sha256": "e088fe437bf4f011558c9d17666fd064b7285efe4db476bd991bc5f6fd09b67b"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "9ea234bfff899c789b4ad2a313fdad992db3ac624f673919c195d9ea2645a530"
+      "sha256": "1385e05278645828ae755a48f6861b2fdac7e80b2329722685df707fd5621dd9"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "8aea1b0165b37323b089a1fc89edad239bfef33dd7675cfe56e84cbf1c668d69"
+      "sha256": "47e4aa6deb126c7aeccb3c7b1c779f960d7f3b6d856288d099cecc5057e96c04"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "99b8d2be9077a0dba8a9a8a1b4fd47ab0143918c57419f40c1d411c2a10845f0"
+      "sha256": "95ab60ecf28f1570f01cbd6aa8382517d44b763cc694cb985d9a60134828536d"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "19945240c57e640bbb2412a0cab37d59daf9773d0608017f47d32da8a1821792"
+      "sha256": "c33ac8aded2975d8c4968f1570df990b06faa28e0cf06f40f4aa40678b971e98"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "09e75c2276842bffd6c007899609fbb80abc36d310d711f89458a0aa4eabcc10"
+      "sha256": "665be1fa34c7d6666b7f75ee92d997d38f055431f9ac3435c4c159b7a45b160c"
     }
   ],
   "passed": true,
@@ -103,14 +103,14 @@
       "id": "native-zoom-gesture",
       "category": "native-gesture",
       "fixtureCount": 1,
-      "requiredEvidenceCount": 3,
+      "requiredEvidenceCount": 6,
       "runbookOccurrences": 16
     },
     {
       "id": "human-visual-review",
       "category": "manual-visual-review",
       "fixtureCount": 1,
-      "requiredEvidenceCount": 4,
+      "requiredEvidenceCount": 8,
       "runbookOccurrences": 9
     }
   ],
@@ -271,7 +271,7 @@
     "requiredEvidenceChecklist": {
       "native-pattern-generated-grid": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot and UI hierarchy of busy/import state or note explaining why it was too fast to capture",
+        "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
         "E3: Screenshot and UI hierarchy of pattern detail counts",
         "E4: Tester notes on responsiveness"
       ],
@@ -323,14 +323,21 @@
       ],
       "native-zoom-gesture": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of full-screen viewer",
-        "E3: Tester notes confirming pinch and drag behavior"
+        "E2: Screenshot and UI hierarchy of full-screen viewer opened",
+        "E3: Screenshot and UI hierarchy after pinch zoom changes image scale",
+        "E4: Screenshot and UI hierarchy after dragging while zoomed",
+        "E5: Screenshot and UI hierarchy after closing the viewer",
+        "E6: Tester notes confirming pinch, drag, close-control behavior, and clipping or overlap observations"
       ],
       "human-visual-review": [
         "E1: Reviewer name",
         "E2: Review date",
         "E3: List of screenshot groups reviewed",
-        "E4: Notes for pass or each visual issue"
+        "E4: Saved Web visual review reports",
+        "E5: Native inventory screen screenshot or video and UI hierarchy",
+        "E6: Native pattern detail screen screenshot or video and UI hierarchy",
+        "E7: Native account/export screen screenshot or video and UI hierarchy",
+        "E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity"
       ]
     },
     "requiredOutcomeNotes": {
