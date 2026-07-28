@@ -883,6 +883,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
   await expect(page.getByText("2 色 · 180 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("低库存 1 色 · 补到 10 个还需 3 个", { exact: true })).toBeVisible();
+  await expect(page.getByText("低库存 2 色 · 补到 10 个还需 9 个", { exact: true })).toBeVisible();
 
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("旅行备用");
@@ -923,6 +925,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename opens inline edit controls",
         "account list shows inventory totals before account management",
         "account list shows pattern bead totals before account management",
+        "account list shows low-stock replenishment needs before account management",
         "renamed account appears in account list and old name is removed",
         "non-active account delete uses in-app confirmation",
         "active account delete switches to a remaining account",

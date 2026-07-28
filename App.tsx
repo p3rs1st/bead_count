@@ -145,6 +145,18 @@ const inventoryMatchesFilter = (count: number, filter: InventoryFilter, lowStock
   return true;
 };
 
+const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: number) =>
+  inventory.reduce(
+    (summary, item) => {
+      if (item.count <= lowStockTarget) {
+        summary.count += 1;
+        summary.replenish += Math.max(0, lowStockTarget - item.count);
+      }
+      return summary;
+    },
+    { count: 0, replenish: 0 },
+  );
+
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
@@ -1880,6 +1892,7 @@ export default function App() {
               const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
               const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);
               const accountPatternBeads = totalPatternsBeads(accountData.patterns);
+              const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);
               return (
                 <View
                   key={account.id}
@@ -1935,6 +1948,11 @@ export default function App() {
                           {accountData.inventory.length} 色 · {accountTotalBeads} 个 · {accountData.patterns.length} 张图纸
                           {accountData.patterns.length ? ` · 图纸用量 ${accountPatternBeads} 个` : ''}
                         </Text>
+                        {accountLowStock.count ? (
+                          <Text style={styles.accountStockAlert}>
+                            低库存 {accountLowStock.count} 色 · 补到 {lowStockTarget} 个还需 {accountLowStock.replenish} 个
+                          </Text>
+                        ) : null}
                       </Pressable>
                       <View style={styles.accountActions}>
                         <Pressable
@@ -2722,6 +2740,12 @@ const styles = StyleSheet.create({
     marginTop: 3,
     color: '#52616F',
     fontSize: 12,
+  },
+  accountStockAlert: {
+    marginTop: 5,
+    color: '#8A4A00',
+    fontSize: 12,
+    fontWeight: '700',
   },
   count: {
     minWidth: 54,
