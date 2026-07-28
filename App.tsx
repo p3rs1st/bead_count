@@ -1715,13 +1715,14 @@ export default function App() {
                   return (
                     <Pressable
                       key={filter.key}
-                      style={[styles.collectionChip, selected && styles.collectionChipActive]}
+                      style={[styles.collectionChip, selected && styles.collectionChipActive, isBusy && styles.disabledButton]}
+                      disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={`筛选${filter.label}库存`}
-                      accessibilityState={{ selected }}
+                      accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => setInventoryFilter(filter.key)}
                     >
-                      <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText]}>
+                      <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}>
                         {filter.label} {inventoryFilterCounts[filter.key]}
                       </Text>
                     </Pressable>
@@ -1806,13 +1807,14 @@ export default function App() {
                   return (
                     <Pressable
                       key={filter.key}
-                      style={[styles.collectionChip, selected && styles.collectionChipActive]}
+                      style={[styles.collectionChip, selected && styles.collectionChipActive, isBusy && styles.disabledButton]}
+                      disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityLabel={`筛选${filter.label}图纸`}
-                      accessibilityState={{ selected }}
+                      accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => setPatternFilter(filter.key)}
                     >
-                      <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText]}>
+                      <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}>
                         {filter.label} {patternFilterCounts[filter.key]}
                       </Text>
                     </Pressable>

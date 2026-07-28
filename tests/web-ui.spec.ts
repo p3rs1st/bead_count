@@ -1298,6 +1298,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "重置" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "筛选缺货库存" })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "筛选缺货库存" }).click({ force: true });
+  await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "图纸", exact: true })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "图纸", exact: true }).click({ force: true });
   await expect(page.getByText("单色增删")).toBeVisible();
@@ -1351,6 +1354,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(page.getByPlaceholder("图纸名称")).not.toBeEditable();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "筛选识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "筛选识别异常图纸" }).click({ force: true });
+  await expect(page.getByText("当前筛选下没有图纸。")).toHaveCount(0);
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
@@ -1376,6 +1382,8 @@ test("busy states disable long-action controls before file selection completes",
         "inventory edit inputs are read-only while a file action is pending",
         "query inputs and clear action are disabled while a file action is pending",
         "batch reset is disabled while a file action is pending",
+        "inventory filters are disabled while a file action is pending",
+        "busy inventory filters do not change the active inventory list",
         "bottom tabs are disabled while a long action is pending",
         "busy bottom tabs do not switch the active screen",
         "backup import shows busy live region before file selection completes",
@@ -1384,6 +1392,8 @@ test("busy states disable long-action controls before file selection completes",
         "pattern import shows busy live region before image selection completes",
         "pattern name input is read-only while image selection is pending",
         "pattern import button is disabled while the file picker is pending",
+        "pattern filters are disabled while image selection is pending",
+        "busy pattern filters do not change the active pattern list",
         "file picker cancellation shows a completion notice and clears busy state",
         "long file-based actions still show completion notices after fixture selection",
       ],

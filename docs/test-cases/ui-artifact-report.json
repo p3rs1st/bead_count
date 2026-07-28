@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T08:44:21.723Z",
+  "generatedAt": "2026-07-28T08:50:19.258Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "cf1ebe0fd89e0512a570542011955d5126b6158c429d9bb445ac3b83af3daa00"
+      "sha256": "57d7a4d85842c17e81cbe1c22f159f79c540cf2167674131b6c9aa0f43c9f523"
     },
     {
       "file": "App.tsx",
-      "sha256": "2b71485e938552e88fc44f0005ad5d33ac06aa45f95c5cfd36c5d830a74c59bf"
+      "sha256": "9ada75bcdbc23f542eaf358f2359843d7d6c3d957dead5379eb44389a6939220"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b78875437a3a0bfb7aa7d750d4aa917bb5ff0c3bf6a4759417990db73c11e5b7"
+      "sha256": "78258758a1f05168cb6ed4ee252cf4692312ff354a6d6b26f5c152ac6637b4de"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31792,
+      "bytes": 32521,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 22582,
+      "bytes": 22523,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88339,
+      "bytes": 88403,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 72681,
+      "bytes": 72870,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 62903,
+      "bytes": 54611,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 43507,
+      "bytes": 45666,
       "width": 1081,
       "height": 1999
     }
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 18,
+      "checkedCount": 22,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 18,
+      "checkedCount": 22,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -564,7 +564,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 13
+        "sourceCheckCount": 14
       },
       {
         "id": "pattern-import",
@@ -678,6 +678,8 @@
           "inventory edit inputs are read-only while a file action is pending",
           "query inputs and clear action are disabled while a file action is pending",
           "batch reset is disabled while a file action is pending",
+          "inventory filters are disabled while a file action is pending",
+          "busy inventory filters do not change the active inventory list",
           "bottom tabs are disabled while a long action is pending",
           "busy bottom tabs do not switch the active screen",
           "backup import shows busy live region before file selection completes",
@@ -686,6 +688,8 @@
           "pattern import shows busy live region before image selection completes",
           "pattern name input is read-only while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
+          "pattern filters are disabled while image selection is pending",
+          "busy pattern filters do not change the active pattern list",
           "file picker cancellation shows a completion notice and clears busy state",
           "long file-based actions still show completion notices after fixture selection"
         ],
