@@ -1205,6 +1205,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await replaceInputValue(singleDeltaInput, "4");
   await batchCodesInput(page).fill("B2 F08 1");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
   await page.getByPlaceholder("coco").nth(1).fill("H07");
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
@@ -2380,6 +2381,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("H07");
+  await expect(page.getByPlaceholder("mard").nth(1)).toHaveValue("C5");
+  await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("H07");
+  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 4")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await page.getByText("图纸", { exact: true }).click();
 
@@ -2434,6 +2439,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
+  await page.getByPlaceholder("coco").nth(1).fill("C02");
   await expect(page.getByText("F2 / C02")).toBeVisible();
   await expect(page.getByText("28", { exact: true }).first()).toBeVisible();
 
@@ -2579,6 +2585,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows show current stock and shortage",
         "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
+        "pattern detail inventory edit also updates the query result",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "pattern deduct save failure keeps action dialog and restores inventory",

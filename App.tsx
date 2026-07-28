@@ -949,8 +949,12 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    setSingleMard(normalizeMardCode(mard));
-    setSingleCoco(normalizeCocoCode(coco));
+    const normalizedMard = normalizeMardCode(mard);
+    const normalizedCoco = normalizeCocoCode(coco);
+    setSingleMard(normalizedMard);
+    setSingleCoco(normalizedCoco);
+    setQueryMard(normalizedMard);
+    setQueryCoco(normalizedCoco);
     notify('已选择颜色', displayCode(mard, coco), 'info');
   };
 
