@@ -429,6 +429,7 @@ const expectedBusyInteractionReportEvidence = [
       "Excel import button is disabled while the file picker is pending",
       "inventory mutating controls are disabled while a file action is pending",
       "inventory edit inputs are read-only while a file action is pending",
+      "query inputs and clear action are disabled while a file action is pending",
       "batch reset is disabled while a file action is pending",
       "backup import shows busy live region before file selection completes",
       "backup import disables data action buttons while the file picker is pending",
@@ -3759,7 +3760,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "查询指定颜色库存数量",
     evidence: [
-      "tests/web-ui.spec.ts verifies MARD query in the smoke flow, COCO query in the direct-actions flow, query-to-edit handoff, and explicit empty-state feedback for an unknown color code",
+      "tests/web-ui.spec.ts verifies MARD query in the smoke flow, COCO query in the direct-actions flow, query-to-edit handoff, query clear from the result card, and explicit empty-state feedback for an unknown color code",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
     artifacts: ["tests/web-ui.spec.ts", "docs/test-cases/web-ui-run-report.json", "docs/test-cases/ui/desktop-direct-actions-report.json"],

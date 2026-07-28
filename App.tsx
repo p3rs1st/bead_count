@@ -855,6 +855,14 @@ export default function App() {
     notify('已填入查询颜色', `${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。`, 'info');
   };
 
+  const clearQueryColor = () => {
+    if (isActionBusy()) {
+      return;
+    }
+    setQueryMard('');
+    setQueryCoco('');
+  };
+
   const fillLowStockToBatch = () => {
     if (isActionBusy()) {
       return;
@@ -1463,6 +1471,7 @@ export default function App() {
                 value={queryMard}
                 options={mardOptions}
                 focused={focusedColorField === 'queryMard'}
+                disabled={isBusy}
                 onChangeText={onQueryMardChange}
                 onFocus={() => setFocusedColorField('queryMard')}
                 onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'queryMard' ? null : current), 120)}
@@ -1472,37 +1481,52 @@ export default function App() {
                 value={queryCoco}
                 options={cocoOptions}
                 focused={focusedColorField === 'queryCoco'}
+                disabled={isBusy}
                 onChangeText={onQueryCocoChange}
                 onFocus={() => setFocusedColorField('queryCoco')}
                 onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'queryCoco' ? null : current), 120)}
               />
             </View>
             <View style={styles.queryResultCard}>
-              <View style={styles.queryResultBody}>
-                <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
-                {queryResultStatus ? <Text style={styles.itemMeta}>{queryResultStatus}</Text> : null}
+              <View style={styles.queryResultTopRow}>
+                <View style={styles.queryResultBody}>
+                  <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
+                  {queryResultStatus ? <Text style={styles.itemMeta}>{queryResultStatus}</Text> : null}
+                </View>
+                <Text style={styles.queryResultCount}>{queryResultCount}</Text>
               </View>
-              <Text style={styles.queryResultCount}>{queryResultCount}</Text>
-              <Pressable
-                style={[styles.compactSecondaryButton, (!queryColor || isBusy) && styles.disabledButton]}
-                disabled={!queryColor || isBusy}
-                accessibilityRole="button"
-                accessibilityLabel="编辑查询颜色"
-                accessibilityState={{ disabled: !queryColor || isBusy, busy: isBusy }}
-                onPress={selectQueryColorForEdit}
-              >
-                <Text style={[styles.compactSecondaryButtonText, (!queryColor || isBusy) && styles.disabledButtonText]}>编辑</Text>
-              </Pressable>
-              <Pressable
-                style={[styles.compactSecondaryButton, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButton]}
-                disabled={!queryColor || queryReplenishAmount <= 0 || isBusy}
-                accessibilityRole="button"
-                accessibilityLabel="补齐查询颜色"
-                accessibilityState={{ disabled: !queryColor || queryReplenishAmount <= 0 || isBusy, busy: isBusy }}
-                onPress={fillQueryColorToBatch}
-              >
-                <Text style={[styles.compactSecondaryButtonText, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButtonText]}>补齐</Text>
-              </Pressable>
+              <View style={styles.queryResultActions}>
+                <Pressable
+                  style={[styles.compactSecondaryButton, (!queryColor || isBusy) && styles.disabledButton]}
+                  disabled={!queryColor || isBusy}
+                  accessibilityRole="button"
+                  accessibilityLabel="编辑查询颜色"
+                  accessibilityState={{ disabled: !queryColor || isBusy, busy: isBusy }}
+                  onPress={selectQueryColorForEdit}
+                >
+                  <Text style={[styles.compactSecondaryButtonText, (!queryColor || isBusy) && styles.disabledButtonText]}>编辑</Text>
+                </Pressable>
+                <Pressable
+                  style={[styles.compactSecondaryButton, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButton]}
+                  disabled={!queryColor || queryReplenishAmount <= 0 || isBusy}
+                  accessibilityRole="button"
+                  accessibilityLabel="补齐查询颜色"
+                  accessibilityState={{ disabled: !queryColor || queryReplenishAmount <= 0 || isBusy, busy: isBusy }}
+                  onPress={fillQueryColorToBatch}
+                >
+                  <Text style={[styles.compactSecondaryButtonText, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButtonText]}>补齐</Text>
+                </Pressable>
+                <Pressable
+                  style={[styles.compactSecondaryButton, (!hasQueryInput || isBusy) && styles.disabledButton]}
+                  disabled={!hasQueryInput || isBusy}
+                  accessibilityRole="button"
+                  accessibilityLabel="清空查询颜色"
+                  accessibilityState={{ disabled: !hasQueryInput || isBusy, busy: isBusy }}
+                  onPress={clearQueryColor}
+                >
+                  <Text style={[styles.compactSecondaryButtonText, (!hasQueryInput || isBusy) && styles.disabledButtonText]}>清空</Text>
+                </Pressable>
+              </View>
             </View>
 
             <Text style={styles.sectionTitle}>批量增删</Text>
@@ -2708,10 +2732,7 @@ const styles = StyleSheet.create({
   },
   queryResultCard: {
     minHeight: 62,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
+    gap: 10,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#D9E0E8',
@@ -2719,13 +2740,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
+  queryResultTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
   queryResultBody: {
     flex: 1,
+    minWidth: 0,
   },
   queryResultLabel: {
     color: '#52616F',
     fontSize: 14,
     fontWeight: '600',
+  },
+  queryResultActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: 8,
   },
   queryResultCount: {
     minWidth: 72,

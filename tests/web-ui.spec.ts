@@ -813,6 +813,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
+  await page.getByLabel("清空查询颜色").click();
+  await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
+  await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
+  await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByPlaceholder("新账号名称").fill("新账号");
@@ -858,6 +862,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result shows exact replenishment amount",
         "query result can fill replenishment batch row",
         "query result fills single-edit inputs",
+        "query inputs can be cleared from the result card",
         "unknown color query shows an explicit empty state",
         "unknown color query shows no stock status",
         "account creation and switch through UI",
@@ -1231,11 +1236,14 @@ test("busy states disable long-action controls before file selection completes",
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByPlaceholder("mard").first()).not.toBeEditable();
   await expect(page.getByPlaceholder("coco").first()).not.toBeEditable();
+  await expect(page.getByPlaceholder("mard").nth(1)).not.toBeEditable();
+  await expect(page.getByPlaceholder("coco").nth(1)).not.toBeEditable();
   await expect(page.getByPlaceholder("数量，负数为删")).not.toBeEditable();
   await expect(batchCodesInput(page)).not.toBeEditable();
   await expect(batchDeltaInput(page)).not.toBeEditable();
   await expect(page.getByRole("button", { name: "应用", exact: true })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "重置" })).toHaveAttribute("aria-disabled", "true");
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
@@ -1317,6 +1325,7 @@ test("busy states disable long-action controls before file selection completes",
         "Excel import button is disabled while the file picker is pending",
         "inventory mutating controls are disabled while a file action is pending",
         "inventory edit inputs are read-only while a file action is pending",
+        "query inputs and clear action are disabled while a file action is pending",
         "batch reset is disabled while a file action is pending",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
