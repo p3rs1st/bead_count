@@ -159,6 +159,42 @@ const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: 
     { count: 0, replenish: 0 },
   );
 
+const looksLikeAmount = (value: string) =>
+  /^[-+]?(?:\d+|\d*\.\d+)$/.test(value.trim());
+
+const buildSingleCodeDelta = (code: string, amount: number) => {
+  if (findPaletteColorByMard(code)) {
+    return buildBeadDelta(code, '', amount);
+  }
+  if (findPaletteColorByCoco(code)) {
+    return buildBeadDelta('', code, amount);
+  }
+  return null;
+};
+
+const parseBatchLine = (line: string, sharedAmount: number | null) => {
+  const parts = line.split(/[,\s]+/).filter(Boolean);
+  const [first = '', second = '', third = ''] = parts;
+  if (!first) {
+    return null;
+  }
+  if (sharedAmount !== null) {
+    return looksLikeAmount(second)
+      ? buildSingleCodeDelta(first, sharedAmount)
+      : buildBeadDelta(first, second, sharedAmount);
+  }
+  if (!second) {
+    return null;
+  }
+  if (looksLikeAmount(second)) {
+    return buildSingleCodeDelta(first, Number(second));
+  }
+  if (!third) {
+    return null;
+  }
+  return buildBeadDelta(first, second, Number(third));
+};
+
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
@@ -172,9 +208,7 @@ const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPrevie
     };
   }
   return lines.reduce<BatchPreview>((preview, line) => {
-    const [mard = '', coco = '', rowAmount = ''] = line.split(/[,\s]+/);
-    const amount = sharedAmount ?? (rowAmount ? Number(rowAmount) : null);
-    const delta = amount === null ? null : buildBeadDelta(mard, coco, amount);
+    const delta = parseBatchLine(line, sharedAmount);
     if (delta) {
       preview.deltas.push(delta);
     } else {
@@ -1759,7 +1793,7 @@ export default function App() {
             </ScrollView>
             <TextInput
               style={[styles.textarea, isBusy && styles.disabledInput]}
-              placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02\nA03 C03 5'}
+              placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5'}
               value={batchCodes}
               onChangeText={setBatchCodes}
               editable={!isBusy}

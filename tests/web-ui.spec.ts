@@ -227,7 +227,7 @@ const seedPageState = async (page: Page, state: unknown) => {
 };
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
-const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nA03 C03 5");
+const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5");
 const batchDeltaInput = (page: Page) => page.getByPlaceholder("每种同增删数量，可留空用每行数量");
 const accountNameInput = (page: Page) => page.getByRole("textbox", { name: "账号名称", exact: true });
 
@@ -791,16 +791,16 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByRole("button", { name: "筛选全部库存" }).click();
   await expect(page.getByText("B2", { exact: true })).toBeVisible();
 
-  await batchCodesInput(page).fill("F2 C02 2\nC5 H07 -3");
+  await batchCodesInput(page).fill("F2 2\nC02 -1\nC5 H07 -3");
   await batchDeltaInput(page).fill("");
-  await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 -1");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 3 种，合计 -2");
   await page.getByText("批量应用", { exact: true }).click();
-  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await expect(page.getByText("F2 / C02")).toBeVisible();
-  await expect(page.getByText("27", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("26", { exact: true }).first()).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(page.getByText("C5 / H07")).toBeVisible();
@@ -852,7 +852,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0。");
-  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
 
   await batchCodesInput(page).fill("F2 C02");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
@@ -875,7 +875,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
-  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
 
   await page.getByPlaceholder("mard").first().fill("F2");
   await page.getByPlaceholder("coco").first().fill("");
@@ -883,7 +883,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
-  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
 
   await page.getByPlaceholder("mard").first().fill("");
   await page.getByPlaceholder("coco").first().fill("");
@@ -895,7 +895,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
   await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("abc");
-  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
 
   await batchCodesInput(page).fill("bad line");
   await batchDeltaInput(page).fill("abc");
@@ -907,7 +907,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("bad line");
   await expect(batchDeltaInput(page)).toHaveValue("abc");
-  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
 
   await batchCodesInput(page).fill("F2 C02 0.5\nB2 F08 0");
   await batchDeltaInput(page).fill("");
@@ -916,7 +916,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0.5。");
-  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
   await batchCodesInput(page).fill("C5 H07 3");
 
   await page.getByPlaceholder("coco").nth(1).fill("");
@@ -964,7 +964,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换").click();
-  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("筛选重置图纸");
   const filterResetPatternChooserPromise = page.waitForEvent("filechooser");
@@ -1003,6 +1003,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch preview shows ignored invalid rows before applying",
         "batch apply notice reports ignored invalid rows",
         "batch inventory supports per-row quantities",
+        "batch inventory accepts single-code per-row quantities",
         "fractional single inventory amount is rejected without changing inventory",
         "fractional and zero batch row amounts are ignored without changing inventory",
         "batch preview rejects rows without shared or row quantities",
