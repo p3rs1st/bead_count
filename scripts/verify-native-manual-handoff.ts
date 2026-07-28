@@ -131,7 +131,14 @@ const runbookReport = readJson<{
 const draft = readJson<{
   schemaVersion: number;
   summary: { overallStatus: string; completionClaim: string };
-  results: Array<{ caseId: string; status: string; evidence: string[]; requiredOutcomeNotes: string[]; observations: string }>;
+  results: Array<{
+    caseId: string;
+    status: string;
+    evidence: string[];
+    captureCommands: string[];
+    requiredOutcomeNotes: string[];
+    observations: string;
+  }>;
 }>("docs/test-cases/manual-native-results.device-draft.json");
 const draftReport = readJson<{
   passed: boolean;
@@ -140,6 +147,7 @@ const draftReport = readJson<{
   caseCount: number;
   resultStatus: { overallStatus: string; passed: number; pending: number; blocked: number; failed: number };
   evidenceCounts: Record<string, number>;
+  captureCommands: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>("docs/test-cases/native-manual-result-draft-report.json");
@@ -260,6 +268,26 @@ for (const result of draft.results) {
       draftReport.requiredOutcomeNotes[result.caseId]?.length === result.requiredOutcomeNotes.length,
     `${result.caseId} required outcome prompts must be mirrored in the draft report`,
   );
+  assert(result.captureCommands.length > 0, `${result.caseId} draft must include capture commands`);
+  assert.deepEqual(
+    draftReport.captureCommands[result.caseId],
+    result.captureCommands,
+    `${result.caseId} draft report must mirror capture commands`,
+  );
+  for (const command of result.captureCommands) {
+    assert(command.includes(`CASE_ID=${result.caseId}`), `${result.caseId} draft capture command must set CASE_ID`);
+    assert(command.includes("CAPTURE_LABEL="), `${result.caseId} draft capture command must set CAPTURE_LABEL`);
+    assert(
+      command.includes("npm run test:native-case-evidence"),
+      `${result.caseId} draft capture command must use the native case evidence helper`,
+    );
+  }
+  if (result.caseId === "native-runtime-responsiveness" || result.caseId === "human-visual-review") {
+    assert(
+      result.captureCommands.some((command) => command.includes("CAPTURE_VIDEO=1")),
+      `${result.caseId} draft capture commands must include optional video capture`,
+    );
+  }
   const nativePngEvidence = result.evidence.filter((evidencePath) => evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".png"));
   for (const evidencePath of nativePngEvidence) {
     if (evidencePath === `${DEVICE_EVIDENCE_DIR}/current-screen.png`) {
@@ -390,6 +418,7 @@ const planCases = plan.cases.map((manualCase) => ({
   requiredEvidenceCount: manualCase.requiredEvidence.length,
   draftEvidenceCount: draftReport.evidenceCounts[manualCase.id],
   captureCommand: caseEvidenceCaptureReport.commandExamples[manualCase.id],
+  draftCaptureCommands: draftReport.captureCommands[manualCase.id],
   notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],
 }));
 const report = {

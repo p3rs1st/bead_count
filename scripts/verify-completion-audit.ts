@@ -1888,6 +1888,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     requiredEvidenceCount: number;
     draftEvidenceCount: number;
     captureCommand: string;
+    draftCaptureCommands: string[];
     notesTemplate: string;
   }>;
   limitation: string;
@@ -2030,6 +2031,7 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
     failed: number;
   };
   evidenceCounts: Record<string, number>;
+  captureCommands: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 };
@@ -4265,6 +4267,22 @@ assert.equal(
   "native manual result draft must include evidence counts for every required case",
 );
 for (const caseId of expectedNativeDeviceCaseIds) {
+  const commands = nativeManualDraftReport.captureCommands[caseId];
+  assert(commands?.length > 0, `${caseId} native manual result draft must expose capture commands`);
+  for (const command of commands) {
+    assert(command.includes(`CASE_ID=${caseId}`), `${caseId} native manual result draft capture command must set CASE_ID`);
+    assert(command.includes("CAPTURE_LABEL="), `${caseId} native manual result draft capture command must set CAPTURE_LABEL`);
+    assert(
+      command.includes("npm run test:native-case-evidence"),
+      `${caseId} native manual result draft capture command must use the native case evidence helper`,
+    );
+  }
+  if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
+    assert(
+      commands.some((command) => command.includes("CAPTURE_VIDEO=1")),
+      `${caseId} native manual result draft capture command must include optional video capture`,
+    );
+  }
   const prompts = nativeManualDraftReport.requiredOutcomeNotes[caseId];
   assert(prompts?.length >= 2, `${caseId} native manual result draft must expose required outcome prompts`);
   const promptText = prompts.join("\n");
@@ -4513,6 +4531,18 @@ for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
   assert(caseHandoff.requiredEvidenceCount >= 3, `${caseHandoff.id} handoff must keep concrete evidence requirements`);
   assert(caseHandoff.draftEvidenceCount >= 4, `${caseHandoff.id} handoff must expose suggested draft evidence`);
   assert(caseHandoff.captureCommand.includes(`CASE_ID=${caseHandoff.id}`), `${caseHandoff.id} handoff capture command mismatch`);
+  assert(
+    caseHandoff.draftCaptureCommands.length > 0,
+    `${caseHandoff.id} handoff must expose draft capture commands`,
+  );
+  for (const command of caseHandoff.draftCaptureCommands) {
+    assert(command.includes(`CASE_ID=${caseHandoff.id}`), `${caseHandoff.id} handoff draft capture command mismatch`);
+    assert(command.includes("CAPTURE_LABEL="), `${caseHandoff.id} handoff draft capture command must set CAPTURE_LABEL`);
+    assert(
+      command.includes("npm run test:native-case-evidence"),
+      `${caseHandoff.id} handoff draft capture command must use the native case evidence helper`,
+    );
+  }
   assert(
     caseHandoff.notesTemplate === `docs/test-cases/native-device-evidence/${caseHandoff.id}-notes.template.txt`,
     `${caseHandoff.id} handoff notes template mismatch`,

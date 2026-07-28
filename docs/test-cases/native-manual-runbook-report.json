@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T18:56:43.306Z",
+  "generatedAt": "2026-07-28T19:03:44.426Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "725f0672e3ab7f88a6f1ff2007101a24649855a6cd8dc44d217e4f6a4ab21c24"
+      "sha256": "2198f268ef2574d36a45ef1ca911bffc7fe08628439659ccf2e0e99985ec178a"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "0db69c911a29b8519931bd19dfa88c65d15c909afe8bea9e6a3e935701aec189"
+      "sha256": "59f8a1464c8580350c41ef46091a79fbb2a1adaa816dee190d7f508dbfea26c6"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "4c9460b5865f7c74228cd3e53907c3d4cf109bc0e8ab6d9b78aca6d3d4079554"
+      "sha256": "1e044d3869639dee505eb371c35a0c1c55af6880fd5332ca4977ebe44a4bc589"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "58016353048d60f51d3c80c2f70e3df0d239b0f33de05ce9b74f471f95442497"
+      "sha256": "53a1c845d537c1b6ebf2299005957f3278187f17dfbbe2267dd3ffa3731d8ffe"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "7d5ca6e553fc2634aeebfa03923bcd38d06fa8a932d150bb1b79a336eb8ab6e5"
+      "sha256": "fe0117ea69ba48024b7336ab638b7aff6c1112f768504b2fe6ffabd03e4919b6"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "20c3dc03674ef54c63e01499fdc3f6c65bd1760b40bee59b666c2a9e463fdbf6"
+      "sha256": "9ea8617a1f2e8e42606ace0d1b4b873604fe81f465a8699c14091eb5b6c444cf"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "a6e1be4622f5d917536ddf993c5ecd544d361052659a2efbeaf5d73dd5583361"
+      "sha256": "30dbd10981c8cc2088d9cc92700efc2540dab5546826db38c7a5011829ecfb9e"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "a1851dbeddf68aa3f385b8ef9cb1e11b6491a25e44bf8b9069b5b73685f55684"
+      "sha256": "c0d49b04d4fee4b31bc156f7609122efba6801e7d8e976cf9c3f00407a565f28"
     }
   ],
   "passed": true,
@@ -218,6 +218,42 @@
       "native-runtime-responsiveness": 9,
       "native-zoom-gesture": 7,
       "human-visual-review": 9
+    },
+    "captureCommands": {
+      "native-pattern-generated-grid": [
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
+      ],
+      "native-pattern-downloaded-webp": [
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
+      ],
+      "native-excel-import": [
+        "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
+      ],
+      "native-backup-import": [
+        "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-failures npm run test:native-case-evidence"
+      ],
+      "native-export-share-sheets": [
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
+      ],
+      "native-runtime-responsiveness": [
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      ],
+      "native-zoom-gesture": [
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence"
+      ],
+      "human-visual-review": [
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      ]
     },
     "requiredOutcomeNotes": {
       "native-pattern-generated-grid": [

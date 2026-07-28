@@ -26,6 +26,7 @@ type ManualResult = {
   executedAt: string;
   environment: string;
   evidence: string[];
+  captureCommands: string[];
   requiredOutcomeNotes: string[];
   observations: string;
 };
@@ -104,6 +105,40 @@ const baseDeviceEvidence = [
   `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ];
+
+const captureCommand = (caseId: string, label: string, captureVideo = false) =>
+  `CASE_ID=${caseId} CAPTURE_LABEL=${label}${captureVideo ? " CAPTURE_VIDEO=1" : ""} npm run test:native-case-evidence`;
+
+const suggestedCaptureCommandsByCase: Record<string, string[]> = {
+  "native-pattern-generated-grid": [
+    captureCommand("native-pattern-generated-grid", "busy"),
+    captureCommand("native-pattern-generated-grid", "detail"),
+  ],
+  "native-pattern-downloaded-webp": [
+    captureCommand("native-pattern-downloaded-webp", "picker"),
+    captureCommand("native-pattern-downloaded-webp", "result"),
+  ],
+  "native-excel-import": [
+    captureCommand("native-excel-import", "before"),
+    captureCommand("native-excel-import", "after-main"),
+    captureCommand("native-excel-import", "filtered-rows"),
+    captureCommand("native-excel-import", "empty-failure"),
+  ],
+  "native-backup-import": [
+    captureCommand("native-backup-import", "before"),
+    captureCommand("native-backup-import", "after"),
+    captureCommand("native-backup-import", "missing-image-warning"),
+    captureCommand("native-backup-import", "dirty-sanitized"),
+    captureCommand("native-backup-import", "invalid-failures"),
+  ],
+  "native-export-share-sheets": [
+    captureCommand("native-export-share-sheets", "share-sheet"),
+    captureCommand("native-export-share-sheets", "completion"),
+  ],
+  "native-runtime-responsiveness": [captureCommand("native-runtime-responsiveness", "busy", true)],
+  "native-zoom-gesture": [captureCommand("native-zoom-gesture", "viewer")],
+  "human-visual-review": [captureCommand("human-visual-review", "native-screens", true)],
+};
 
 const requiredOutcomeNotesByCase: Record<string, string[]> = {
   "native-pattern-generated-grid": [
@@ -198,6 +233,7 @@ for (const fixture of plan.fixtures) {
 const results: ManualResult[] = plan.cases.map((manualCase) => {
   assert.equal(manualCase.required, true, `${manualCase.id} must remain required until final completion`);
   assert(suggestedEvidenceByCase[manualCase.id], `${manualCase.id} is missing suggested draft evidence`);
+  assert(suggestedCaptureCommandsByCase[manualCase.id], `${manualCase.id} is missing suggested capture commands`);
   assert(requiredOutcomeNotesByCase[manualCase.id], `${manualCase.id} is missing required outcome notes`);
   for (const fixtureId of manualCase.fixtures) {
     assert(fixtureIds.has(fixtureId), `${manualCase.id} references missing fixture ${fixtureId}`);
@@ -216,6 +252,7 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
     environment:
       "TODO: Android device or stable simulator model, Android OS/SDK version, app package com.anonymous.bead_count, and app build or source revision",
     evidence,
+    captureCommands: suggestedCaptureCommandsByCase[manualCase.id],
     requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
     observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist.`,
   };
@@ -269,6 +306,7 @@ const report = {
     failed: 0,
   },
   evidenceCounts: Object.fromEntries(draft.results.map((result) => [result.caseId, result.evidence.length])),
+  captureCommands: Object.fromEntries(draft.results.map((result) => [result.caseId, result.captureCommands])),
   requiredOutcomeNotes: Object.fromEntries(draft.results.map((result) => [result.caseId, result.requiredOutcomeNotes])),
   limitation:
     "This generated draft is a result-entry aid only. Its requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",

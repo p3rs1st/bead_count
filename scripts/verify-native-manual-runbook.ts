@@ -116,7 +116,14 @@ const draft = readJson<{
     overallStatus: string;
     completionClaim: string;
   };
-  results: Array<{ caseId: string; status: string; evidence: string[]; requiredOutcomeNotes: string[]; observations: string }>;
+  results: Array<{
+    caseId: string;
+    status: string;
+    evidence: string[];
+    captureCommands: string[];
+    requiredOutcomeNotes: string[];
+    observations: string;
+  }>;
 }>(DRAFT_PATH);
 const draftReport = readJson<{
   passed: boolean;
@@ -128,6 +135,7 @@ const draftReport = readJson<{
     pending: number;
   };
   evidenceCounts: Record<string, number>;
+  captureCommands: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>(DRAFT_REPORT_PATH);
@@ -383,6 +391,21 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     result.evidence.some((evidencePath) => evidencePath.endsWith(`${manualCase.id}-notes.txt`)),
     `${manualCase.id} draft evidence must include case-specific notes`,
   );
+  assert(result.captureCommands.length > 0, `${manualCase.id} draft must include capture commands`);
+  for (const command of result.captureCommands) {
+    assert(command.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} draft capture command must set CASE_ID`);
+    assert(command.includes("CAPTURE_LABEL="), `${manualCase.id} draft capture command must set CAPTURE_LABEL`);
+    assert(
+      command.includes("npm run test:native-case-evidence"),
+      `${manualCase.id} draft capture command must use the native case evidence helper`,
+    );
+  }
+  if (manualCase.id === "native-runtime-responsiveness" || manualCase.id === "human-visual-review") {
+    assert(
+      result.captureCommands.some((command) => command.includes("CAPTURE_VIDEO=1")),
+      `${manualCase.id} draft capture commands must include optional video capture`,
+    );
+  }
   assert(
     result.requiredOutcomeNotes.length >= 2,
     `${manualCase.id} draft must include required outcome note prompts`,
@@ -462,6 +485,11 @@ for (const manualCase of plan.cases) {
   assert(
     draftReport.requiredOutcomeNotes[manualCase.id]?.length >= 2,
     `${manualCase.id} draft report must expose required outcome note prompts`,
+  );
+  assert.deepEqual(
+    draftReport.captureCommands[manualCase.id],
+    draftResultByCase.get(manualCase.id)?.captureCommands,
+    `${manualCase.id} draft report must expose the same capture commands as the draft`,
   );
   const promptText = draftReport.requiredOutcomeNotes[manualCase.id].join("\n");
   for (const pattern of draftOutcomePromptPatterns[manualCase.id] ?? []) {
@@ -663,6 +691,7 @@ const report = {
     report: path.relative(process.cwd(), DRAFT_REPORT_PATH),
     pending: draft.results.length,
     evidenceCounts: draftReport.evidenceCounts,
+    captureCommands: draftReport.captureCommands,
     requiredOutcomeNotes: draftReport.requiredOutcomeNotes,
     evidenceCoverage: draftEvidenceCoverage,
   },

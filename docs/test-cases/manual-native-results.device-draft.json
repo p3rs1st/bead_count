@@ -29,6 +29,10 @@
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
       ],
+      "captureCommands": [
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
+      ],
       "requiredOutcomeNotes": [
         "Record the observed recognition method, including grid-color-count if the case passed.",
         "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
@@ -53,6 +57,10 @@
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt"
+      ],
+      "captureCommands": [
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
       ],
       "requiredOutcomeNotes": [
         "Describe the native picker WebP behavior.",
@@ -82,6 +90,12 @@
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
         "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
+      ],
+      "captureCommands": [
+        "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
       ],
       "requiredOutcomeNotes": [
         "Record the target inventory before Excel import.",
@@ -116,6 +130,13 @@
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-failures.png",
         "docs/test-cases/native-device-evidence/native-backup-import-invalid-failures-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
+      ],
+      "captureCommands": [
+        "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-failures npm run test:native-case-evidence"
       ],
       "requiredOutcomeNotes": [
         "Record the target account before import.",
@@ -152,6 +173,10 @@
         "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt"
       ],
+      "captureCommands": [
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
+      ],
       "requiredOutcomeNotes": [
         "List inventory export, backup export, and pattern export outcomes.",
         "Confirm a native share sheet opened.",
@@ -176,6 +201,9 @@
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-screenrecord-status.txt",
         "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt"
       ],
+      "captureCommands": [
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      ],
       "requiredOutcomeNotes": [
         "Record recognition, backup import, and backup export responsiveness.",
         "Mention visible busy state and disabled conflicting buttons.",
@@ -197,6 +225,9 @@
         "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer.png",
         "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt"
+      ],
+      "captureCommands": [
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence"
       ],
       "requiredOutcomeNotes": [
         "Confirm pinch zoom changed image scale.",
@@ -222,6 +253,9 @@
         "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
         "docs/test-cases/native-device-evidence/native-visual-review-screens.png",
         "docs/test-cases/native-device-evidence/native-visual-review-screens-screenshot-status.txt"
+      ],
+      "captureCommands": [
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence"
       ],
       "requiredOutcomeNotes": [
         "Record reviewer identity and review date.",
