@@ -1185,7 +1185,11 @@ export default function App() {
       '导出库存',
       async () => {
         const { exportInventoryExcel } = await loadFileTools();
-        await exportInventoryExcel(activeData);
+        await exportInventoryExcel(activeData, async (label) => {
+          busyRef.current = label;
+          setBusy(label);
+          await waitForUiPaint();
+        });
       },
       { kind: 'success', title: '导出库存 Excel 完成', message: '库存文件已生成。' },
     );
@@ -1199,7 +1203,11 @@ export default function App() {
       '导出图纸',
       async () => {
         const { exportPatternExcel } = await loadFileTools();
-        await exportPatternExcel(pattern);
+        await exportPatternExcel(pattern, async (label) => {
+          busyRef.current = label;
+          setBusy(label);
+          await waitForUiPaint();
+        });
       },
       { kind: 'success', title: '导出图纸 Excel 完成', message: pattern.name },
     );

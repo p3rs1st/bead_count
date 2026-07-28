@@ -121,17 +121,21 @@ export const createInventoryWorkbook = (data: AccountData) => {
   return XLSX.write(workbook, { type: "base64", bookType: "xlsx" });
 };
 
-export const exportInventoryExcel = async (data: AccountData) => {
+export const exportInventoryExcel = async (data: AccountData, onProgress?: FileProgress) => {
+  await onProgress?.("生成库存表");
   await waitForFileTaskYield();
   const base64 = createInventoryWorkbook(data);
   await waitForFileTaskYield();
+  await onProgress?.("准备库存文件");
   const fileName = `bead_inventory_${Date.now()}.xlsx`;
   const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;
   }
+  await onProgress?.("保存库存文件");
   const { writeBase64File } = await loadStorage();
   const uri = await writeBase64File(fileName, base64);
+  await onProgress?.("分享库存文件");
   await shareFile(uri);
   return uri;
 };
@@ -148,18 +152,22 @@ export const createPatternWorkbook = (pattern: Pattern) => {
   return XLSX.write(workbook, { type: "base64", bookType: "xlsx" });
 };
 
-export const exportPatternExcel = async (pattern: Pattern) => {
+export const exportPatternExcel = async (pattern: Pattern, onProgress?: FileProgress) => {
   const safeName = pattern.name.replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
+  await onProgress?.("生成图纸表");
   await waitForFileTaskYield();
   const base64 = createPatternWorkbook(pattern);
   await waitForFileTaskYield();
+  await onProgress?.("准备图纸文件");
   const fileName = `pattern_${safeName || pattern.id}.xlsx`;
   const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;
   }
+  await onProgress?.("保存图纸文件");
   const { writeBase64File } = await loadStorage();
   const uri = await writeBase64File(fileName, base64);
+  await onProgress?.("分享图纸文件");
   await shareFile(uri);
   return uri;
 };

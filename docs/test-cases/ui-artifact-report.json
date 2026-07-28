@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T11:06:28.507Z",
+  "generatedAt": "2026-07-28T11:13:31.538Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2fe7a397d18241f41458ba5b5f3307530e3fc1e9efd0e3966a4e7cc4283cc6c1"
+      "sha256": "ea76fb169d9fd908ee66d94388b5496993cb01cc21f8947aeda402ed6fe3009f"
     },
     {
       "file": "App.tsx",
-      "sha256": "853a72a85b59443a65f68bb784d5da617eb5286d2b0fd5eb712103a83c2472bc"
+      "sha256": "63716592ca56b7bd17006979b59f4c637d9bc0a53bf014fe6aabd0afb30c4156"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "89fedfb53058a787691402206b255d1cd1219362adeac8367337b0a75a397323"
+      "sha256": "e8a81eb537e79d2f7d171fb4501535b4ed6c6483bd3f2bc8f39a42844bd31d54"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35228,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29713,
+      "bytes": 29457,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35094,
+      "bytes": 28702,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 132827,
+      "bytes": 126494,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24179,
+      "bytes": 22794,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 91612,
+      "bytes": 88403,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 66814,
+      "bytes": 69302,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72351,
+      "bytes": 71926,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 471116,
+      "bytes": 477590,
       "width": 1081,
       "height": 1999
     },
@@ -600,11 +600,15 @@
         "id": "inventory-export",
         "action": "inventory Excel export",
         "busyLabels": [
-          "导出库存"
+          "导出库存",
+          "生成库存表",
+          "准备库存文件",
+          "保存库存文件",
+          "分享库存文件"
         ],
         "disabledControl": "导出库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 7
+        "sourceCheckCount": 12
       },
       {
         "id": "inventory-mutating-actions",
@@ -651,11 +655,15 @@
         "id": "pattern-export",
         "action": "pattern workbook export",
         "busyLabels": [
-          "导出图纸"
+          "导出图纸",
+          "生成图纸表",
+          "准备图纸文件",
+          "保存图纸文件",
+          "分享图纸文件"
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 导出`}",
         "completionFeedback": "导出图纸 Excel 完成",
-        "sourceCheckCount": 6
+        "sourceCheckCount": 11
       },
       {
         "id": "pattern-mutating-actions",

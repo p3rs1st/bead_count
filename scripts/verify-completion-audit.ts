@@ -403,10 +403,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "inventory-export",
     action: "inventory Excel export",
-    busyLabels: ["导出库存"],
+    busyLabels: ["导出库存", "生成库存表", "准备库存文件", "保存库存文件", "分享库存文件"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceCheckCount: 7,
+    sourceCheckCount: 12,
   },
   {
     id: "inventory-mutating-actions",
@@ -435,10 +435,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "pattern-export",
     action: "pattern workbook export",
-    busyLabels: ["导出图纸"],
+    busyLabels: ["导出图纸", "生成图纸表", "准备图纸文件", "保存图纸文件", "分享图纸文件"],
     disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
     completionFeedback: "导出图纸 Excel 完成",
-    sourceCheckCount: 6,
+    sourceCheckCount: 11,
   },
   {
     id: "pattern-mutating-actions",
