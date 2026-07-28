@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T12:08:39.255Z",
+  "generatedAt": "2026-07-28T12:18:21.064Z",
   "passed": true,
   "environment": {
     "javaVersion": [
@@ -80,29 +80,31 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Tue, 28 Jul 2026 12:08:23 GMT",
+            "Date: Tue, 28 Jul 2026 12:17:58 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a223c4daccdad4d9-LAX"
+            "CF-RAY: a223d2e74985db59-LAX"
           ],
           "stderrTail": []
         },
         "redirectLocation": "https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
         "followProbe": {
           "command": "curl -L --max-time 20 --connect-timeout 10 --range 0-0 -o /dev/null -w 'http_code=%{http_code}\\nurl_effective=%{url_effective}\\nremote_ip=%{remote_ip}\\ntime_total=%{time_total}\\n' -sS https://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
-          "exitCode": 0,
+          "exitCode": 28,
           "signal": null,
           "stdoutTail": [
-            "http_code=206",
-            "url_effective=https://release-assets.githubusercontent.com/...redacted...",
-            "remote_ip=185.199.109.133",
-            "time_total=5.611961"
+            "http_code=307",
+            "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
+            "remote_ip=104.16.72.101",
+            "time_total=11.987762"
           ],
-          "stderrTail": []
+          "stderrTail": [
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+          ]
         },
         "githubReleaseProbe": {
           "command": "curl -I --max-time 20 --connect-timeout 10 -sS https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
@@ -110,7 +112,7 @@
           "signal": null,
           "stdoutTail": [],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
           ]
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",

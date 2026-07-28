@@ -717,6 +717,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("当前 10 · 需补 0");
   await expect(lowStockPanel).toContainText("M C5 / C H07");
 
+  await page.getByLabel("清空查询颜色").click();
+  await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
@@ -762,6 +764,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("补货目标需大于 0，已按默认 10 个统计。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
+  await page.getByLabel("低库存补货目标").fill("0.5");
+  await expect(lowStockPanel).toContainText("补货目标需大于 0，已按默认 10 个统计。");
+  await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await page.getByLabel("低库存补货目标").fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
   await page.getByText("补到 12 个", { exact: true }).click();

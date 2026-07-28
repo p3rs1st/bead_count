@@ -641,9 +641,11 @@ const lowStockTargetValidationCoverage = {
   reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
   checkedItem: "invalid low stock replenishment target shows default-value hint",
   sourceChecks: [
+    "const integerLowStockTarget = Math.trunc(parsedLowStockTarget);",
     "const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());",
     "const lowStockTargetInputInvalid =",
-    "!lowStockTargetInputInvalid && hasLowStockTargetInput",
+    "integerLowStockTarget <= 0",
+    "? integerLowStockTarget",
     "补货目标需大于 0，已按默认 {defaultLowStockTarget} 个统计。",
     "lowStockTargetHint:",
   ],

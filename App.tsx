@@ -507,12 +507,13 @@ export default function App() {
     [activeData.patterns],
   );
   const parsedLowStockTarget = Number(lowStockTargetText);
+  const integerLowStockTarget = Math.trunc(parsedLowStockTarget);
   const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
   const lowStockTargetInputInvalid =
-    hasLowStockTargetInput && (!Number.isFinite(parsedLowStockTarget) || parsedLowStockTarget <= 0);
+    hasLowStockTargetInput && (!Number.isFinite(parsedLowStockTarget) || integerLowStockTarget <= 0);
   const lowStockTarget =
     !lowStockTargetInputInvalid && hasLowStockTargetInput
-      ? Math.trunc(parsedLowStockTarget)
+      ? integerLowStockTarget
       : defaultLowStockTarget;
   const lowStockItems = useMemo(
     () => activeData.inventory

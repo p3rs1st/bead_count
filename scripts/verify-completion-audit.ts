@@ -567,7 +567,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "invalid low stock replenishment target shows default-value hint",
-    sourceCheckCount: 5,
+    sourceCheckCount: 7,
     reportCount: 2,
   },
 ];
