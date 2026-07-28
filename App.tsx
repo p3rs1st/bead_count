@@ -2641,7 +2641,7 @@ export default function App() {
                 style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
                 disabled={isBusy}
                 accessibilityRole="button"
-                accessibilityLabel="取消图纸操作"
+                accessibilityLabel="取消图纸扣减"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closePatternActionDialog}
               >

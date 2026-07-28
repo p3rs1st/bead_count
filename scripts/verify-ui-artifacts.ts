@@ -705,7 +705,7 @@ const busyProtectedActionCoverage = [
       'accessibilityLabel="关闭图纸明细"',
       'accessibilityLabel="关闭全屏图纸"',
       "style={[styles.dangerSmallButton, isBusy && styles.disabledButton]}",
-      'accessibilityLabel="取消图纸操作"',
+      'accessibilityLabel="取消图纸扣减"',
       'accessibilityLabel="取消删除图纸"',
       'accessibilityLabel="确认删除图纸"',
       "const closePatternActionDialog = () => {\n    if (isActionBlockedByBusy())",

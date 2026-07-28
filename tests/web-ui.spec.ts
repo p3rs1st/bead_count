@@ -1213,8 +1213,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await replaceInputValue(singleDeltaInput, "4");
   await batchCodesInput(page).fill("B2 F08 1");
-  await replaceInputValue(page.getByPlaceholder("mard").nth(1), "C5");
-  await replaceInputValue(page.getByPlaceholder("coco").nth(1), "H07");
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换").click();
@@ -2444,7 +2445,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await deductButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deductButton).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("取消图纸操作")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消图纸扣减")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 放大")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
