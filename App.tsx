@@ -103,6 +103,11 @@ const canDeductPattern = (pattern: Pattern) =>
 const canRollbackPattern = (pattern: Pattern) =>
   canInspectPattern(pattern) && pattern.status === 'deducted';
 
+const patternUnavailableReason = (pattern: Pattern) =>
+  pattern.recognitionStatus === 'success'
+    ? '该图纸还没有识别到可操作的用量。'
+    : `该图纸当前为${recognitionStatusLabel(pattern.recognitionStatus)}，请等待识别成功后再操作。`;
+
 const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
   shortage.reduce((sum, item) => sum + item.missing, 0);
 
@@ -1074,10 +1079,16 @@ export default function App() {
       return;
     }
     if (!canDeductPattern(pattern)) {
+      notify(
+        '无法扣减图纸',
+        pattern.status === 'deducted' ? '该图纸已经扣减过，可先回退后再重新扣减。' : patternUnavailableReason(pattern),
+        'error',
+      );
       return;
     }
     const shortage = getPatternShortage(activeData.inventory, pattern.beads);
     if (shortage.length && !force) {
+      notify('需要确认缺口', `当前缺少 ${shortage.length} 种拼豆，请补齐缺口或使用强制扣减。`, 'info');
       return;
     }
     await runBusy('保存图纸', async () => {
@@ -1096,6 +1107,11 @@ export default function App() {
       return;
     }
     if (!canDeductPattern(pattern)) {
+      notify(
+        '无法选择图纸',
+        pattern.status === 'deducted' ? '该图纸已经扣减过，可先回退后再重新扣减。' : patternUnavailableReason(pattern),
+        'error',
+      );
       return;
     }
     setPatternActionId(pattern.id);
@@ -1106,6 +1122,11 @@ export default function App() {
       return;
     }
     if (!canRollbackPattern(pattern)) {
+      notify(
+        '无法回退图纸',
+        canInspectPattern(pattern) ? '该图纸尚未扣减，无需回退。' : patternUnavailableReason(pattern),
+        'error',
+      );
       return;
     }
     await runBusy('保存图纸', async () => {

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T11:25:57.761Z",
+  "generatedAt": "2026-07-28T11:37:16.727Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "308220851eb029a7ccce4afe5c5a903afba8b11d252174f9c0a153d21ffe087c"
+      "sha256": "e2c0d9bbe583bb83d92efb5468a95589f177435f4b818531357e7493da28b193"
     },
     {
       "file": "App.tsx",
-      "sha256": "370c2fdc5a790069bc388c908f3a9a7a5746472eb4ae8e88ab5a216aff0c8cae"
+      "sha256": "8ef47cf37ede70c37642b0b1b733a203b02bcea244f7f9181e230e072fb7d55b"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 28938,
+      "bytes": 26674,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29713,
+      "bytes": 29457,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35173,
+      "bytes": 28169,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88403,
+      "bytes": 88339,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 68842,
+      "bytes": 63401,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 63106,
+      "bytes": 54611,
       "width": 1081,
       "height": 1999
     },
@@ -679,7 +679,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 13
+        "sourceCheckCount": 17
       },
       {
         "id": "account-mutating-actions",
