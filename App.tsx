@@ -965,6 +965,9 @@ export default function App() {
           notifyFileSelectionCanceled('图纸导入');
           return;
         }
+        busyRef.current = '准备图纸';
+        setBusy('准备图纸');
+        await waitForUiPaint();
         const asset = result.assets[0];
         const { copyPatternImage } = await loadPatternStorageTools();
         const ext = extensionFromFileName(asset.uri, 'jpg');

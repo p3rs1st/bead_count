@@ -166,6 +166,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "setBusy('选择图纸');" },
       { file: "App.tsx", snippet: "busyRef.current = '准备图纸';" },
       { file: "App.tsx", snippet: "setBusy('准备图纸');" },
+      { file: "App.tsx", snippet: "const asset = result.assets[0];\n        const { copyPatternImage } = await loadPatternStorageTools();" },
       { file: "App.tsx", snippet: "busyRef.current = '识别图纸';" },
       { file: "App.tsx", snippet: "setBusy('识别图纸');" },
       { file: "App.tsx", snippet: "notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);" },
