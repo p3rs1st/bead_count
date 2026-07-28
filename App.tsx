@@ -761,16 +761,20 @@ export default function App() {
     }
   };
 
-  const applyInventoryDeltas = async (deltas: BeadDelta[], title = '库存已更新') => {
+  const applyInventoryDeltas = async (deltas: BeadDelta[], title = '库存已更新', detail?: string) => {
     if (!deltas.length) {
-      notify('没有可导入的记录', '请确认 mard 和 coco 至少有一列不为空。', 'error');
+      notify(
+        '没有可导入的记录',
+        detail ? `请确认 mard 和 coco 至少有一列不为空。${detail}` : '请确认 mard 和 coco 至少有一列不为空。',
+        'error',
+      );
       return;
     }
     await updateActiveData((data) => ({
       ...data,
       inventory: applyDeltas(data.inventory, deltas),
     }));
-    notify(title, `已处理 ${deltas.length} 种拼豆。`);
+    notify(title, `已处理 ${deltas.length} 种拼豆。${detail ?? ''}`);
   };
 
   const onSingleApply = async () => {
@@ -790,9 +794,6 @@ export default function App() {
     setSingleDelta('');
   };
 
-  const parseBatchDeltas = () => {
-    return buildBatchPreview(batchCodes, batchDelta).deltas;
-  };
   const batchPreview = useMemo(() => {
     const preview = buildBatchPreview(batchCodes, batchDelta);
     return {
@@ -806,7 +807,11 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    await runBusy('保存库存', () => applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新'));
+    const preview = buildBatchPreview(batchCodes, batchDelta);
+    const ignoredDetail = preview.ignored
+      ? `已忽略 ${preview.ignored} 行${preview.firstIgnoredLine ? `，首行：${preview.firstIgnoredLine}` : ''}。`
+      : '';
+    await runBusy('保存库存', () => applyInventoryDeltas(preview.deltas, '批量库存已更新', ignoredDetail));
     setBatchDelta('');
   };
 

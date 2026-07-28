@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T12:00:59.121Z",
+  "generatedAt": "2026-07-28T12:08:01.784Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "38113557b06b3584b3930f4894df85855c622af57d4434e3e05789409d2a3caa"
+      "sha256": "68309f829aede112b20d8d571f84523bd0b4c6e394627784c55741dd9e56c018"
     },
     {
       "file": "App.tsx",
-      "sha256": "f9dc8d75e9cff322ea73e828fd49b72e04d686cba707352abccc3489d341ff7a"
+      "sha256": "6ec5da52293ee744fcff6a32a2591c2d4eda3578ce1b56f3d1c70529ec539af8"
     },
     {
       "file": "src/lib/files.ts",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c1ccd6bd0639e4129f64fbe36ac7085b0aa1a7b301d6470c905efdae51d22655"
+      "sha256": "3d641ae4080e7f05d6e2193d4e5fe72acca9f10ef2a80a1620d0432c3bd71240"
     }
   ],
   "contracts": [
@@ -59,7 +59,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices.",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [
@@ -68,6 +68,7 @@
           ],
           "checkedItems": [
             "visible completion notice after inventory edit",
+            "batch apply notice reports ignored invalid rows",
             "invalid single inventory edit shows failure notice and preserves inventory",
             "invalid batch inventory edit shows failure notice and preserves inventory"
           ],

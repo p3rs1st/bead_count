@@ -788,9 +788,13 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
 
-  await batchCodesInput(page).fill("F2 C02 1\n无效行");
-  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +1");
+  await batchCodesInput(page).fill("F2 C02 0\n无效行");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +0");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · 无效行");
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("批量库存已更新");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。已忽略 1 行，首行：无效行。");
+  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
 
   await batchCodesInput(page).fill("F2 C02");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
@@ -914,6 +918,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch inventory add through UI",
         "batch preview summarizes valid rows before applying",
         "batch preview shows ignored invalid rows before applying",
+        "batch apply notice reports ignored invalid rows",
         "batch inventory supports per-row quantities",
         "batch preview rejects rows without shared or row quantities",
         "low stock warning highlights colors at or below threshold",

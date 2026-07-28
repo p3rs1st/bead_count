@@ -414,7 +414,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 10,
+    sourceCheckCount: 12,
   },
   {
     id: "backup-export",
@@ -583,6 +583,7 @@ const expectedFeatureEntryEvidence = [
       "single inventory preview shows current and next count",
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
+      "batch apply notice reports ignored invalid rows",
       "batch inventory supports per-row quantities",
       "batch preview rejects rows without shared or row quantities",
       "low stock warning highlights colors at or below threshold",
