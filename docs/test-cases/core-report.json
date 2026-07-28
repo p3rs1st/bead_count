@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T09:38:20.850Z",
+  "generatedAt": "2026-07-28T09:46:08.855Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "e198c72ed8bfe87c76d73096cd16d4b946cccf4f224968a80770f608c4154b77"
+      "sha256": "2241d5fb49d083b88218ebdbaa97ba9b1f042e5d8a130325af1e1386095ea1dc"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -43,6 +43,11 @@
       "pattern workbook rows",
       "backup zip manifest",
       "backup zip pattern image",
+      "invalid backup zip error",
+      "corrupt backup manifest error",
+      "missing backup manifest error",
+      "incompatible backup manifest error",
+      "incomplete backup manifest error",
       "import merge"
     ],
     "recognition": [
@@ -114,6 +119,13 @@
       "patternCount": 1,
       "patternImagePath": "patterns/pattern_test.jpg",
       "patternImagePresent": true
+    },
+    "backupErrors": {
+      "invalidZip": "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
+      "corruptManifest": "备份文件清单无法解析，请重新导出完整备份后再导入。",
+      "missingManifest": "备份文件缺少 bead-count-backup.json",
+      "incompatibleManifest": "备份文件格式不兼容",
+      "incompleteManifest": "备份文件内容不完整，请重新导出完整备份后再导入。"
     },
     "merge": {
       "inventoryCount": 2,

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import jpeg from "jpeg-js";
+import JSZip from "jszip";
 import * as XLSX from "xlsx";
 import { applyDeltas, buildBeadDelta, getPatternShortage } from "../src/lib/inventory";
 import { findPaletteColorByMard } from "../src/lib/palette";
@@ -384,6 +385,23 @@ const readWorkbookRows = (base64: string) => {
   return XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "" });
 };
 
+const expectBackupParseError = async (base64: string, expectedMessage: string) => {
+  let errorMessage = "";
+  try {
+    await parseBackupZipBase64(base64);
+  } catch (error) {
+    errorMessage = error instanceof Error ? error.message : String(error);
+  }
+  assert.equal(errorMessage, expectedMessage, `backup parse error changed for: ${expectedMessage}`);
+  return errorMessage;
+};
+
+const zipManifestBase64 = async (manifest: unknown) => {
+  const zip = new JSZip();
+  zip.file("bead-count-backup.json", typeof manifest === "string" ? manifest : JSON.stringify(manifest));
+  return zip.generateAsync({ type: "base64" });
+};
+
 const runFileChecks = async () => {
   const account: Account = {
     id: "acct_test",
@@ -446,6 +464,30 @@ const runFileChecks = async () => {
   assert.equal(manifest.data.patterns.length, 1, "backup keeps pattern records");
   assert.equal(Boolean(await zip.file(manifest.patternImages?.pattern_test ?? "")?.async("base64")), true, "backup keeps pattern image");
 
+  const backupErrors = {
+    invalidZip: await expectBackupParseError("not a backup zip", "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。"),
+    corruptManifest: await expectBackupParseError(
+      await zipManifestBase64("{not valid json"),
+      "备份文件清单无法解析，请重新导出完整备份后再导入。",
+    ),
+    missingManifest: await (async () => {
+      const missingManifestZip = new JSZip();
+      missingManifestZip.file("readme.txt", "missing backup manifest");
+      return expectBackupParseError(
+        await missingManifestZip.generateAsync({ type: "base64" }),
+        "备份文件缺少 bead-count-backup.json",
+      );
+    })(),
+    incompatibleManifest: await expectBackupParseError(
+      await zipManifestBase64({ schema: "bead-count-backup", version: 99, account: {}, data: { inventory: [], patterns: [] } }),
+      "备份文件格式不兼容",
+    ),
+    incompleteManifest: await expectBackupParseError(
+      await zipManifestBase64({ schema: "bead-count-backup", version: 1, account: { id: "broken", name: "坏备份" }, data: {} }),
+      "备份文件内容不完整，请重新导出完整备份后再导入。",
+    ),
+  };
+
   const merged = mergeImportedData({ inventory: [], patterns: [] }, data);
   assert.equal(merged.inventory.length, 2, "import merge adds inventory");
   assert.equal(merged.patterns.length, 1, "import merge adds patterns");
@@ -478,6 +520,7 @@ const runFileChecks = async () => {
       patternImagePath: manifest.patternImages?.pattern_test,
       patternImagePresent: Boolean(await zip.file(manifest.patternImages?.pattern_test ?? "")?.async("base64")),
     },
+    backupErrors,
     merge: {
       inventoryCount: merged.inventory.length,
       patternCount: merged.patterns.length,
@@ -540,6 +583,11 @@ const saveArtifacts = (
           "pattern workbook rows",
           "backup zip manifest",
           "backup zip pattern image",
+          "invalid backup zip error",
+          "corrupt backup manifest error",
+          "missing backup manifest error",
+          "incompatible backup manifest error",
+          "incomplete backup manifest error",
           "import merge",
         ],
         recognition: [

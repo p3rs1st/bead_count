@@ -746,6 +746,13 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       patternImagePath: string;
       patternImagePresent: boolean;
     };
+    backupErrors: {
+      invalidZip: string;
+      corruptManifest: string;
+      missingManifest: string;
+      incompatibleManifest: string;
+      incompleteManifest: string;
+    };
     merge: {
       inventoryCount: number;
       patternCount: number;
@@ -1733,7 +1740,18 @@ assert.deepEqual(
 );
 assert.deepEqual(
   coreReport.cases.files,
-  ["inventory workbook rows", "pattern workbook rows", "backup zip manifest", "backup zip pattern image", "import merge"],
+  [
+    "inventory workbook rows",
+    "pattern workbook rows",
+    "backup zip manifest",
+    "backup zip pattern image",
+    "invalid backup zip error",
+    "corrupt backup manifest error",
+    "missing backup manifest error",
+    "incompatible backup manifest error",
+    "incomplete backup manifest error",
+    "import merge",
+  ],
   "core file case list changed unexpectedly",
 );
 assert.deepEqual(
@@ -1800,6 +1818,17 @@ assert.deepEqual(
     patternImagePresent: true,
   },
   "core backup result changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.fileResults.backupErrors,
+  {
+    invalidZip: "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
+    corruptManifest: "备份文件清单无法解析，请重新导出完整备份后再导入。",
+    missingManifest: "备份文件缺少 bead-count-backup.json",
+    incompatibleManifest: "备份文件格式不兼容",
+    incompleteManifest: "备份文件内容不完整，请重新导出完整备份后再导入。",
+  },
+  "core backup parse error coverage changed unexpectedly",
 );
 assert.deepEqual(
   coreReport.fileResults.merge,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T09:43:15.281Z",
+  "generatedAt": "2026-07-28T09:46:35.227Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -687,7 +687,7 @@
       "core": [
         {
           "file": "scripts/verify-core.ts",
-          "sha256": "e198c72ed8bfe87c76d73096cd16d4b946cccf4f224968a80770f608c4154b77"
+          "sha256": "2241d5fb49d083b88218ebdbaa97ba9b1f042e5d8a130325af1e1386095ea1dc"
         },
         {
           "file": "src/lib/inventory.ts",
@@ -999,6 +999,13 @@
           "patternCount": 1,
           "patternImagePath": "patterns/pattern_test.jpg",
           "patternImagePresent": true
+        },
+        "backupErrors": {
+          "invalidZip": "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
+          "corruptManifest": "备份文件清单无法解析，请重新导出完整备份后再导入。",
+          "missingManifest": "备份文件缺少 bead-count-backup.json",
+          "incompatibleManifest": "备份文件格式不兼容",
+          "incompleteManifest": "备份文件内容不完整，请重新导出完整备份后再导入。"
         },
         "merge": {
           "inventoryCount": 2,
