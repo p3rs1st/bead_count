@@ -827,7 +827,9 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     };
     patternWorkbook: {
       rowCount: number;
-      secondRow: { mard: string; coco: string; count: number; color: string };
+      rowOrder: string[];
+      firstRow: { mard: string; coco: string; count: number; color: string };
+      patternDeltaSortOrder: string[];
     };
     backup: {
       schema: string;
@@ -2000,7 +2002,8 @@ assert.deepEqual(
   coreReport.cases.files,
   [
     "inventory workbook rows",
-    "pattern workbook rows",
+    "pattern workbook rows use natural MARD sorting",
+    "pattern deduct deltas use natural MARD sorting",
     "backup zip manifest",
     "backup zip pattern image",
     "invalid backup zip error",
@@ -2109,7 +2112,12 @@ assert.deepEqual(
 );
 assert.deepEqual(
   coreReport.fileResults.patternWorkbook,
-  { rowCount: 2, secondRow: { mard: "B2", coco: "F08", count: 8, color: "#64F343" } },
+  {
+    rowCount: 2,
+    rowOrder: ["B2", "F2"],
+    firstRow: { mard: "B2", coco: "F08", count: 8, color: "#64F343" },
+    patternDeltaSortOrder: ["B2", "F2"],
+  },
   "core pattern workbook result changed unexpectedly",
 );
 assert.deepEqual(
@@ -4462,7 +4470,7 @@ const checklist: ChecklistItem[] = [
     requirement: "单色/批量增删库存数量",
     evidence: [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
-      "scripts/verify-core.ts pins natural MARD sorting so suggestions, inventory, low-stock rows, and pattern shortages keep A2 before A10 and ZG2 before ZG8",
+      "scripts/verify-core.ts pins natural MARD sorting so suggestions, inventory, low-stock rows, pattern shortages, pattern deduct deltas, and pattern workbook rows keep prefix-number order",
       "tests/web-ui.spec.ts covers single MARD input, MARD suggestion selection with paired COCO fill, COCO-only input, missing and invalid single amounts, negative edit, batch edit with shared or per-row quantities, missing batch amounts, batch palette shortcut/reset, and Excel deltas",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],

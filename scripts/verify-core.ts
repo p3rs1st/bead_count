@@ -5,7 +5,7 @@ import path from "node:path";
 import jpeg from "jpeg-js";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, buildBeadDelta, compareInventoryByMard, compareMardCode, getPatternShortage } from "../src/lib/inventory";
+import { applyDeltas, buildBeadDelta, compareInventoryByMard, compareMardCode, getPatternShortage, patternToDeltas } from "../src/lib/inventory";
 import { findPaletteColorByMard } from "../src/lib/palette";
 import {
   createBackupZipBase64,
@@ -782,7 +782,17 @@ const runFileChecks = async () => {
 
   const patternRows = readWorkbookRows(createPatternWorkbook(pattern));
   assert.equal(patternRows.length, 2, "pattern workbook exports every recognized color");
-  assert.equal(patternRows[1].mard, "B2", "pattern workbook keeps bead MARD code");
+  assert.deepEqual(
+    patternRows.map((row) => row.mard),
+    ["B2", "F2"],
+    "pattern workbook uses natural MARD row sorting",
+  );
+  const patternDeltaSortOrder = patternToDeltas(pattern.beads, -1).map((delta) => delta.mard);
+  assert.deepEqual(
+    patternDeltaSortOrder,
+    ["B2", "F2"],
+    "pattern deduct deltas use natural MARD sorting",
+  );
 
   const importWorkbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(
@@ -888,12 +898,14 @@ const runFileChecks = async () => {
     },
     patternWorkbook: {
       rowCount: patternRows.length,
-      secondRow: {
-        mard: patternRows[1].mard,
-        coco: patternRows[1].coco,
-        count: patternRows[1].数量,
-        color: patternRows[1].color,
+      rowOrder: patternRows.map((row) => row.mard),
+      firstRow: {
+        mard: patternRows[0].mard,
+        coco: patternRows[0].coco,
+        count: patternRows[0].数量,
+        color: patternRows[0].color,
       },
+      patternDeltaSortOrder,
     },
     parsedExcelDeltas: parsedDeltas,
     backup: {
@@ -1029,7 +1041,8 @@ const saveArtifacts = (
         ],
         files: [
           "inventory workbook rows",
-          "pattern workbook rows",
+          "pattern workbook rows use natural MARD sorting",
+          "pattern deduct deltas use natural MARD sorting",
           "backup zip manifest",
           "backup zip pattern image",
           "invalid backup zip error",

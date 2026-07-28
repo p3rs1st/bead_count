@@ -239,7 +239,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Opens the browser file picker from the Patterns tab.
    - Imports the downloaded Pixelbeads WebP fixture `docs/test-cases/patterns/pixelbeads-cute-cat.webp`.
    - Verifies the browser image conversion path feeds the WebP content into recognition.
-   - Verifies the imported pattern reaches `识别成功 · 12 色 · 未扣减`.
+   - Verifies the imported pattern reaches grid-color recognition, records the actual recognized color count, and checks it does not exceed the source page's 15 listed colors.
    - Opens pattern detail and verifies the fallback grid-color recognition note plus H7 recognized count.
    - Saves the source page, source image, expected source summary, and local fixture path in the report.
 

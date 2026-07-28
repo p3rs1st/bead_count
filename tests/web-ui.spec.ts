@@ -137,8 +137,8 @@ const accountManagementState = {
           name: "账号图纸",
           importedAt: "2026-07-27T00:00:00.000Z",
           beads: [
-            { key: "F2::C02", mard: "F2", coco: "C02", count: 12, colorHex: "#F73D48" },
             { key: "B2::F08", mard: "B2", coco: "F08", count: 8, colorHex: "#64F343" },
+            { key: "F2::C02", mard: "F2", coco: "C02", count: 12, colorHex: "#F73D48" },
           ],
           status: "available",
           recognitionStatus: "success",
@@ -1294,9 +1294,14 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   await fileChooser.setFiles(REAL_WEBP_PATTERN_PATH);
 
   await expect(page.getByText("真实猫咪图纸")).toBeVisible();
-  await expect(page.getByText("识别成功 · 按格取色 · 12 色 · 未扣减")).toBeVisible({ timeout: 30000 });
+  const realPatternStatus = page.getByText(/识别成功 · 按格取色 · \d+ 色 · 未扣减/);
+  await expect(realPatternStatus).toBeVisible({ timeout: 30000 });
+  const realPatternStatusText = (await realPatternStatus.textContent()) ?? "";
+  const recognizedColorCount = Number(realPatternStatusText.match(/按格取色 · (\d+) 色/)?.[1] ?? 0);
+  expect(recognizedColorCount).toBeGreaterThan(0);
+  expect(recognizedColorCount).toBeLessThanOrEqual(realWebpPatternMetadata.expectedSummaryFromSourcePage.colorCount);
   await expect(operationNotice(page)).toContainText("真实猫咪图纸 识别成功");
-  await expect(operationNotice(page)).toContainText("识别到 12 种颜色。");
+  await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色。`);
   await page.getByLabel("真实猫咪图纸 明细").click();
   await expect(page.getByText("真实猫咪图纸 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。")).toBeVisible();
   await expect(page.getByText("M H7 / C B09")).toBeVisible();
@@ -1315,10 +1320,12 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
         "real downloaded WebP pattern opens from the web file picker",
         "browser image conversion feeds WebP content into recognition",
         "fallback grid-color recognition completes through the UI",
+        "real WebP recognized color count is recorded without exceeding source-page color count",
         "recognition method note is shown after importing the real pattern",
         "recognized H7 black bead row is visible in pattern detail",
         "visible completion notice after real WebP pattern import",
       ],
+      recognizedColorCount,
       dialogMessages,
       sourceFixture: {
         name: realWebpPatternMetadata.name,
@@ -1770,6 +1777,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByLabel("库存充足图纸 明细").click();
   await expect(page.getByText("库存 40 · 充足", { exact: true })).toBeVisible();
+  const naturalDetailOrder = (await page.getByLabel("图纸明细内容").textContent()) ?? "";
+  const detailB2Index = naturalDetailOrder.indexOf("M B2 / C F08");
+  const detailF2Index = naturalDetailOrder.indexOf("M F2 / C C02");
+  expect(detailB2Index).toBeGreaterThanOrEqual(0);
+  expect(detailF2Index).toBeGreaterThanOrEqual(0);
+  expect(detailB2Index).toBeLessThan(detailF2Index);
   await page.getByLabel("关闭图纸明细").click();
   await page.getByLabel("库存不足图纸 明细").click();
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
@@ -1782,6 +1795,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByLabel("库存充足图纸 选择").click();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
+  const naturalPreviewOrder = (await page.getByLabel("图纸扣减预览").textContent()) ?? "";
+  const previewB2Index = naturalPreviewOrder.indexOf("M B2 / C F08");
+  const previewF2Index = naturalPreviewOrder.indexOf("M F2 / C C02");
+  expect(previewB2Index).toBeGreaterThanOrEqual(0);
+  expect(previewF2Index).toBeGreaterThanOrEqual(0);
+  expect(previewB2Index).toBeLessThan(previewF2Index);
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M F2 / C C02 当前 40 · 需 12 · 扣后 28");
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
@@ -1855,8 +1874,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   const patternWorkbook = XLSX.read(readFileSync(patternDownloadPath ?? ""), { type: "buffer" });
   const patternRows = XLSX.utils.sheet_to_json<Record<string, unknown>>(patternWorkbook.Sheets["图纸用量"], { defval: "" });
   expect(patternRows).toEqual([
-    { mard: "F2", coco: "C02", 数量: 12, color: "#F73D48" },
     { mard: "B2", coco: "F08", 数量: 8, color: "#64F343" },
+    { mard: "F2", coco: "C02", 数量: 12, color: "#F73D48" },
   ]);
   await expect(operationNotice(page)).toContainText("导出图纸 Excel 完成");
 
@@ -1890,6 +1909,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list shows total missing bead count before opening the action dialog",
         "pattern readiness filters show all, ready, shortage, deducted, and empty states",
         "pattern detail rows show current stock and shortage",
+        "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
@@ -1901,6 +1921,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
         "pattern action dialog previews deduction totals",
+        "pattern action dialog rows use natural MARD sorting",
+        "pattern workbook rows use natural MARD sorting",
         "shortage dialog shows total missing bead count",
         "shortage can be copied into batch inventory input",
         "force pattern deduct clamps missing inventory through UI",

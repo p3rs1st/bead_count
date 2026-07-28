@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T13:39:44.015Z",
+  "generatedAt": "2026-07-28T13:51:38.562Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "d51d79a6cfe9718313f7dca834d04fff4575ea467badad1ea5adb916574f1f33"
+      "sha256": "e28b8670d92151cbe76c0fa2001265add1433337b19abe74d75df86547a0c14f"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "28829794b095b0ddb8554acc2adc1d1f2300c4cad2eddc5069306c05075f30d0"
+      "sha256": "da6a763c875b56db9f98aa3456c5e338cf8aa1429e1898f4ee237d425e53352f"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "e23f7cc0fbaa8520338fe4373d9ab531e5935bde927754cd55454ae9153481d3"
+      "sha256": "9b0a2fb235612a4c0e8653800db2c344c898e819f0c7b72d5f7b203b22042fcf"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -41,7 +41,8 @@
     ],
     "files": [
       "inventory workbook rows",
-      "pattern workbook rows",
+      "pattern workbook rows use natural MARD sorting",
+      "pattern deduct deltas use natural MARD sorting",
       "backup zip manifest",
       "backup zip pattern image",
       "invalid backup zip error",
@@ -129,12 +130,20 @@
     },
     "patternWorkbook": {
       "rowCount": 2,
-      "secondRow": {
+      "rowOrder": [
+        "B2",
+        "F2"
+      ],
+      "firstRow": {
         "mard": "B2",
         "coco": "F08",
         "count": 8,
         "color": "#64F343"
-      }
+      },
+      "patternDeltaSortOrder": [
+        "B2",
+        "F2"
+      ]
     },
     "parsedExcelDeltas": [
       {

@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, buildBeadDelta, beadKey } from "./inventory";
+import { applyDeltas, buildBeadDelta, beadKey, sortPatternBeadsByMard } from "./inventory";
 import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./types";
 
 const loadStorage = () => import("./storage");
@@ -141,7 +141,7 @@ export const exportInventoryExcel = async (data: AccountData, onProgress?: FileP
 };
 
 export const createPatternWorkbook = (pattern: Pattern) => {
-  const rows = pattern.beads.map((item) => ({
+  const rows = sortPatternBeadsByMard(pattern.beads).map((item) => ({
     mard: item.mard,
     coco: item.coco,
     数量: item.count,

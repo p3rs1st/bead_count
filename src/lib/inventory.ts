@@ -57,6 +57,9 @@ export const compareInventoryByMard = (a: Pick<BeadItem, "mard" | "coco">, b: Pi
   return normalizeCocoCode(a.coco).localeCompare(normalizeCocoCode(b.coco));
 };
 
+export const sortPatternBeadsByMard = <T extends Pick<PatternBead, "mard" | "coco">>(beads: T[]) =>
+  [...beads].sort(compareInventoryByMard);
+
 export const buildBeadDelta = (
   mard: unknown,
   coco: unknown,
@@ -141,7 +144,7 @@ export const patternToDeltas = (
   beads: PatternBead[],
   multiplier: 1 | -1,
 ): BeadDelta[] =>
-  beads.map((bead) => ({
+  sortPatternBeadsByMard(beads).map((bead) => ({
     mard: bead.mard,
     coco: bead.coco,
     delta: bead.count * multiplier,
@@ -158,7 +161,7 @@ export const getPatternShortage = (
   inventory: BeadItem[],
   beads: PatternBead[],
 ) =>
-  beads
+  sortPatternBeadsByMard(beads)
     .map((bead) => {
       const available = getInventoryCount(inventory, bead);
       return {
@@ -167,5 +170,4 @@ export const getPatternShortage = (
         missing: Math.max(0, bead.count - available),
       };
     })
-    .filter((item) => item.missing > 0)
-    .sort((left, right) => compareInventoryByMard(left.bead, right.bead));
+    .filter((item) => item.missing > 0);

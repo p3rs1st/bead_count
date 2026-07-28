@@ -16,7 +16,7 @@ import {
   type KeyboardTypeOptions,
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { applyDeltas, buildBeadDelta, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternToDeltas } from './src/lib/inventory';
+import { applyDeltas, buildBeadDelta, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternToDeltas, sortPatternBeadsByMard } from './src/lib/inventory';
 import { createAccount, createEntityId, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
@@ -681,7 +681,7 @@ export default function App() {
     if (!patternAction) {
       return null;
     }
-    const rows = patternAction.beads.map((bead) => {
+    const rows = sortPatternBeadsByMard(patternAction.beads).map((bead) => {
       const current = getInventoryCount(activeData.inventory, bead);
       const next = Math.max(0, current - bead.count);
       return {
@@ -2246,7 +2246,7 @@ export default function App() {
               <Text style={styles.smallButtonText}>关闭</Text>
             </Pressable>
           </View>
-          <ScrollView style={styles.content} contentContainerStyle={styles.contentInner}>
+          <ScrollView style={styles.content} contentContainerStyle={styles.contentInner} accessibilityLabel="图纸明细内容">
             {selectedPattern ? (
               <Text style={styles.itemMeta}>
                 {recognitionStatusLabel(selectedPattern.recognitionStatus)} · {selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}
@@ -2269,7 +2269,7 @@ export default function App() {
                 </Pressable>
               </View>
             ) : null}
-            {selectedPattern?.beads.map((bead) => {
+            {selectedPattern ? sortPatternBeadsByMard(selectedPattern.beads).map((bead) => {
               const inventoryCount = activeData.inventory.find((item) =>
                 normalizeMardCode(item.mard) === normalizeMardCode(bead.mard) ||
                 normalizeCocoCode(item.coco) === normalizeCocoCode(bead.coco),
@@ -2299,7 +2299,7 @@ export default function App() {
                   </View>
                 </View>
               );
-            })}
+            }) : null}
             {selectedPattern && !selectedPattern.beads.length ? (
               <Text style={styles.emptyText}>还没有识别到图纸用量。</Text>
             ) : null}

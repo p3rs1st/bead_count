@@ -9,6 +9,7 @@
     "pattern list shows total missing bead count before opening the action dialog",
     "pattern readiness filters show all, ready, shortage, deducted, and empty states",
     "pattern detail rows show current stock and shortage",
+    "pattern detail rows use natural MARD sorting",
     "pattern detail rows can fill inventory edit inputs",
     "available pattern enables deduct and disables rollback",
     "normal pattern deduct through UI",
@@ -20,6 +21,8 @@
     "rolled back pattern re-enables deduct and disables rollback",
     "shortage explanation through UI",
     "pattern action dialog previews deduction totals",
+    "pattern action dialog rows use natural MARD sorting",
+    "pattern workbook rows use natural MARD sorting",
     "shortage dialog shows total missing bead count",
     "shortage can be copied into batch inventory input",
     "force pattern deduct clamps missing inventory through UI",
@@ -37,16 +40,16 @@
       "fileName": "pattern_库存充足图纸.xlsx",
       "rows": [
         {
-          "mard": "F2",
-          "coco": "C02",
-          "数量": 12,
-          "color": "#F73D48"
-        },
-        {
           "mard": "B2",
           "coco": "F08",
           "数量": 8,
           "color": "#64F343"
+        },
+        {
+          "mard": "F2",
+          "coco": "C02",
+          "数量": 12,
+          "color": "#F73D48"
         }
       ]
     }
