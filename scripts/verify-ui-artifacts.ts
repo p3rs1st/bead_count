@@ -101,6 +101,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "missing single inventory amount shows failure notice and preserves inventory",
     "invalid single inventory edit shows failure notice and preserves inventory",
     "invalid batch inventory edit shows failure notice and preserves inventory",
+    "invalid batch inventory edit preserves editable input without entering save busy state",
     "COCO query through UI",
     "query result shows low-stock status",
     "query result shows exact replenishment amount",
@@ -284,6 +285,12 @@ const completionNoticeCoverage = [
     action: "invalid batch inventory edit",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "invalid batch inventory edit shows failure notice and preserves inventory",
+  },
+  {
+    id: "invalid-batch-inventory-edit-input-preservation",
+    action: "invalid batch inventory edit input preservation",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "invalid batch inventory edit preserves editable input without entering save busy state",
   },
   {
     id: "account-management",
@@ -698,6 +705,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "inventory filters show all, empty, low-stock, enough, and empty states",
       "inventory swatch fills single-edit inputs",
       "missing single inventory amount shows failure notice and preserves inventory",
+      "invalid batch inventory edit preserves editable input without entering save busy state",
     ],
   },
   {

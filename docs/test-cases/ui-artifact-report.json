@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T13:51:38.868Z",
+  "generatedAt": "2026-07-28T13:58:40.612Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "b099062c6d1af235c2d3ee3efe46b4eec0cdd6c3c2b8b72c491be5d75c0e9c29"
+      "sha256": "be4985c5d20821271fbc886856b45752765bacae51d29f7532bdc9a1382d9722"
     },
     {
       "file": "App.tsx",
-      "sha256": "a432c23cd6c90bd1dbfbf024e6249b34779cc8cb5023a8dae363ec450f080a8b"
+      "sha256": "642bca4f80ce3d09a26ba4f4ef7037e08c489e88dfcf99d3892f6b4902346a59"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1fde8ce7a3fa0f899bdcb2f1f71dbe47ca9b47d47832e88cb7b1d1decf013161"
+      "sha256": "55857a3492eae23d35aadcda157d2d18dfdbd5dcb83e08bb70c46415e1aec04f"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34529,
+      "bytes": 35228,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 26674,
+      "bytes": 27550,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34529,
+      "bytes": 34576,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125007,
+      "bytes": 129954,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24179,
+      "bytes": 22794,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88339,
+      "bytes": 91671,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 63401,
+      "bytes": 66824,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 93729,
+      "bytes": 58703,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 54611,
+      "bytes": 63106,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 39,
+      "checkedCount": 40,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 39,
+      "checkedCount": 40,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -464,6 +464,16 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "invalid batch inventory edit shows failure notice and preserves inventory",
+        "reportCount": 2
+      },
+      {
+        "id": "invalid-batch-inventory-edit-input-preservation",
+        "action": "invalid batch inventory edit input preservation",
+        "reports": [
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "checkedItem": "invalid batch inventory edit preserves editable input without entering save busy state",
         "reportCount": 2
       },
       {
@@ -879,7 +889,8 @@
           "low stock warning can generate replenishment batch rows",
           "inventory filters show all, empty, low-stock, enough, and empty states",
           "inventory swatch fills single-edit inputs",
-          "missing single inventory amount shows failure notice and preserves inventory"
+          "missing single inventory amount shows failure notice and preserves inventory",
+          "invalid batch inventory edit preserves editable input without entering save busy state"
         ],
         "screenshotCount": 2,
         "reportCount": 4

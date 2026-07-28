@@ -812,6 +812,10 @@ export default function App() {
     const ignoredDetail = preview.ignored
       ? `已忽略 ${preview.ignored} 行${preview.firstIgnoredLine ? `，首行：${preview.firstIgnoredLine}` : ''}。`
       : '';
+    if (!preview.deltas.length) {
+      await applyInventoryDeltas(preview.deltas, '批量库存已更新', ignoredDetail);
+      return;
+    }
     await runBusy('保存库存', () => applyInventoryDeltas(preview.deltas, '批量库存已更新', ignoredDetail));
     setBatchDelta('');
   };

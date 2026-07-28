@@ -899,6 +899,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
+  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await expect(batchCodesInput(page)).toHaveValue("bad line");
+  await expect(batchDeltaInput(page)).toHaveValue("abc");
   await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
 
   await batchCodesInput(page).fill("F2 C02 0.5\nB2 F08 0");
@@ -1011,6 +1014,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "missing single inventory amount shows failure notice and preserves inventory",
         "invalid single inventory edit shows failure notice and preserves inventory",
         "invalid batch inventory edit shows failure notice and preserves inventory",
+        "invalid batch inventory edit preserves editable input without entering save busy state",
         "COCO query through UI",
         "query result shows low-stock status",
         "query result shows exact replenishment amount",

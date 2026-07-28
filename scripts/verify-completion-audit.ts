@@ -306,6 +306,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "invalid-batch-inventory-edit-input-preservation",
+    action: "invalid batch inventory edit input preservation",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "invalid batch inventory edit preserves editable input without entering save busy state",
+    reportCount: 2,
+  },
+  {
     id: "account-management",
     action: "account rename and delete",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
@@ -611,6 +618,7 @@ const expectedFeatureEntryEvidence = [
       "inventory filters show all, empty, low-stock, enough, and empty states",
       "inventory swatch fills single-edit inputs",
       "missing single inventory amount shows failure notice and preserves inventory",
+      "invalid batch inventory edit preserves editable input without entering save busy state",
     ],
     screenshotCount: 2,
     reportCount: 4,
