@@ -467,6 +467,23 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-base-adb-loose-device-row",
+    expectedError: /passed base device evidence must include adb devices -l command/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
+        "emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1\n",
+      );
+    },
+  },
+  {
     id: "passed-human-review-base-adb-without-online-device",
     expectedError: /human-visual-review passed base device evidence must include an online adb device/,
     mutate: (results) => {

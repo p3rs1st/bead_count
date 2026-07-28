@@ -3237,6 +3237,7 @@ const requiredManualNegativeCases = [
   "passed-flat-png-evidence",
   "passed-missing-base-device-evidence",
   "passed-base-adb-without-online-device",
+  "passed-base-adb-loose-device-row",
   "passed-human-review-base-adb-without-online-device",
   "passed-human-review-missing-current-screen",
   "passed-base-device-props-too-thin",

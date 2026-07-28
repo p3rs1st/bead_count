@@ -368,6 +368,14 @@ const adbDevicesHasOnlineDevice = (value: string) =>
       return state === "device";
     });
 
+const assertAdbDevicesEvidence = (caseId: string, value: string) => {
+  assert(/adb devices -l/.test(value), `${caseId} passed base device evidence must include adb devices -l command`);
+  assert(/exitCode=0/.test(value), `${caseId} passed base device evidence must include successful adb exitCode`);
+  assert(/stdout:\s*\r?\n/.test(value), `${caseId} passed base device evidence must include stdout block`);
+  assert(/List of devices attached/.test(value), `${caseId} passed base device evidence must include adb devices header`);
+  assert(adbDevicesHasOnlineDevice(value), `${caseId} passed base device evidence must include an online adb device`);
+};
+
 const assertDevicePropsEvidence = (caseId: string) => {
   const devicePropsPath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
   const props = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8")
@@ -388,7 +396,7 @@ const assertDevicePropsEvidence = (caseId: string) => {
 const assertPassedBaseDeviceEvidence = (caseId: string) => {
   const adbDevicesPath = `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`;
   const adbDevicesText = readFileSync(path.join(process.cwd(), adbDevicesPath), "utf8");
-  assert(adbDevicesHasOnlineDevice(adbDevicesText), `${caseId} passed base device evidence must include an online adb device`);
+  assertAdbDevicesEvidence(caseId, adbDevicesText);
   assertDevicePropsEvidence(caseId);
 };
 
