@@ -268,6 +268,16 @@ const getSaveDelayForTesting = () => {
   const delayMs = Number(window.localStorage.getItem('bead-count/test-save-delay-ms') ?? '0');
   return Number.isFinite(delayMs) && delayMs > 0 ? Math.min(Math.trunc(delayMs), 3000) : 0;
 };
+const waitForFileStageDelayForTesting = async () => {
+  if (!isWeb || typeof window === 'undefined') {
+    return;
+  }
+  const delayMs = Number(window.localStorage.getItem('bead-count/test-file-stage-delay-ms') ?? '0');
+  const clampedDelay = Number.isFinite(delayMs) && delayMs > 0 ? Math.min(Math.trunc(delayMs), 3000) : 0;
+  if (clampedDelay) {
+    await new Promise((resolve) => setTimeout(resolve, clampedDelay));
+  }
+};
 
 const extensionFromFileName = (fileName: string, fallback = 'jpg') =>
   fileName.split('.').pop()?.split('?')[0]?.replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || fallback;
@@ -1006,6 +1016,7 @@ export default function App() {
           busyRef.current = '解析 Excel';
           setBusy('解析 Excel');
           await waitForUiPaint();
+          await waitForFileStageDelayForTesting();
           return parseExcelDeltasBase64Responsive(browserFile.base64);
         })()
         : await (async () => {
@@ -1026,6 +1037,7 @@ export default function App() {
           busyRef.current = '解析 Excel';
           setBusy('解析 Excel');
           await waitForUiPaint();
+          await waitForFileStageDelayForTesting();
           return parseExcelDeltas(file.assets[0].uri);
         })();
       if (!deltas) {
@@ -1034,6 +1046,7 @@ export default function App() {
       busyRef.current = '保存库存';
       setBusy('保存库存');
       await waitForUiPaint();
+      await waitForFileStageDelayForTesting();
       await applyInventoryDeltas(deltas, 'Excel 已导入');
     });
   };
@@ -1060,6 +1073,7 @@ export default function App() {
         busyRef.current = '准备图纸';
         setBusy('准备图纸');
         await waitForUiPaint();
+        await waitForFileStageDelayForTesting();
         const jpegImage = browserFile.mimeType === 'image/jpeg'
           ? { base64: browserFile.base64, dataUri: browserFile.dataUri }
           : await browserImageToJpeg(browserFile.dataUri);
@@ -1080,6 +1094,7 @@ export default function App() {
         busyRef.current = '准备图纸';
         setBusy('准备图纸');
         await waitForUiPaint();
+        await waitForFileStageDelayForTesting();
         const asset = result.assets[0];
         const { copyPatternImage } = await loadPatternStorageTools();
         const ext = extensionFromFileName(asset.uri, 'jpg');
@@ -1115,6 +1130,7 @@ export default function App() {
       busyRef.current = '识别图纸';
       setBusy('识别图纸');
       await waitForUiPaint();
+      await waitForFileStageDelayForTesting();
       const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
       const recognition = recognitionBase64
         ? await recognizePatternImageBase64(recognitionBase64)
@@ -1408,6 +1424,7 @@ export default function App() {
         busyRef.current = '解析备份';
         setBusy('解析备份');
         await waitForUiPaint();
+        await waitForFileStageDelayForTesting();
         parsedBackup = await parseBackupZipBase64(backupFile.base64);
       } else {
         const file = await (async () => {
@@ -1424,6 +1441,7 @@ export default function App() {
         busyRef.current = '解析备份';
         setBusy('解析备份');
         await waitForUiPaint();
+        await waitForFileStageDelayForTesting();
         parsedBackup = await parseBackupZip(file.assets[0].uri);
       }
       if (!parsedBackup) {
@@ -1437,6 +1455,7 @@ export default function App() {
         busyRef.current = '还原图纸';
         setBusy('还原图纸');
         await waitForUiPaint();
+        await waitForFileStageDelayForTesting();
       }
       for (const pattern of imported.patterns) {
         await waitForUiPaint();
@@ -1473,6 +1492,7 @@ export default function App() {
       busyRef.current = '保存数据';
       setBusy('保存数据');
       await waitForUiPaint();
+      await waitForFileStageDelayForTesting();
       await updateActiveData((data) => ({
         inventory: applyDeltas(
           data.inventory,

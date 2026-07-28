@@ -1978,6 +1978,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(page.getByText("主账号 · 4 色 · 199 个")).toBeVisible();
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
 
   const excelChooserPromise = page.waitForEvent("filechooser");
   await excelImportButton.click();
@@ -2003,6 +2004,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("单色增删")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
+  await expect(page.getByLabel("正在处理：解析 Excel")).toBeVisible();
+  await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Excel 已导入");
 
   const excelCancelChooserPromise = page.waitForEvent("filechooser");
@@ -2032,6 +2036,10 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("导入导出")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
+  await expect(page.getByLabel("正在处理：解析备份")).toBeVisible();
+  await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("正在处理：还原图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：保存数据")).toBeVisible();
   await expect(operationNotice(page)).toContainText("数据已导入");
 
   await page.getByText("数据", { exact: true }).click();
@@ -2055,6 +2063,9 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByRole("button", { name: "筛选识别异常图纸" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有图纸。")).toHaveCount(0);
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
+  await expect(page.getByLabel("正在处理：准备图纸")).toBeVisible();
+  await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await page.getByPlaceholder("图纸名称").fill("取消图纸");
@@ -2065,6 +2076,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("图纸导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(page.getByText("取消图纸")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-busy-interactions-report.json`),
@@ -2093,6 +2105,9 @@ test("busy states disable long-action controls before file selection completes",
         "busy pattern filters do not change the active pattern list",
         "file picker cancellation shows a completion notice and clears busy state",
         "long file-based actions still show completion notices after fixture selection",
+        "Excel import shows parsing and save busy phases after fixture selection",
+        "backup import shows parsing restore and save busy phases after fixture selection",
+        "pattern import shows preparation and recognition busy phases after fixture selection",
       ],
       dialogMessages,
     }, null, 2)}\n`,

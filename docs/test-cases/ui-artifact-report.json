@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T19:02:53.459Z",
+  "generatedAt": "2026-07-28T19:09:41.197Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "50954acd5a1cc12c1f00d91dc49db3104f5292a7cb01f611c51ce4fef5082c3a"
+      "sha256": "45ecea53a437c7d0df25a801e99d507703b0c9195e366c466938c806aa6e4fe5"
     },
     {
       "file": "App.tsx",
-      "sha256": "6464873d9702081fff3fe31000ddef0036fd243ab706636b7775099cef5342e0"
+      "sha256": "a21412e9ccb50be288ce6af2d1597792fe3778502ba7b3ed2669d615d9f54815"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5c444ea4ff6b1990338e2d8e6b35d8a33cb4f9276c251de2b2c4f444a3ba98bc"
+      "sha256": "8248fc9883b321ce58e6741a9c0ec635b15828605e5649be0c8c76081da11921"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39197,
+      "bytes": 38203,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92553,
+      "bytes": 92617,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100714,
+      "bytes": 94263,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 469134,
       "width": 1081,
       "height": 1999
     },
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 22,
+      "checkedCount": 25,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 22,
+      "checkedCount": 25,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -924,7 +924,10 @@
           "pattern filters are disabled while image selection is pending",
           "busy pattern filters do not change the active pattern list",
           "file picker cancellation shows a completion notice and clears busy state",
-          "long file-based actions still show completion notices after fixture selection"
+          "long file-based actions still show completion notices after fixture selection",
+          "Excel import shows parsing and save busy phases after fixture selection",
+          "backup import shows parsing restore and save busy phases after fixture selection",
+          "pattern import shows preparation and recognition busy phases after fixture selection"
         ],
         "reportCount": 2
       }

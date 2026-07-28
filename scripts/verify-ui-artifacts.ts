@@ -262,6 +262,9 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "busy pattern filters do not change the active pattern list",
     "file picker cancellation shows a completion notice and clears busy state",
     "long file-based actions still show completion notices after fixture selection",
+    "Excel import shows parsing and save busy phases after fixture selection",
+    "backup import shows parsing restore and save busy phases after fixture selection",
+    "pattern import shows preparation and recognition busy phases after fixture selection",
   ],
   "persistence-report": [
     "startup storage load failure recovers to editable default account",

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T19:02:55.038Z",
+  "generatedAt": "2026-07-28T19:09:42.751Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "4932a07399b2f9cee718c6b8892e90c03e2f66ef3f5836b77ad6a0d55181d004"
+      "sha256": "b8612fabf4d42bf8025c36f3fe600baa8effe6795dd25291999e632b45005315"
     },
     {
       "file": "App.tsx",
-      "sha256": "6464873d9702081fff3fe31000ddef0036fd243ab706636b7775099cef5342e0"
+      "sha256": "a21412e9ccb50be288ce6af2d1597792fe3778502ba7b3ed2669d615d9f54815"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5c444ea4ff6b1990338e2d8e6b35d8a33cb4f9276c251de2b2c4f444a3ba98bc"
+      "sha256": "8248fc9883b321ce58e6741a9c0ec635b15828605e5649be0c8c76081da11921"
     }
   ],
   "contracts": [
@@ -121,7 +121,7 @@
     {
       "id": "excel-import-feedback",
       "requirement": "Excel import exposes selection, parsing, and save busy phases with success, cancellation, or parse failure feedback.",
-      "sourceCheckCount": 9,
+      "sourceCheckCount": 13,
       "reportEvidence": [
         {
           "reports": [
@@ -142,6 +142,7 @@
           ],
           "checkedItems": [
             "Excel import shows busy live region before file selection completes",
+            "Excel import shows parsing and save busy phases after fixture selection",
             "Excel import button is disabled while the file picker is pending"
           ],
           "reportCount": 2
@@ -151,7 +152,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success and failure notices.",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 13,
       "reportEvidence": [
         {
           "reports": [
@@ -182,6 +183,7 @@
           ],
           "checkedItems": [
             "pattern import shows busy live region before image selection completes",
+            "pattern import shows preparation and recognition busy phases after fixture selection",
             "pattern name input is read-only while image selection is pending",
             "pattern import button is disabled while the file picker is pending"
           ],
@@ -192,7 +194,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 22,
+      "sourceCheckCount": 24,
       "reportEvidence": [
         {
           "reports": [
@@ -220,6 +222,7 @@
           ],
           "checkedItems": [
             "backup import shows busy live region before file selection completes",
+            "backup import shows parsing restore and save busy phases after fixture selection",
             "backup import disables data action buttons while the file picker is pending"
           ],
           "reportCount": 2
