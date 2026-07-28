@@ -358,7 +358,7 @@ const markSummaryPassed = (results: ManualResults) => {
   results.summary.completionClaim = "All required native/manual cases passed with real-device evidence in this negative verifier fixture.";
   results.summary.testedBy = "TRAE CLI";
   results.summary.executionWindow = "2026-07-28T00:00:00Z/2026-07-28T01:00:00Z";
-  results.summary.environments = ["Real Android device fixture for negative verifier"];
+  results.summary.environments = [PASSED_ENVIRONMENT];
 };
 
 const ensureTemplateEvidence = () => {
@@ -499,6 +499,36 @@ const negativeCases: NegativeCase[] = [
     mutate: (results) => {
       markSummaryPassed(results);
       results.summary.completionClaim = "All cases passed, but no real-device evidence was recorded.";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
+    id: "passed-summary-environment-missing-package",
+    expectedError: /manual summary passed environment must include app package com\.anonymous\.bead_count/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      results.summary.environments = [
+        "Real Android device model Pixel 6, Android 15 SDK 35, source revision negative-fixture-sha, build debug negative-fixture",
+      ];
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
+    id: "passed-summary-environment-missing-build-source",
+    expectedError: /manual summary passed environment must include app build or source revision/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      results.summary.environments = ["Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded"];
       for (const result of results.results) {
         result.status = "passed";
         result.environment = PASSED_ENVIRONMENT;

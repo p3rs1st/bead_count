@@ -48,6 +48,11 @@ type ManualResults = {
   results: ManualResult[];
 };
 
+type EnvironmentContext = {
+  caseId: string;
+  environment: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
@@ -690,24 +695,24 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
   }
 };
 
-const assertPassedEnvironmentCoverage = (result: ManualResult) => {
-  assert(/com\.anonymous\.bead_count/.test(result.environment), `${result.caseId} passed environment must include app package com.anonymous.bead_count`);
-  assert(/Android/i.test(result.environment), `${result.caseId} passed environment must identify the Android runtime`);
+const assertPassedEnvironmentCoverage = ({ caseId, environment }: EnvironmentContext) => {
+  assert(/com\.anonymous\.bead_count/.test(environment), `${caseId} passed environment must include app package com.anonymous.bead_count`);
+  assert(/Android/i.test(environment), `${caseId} passed environment must identify the Android runtime`);
   assert(
-    /device|simulator|emulator/i.test(result.environment),
-    `${result.caseId} passed environment must identify the native device or stable simulator`,
+    /device|simulator|emulator/i.test(environment),
+    `${caseId} passed environment must identify the native device or stable simulator`,
   );
   assert(
-    /model|Pixel|SM-|sdk_gphone|emulator|simulator/i.test(result.environment),
-    `${result.caseId} passed environment must include a device or simulator model`,
+    /model|Pixel|SM-|sdk_gphone|emulator|simulator/i.test(environment),
+    `${caseId} passed environment must include a device or simulator model`,
   );
   assert(
-    /OS|Android\s+\d+|SDK\s+\d+/i.test(result.environment),
-    `${result.caseId} passed environment must include Android OS or SDK version`,
+    /OS|Android\s+\d+|SDK\s+\d+/i.test(environment),
+    `${caseId} passed environment must include Android OS or SDK version`,
   );
   assert(
-    /build|source|commit|revision|sha/i.test(result.environment),
-    `${result.caseId} passed environment must include app build or source revision`,
+    /build|source|commit|revision|sha/i.test(environment),
+    `${caseId} passed environment must include app build or source revision`,
   );
 };
 
@@ -870,6 +875,9 @@ if (results.summary.overallStatus !== "pending") {
   for (const environment of results.summary.environments) {
     assert(environment.trim().length > 0, "manual summary environments must not contain blank entries");
     assertNoTodoPlaceholder("manual summary environment", environment);
+    if (results.summary.overallStatus === "passed") {
+      assertPassedEnvironmentCoverage({ caseId: "manual summary", environment });
+    }
   }
 }
 const blockers = requiredResults

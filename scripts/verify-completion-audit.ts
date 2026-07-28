@@ -3234,6 +3234,8 @@ const requiredManualNegativeCases = [
   "symlink-evidence",
   "passed-still-blocked",
   "passed-summary-still-blocked",
+  "passed-summary-environment-missing-package",
+  "passed-summary-environment-missing-build-source",
   "passed-environment-missing-package",
   "passed-environment-missing-device-model",
   "passed-environment-missing-android-version",
