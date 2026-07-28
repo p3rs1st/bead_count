@@ -208,6 +208,7 @@ const seedPageState = async (page: Page, state: unknown) => {
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
 const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02");
+const accountNameInput = (page: Page) => page.getByRole("textbox", { name: "账号名称", exact: true });
 
 const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
   await page.getByText("数据", { exact: true }).click();
@@ -1069,6 +1070,10 @@ test("busy states disable long-action controls before file selection completes",
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("Excel 已导入");
 
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByLabel("备用账号 重命名").click();
+  await expect(accountNameInput(page)).toHaveValue("备用账号");
+
   await page.getByText("数据", { exact: true }).click();
   const backupImportButton = page.getByRole("button", { name: "导入完整数据到当前账号" });
   const inventoryExportButton = page.getByRole("button", { name: "导出库存 Excel" });
@@ -1081,9 +1086,12 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("优先级测试图纸 选择")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("优先级测试图纸 删除")).toHaveAttribute("aria-disabled", "true");
   await page.getByText("账号", { exact: true }).click();
-  await expect(page.getByLabel("备用账号 切换")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("备用账号 重命名")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("备用账号 删除")).toHaveAttribute("aria-disabled", "true");
+  await expect(accountNameInput(page)).not.toBeEditable();
+  await expect(page.getByRole("button", { name: "取消" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "保存" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("主账号 切换")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("主账号 重命名")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("主账号 删除")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "创建并切换" })).toHaveAttribute("aria-disabled", "true");
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("数据已导入");
@@ -1112,6 +1120,7 @@ test("busy states disable long-action controls before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
         "pattern mutating controls are disabled while a file action is pending",
         "account mutating controls are disabled while a file action is pending",
+        "account rename edit controls are disabled while a file action is pending",
         "pattern import shows busy live region before image selection completes",
         "pattern import button is disabled while the file picker is pending",
         "long file-based actions still show completion notices after fixture selection",

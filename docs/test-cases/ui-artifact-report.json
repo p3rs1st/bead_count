@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T04:42:18.779Z",
+  "generatedAt": "2026-07-28T04:47:59.132Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "84575376b304d717a3be1f8868278e0aefc63d961d90b67db423c92a8c38e861"
+      "sha256": "f6994ac7f61d4e91697db4289657aeaf6644736e4b1c2a359a20f06fa8947a92"
     },
     {
       "file": "App.tsx",
-      "sha256": "5c79037ad6453197f9011158ca6d6c5d9a27c1b5161737e23307a787b3c13144"
+      "sha256": "af097c7d41c920fe4f3e1738958b5b27e65dd56919505c883da90b63b5817019"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "86410ae70e19f4d20b7c5b1ed75f9e0c8412813d15581d0632831f0d679ec032"
+      "sha256": "dd355d390598aa091e576de893e1a430f6f259d1dddd86135d757cdb447f0fdb"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32860,
+      "bytes": 33801,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 25181,
+      "bytes": 26056,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 27506,
+      "bytes": 27315,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 82816,
+      "bytes": 85955,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 61049,
+      "bytes": 64383,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 465388,
+      "bytes": 451546,
       "width": 1081,
       "height": 1999
     },
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 11,
+      "checkedCount": 12,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 11,
+      "checkedCount": 12,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -675,6 +675,7 @@
           "backup import disables data action buttons while the file picker is pending",
           "pattern mutating controls are disabled while a file action is pending",
           "account mutating controls are disabled while a file action is pending",
+          "account rename edit controls are disabled while a file action is pending",
           "pattern import shows busy live region before image selection completes",
           "pattern import button is disabled while the file picker is pending",
           "long file-based actions still show completion notices after fixture selection"

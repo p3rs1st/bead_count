@@ -926,6 +926,9 @@ export default function App() {
   };
 
   const cancelRenameAccount = () => {
+    if (isActionBusy()) {
+      return;
+    }
     setEditingAccountId(null);
     setEditingAccountName('');
   };
@@ -1363,15 +1366,23 @@ export default function App() {
                   {isEditing ? (
                     <View style={styles.accountEditArea}>
                       <TextInput
-                        style={styles.inputFull}
+                        style={[styles.inputFull, isBusy && styles.disabledInput]}
                         placeholder="账号名称"
                         value={editingAccountName}
                         onChangeText={setEditingAccountName}
+                        editable={!isBusy}
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
                         autoFocus
                       />
                       <View style={styles.accountActions}>
-                        <Pressable style={styles.compactSecondaryButton} onPress={cancelRenameAccount}>
-                          <Text style={styles.compactSecondaryButtonText}>取消</Text>
+                        <Pressable
+                          style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                          disabled={isBusy}
+                          accessibilityRole="button"
+                          accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                          onPress={cancelRenameAccount}
+                        >
+                          <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
                         </Pressable>
                         <Pressable
                           style={[styles.primaryButton, isBusy && styles.disabledButton]}
@@ -1826,6 +1837,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     backgroundColor: '#FFFFFF',
     color: '#1C242C',
+  },
+  disabledInput: {
+    borderColor: '#C8D0D9',
+    backgroundColor: '#F2F5F8',
+    color: '#7A8794',
   },
   textarea: {
     height: 132,
