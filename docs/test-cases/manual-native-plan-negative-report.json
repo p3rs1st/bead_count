@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T00:32:10.820Z",
+  "generatedAt": "2026-07-28T00:38:29.833Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "674b9c74e43e602b362ba0dc590e1977d899219808760c774ec65671c99c214f"
+      "sha256": "1f4dc78d92737d764d151bf0b3d091fd91500c5681cac4f8fd89c387a90887d9"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "e294d9b587590dd1c6a69cdfcbf768f4b5c72b57f7e920e13c43bcb1d4ae25e9"
+      "sha256": "f73f0b2b01fbdb4bd4d5ba841e7e4960a5275e0addbba2c7ac1ac5653bbc48cf"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 24,
+  "caseCount": 25,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:664:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:677:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -382,6 +382,28 @@
       ],
       "stderrTail": [
         "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-base-adb-without-online-device",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed base device evidence must include an online adb device",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",

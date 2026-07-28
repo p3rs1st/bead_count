@@ -127,6 +127,26 @@ const makeRepoRelativeTempEvidence = (fileName: string, content: string | Buffer
 const createdBaseEvidencePaths: string[] = [];
 const createdTemporaryDeviceEvidencePaths: string[] = [];
 const createdTemporaryOutsideEvidencePaths: string[] = [];
+const BASE_DEVICE_EVIDENCE_ABSOLUTE = {
+  adbDevices: path.join(DEVICE_EVIDENCE_DIR, "adb-devices.txt"),
+  deviceProps: path.join(DEVICE_EVIDENCE_DIR, "device-props.txt"),
+  currentScreen: path.join(DEVICE_EVIDENCE_DIR, "current-screen.png"),
+};
+const originalBaseDeviceEvidence = new Map<string, Buffer | null>();
+const rememberBaseDeviceEvidence = (filePath: string) => {
+  if (!originalBaseDeviceEvidence.has(filePath)) {
+    originalBaseDeviceEvidence.set(filePath, existsSync(filePath) ? readFileSync(filePath) : null);
+  }
+};
+const restoreBaseDeviceEvidence = () => {
+  for (const [filePath, content] of originalBaseDeviceEvidence) {
+    if (content === null) {
+      rmSync(filePath, { force: true });
+    } else {
+      writeFileSync(filePath, content);
+    }
+  }
+};
 const makeRepoRelativeSymlinkEvidence = (fileName: string) => {
   const outsideTarget = path.join(process.cwd(), "..", `.bead-count-${process.pid}-${fileName}.outside-target`);
   writeFileSync(outsideTarget, "Temporary outside-target evidence for negative verifier.\n");
@@ -143,12 +163,29 @@ const writeIfMissing = (filePath: string, write: () => void) => {
 };
 const ensureTemporaryBaseDeviceEvidence = () => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
-  writeIfMissing(path.join(DEVICE_EVIDENCE_DIR, "device-props.txt"), () => {
-    writeFileSync(path.join(DEVICE_EVIDENCE_DIR, "device-props.txt"), "Temporary Android device properties for negative verifier.\n");
-  });
-  writeIfMissing(path.join(DEVICE_EVIDENCE_DIR, "current-screen.png"), () => {
-    writeSubstantivePng(path.join(DEVICE_EVIDENCE_DIR, "current-screen.png"));
-  });
+  rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices);
+  rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps);
+  rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
+  writeFileSync(
+    BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
+    [
+      "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+      "exitCode=0",
+      "signal=null",
+      "",
+      "stdout:",
+      "List of devices attached",
+      "emulator-5554          device product:sdk_gphone64_x86_64 model:Pixel_6 device:emu64x transport_id:1",
+      "",
+      "stderr:",
+      "",
+    ].join("\n"),
+  );
+  writeFileSync(
+    BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
+    "Google\nPixel 6\n15\n35\nx86_64\n",
+  );
+  writeSubstantivePng(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
 };
 const passedNotesByCase: Record<string, string> = {
   "native-pattern-generated-grid":
@@ -390,6 +427,33 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-base-adb-without-online-device",
+    expectedError: /passed base device evidence must include an online adb device/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
+        [
+          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+          "exitCode=0",
+          "signal=null",
+          "",
+          "stdout:",
+          "List of devices attached",
+          "",
+          "stderr:",
+          "",
+        ].join("\n"),
+      );
+    },
+  },
+  {
     id: "passed-notes-outside-device-evidence",
     expectedError: /passed evidence must include case-specific notes under native-device-evidence/,
     mutate: (results) => {
@@ -582,6 +646,7 @@ try {
     };
   });
 } finally {
+  restoreBaseDeviceEvidence();
   rmSync(TEMP_DIR, { recursive: true, force: true });
   for (const createdPath of createdBaseEvidencePaths) {
     rmSync(createdPath, { force: true });

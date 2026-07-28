@@ -327,6 +327,18 @@ const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => 
 const isCaseNotesEvidencePath = (caseId: string, evidencePath: string) =>
   evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(`${caseId}-notes.txt`);
 
+const adbDevicesHasOnlineDevice = (value: string) =>
+  value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .some((line) => line.length > 0 && !line.startsWith("$") && !line.startsWith("List of devices") && /\bdevice\b/.test(line));
+
+const assertPassedBaseDeviceEvidence = (caseId: string) => {
+  const adbDevicesPath = `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`;
+  const adbDevicesText = readFileSync(path.join(process.cwd(), adbDevicesPath), "utf8");
+  assert(adbDevicesHasOnlineDevice(adbDevicesText), `${caseId} passed base device evidence must include an online adb device`);
+};
+
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   assert(
     result.evidence.some((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath)),
@@ -353,6 +365,7 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   for (const evidencePath of BASE_DEVICE_EVIDENCE) {
     assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
   }
+  assertPassedBaseDeviceEvidence(result.caseId);
   assert(
     result.evidence.some(
       (evidencePath) =>
