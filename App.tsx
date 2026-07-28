@@ -891,7 +891,7 @@ export default function App() {
     if (isActionBusy()) {
       return;
     }
-    await runBusy('导入 Excel', async () => {
+    await runBusy('选择 Excel', async () => {
       const { parseExcelDeltas, parseExcelDeltasBase64Responsive } = await loadFileTools();
       const deltas = isWeb
         ? await (async () => {
@@ -900,6 +900,9 @@ export default function App() {
             notifyFileSelectionCanceled('Excel 导入');
             return null;
           }
+          busyRef.current = '解析 Excel';
+          setBusy('解析 Excel');
+          await waitForUiPaint();
           return parseExcelDeltasBase64Responsive(browserFile.base64);
         })()
         : await (async () => {
@@ -917,11 +920,17 @@ export default function App() {
             notifyFileSelectionCanceled('Excel 导入');
             return null;
           }
+          busyRef.current = '解析 Excel';
+          setBusy('解析 Excel');
+          await waitForUiPaint();
           return parseExcelDeltas(file.assets[0].uri);
         })();
       if (!deltas) {
         return;
       }
+      busyRef.current = '保存库存';
+      setBusy('保存库存');
+      await waitForUiPaint();
       await applyInventoryDeltas(deltas, 'Excel 已导入');
     });
   };

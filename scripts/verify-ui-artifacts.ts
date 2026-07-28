@@ -347,7 +347,7 @@ const busyProtectedActionCoverage = [
   {
     id: "excel-import",
     action: "Excel inventory import",
-    busyLabels: ["导入 Excel"],
+    busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
     sourceChecks: [
@@ -356,8 +356,10 @@ const busyProtectedActionCoverage = [
       "if (busyRef.current) {\n      return;\n    }",
       "busyRef.current = label;",
       "busyRef.current = '';",
-      "if (isActionBusy()) {\n      return;\n    }\n    await runBusy('导入 Excel'",
-      "await runBusy('导入 Excel'",
+      "if (isActionBusy()) {\n      return;\n    }\n    await runBusy('选择 Excel'",
+      "await runBusy('选择 Excel'",
+      "setBusy('解析 Excel')",
+      "setBusy('保存库存')",
       "disabled={isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       "accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}",
@@ -411,7 +413,7 @@ const busyProtectedActionCoverage = [
   {
     id: "inventory-mutating-actions",
     action: "single and batch inventory edits",
-    busyLabels: ["保存库存", "导入 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
     sourceChecks: [
@@ -489,7 +491,7 @@ const busyProtectedActionCoverage = [
   {
     id: "pattern-mutating-actions",
     action: "pattern deduct, rollback, and delete",
-    busyLabels: ["保存图纸", "导入 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
     sourceChecks: [
@@ -511,7 +513,7 @@ const busyProtectedActionCoverage = [
   {
     id: "account-mutating-actions",
     action: "account switch, rename, delete, and create",
-    busyLabels: ["保存账号", "导入 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
     sourceChecks: [

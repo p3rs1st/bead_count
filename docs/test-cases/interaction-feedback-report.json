@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T11:13:33.096Z",
+  "generatedAt": "2026-07-28T11:19:50.917Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "0c51c9de34a08291f33b569cf739a86ecd00747a6c9fbd3f662e776e13b17aca"
+      "sha256": "be96a02fb8de7e89993a7e02a4d930fa46293149855ed38c160fcf61aa9ae7f0"
     },
     {
       "file": "App.tsx",
-      "sha256": "63716592ca56b7bd17006979b59f4c637d9bc0a53bf014fe6aabd0afb30c4156"
+      "sha256": "370c2fdc5a790069bc388c908f3a9a7a5746472eb4ae8e88ab5a216aff0c8cae"
     },
     {
       "file": "src/lib/files.ts",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7e87bc0c30bc20c6357ebce1ce787553911bae010d78abcfec77e71982b64b8d"
+      "sha256": "15e2797a20946dca1b2344c6055198af40842d3690373afbe78293e6a7a15bf3"
     }
   ],
   "contracts": [
@@ -88,8 +88,8 @@
     },
     {
       "id": "excel-import-feedback",
-      "requirement": "Excel import shows busy feedback before file selection, yields before parsing, and reports success, cancellation, or parse failure.",
-      "sourceCheckCount": 6,
+      "requirement": "Excel import exposes selection, parsing, and save busy phases with success, cancellation, or parse failure feedback.",
+      "sourceCheckCount": 8,
       "reportEvidence": [
         {
           "reports": [

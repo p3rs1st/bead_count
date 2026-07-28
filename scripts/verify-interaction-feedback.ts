@@ -135,11 +135,13 @@ const contracts: FeedbackContract[] = [
   },
   {
     id: "excel-import-feedback",
-    requirement: "Excel import shows busy feedback before file selection, yields before parsing, and reports success, cancellation, or parse failure.",
+    requirement: "Excel import exposes selection, parsing, and save busy phases with success, cancellation, or parse failure feedback.",
     sourceChecks: [
-      { file: "App.tsx", snippet: "await runBusy('导入 Excel', async () =>" },
+      { file: "App.tsx", snippet: "await runBusy('选择 Excel', async () =>" },
+      { file: "App.tsx", snippet: "busyRef.current = '解析 Excel';\n          setBusy('解析 Excel');" },
       { file: "App.tsx", snippet: "parseExcelDeltasBase64Responsive(browserFile.base64)" },
       { file: "App.tsx", snippet: "parseExcelDeltas(file.assets[0].uri)" },
+      { file: "App.tsx", snippet: "busyRef.current = '保存库存';\n      setBusy('保存库存');" },
       { file: "App.tsx", snippet: "await applyInventoryDeltas(deltas, 'Excel 已导入');" },
       { file: "tests/web-ui.spec.ts", snippet: "Excel import shows busy live region before file selection completes" },
       { file: "tests/web-ui.spec.ts", snippet: "empty Excel import shows failure notice and preserves inventory" },

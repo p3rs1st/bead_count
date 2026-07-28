@@ -387,10 +387,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "excel-import",
     action: "Excel inventory import",
-    busyLabels: ["导入 Excel"],
+    busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 14,
+    sourceCheckCount: 16,
   },
   {
     id: "pattern-import",
@@ -411,7 +411,7 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "inventory-mutating-actions",
     action: "single and batch inventory edits",
-    busyLabels: ["保存库存", "导入 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
     sourceCheckCount: 7,
@@ -443,7 +443,7 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "pattern-mutating-actions",
     action: "pattern deduct, rollback, and delete",
-    busyLabels: ["保存图纸", "导入 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
     sourceCheckCount: 13,
@@ -451,7 +451,7 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "account-mutating-actions",
     action: "account switch, rename, delete, and create",
-    busyLabels: ["保存账号", "导入 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
     sourceCheckCount: 15,

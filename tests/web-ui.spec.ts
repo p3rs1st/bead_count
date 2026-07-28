@@ -1365,7 +1365,7 @@ test("busy states disable long-action controls before file selection completes",
 
   const excelChooserPromise = page.waitForEvent("filechooser");
   await excelImportButton.click();
-  await expect(page.getByLabel("正在处理：导入 Excel")).toBeVisible();
+  await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByPlaceholder("mard").first()).not.toBeEditable();
   await expect(page.getByPlaceholder("coco").first()).not.toBeEditable();
@@ -1391,11 +1391,11 @@ test("busy states disable long-action controls before file selection completes",
 
   const excelCancelChooserPromise = page.waitForEvent("filechooser");
   await excelImportButton.click();
-  await expect(page.getByLabel("正在处理：导入 Excel")).toBeVisible();
+  await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await (await excelCancelChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("已取消选择文件");
   await expect(operationNotice(page)).toContainText("Excel 导入未执行，数据未改变。");
-  await expect(page.getByLabel("正在处理：导入 Excel")).toHaveCount(0);
+  await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
   await expect(page.getByText("主账号 · 4 色 · 212 个")).toBeVisible();
 
   await page.getByText("账号", { exact: true }).click();
