@@ -504,10 +504,14 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
         result.evidence.includes("docs/test-cases/web-visual-review-report.json"),
       "human-visual-review passed evidence must include saved Web visual review reports",
     );
+    const visualMediaEvidence = result.evidence.filter((evidencePath) => isVisualReviewNativeMediaEvidencePath(evidencePath));
     assert(
-      result.evidence.some((evidencePath) => isVisualReviewNativeMediaEvidencePath(evidencePath)),
+      visualMediaEvidence.length > 0,
       "human-visual-review passed evidence must include visual-review native screen image or video evidence",
     );
+    for (const mediaPath of visualMediaEvidence) {
+      assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, onlineSerials);
+    }
     return;
   }
 

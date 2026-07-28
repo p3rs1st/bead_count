@@ -862,6 +862,60 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-human-review-screenshot-status-missing",
+    expectedError: /human-visual-review passed native screenshot evidence must include docs\/test-cases\/native-device-evidence\/human-visual-review-negative-temp-screenshot-status\.txt/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "human-visual-review");
+      assert(target, "human-visual-review result must exist");
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
+      assert(mediaPath, "visual-review PNG evidence must exist in fixture");
+      rmSync(screenshotStatusPathFor(mediaPath), { force: true });
+    },
+  },
+  {
+    id: "passed-human-review-screenshot-status-wrong-output",
+    expectedError: /human-visual-review passed native screenshot evidence must write adb screencap to docs\/test-cases\/native-device-evidence\/human-visual-review-negative-temp\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "human-visual-review");
+      assert(target, "human-visual-review result must exist");
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
+      assert(mediaPath, "visual-review PNG evidence must exist in fixture");
+      writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-visual-screen.png`));
+    },
+  },
+  {
+    id: "passed-human-review-screenshot-status-serial-mismatch",
+    expectedError: /human-visual-review passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/human-visual-review-negative-temp\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "human-visual-review");
+      assert(target, "human-visual-review result must exist");
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
+      assert(mediaPath, "visual-review PNG evidence must exist in fixture");
+      writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
+    },
+  },
+  {
     id: "passed-missing-semantic-outcome",
     expectedError: /passed outcome must mention F2=40 count/,
     mutate: (results) => {
