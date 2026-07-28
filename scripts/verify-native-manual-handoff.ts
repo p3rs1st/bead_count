@@ -1,0 +1,464 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type ManualCase = {
+  id: string;
+  category: string;
+  title: string;
+  required: boolean;
+  fixtures: string[];
+  requiredEvidence: string[];
+};
+
+type ManualPlan = {
+  schemaVersion: number;
+  fixtures: Array<{ id: string; path: string; required: boolean }>;
+  cases: ManualCase[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-report.json");
+const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
+const BASE_DEVICE_EVIDENCE = [
+  `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
+  `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
+  `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+] as const;
+const REQUIRED_CASE_IDS = [
+  "native-pattern-generated-grid",
+  "native-pattern-downloaded-webp",
+  "native-backup-import",
+  "native-export-share-sheets",
+  "native-runtime-responsiveness",
+  "native-zoom-gesture",
+  "human-visual-review",
+] as const;
+const REQUIRED_APPLY_NEGATIVE_CASES = [
+  "reject-live-result-target",
+  "reject-generated-draft-path",
+  "reject-template-path",
+  "reject-copied-draft-placeholder",
+  "reject-copied-template-placeholder",
+  "reject-invalid-json-candidate",
+  "reject-symlink-candidate",
+  "reject-report-shape-candidate",
+  "reject-malformed-result-object",
+  "reject-pending-only-candidate",
+  "rollback-after-postcheck-failure",
+  "reject-missing-candidate",
+] as const;
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-handoff.ts",
+  "package.json",
+  "scripts/verify-local-audit.ts",
+  "scripts/verify-completion-audit.ts",
+  "scripts/generate-native-manual-result-draft.ts",
+  "scripts/apply-native-manual-results.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-manual-runbook.md",
+  "docs/test-cases/native-manual-runbook-report.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
+  "docs/test-cases/native-manual-result-apply-negative-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
+  "docs/test-cases/native-case-evidence-capture-report.json",
+] as const;
+
+const repoPath = (relativePath: string) => path.join(process.cwd(), relativePath);
+const readText = (relativePath: string) => readFileSync(repoPath(relativePath), "utf8");
+const readJson = <T>(relativePath: string) => JSON.parse(readText(relativePath)) as T;
+const existsInRepo = (relativePath: string) => existsSync(repoPath(relativePath));
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(repoPath(relativePath))).digest("hex");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const requireFile = (relativePath: string) => {
+  assert(existsInRepo(relativePath), `${relativePath} is missing`);
+  assert(statSync(repoPath(relativePath)).isFile(), `${relativePath} must be a file`);
+  assert(statSync(repoPath(relativePath)).size > 0, `${relativePath} must not be empty`);
+};
+const assertSameOrderedIds = (label: string, actualIds: string[]) => {
+  assert.deepEqual(actualIds, [...REQUIRED_CASE_IDS], `${label} must keep the required case order`);
+};
+
+for (const relativePath of sourceSnapshotPaths) {
+  requireFile(relativePath);
+}
+
+const packageJson = readJson<{ scripts: Record<string, string> }>("package.json");
+const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const runbook = readText("docs/test-cases/native-manual-runbook.md");
+const localAuditSource = readText("scripts/verify-local-audit.ts");
+const completionAuditSource = readText("scripts/verify-completion-audit.ts");
+const draftSource = readText("scripts/generate-native-manual-result-draft.ts");
+const applySource = readText("scripts/apply-native-manual-results.ts");
+const runbookReport = readJson<{
+  passed: boolean;
+  plan: string;
+  caseCount: number;
+  fixtureCount: number;
+  categories: string[];
+  caseCoverage: Array<{ id: string; category: string; fixtureCount: number; requiredEvidenceCount: number }>;
+  verifiedReferences: { files: string[]; fixturePaths: string[]; commands: string[] };
+  fixtureStaging: { file: string; deviceDirectory: string; fixturesReadyOnDevice: boolean; result: string };
+  appLaunchPrep: { file: string; status: string; launchReady: boolean; result: string };
+  caseEvidenceCapture: {
+    file: string;
+    status: string;
+    result: string;
+    commandExamples: Record<string, string>;
+    notesTemplates: Record<string, string>;
+    capturedArtifacts: Record<string, string>;
+  };
+  draft: { evidenceCoverage: Array<{ id: string; evidenceCount: number; baseEvidencePresent: boolean; caseSpecificEvidenceCount: number }> };
+  apply: { file: string; negativeReport: string; negativeCaseCount: number; status: string; applied: boolean; target: string };
+  limitation: string;
+}>("docs/test-cases/native-manual-runbook-report.json");
+const draft = readJson<{
+  schemaVersion: number;
+  summary: { overallStatus: string; completionClaim: string };
+  results: Array<{ caseId: string; status: string; evidence: string[]; requiredOutcomeNotes: string[]; observations: string }>;
+}>("docs/test-cases/manual-native-results.device-draft.json");
+const draftReport = readJson<{
+  passed: boolean;
+  draft: string;
+  plan: string;
+  caseCount: number;
+  resultStatus: { overallStatus: string; passed: number; pending: number; blocked: number; failed: number };
+  evidenceCounts: Record<string, number>;
+  requiredOutcomeNotes: Record<string, string[]>;
+  limitation: string;
+}>("docs/test-cases/native-manual-result-draft-report.json");
+const applyReport = readJson<{
+  passed: boolean;
+  status: "not_requested" | "rejected" | "applied";
+  applied: boolean;
+  candidate: string | null;
+  target: string;
+  validationCommand: string;
+  applyCommand: string;
+  limitation: string;
+}>("docs/test-cases/native-manual-result-apply-report.json");
+const applyNegativeReport = readJson<{
+  passed: boolean;
+  caseCount: number;
+  cases: Array<{ id: string; passed: boolean }>;
+  finalApplyReport: string;
+  limitation: string;
+}>("docs/test-cases/native-manual-result-apply-negative-report.json");
+const fixtureStagingReport = readJson<{
+  passed: boolean;
+  localFixtures: Array<{ id: string; localPath: string; devicePath: string; present: boolean; bytes: number }>;
+  deviceDirectory: string;
+  assessment: { fixturesReadyOnDevice: boolean; result: string };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>("docs/test-cases/native-fixture-staging-report.json");
+const appLaunchPrepReport = readJson<{
+  passed: boolean;
+  status: "blocked" | "launched";
+  app: { packageName: string; mainActivity: string };
+  assessment: { launchReady: boolean; result: string };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>("docs/test-cases/native-app-launch-prep-report.json");
+const caseEvidenceCaptureReport = readJson<{
+  passed: boolean;
+  plan: string;
+  caseCount: number;
+  commandExamples: Record<string, string>;
+  notesTemplates: Record<string, string>;
+  capturedArtifacts: Record<string, string>;
+  assessment: { captureReady: boolean; result: string };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>("docs/test-cases/native-case-evidence-capture-report.json");
+
+assert.equal(packageJson.scripts["native-manual-handoff"], undefined, "unexpected bare native-manual-handoff script name");
+assert.equal(
+  packageJson.scripts["test:native-manual-handoff"],
+  "tsx scripts/verify-native-manual-handoff.ts",
+  "package.json must expose the native/manual handoff verifier",
+);
+assert(localAuditSource.includes("test:native-manual-handoff"), "local audit must run the native/manual handoff verifier");
+assert(
+  completionAuditSource.includes("docs/test-cases/native-manual-handoff-report.json"),
+  "completion audit must require the native/manual handoff report",
+);
+assert(
+  completionAuditSource.includes("nativeManualHandoff") &&
+    completionAuditSource.includes("expectedNativeManualHandoffSourceSnapshotFiles"),
+  "completion audit must validate native/manual handoff evidence and source snapshots",
+);
+
+assert.equal(plan.schemaVersion, 1, "manual/native plan schema version changed unexpectedly");
+assertSameOrderedIds("manual/native plan cases", plan.cases.map((manualCase) => manualCase.id));
+assert(plan.cases.every((manualCase) => manualCase.required), "all manual/native cases must remain required until completion");
+assert.equal(runbookReport.passed, true, "native manual runbook report must pass before handoff verification");
+assert.equal(runbookReport.plan, "docs/test-cases/manual-native-plan.json", "runbook report must point at the manual/native plan");
+assert.equal(runbookReport.caseCount, plan.cases.length, "runbook case count must match plan case count");
+assert.equal(runbookReport.fixtureCount, plan.fixtures.length, "runbook fixture count must match plan fixture count");
+assertSameOrderedIds("runbook coverage cases", runbookReport.caseCoverage.map((manualCase) => manualCase.id));
+assertSameOrderedIds("runbook draft coverage cases", runbookReport.draft.evidenceCoverage.map((manualCase) => manualCase.id));
+
+const requiredFixturePaths = plan.fixtures.filter((fixture) => fixture.required).map((fixture) => fixture.path);
+for (const fixturePath of requiredFixturePaths) {
+  assert(runbook.includes(fixturePath), `runbook must document fixture path ${fixturePath}`);
+  assert(
+    runbookReport.verifiedReferences.fixturePaths.includes(fixturePath),
+    `runbook report must expose fixture path ${fixturePath}`,
+  );
+  assert(existsInRepo(fixturePath), `required native/manual fixture must exist: ${fixturePath}`);
+}
+const stagedFixturePaths = new Set(fixtureStagingReport.localFixtures.map((fixture) => fixture.localPath));
+for (const fixturePath of requiredFixturePaths.filter((fixturePath) => fixturePath !== "docs/test-cases/ui")) {
+  assert(stagedFixturePaths.has(fixturePath), `fixture staging must include file fixture ${fixturePath}`);
+}
+assert.equal(fixtureStagingReport.passed, true, "fixture staging report must pass");
+assert.equal(fixtureStagingReport.deviceDirectory, "/sdcard/Download/bead-count-test-fixtures", "fixture staging target directory changed");
+assert(fixtureStagingReport.localFixtures.every((fixture) => fixture.present && fixture.bytes > 0), "staged local fixtures must exist");
+
+assert.equal(draft.schemaVersion, 1, "manual/native device draft schema version changed unexpectedly");
+assert.equal(draft.summary.overallStatus, "pending", "generated device draft must stay pending");
+assert(/Draft only/.test(draft.summary.completionClaim), "generated device draft must state it is a draft only");
+assertSameOrderedIds("device draft results", draft.results.map((result) => result.caseId));
+assert.deepEqual(
+  draft.results.map((result) => result.status),
+  REQUIRED_CASE_IDS.map(() => "pending"),
+  "generated device draft must not mark any case executed",
+);
+assert.equal(draftReport.passed, true, "native manual draft report must pass");
+assert.equal(draftReport.resultStatus.pending, REQUIRED_CASE_IDS.length, "draft report must keep every required case pending");
+assert.equal(draftReport.resultStatus.passed, 0, "draft report must not pass cases");
+assert.equal(draftReport.resultStatus.blocked, 0, "draft report must not block cases");
+assert.equal(draftReport.resultStatus.failed, 0, "draft report must not fail cases");
+assert(/must not be treated as completion evidence/.test(draftReport.limitation), "draft report must keep completion boundary explicit");
+assert(draftSource.includes("baseDeviceEvidence"), "draft generator must include base device evidence");
+assert(draftSource.includes("suggestedEvidenceByCase"), "draft generator must include per-case evidence suggestions");
+for (const result of draft.results) {
+  assert(BASE_DEVICE_EVIDENCE.every((evidencePath) => result.evidence.includes(evidencePath)), `${result.caseId} draft is missing base device evidence`);
+  assert(
+    result.evidence.some((evidencePath) => evidencePath.endsWith(`${result.caseId}-notes.txt`)),
+    `${result.caseId} draft must include the passed notes evidence path`,
+  );
+  assert(
+    result.requiredOutcomeNotes.length >= 2 &&
+      draftReport.requiredOutcomeNotes[result.caseId]?.length === result.requiredOutcomeNotes.length,
+    `${result.caseId} required outcome prompts must be mirrored in the draft report`,
+  );
+  const nativePngEvidence = result.evidence.filter((evidencePath) => evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".png"));
+  for (const evidencePath of nativePngEvidence) {
+    if (evidencePath === `${DEVICE_EVIDENCE_DIR}/current-screen.png`) {
+      continue;
+    }
+    const statusPath = `${evidencePath.slice(0, -".png".length)}-screenshot-status.txt`;
+    assert(result.evidence.includes(statusPath), `${result.caseId} PNG evidence must include matching status artifact ${statusPath}`);
+  }
+  const nativeMp4Evidence = result.evidence.filter((evidencePath) => evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".mp4"));
+  for (const evidencePath of nativeMp4Evidence) {
+    const statusPath = `${evidencePath.slice(0, -".mp4".length)}-screenrecord-status.txt`;
+    assert(result.evidence.includes(statusPath), `${result.caseId} MP4 evidence must include matching status artifact ${statusPath}`);
+  }
+}
+
+assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
+assert.equal(caseEvidenceCaptureReport.plan, "docs/test-cases/manual-native-plan.json", "case evidence capture must use the manual/native plan");
+assert.equal(caseEvidenceCaptureReport.caseCount, REQUIRED_CASE_IDS.length, "case evidence capture case count changed");
+assert.equal(caseEvidenceCaptureReport.manualCasesStillRequired, true, "case evidence capture must not replace manual/native execution");
+assert(/does not execute native picker/.test(caseEvidenceCaptureReport.limitation), "case evidence capture limitation must keep execution boundary explicit");
+for (const caseId of REQUIRED_CASE_IDS) {
+  assert(
+    caseEvidenceCaptureReport.commandExamples[caseId]?.includes(`CASE_ID=${caseId}`) &&
+      caseEvidenceCaptureReport.commandExamples[caseId]?.includes("npm run test:native-case-evidence"),
+    `${caseId} must have an executable capture command example`,
+  );
+  assert.equal(
+    caseEvidenceCaptureReport.notesTemplates[caseId],
+    `${DEVICE_EVIDENCE_DIR}/${caseId}-notes.template.txt`,
+    `${caseId} notes template name changed unexpectedly`,
+  );
+  assert(existsInRepo(caseEvidenceCaptureReport.notesTemplates[caseId]), `${caseId} notes template must exist`);
+  assert(runbook.includes(`${caseId}-notes.txt`), `${caseId} runbook must name the passed notes evidence file`);
+}
+
+assert.equal(appLaunchPrepReport.passed, true, "native app launch prep report must pass");
+assert.equal(appLaunchPrepReport.app.packageName, "com.anonymous.bead_count", "native app package changed");
+assert.equal(appLaunchPrepReport.app.mainActivity, "com.anonymous.bead_count/.MainActivity", "native app main activity changed");
+assert.equal(appLaunchPrepReport.manualCasesStillRequired, true, "app launch prep must not replace manual/native execution");
+assert(/must not be treated as completion evidence/.test(appLaunchPrepReport.limitation), "app launch prep limitation must keep completion boundary explicit");
+assert.equal(runbookReport.appLaunchPrep.result, appLaunchPrepReport.assessment.result, "runbook report app launch prep result mismatch");
+assert.equal(runbookReport.caseEvidenceCapture.result, caseEvidenceCaptureReport.assessment.result, "runbook report case capture result mismatch");
+assert.equal(runbookReport.fixtureStaging.result, fixtureStagingReport.assessment.result, "runbook report fixture staging result mismatch");
+
+assert.equal(applyReport.passed, true, "native manual result apply report must pass");
+assert.equal(applyReport.status, "not_requested", "apply report must stay no-op without a tester candidate");
+assert.equal(applyReport.applied, false, "apply report must not apply without a tester candidate");
+assert.equal(applyReport.candidate, null, "no-op apply report must not keep a candidate");
+assert.equal(applyReport.target, "docs/test-cases/manual-native-results.json", "apply target changed unexpectedly");
+assert(
+  applyReport.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
+    applyReport.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+  "apply report must expose validation and apply commands",
+);
+assert(
+  /rejects symlink candidates/.test(applyReport.limitation) && /generated template, device draft/.test(applyReport.limitation),
+  "apply report limitation must document rejected candidate sources",
+);
+assert(applySource.includes("disallowedSources"), "apply helper must explicitly disallow unsafe source files");
+assert(applySource.includes("FORCE_POSTCHECK_FAILURE"), "apply helper must support rollback verification");
+assert.equal(applyNegativeReport.passed, true, "native manual apply negative report must pass");
+assert(applyNegativeReport.caseCount >= REQUIRED_APPLY_NEGATIVE_CASES.length, "apply negative report must cover all required invalid candidates");
+assert.deepEqual(applyNegativeReport.cases.filter((caseResult) => !caseResult.passed), [], "all apply negative cases must pass");
+const applyNegativeCaseIds = new Set(applyNegativeReport.cases.map((caseResult) => caseResult.id));
+for (const requiredCase of REQUIRED_APPLY_NEGATIVE_CASES) {
+  assert(applyNegativeCaseIds.has(requiredCase), `apply negative report must include ${requiredCase}`);
+}
+assert.equal(
+  applyNegativeReport.finalApplyReport,
+  "docs/test-cases/native-manual-result-apply-report.json",
+  "apply negative report must reset the no-op apply report",
+);
+assert(
+  /rolls back post-apply verification failures/.test(applyNegativeReport.limitation) &&
+    /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
+  "apply negative report limitation must keep rollback boundary explicit",
+);
+
+const requiredRunbookCommands = [
+  "npm run test:native-device-evidence",
+  "npm run test:native-fixture-staging",
+  "npm run test:native-app-launch-prep",
+  "npm run test:native-case-evidence",
+  "npm run test:native-result-draft",
+  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+  "npm run test:native-result-apply-negative",
+  "npm run test:native-manual-handoff",
+  "npm run test:manual-plan",
+  "npm run test:completion-audit",
+  "git diff --check",
+] as const;
+for (const command of requiredRunbookCommands) {
+  assert(runbook.includes(command), `runbook must include command: ${command}`);
+  if (command.startsWith("npm run ") && command !== "npm run test:completion-audit") {
+    const scriptName = command.replace(/^npm run /, "").split(/\s+/)[0];
+    assert(packageJson.scripts[scriptName], `package.json is missing script for ${command}`);
+  }
+}
+
+const boundaryLiterals = [
+  "manual-native-results.device-draft.json",
+  "not execution evidence",
+  "must not be treated as completion evidence",
+  "Do not mark a case as `passed` from collector output alone",
+  "does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows",
+  "never updates `manual-native-results.json` or marks a case as passed",
+  "Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/`",
+  "Every non-visual-review case must also include at least one case-specific evidence path and one case-specific notes file",
+] as const;
+for (const literal of boundaryLiterals) {
+  assert(runbook.includes(literal), `runbook must keep boundary text: ${literal}`);
+}
+
+const handoffReportReferences = [
+  "scripts/verify-native-manual-handoff.ts",
+  "docs/test-cases/native-manual-handoff-report.json",
+  "npm run test:native-manual-handoff",
+] as const;
+for (const reference of handoffReportReferences) {
+  assert(localAuditSource.includes(reference), `local audit must reference ${reference}`);
+  assert(completionAuditSource.includes(reference), `completion audit must reference ${reference}`);
+}
+
+const planCases = plan.cases.map((manualCase) => ({
+  id: manualCase.id,
+  category: manualCase.category,
+  fixtureCount: manualCase.fixtures.length,
+  requiredEvidenceCount: manualCase.requiredEvidence.length,
+  draftEvidenceCount: draftReport.evidenceCounts[manualCase.id],
+  captureCommand: caseEvidenceCaptureReport.commandExamples[manualCase.id],
+  notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],
+}));
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  plan: {
+    file: "docs/test-cases/manual-native-plan.json",
+    caseCount: plan.cases.length,
+    requiredCaseCount: plan.cases.filter((manualCase) => manualCase.required).length,
+    fixtureCount: plan.fixtures.length,
+    caseIds: plan.cases.map((manualCase) => manualCase.id),
+    requiredFixturePaths,
+  },
+  runbook: {
+    file: "docs/test-cases/native-manual-runbook.md",
+    report: "docs/test-cases/native-manual-runbook-report.json",
+    commandCount: requiredRunbookCommands.length,
+    requiredCommands: requiredRunbookCommands,
+  },
+  fixtureStaging: {
+    file: "docs/test-cases/native-fixture-staging-report.json",
+    deviceDirectory: fixtureStagingReport.deviceDirectory,
+    fixtureCount: fixtureStagingReport.localFixtures.length,
+    result: fixtureStagingReport.assessment.result,
+    manualCasesStillRequired: fixtureStagingReport.manualCasesStillRequired,
+  },
+  appLaunchPrep: {
+    file: "docs/test-cases/native-app-launch-prep-report.json",
+    packageName: appLaunchPrepReport.app.packageName,
+    mainActivity: appLaunchPrepReport.app.mainActivity,
+    result: appLaunchPrepReport.assessment.result,
+    manualCasesStillRequired: appLaunchPrepReport.manualCasesStillRequired,
+  },
+  caseEvidenceCapture: {
+    file: "docs/test-cases/native-case-evidence-capture-report.json",
+    result: caseEvidenceCaptureReport.assessment.result,
+    manualCasesStillRequired: caseEvidenceCaptureReport.manualCasesStillRequired,
+    commandExamples: caseEvidenceCaptureReport.commandExamples,
+    notesTemplates: caseEvidenceCaptureReport.notesTemplates,
+    capturedArtifacts: caseEvidenceCaptureReport.capturedArtifacts,
+  },
+  draft: {
+    file: "docs/test-cases/manual-native-results.device-draft.json",
+    report: "docs/test-cases/native-manual-result-draft-report.json",
+    overallStatus: draftReport.resultStatus.overallStatus,
+    pending: draftReport.resultStatus.pending,
+    passed: draftReport.resultStatus.passed,
+    blocked: draftReport.resultStatus.blocked,
+    failed: draftReport.resultStatus.failed,
+  },
+  apply: {
+    file: "docs/test-cases/native-manual-result-apply-report.json",
+    negativeReport: "docs/test-cases/native-manual-result-apply-negative-report.json",
+    status: applyReport.status,
+    applied: applyReport.applied,
+    target: applyReport.target,
+    rejectedCandidateCases: [...REQUIRED_APPLY_NEGATIVE_CASES],
+  },
+  auditIntegration: {
+    packageScript: "test:native-manual-handoff",
+    localAuditStep: "native-manual-handoff",
+    completionAuditArtifact: "docs/test-cases/native-manual-handoff-report.json",
+    completionAuditSnapshotKey: "nativeManualHandoff",
+  },
+  caseHandoff: planCases,
+  limitation:
+    "This verifier checks that the native/manual execution handoff is synchronized across plan, runbook, draft, apply helpers, and audits. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual handoff verification passed: ${plan.cases.length} cases synchronized.`);

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T10:22:41.669Z",
+  "generatedAt": "2026-07-28T10:40:11.861Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "745a3aea5b8d1313b2afd3d9a8438f58a22c7b9c97462e1b218dbba130b19ae1"
+      "sha256": "c7d087167559358d57b0e2ffef42c5f6afc271d92f90f696dae39616f56f9c1f"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "24e6a63463d75244b1f3347670f920d98254c61e3e4bd2a75d50bd92fb1d367e"
+      "sha256": "6780d6af9d75eada5d398303a4f455efe639c7ebbd562503d1e0a5a9d52d100e"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "45dd56fbe27185ef3b6812b8d133692ff4f7eb040787765cb9f0104d20bc6bd1"
+      "sha256": "4f839d47e1a19ef5bcacf2dc6dd828a269d75968dcc42211c7c635cce5784615"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "4ed155591bb6273ef0eaff430b2514ebb45735106c253fad6107ae9a8a5f37cc"
+      "sha256": "273016fa7b7dce5713122c04db3459e64b1a0e855b85d73754785a6cef82a813"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "9331eb7f49a32e7cf33606a710b585bd385abe90e91268c6deaf52ce2d31e576"
+      "sha256": "550756ec8de4d336792743d6310969b341275736087e8c8f6a36c37af3a751c8"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "c152f65baf3b43d8d0e2230be5552b3ddc7f4a10457eb054b6d0e9a96102829b"
+      "sha256": "a347cdaab3e930005a87dd496eec5a4676ee7c8e8df8092222afd199d5919178"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "4a34afe31ba3ef2a6be9ddae593cfcc5ec634abaae881edf3c96148561fac657"
+      "sha256": "575a6825b629266c5da28fa2028d916571a9ee0cbc69a77c95c8bbed36ccf830"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "71f01ab17ba16aa15a8779721bd0bee5992393bb034c5bc93dba36b54c78860d"
+      "sha256": "145ad034b2b77f6e78291c238df747171929e7ff69f74e7b2bd25a1e19410daa"
     }
   ],
   "passed": true,
@@ -140,6 +140,7 @@
       "npm run test:native-result-draft",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
       "npm run test:native-result-apply-negative",
+      "npm run test:native-manual-handoff",
       "npm run typecheck",
       "npm run test:manual-plan",
       "npm run test:completion-audit",

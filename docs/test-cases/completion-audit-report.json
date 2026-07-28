@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T10:23:16.559Z",
+  "generatedAt": "2026-07-28T10:40:35.102Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -327,6 +327,7 @@
         "docs/test-cases/native-device-evidence-report.json stores the current connected-device evidence collection result",
         "docs/test-cases/native-app-launch-prep-report.json stores APK install and foreground-launch readiness for a connected adb target",
         "docs/test-cases/native-case-evidence-capture-report.json stores per-case native screenshot/focus/logcat capture readiness and command examples",
+        "docs/test-cases/native-manual-handoff-report.json verifies native/manual handoff consistency across the plan, runbook, draft, apply helpers, and audits",
         "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
         "docs/verification.md lists commands, generated cases, manual plan, and environment notes"
       ],
@@ -335,6 +336,7 @@
         "docs/test-cases/web-ui-run-report.json",
         "docs/test-cases/manual-native-plan.json",
         "docs/test-cases/native-manual-runbook.md",
+        "docs/test-cases/native-manual-handoff-report.json",
         "docs/test-cases/native-app-launch-prep-report.json",
         "docs/test-cases/native-case-evidence-capture-report.json",
         "docs/test-cases/native-direct-build-attempt-report.json",
@@ -342,6 +344,7 @@
       ],
       "commands": [
         "npm run test:web-run-report",
+        "npm run test:native-manual-handoff",
         "npm run test:local-audit",
         "npm run test:completion-audit"
       ],
@@ -429,6 +432,7 @@
         "docs/test-cases/local-audit-report.json records the locally executable sweep",
         "docs/test-cases/web-ui-run-report.json records the fresh 22-test Playwright Web UI matrix",
         "docs/test-cases/manual-native-plan.json covers native/manual cases that Web automation cannot prove",
+        "docs/test-cases/native-manual-handoff-report.json verifies native/manual evidence naming, fixture staging, draft, safe apply, and audit integration before device results are applied",
         "docs/test-cases/manual-native-plan-negative-report.json records invalid native/manual result shapes rejected by the verifier",
         "docs/test-cases/completion-audit-report.json maps objective requirements to concrete artifacts, commands, and blocker gaps"
       ],
@@ -436,11 +440,13 @@
         "docs/test-cases/local-audit-report.json",
         "docs/test-cases/web-ui-run-report.json",
         "docs/test-cases/manual-native-plan.json",
+        "docs/test-cases/native-manual-handoff-report.json",
         "docs/test-cases/manual-native-plan-negative-report.json",
         "docs/test-cases/completion-audit-report.json"
       ],
       "commands": [
         "npm run test:web-run-report",
+        "npm run test:native-manual-handoff",
         "npm run test:local-audit",
         "npm run test:manual-plan-negative",
         "npm run test:completion-audit"
@@ -677,17 +683,17 @@
     ]
   },
   "verifiedArtifacts": {
-    "localAuditSteps": 25,
+    "localAuditSteps": 26,
     "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
     "sourceSnapshots": {
       "localAudit": [
         {
           "file": "scripts/verify-local-audit.ts",
-          "sha256": "a1d70762ffbdbcbd109caead8a61e0dcbeb6fc791a9f6b894fe75389817521b4"
+          "sha256": "c6b9b81c0938e5656acff9e9e91a2cf101a3d4b2ae0d003b23036780f2ffc1ff"
         },
         {
           "file": "package.json",
-          "sha256": "348e4e54ba2e4159e3edf200e1ae5403f6f0e32e3bb1f1a51071a048dab44998"
+          "sha256": "c31eae41b6cf86944351ec2f990743595008dbf28f666a932d8a9320943713f7"
         },
         {
           "file": "scripts/verify-interaction-feedback.ts",
@@ -696,6 +702,10 @@
         {
           "file": "scripts/verify-design-system.ts",
           "sha256": "d74a6c915cde3a74a9ca195b5930f009576bed5a45c15b58d5bab557f52fff3f"
+        },
+        {
+          "file": "scripts/verify-native-manual-handoff.ts",
+          "sha256": "b0f5b3e54cbaf9cb65ffade9c83d2bf306ee77dcda75ff859f0d2d7c47c027b8"
         }
       ],
       "core": [
@@ -739,7 +749,7 @@
         },
         {
           "file": "package.json",
-          "sha256": "348e4e54ba2e4159e3edf200e1ae5403f6f0e32e3bb1f1a51071a048dab44998"
+          "sha256": "c31eae41b6cf86944351ec2f990743595008dbf28f666a932d8a9320943713f7"
         }
       ],
       "uiArtifacts": [
@@ -827,11 +837,11 @@
       "nativeManualRunbook": [
         {
           "file": "scripts/verify-native-manual-runbook.ts",
-          "sha256": "745a3aea5b8d1313b2afd3d9a8438f58a22c7b9c97462e1b218dbba130b19ae1"
+          "sha256": "c7d087167559358d57b0e2ffef42c5f6afc271d92f90f696dae39616f56f9c1f"
         },
         {
           "file": "docs/test-cases/native-manual-runbook.md",
-          "sha256": "24e6a63463d75244b1f3347670f920d98254c61e3e4bd2a75d50bd92fb1d367e"
+          "sha256": "6780d6af9d75eada5d398303a4f455efe639c7ebbd562503d1e0a5a9d52d100e"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -843,27 +853,93 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "45dd56fbe27185ef3b6812b8d133692ff4f7eb040787765cb9f0104d20bc6bd1"
+          "sha256": "4f839d47e1a19ef5bcacf2dc6dd828a269d75968dcc42211c7c635cce5784615"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "4ed155591bb6273ef0eaff430b2514ebb45735106c253fad6107ae9a8a5f37cc"
+          "sha256": "273016fa7b7dce5713122c04db3459e64b1a0e855b85d73754785a6cef82a813"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "9331eb7f49a32e7cf33606a710b585bd385abe90e91268c6deaf52ce2d31e576"
+          "sha256": "550756ec8de4d336792743d6310969b341275736087e8c8f6a36c37af3a751c8"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "c152f65baf3b43d8d0e2230be5552b3ddc7f4a10457eb054b6d0e9a96102829b"
+          "sha256": "a347cdaab3e930005a87dd496eec5a4676ee7c8e8df8092222afd199d5919178"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "4a34afe31ba3ef2a6be9ddae593cfcc5ec634abaae881edf3c96148561fac657"
+          "sha256": "575a6825b629266c5da28fa2028d916571a9ee0cbc69a77c95c8bbed36ccf830"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "71f01ab17ba16aa15a8779721bd0bee5992393bb034c5bc93dba36b54c78860d"
+          "sha256": "145ad034b2b77f6e78291c238df747171929e7ff69f74e7b2bd25a1e19410daa"
+        }
+      ],
+      "nativeManualHandoff": [
+        {
+          "file": "scripts/verify-native-manual-handoff.ts",
+          "sha256": "b0f5b3e54cbaf9cb65ffade9c83d2bf306ee77dcda75ff859f0d2d7c47c027b8"
+        },
+        {
+          "file": "package.json",
+          "sha256": "c31eae41b6cf86944351ec2f990743595008dbf28f666a932d8a9320943713f7"
+        },
+        {
+          "file": "scripts/verify-local-audit.ts",
+          "sha256": "c6b9b81c0938e5656acff9e9e91a2cf101a3d4b2ae0d003b23036780f2ffc1ff"
+        },
+        {
+          "file": "scripts/verify-completion-audit.ts",
+          "sha256": "e12592b3e4313a72719f5c451814e2fa54104432f3c21537d8179db4119c5f2a"
+        },
+        {
+          "file": "scripts/generate-native-manual-result-draft.ts",
+          "sha256": "745c4945a8bfe61f05b078de196bc022ce793696d32e0fbe469943e72f190b66"
+        },
+        {
+          "file": "scripts/apply-native-manual-results.ts",
+          "sha256": "425580e321c1bf6cda726f35b812ead58b6228c7882c45c0f4dc5098271df462"
+        },
+        {
+          "file": "docs/test-cases/manual-native-plan.json",
+          "sha256": "cb72673636a36eae496ce62cb3dbf38877d314dffe02ce80e98deb151afa42ce"
+        },
+        {
+          "file": "docs/test-cases/native-manual-runbook.md",
+          "sha256": "6780d6af9d75eada5d398303a4f455efe639c7ebbd562503d1e0a5a9d52d100e"
+        },
+        {
+          "file": "docs/test-cases/native-manual-runbook-report.json",
+          "sha256": "f20df0970ebb3a393a4c91e2b849b37169fc3863d3a33fd4ff875cd7a59fd3f1"
+        },
+        {
+          "file": "docs/test-cases/manual-native-results.device-draft.json",
+          "sha256": "0f77d91f56973b95c8418ca164f1a3585e5e12dcf39f9682f8ee57945a21eea2"
+        },
+        {
+          "file": "docs/test-cases/native-manual-result-draft-report.json",
+          "sha256": "4f839d47e1a19ef5bcacf2dc6dd828a269d75968dcc42211c7c635cce5784615"
+        },
+        {
+          "file": "docs/test-cases/native-manual-result-apply-report.json",
+          "sha256": "273016fa7b7dce5713122c04db3459e64b1a0e855b85d73754785a6cef82a813"
+        },
+        {
+          "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
+          "sha256": "550756ec8de4d336792743d6310969b341275736087e8c8f6a36c37af3a751c8"
+        },
+        {
+          "file": "docs/test-cases/native-fixture-staging-report.json",
+          "sha256": "a347cdaab3e930005a87dd496eec5a4676ee7c8e8df8092222afd199d5919178"
+        },
+        {
+          "file": "docs/test-cases/native-app-launch-prep-report.json",
+          "sha256": "575a6825b629266c5da28fa2028d916571a9ee0cbc69a77c95c8bbed36ccf830"
+        },
+        {
+          "file": "docs/test-cases/native-case-evidence-capture-report.json",
+          "sha256": "145ad034b2b77f6e78291c238df747171929e7ff69f74e7b2bd25a1e19410daa"
         }
       ],
       "nativeManualResultDraft": [
@@ -931,7 +1007,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "cf8522eed601ea3f896c17bc212ff7abc8060b993364382a86608c4bd829be3c"
+          "sha256": "e0d7ad2607b68aa28c9073d61d4abe8bd8e1da2d1bde491e45a602f41c00f6c5"
         }
       ],
       "nativeDeviceEvidence": [
@@ -957,7 +1033,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "4ab6a40c590ea2acd075e354d1553f36745914362aa48f348fa23395bac41fd1"
+          "sha256": "4cd67be5fea3a56d6df7cc0a6889e1a07d71e9d9d287fa7a6d2e178375e728c0"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -977,7 +1053,7 @@
         },
         {
           "file": "package.json",
-          "sha256": "348e4e54ba2e4159e3edf200e1ae5403f6f0e32e3bb1f1a51071a048dab44998"
+          "sha256": "c31eae41b6cf86944351ec2f990743595008dbf28f666a932d8a9320943713f7"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -1345,6 +1421,25 @@
       "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json"
     },
     "nativeManualResultApplyNegativeLimitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "nativeManualHandoffStatus": {
+      "passed": true,
+      "caseCount": 7,
+      "requiredCommands": [
+        "npm run test:native-device-evidence",
+        "npm run test:native-fixture-staging",
+        "npm run test:native-app-launch-prep",
+        "npm run test:native-case-evidence",
+        "npm run test:native-result-draft",
+        "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+        "npm run test:native-result-apply-negative",
+        "npm run test:native-manual-handoff",
+        "npm run test:manual-plan",
+        "npm run test:completion-audit",
+        "git diff --check"
+      ],
+      "applyStatus": "not_requested"
+    },
+    "nativeManualHandoffLimitation": "This verifier checks that the native/manual execution handoff is synchronized across plan, runbook, draft, apply helpers, and audits. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.",
     "nativeDirectBuildAttemptResult": "apk_built_with_mirrors",
     "nativeDirectBuildAttemptLimitation": "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
     "androidEmulatorProbeResult": "adb_online_without_system_boot",

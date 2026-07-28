@@ -32,6 +32,7 @@ Current local blocker reports remain useful context, but they do not satisfy the
 - `docs/test-cases/native-fixture-staging-report.json`
 - `docs/test-cases/native-app-launch-prep-report.json`
 - `docs/test-cases/native-case-evidence-capture-report.json`
+- `docs/test-cases/native-manual-handoff-report.json`
 - `docs/test-cases/manual-native-plan-report.json`
 - `docs/test-cases/completion-audit-report.json`
 
@@ -218,6 +219,14 @@ The apply helper first runs `MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test
 
 Run `npm run test:native-result-apply-negative` before relying on this write path. It rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, verifies post-apply verification failures roll back, then resets the no-op apply report without modifying `manual-native-results.json`.
 
+Before finalizing a handoff or relying on a completed candidate, run:
+
+```bash
+npm run test:native-manual-handoff
+```
+
+This verifies that the plan, runbook, generated draft, capture helper, fixture staging, app launch prep, safe apply helper, apply-negative guardrails, local audit, and completion audit all agree on required cases, evidence names, fixture staging, command flow, and completion boundaries. It does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.
+
 For every executed case:
 
 - Set `status` to `passed`, `failed`, or `blocked`.
@@ -249,6 +258,7 @@ MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.jso
 npm run test:native-result-apply-negative
 npm run test:native-case-evidence
 npm run test:native-manual-runbook
+npm run test:native-manual-handoff
 npm run test:manual-plan
 npm run test:completion-audit
 git diff --check

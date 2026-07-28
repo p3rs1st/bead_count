@@ -21,6 +21,7 @@ const sourceSnapshotPaths = [
   "package.json",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-design-system.ts",
+  "scripts/verify-native-manual-handoff.ts",
 ] as const;
 
 const sha256File = (relativePath: string) =>
@@ -176,6 +177,13 @@ const steps: Step[] = [
     command: "npm run test:native-manual-runbook",
     purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",
     requiredArtifacts: ["docs/test-cases/native-manual-runbook-report.json"],
+  },
+  {
+    id: "native-manual-handoff",
+    command: "npm run test:native-manual-handoff",
+    purpose:
+      "Validate that the native/manual plan, runbook, draft, apply helpers, and audits agree on required cases, evidence names, fixture staging, and completion boundaries.",
+    requiredArtifacts: ["docs/test-cases/native-manual-handoff-report.json"],
   },
   {
     id: "android-emulator-probe",
