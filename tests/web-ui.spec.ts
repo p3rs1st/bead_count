@@ -874,7 +874,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("数量，负数为删").fill("");
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
-  await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写有效整数数量。");
+  await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
 
   await page.getByPlaceholder("mard").first().fill("F2");
@@ -882,7 +882,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("数量，负数为删").fill("0.5");
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
-  await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写有效整数数量。");
+  await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
 
   await page.getByPlaceholder("mard").first().fill("");
@@ -890,7 +890,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("数量，负数为删").fill("abc");
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
-  await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写有效整数数量。");
+  await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
@@ -903,7 +903,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · bad line");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
-  await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写有效整数数量。");
+  await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("bad line");
   await expect(batchDeltaInput(page)).toHaveValue("abc");
@@ -1196,7 +1196,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_EMPTY_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
-  await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写有效整数数量。");
+  await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 49 个")).toBeVisible();
 
   await page.screenshot({

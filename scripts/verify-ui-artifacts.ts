@@ -458,7 +458,7 @@ const busyProtectedActionCoverage = [
     completionFeedback: "库存已更新",
     sourceChecks: [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    if (!singleDelta.trim())",
-      "notify('无法操作', '请填写 mard 或 coco，并填写有效整数数量。', 'error');",
+      "notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');",
       "notify('无法编辑颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');",
       "notify('无法补齐颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');",
       "notify('库存已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前不需要补货。`, 'info');",
