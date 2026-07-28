@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T16:05:51.977Z",
+  "generatedAt": "2026-07-28T16:11:43.870Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "6241c56e1251b813cfc765dbda6191a129a9e2c646931294dab39753f4f386ad"
+      "sha256": "8e9a7cb22065e0770cb754a01187337bdf5ceb8f7f05671563c31c4d4e1844f7"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/storage.ts",
-      "sha256": "5d893da0edf3d50271e60e8ea1556db74c2232a8991fe386a66d3e44b257758e"
+      "sha256": "468d266ab1133865a69990526e13d2379b148c83b87744081dbe7193f87a250d"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -57,6 +57,12 @@
       "incompatible backup manifest error",
       "incomplete backup manifest error",
       "import merge"
+    ],
+    "storage": [
+      "missing active account falls back to first visible account",
+      "orphan account data is dropped during load normalization",
+      "missing account data slots are recreated as empty inventory and pattern lists",
+      "persisted inventory and pattern metadata are sanitized during load normalization"
     ],
     "recognition": [
       "generated 10x10 JPEG grid",
@@ -231,6 +237,53 @@
         }
       ]
     }
+  },
+  "storageResults": {
+    "activeAccountId": "acct_keep",
+    "accountIds": [
+      "acct_keep",
+      "acct_empty"
+    ],
+    "dataAccountIds": [
+      "acct_empty",
+      "acct_keep"
+    ],
+    "emptyAccountData": {
+      "inventory": [],
+      "patterns": []
+    },
+    "keptInventory": [
+      {
+        "mard": "F2",
+        "coco": "C02",
+        "count": 3
+      }
+    ],
+    "keptPatterns": [
+      {
+        "id": "pattern_keep",
+        "status": "deducted",
+        "recognitionStatus": "success",
+        "recognition": {
+          "confidence": "low",
+          "note": "历史图纸记录。"
+        },
+        "deductedDeltas": [
+          {
+            "mard": "F2",
+            "coco": "C02",
+            "delta": -1
+          }
+        ],
+        "beads": [
+          {
+            "mard": "F2",
+            "coco": "C02",
+            "count": 2
+          }
+        ]
+      }
+    ]
   },
   "recognitionResults": {
     "grid": {

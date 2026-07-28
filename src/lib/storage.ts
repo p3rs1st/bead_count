@@ -31,6 +31,31 @@ export const createInitialState = (): AppState => {
   };
 };
 
+export const normalizeAppState = (state: AppState): AppState => {
+  if (!Array.isArray(state.accounts) || !state.accounts.length) {
+    throw new Error("invalid state");
+  }
+  const sourceData = state.dataByAccount && typeof state.dataByAccount === "object"
+    ? state.dataByAccount
+    : {};
+  const activeAccountId = state.accounts.some((account) => account.id === state.activeAccountId)
+    ? state.activeAccountId
+    : state.accounts[0].id;
+  const dataByAccount = state.accounts.reduce<AppState["dataByAccount"]>((normalized, account) => {
+    const accountData = sourceData[account.id] ?? emptyAccountData();
+    normalized[account.id] = {
+      inventory: sanitizeInventory(Array.isArray(accountData.inventory) ? accountData.inventory : []),
+      patterns: (Array.isArray(accountData.patterns) ? accountData.patterns : []).map(sanitizePattern),
+    };
+    return normalized;
+  }, {});
+  return {
+    ...state,
+    activeAccountId,
+    dataByAccount,
+  };
+};
+
 export const loadState = async (): Promise<AppState> => {
   const raw = await AsyncStorage.getItem(STORAGE_KEY);
   if (!raw) {
@@ -40,19 +65,9 @@ export const loadState = async (): Promise<AppState> => {
   }
   try {
     const parsed = JSON.parse(raw) as AppState;
-    if (!parsed.accounts?.length || !parsed.activeAccountId) {
-      throw new Error("invalid state");
-    }
-    parsed.accounts.forEach((account) => {
-      parsed.dataByAccount[account.id] = parsed.dataByAccount[account.id] ?? emptyAccountData();
-      parsed.dataByAccount[account.id].inventory = sanitizeInventory(
-        parsed.dataByAccount[account.id].inventory,
-      );
-      parsed.dataByAccount[account.id].patterns = (parsed.dataByAccount[account.id].patterns ?? [])
-        .map(sanitizePattern);
-    });
-    await saveState(parsed);
-    return parsed;
+    const normalized = normalizeAppState(parsed);
+    await saveState(normalized);
+    return normalized;
   } catch {
     const initial = createInitialState();
     await saveState(initial);

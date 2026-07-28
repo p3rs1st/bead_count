@@ -827,6 +827,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
   cases: {
     inventory: string[];
     files: string[];
+    storage: string[];
     recognition: string[];
   };
   artifacts: {
@@ -882,8 +883,30 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       patternCount: number;
       sanitizedInventory: Array<{ mard: string; coco: string; count: number }>;
       sanitizedPatternCount: number;
-      sanitizedPatternBeads: Array<{ mard: string; coco: string; count: number }>;
+      sanitizedPatternBeads: Array<{
+        id: string;
+        status: string;
+        recognitionStatus: string;
+        recognition: { method?: string; confidence: string; note: string };
+        deductedDeltas: Array<{ mard: string; coco: string; delta: number }>;
+        beads: Array<{ mard: string; coco: string; count: number }>;
+      }>;
     };
+  };
+  storageResults: {
+    activeAccountId: string;
+    accountIds: string[];
+    dataAccountIds: string[];
+    emptyAccountData: { inventory: unknown[]; patterns: unknown[] };
+    keptInventory: Array<{ mard: string; coco: string; count: number }>;
+    keptPatterns: Array<{
+      id: string;
+      status: string;
+      recognitionStatus: string;
+      recognition: { method?: string; confidence: string; note: string };
+      deductedDeltas: Array<{ mard: string; coco: string; delta: number }>;
+      beads: Array<{ mard: string; coco: string; count: number }>;
+    }>;
   };
   recognitionResults: {
     grid: {
@@ -2048,6 +2071,16 @@ assert.deepEqual(
   "core file case list changed unexpectedly",
 );
 assert.deepEqual(
+  coreReport.cases.storage,
+  [
+    "missing active account falls back to first visible account",
+    "orphan account data is dropped during load normalization",
+    "missing account data slots are recreated as empty inventory and pattern lists",
+    "persisted inventory and pattern metadata are sanitized during load normalization",
+  ],
+  "core storage case list changed unexpectedly",
+);
+assert.deepEqual(
   coreReport.cases.recognition,
   [
     "generated 10x10 JPEG grid",
@@ -2205,6 +2238,27 @@ assert.deepEqual(
     ],
   },
   "core import merge result changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.storageResults,
+  {
+    activeAccountId: "acct_keep",
+    accountIds: ["acct_keep", "acct_empty"],
+    dataAccountIds: ["acct_empty", "acct_keep"],
+    emptyAccountData: { inventory: [], patterns: [] },
+    keptInventory: [{ mard: "F2", coco: "C02", count: 3 }],
+    keptPatterns: [
+      {
+        id: "pattern_keep",
+        status: "deducted",
+        recognitionStatus: "success",
+        recognition: { confidence: "low", note: "历史图纸记录。" },
+        deductedDeltas: [{ mard: "F2", coco: "C02", delta: -1 }],
+        beads: [{ mard: "F2", coco: "C02", count: 2 }],
+      },
+    ],
+  },
+  "core storage normalization result changed unexpectedly",
 );
 assert.equal(coreReport.recognitionResults.grid.method, "grid-color-count", "core grid recognition method changed unexpectedly");
 assert.equal(coreReport.recognitionResults.grid.confidence, "medium", "core grid recognition confidence changed unexpectedly");

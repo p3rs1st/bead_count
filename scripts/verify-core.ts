@@ -17,7 +17,8 @@ import {
   sanitizeImportedData,
 } from "../src/lib/files";
 import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
-import type { Account, AccountData, BeadItem, Pattern } from "../src/lib/types";
+import { emptyAccountData, normalizeAppState } from "../src/lib/storage";
+import type { Account, AccountData, AppState, BeadItem, Pattern } from "../src/lib/types";
 
 type Rgb = { r: number; g: number; b: number };
 
@@ -1017,6 +1018,107 @@ const runFileChecks = async () => {
   };
 };
 
+const runStorageChecks = () => {
+  const legacyState: AppState = {
+    activeAccountId: "missing_active",
+    accounts: [
+      { id: "acct_keep", name: "保留账号", createdAt: "2026-07-27T00:00:00.000Z" },
+      { id: "acct_empty", name: "空账号", createdAt: "2026-07-27T00:00:00.000Z" },
+    ],
+    dataByAccount: {
+      acct_keep: {
+        inventory: [
+          { id: "bad", mard: "UNKNOWN", coco: "", count: 9, updatedAt: "2026-07-27T00:00:00.000Z" },
+          { id: "F2", mard: "F2", coco: "C02", count: 3.8, updatedAt: "2026-07-27T00:00:00.000Z" },
+        ],
+        patterns: [
+          {
+            id: "pattern_keep",
+            name: "旧状态图纸",
+            importedAt: "2026-07-27T00:00:00.000Z",
+            beads: [
+              { key: "F2::C02", mard: "F2", coco: "C02", count: 2, colorHex: "#F73D48" },
+              { key: "bad", mard: "UNKNOWN", coco: "", count: 9, colorHex: "#000000" },
+            ],
+            status: "deducted",
+            deductedDeltas: [{ mard: "F2", coco: "C02", delta: -1 }],
+            recognitionStatus: "not-real" as Pattern["recognitionStatus"],
+            recognition: {
+              method: "legacy-method" as Pattern["recognition"]["method"],
+              confidence: "certain" as Pattern["recognition"]["confidence"],
+              note: "",
+            },
+          },
+        ],
+      },
+      orphan_account: {
+        inventory: [{ id: "B2", mard: "B2", coco: "F08", count: 12, updatedAt: "2026-07-27T00:00:00.000Z" }],
+        patterns: [],
+      },
+    },
+  };
+  const normalized = normalizeAppState(legacyState);
+  assert.equal(normalized.activeAccountId, "acct_keep", "state normalization falls back to the first visible account");
+  assert.deepEqual(
+    Object.keys(normalized.dataByAccount).sort(),
+    ["acct_empty", "acct_keep"],
+    "state normalization drops orphan account data",
+  );
+  assert.deepEqual(
+    normalized.dataByAccount.acct_empty,
+    emptyAccountData(),
+    "state normalization creates empty data for accounts missing a data slot",
+  );
+  assert.deepEqual(
+    normalized.dataByAccount.acct_keep.inventory.map((item) => [item.mard, item.coco, item.count]),
+    [["F2", "C02", 3]],
+    "state normalization sanitizes inventory while preserving visible account data",
+  );
+  assert.deepEqual(
+    normalized.dataByAccount.acct_keep.patterns.map((pattern) => ({
+      id: pattern.id,
+      status: pattern.status,
+      recognitionStatus: pattern.recognitionStatus,
+      recognition: pattern.recognition,
+      deductedDeltas: pattern.deductedDeltas ?? [],
+      beads: pattern.beads.map((bead) => [bead.mard, bead.coco, bead.count]),
+    })),
+    [{
+      id: "pattern_keep",
+      status: "deducted",
+      recognitionStatus: "success",
+      recognition: { confidence: "low", note: "历史图纸记录。", method: undefined },
+      deductedDeltas: [{ mard: "F2", coco: "C02", delta: -1 }],
+      beads: [["F2", "C02", 2]],
+    }],
+    "state normalization sanitizes persisted patterns",
+  );
+
+  return {
+    activeAccountId: normalized.activeAccountId,
+    accountIds: normalized.accounts.map((account) => account.id),
+    dataAccountIds: Object.keys(normalized.dataByAccount).sort(),
+    emptyAccountData: normalized.dataByAccount.acct_empty,
+    keptInventory: normalized.dataByAccount.acct_keep.inventory.map((item) => ({
+      mard: item.mard,
+      coco: item.coco,
+      count: item.count,
+    })),
+    keptPatterns: normalized.dataByAccount.acct_keep.patterns.map((pattern) => ({
+      id: pattern.id,
+      status: pattern.status,
+      recognitionStatus: pattern.recognitionStatus,
+      recognition: pattern.recognition,
+      deductedDeltas: pattern.deductedDeltas ?? [],
+      beads: pattern.beads.map((bead) => ({
+        mard: bead.mard,
+        coco: bead.coco,
+        count: bead.count,
+      })),
+    })),
+  };
+};
+
 const runRecognitionChecks = async () => {
   const gridPatternBase64 = buildGridPattern();
   const gridResult = await recognizePatternImageBase64(gridPatternBase64);
@@ -1093,6 +1195,7 @@ const runRecognitionChecks = async () => {
 const saveArtifacts = (
   inventory: ReturnType<typeof runInventoryChecks>,
   files: Awaited<ReturnType<typeof runFileChecks>>,
+  storage: ReturnType<typeof runStorageChecks>,
   recognition: Awaited<ReturnType<typeof runRecognitionChecks>>,
 ) => {
   mkdirSync(PATTERN_DIR, { recursive: true });
@@ -1139,6 +1242,12 @@ const saveArtifacts = (
           "incomplete backup manifest error",
           "import merge",
         ],
+        storage: [
+          "missing active account falls back to first visible account",
+          "orphan account data is dropped during load normalization",
+          "missing account data slots are recreated as empty inventory and pattern lists",
+          "persisted inventory and pattern metadata are sanitized during load normalization",
+        ],
         recognition: [
           "generated 10x10 JPEG grid",
           "grid-color-count method",
@@ -1167,6 +1276,7 @@ const saveArtifacts = (
       },
       inventoryResults: inventory,
       fileResults: files,
+      storageResults: storage,
       recognitionResults: {
         grid: recognition.gridResult,
         variableCellGrid: recognition.variableCellGridResult,
@@ -1182,9 +1292,10 @@ const saveArtifacts = (
 const main = async () => {
   const inventory = runInventoryChecks();
   const files = await runFileChecks();
+  const storage = runStorageChecks();
   const recognition = await runRecognitionChecks();
-  saveArtifacts(inventory, files, recognition);
-  console.log("Core verification passed: inventory, workbook export, backup zip, import merge, grid recognition, and legend priority.");
+  saveArtifacts(inventory, files, storage, recognition);
+  console.log("Core verification passed: inventory, storage normalization, workbook export, backup zip, import merge, grid recognition, and legend priority.");
 };
 
 main().catch((error) => {
