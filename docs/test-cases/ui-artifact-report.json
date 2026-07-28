@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T11:44:50.943Z",
+  "generatedAt": "2026-07-28T11:52:32.036Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7970283b192c5dfd299a9600880e237dcbfa049ef125874810c81e5937b41e45"
+      "sha256": "ba34170b503778f7b11a25cc9027f44c35a0c493f3e57751a80d9756fb9d664f"
     },
     {
       "file": "App.tsx",
-      "sha256": "b223047801345f110d6636d1dc25639d806229e552d1079f0c0b6c4c89081a01"
+      "sha256": "d6eb2934ba6f50d732ebc18cfa7a52c92e78b5db5bfd71895e60af428009df55"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34526,
+      "bytes": 28705,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24179,
+      "bytes": 22794,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 91671,
+      "bytes": 91612,
       "width": 1081,
       "height": 1999
     },
@@ -596,7 +596,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 11
+        "sourceCheckCount": 12
       },
       {
         "id": "inventory-export",
@@ -624,7 +624,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 7
+        "sourceCheckCount": 10
       },
       {
         "id": "backup-export",
@@ -638,7 +638,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 14
+        "sourceCheckCount": 15
       },
       {
         "id": "backup-import",
@@ -693,7 +693,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 15
+        "sourceCheckCount": 20
       }
     ],
     "busyInteractionReports": [

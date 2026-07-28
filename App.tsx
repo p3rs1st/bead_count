@@ -840,6 +840,7 @@ export default function App() {
     }
     const collection = COLOR_COLLECTIONS.find((item) => item.id === collectionId);
     if (!collection) {
+      notify('无法填入色卡', '没有找到对应的色卡集合，请重新选择。', 'error');
       return;
     }
     setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\n'));
@@ -865,6 +866,7 @@ export default function App() {
 
   const selectQueryColorForEdit = () => {
     if (!queryColor) {
+      notify('无法编辑颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');
       return;
     }
     selectInventoryItemForEdit(queryColor.mard, queryColor.coco);
@@ -874,7 +876,12 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    if (!queryColor || queryReplenishAmount <= 0) {
+    if (!queryColor) {
+      notify('无法补齐颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');
+      return;
+    }
+    if (queryReplenishAmount <= 0) {
+      notify('库存已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前不需要补货。`, 'info');
       return;
     }
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);
@@ -1005,6 +1012,7 @@ export default function App() {
       }
       const accountId = state?.activeAccountId;
       if (!accountId) {
+        notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');
         return;
       }
       const patternId = createEntityId('pattern');
@@ -1206,6 +1214,7 @@ export default function App() {
       return;
     }
     if (!activeAccount) {
+      notify('无法导出备份', '当前没有可用账号，请先创建或切换账号。', 'error');
       return;
     }
     await runBusy(
@@ -1381,15 +1390,18 @@ export default function App() {
     }
     const current = stateRef.current;
     if (!current) {
+      notify('无法切换账号', '账号数据尚未加载完成，请稍后再试。', 'error');
       return;
     }
     const account = current.accounts.find((item) => item.id === accountId);
+    if (!account) {
+      notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
+      return;
+    }
     await runBusy('保存账号', async () => {
       await updateState((current) => ({ ...current, activeAccountId: accountId }));
       resetTransientInputs();
-      if (account) {
-        notify('账号已切换', account.name);
-      }
+      notify('账号已切换', account.name);
     });
   };
 
@@ -1417,6 +1429,7 @@ export default function App() {
     const accountId = editingAccountId;
     const nextName = editingAccountName.trim();
     if (!current || !accountId) {
+      notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');
       return;
     }
     if (!nextName) {
@@ -1430,6 +1443,7 @@ export default function App() {
     const account = current.accounts.find((item) => item.id === accountId);
     if (!account) {
       cancelRenameAccount();
+      notify('无法重命名', '目标账号不存在，请刷新账号列表后重试。', 'error');
       return;
     }
     await runBusy('保存账号', async () => {
@@ -1451,6 +1465,7 @@ export default function App() {
     }
     const current = stateRef.current;
     if (!current) {
+      notify('无法删除账号', '账号数据尚未加载完成，请稍后再试。', 'error');
       return;
     }
     if (current.accounts.length <= 1) {
@@ -1467,6 +1482,8 @@ export default function App() {
     const current = stateRef.current;
     const account = deleteAccountTarget;
     if (!current || !account) {
+      setDeleteAccountId(null);
+      notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
       return;
     }
     if (current.accounts.length <= 1) {

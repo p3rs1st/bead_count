@@ -380,6 +380,7 @@ const busyProtectedActionCoverage = [
     completionFeedback: "识别成功",
     sourceChecks: [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    setPatternError('');",
+      "notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');",
       "busyRef.current = '选择图纸';",
       "setBusy('选择图纸')",
       "setBusy('准备图纸')",
@@ -422,6 +423,9 @@ const busyProtectedActionCoverage = [
     sourceChecks: [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    if (!singleDelta.trim())",
       "notify('无法操作', '请填写 mard 或 coco，并填写有效数量。', 'error');",
+      "notify('无法编辑颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');",
+      "notify('无法补齐颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');",
+      "notify('库存已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前不需要补货。`, 'info');",
       "await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
       "await runBusy('保存库存', () => applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新'));",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
@@ -437,6 +441,7 @@ const busyProtectedActionCoverage = [
     completionFeedback: "导出完整数据备份完成",
     sourceChecks: [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    if (!activeAccount)",
+      "notify('无法导出备份', '当前没有可用账号，请先创建或切换账号。', 'error');",
       "'导出数据'",
       "await buildBackupZip(activeAccount, activeData, async (label) =>",
       "busyRef.current = label;",
@@ -532,7 +537,12 @@ const busyProtectedActionCoverage = [
       "notify('无法创建账号', '账号名称不能为空。', 'error');",
       "const accountNameExists = (name: string, excludeAccountId = '') =>",
       "notify('无法创建账号', '已存在同名账号。', 'error');",
+      "notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');",
+      "notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');",
       "notify('无法重命名', '已存在同名账号。', 'error');",
+      "notify('无法重命名', '目标账号不存在，请刷新账号列表后重试。', 'error');",
+      "notify('无法删除账号', '账号数据尚未加载完成，请稍后再试。', 'error');",
+      "notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');",
       "const account = createAccount(nextName);",
       'accessibilityLabel="取消删除账号"',
       "const closeDeleteAccountDialog = () => {\n    if (isActionBlockedByBusy())",
