@@ -939,7 +939,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByText("导入完整数据到当前账号", { exact: true }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_INVALID_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("导入数据");
-  await expect(operationNotice(page)).toContainText("Can't find end of central directory");
+  await expect(operationNotice(page)).toContainText("备份文件无法读取，请选择由本应用导出的完整备份 ZIP。");
   await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
@@ -955,7 +955,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "imported pattern and image record appear in pattern management",
         "source account remains isolated after importing into the backup account",
         "visible completion notice after backup import",
-        "invalid backup import shows failure notice and preserves account data",
+        "invalid backup import shows friendly failure notice and preserves account data",
       ],
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),

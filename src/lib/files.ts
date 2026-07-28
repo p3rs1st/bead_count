@@ -223,13 +223,23 @@ export const buildBackupZip = async (account: Account, data: AccountData) => {
 
 export const parseBackupZipBase64 = async (base64: string) => {
   await waitForFileTaskYield();
-  const zip = await JSZip.loadAsync(base64, { base64: true });
+  let zip: JSZip;
+  try {
+    zip = await JSZip.loadAsync(base64, { base64: true });
+  } catch {
+    throw new Error("备份文件无法读取，请选择由本应用导出的完整备份 ZIP。");
+  }
   await waitForFileTaskYield();
   const manifestRaw = await zip.file("bead-count-backup.json")?.async("string");
   if (!manifestRaw) {
     throw new Error("备份文件缺少 bead-count-backup.json");
   }
-  const manifest = JSON.parse(manifestRaw) as BackupFile;
+  let manifest: BackupFile;
+  try {
+    manifest = JSON.parse(manifestRaw) as BackupFile;
+  } catch {
+    throw new Error("备份文件清单无法解析，请重新导出完整备份后再导入。");
+  }
   if (manifest.schema !== "bead-count-backup" || manifest.version !== 1) {
     throw new Error("备份文件格式不兼容");
   }

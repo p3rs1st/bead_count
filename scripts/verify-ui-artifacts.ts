@@ -128,7 +128,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "imported pattern and image record appear in pattern management",
     "source account remains isolated after importing into the backup account",
     "visible completion notice after backup import",
-    "invalid backup import shows failure notice and preserves account data",
+    "invalid backup import shows friendly failure notice and preserves account data",
   ],
   "busy-interactions-report": [
     "Excel import shows busy live region before file selection completes",
@@ -222,7 +222,7 @@ const completionNoticeCoverage = [
     id: "invalid-backup-import",
     action: "invalid full backup import",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "invalid backup import shows failure notice and preserves account data",
+    checkedItem: "invalid backup import shows friendly failure notice and preserves account data",
   },
 ] as const;
 
@@ -425,7 +425,9 @@ const fileTaskResponsivenessCoverage = [
       "for (const pattern of data.patterns)",
       "return zip.generateAsync({ type: \"base64\" });",
       "export const parseBackupZipBase64 = async",
-      "const zip = await JSZip.loadAsync(base64, { base64: true });",
+      "let zip: JSZip;",
+      "zip = await JSZip.loadAsync(base64, { base64: true });",
+      "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
       "await waitForFileTaskYield();",
     ],
   },

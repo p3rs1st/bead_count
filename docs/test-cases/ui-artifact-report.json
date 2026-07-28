@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T04:11:10.216Z",
+  "generatedAt": "2026-07-28T04:17:50.879Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5e632c6c408a634b0af58efea9fed337105d01a9b798a9cfaa9e3c3d3d552af8"
+      "sha256": "743399694e7ef7642996d8be67c2afc6b8c476d48f589261b617da2ee2678377"
     },
     {
       "file": "App.tsx",
@@ -11,11 +11,11 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7a466f008fbd24f4fe09992c359530bfd2b848a676c1140b5e7351aac86f7eef"
+      "sha256": "c868797338eefac78165a7651864918e4bd91bbfbd15484370844a07c72e401c"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "baa20005981f43c14d63f1c1d5e5b0241cfcb2d7fdae4d2d3b1c307189dd1e94"
+      "sha256": "90b6ad7ac179648148cb26882e5c37f8d262e8eb1180e040c6bcbf0a913ea34b"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 27506,
+      "bytes": 27315,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30452,
+      "bytes": 30576,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 17287,
+      "bytes": 17266,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 69724,
+      "bytes": 69455,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 77661,
+      "bytes": 76357,
       "width": 1081,
       "height": 1999
     },
@@ -489,7 +489,7 @@
           "desktop-backup-import-report.json",
           "mobile-backup-import-report.json"
         ],
-        "checkedItem": "invalid backup import shows failure notice and preserves account data",
+        "checkedItem": "invalid backup import shows friendly failure notice and preserves account data",
         "reportCount": 2
       }
     ],
@@ -684,7 +684,7 @@
         "id": "backup-zip",
         "operation": "backup zip creation and parsing yield between heavy zip steps",
         "sourceFile": "src/lib/files.ts",
-        "sourceCheckCount": 6
+        "sourceCheckCount": 8
       },
       {
         "id": "backup-restore",

@@ -304,7 +304,7 @@ const expectedCompletionNoticeEvidence = [
     id: "invalid-backup-import",
     action: "invalid full backup import",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "invalid backup import shows failure notice and preserves account data",
+    checkedItem: "invalid backup import shows friendly failure notice and preserves account data",
     reportCount: 2,
   },
 ];
@@ -461,7 +461,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-zip",
     operation: "backup zip creation and parsing yield between heavy zip steps",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 6,
+    sourceCheckCount: 8,
   },
   {
     id: "backup-restore",
