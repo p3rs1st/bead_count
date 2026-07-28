@@ -471,6 +471,17 @@ export default function App() {
   const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
     setNotice({ kind, title, message });
   };
+  const notifyActionBusy = () => {
+    const label = busyRef.current || busy || '当前操作';
+    notify('正在处理', `${label}进行中，请稍后再试。`, 'info');
+  };
+  const isActionBlockedByBusy = () => {
+    if (!isActionBusy()) {
+      return false;
+    }
+    notifyActionBusy();
+    return true;
+  };
   const notifyFileSelectionCanceled = (target: string) => {
     notify('已取消选择文件', `${target}未执行，数据未改变。`, 'info');
   };
@@ -727,6 +738,7 @@ export default function App() {
 
   const runBusy = async (label: string, action: () => Promise<void>, success?: Notice) => {
     if (busyRef.current) {
+      notifyActionBusy();
       return;
     }
     try {
@@ -759,7 +771,7 @@ export default function App() {
   };
 
   const onSingleApply = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     if (!singleDelta.trim()) {
@@ -788,7 +800,7 @@ export default function App() {
   }, [batchCodes, batchDelta]);
 
   const onBatchApply = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     await runBusy('保存库存', () => applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新'));
@@ -796,7 +808,7 @@ export default function App() {
   };
 
   const resetBatchInput = () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setBatchCodes('');
@@ -823,7 +835,7 @@ export default function App() {
   };
 
   const fillCollectionToBatch = (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     const collection = COLOR_COLLECTIONS.find((item) => item.id === collectionId);
@@ -834,7 +846,7 @@ export default function App() {
   };
 
   const selectInventoryItemForEdit = (mard: string, coco: string) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setSingleMard(normalizeMardCode(mard));
@@ -843,7 +855,7 @@ export default function App() {
   };
 
   const editPatternBeadInventory = (mard: string, coco: string) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setSelectedPattern(null);
@@ -859,7 +871,10 @@ export default function App() {
   };
 
   const fillQueryColorToBatch = () => {
-    if (!queryColor || queryReplenishAmount <= 0 || isActionBusy()) {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    if (!queryColor || queryReplenishAmount <= 0) {
       return;
     }
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);
@@ -868,7 +883,7 @@ export default function App() {
   };
 
   const clearQueryColor = () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setQueryMard('');
@@ -876,7 +891,7 @@ export default function App() {
   };
 
   const fillLowStockToBatch = () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     const rows = activeData.inventory
@@ -893,7 +908,7 @@ export default function App() {
   };
 
   const onImportExcel = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     await runBusy('选择 Excel', async () => {
@@ -941,7 +956,7 @@ export default function App() {
   };
 
   const onImportPattern = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setPatternError('');
@@ -1075,7 +1090,7 @@ export default function App() {
   };
 
   const deductPattern = async (pattern: Pattern, force: boolean) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     if (!canDeductPattern(pattern)) {
@@ -1103,7 +1118,7 @@ export default function App() {
   };
 
   const onPatternUsePress = (pattern: Pattern) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     if (!canDeductPattern(pattern)) {
@@ -1118,7 +1133,7 @@ export default function App() {
   };
 
   const rollbackPattern = async (pattern: Pattern) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     if (!canRollbackPattern(pattern)) {
@@ -1140,7 +1155,7 @@ export default function App() {
   };
 
   const fillShortageToBatch = (pattern: Pattern) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     const shortage = getPatternShortage(activeData.inventory, pattern.beads);
@@ -1156,14 +1171,14 @@ export default function App() {
   };
 
   const closePatternActionDialog = () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setPatternActionId(null);
   };
 
   const confirmDeletePattern = async (pattern: Pattern) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     await runBusy('保存图纸', async () => {
@@ -1180,14 +1195,14 @@ export default function App() {
   };
 
   const closeDeletePatternDialog = () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setDeletePatternId(null);
   };
 
   const onExportBackup = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     if (!activeAccount) {
@@ -1208,7 +1223,7 @@ export default function App() {
   };
 
   const onExportInventory = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     await runBusy(
@@ -1226,7 +1241,7 @@ export default function App() {
   };
 
   const onExportPattern = async (pattern: Pattern) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     await runBusy(
@@ -1244,7 +1259,7 @@ export default function App() {
   };
 
   const onImportBackup = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     await runBusy('选择备份', async () => {
@@ -1331,7 +1346,7 @@ export default function App() {
   };
 
   const addAccount = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     const nextName = accountName.trim();
@@ -1361,7 +1376,7 @@ export default function App() {
   };
 
   const switchAccount = async (accountId: string) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     const current = stateRef.current;
@@ -1379,7 +1394,7 @@ export default function App() {
   };
 
   const startRenameAccount = (accountId: string, name: string) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setEditingAccountId(accountId);
@@ -1387,7 +1402,7 @@ export default function App() {
   };
 
   const cancelRenameAccount = () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setEditingAccountId(null);
@@ -1395,7 +1410,7 @@ export default function App() {
   };
 
   const saveRenameAccount = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     const current = stateRef.current;
@@ -1431,7 +1446,7 @@ export default function App() {
   };
 
   const requestDeleteAccount = (accountId: string) => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     const current = stateRef.current;
@@ -1446,7 +1461,7 @@ export default function App() {
   };
 
   const confirmDeleteAccount = async () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     const current = stateRef.current;
@@ -1487,7 +1502,7 @@ export default function App() {
   };
 
   const closeDeleteAccountDialog = () => {
-    if (isActionBusy()) {
+    if (isActionBlockedByBusy()) {
       return;
     }
     setDeleteAccountId(null);

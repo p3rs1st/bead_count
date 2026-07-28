@@ -61,8 +61,11 @@ const contracts: FeedbackContract[] = [
     sourceChecks: [
       { file: "App.tsx", snippet: "const busyRef = useRef('');" },
       { file: "App.tsx", snippet: "const isActionBusy = () => Boolean(busyRef.current || busy);" },
+      { file: "App.tsx", snippet: "const notifyActionBusy = () =>" },
+      { file: "App.tsx", snippet: "notify('正在处理', `${label}进行中，请稍后再试。`, 'info');" },
+      { file: "App.tsx", snippet: "const isActionBlockedByBusy = () =>" },
       { file: "App.tsx", snippet: "const runBusy = async (label: string, action: () => Promise<void>, success?: Notice) =>" },
-      { file: "App.tsx", snippet: "if (busyRef.current) {\n      return;\n    }" },
+      { file: "App.tsx", snippet: "if (busyRef.current) {\n      notifyActionBusy();\n      return;\n    }" },
       { file: "App.tsx", snippet: "setNotice(null);" },
       { file: "App.tsx", snippet: "busyRef.current = label;" },
       { file: "App.tsx", snippet: "setBusy(label);" },

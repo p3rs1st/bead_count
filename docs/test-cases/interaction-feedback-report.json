@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T11:37:18.280Z",
+  "generatedAt": "2026-07-28T11:44:52.517Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f60ca82f6ae081e740deb69a5e416991f4533dee11e53aeadb89a1210ef9e8ad"
+      "sha256": "f222722c787315916bdb0e32ad17b2d91ba4fcc7fa2d8b3e86328121b2defa68"
     },
     {
       "file": "App.tsx",
-      "sha256": "8ef47cf37ede70c37642b0b1b733a203b02bcea244f7f9181e230e072fb7d55b"
+      "sha256": "b223047801345f110d6636d1dc25639d806229e552d1079f0c0b6c4c89081a01"
     },
     {
       "file": "src/lib/files.ts",
@@ -23,7 +23,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 13,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [
