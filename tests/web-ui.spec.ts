@@ -316,7 +316,7 @@ const restoreBrowserDownload = async (page: Page) => {
 const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
   await page.getByText("数据", { exact: true }).click();
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await page.getByRole("button", { name: "导入完整数据备份到当前账号" }).click();
   await (await fileChooserPromise).setFiles(filePath);
   await expect(operationNotice(page)).toContainText("解析备份");
   await expect(operationNotice(page)).toContainText(expectedMessage);
@@ -735,8 +735,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(dataSummary).toContainText("3 色 / 195 个");
   await expect(dataSummary).toContainText("图纸用量");
   await expect(dataSummary).toContainText("1 张 / 20 个");
-  const inventoryExportButton = page.getByRole("button", { name: "导出库存 Excel" });
-  const backupExportButton = page.getByRole("button", { name: "导出完整数据备份" });
+  const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
+  const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
   await failNextBrowserDownload(page, "模拟库存导出下载失败");
   await inventoryExportButton.click();
   await expect(operationNotice(page)).toContainText("准备库存文件");
@@ -761,7 +761,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   ]);
   await expect(operationNotice(page)).toContainText("导出库存 Excel 完成");
   const backupDownloadPromise = page.waitForEvent("download");
-  await page.getByText("导出完整数据备份").click();
+  await backupExportButton.click();
   const backupDownload = await backupDownloadPromise;
   expect(backupDownload.suggestedFilename()).toMatch(/^bead_count_backup_\d+\.zip$/);
   const backupDownloadPath = await backupDownload.path();
@@ -819,6 +819,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "pattern full-screen zoom modal",
         "recognition method note",
         "data import/export controls",
+        "data import/export controls expose explicit account-scoped action labels",
         "data screen shows current export and import target account summary",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
@@ -1882,7 +1883,8 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByText("数据", { exact: true }).click();
   await failNextStateSave(page, "模拟备份导入保存失败");
   const failedBackupChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  const backupImportButton = page.getByRole("button", { name: "导入完整数据备份到当前账号" });
+  await backupImportButton.click();
   await (await failedBackupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("保存数据");
   await expect(operationNotice(page)).toContainText("模拟备份导入保存失败");
@@ -1917,7 +1919,7 @@ test("full backup import merges inventory and patterns into the active web accou
 
   await page.getByText("数据", { exact: true }).click();
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await backupImportButton.click();
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(WEB_IMPORT_BACKUP_PATH);
 
@@ -1945,7 +1947,7 @@ test("full backup import merges inventory and patterns into the active web accou
 
   await page.getByText("数据", { exact: true }).click();
   const missingPatternImageChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await backupImportButton.click();
   await (await missingPatternImageChooserPromise).setFiles(WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("数据已导入");
   await expect(operationNotice(page)).toContainText("1 张图纸图片未恢复，可重新导入图片。");
@@ -1959,7 +1961,7 @@ test("full backup import merges inventory and patterns into the active web accou
 
   await page.getByText("数据", { exact: true }).click();
   const dirtyBackupChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await backupImportButton.click();
   await (await dirtyBackupChooserPromise).setFiles(WEB_DIRTY_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("数据已导入");
   await expect(page.getByText("备用账号 · 4 色 · 38 个")).toBeVisible();
@@ -2016,6 +2018,7 @@ test("full backup import merges inventory and patterns into the active web accou
       project: testInfo.project.name,
       checked: [
         "web file picker opens from the backup import button",
+        "backup import button exposes an explicit current-account action label",
         "backup zip fixture imports into the active account",
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",
@@ -2113,8 +2116,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(accountNameInput(page)).toHaveValue("备用账号");
 
   await page.getByText("数据", { exact: true }).click();
-  const backupImportButton = page.getByRole("button", { name: "导入完整数据到当前账号" });
-  const inventoryExportButton = page.getByRole("button", { name: "导出库存 Excel" });
+  const backupImportButton = page.getByRole("button", { name: "导入完整数据备份到当前账号" });
+  const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupChooserPromise = page.waitForEvent("filechooser");
   await backupImportButton.click();
   await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();

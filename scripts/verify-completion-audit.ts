@@ -627,7 +627,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出库存", "生成库存表", "准备库存文件", "保存库存文件", "分享库存文件"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceCheckCount: 12,
+    sourceCheckCount: 13,
   },
   {
     id: "inventory-mutating-actions",
@@ -643,7 +643,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 15,
+    sourceCheckCount: 16,
   },
   {
     id: "backup-import",
@@ -651,7 +651,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 10,
+    sourceCheckCount: 11,
   },
   {
     id: "pattern-export",
@@ -938,6 +938,7 @@ const expectedFeatureEntryEvidence = [
     ],
     checkedItems: [
       "data import/export controls",
+      "data import/export controls expose explicit account-scoped action labels",
       "data screen shows current export and import target account summary",
       "inventory workbook download through UI",
       "inventory workbook downloaded content matches active account",
@@ -951,6 +952,7 @@ const expectedFeatureEntryEvidence = [
       "Excel import save failure restores inventory and clears busy state",
       "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
+      "backup import button exposes an explicit current-account action label",
       "backup import save failure restores account data and clears busy state",
       "backup import with missing pattern image keeps pattern and reports image recovery warning",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T23:42:51.841Z",
+  "generatedAt": "2026-07-28T23:50:02.441Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "58566cd9cc79d799a17bf9bab9cd2360f17e8f4fbdaef4cce22fef6b8c64dc91"
+      "sha256": "ebee1c043e7c579927167e55141b3f31bb95288ee6455ca9de9ffb52a6c652cd"
     },
     {
       "file": "App.tsx",
-      "sha256": "8779e09ea4fddd9c70d9e51539d29f2d6fe9487ca1f8f3982d05556b5628ad3c"
+      "sha256": "60320e5e221a4aa0f83a4c108fc6cdd234f7294393ee4b132b31931ee4dfa382"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bce67158a9e843af0efd5a67b3cc0ffe405f81b78c4a6421f5e9457b8325c877"
+      "sha256": "8f6d4aa2377ae3afd0ca655589a1527f67b9832ebc04e8f94c3a0b80ac17fba9"
     },
     {
       "file": "src/lib/files.ts",
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126954,
+      "bytes": 125425,
       "width": 1280,
       "height": 900
     },
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 17,
+      "checkedCount": 18,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 16,
+      "checkedCount": 17,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -272,7 +272,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 17,
+      "checkedCount": 18,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 16,
+      "checkedCount": 17,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -818,7 +818,7 @@
         ],
         "disabledControl": "导出库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 12
+        "sourceCheckCount": 13
       },
       {
         "id": "inventory-mutating-actions",
@@ -846,7 +846,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 15
+        "sourceCheckCount": 16
       },
       {
         "id": "backup-import",
@@ -859,7 +859,7 @@
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 10
+        "sourceCheckCount": 11
       },
       {
         "id": "pattern-export",
@@ -1213,6 +1213,7 @@
         ],
         "checkedItems": [
           "data import/export controls",
+          "data import/export controls expose explicit account-scoped action labels",
           "data screen shows current export and import target account summary",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
@@ -1226,6 +1227,7 @@
           "Excel import save failure restores inventory and clears busy state",
           "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
           "web file picker opens from the backup import button",
+          "backup import button exposes an explicit current-account action label",
           "backup import save failure restores account data and clears busy state",
           "backup import with missing pattern image keeps pattern and reports image recovery warning",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",

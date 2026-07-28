@@ -2357,6 +2357,7 @@ export default function App() {
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
               accessibilityRole="button"
+              accessibilityLabel="导出当前账号库存 Excel"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onExportInventory}
             >
@@ -2366,6 +2367,7 @@ export default function App() {
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
               accessibilityRole="button"
+              accessibilityLabel="导出当前账号完整数据备份"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onExportBackup}
             >
@@ -2375,6 +2377,7 @@ export default function App() {
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
               accessibilityRole="button"
+              accessibilityLabel="导入完整数据备份到当前账号"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportBackup}
             >
