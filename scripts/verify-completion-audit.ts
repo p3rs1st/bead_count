@@ -626,9 +626,10 @@ const expectedBusyInteractionReportEvidence = [
 const expectedPersistenceReportEvidence = [
   {
     id: "web-reload-persistence-account-isolation",
-    action: "Inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
+    action: "Startup load failure recovers to an editable default account before inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
     reports: ["desktop-persistence-report.json", "mobile-persistence-report.json"],
     checkedItems: [
+      "startup storage load failure recovers to editable default account",
       "inventory edit persists after page reload",
       "created account remains active after page reload",
       "imported pattern remains available after page reload",
@@ -836,6 +837,7 @@ const expectedFeatureEntryEvidence = [
   },
 ];
 const expectedInteractionFeedbackContractIds = [
+  "startup-load-failure-feedback",
   "busy-runner-contract",
   "file-picker-cancel-feedback",
   "inventory-feedback",

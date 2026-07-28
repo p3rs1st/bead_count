@@ -225,6 +225,19 @@ const seedPageState = async (page: Page, state: unknown) => {
     window.sessionStorage.setItem(seedFlag, "1");
   }, { key: STORAGE_KEY, value: state });
 };
+const failNextStateLoadOnStartup = async (page: Page, errorMessage: string) => {
+  await page.addInitScript(({ storageKey, message }) => {
+    const originalGetItem = Storage.prototype.getItem;
+    const loadFailureFlag = `${storageKey}/load-failed`;
+    Storage.prototype.getItem = function getItemWithOneFailure(key: string) {
+      if (key === storageKey && window.sessionStorage.getItem(loadFailureFlag) !== "1") {
+        window.sessionStorage.setItem(loadFailureFlag, "1");
+        throw new Error(message);
+      }
+      return originalGetItem.call(this, key);
+    };
+  }, { storageKey: STORAGE_KEY, message: errorMessage });
+};
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
 const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5");
@@ -2030,7 +2043,7 @@ test("busy states disable long-action controls before file selection completes",
 });
 
 test("UI changes persist across reloads and stay account-isolated", async ({ page }, testInfo) => {
-  await seedPageState(page, emptyState);
+  await failNextStateLoadOnStartup(page, "模拟启动读取失败");
   const dialogMessages: string[] = [];
   page.on("dialog", async (dialog) => {
     dialogMessages.push(`${dialog.message()}`);
@@ -2038,8 +2051,12 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   });
 
   await page.goto("/");
-  await page.getByPlaceholder("mard").first().fill("F2");
-  await page.getByPlaceholder("数量，负数为删").fill("22");
+  await expect(page.getByText("正在加载本地库存")).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("加载失败");
+  await expect(operationNotice(page)).toContainText("模拟启动读取失败");
+  await expect(page.getByText("默认账号 · 0 色 · 0 个")).toBeVisible();
+  await replaceInputValue(page.getByPlaceholder("mard").first(), "F2");
+  await replaceInputValue(page.getByPlaceholder("数量，负数为删"), "22");
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 1 色 · 22 个")).toBeVisible();
 
@@ -2086,6 +2103,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
     `${JSON.stringify({
       project: testInfo.project.name,
       checked: [
+        "startup storage load failure recovers to editable default account",
         "inventory edit persists after page reload",
         "created account remains active after page reload",
         "imported pattern remains available after page reload",

@@ -56,6 +56,25 @@ const readSavedUiReport = (reportFile: string) =>
 
 const contracts: FeedbackContract[] = [
   {
+    id: "startup-load-failure-feedback",
+    requirement: "Startup storage load failure shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: "import { createAccount, createEntityId, createInitialState, emptyAccountData, loadState, saveState }" },
+      { file: "App.tsx", snippet: "const fallbackState = createInitialState();" },
+      { file: "App.tsx", snippet: "setState(fallbackState);" },
+      { file: "App.tsx", snippet: "void saveState(fallbackState).catch(() => undefined);" },
+      { file: "App.tsx", snippet: "notify('加载失败', error instanceof Error ? error.message : String(error), 'error');" },
+      { file: "tests/web-ui.spec.ts", snippet: "failNextStateLoadOnStartup(page, \"模拟启动读取失败\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "startup storage load failure recovers to editable default account" },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-persistence-report.json", "mobile-persistence-report.json"],
+        checkedItems: ["startup storage load failure recovers to editable default account"],
+      },
+    ],
+  },
+  {
     id: "busy-runner-contract",
     requirement: "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
     sourceChecks: [

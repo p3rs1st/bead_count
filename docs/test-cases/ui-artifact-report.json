@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T17:37:51.914Z",
+  "generatedAt": "2026-07-28T17:48:15.730Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "275bcdd4c6d2995f426f6dbfb8eca71c7a1f53ddcc843a7776df65fdebb1434d"
+      "sha256": "bc41ab4032d8965ea4ad24347ee04743d05631af37cc99f6392b2698ac74e0f3"
     },
     {
       "file": "App.tsx",
-      "sha256": "619ec064c6651873aa12f49fec5da130603c3f4c4494825caaca7329c3ca89f8"
+      "sha256": "f94b004347fb1bd2e9140958668478ef5101f66f3268ab653554aa69a3dda306"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2208754482620251e053f5f8a170d048fa899361af4b551a91affdcb2a8b8f6e"
+      "sha256": "42294710835d0562af912a9c2183bac78529a5c94f84feabef597dd8594aec1c"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39417,
+      "bytes": 30719,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 71926,
+      "bytes": 71481,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100714,
+      "bytes": 100374,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 472736,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -254,7 +254,7 @@
       "file": "docs/test-cases/ui/desktop-persistence-report.json",
       "project": "desktop",
       "kind": "persistence-report",
-      "checkedCount": 5,
+      "checkedCount": 6,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -353,7 +353,7 @@
       "file": "docs/test-cases/ui/mobile-persistence-report.json",
       "project": "mobile",
       "kind": "persistence-report",
-      "checkedCount": 5,
+      "checkedCount": 6,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -928,12 +928,13 @@
     "persistenceReports": [
       {
         "id": "web-reload-persistence-account-isolation",
-        "action": "Inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
+        "action": "Startup load failure recovers to an editable default account before inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
         "reports": [
           "desktop-persistence-report.json",
           "mobile-persistence-report.json"
         ],
         "checkedItems": [
+          "startup storage load failure recovers to editable default account",
           "inventory edit persists after page reload",
           "created account remains active after page reload",
           "imported pattern remains available after page reload",

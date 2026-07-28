@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T17:37:53.486Z",
+  "generatedAt": "2026-07-28T17:48:17.318Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "23c37d85f611d9009857892d5eee26faaab5f7835d16c97cb49e3d1a0980c381"
+      "sha256": "e50611e51bb87dc9ff05e5ee10d296c86285a3b07a824af2ae74d166856bfc6c"
     },
     {
       "file": "App.tsx",
-      "sha256": "619ec064c6651873aa12f49fec5da130603c3f4c4494825caaca7329c3ca89f8"
+      "sha256": "f94b004347fb1bd2e9140958668478ef5101f66f3268ab653554aa69a3dda306"
     },
     {
       "file": "src/lib/files.ts",
@@ -16,10 +16,27 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2208754482620251e053f5f8a170d048fa899361af4b551a91affdcb2a8b8f6e"
+      "sha256": "42294710835d0562af912a9c2183bac78529a5c94f84feabef597dd8594aec1c"
     }
   ],
   "contracts": [
+    {
+      "id": "startup-load-failure-feedback",
+      "requirement": "Startup storage load failure shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
+      "sourceCheckCount": 7,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-persistence-report.json",
+            "mobile-persistence-report.json"
+          ],
+          "checkedItems": [
+            "startup storage load failure recovers to editable default account"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",

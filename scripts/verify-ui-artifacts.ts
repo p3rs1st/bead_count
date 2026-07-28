@@ -263,6 +263,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "long file-based actions still show completion notices after fixture selection",
   ],
   "persistence-report": [
+    "startup storage load failure recovers to editable default account",
     "inventory edit persists after page reload",
     "created account remains active after page reload",
     "imported pattern remains available after page reload",
@@ -1274,7 +1275,7 @@ for (const reportFileName of persistenceReportNames) {
 }
 summary.interactionEvidence.persistenceReports.push({
   id: "web-reload-persistence-account-isolation",
-  action: "Inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
+  action: "Startup load failure recovers to an editable default account before inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
   reports: persistenceReportNames,
   checkedItems: persistenceCheckedItems,
   reportCount: persistenceReportNames.length,

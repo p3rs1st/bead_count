@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { applyDeltas, buildBeadDelta, buildPatternDeductDeltas, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternRollbackDeltas, sortPatternBeadsByMard } from './src/lib/inventory';
-import { createAccount, createEntityId, emptyAccountData, loadState, saveState } from './src/lib/storage';
+import { createAccount, createEntityId, createInitialState, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
 
@@ -525,7 +525,10 @@ export default function App() {
 
   useEffect(() => {
     loadState().then(setState).catch((error) => {
-      notify('加载失败', String(error), 'error');
+      const fallbackState = createInitialState();
+      setState(fallbackState);
+      void saveState(fallbackState).catch(() => undefined);
+      notify('加载失败', error instanceof Error ? error.message : String(error), 'error');
     });
   }, []);
 
