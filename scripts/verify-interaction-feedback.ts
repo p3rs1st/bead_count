@@ -124,6 +124,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify(title, `已处理 ${deltas.length} 种拼豆。${detail ?? ''}`);" },
       { file: "tests/web-ui.spec.ts", snippet: "visible completion notice after inventory edit" },
       { file: "tests/web-ui.spec.ts", snippet: "single inventory save failure keeps typed amount and restores inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "batch inventory save failure keeps rows and restores inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "batch apply notice reports ignored invalid rows" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid single inventory edit shows failure notice and preserves inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "fractional single inventory amount is rejected without changing inventory" },
@@ -136,6 +137,7 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "visible completion notice after inventory edit",
           "single inventory save failure keeps typed amount and restores inventory",
+          "batch inventory save failure keeps rows and restores inventory",
           "single inventory unmatched MARD clears stale COCO code",
           "single inventory unmatched COCO clears stale MARD code",
           "successful batch inventory apply clears rows and shared amount",

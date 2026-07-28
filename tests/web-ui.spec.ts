@@ -795,6 +795,32 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("B2 F08\nC5 H07");
   await batchDeltaInput(page).fill("10");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +20");
+  await page.evaluate((storageKey: string) => {
+    const originalSetItem = Storage.prototype.setItem;
+    let failNextStateSave = true;
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem = () => {
+      Storage.prototype.setItem = originalSetItem;
+    };
+    Storage.prototype.setItem = function setItemWithOneFailure(key: string, value: string) {
+      if (failNextStateSave && key === storageKey) {
+        failNextStateSave = false;
+        throw new Error("模拟批量保存失败");
+      }
+      return originalSetItem.call(this, key, value);
+    };
+  }, STORAGE_KEY);
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("保存库存");
+  await expect(operationNotice(page)).toContainText("模拟批量保存失败");
+  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await expect(batchCodesInput(page)).toHaveValue("B2 F08\nC5 H07");
+  await expect(batchDeltaInput(page)).toHaveValue("10");
+  await expect(batchCodesInput(page)).toBeEditable();
+  await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
+  await page.evaluate(() => {
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
+    delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
+  });
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
@@ -1084,6 +1110,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
+        "batch inventory save failure keeps rows and restores inventory",
         "successful batch inventory apply clears rows and shared amount",
         "batch preview summarizes valid rows before applying",
         "batch preview shows ignored invalid rows before applying",

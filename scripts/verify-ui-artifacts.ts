@@ -84,6 +84,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "COCO-only single inventory add through UI",
     "negative inventory edit clamps through UI",
     "batch inventory add through UI",
+    "batch inventory save failure keeps rows and restores inventory",
     "successful batch inventory apply clears rows and shared amount",
     "batch preview summarizes valid rows before applying",
     "batch preview shows ignored invalid rows before applying",
@@ -287,6 +288,12 @@ const completionNoticeCoverage = [
     action: "single inventory save failure",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "single inventory save failure keeps typed amount and restores inventory",
+  },
+  {
+    id: "batch-inventory-save-failure",
+    action: "batch inventory save failure",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "batch inventory save failure keeps rows and restores inventory",
   },
   {
     id: "invalid-single-inventory-edit-input-preservation",
@@ -730,6 +737,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "single inventory unmatched MARD clears stale COCO code",
       "single inventory unmatched COCO clears stale MARD code",
       "successful batch inventory apply clears rows and shared amount",
+      "batch inventory save failure keeps rows and restores inventory",
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
       "batch apply notice reports ignored invalid rows",

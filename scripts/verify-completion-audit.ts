@@ -293,6 +293,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "batch-inventory-save-failure",
+    action: "batch inventory save failure",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "batch inventory save failure keeps rows and restores inventory",
+    reportCount: 2,
+  },
+  {
     id: "invalid-single-inventory-edit-input-preservation",
     action: "invalid single inventory edit input preservation",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
@@ -622,6 +629,7 @@ const expectedFeatureEntryEvidence = [
       "single inventory unmatched MARD clears stale COCO code",
       "single inventory unmatched COCO clears stale MARD code",
       "successful batch inventory apply clears rows and shared amount",
+      "batch inventory save failure keeps rows and restores inventory",
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
       "batch apply notice reports ignored invalid rows",
