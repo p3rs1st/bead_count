@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T08:38:55.422Z",
+  "generatedAt": "2026-07-28T08:44:21.723Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f82145c1784aa4f8ccfb229cc79d04474f152b6bcc11781d2d8ddbb81264ca4a"
+      "sha256": "cf1ebe0fd89e0512a570542011955d5126b6158c429d9bb445ac3b83af3daa00"
     },
     {
       "file": "App.tsx",
-      "sha256": "c74a25b088c12ff979179585e33c4626b7e9a9c89ee05f8fb85297d8ed125d19"
+      "sha256": "2b71485e938552e88fc44f0005ad5d33ac06aa45f95c5cfd36c5d830a74c59bf"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29713,
+      "bytes": 29457,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 32049,
+      "bytes": 31792,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126494,
+      "bytes": 132827,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88403,
+      "bytes": 88339,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 72406,
+      "bytes": 72681,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 54611,
+      "bytes": 62903,
       "width": 1081,
       "height": 1999
     },
@@ -644,7 +644,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 9
+        "sourceCheckCount": 13
       },
       {
         "id": "account-mutating-actions",
@@ -658,7 +658,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 10
+        "sourceCheckCount": 12
       }
     ],
     "busyInteractionReports": [

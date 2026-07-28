@@ -1113,6 +1113,13 @@ export default function App() {
     notify('已填入缺口', `已生成 ${shortage.length} 种缺少拼豆的批量补库存记录。`, 'info');
   };
 
+  const closePatternActionDialog = () => {
+    if (isActionBusy()) {
+      return;
+    }
+    setPatternActionId(null);
+  };
+
   const confirmDeletePattern = async (pattern: Pattern) => {
     if (isActionBusy()) {
       return;
@@ -1128,6 +1135,13 @@ export default function App() {
       setZoomedPattern((current) => current?.id === pattern.id ? null : current);
       notify('图纸已删除', pattern.name);
     });
+  };
+
+  const closeDeletePatternDialog = () => {
+    if (isActionBusy()) {
+      return;
+    }
+    setDeletePatternId(null);
   };
 
   const onExportBackup = async () => {
@@ -1385,6 +1399,13 @@ export default function App() {
       setDeleteAccountId(null);
       notify('账号已删除', account.name);
     });
+  };
+
+  const closeDeleteAccountDialog = () => {
+    if (isActionBusy()) {
+      return;
+    }
+    setDeleteAccountId(null);
   };
 
   if (!state) {
@@ -2152,7 +2173,7 @@ export default function App() {
         </SafeAreaView>
       </Modal>
 
-      <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={() => setPatternActionId(null)}>
+      <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={closePatternActionDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel}>
             <Text style={styles.dialogTitle}>选择图纸操作</Text>
@@ -2193,7 +2214,7 @@ export default function App() {
                 accessibilityRole="button"
                 accessibilityLabel="取消图纸操作"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                onPress={() => setPatternActionId(null)}
+                onPress={closePatternActionDialog}
               >
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
@@ -2233,7 +2254,7 @@ export default function App() {
         </View>
       </Modal>
 
-      <Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={() => setDeletePatternId(null)}>
+      <Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={closeDeletePatternDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel}>
             <Text style={styles.dialogTitle}>删除图纸</Text>
@@ -2245,7 +2266,7 @@ export default function App() {
                 accessibilityRole="button"
                 accessibilityLabel="取消删除图纸"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                onPress={() => setDeletePatternId(null)}
+                onPress={closeDeletePatternDialog}
               >
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
@@ -2264,7 +2285,7 @@ export default function App() {
         </View>
       </Modal>
 
-      <Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={() => setDeleteAccountId(null)}>
+      <Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={closeDeleteAccountDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel}>
             <Text style={styles.dialogTitle}>删除账号</Text>
@@ -2276,7 +2297,7 @@ export default function App() {
                 accessibilityRole="button"
                 accessibilityLabel="取消删除账号"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                onPress={() => setDeleteAccountId(null)}
+                onPress={closeDeleteAccountDialog}
               >
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
