@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T09:06:19.677Z",
+  "generatedAt": "2026-07-28T09:12:53.133Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0ceceeded743f6feb134551698bfa32bc87b5bb859826ee0db1de32614f18035"
+      "sha256": "c1a8e78ace9f3830eeab64680b972e9fb0fe1e64b7b421022b3b9e35ecda41b8"
     },
     {
       "file": "App.tsx",
-      "sha256": "fd47fd1e7953c8f2a805cda35ab79338e94a07c18f8071d997da5d0d1f4646c9"
+      "sha256": "eafef91d38f43e5480b8f8970859307750b27fbae97dc8d8e10ee94f55ac228c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4bb0d6ca7ca42fa7f6317b05fe16abd7a813a7674563b10cec28273d299c393b"
+      "sha256": "2d260c67eba1c12490d6b18bbe9f84bf03e4819c61a3c21293d25d63a1986000"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31872,
+      "bytes": 31395,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88339,
+      "bytes": 88403,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 71481,
+      "bytes": 71926,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 45666,
+      "bytes": 43507,
       "width": 1081,
       "height": 1999
     }
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 33,
+      "checkedCount": 34,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 33,
+      "checkedCount": 34,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -790,6 +790,7 @@
         ],
         "checkedItems": [
           "inventory summary and swatches",
+          "MARD input filters suggestions and fills the paired COCO code",
           "single inventory preview shows current and next count",
           "batch preview summarizes valid rows before applying",
           "batch preview shows ignored invalid rows before applying",

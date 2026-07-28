@@ -655,6 +655,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
 
+  await page.getByPlaceholder("mard").first().fill("F");
+  await expect(page.getByText("mard 色号")).toBeVisible();
+  const f2Suggestion = page.getByRole("button", { name: "mard 色号 F2", exact: true });
+  await expect(f2Suggestion).toBeVisible();
+  await f2Suggestion.click();
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("F2");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("C02");
+
   await page.getByPlaceholder("mard").first().fill("F2");
   await page.getByPlaceholder("数量，负数为删").fill("25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 · 应用后 25");
@@ -867,6 +875,7 @@ test("single and batch inventory edits plus account creation work from UI contro
       project: testInfo.project.name,
       checked: [
         "single inventory add through UI",
+        "MARD input filters suggestions and fills the paired COCO code",
         "single inventory preview shows current and next count",
         "visible completion notice after inventory edit",
         "COCO-only single inventory add through UI",

@@ -529,6 +529,7 @@ const expectedFeatureEntryEvidence = [
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "inventory summary and swatches",
+      "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
@@ -3759,7 +3760,7 @@ const checklist: ChecklistItem[] = [
     requirement: "单色/批量增删库存数量",
     evidence: [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
-      "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit with shared or per-row quantities, missing batch amounts, batch palette shortcut/reset, and Excel deltas",
+      "tests/web-ui.spec.ts covers single MARD input, MARD suggestion selection with paired COCO fill, COCO-only input, negative edit, batch edit with shared or per-row quantities, missing batch amounts, batch palette shortcut/reset, and Excel deltas",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
     artifacts: ["scripts/verify-core.ts", "tests/web-ui.spec.ts", "docs/test-cases/core-report.json", "docs/test-cases/web-ui-run-report.json"],

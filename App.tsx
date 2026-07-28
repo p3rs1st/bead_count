@@ -378,6 +378,8 @@ function ColorCodeInput({ label, value, options, focused, disabled = false, onCh
                 <Pressable
                   key={option}
                   style={styles.suggestionItem}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${label} 色号 ${option}`}
                   onPress={() => {
                     onChangeText(option);
                     onBlur();

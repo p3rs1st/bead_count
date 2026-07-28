@@ -75,6 +75,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "direct-actions-report": [
     "single inventory add through UI",
+    "MARD input filters suggestions and fills the paired COCO code",
     "single inventory preview shows current and next count",
     "visible completion notice after inventory edit",
     "COCO-only single inventory add through UI",
@@ -587,6 +588,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "inventory summary and swatches",
+      "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
