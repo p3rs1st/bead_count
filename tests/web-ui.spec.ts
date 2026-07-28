@@ -1433,6 +1433,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("关闭图纸明细").click();
 
   await page.getByLabel("库存充足图纸 选择").click();
+  await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
+  await expect(page.getByLabel("图纸扣减预览")).toContainText("M F2 / C C02 当前 40 · 需 12 · 扣后 28");
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
   await page.getByText("数量扣减", { exact: true }).click();
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
@@ -1461,6 +1463,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 选择").click();
+  await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 10 个 · 实扣 6 个 · 扣后库存 70 个");
+  await expect(page.getByLabel("图纸扣减预览")).toContainText("M C5 / C H07 当前 6 · 需 10 · 扣后 0");
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await page.getByText("补齐缺口", { exact: true }).click();
@@ -1526,6 +1530,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern rollback through UI",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
+        "pattern action dialog previews deduction totals",
         "shortage dialog shows total missing bead count",
         "shortage can be copied into batch inventory input",
         "force pattern deduct clamps missing inventory through UI",

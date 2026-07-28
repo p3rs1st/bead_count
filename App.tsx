@@ -19,7 +19,7 @@ import {
   type KeyboardTypeOptions,
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { applyDeltas, buildBeadDelta, displayCode, getPatternShortage, patternToDeltas } from './src/lib/inventory';
+import { applyDeltas, buildBeadDelta, displayCode, getInventoryCount, getPatternShortage, patternToDeltas } from './src/lib/inventory';
 import { createAccount, createEntityId, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
@@ -624,6 +624,31 @@ export default function App() {
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
   const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
+  const patternActionPreview = useMemo(() => {
+    if (!patternAction) {
+      return null;
+    }
+    const rows = patternAction.beads.map((bead) => {
+      const current = getInventoryCount(activeData.inventory, bead);
+      const next = Math.max(0, current - bead.count);
+      return {
+        key: bead.key,
+        label: displayCode(bead.mard, bead.coco),
+        current,
+        required: bead.count,
+        next,
+        missing: Math.max(0, bead.count - current),
+      };
+    });
+    const requestedTotal = rows.reduce((sum, item) => sum + item.required, 0);
+    const actualDeductTotal = rows.reduce((sum, item) => sum + item.current - item.next, 0);
+    return {
+      rows,
+      requestedTotal,
+      actualDeductTotal,
+      remainingTotal: Math.max(0, totalBeads - actualDeductTotal),
+    };
+  }, [activeData.inventory, patternAction, totalBeads]);
   const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
@@ -1968,6 +1993,21 @@ export default function App() {
           <View style={styles.dialogPanel}>
             <Text style={styles.dialogTitle}>选择图纸操作</Text>
             <Text style={styles.dialogBody}>{patternAction?.name}</Text>
+            {patternActionPreview ? (
+              <View style={styles.deductPreviewPanel} accessibilityLabel="图纸扣减预览">
+                <Text style={styles.deductPreviewTitle}>
+                  将扣减 {patternActionPreview.requestedTotal} 个 · 实扣 {patternActionPreview.actualDeductTotal} 个 · 扣后库存 {patternActionPreview.remainingTotal} 个
+                </Text>
+                {patternActionPreview.rows.slice(0, 4).map((item) => (
+                  <Text key={item.key} style={item.missing ? styles.deductPreviewWarningText : styles.deductPreviewText}>
+                    {item.label} 当前 {item.current} · 需 {item.required} · 扣后 {item.next}
+                  </Text>
+                ))}
+                {patternActionPreview.rows.length > 4 ? (
+                  <Text style={styles.deductPreviewText}>另有 {patternActionPreview.rows.length - 4} 种颜色。</Text>
+                ) : null}
+              </View>
+            ) : null}
             {patternActionShortage.length ? (
               <View style={styles.shortagePanel}>
                 <Text style={styles.warningText}>
@@ -2716,6 +2756,31 @@ const styles = StyleSheet.create({
   shortageText: {
     color: '#7A4B00',
     fontSize: 13,
+    lineHeight: 18,
+  },
+  deductPreviewPanel: {
+    gap: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#B9D5EB',
+    backgroundColor: '#EFF7FC',
+    padding: 10,
+  },
+  deductPreviewTitle: {
+    color: '#194E70',
+    fontSize: 13,
+    fontWeight: '700',
+    lineHeight: 18,
+  },
+  deductPreviewText: {
+    color: '#2E607A',
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  deductPreviewWarningText: {
+    color: '#7A4B00',
+    fontSize: 13,
+    fontWeight: '700',
     lineHeight: 18,
   },
   note: {

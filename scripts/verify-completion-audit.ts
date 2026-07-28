@@ -570,6 +570,7 @@ const expectedFeatureEntryEvidence = [
       "deducted pattern disables repeat deduct and enables rollback",
       "rolled back pattern re-enables deduct and disables rollback",
       "shortage dialog shows total missing bead count",
+      "pattern action dialog previews deduction totals",
       "shortage can be copied into batch inventory input",
     ],
     screenshotCount: 2,
