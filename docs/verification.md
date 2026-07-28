@@ -121,6 +121,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/web-import-deltas.xlsx`
 - `docs/test-cases/ui/web-import-backup.zip`
 - `docs/test-cases/ui/web-incomplete-backup.zip`
+- `docs/test-cases/ui/web-missing-pattern-image-backup.zip`
 - `docs/test-cases/ui-artifact-report.json`
 - `docs/test-cases/visual-review-report.json`
 - `docs/test-cases/web-visual-review.json`
@@ -377,7 +378,7 @@ Generated cases in `scripts/verify-core.ts`:
    - This does not execute native picker, share-sheet, gesture, responsiveness, or visual review cases by itself; it only prepares concrete evidence for filling the manual/native results after a usable device is connected.
 
 25. Native fixture staging:
-   - Pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `web-import-backup.zip`, and `web-incomplete-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/` when an Android target is online.
+   - Pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `web-import-backup.zip`, `web-incomplete-backup.zip`, and `web-missing-pattern-image-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/` when an Android target is online.
    - When no device is online, records a blocked no-device result while still verifying local fixture presence and hashes.
    - Saves `docs/test-cases/native-fixture-staging-report.json`.
    - This only prepares picker/document-picker fixture files and does not execute manual cases.
@@ -453,7 +454,7 @@ Current native unblocker assessment is saved in `docs/test-cases/native-unblocke
 
 Current native device evidence collection is saved in `docs/test-cases/native-device-evidence-report.json`. With no device connected, it records a blocked no-device result. After connecting a real Android device or stable emulator, run `npm run test:native-device-evidence` to capture device properties, package state, foreground focus, screenshot, and logcat artifacts under `docs/test-cases/native-device-evidence/`; then execute the manual cases and update `docs/test-cases/manual-native-results.json`.
 
-Current native fixture staging is saved in `docs/test-cases/native-fixture-staging-report.json`. With no device connected, it records a blocked no-device result while verifying the local fixture files. After connecting a target, run `npm run test:native-fixture-staging` so the image, valid backup, and incomplete-backup fixtures are available under `/sdcard/Download/bead-count-test-fixtures/` for native picker selection.
+Current native fixture staging is saved in `docs/test-cases/native-fixture-staging-report.json`. With no device connected, it records a blocked no-device result while verifying the local fixture files. After connecting a target, run `npm run test:native-fixture-staging` so the image, valid backup, incomplete-backup, and missing-pattern-image backup fixtures are available under `/sdcard/Download/bead-count-test-fixtures/` for native picker selection.
 
 Current native app launch preparation is saved in `docs/test-cases/native-app-launch-prep-report.json`. With no device connected, it records a blocked no-device result. After connecting a target, run `npm run test:native-app-launch-prep` to install the current APK, foreground `com.anonymous.bead_count/.MainActivity`, and capture launch artifacts before running the manual cases.
 

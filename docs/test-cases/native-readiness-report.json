@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T18:07:52.687Z",
+  "generatedAt": "2026-07-28T18:18:54.075Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "cb72673636a36eae496ce62cb3dbf38877d314dffe02ce80e98deb151afa42ce"
+      "sha256": "0da3bb0badd20293029e5e5b6d44c0259e481082637316f6835eeaba3b133aef"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
@@ -469,6 +469,12 @@
     {
       "id": "web-incomplete-backup",
       "path": "docs/test-cases/ui/web-incomplete-backup.zip",
+      "required": true,
+      "present": true
+    },
+    {
+      "id": "web-missing-pattern-image-backup",
+      "path": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
       "required": true,
       "present": true
     },

@@ -1285,6 +1285,14 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
       patternCount: number;
       patternImagePath: string;
     };
+    missingPatternImageBackup: {
+      schema: string;
+      version: number;
+      inventoryCount: number;
+      patternCount: number;
+      patternImagePath: string;
+      storedPatternImagePresent: boolean;
+    };
     incompleteBackupError: string;
   };
   limitation: string;
@@ -2780,6 +2788,32 @@ assert.equal(nativeFileHelperReport.results.backup.inventoryCount, 2, "native fi
 assert.equal(nativeFileHelperReport.results.backup.patternCount, 1, "native file helper backup pattern mismatch");
 assert(
   nativeFileHelperReport.checks.includes(
+    "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
+  ),
+  "native file helper report must include missing-pattern-image backup coverage",
+);
+assert.equal(
+  nativeFileHelperReport.results.missingPatternImageBackup.schema,
+  "bead-count-backup",
+  "native file helper missing-pattern-image backup schema mismatch",
+);
+assert.equal(
+  nativeFileHelperReport.results.missingPatternImageBackup.inventoryCount,
+  1,
+  "native file helper missing-pattern-image backup inventory mismatch",
+);
+assert.equal(
+  nativeFileHelperReport.results.missingPatternImageBackup.patternCount,
+  1,
+  "native file helper missing-pattern-image backup pattern mismatch",
+);
+assert.equal(
+  nativeFileHelperReport.results.missingPatternImageBackup.storedPatternImagePresent,
+  false,
+  "native file helper missing-pattern-image backup should not contain the referenced image file",
+);
+assert(
+  nativeFileHelperReport.checks.includes(
     "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
   ),
   "native file helper report must include incomplete backup rejection coverage",
@@ -3658,7 +3692,13 @@ assert.equal(
 );
 assert.deepEqual(
   nativeFixtureStagingReport.localFixtures.map((fixture) => fixture.id),
-  ["generated-grid-pattern", "pixelbeads-cute-cat-webp", "web-import-backup", "web-incomplete-backup"],
+  [
+    "generated-grid-pattern",
+    "pixelbeads-cute-cat-webp",
+    "web-import-backup",
+    "web-incomplete-backup",
+    "web-missing-pattern-image-backup",
+  ],
   "native fixture staging must cover the picker and backup fixtures",
 );
 for (const fixture of nativeFixtureStagingReport.localFixtures) {
@@ -4564,6 +4604,7 @@ const requiredManualNegativeCases = [
   "passed-human-review-screenshot-status-serial-mismatch",
   "passed-human-review-screenshot-status-stale-sha",
   "passed-missing-semantic-outcome",
+  "passed-missing-backup-missing-image-outcome",
   "passed-template-evidence",
   "passed-capture-template-as-notes",
   "passed-notes-template-warning",
@@ -5232,8 +5273,16 @@ assert(/native picker device test pending/.test(verificationDoc), "native picker
 assert(/native screen review is still pending/.test(verificationDoc), "native screen review status is missing");
 assert(/docs\/test-cases\/ui\/web-incomplete-backup\.zip/.test(verificationDoc), "verification doc must list incomplete backup fixture");
 assert(
-  /web-incomplete-backup\.zip` to `\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
+  /web-incomplete-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
   "verification doc must describe staging incomplete backup fixture",
+);
+assert(
+  /docs\/test-cases\/ui\/web-missing-pattern-image-backup\.zip/.test(verificationDoc),
+  "verification doc must list missing-pattern-image backup fixture",
+);
+assert(
+  /web-missing-pattern-image-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
+  "verification doc must describe staging missing-pattern-image backup fixture",
 );
 assert(/busy/.test(appSource), "App busy labels are not discoverable in source");
 assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP Web UI test is missing");

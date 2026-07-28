@@ -20,9 +20,11 @@ const readNodeFileAsBase64 = async (uri: string) => {
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const incompleteBackupFixturePath = path.join(UI_DIR, "web-incomplete-backup.zip");
+const missingPatternImageBackupFixturePath = path.join(UI_DIR, "web-missing-pattern-image-backup.zip");
 const excelUri = pathToFileURL(excelFixturePath).toString();
 const backupUri = pathToFileURL(backupFixturePath).toString();
 const incompleteBackupUri = pathToFileURL(incompleteBackupFixturePath).toString();
+const missingPatternImageBackupUri = pathToFileURL(missingPatternImageBackupFixturePath).toString();
 
 const main = async () => {
   const excelDeltas = await parseExcelDeltasFromReader(excelUri, readNodeFileAsBase64);
@@ -46,6 +48,15 @@ const main = async () => {
   assert(imagePath, "backup file URI missing pattern image mapping");
   assert(await zip.file(imagePath)?.async("base64"), "backup file URI missing stored pattern image");
 
+  const missingImageBackup = await parseBackupZipFromReader(missingPatternImageBackupUri, readNodeFileAsBase64);
+  const missingImagePath = missingImageBackup.manifest.patternImages?.pattern_missing_image;
+  assert(missingImagePath, "missing-pattern-image backup file URI missing pattern image mapping");
+  assert.equal(
+    await missingImageBackup.zip.file(missingImagePath)?.async("base64"),
+    undefined,
+    "missing-pattern-image backup should keep a manifest image mapping without storing the referenced image",
+  );
+
   let incompleteBackupError = "";
   try {
     await parseBackupZipFromReader(incompleteBackupUri, readNodeFileAsBase64);
@@ -65,12 +76,14 @@ const main = async () => {
       excelUri,
       backupUri,
       incompleteBackupUri,
+      missingPatternImageBackupUri,
     },
     checks: [
       "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
       "parsed Excel deltas match the Web picker fixture used by UI tests",
       "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
       "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
+      "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
       "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
     ],
     results: {
@@ -85,6 +98,14 @@ const main = async () => {
         inventoryCount: manifest.data.inventory.length,
         patternCount: manifest.data.patterns.length,
         patternImagePath: imagePath,
+      },
+      missingPatternImageBackup: {
+        schema: missingImageBackup.manifest.schema,
+        version: missingImageBackup.manifest.version,
+        inventoryCount: missingImageBackup.manifest.data.inventory.length,
+        patternCount: missingImageBackup.manifest.data.patterns.length,
+        patternImagePath: missingImagePath,
+        storedPatternImagePresent: Boolean(await missingImageBackup.zip.file(missingImagePath)?.async("base64")),
       },
       incompleteBackupError,
     },

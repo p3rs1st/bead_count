@@ -34,6 +34,12 @@
       "purpose": "Generated incomplete backup ZIP fixture for native DocumentPicker error handling validation."
     },
     {
+      "id": "web-missing-pattern-image-backup",
+      "path": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+      "required": true,
+      "purpose": "Generated backup ZIP fixture whose manifest references a missing pattern image, for native partial image-restore validation."
+    },
+    {
       "id": "saved-web-screenshots",
       "path": "docs/test-cases/ui",
       "required": true,
@@ -106,7 +112,7 @@
       "category": "native-backup",
       "title": "Native backup ZIP import into another account",
       "required": true,
-      "fixtures": ["web-import-backup", "web-incomplete-backup"],
+      "fixtures": ["web-import-backup", "web-incomplete-backup", "web-missing-pattern-image-backup"],
       "codePaths": [
         "App.tsx:onImportBackup",
         "src/lib/files.ts:parseBackupZip",
@@ -118,6 +124,8 @@
         "Create or switch to an account that does not already contain the backup data.",
         "Open Data and import the backup ZIP fixture through the document picker.",
         "Inspect inventory and imported pattern detail after merge.",
+        "Import the missing-pattern-image backup ZIP fixture through the document picker.",
+        "Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.",
         "Import the incomplete backup ZIP fixture through the document picker.",
         "Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged."
       ],
@@ -126,6 +134,7 @@
         "The backup import completes with a visible completion notice.",
         "Inventory and patterns from the ZIP merge into the active account.",
         "Other accounts remain isolated.",
+        "The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.",
         "The incomplete backup fails with a visible friendly error.",
         "The failed incomplete backup import does not change inventory, patterns, or the active account."
       ],
@@ -133,6 +142,7 @@
         "Device or simulator platform and OS version",
         "Screenshot before import showing target account",
         "Screenshot after import showing inventory or pattern merge",
+        "Screenshot of missing-pattern-image warning and retained pattern detail",
         "Screenshot of incomplete-backup failure notice",
         "Tester notes on picker and responsiveness"
       ]

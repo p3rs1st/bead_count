@@ -64,6 +64,7 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
   "native-backup-import": [
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-before.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-after.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-backup-import-missing-image-warning.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-notes.txt`,
   ],
   "native-export-share-sheets": [
@@ -113,6 +114,10 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
     "Record the backup import completion notice.",
     "Describe the imported inventory or pattern merge result.",
     "State whether other accounts remained isolated.",
+    "Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
+    "State whether the missing image zoom entry is disabled.",
+    "Record the incomplete backup failure notice.",
+    "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure.",
   ],
   "native-export-share-sheets": [
     "List inventory export, backup export, and pattern export outcomes.",

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T18:08:14.607Z",
+  "generatedAt": "2026-07-28T18:19:16.401Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "4c805499dcda816af586a720f7433344fbdb1d0837b09ce2669b199b3334ae5a"
+      "sha256": "95065bac978804ff0541fa7c0c3638168d73de90174aaaa3ab59ceba2fe36623"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "ccc26ed427ec83ff36376ec85c437618162c17918697337a265d8294db92603a"
+      "sha256": "1fefa3a2c4d2610aab2302b672bd2022d7dfe637dd91ae9291d844aea9ff04a4"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 63,
+  "caseCount": 64,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:951:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:956:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -1322,6 +1322,28 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed outcome must mention F2=40 count",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-missing-backup-missing-image-outcome",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "native-backup-import passed outcome must mention missing pattern image warning",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

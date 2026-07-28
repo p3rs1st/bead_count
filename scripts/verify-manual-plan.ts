@@ -632,6 +632,11 @@ const passedOutcomeRequirements: Record<string, Array<{ label: string; pattern: 
     { label: "backup import completion notice", pattern: /completion notice|数据已导入|import complete/i },
     { label: "inventory or pattern merge", pattern: /inventory|pattern|库存|图纸/i },
     { label: "account isolation", pattern: /account isolation|other accounts remained isolated|账号隔离/i },
+    { label: "missing pattern image warning", pattern: /missing pattern image|image was not restored|图片未恢复|图纸图片未恢复/i },
+    { label: "missing image pattern retained", pattern: /retained pattern|pattern detail|图纸.*保留|图纸.*明细/i },
+    { label: "missing image zoom disabled", pattern: /zoom.*disabled|disabled.*zoom|放大.*禁用|禁用.*放大/i },
+    { label: "incomplete backup failure notice", pattern: /incomplete backup|内容不完整|failure notice/i },
+    { label: "incomplete backup data unchanged", pattern: /unchanged|kept unchanged|未改变|保持不变/i },
   ],
   "native-export-share-sheets": [
     { label: "inventory export", pattern: /inventory export|库存.*导出/i },

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T18:07:32.196Z",
+  "generatedAt": "2026-07-28T18:18:31.898Z",
   "sourceSnapshots": [
     {
       "file": "scripts/stage-native-fixtures.ts",
-      "sha256": "e87b37b0d542dcb9f6f82b13a6cc465acff2e85f5e5d502d5e596221954a1f82"
+      "sha256": "aac26ace82bf5b76e2210a120a2c6a1d15bfb48c8a742e3d7cfc2cb545de5e5e"
     }
   ],
   "passed": true,
@@ -56,6 +56,16 @@
       "bytes": 239,
       "sha256": "bd97bcba092d72c4ee729167844d9293f8964732522dfd8c2ee720b831e20e51",
       "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip"
+    },
+    {
+      "id": "web-missing-pattern-image-backup",
+      "localPath": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+      "deviceFileName": "web-missing-pattern-image-backup.zip",
+      "purpose": "Native DocumentPicker partial pattern-image restore warning fixture.",
+      "present": true,
+      "bytes": 1298,
+      "sha256": "2ef19101a2f3f792f820582d2b70597396d123f8ec4273f7fc753e632eeedddf",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip"
     }
   ],
   "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",

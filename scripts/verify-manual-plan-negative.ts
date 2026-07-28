@@ -280,6 +280,8 @@ Executed at: 2026-07-28T00:32:00Z
 Environment: ${PASSED_ENVIRONMENT}
 Evidence reviewed: base adb/device screenshots plus case-specific before/after backup import evidence.
 Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.
+The missing pattern image backup showed a visible image was not restored warning, the retained pattern detail remained available, and the missing image zoom entry was disabled.
+The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.
 `,
   "native-export-share-sheets":
     `Tester: negative verifier
@@ -1463,6 +1465,37 @@ const negativeCases: NegativeCase[] = [
             `Environment: ${PASSED_ENVIRONMENT}`,
             "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
             "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.",
+          ].join("\n"),
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-missing-backup-missing-image-outcome",
+    expectedError: /native-backup-import passed outcome must mention missing pattern image warning/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-backup-import");
+      assert(target, "native-backup-import result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:32:00Z",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "Evidence reviewed: base adb/device screenshots plus case-specific before/after backup import evidence.",
+            "Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.",
+            "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
           ].join("\n"),
         ),
         makeCaseSpecificImageEvidence(target.caseId),

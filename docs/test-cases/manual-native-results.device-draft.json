@@ -77,13 +77,19 @@
         "docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-after.png",
         "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
+        "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
       ],
       "requiredOutcomeNotes": [
         "Record the target account before import.",
         "Record the backup import completion notice.",
         "Describe the imported inventory or pattern merge result.",
-        "State whether other accounts remained isolated."
+        "State whether other accounts remained isolated.",
+        "Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
+        "State whether the missing image zoom entry is disabled.",
+        "Record the incomplete backup failure notice.",
+        "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
       ],
       "observations": "TODO: execute 'Native backup ZIP import into another account' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },

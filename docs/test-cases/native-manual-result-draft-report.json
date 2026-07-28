@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T18:07:44.731Z",
+  "generatedAt": "2026-07-28T18:18:46.206Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "745c4945a8bfe61f05b078de196bc022ce793696d32e0fbe469943e72f190b66"
+      "sha256": "8776238af585ea883f8c3982b066cb6389b8c1337593841e3600353692288485"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "cb72673636a36eae496ce62cb3dbf38877d314dffe02ce80e98deb151afa42ce"
+      "sha256": "0da3bb0badd20293029e5e5b6d44c0259e481082637316f6835eeaba3b133aef"
     }
   ],
   "passed": true,
@@ -24,7 +24,7 @@
   "evidenceCounts": {
     "native-pattern-generated-grid": 9,
     "native-pattern-downloaded-webp": 9,
-    "native-backup-import": 9,
+    "native-backup-import": 11,
     "native-export-share-sheets": 9,
     "native-runtime-responsiveness": 9,
     "native-zoom-gesture": 7,
@@ -47,7 +47,11 @@
       "Record the target account before import.",
       "Record the backup import completion notice.",
       "Describe the imported inventory or pattern merge result.",
-      "State whether other accounts remained isolated."
+      "State whether other accounts remained isolated.",
+      "Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
+      "State whether the missing image zoom entry is disabled.",
+      "Record the incomplete backup failure notice.",
+      "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
     ],
     "native-export-share-sheets": [
       "List inventory export, backup export, and pattern export outcomes.",

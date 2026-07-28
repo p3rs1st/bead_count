@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T18:07:51.986Z",
+  "generatedAt": "2026-07-28T18:20:28.158Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
@@ -15,11 +15,11 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "4a8b3106b5e7f5d1392d87dc0ef35b595f295da656d381db7697bfac12195159"
+      "sha256": "69935d9b026058ac7221519c1f14034c829762cc9db86be9a5aa7d340ffb79a4"
     },
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "745c4945a8bfe61f05b078de196bc022ce793696d32e0fbe469943e72f190b66"
+      "sha256": "8776238af585ea883f8c3982b066cb6389b8c1337593841e3600353692288485"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -27,43 +27,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "cb72673636a36eae496ce62cb3dbf38877d314dffe02ce80e98deb151afa42ce"
+      "sha256": "0da3bb0badd20293029e5e5b6d44c0259e481082637316f6835eeaba3b133aef"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "6780d6af9d75eada5d398303a4f455efe639c7ebbd562503d1e0a5a9d52d100e"
+      "sha256": "04db3aeb7fa565f94d2dc0d02794cedb79f3d62c4614e99b84c827b445aa28ab"
     },
     {
       "file": "docs/test-cases/native-manual-runbook-report.json",
-      "sha256": "d45efc6f5bf09ad20daa527a3f1944e95a4b35cb8acdca39e94b544ea86a749a"
+      "sha256": "f653a3e0e2567477fbd9b2abe5e89238aaa995f683bff55d0a64f815583a6c2f"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "0f77d91f56973b95c8418ca164f1a3585e5e12dcf39f9682f8ee57945a21eea2"
+      "sha256": "4d9251fc99f2d7595e6973c780c3f6b090d3d94eb8f918b10103d4a224622470"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "9ffd62e146a05c1190102f2a21303f1d6043b4a0f68dde68216dbc3a1f52efbb"
+      "sha256": "7da1c9bda42e73c32574f3e5bad77cbfa5eea403681ec411c06b6cf4d39c520e"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "cdfe9d8585c53acd671c1d57fc14014e74a0977bf216989276dde24943c322aa"
+      "sha256": "7abc96e88ef27f312df941018d4c02e017aa561b147c6a64f3c25e7ed4507122"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "7f6b4968c610e263064fa00f2820a3d7b52382f82f51e94694d7be56ac95bb22"
+      "sha256": "5b1d2ce26b582351f2602bf8f95552060aa74a0f1c8a4940629a826f913c1064"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "65722b3dbdbe485870c78670c514c45044f6c5fedb586d4246aa62fdebad453a"
+      "sha256": "266cbf70fdb7f178e14cec9afcfc28a141ccf9bd3ed0cac4253220fdc29645a7"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "9603cee6216d628e2c4d5dfc8433346b6197b9893f44b824e6519565e1e8682f"
+      "sha256": "8b7b2644fb65d481fe95acf1e13861fa475486122c74c41a37b48e13c74ccadf"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "a9779078d1aa2890b5b715073b37d96fd3a083ba2fc64290543585947714592f"
+      "sha256": "3db3b36deafab9cb3779fb16b19c62e72b098a0f0db88c7d8d90faeb3fdab34c"
     }
   ],
   "passed": true,
@@ -71,7 +71,7 @@
     "file": "docs/test-cases/manual-native-plan.json",
     "caseCount": 7,
     "requiredCaseCount": 7,
-    "fixtureCount": 5,
+    "fixtureCount": 6,
     "caseIds": [
       "native-pattern-generated-grid",
       "native-pattern-downloaded-webp",
@@ -86,6 +86,7 @@
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
       "docs/test-cases/ui/web-import-backup.zip",
       "docs/test-cases/ui/web-incomplete-backup.zip",
+      "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
       "docs/test-cases/ui"
     ]
   },
@@ -110,7 +111,7 @@
   "fixtureStaging": {
     "file": "docs/test-cases/native-fixture-staging-report.json",
     "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
-    "fixtureCount": 4,
+    "fixtureCount": 5,
     "result": "no_adb_device_online_for_native_fixture_staging",
     "manualCasesStillRequired": true
   },
@@ -205,9 +206,9 @@
     {
       "id": "native-backup-import",
       "category": "native-backup",
-      "fixtureCount": 2,
-      "requiredEvidenceCount": 5,
-      "draftEvidenceCount": 9,
+      "fixtureCount": 3,
+      "requiredEvidenceCount": 6,
+      "draftEvidenceCount": 11,
       "captureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt"
     },
