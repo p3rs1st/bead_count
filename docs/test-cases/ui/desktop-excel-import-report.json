@@ -5,8 +5,10 @@
     "xlsx fixture imports three inventory deltas",
     "positive imported deltas merge into existing inventory",
     "negative imported delta decrements existing inventory",
-    "visible completion notice after Excel import"
+    "visible completion notice after Excel import",
+    "empty Excel import shows failure notice and preserves inventory"
   ],
   "dialogMessages": [],
-  "excelFixture": "docs/test-cases/ui/web-import-deltas.xlsx"
+  "excelFixture": "docs/test-cases/ui/web-import-deltas.xlsx",
+  "emptyExcelFixture": "docs/test-cases/ui/web-empty-deltas.xlsx"
 }

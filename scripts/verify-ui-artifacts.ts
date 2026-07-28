@@ -88,6 +88,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "positive imported deltas merge into existing inventory",
     "negative imported delta decrements existing inventory",
     "visible completion notice after Excel import",
+    "empty Excel import shows failure notice and preserves inventory",
   ],
   "pattern-actions-report": [
     "pattern detail action entry through UI",
@@ -127,6 +128,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "imported pattern and image record appear in pattern management",
     "source account remains isolated after importing into the backup account",
     "visible completion notice after backup import",
+    "invalid backup import shows failure notice and preserves account data",
   ],
   "busy-interactions-report": [
     "Excel import shows busy live region before file selection completes",
@@ -181,6 +183,12 @@ const completionNoticeCoverage = [
     checkedItem: "visible completion notice after Excel import",
   },
   {
+    id: "empty-excel-import",
+    action: "empty Excel inventory import",
+    reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
+    checkedItem: "empty Excel import shows failure notice and preserves inventory",
+  },
+  {
     id: "pattern-actions",
     action: "pattern deduct, rollback, force deduct, export, and delete",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
@@ -209,6 +217,12 @@ const completionNoticeCoverage = [
     action: "full backup import",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
     checkedItem: "visible completion notice after backup import",
+  },
+  {
+    id: "invalid-backup-import",
+    action: "invalid full backup import",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "invalid backup import shows failure notice and preserves account data",
   },
 ] as const;
 
@@ -651,6 +665,8 @@ for (const project of projects) {
 
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
+const emptyExcelFixturePath = path.join(UI_DIR, "web-empty-deltas.xlsx");
+const invalidBackupFixturePath = path.join(UI_DIR, "web-invalid-backup.zip");
 const invalidPatternFixturePath = path.join(UI_DIR, "invalid-pattern.txt");
 const excelFixture = readFileSync(excelFixturePath);
 assert(excelFixture.length > 1024, "web Excel import fixture is unexpectedly small");
@@ -659,11 +675,25 @@ summary.fixtures.push({
   bytes: excelFixture.length,
 });
 
+const emptyExcelFixture = readFileSync(emptyExcelFixturePath);
+assert(emptyExcelFixture.length > 1024, "web empty Excel import fixture is unexpectedly small");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), emptyExcelFixturePath),
+  bytes: emptyExcelFixture.length,
+});
+
 const backupFixture = readFileSync(backupFixturePath);
 assert(backupFixture.length > 1024, "web backup import ZIP fixture is unexpectedly small");
 summary.fixtures.push({
   file: path.relative(process.cwd(), backupFixturePath),
   bytes: backupFixture.length,
+});
+
+const invalidBackupFixture = readFileSync(invalidBackupFixturePath);
+assert(invalidBackupFixture.length > 0, "web invalid backup fixture is empty");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), invalidBackupFixturePath),
+  bytes: invalidBackupFixture.length,
 });
 
 const invalidPatternFixture = readFileSync(invalidPatternFixturePath);

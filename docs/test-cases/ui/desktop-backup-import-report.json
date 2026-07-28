@@ -6,8 +6,10 @@
     "imported inventory merges with existing active-account inventory",
     "imported pattern and image record appear in pattern management",
     "source account remains isolated after importing into the backup account",
-    "visible completion notice after backup import"
+    "visible completion notice after backup import",
+    "invalid backup import shows failure notice and preserves account data"
   ],
   "dialogMessages": [],
-  "backupFixture": "docs/test-cases/ui/web-import-backup.zip"
+  "backupFixture": "docs/test-cases/ui/web-import-backup.zip",
+  "invalidBackupFixture": "docs/test-cases/ui/web-invalid-backup.zip"
 }

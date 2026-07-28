@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T04:06:01.835Z",
+  "generatedAt": "2026-07-28T04:11:10.216Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e5bb7eec6884f6698755d4070debb8f8d297ebc73b8652688c51a82fac764dd0"
+      "sha256": "5e632c6c408a634b0af58efea9fed337105d01a9b798a9cfaa9e3c3d3d552af8"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c6c1cbf6413f2d0abc0aadc79c67beabd2bec59ff4fccae447049ebd7fba1620"
+      "sha256": "7a466f008fbd24f4fe09992c359530bfd2b848a676c1140b5e7351aac86f7eef"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31356,
+      "bytes": 30452,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 17266,
+      "bytes": 17287,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 69455,
+      "bytes": 69724,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 77322,
+      "bytes": 77661,
       "width": 1081,
       "height": 1999
     },
@@ -200,7 +200,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import-report.json",
       "project": "desktop",
       "kind": "excel-import-report",
-      "checkedCount": 5,
+      "checkedCount": 6,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 6,
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -299,7 +299,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import-report.json",
       "project": "mobile",
       "kind": "excel-import-report",
-      "checkedCount": 5,
+      "checkedCount": 6,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 6,
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -374,8 +374,16 @@
       "bytes": 16224
     },
     {
+      "file": "docs/test-cases/ui/web-empty-deltas.xlsx",
+      "bytes": 15909
+    },
+    {
       "file": "docs/test-cases/ui/web-import-backup.zip",
       "bytes": 112594
+    },
+    {
+      "file": "docs/test-cases/ui/web-invalid-backup.zip",
+      "bytes": 16
     },
     {
       "file": "docs/test-cases/ui/invalid-pattern.txt",
@@ -412,6 +420,16 @@
           "mobile-excel-import-report.json"
         ],
         "checkedItem": "visible completion notice after Excel import",
+        "reportCount": 2
+      },
+      {
+        "id": "empty-excel-import",
+        "action": "empty Excel inventory import",
+        "reports": [
+          "desktop-excel-import-report.json",
+          "mobile-excel-import-report.json"
+        ],
+        "checkedItem": "empty Excel import shows failure notice and preserves inventory",
         "reportCount": 2
       },
       {
@@ -462,6 +480,16 @@
           "mobile-backup-import-report.json"
         ],
         "checkedItem": "visible completion notice after backup import",
+        "reportCount": 2
+      },
+      {
+        "id": "invalid-backup-import",
+        "action": "invalid full backup import",
+        "reports": [
+          "desktop-backup-import-report.json",
+          "mobile-backup-import-report.json"
+        ],
+        "checkedItem": "invalid backup import shows failure notice and preserves account data",
         "reportCount": 2
       }
     ],

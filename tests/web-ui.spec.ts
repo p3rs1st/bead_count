@@ -38,6 +38,8 @@ const REAL_WEBP_PATTERN_METADATA_PATH = path.join(
 );
 const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx");
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
+const WEB_EMPTY_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-empty-deltas.xlsx");
+const WEB_INVALID_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-invalid-backup.zip");
 const WEB_INVALID_PATTERN_PATH = path.join(UI_ARTIFACT_DIR, "invalid-pattern.txt");
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   GENERATED_LEGEND_PATTERN_PATH,
@@ -403,7 +405,11 @@ test.beforeAll(() => {
     "库存增删",
   );
   writeFileSync(WEB_IMPORT_EXCEL_PATH, XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }));
+  const emptyWorkbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(emptyWorkbook, XLSX.utils.json_to_sheet([{ note: "no bead delta columns" }]), "空导入");
+  writeFileSync(WEB_EMPTY_EXCEL_PATH, XLSX.write(emptyWorkbook, { type: "buffer", bookType: "xlsx" }));
   writeFileSync(WEB_INVALID_PATTERN_PATH, "not an image");
+  writeFileSync(WEB_INVALID_BACKUP_PATH, "not a backup zip");
 });
 
 test.beforeAll(async () => {
@@ -739,6 +745,13 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("8", { exact: true }).first()).toBeVisible();
 
+  const invalidFileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
+  await (await invalidFileChooserPromise).setFiles(WEB_EMPTY_EXCEL_PATH);
+  await expect(operationNotice(page)).toContainText("没有可导入的记录");
+  await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
+  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
+
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-excel-import.png`),
     fullPage: true,
@@ -754,9 +767,11 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
         "positive imported deltas merge into existing inventory",
         "negative imported delta decrements existing inventory",
         "visible completion notice after Excel import",
+        "empty Excel import shows failure notice and preserves inventory",
       ],
       dialogMessages,
       excelFixture: path.relative(process.cwd(), WEB_IMPORT_EXCEL_PATH),
+      emptyExcelFixture: path.relative(process.cwd(), WEB_EMPTY_EXCEL_PATH),
     }, null, 2)}\n`,
   );
 });
@@ -919,6 +934,16 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByText("主账号", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
 
+  await page.getByText("数据", { exact: true }).click();
+  const invalidFileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await (await invalidFileChooserPromise).setFiles(WEB_INVALID_BACKUP_PATH);
+  await expect(operationNotice(page)).toContainText("导入数据");
+  await expect(operationNotice(page)).toContainText("Can't find end of central directory");
+  await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import-report.json`),
     `${JSON.stringify({
@@ -930,9 +955,11 @@ test("full backup import merges inventory and patterns into the active web accou
         "imported pattern and image record appear in pattern management",
         "source account remains isolated after importing into the backup account",
         "visible completion notice after backup import",
+        "invalid backup import shows failure notice and preserves account data",
       ],
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
+      invalidBackupFixture: path.relative(process.cwd(), WEB_INVALID_BACKUP_PATH),
     }, null, 2)}\n`,
   );
 });

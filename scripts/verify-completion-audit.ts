@@ -259,6 +259,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "empty-excel-import",
+    action: "empty Excel inventory import",
+    reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
+    checkedItem: "empty Excel import shows failure notice and preserves inventory",
+    reportCount: 2,
+  },
+  {
     id: "pattern-actions",
     action: "pattern deduct, rollback, force deduct, export, and delete",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
@@ -291,6 +298,13 @@ const expectedCompletionNoticeEvidence = [
     action: "full backup import",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
     checkedItem: "visible completion notice after backup import",
+    reportCount: 2,
+  },
+  {
+    id: "invalid-backup-import",
+    action: "invalid full backup import",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "invalid backup import shows failure notice and preserves account data",
     reportCount: 2,
   },
 ];
@@ -1830,6 +1844,14 @@ assert(
 assert(
   uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/invalid-pattern.txt" && fixture.bytes > 0),
   "UI artifact report must record invalid pattern fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-empty-deltas.xlsx" && fixture.bytes > 0),
+  "UI artifact report must record empty Excel fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-invalid-backup.zip" && fixture.bytes > 0),
+  "UI artifact report must record invalid backup fixture",
 );
 assert.deepEqual(
   actualVisualReviewScreenshotIds,
