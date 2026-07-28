@@ -680,6 +680,21 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "筛选全部库存" })).toContainText("全部 3");
+  await expect(page.getByRole("button", { name: "筛选缺货库存" })).toContainText("缺货 0");
+  await expect(page.getByRole("button", { name: "筛选低库存库存" })).toContainText("低库存 2");
+  await expect(page.getByRole("button", { name: "筛选充足库存" })).toContainText("充足 1");
+  await page.getByRole("button", { name: "筛选低库存库存" }).click();
+  await expect(page.getByText("F2", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("B2", { exact: true })).toBeVisible();
+  await expect(page.getByText("C5", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "筛选缺货库存" }).click();
+  await expect(page.getByText("当前筛选下没有库存。")).toBeVisible();
+  await page.getByRole("button", { name: "筛选充足库存" }).click();
+  await expect(page.getByText("F2", { exact: true })).toBeVisible();
+  await expect(page.getByText("B2", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "筛选全部库存" }).click();
+  await expect(page.getByText("B2", { exact: true })).toBeVisible();
 
   await batchCodesInput(page).fill("F2 C02 2\nC5 H07 -3");
   await batchDeltaInput(page).fill("");
@@ -687,6 +702,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await expect(page.getByText("F2 / C02")).toBeVisible();
   await expect(page.getByText("27", { exact: true }).first()).toBeVisible();
@@ -792,6 +808,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning shows total replenishment amount",
         "low stock warning shows per-color replenishment amount",
         "low stock warning can generate replenishment batch rows",
+        "inventory filters show all, empty, low-stock, enough, and empty states",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch reset clears palette rows and amount",
         "inventory swatch fills single-edit inputs",

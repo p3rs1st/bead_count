@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T06:28:38.700Z",
+  "generatedAt": "2026-07-28T06:34:00.741Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1eb094d2e0bc3e65d9412535a3116fd397819fc0ae01a8b376c1064e80e824bb"
+      "sha256": "538c58d1429775991cf817b81e131bfdb186f2b7306f4b2e8dba5ab3249d69c3"
     },
     {
       "file": "App.tsx",
-      "sha256": "e78c44d6069f41b4dfa275d1616513a35f4e7ad4cfa1532d1258a34af6281158"
+      "sha256": "078d5ad2f2695610cf05bb7c3f23a69ac4ad73f5e2a143f5f0b107185d2fb977"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5d4f8848aa2b130eeb41fcdaaa34650e469802123638b4a2f66c697216235987"
+      "sha256": "6b87e83361b3fbdbe1d1c52b9f644698d9f3060ce5ad584dfee0b4d2255f7809"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 36231,
+      "bytes": 35230,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29495,
+      "bytes": 30013,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34547,
+      "bytes": 33407,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 20131,
+      "bytes": 20976,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 130175,
+      "bytes": 133422,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 94107,
+      "bytes": 90735,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 81721,
+      "bytes": 81278,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 63076,
+      "bytes": 54580,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 478024,
+      "bytes": 465907,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 26,
+      "checkedCount": 27,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 26,
+      "checkedCount": 27,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -783,6 +783,7 @@
           "low stock warning shows total replenishment amount",
           "low stock warning shows per-color replenishment amount",
           "low stock warning can generate replenishment batch rows",
+          "inventory filters show all, empty, low-stock, enough, and empty states",
           "inventory swatch fills single-edit inputs"
         ],
         "screenshotCount": 2,

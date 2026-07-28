@@ -25,6 +25,7 @@ import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
 
 type Tab = 'inventory' | 'patterns' | 'data' | 'accounts';
+type InventoryFilter = 'all' | 'empty' | 'low' | 'enough';
 type PatternFilter = 'all' | 'ready' | 'shortage' | 'deducted' | 'attention';
 type Notice = {
   kind: 'success' | 'error' | 'info';
@@ -50,6 +51,12 @@ const PATTERN_FILTERS: { key: PatternFilter; label: string }[] = [
   { key: 'shortage', label: '需补货' },
   { key: 'deducted', label: '已扣减' },
   { key: 'attention', label: '识别异常' },
+];
+const INVENTORY_FILTERS: { key: InventoryFilter; label: string }[] = [
+  { key: 'all', label: '全部' },
+  { key: 'empty', label: '缺货' },
+  { key: 'low', label: '低库存' },
+  { key: 'enough', label: '充足' },
 ];
 
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
@@ -117,6 +124,19 @@ const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory
   }
   const hasShortage = getPatternShortage(inventory, pattern.beads).length > 0;
   return filter === 'shortage' ? hasShortage : !hasShortage;
+};
+
+const inventoryMatchesFilter = (count: number, filter: InventoryFilter) => {
+  if (filter === 'empty') {
+    return count <= 0;
+  }
+  if (filter === 'low') {
+    return count > 0 && count <= lowStockThreshold;
+  }
+  if (filter === 'enough') {
+    return count > lowStockThreshold;
+  }
+  return true;
 };
 
 const hexToRgb = (hex?: string) => {
@@ -365,6 +385,7 @@ export default function App() {
   const [singleDelta, setSingleDelta] = useState('');
   const [queryMard, setQueryMard] = useState('');
   const [queryCoco, setQueryCoco] = useState('');
+  const [inventoryFilter, setInventoryFilter] = useState<InventoryFilter>('all');
   const [batchCodes, setBatchCodes] = useState('');
   const [batchDelta, setBatchDelta] = useState('');
   const [patternName, setPatternName] = useState('');
@@ -417,6 +438,28 @@ export default function App() {
   const lowStockReplenishTotal = useMemo(
     () => activeData.inventory.reduce((sum, item) => sum + Math.max(0, lowStockThreshold - item.count), 0),
     [activeData.inventory],
+  );
+  const inventoryFilterCounts = useMemo(() => {
+    const counts: Record<InventoryFilter, number> = {
+      all: activeData.inventory.length,
+      empty: 0,
+      low: 0,
+      enough: 0,
+    };
+    activeData.inventory.forEach((item) => {
+      if (inventoryMatchesFilter(item.count, 'empty')) {
+        counts.empty += 1;
+      } else if (inventoryMatchesFilter(item.count, 'low')) {
+        counts.low += 1;
+      } else {
+        counts.enough += 1;
+      }
+    });
+    return counts;
+  }, [activeData.inventory]);
+  const filteredInventory = useMemo(
+    () => activeData.inventory.filter((item) => inventoryMatchesFilter(item.count, inventoryFilter)),
+    [activeData.inventory, inventoryFilter],
   );
   const patternFilterCounts = useMemo(() => {
     const counts: Record<PatternFilter, number> = {
@@ -1471,8 +1514,29 @@ export default function App() {
 
             <Text style={styles.sectionTitle}>当前库存</Text>
             {activeData.inventory.length ? (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectionChips} accessibilityLabel="库存筛选">
+                {INVENTORY_FILTERS.map((filter) => {
+                  const selected = inventoryFilter === filter.key;
+                  return (
+                    <Pressable
+                      key={filter.key}
+                      style={[styles.collectionChip, selected && styles.collectionChipActive]}
+                      accessibilityRole="button"
+                      accessibilityLabel={`筛选${filter.label}库存`}
+                      accessibilityState={{ selected }}
+                      onPress={() => setInventoryFilter(filter.key)}
+                    >
+                      <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText]}>
+                        {filter.label} {inventoryFilterCounts[filter.key]}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+            ) : null}
+            {filteredInventory.length ? (
               <View style={styles.inventoryGrid}>
-                {activeData.inventory.map((item) => {
+                {filteredInventory.map((item) => {
                   const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);
                   const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
                   const textColor = readableTextColor(backgroundColor);
@@ -1499,7 +1563,11 @@ export default function App() {
                   );
                 })}
               </View>
-            ) : <Text style={styles.emptyText}>还没有库存记录。</Text>}
+            ) : (
+              <Text style={styles.emptyText}>
+                {activeData.inventory.length ? '当前筛选下没有库存。' : '还没有库存记录。'}
+              </Text>
+            )}
           </View>
         ) : null}
 
