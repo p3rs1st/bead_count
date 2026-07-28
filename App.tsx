@@ -529,8 +529,9 @@ export default function App() {
   };
 
   const parseBatchDeltas = () => {
-    const amount = Number(batchDelta);
-    if (!Number.isFinite(amount)) {
+    const sharedAmountText = batchDelta.trim();
+    const sharedAmount = sharedAmountText ? Number(sharedAmountText) : null;
+    if (sharedAmount !== null && !Number.isFinite(sharedAmount)) {
       return [];
     }
     return batchCodes
@@ -538,7 +539,8 @@ export default function App() {
       .map((line) => line.trim())
       .filter(Boolean)
       .map((line) => {
-        const [mard = '', coco = ''] = line.split(/[,\s]+/);
+        const [mard = '', coco = '', rowAmount = ''] = line.split(/[,\s]+/);
+        const amount = sharedAmount ?? Number(rowAmount);
         return buildBeadDelta(mard, coco, amount);
       })
       .filter((item): item is BeadDelta => Boolean(item));
@@ -1182,7 +1184,7 @@ export default function App() {
             </ScrollView>
             <TextInput
               style={[styles.textarea, isBusy && styles.disabledInput]}
-              placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02'}
+              placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02\nA03 C03 5'}
               value={batchCodes}
               onChangeText={setBatchCodes}
               editable={!isBusy}
@@ -1193,7 +1195,7 @@ export default function App() {
             <View style={styles.row}>
               <TextInput
                 style={[styles.input, isBusy && styles.disabledInput]}
-                placeholder="每种同增删数量"
+                placeholder="每种同增删数量，可留空用每行数量"
                 value={batchDelta}
                 onChangeText={setBatchDelta}
                 editable={!isBusy}

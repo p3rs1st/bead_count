@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T05:18:12.166Z",
+  "generatedAt": "2026-07-28T05:23:43.274Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -37,7 +37,7 @@
       "requirement": "单色/批量增删库存数量",
       "evidence": [
         "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
-        "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit, batch palette shortcut/reset, and Excel deltas",
+        "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit with shared or per-row quantities, batch palette shortcut/reset, and Excel deltas",
         "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run"
       ],
       "artifacts": [
@@ -716,7 +716,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "4837564941b56099734a9f801c55128e623fb20ea05e4f697f44a2a4845ebdf7"
+          "sha256": "69a8ff35a4e4542db5144fd659fc357a561d21d5c5a1276aa408bde2f8aa571d"
         },
         {
           "file": "playwright.config.ts",
@@ -730,15 +730,15 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "fceb593413000847087caf055b4e20fa75b7ead1d5fad2b0026c76ef73b2103f"
+          "sha256": "c1cc61e494761f4bfb788cfb8a8f7201b4b15c1726ffd15140e761581f74ad10"
         },
         {
           "file": "App.tsx",
-          "sha256": "ac690e8546ee3cad121962d1dc9aa12196f9f0e8e9d25b425e22890a31044bb1"
+          "sha256": "4dfbda760f15f58f52dfc93b4e960f81113483911205d89d79b9bce0dd92563b"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "4837564941b56099734a9f801c55128e623fb20ea05e4f697f44a2a4845ebdf7"
+          "sha256": "69a8ff35a4e4542db5144fd659fc357a561d21d5c5a1276aa408bde2f8aa571d"
         },
         {
           "file": "src/lib/files.ts",
@@ -812,7 +812,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "58088883f2e3884fe7c97b51cdc492a714dba6788ede2273e1343bfde0afc41e"
+          "sha256": "779ec753c21dbd31ced234ab6fd9d671ae1dc3cfe34fcdedbb7a88b35b57fcba"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",

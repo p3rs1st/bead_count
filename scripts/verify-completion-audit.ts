@@ -516,7 +516,11 @@ const expectedFeatureEntryEvidence = [
     requirement: "view inventory count, low-stock warnings, and swatches",
     screenshots: ["desktop-inventory.png", "mobile-inventory.png"],
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItems: ["inventory summary and swatches", "low stock warning highlights colors at or below threshold"],
+    checkedItems: [
+      "inventory summary and swatches",
+      "batch inventory supports per-row quantities",
+      "low stock warning highlights colors at or below threshold",
+    ],
     screenshotCount: 2,
     reportCount: 4,
   },
@@ -3716,7 +3720,7 @@ const checklist: ChecklistItem[] = [
     requirement: "单色/批量增删库存数量",
     evidence: [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
-      "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit, batch palette shortcut/reset, and Excel deltas",
+      "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit with shared or per-row quantities, batch palette shortcut/reset, and Excel deltas",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
     artifacts: ["scripts/verify-core.ts", "tests/web-ui.spec.ts", "docs/test-cases/core-report.json", "docs/test-cases/web-ui-run-report.json"],

@@ -207,7 +207,8 @@ const seedPageState = async (page: Page, state: unknown) => {
 };
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
-const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02");
+const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nA03 C03 5");
+const batchDeltaInput = (page: Page) => page.getByPlaceholder("每种同增删数量，可留空用每行数量");
 const accountNameInput = (page: Page) => page.getByRole("textbox", { name: "账号名称", exact: true });
 
 const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
@@ -642,7 +643,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
 
   await batchCodesInput(page).fill("B2 F08\nC5 H07");
-  await page.getByPlaceholder("每种同增删数量").fill("10");
+  await batchDeltaInput(page).fill("10");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   const lowStockPanel = page.getByLabel("低库存预警");
@@ -654,13 +655,26 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
 
+  await batchCodesInput(page).fill("F2 C02 2\nC5 H07 -3");
+  await batchDeltaInput(page).fill("");
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("F2");
+  await expect(page.getByText("F2 / C02")).toBeVisible();
+  await expect(page.getByText("27", { exact: true }).first()).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await expect(page.getByText("7", { exact: true }).first()).toBeVisible();
+
   await page.getByRole("button", { name: "MARD/COCO 221色" }).click();
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
-  await page.getByPlaceholder("每种同增删数量").fill("3");
+  await batchDeltaInput(page).fill("3");
   await page.getByText("重置", { exact: true }).click();
   await expect(batchCodesInput(page)).toHaveValue("");
-  await expect(page.getByPlaceholder("每种同增删数量")).toHaveValue("");
+  await expect(batchDeltaInput(page)).toHaveValue("");
 
   await page.getByPlaceholder("mard").first().fill("");
   await page.getByPlaceholder("coco").first().fill("");
@@ -668,14 +682,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写有效数量。");
-  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
 
   await batchCodesInput(page).fill("bad line");
-  await page.getByPlaceholder("每种同增删数量").fill("abc");
+  await batchDeltaInput(page).fill("abc");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
-  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
 
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("");
@@ -712,6 +726,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
+        "batch inventory supports per-row quantities",
         "low stock warning highlights colors at or below threshold",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch reset clears palette rows and amount",
@@ -800,8 +815,8 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
-  await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("F2 C02\nB2 F08\nC5 H07");
-  await page.getByPlaceholder("每种同增删数量").fill("10");
+  await batchCodesInput(page).fill("F2 C02\nB2 F08\nC5 H07");
+  await batchDeltaInput(page).fill("10");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 30 个")).toBeVisible();
 
@@ -1072,7 +1087,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByPlaceholder("coco").first()).not.toBeEditable();
   await expect(page.getByPlaceholder("数量，负数为删")).not.toBeEditable();
   await expect(batchCodesInput(page)).not.toBeEditable();
-  await expect(page.getByPlaceholder("每种同增删数量")).not.toBeEditable();
+  await expect(batchDeltaInput(page)).not.toBeEditable();
   await expect(page.getByRole("button", { name: "应用", exact: true })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
@@ -1164,8 +1179,8 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await page.getByText("创建并切换", { exact: true }).click();
   await expect(page.getByText("隔离账号 · 0 色 · 0 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
-  await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("B2 F08");
-  await page.getByPlaceholder("每种同增删数量").fill("9");
+  await batchCodesInput(page).fill("B2 F08");
+  await batchDeltaInput(page).fill("9");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("隔离账号 · 1 色 · 9 个")).toBeVisible();
 

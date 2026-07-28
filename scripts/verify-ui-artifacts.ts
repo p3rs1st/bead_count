@@ -75,6 +75,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "COCO-only single inventory add through UI",
     "negative inventory edit clamps through UI",
     "batch inventory add through UI",
+    "batch inventory supports per-row quantities",
     "low stock warning highlights colors at or below threshold",
     "batch palette shortcut fills all MARD/COCO rows",
     "batch reset clears palette rows and amount",
@@ -504,7 +505,11 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     requirement: "view inventory count, low-stock warnings, and swatches",
     screenshots: ["desktop-inventory.png", "mobile-inventory.png"],
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItems: ["inventory summary and swatches", "low stock warning highlights colors at or below threshold"],
+    checkedItems: [
+      "inventory summary and swatches",
+      "batch inventory supports per-row quantities",
+      "low stock warning highlights colors at or below threshold",
+    ],
   },
   {
     id: "color-query",
