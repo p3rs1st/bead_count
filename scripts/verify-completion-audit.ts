@@ -706,7 +706,13 @@ const packageJson = JSON.parse(readText("package.json")) as PackageJson;
 const localAuditReport = JSON.parse(readText("docs/test-cases/local-audit-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
-  steps: Array<{ id: string; command: string; passed: boolean; reusedExistingArtifacts?: boolean }>;
+  steps: Array<{
+    id: string;
+    command: string;
+    passed: boolean;
+    reusedExistingArtifacts?: boolean;
+    env?: Record<string, string>;
+  }>;
   intentionallyExcluded: Array<{ command: string; reason: string }>;
   limitation: string;
 };
@@ -1721,6 +1727,13 @@ assert.equal(localManualNegativeStep.passed, true, "local audit manual negative 
 const localNativeResultApplyNegativeStep = localAuditReport.steps.find((step) => step.id === "native-result-apply-negative");
 assert(localNativeResultApplyNegativeStep, "local audit must include native result apply negative verification");
 assert.equal(localNativeResultApplyNegativeStep.passed, true, "local audit native result apply negative verification must pass");
+const localNativeCaseEvidenceStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence");
+assert(localNativeCaseEvidenceStep, "local audit must include native case evidence capture");
+assert.deepEqual(
+  localNativeCaseEvidenceStep.env,
+  { CASE_ID: "native-pattern-generated-grid", CAPTURE_LABEL: "snapshot" },
+  "local audit native case evidence env changed unexpectedly",
+);
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
     localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
@@ -4321,6 +4334,11 @@ assert(
 );
 assert(/native picker device test pending/.test(verificationDoc), "native picker pending status is missing");
 assert(/native screen review is still pending/.test(verificationDoc), "native screen review status is missing");
+assert(/docs\/test-cases\/ui\/web-incomplete-backup\.zip/.test(verificationDoc), "verification doc must list incomplete backup fixture");
+assert(
+  /web-incomplete-backup\.zip` to `\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
+  "verification doc must describe staging incomplete backup fixture",
+);
 assert(/busy/.test(appSource), "App busy labels are not discoverable in source");
 assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP Web UI test is missing");
 

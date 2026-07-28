@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T09:58:31.483Z",
+  "generatedAt": "2026-07-28T10:03:26.309Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -13,7 +13,7 @@
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 7,
-  "selectedCaseId": "",
+  "selectedCaseId": "native-pattern-generated-grid",
   "captureLabel": "snapshot",
   "adb": {
     "adbExists": true,
@@ -50,10 +50,10 @@
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "not_requested",
+  "status": "blocked",
   "assessment": {
     "captureReady": false,
-    "result": "no_case_selected_for_native_case_capture",
-    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
+    "result": "no_adb_device_online_for_native_case_capture",
+    "reason": "No adb device is currently online, so case-specific native evidence cannot be captured from this workstation."
   }
 }

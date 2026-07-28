@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T09:58:33.934Z",
+  "generatedAt": "2026-07-28T10:03:33.550Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "5575b5e42869458383d9c51ec2fec2640d5f93cdb858e9d44d7d20d2f9d2e836"
+      "sha256": "fe8f8cf27a0ac6434938e51b897db00082a3dfb84bdc23732dc8dddc71e18b6a"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "1010b35b9e113ce4516e307c50b3f3d83027bb3c92901924cf8d753d3f804c3b"
+      "sha256": "1c1b5620ec7a32236f01be33b6d9d9fa2d63912de6e18dbea1ceb52733687f2d"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "f27b6bbf27ff2e949c0e381a80f6b5727eee18d63eef8306046bd85c292c912f"
+      "sha256": "3a8b16f49ddb5d9352657734f77103cf3efa597b20bfef1b99e7d5cb123da423"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "df90a7b696bdda5a10f3c08d0d6883216431cee8e3f81ef637bb719d777b5722"
+      "sha256": "69beb407066793b58760c47cf027e6c44087948ae166168c8c6d71fad6c03a0b"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "3f8674ac5979d2da7bce817ebe4840ef1c5ef5adac0b2fb8521fb38a3df9627e"
+      "sha256": "4d3c297f098c92b8a05aad9af9f247ecddac442eacf072c2b282014f57b730b0"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "5aeec3d976763b8a532a78a7ace9915af83ee06ff2ffb466ff6063af465e8629"
+      "sha256": "dd8dea4007e7d375e30f8f58e850cd7ebf4af602678bce10bebbfe9d8e849c40"
     }
   ],
   "passed": true,
@@ -161,8 +161,8 @@
   },
   "caseEvidenceCapture": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "status": "not_requested",
-    "result": "no_case_selected_for_native_case_capture",
+    "status": "blocked",
+    "result": "no_adb_device_online_for_native_case_capture",
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=detail npm run test:native-case-evidence",

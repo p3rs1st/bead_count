@@ -129,7 +129,7 @@ const steps: Step[] = [
       "Attempt representative per-case native evidence capture, or record the current no-device blocker.",
     env: {
       CASE_ID: "native-pattern-generated-grid",
-      CAPTURE_LABEL: "no-device-probe",
+      CAPTURE_LABEL: "snapshot",
     },
     requiredArtifacts: ["docs/test-cases/native-case-evidence-capture-report.json"],
   },
