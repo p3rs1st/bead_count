@@ -1321,9 +1321,14 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(operationNotice(page)).toContainText("图片加载失败");
   await expect(page.getByText("图片加载失败")).toHaveCount(2);
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
+  await page.getByPlaceholder("图纸名称").fill("重试图纸");
+  await expect(page.getByText("图片加载失败")).toHaveCount(1);
   const retryFileChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("选择图片并识别", { exact: true }).click();
   await (await retryFileChooserPromise).setFiles([]);
+  await expect(operationNotice(page)).toContainText("图纸导入未执行，数据未改变。");
+  await expect(page.getByText("图片加载失败")).toHaveCount(0);
+  await expect(page.getByText("坏图纸")).toHaveCount(0);
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import.png`),
@@ -1342,6 +1347,8 @@ test("pattern image import recognizes a local file from the web picker", async (
         "recognized bead counts are visible in pattern detail",
         "visible completion notice after pattern image import",
         "invalid pattern image shows failure notice and clears busy state",
+        "pattern import retry clears stale failure panel",
+        "cancelled retry after failed pattern import leaves no failed pattern record",
       ],
       dialogMessages,
       invalidPatternFixture: path.relative(process.cwd(), WEB_INVALID_PATTERN_PATH),

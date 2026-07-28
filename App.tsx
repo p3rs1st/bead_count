@@ -1149,6 +1149,12 @@ export default function App() {
       setBusy('');
     }
   };
+  const updatePatternNameInput = (value: string) => {
+    setPatternName(value);
+    if (patternError) {
+      setPatternError('');
+    }
+  };
 
   const deductPattern = async (pattern: Pattern, force: boolean) => {
     if (isActionBlockedByBusy()) {
@@ -2000,7 +2006,7 @@ export default function App() {
               style={[styles.inputFull, isBusy && styles.disabledInput]}
               placeholder="图纸名称"
               value={patternName}
-              onChangeText={setPatternName}
+              onChangeText={updatePatternNameInput}
               editable={!isBusy}
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
             />

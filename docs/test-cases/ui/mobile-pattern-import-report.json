@@ -7,7 +7,9 @@
     "legend-usage recognition note is shown after import",
     "recognized bead counts are visible in pattern detail",
     "visible completion notice after pattern image import",
-    "invalid pattern image shows failure notice and clears busy state"
+    "invalid pattern image shows failure notice and clears busy state",
+    "pattern import retry clears stale failure panel",
+    "cancelled retry after failed pattern import leaves no failed pattern record"
   ],
   "dialogMessages": [],
   "invalidPatternFixture": "docs/test-cases/ui/invalid-pattern.txt"

@@ -195,6 +195,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "recognized bead counts are visible in pattern detail",
     "visible completion notice after pattern image import",
     "invalid pattern image shows failure notice and clears busy state",
+    "pattern import retry clears stale failure panel",
+    "cancelled retry after failed pattern import leaves no failed pattern record",
   ],
   "real-pattern-import-report": [
     "real downloaded WebP pattern opens from the web file picker",
