@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T04:47:59.132Z",
+  "generatedAt": "2026-07-28T04:51:41.504Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f6994ac7f61d4e91697db4289657aeaf6644736e4b1c2a359a20f06fa8947a92"
+      "sha256": "1ded3ebbf657b01f505665eeb9f87583b06059f700b628cd08e73a21b7c4e54a"
     },
     {
       "file": "App.tsx",
-      "sha256": "af097c7d41c920fe4f3e1738958b5b27e65dd56919505c883da90b63b5817019"
+      "sha256": "81e140be778e1f19e564b20d47532aeb9455494cf1dba7ff6f968f12bb453e80"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "dd355d390598aa091e576de893e1a430f6f259d1dddd86135d757cdb447f0fdb"
+      "sha256": "33416a180fb9b9cedd9afca3677b26ace88b4837d174bb21d4e2d9e214663f17"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33801,
+      "bytes": 33883,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 26056,
+      "bytes": 25181,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30452,
+      "bytes": 30456,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 18334,
+      "bytes": 18333,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 17287,
+      "bytes": 17264,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 64383,
+      "bytes": 66425,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 77661,
+      "bytes": 76357,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 45432,
+      "bytes": 39070,
       "width": 1081,
       "height": 1999
     },
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 12,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 12,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -670,13 +670,16 @@
           "Excel import shows busy live region before file selection completes",
           "Excel import button is disabled while the file picker is pending",
           "inventory mutating controls are disabled while a file action is pending",
+          "inventory edit inputs are read-only while a file action is pending",
           "batch reset is disabled while a file action is pending",
           "backup import shows busy live region before file selection completes",
           "backup import disables data action buttons while the file picker is pending",
           "pattern mutating controls are disabled while a file action is pending",
           "account mutating controls are disabled while a file action is pending",
           "account rename edit controls are disabled while a file action is pending",
+          "account creation input is read-only while a file action is pending",
           "pattern import shows busy live region before image selection completes",
+          "pattern name input is read-only while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
           "long file-based actions still show completion notices after fixture selection"
         ],

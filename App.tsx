@@ -203,12 +203,13 @@ type ColorCodeInputProps = {
   value: string;
   options: string[];
   focused: boolean;
+  disabled?: boolean;
   onChangeText: (value: string) => void;
   onFocus: () => void;
   onBlur: () => void;
 };
 
-function ColorCodeInput({ label, value, options, focused, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
+function ColorCodeInput({ label, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
   const searchValue = (label === 'coco' ? normalizeCocoCode(value) : value.trim()).toLowerCase();
   const rawSearchValue = value.trim().toLowerCase();
   const suggestions = options
@@ -221,24 +222,28 @@ function ColorCodeInput({ label, value, options, focused, onChangeText, onFocus,
   return (
     <View style={styles.comboBox}>
       <TextInput
-        style={styles.input}
+        style={[styles.input, disabled && styles.disabledInput]}
         placeholder={label}
         value={value}
         onChangeText={onChangeText}
-        onFocus={onFocus}
+        editable={!disabled}
+        accessibilityState={{ disabled }}
+        onFocus={disabled ? undefined : onFocus}
         onBlur={onBlur}
         autoCorrect={false}
         autoCapitalize="characters"
       />
-      <Modal visible={focused} transparent animationType="fade" onRequestClose={onBlur}>
+      <Modal visible={focused && !disabled} transparent animationType="fade" onRequestClose={onBlur}>
         <Pressable style={styles.dropdownBackdrop} onPress={onBlur}>
           <Pressable style={styles.dropdownPanel}>
             <Text style={styles.dropdownTitle}>{label} 色号</Text>
             <TextInput
-              style={styles.dropdownInput}
+              style={[styles.dropdownInput, disabled && styles.disabledInput]}
               placeholder={`输入或搜索 ${label}`}
               value={value}
               onChangeText={onChangeText}
+              editable={!disabled}
+              accessibilityState={{ disabled }}
               autoFocus
               autoCorrect={false}
               autoCapitalize="characters"
@@ -1072,6 +1077,7 @@ export default function App() {
                 value={singleMard}
                 options={mardOptions}
                 focused={focusedColorField === 'mard'}
+                disabled={isBusy}
                 onChangeText={onSingleMardChange}
                 onFocus={() => setFocusedColorField('mard')}
                 onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'mard' ? null : current), 120)}
@@ -1081,6 +1087,7 @@ export default function App() {
                 value={singleCoco}
                 options={cocoOptions}
                 focused={focusedColorField === 'coco'}
+                disabled={isBusy}
                 onChangeText={onSingleCocoChange}
                 onFocus={() => setFocusedColorField('coco')}
                 onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'coco' ? null : current), 120)}
@@ -1088,10 +1095,12 @@ export default function App() {
             </View>
             <View style={styles.row}>
               <TextInput
-                style={styles.input}
+                style={[styles.input, isBusy && styles.disabledInput]}
                 placeholder="数量，负数为删"
                 value={singleDelta}
                 onChangeText={setSingleDelta}
+                editable={!isBusy}
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
               />
               <Pressable
@@ -1147,19 +1156,23 @@ export default function App() {
               ))}
             </ScrollView>
             <TextInput
-              style={styles.textarea}
+              style={[styles.textarea, isBusy && styles.disabledInput]}
               placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02'}
               value={batchCodes}
               onChangeText={setBatchCodes}
+              editable={!isBusy}
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
               multiline
               scrollEnabled
             />
             <View style={styles.row}>
               <TextInput
-                style={styles.input}
+                style={[styles.input, isBusy && styles.disabledInput]}
                 placeholder="每种同增删数量"
                 value={batchDelta}
                 onChangeText={setBatchDelta}
+                editable={!isBusy}
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
               />
               <Pressable
@@ -1220,7 +1233,14 @@ export default function App() {
         {tab === 'patterns' ? (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>导入图纸</Text>
-            <TextInput style={styles.inputFull} placeholder="图纸名称" value={patternName} onChangeText={setPatternName} />
+            <TextInput
+              style={[styles.inputFull, isBusy && styles.disabledInput]}
+              placeholder="图纸名称"
+              value={patternName}
+              onChangeText={setPatternName}
+              editable={!isBusy}
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+            />
             <Pressable
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}
@@ -1440,7 +1460,14 @@ export default function App() {
                 </View>
               );
             })}
-            <TextInput style={styles.inputFull} placeholder="新账号名称" value={accountName} onChangeText={setAccountName} />
+            <TextInput
+              style={[styles.inputFull, isBusy && styles.disabledInput]}
+              placeholder="新账号名称"
+              value={accountName}
+              onChangeText={setAccountName}
+              editable={!isBusy}
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+            />
             <Pressable
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}

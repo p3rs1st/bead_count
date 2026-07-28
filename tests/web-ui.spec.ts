@@ -1063,6 +1063,11 @@ test("busy states disable long-action controls before file selection completes",
   await excelImportButton.click();
   await expect(page.getByLabel("正在处理：导入 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByPlaceholder("mard").first()).not.toBeEditable();
+  await expect(page.getByPlaceholder("coco").first()).not.toBeEditable();
+  await expect(page.getByPlaceholder("数量，负数为删")).not.toBeEditable();
+  await expect(batchCodesInput(page)).not.toBeEditable();
+  await expect(page.getByPlaceholder("每种同增删数量")).not.toBeEditable();
   await expect(page.getByRole("button", { name: "应用", exact: true })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
@@ -1087,6 +1092,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("优先级测试图纸 删除")).toHaveAttribute("aria-disabled", "true");
   await page.getByText("账号", { exact: true }).click();
   await expect(accountNameInput(page)).not.toBeEditable();
+  await expect(page.getByPlaceholder("新账号名称")).not.toBeEditable();
   await expect(page.getByRole("button", { name: "取消" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "保存" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("主账号 切换")).toHaveAttribute("aria-disabled", "true");
@@ -1102,6 +1108,7 @@ test("busy states disable long-action controls before file selection completes",
   const patternChooserPromise = page.waitForEvent("filechooser");
   await patternImportButton.click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
+  await expect(page.getByPlaceholder("图纸名称")).not.toBeEditable();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
@@ -1115,13 +1122,16 @@ test("busy states disable long-action controls before file selection completes",
         "Excel import shows busy live region before file selection completes",
         "Excel import button is disabled while the file picker is pending",
         "inventory mutating controls are disabled while a file action is pending",
+        "inventory edit inputs are read-only while a file action is pending",
         "batch reset is disabled while a file action is pending",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
         "pattern mutating controls are disabled while a file action is pending",
         "account mutating controls are disabled while a file action is pending",
         "account rename edit controls are disabled while a file action is pending",
+        "account creation input is read-only while a file action is pending",
         "pattern import shows busy live region before image selection completes",
+        "pattern name input is read-only while image selection is pending",
         "pattern import button is disabled while the file picker is pending",
         "long file-based actions still show completion notices after fixture selection",
       ],
