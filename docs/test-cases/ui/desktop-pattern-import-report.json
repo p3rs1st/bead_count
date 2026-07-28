@@ -2,6 +2,7 @@
   "project": "desktop",
   "checked": [
     "web file picker opens from the pattern import button",
+    "pattern name input can be cleared before import",
     "generated JPEG pattern imports into pattern management",
     "browser base64 recognition completes through the UI",
     "legend-usage recognition note is shown after import",
@@ -10,6 +11,7 @@
     "pattern import save failure preserves name and leaves no pattern record",
     "invalid pattern image shows failure notice and clears busy state",
     "pattern import retry clears stale failure panel",
+    "pattern name clear also clears stale failure panel",
     "cancelled retry after failed pattern import leaves no failed pattern record"
   ],
   "dialogMessages": [],

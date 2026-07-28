@@ -203,6 +203,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "pattern-import-report": [
     "web file picker opens from the pattern import button",
+    "pattern name input can be cleared before import",
     "generated JPEG pattern imports into pattern management",
     "browser base64 recognition completes through the UI",
     "legend-usage recognition note is shown after import",
@@ -211,6 +212,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern import save failure preserves name and leaves no pattern record",
     "invalid pattern image shows failure notice and clears busy state",
     "pattern import retry clears stale failure panel",
+    "pattern name clear also clears stale failure panel",
     "cancelled retry after failed pattern import leaves no failed pattern record",
   ],
   "real-pattern-import-report": [
@@ -540,6 +542,8 @@ const busyProtectedActionCoverage = [
     completionFeedback: "识别成功",
     sourceChecks: [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    setPatternError('');",
+      "const clearPatternNameInput = () => {",
+      "accessibilityLabel=\"清空图纸名称\"",
       "notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');",
       "busyRef.current = '选择图纸';",
       "setBusy('选择图纸')",

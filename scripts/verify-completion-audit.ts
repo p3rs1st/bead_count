@@ -612,7 +612,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 12,
+    sourceCheckCount: 14,
   },
   {
     id: "inventory-export",

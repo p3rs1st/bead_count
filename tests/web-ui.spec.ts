@@ -1648,7 +1648,16 @@ test("pattern image import recognizes a local file from the web picker", async (
 
   await page.goto("/");
   await page.getByText("图纸", { exact: true }).click();
-  await page.getByPlaceholder("图纸名称").fill("Web 导入图纸");
+  const patternNameInput = page.getByPlaceholder("图纸名称");
+  const patternNameClearButton = page.getByLabel("清空图纸名称");
+  await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await patternNameInput.fill("临时图纸名称");
+  await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await patternNameClearButton.click();
+  await expect(patternNameInput).toHaveValue("");
+  await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
+
+  await patternNameInput.fill("Web 导入图纸");
   await failNextStateSave(page, "模拟图纸导入保存失败");
   const failedImportChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("选择图片并识别", { exact: true }).click();
@@ -1656,8 +1665,8 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(operationNotice(page)).toContainText("图纸识别失败");
   await expect(operationNotice(page)).toContainText("模拟图纸导入保存失败");
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
-  await expect(page.getByPlaceholder("图纸名称")).toHaveValue("Web 导入图纸");
-  await expect(page.getByPlaceholder("图纸名称")).toBeEditable();
+  await expect(patternNameInput).toHaveValue("Web 导入图纸");
+  await expect(patternNameInput).toBeEditable();
   await expect(page.getByText("Web 导入图纸")).toHaveCount(0);
   await expect(page.getByText("模拟图纸导入保存失败")).toHaveCount(2);
   await expect(page.evaluate((storageKey: string) => {
@@ -1684,7 +1693,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("M H7 / C B09", { exact: true })).toBeVisible();
 
   await page.getByLabel("关闭图纸明细").click();
-  await page.getByPlaceholder("图纸名称").fill("坏图纸");
+  await patternNameInput.fill("坏图纸");
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("选择图片并识别", { exact: true }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_INVALID_PATTERN_PATH);
@@ -1692,7 +1701,11 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(operationNotice(page)).toContainText("图片加载失败");
   await expect(page.getByText("图片加载失败")).toHaveCount(2);
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
-  await page.getByPlaceholder("图纸名称").fill("重试图纸");
+  await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await patternNameClearButton.click();
+  await expect(patternNameInput).toHaveValue("");
+  await expect(page.getByText("图片加载失败")).toHaveCount(1);
+  await patternNameInput.fill("重试图纸");
   await expect(page.getByText("图片加载失败")).toHaveCount(1);
   const retryFileChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("选择图片并识别", { exact: true }).click();
@@ -1712,6 +1725,7 @@ test("pattern image import recognizes a local file from the web picker", async (
       project: testInfo.project.name,
       checked: [
         "web file picker opens from the pattern import button",
+        "pattern name input can be cleared before import",
         "generated JPEG pattern imports into pattern management",
         "browser base64 recognition completes through the UI",
         "legend-usage recognition note is shown after import",
@@ -1720,6 +1734,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import save failure preserves name and leaves no pattern record",
         "invalid pattern image shows failure notice and clears busy state",
         "pattern import retry clears stale failure panel",
+        "pattern name clear also clears stale failure panel",
         "cancelled retry after failed pattern import leaves no failed pattern record",
       ],
       dialogMessages,

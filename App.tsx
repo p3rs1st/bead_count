@@ -1205,6 +1205,16 @@ export default function App() {
     }
   };
 
+  const clearPatternNameInput = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setPatternName('');
+    if (patternError) {
+      setPatternError('');
+    }
+  };
+
   const deductPattern = async (pattern: Pattern, force: boolean) => {
     if (isActionBlockedByBusy()) {
       return;
@@ -2079,14 +2089,26 @@ export default function App() {
         {tab === 'patterns' ? (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>导入图纸</Text>
-            <TextInput
-              style={[styles.inputFull, isBusy && styles.disabledInput]}
-              placeholder="图纸名称"
-              value={patternName}
-              onChangeText={updatePatternNameInput}
-              editable={!isBusy}
-              accessibilityState={{ disabled: isBusy, busy: isBusy }}
-            />
+            <View style={styles.row}>
+              <TextInput
+                style={[styles.inputFull, styles.patternNameInput, isBusy && styles.disabledInput]}
+                placeholder="图纸名称"
+                value={patternName}
+                onChangeText={updatePatternNameInput}
+                editable={!isBusy}
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              />
+              <Pressable
+                style={[styles.compactSecondaryButton, (!patternName.trim() || isBusy) && styles.disabledButton]}
+                disabled={!patternName.trim() || isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="清空图纸名称"
+                accessibilityState={{ disabled: !patternName.trim() || isBusy, busy: isBusy }}
+                onPress={clearPatternNameInput}
+              >
+                <Text style={[styles.compactSecondaryButtonText, (!patternName.trim() || isBusy) && styles.disabledButtonText]}>清空</Text>
+              </Pressable>
+            </View>
             <Pressable
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}
@@ -2988,6 +3010,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     backgroundColor: '#FFFFFF',
     color: '#1C242C',
+  },
+  patternNameInput: {
+    flex: 1,
   },
   singleAmountInput: {
     minWidth: 120,
