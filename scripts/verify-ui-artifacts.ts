@@ -101,7 +101,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "missing single inventory amount shows failure notice and preserves inventory",
     "invalid single inventory edit shows failure notice and preserves inventory",
     "invalid single inventory edit preserves editable input without entering save busy state",
-    "invalid batch inventory edit shows failure notice and preserves inventory",
+    "invalid batch inventory edit shows actionable failure notice and preserves inventory",
     "invalid batch inventory edit preserves editable input without entering save busy state",
     "COCO query through UI",
     "query result shows low-stock status",
@@ -141,7 +141,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "negative imported delta decrements existing inventory",
     "Excel rows missing or fractional quantities are ignored without creating zero-delta records",
     "visible completion notice after Excel import",
-    "empty Excel import shows failure notice and preserves inventory",
+    "empty Excel import shows actionable failure notice and preserves inventory",
   ],
   "pattern-actions-report": [
     "pattern detail action entry through UI",
@@ -291,7 +291,7 @@ const completionNoticeCoverage = [
     id: "invalid-batch-inventory-edit",
     action: "invalid batch inventory edit",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "invalid batch inventory edit shows failure notice and preserves inventory",
+    checkedItem: "invalid batch inventory edit shows actionable failure notice and preserves inventory",
   },
   {
     id: "invalid-batch-inventory-edit-input-preservation",
@@ -315,7 +315,7 @@ const completionNoticeCoverage = [
     id: "empty-excel-import",
     action: "empty Excel inventory import",
     reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
-    checkedItem: "empty Excel import shows failure notice and preserves inventory",
+    checkedItem: "empty Excel import shows actionable failure notice and preserves inventory",
   },
   {
     id: "pattern-actions",

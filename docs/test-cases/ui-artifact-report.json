@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T14:03:34.796Z",
+  "generatedAt": "2026-07-28T14:09:49.229Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4a9fba02cc350c5765bd1026316bf2f4d8202d62b9fa50834b788d0ef54924d4"
+      "sha256": "de6a16c70b60964bca0c7b30390fcc2ea34827845bff2405fb4acc5353e037b5"
     },
     {
       "file": "App.tsx",
-      "sha256": "642bca4f80ce3d09a26ba4f4ef7037e08c489e88dfcf99d3892f6b4902346a59"
+      "sha256": "79ec937df3b14615fa66ebb1d9d12c93ee9070697bfe897f2ddc030cb27dbf6e"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "deecc9f26ccf930ccbb93cb524cff843de562e3ae5460ffe5900b816f5ff4095"
+      "sha256": "1e6b106d3de8dc344de2c5516edbffbcbd027188eb3233d7c88248ebec54198c"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34529,
+      "bytes": 35228,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 26674,
+      "bytes": 27853,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 28169,
+      "bytes": 28757,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 22794,
+      "bytes": 24179,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88403,
+      "bytes": 91671,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 63401,
+      "bytes": 66814,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 58703,
+      "bytes": 59633,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -473,7 +473,7 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "invalid batch inventory edit shows failure notice and preserves inventory",
+        "checkedItem": "invalid batch inventory edit shows actionable failure notice and preserves inventory",
         "reportCount": 2
       },
       {
@@ -513,7 +513,7 @@
           "desktop-excel-import-report.json",
           "mobile-excel-import-report.json"
         ],
-        "checkedItem": "empty Excel import shows failure notice and preserves inventory",
+        "checkedItem": "empty Excel import shows actionable failure notice and preserves inventory",
         "reportCount": 2
       },
       {

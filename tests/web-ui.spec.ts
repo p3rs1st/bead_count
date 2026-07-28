@@ -902,7 +902,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · bad line");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
-  await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
+  await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写有效整数数量。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("bad line");
   await expect(batchDeltaInput(page)).toHaveValue("abc");
@@ -1018,7 +1018,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "missing single inventory amount shows failure notice and preserves inventory",
         "invalid single inventory edit shows failure notice and preserves inventory",
         "invalid single inventory edit preserves editable input without entering save busy state",
-        "invalid batch inventory edit shows failure notice and preserves inventory",
+        "invalid batch inventory edit shows actionable failure notice and preserves inventory",
         "invalid batch inventory edit preserves editable input without entering save busy state",
         "COCO query through UI",
         "query result shows low-stock status",
@@ -1195,7 +1195,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_EMPTY_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
-  await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
+  await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写有效整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 49 个")).toBeVisible();
 
   await page.screenshot({
@@ -1214,7 +1214,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
         "negative imported delta decrements existing inventory",
         "Excel rows missing or fractional quantities are ignored without creating zero-delta records",
         "visible completion notice after Excel import",
-        "empty Excel import shows failure notice and preserves inventory",
+        "empty Excel import shows actionable failure notice and preserves inventory",
       ],
       dialogMessages,
       excelFixture: path.relative(process.cwd(), WEB_IMPORT_EXCEL_PATH),

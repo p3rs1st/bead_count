@@ -766,7 +766,7 @@ export default function App() {
     if (!deltas.length) {
       notify(
         '没有可导入的记录',
-        detail ? `请确认 mard 和 coco 至少有一列不为空。${detail}` : '请确认 mard 和 coco 至少有一列不为空。',
+        detail ? `请填写 MARD 或 COCO，并填写有效整数数量。${detail}` : '请填写 MARD 或 COCO，并填写有效整数数量。',
         'error',
       );
       return;

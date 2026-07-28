@@ -309,7 +309,7 @@ const expectedCompletionNoticeEvidence = [
     id: "invalid-batch-inventory-edit",
     action: "invalid batch inventory edit",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "invalid batch inventory edit shows failure notice and preserves inventory",
+    checkedItem: "invalid batch inventory edit shows actionable failure notice and preserves inventory",
     reportCount: 2,
   },
   {
@@ -337,7 +337,7 @@ const expectedCompletionNoticeEvidence = [
     id: "empty-excel-import",
     action: "empty Excel inventory import",
     reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
-    checkedItem: "empty Excel import shows failure notice and preserves inventory",
+    checkedItem: "empty Excel import shows actionable failure notice and preserves inventory",
     reportCount: 2,
   },
   {

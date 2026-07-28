@@ -113,14 +113,14 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const ignoredDetail = preview.ignored" },
       { file: "App.tsx", snippet: "await runBusy('保存库存', () => applyInventoryDeltas(preview.deltas, '批量库存已更新', ignoredDetail));" },
       { file: "App.tsx", snippet: "notify('无法操作', '请填写 mard 或 coco，并填写有效整数数量。', 'error');" },
-      { file: "App.tsx", snippet: "detail ? `请确认 mard 和 coco 至少有一列不为空。${detail}` : '请确认 mard 和 coco 至少有一列不为空。'" },
+      { file: "App.tsx", snippet: "detail ? `请填写 MARD 或 COCO，并填写有效整数数量。${detail}` : '请填写 MARD 或 COCO，并填写有效整数数量。'" },
       { file: "App.tsx", snippet: "notify(title, `已处理 ${deltas.length} 种拼豆。${detail ?? ''}`);" },
       { file: "tests/web-ui.spec.ts", snippet: "visible completion notice after inventory edit" },
       { file: "tests/web-ui.spec.ts", snippet: "batch apply notice reports ignored invalid rows" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid single inventory edit shows failure notice and preserves inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "fractional single inventory amount is rejected without changing inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "fractional batch row amount is ignored without changing inventory" },
-      { file: "tests/web-ui.spec.ts", snippet: "invalid batch inventory edit shows failure notice and preserves inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "invalid batch inventory edit shows actionable failure notice and preserves inventory" },
     ],
     reportEvidence: [
       {
@@ -131,7 +131,7 @@ const contracts: FeedbackContract[] = [
           "invalid single inventory edit shows failure notice and preserves inventory",
           "fractional single inventory amount is rejected without changing inventory",
           "fractional batch row amount is ignored without changing inventory",
-          "invalid batch inventory edit shows failure notice and preserves inventory",
+          "invalid batch inventory edit shows actionable failure notice and preserves inventory",
         ],
       },
       {
@@ -154,14 +154,14 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "busyRef.current = '保存库存';\n      setBusy('保存库存');" },
       { file: "App.tsx", snippet: "await applyInventoryDeltas(deltas, 'Excel 已导入');" },
       { file: "tests/web-ui.spec.ts", snippet: "Excel import shows busy live region before file selection completes" },
-      { file: "tests/web-ui.spec.ts", snippet: "empty Excel import shows failure notice and preserves inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "empty Excel import shows actionable failure notice and preserves inventory" },
     ],
     reportEvidence: [
       {
         reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
         checkedItems: [
           "visible completion notice after Excel import",
-          "empty Excel import shows failure notice and preserves inventory",
+          "empty Excel import shows actionable failure notice and preserves inventory",
         ],
       },
       {
