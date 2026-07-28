@@ -411,10 +411,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "account-mutating-actions",
     action: "account switch, rename, delete, and create",
-    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    busyLabels: ["保存账号", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 6,
+    sourceCheckCount: 7,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -3836,7 +3836,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "支持切换账号、重命名和安全删除账号",
     evidence: [
-      "tests/web-ui.spec.ts verifies account switching, account creation, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input reset after switching, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
+      "tests/web-ui.spec.ts verifies account switching, account creation, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input reset after switching, inline rename, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling",
       "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
     ],

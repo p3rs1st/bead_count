@@ -1234,18 +1234,20 @@ export default function App() {
       return;
     }
     const account = createAccount(accountName);
-    await updateState((current) => ({
-      activeAccountId: account.id,
-      accounts: [...current.accounts, account],
-      dataByAccount: {
-        ...current.dataByAccount,
-        [account.id]: emptyAccountData(),
-      },
-    }));
-    setAccountName('');
-    resetTransientInputs();
-    setTab('inventory');
-    notify('账号已创建', account.name);
+    await runBusy('保存账号', async () => {
+      await updateState((current) => ({
+        activeAccountId: account.id,
+        accounts: [...current.accounts, account],
+        dataByAccount: {
+          ...current.dataByAccount,
+          [account.id]: emptyAccountData(),
+        },
+      }));
+      setAccountName('');
+      resetTransientInputs();
+      setTab('inventory');
+      notify('账号已创建', account.name);
+    });
   };
 
   const switchAccount = async (accountId: string) => {
@@ -1257,11 +1259,13 @@ export default function App() {
       return;
     }
     const account = current.accounts.find((item) => item.id === accountId);
-    await updateState((current) => ({ ...current, activeAccountId: accountId }));
-    resetTransientInputs();
-    if (account) {
-      notify('账号已切换', account.name);
-    }
+    await runBusy('保存账号', async () => {
+      await updateState((current) => ({ ...current, activeAccountId: accountId }));
+      resetTransientInputs();
+      if (account) {
+        notify('账号已切换', account.name);
+      }
+    });
   };
 
   const startRenameAccount = (accountId: string, name: string) => {
@@ -1299,14 +1303,17 @@ export default function App() {
       cancelRenameAccount();
       return;
     }
-    await updateState((current) => ({
-      ...current,
-      accounts: current.accounts.map((item) =>
-        item.id === accountId ? { ...item, name: nextName } : item,
-      ),
-    }));
-    cancelRenameAccount();
-    notify('账号已重命名', nextName);
+    await runBusy('保存账号', async () => {
+      await updateState((current) => ({
+        ...current,
+        accounts: current.accounts.map((item) =>
+          item.id === accountId ? { ...item, name: nextName } : item,
+        ),
+      }));
+      setEditingAccountId(null);
+      setEditingAccountName('');
+      notify('账号已重命名', nextName);
+    });
   };
 
   const requestDeleteAccount = (accountId: string) => {
@@ -1342,24 +1349,27 @@ export default function App() {
     const nextActiveAccountId = current.activeAccountId === account.id
       ? remainingAccounts[0].id
       : current.activeAccountId;
-    await updateState((current) => {
-      const nextDataByAccount = { ...current.dataByAccount };
-      delete nextDataByAccount[account.id];
-      return {
-        ...current,
-        activeAccountId: nextActiveAccountId,
-        accounts: remainingAccounts,
-        dataByAccount: nextDataByAccount,
-      };
+    await runBusy('保存账号', async () => {
+      await updateState((current) => {
+        const nextDataByAccount = { ...current.dataByAccount };
+        delete nextDataByAccount[account.id];
+        return {
+          ...current,
+          activeAccountId: nextActiveAccountId,
+          accounts: remainingAccounts,
+          dataByAccount: nextDataByAccount,
+        };
+      });
+      if (editingAccountId === account.id) {
+        setEditingAccountId(null);
+        setEditingAccountName('');
+      }
+      if (current.activeAccountId === account.id) {
+        resetTransientInputs();
+      }
+      setDeleteAccountId(null);
+      notify('账号已删除', account.name);
     });
-    if (editingAccountId === account.id) {
-      cancelRenameAccount();
-    }
-    if (current.activeAccountId === account.id) {
-      resetTransientInputs();
-    }
-    setDeleteAccountId(null);
-    notify('账号已删除', account.name);
   };
 
   if (!state) {

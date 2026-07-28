@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T07:30:57.125Z",
+  "generatedAt": "2026-07-28T07:36:43.864Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d719a1b9092800cd2958372a3b43cb6d63dcd7f180313ee2e2dc51ca283bfd34"
+      "sha256": "de27426808056732d1b3cd2d5ebf0abb36e78ccabcd365b99a1bae76b91b4bac"
     },
     {
       "file": "App.tsx",
-      "sha256": "95a7ddb2ad5b029716a3bb2fe1ad16fb43bff54ea9280ebedd60899e6d29104e"
+      "sha256": "3c840599bb937c912f0b547723a8cf2cb09d6faa66126ede51e8b2d26c928d27"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b51251f23f61db0875a0e6ebf68449d4b33fbcd88a6f8bfa46f88355370ba467"
+      "sha256": "f297fb262f4be08dd44c81b74c3ac99a45bb9c205911b1d19256e82643a2471a"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34357,
+      "bytes": 34529,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 30019,
+      "bytes": 29713,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31592,
+      "bytes": 31789,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88339,
+      "bytes": 88403,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72351,
+      "bytes": 71926,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 72681,
+      "bytes": 72860,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 45666,
+      "bytes": 43507,
       "width": 1081,
       "height": 1999
     }
@@ -191,7 +191,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 10,
+      "checkedCount": 12,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -290,7 +290,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 10,
+      "checkedCount": 12,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -649,6 +649,7 @@
         "id": "account-mutating-actions",
         "action": "account switch, rename, delete, and create",
         "busyLabels": [
+          "保存账号",
           "导入 Excel",
           "导入数据",
           "选择图纸",
@@ -656,7 +657,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 6
+        "sourceCheckCount": 7
       }
     ],
     "busyInteractionReports": [

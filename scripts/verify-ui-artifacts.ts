@@ -110,7 +110,9 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account list shows pattern bead totals before account management",
     "account list shows low-stock replenishment needs before account management",
     "renamed account appears in account list and old name is removed",
+    "account rename shows busy state while local persistence is pending",
     "non-active account delete uses in-app confirmation",
+    "account delete shows busy state while local persistence is pending",
     "active account delete switches to a remaining account",
     "deleted account inventory is no longer visible",
     "last remaining account delete button is disabled",
@@ -448,7 +450,7 @@ const busyProtectedActionCoverage = [
   {
     id: "account-mutating-actions",
     action: "account switch, rename, delete, and create",
-    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    busyLabels: ["保存账号", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
     sourceChecks: [
@@ -457,6 +459,7 @@ const busyProtectedActionCoverage = [
       "style={[styles.dangerSmallButton, (isOnlyAccount || isBusy) && styles.disabledButton]}",
       "style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}",
       "if (isActionBusy()) {\n      return;\n    }\n    const account = createAccount(accountName);",
+      "await runBusy('保存账号'",
       "if (isActionBusy()) {\n      return;\n    }\n    const current = stateRef.current;",
     ],
   },
