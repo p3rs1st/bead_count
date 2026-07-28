@@ -2981,13 +2981,34 @@ assert.deepEqual(
   [],
   "native manual result apply negative cases must all pass",
 );
+const requiredApplyNegativeCases = [
+  "reject-live-result-target",
+  "reject-generated-draft-path",
+  "reject-template-path",
+  "reject-copied-draft-placeholder",
+  "reject-copied-template-placeholder",
+  "reject-invalid-json-candidate",
+  "reject-symlink-candidate",
+  "reject-report-shape-candidate",
+  "reject-malformed-result-object",
+  "reject-pending-only-candidate",
+  "rollback-after-postcheck-failure",
+  "reject-missing-candidate",
+];
+const actualApplyNegativeCases = new Set(nativeManualResultApplyNegativeReport.cases.map((caseResult) => caseResult.id));
+for (const requiredCase of requiredApplyNegativeCases) {
+  assert(
+    actualApplyNegativeCases.has(requiredCase),
+    `native manual result apply negative report must include ${requiredCase}`,
+  );
+}
 assert.equal(
   nativeManualResultApplyNegativeReport.finalApplyReport,
   "docs/test-cases/native-manual-result-apply-report.json",
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, and missing candidates/.test(
+  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&

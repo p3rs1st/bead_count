@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T00:57:57.727Z",
+  "generatedAt": "2026-07-28T01:02:04.132Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -605,11 +605,11 @@
       "nativeManualRunbook": [
         {
           "file": "scripts/verify-native-manual-runbook.ts",
-          "sha256": "8c75e7734f183cff9bca6ecc705fe91d132e0304058c898585fb57fdfc1d9d5e"
+          "sha256": "f1c31a20490b6a5d8de957b214587fe243ecb7b0c9e269d7fb9209ac17f74cdc"
         },
         {
           "file": "docs/test-cases/native-manual-runbook.md",
-          "sha256": "137f1657848bf64fa4e86640b33434642a01a4e88d2d17f06163d6396c657438"
+          "sha256": "e46b2df450609afd14a83b553fc523ba3ac0fdc6bf357c63d8fde03157ab8d44"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -621,27 +621,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "f4717ec03226c0e8c0c746519a27787c289ab23128a95eb67c289325b0a72046"
+          "sha256": "5a8d1adcabec3fc8d20ec1c84fd4f319f00e5ec7b3b8962a054d9ba288042fea"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "56576d524a6ab682a03d33a465097f1e892e1ca0b7cc57235ddf70806e0e680b"
+          "sha256": "af04b56f7eda0340610e6d4a1cd234320fef5be30d42dff5dbb480422cd7b840"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "f660f7310ce656724647fab663e8a46921d7f7e5765ed476f202de3804eaa638"
+          "sha256": "b37ab226665f022a695a6cd2e3e1ad565aa328e9503c70c1993cf8c1961b03f6"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "e759b779a8ff75dce4a213ccf607aeccd9eb667e8c0d67362b6d1af0f3650584"
+          "sha256": "a556cc96a98305d9af85b4cf54f0256bdae0f0d3e081799fe631d766de475a5e"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "4110a28bc7ec5d43dded1dedc165d954e111f3b820fe96652c6dad3e704a5911"
+          "sha256": "36559303e58f3e4059d89f292a4cbfcb6fe09d7ebb3a786b59f066f2c4a40a15"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "5ca030676dc8c693a34f73a14c39c0726975691b186d56fb9ae8f38dbbeb6aad"
+          "sha256": "d1cdd1cca884b3a059865899379ebbb2aaf58f2ae58b619965deac063f495b24"
         }
       ],
       "nativeManualResultDraft": [
@@ -679,7 +679,7 @@
       "nativeManualResultApplyNegative": [
         {
           "file": "scripts/verify-native-manual-result-apply-negative.ts",
-          "sha256": "b44d1534a50848fa688b01797f75a8be05f22dd0409abf076d4d6dce9cef3d57"
+          "sha256": "80d6fac26fd4973927a0c30026ef4635e3aa66532ed5163a6160ea192f27da5d"
         },
         {
           "file": "scripts/apply-native-manual-results.ts",
@@ -709,7 +709,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "e28e9062893346125e38f3406f0dd0e2c71ca599c53d415b1f85d1c03a866b16"
+          "sha256": "962d8580423006632fd3ab261cbcc59e27e530212e8c434c8a76f1f62c600288"
         }
       ],
       "nativeDeviceEvidence": [
@@ -731,7 +731,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "f2cd3e68d21bf620e7f478a96cda926d3955473c63786f2c2a346476f6d00bd5"
+          "sha256": "5c5e7bac418e65e6f374b7abd5333e4d14d5299be7fd256383d4beda8a553908"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -1024,10 +1024,10 @@
     "nativeManualResultApplyLimitation": "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink candidates, the generated template, device draft, report-shaped files, and malformed manual result objects.",
     "nativeManualResultApplyNegativeStatus": {
       "passed": true,
-      "caseCount": 11,
+      "caseCount": 12,
       "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json"
     },
-    "nativeManualResultApplyNegativeLimitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "nativeManualResultApplyNegativeLimitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
     "nativeDirectBuildAttemptResult": "apk_built_with_mirrors",
     "nativeDirectBuildAttemptLimitation": "This records direct native debug and release APK build feasibility. Build success does not execute OS pickers, share sheets, pinch gestures, responsiveness cases, or native visual review; runtime evidence is recorded separately in native-launch-attempt-report.json.",
     "androidEmulatorProbeResult": "adb_online_without_system_boot",

@@ -51,6 +51,7 @@ const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candi
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
+const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
 
 const negativeCases: NegativeCase[] = [
   {
@@ -138,6 +139,42 @@ const negativeCases: NegativeCase[] = [
           2,
         )}\n`,
       );
+    },
+  },
+  {
+    id: "reject-pending-only-candidate",
+    candidatePath: pendingOnlyCandidatePath,
+    expectedError: /candidate must contain at least one executed manual\/native result/,
+    prepare: () => {
+      const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
+        summary: {
+          overallStatus: string;
+          completionClaim: string;
+          testedBy: string;
+          executionWindow: string;
+          environments: string[];
+        };
+        results: Array<{
+          status: string;
+          tester: string;
+          executedAt: string;
+          environment: string;
+          observations: string;
+        }>;
+      };
+      liveResults.summary.overallStatus = "pending";
+      liveResults.summary.completionClaim = "Pending-only candidate fixture for apply negative verification.";
+      liveResults.summary.testedBy = "";
+      liveResults.summary.executionWindow = "";
+      liveResults.summary.environments = [];
+      for (const result of liveResults.results) {
+        result.status = "pending";
+        result.tester = "";
+        result.executedAt = "";
+        result.environment = "";
+        result.observations = "Pending-only candidate fixture; no native/manual case has been executed.";
+      }
+      writeFileSync(pendingOnlyCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
     },
   },
   {
@@ -244,7 +281,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T00:57:44.779Z",
+  "generatedAt": "2026-07-28T01:01:51.175Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "b44d1534a50848fa688b01797f75a8be05f22dd0409abf076d4d6dce9cef3d57"
+      "sha256": "80d6fac26fd4973927a0c30026ef4635e3aa66532ed5163a6160ea192f27da5d"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -29,7 +29,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "caf8aaacfdcc561c6f9d27d82c5f3ec790c1e8fd5e54bde675fc4cb8001cc3a4",
-  "caseCount": 11,
+  "caseCount": 12,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -230,6 +230,28 @@
       "passed": true
     },
     {
+      "id": "reject-pending-only-candidate",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/pending-only-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate must contain at least one executed manual\\/native result",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "rollback-after-postcheck-failure",
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/rollback-candidate.json",
       "exitCode": 1,
@@ -275,5 +297,5 @@
     }
   ],
   "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json",
-  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json."
+  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json."
 }
