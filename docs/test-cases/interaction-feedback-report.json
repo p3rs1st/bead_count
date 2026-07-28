@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T15:10:51.541Z",
+  "generatedAt": "2026-07-28T15:20:14.692Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "fda128196ae829a00964eed1903343f3de137341eb618a48f5b8b5cadc4ab7e1"
+      "sha256": "77460a14b0efa48dcdedc8532ac1aa6c611035fbc3d754d7e940e0fac1596772"
     },
     {
       "file": "App.tsx",
-      "sha256": "5f04b1da4f2b486934f4ff73480473ab580a60877dbcb8fbe37ce4c1df8d9ced"
+      "sha256": "1e63f3831754e7178e0e756602f3113bb278ffe8bf67f5591232857b1b111933"
     },
     {
       "file": "src/lib/files.ts",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f31cbadd946e24989d8edf54fed0fa99812129042181ee96ca23e6c533650d16"
+      "sha256": "83da9a335710ccd5f329de12a81f88dbf58a0ea3de105ad9eae37b5359395e06"
     }
   ],
   "contracts": [
@@ -59,7 +59,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices.",
-      "sourceCheckCount": 15,
+      "sourceCheckCount": 16,
       "reportEvidence": [
         {
           "reports": [
@@ -70,6 +70,7 @@
             "visible completion notice after inventory edit",
             "single inventory unmatched MARD clears stale COCO code",
             "single inventory unmatched COCO clears stale MARD code",
+            "successful batch inventory apply clears rows and shared amount",
             "batch apply notice reports ignored invalid rows",
             "invalid single inventory edit shows failure notice and preserves inventory",
             "fractional single inventory amount is rejected without changing inventory",

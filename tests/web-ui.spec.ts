@@ -769,6 +769,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +20");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await expect(batchCodesInput(page)).toHaveValue("");
+  await expect(batchDeltaInput(page)).toHaveValue("");
   const lowStockPanel = page.getByLabel("低库存预警");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await expect(lowStockPanel).toContainText("补到 10 个还需 0 个。");
@@ -802,13 +804,16 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("将处理 3 种，合计 -2");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
+  await expect(batchCodesInput(page)).toHaveValue("");
+  await expect(batchDeltaInput(page)).toHaveValue("");
 
   await batchCodesInput(page).fill("F2\nC02");
   await batchDeltaInput(page).fill("1");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +2");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
-  await batchDeltaInput(page).fill("");
+  await expect(batchCodesInput(page)).toHaveValue("");
+  await expect(batchDeltaInput(page)).toHaveValue("");
 
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("");
@@ -1030,6 +1035,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
+        "successful batch inventory apply clears rows and shared amount",
         "batch preview summarizes valid rows before applying",
         "batch preview shows ignored invalid rows before applying",
         "batch apply notice reports ignored invalid rows",

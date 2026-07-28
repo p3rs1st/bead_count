@@ -852,9 +852,12 @@ export default function App() {
     }
     await runBusy(
       '保存库存',
-      () => applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`),
+      async () => {
+        await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
+        setBatchCodes('');
+        setBatchDelta('');
+      },
     );
-    setBatchDelta('');
   };
 
   const resetBatchInput = () => {
