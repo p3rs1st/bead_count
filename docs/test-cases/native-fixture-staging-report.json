@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T18:18:31.898Z",
+  "generatedAt": "2026-07-28T18:28:44.805Z",
   "sourceSnapshots": [
     {
       "file": "scripts/stage-native-fixtures.ts",
-      "sha256": "aac26ace82bf5b76e2210a120a2c6a1d15bfb48c8a742e3d7cfc2cb545de5e5e"
+      "sha256": "5d808d16489af396f2a2fd1f565983ba9a4892ecec021e767543b4927a134adc"
     }
   ],
   "passed": true,
@@ -66,6 +66,16 @@
       "bytes": 1298,
       "sha256": "2ef19101a2f3f792f820582d2b70597396d123f8ec4273f7fc753e632eeedddf",
       "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip"
+    },
+    {
+      "id": "web-dirty-backup",
+      "localPath": "docs/test-cases/ui/web-dirty-backup.zip",
+      "deviceFileName": "web-dirty-backup.zip",
+      "purpose": "Native DocumentPicker backup sanitization fixture.",
+      "present": true,
+      "bytes": 225035,
+      "sha256": "a987a2641bf5bd74615be41a8670fa26574e2344334ce89ab6e2c7a590a14e30",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip"
     }
   ],
   "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",

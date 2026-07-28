@@ -76,7 +76,7 @@ This collector records adb, device, package, foreground, screenshot, and logcat 
 npm run test:native-fixture-staging
 ```
 
-When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `web-import-backup.zip`, `web-incomplete-backup.zip`, and `web-missing-pattern-image-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
+When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `web-import-backup.zip`, `web-incomplete-backup.zip`, `web-missing-pattern-image-backup.zip`, and `web-dirty-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
 
 7. Regenerate the pending result-entry draft:
 
@@ -108,7 +108,7 @@ Suggested names:
 | --- | --- |
 | `native-pattern-generated-grid` | `native-pattern-generated-grid-busy.png`, `native-pattern-generated-grid-detail.png`, `native-pattern-generated-grid-notes.txt` |
 | `native-pattern-downloaded-webp` | `native-pattern-downloaded-webp-picker.png`, `native-pattern-downloaded-webp-result.png`, `native-pattern-downloaded-webp-notes.txt` |
-| `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-after.png`, `native-backup-import-missing-image-warning.png`, `native-backup-import-notes.txt` |
+| `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-after.png`, `native-backup-import-missing-image-warning.png`, `native-backup-import-dirty-sanitized.png`, `native-backup-import-notes.txt` |
 | `native-export-share-sheets` | `native-export-share-sheets-share-sheet.png`, `native-export-share-sheets-completion.png`, `native-export-share-sheets-notes.txt` |
 | `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png` or `native-runtime-responsiveness.mp4` plus `native-runtime-responsiveness-screenrecord-status.txt`, `native-runtime-responsiveness-notes.txt` |
 | `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
@@ -169,10 +169,12 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Switch to or create an account that does not already contain the backup data.
 - Import `docs/test-cases/ui/web-import-backup.zip` through the native document picker.
 - Import `docs/test-cases/ui/web-missing-pattern-image-backup.zip` through the native document picker.
+- Import `docs/test-cases/ui/web-dirty-backup.zip` through the native document picker.
 - Import `docs/test-cases/ui/web-incomplete-backup.zip` through the native document picker.
-- Suggested capture commands: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`, and `CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`.
+- Suggested capture commands: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`, and `CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence`.
 - Capture the target account before import and inventory or pattern detail after merge.
 - Capture the missing-pattern-image warning, confirm the pattern detail remains available, and confirm the missing image zoom entry is disabled.
+- Capture the dirty backup sanitization result, confirm invalid fractional, negative, unknown, and empty rows are filtered, and confirm the valid dirty backup pattern remains available.
 - Capture the incomplete-backup failure notice and confirm inventory, patterns, and active account stay unchanged.
 
 `native-export-share-sheets`:

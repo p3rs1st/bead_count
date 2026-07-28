@@ -79,6 +79,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
+        "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
       ],
       "requiredOutcomeNotes": [
@@ -88,6 +90,8 @@
         "State whether other accounts remained isolated.",
         "Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
         "State whether the missing image zoom entry is disabled.",
+        "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
+        "Confirm the valid dirty backup pattern remains available after sanitization.",
         "Record the incomplete backup failure notice.",
         "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
       ],

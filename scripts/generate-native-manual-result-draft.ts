@@ -65,6 +65,7 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-before.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-after.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-missing-image-warning.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-backup-import-dirty-sanitized.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-notes.txt`,
   ],
   "native-export-share-sheets": [
@@ -116,6 +117,8 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
     "State whether other accounts remained isolated.",
     "Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
     "State whether the missing image zoom entry is disabled.",
+    "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
+    "Confirm the valid dirty backup pattern remains available after sanitization.",
     "Record the incomplete backup failure notice.",
     "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure.",
   ],

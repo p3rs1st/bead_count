@@ -259,7 +259,20 @@ const expectedNativeDeviceCaseIds = [
 const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDeviceCaseIds)[number], RegExp[]> = {
   "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
   "native-pattern-downloaded-webp": [/WebP/, /picker/i, /success or failure/i, /no silent hang/i, /responsiveness/i],
-  "native-backup-import": [/target account/i, /completion notice/i, /inventory or pattern/i, /isolated/i],
+  "native-backup-import": [
+    /target account/i,
+    /completion notice/i,
+    /inventory or pattern/i,
+    /isolated/i,
+    /missing-pattern-image/i,
+    /pattern detail/i,
+    /zoom/i,
+    /dirty backup/i,
+    /filtered/i,
+    /valid dirty backup pattern/i,
+    /incomplete backup/i,
+    /unchanged/i,
+  ],
   "native-export-share-sheets": [/inventory export/i, /backup export/i, /pattern export/i, /native share sheet/i, /completion notice/i],
   "native-runtime-responsiveness": [/recognition/i, /backup import/i, /backup export/i, /busy state/i, /disabled/i, /delay|duration/i],
   "native-zoom-gesture": [/pinch zoom/i, /drag/i, /close control/i, /clipping or overlap/i],
@@ -1292,6 +1305,22 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
       patternCount: number;
       patternImagePath: string;
       storedPatternImagePresent: boolean;
+    };
+    dirtyBackup: {
+      schema: string;
+      version: number;
+      rawInventory: Array<{ mard: string; coco: string; count: number }>;
+      rawPatterns: Array<{
+        name: string;
+        beadCount: number;
+        beads: Array<{ mard: string; coco: string; count: number }>;
+      }>;
+      sanitizedInventory: Array<{ mard: string; coco: string; count: number }>;
+      sanitizedPatterns: Array<{
+        name: string;
+        beadCount: number;
+        beads: Array<{ mard: string; coco: string; count: number }>;
+      }>;
     };
     incompleteBackupError: string;
   };
@@ -2813,6 +2842,39 @@ assert.equal(
   "native file helper missing-pattern-image backup should not contain the referenced image file",
 );
 assert(
+  nativeFileHelperReport.checks.includes("parseBackupZipFromReader reads a raw dirty backup file:// fixture"),
+  "native file helper report must include dirty backup raw parse coverage",
+);
+assert(
+  nativeFileHelperReport.checks.includes("sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing"),
+  "native file helper report must include dirty backup sanitization coverage",
+);
+assert.equal(
+  nativeFileHelperReport.results.dirtyBackup.schema,
+  "bead-count-backup",
+  "native file helper dirty backup schema mismatch",
+);
+assert.deepEqual(
+  nativeFileHelperReport.results.dirtyBackup.rawInventory,
+  [
+    { mard: "F2", coco: "C02", count: 5 },
+    { mard: "A5", coco: "D03", count: 0.5 },
+    { mard: "C5", coco: "H07", count: -3 },
+    { mard: "UNKNOWN", coco: "", count: 12 },
+  ],
+  "native file helper dirty backup raw inventory changed unexpectedly",
+);
+assert.deepEqual(
+  nativeFileHelperReport.results.dirtyBackup.sanitizedInventory,
+  [{ mard: "F2", coco: "C02", count: 5 }],
+  "native file helper dirty backup inventory sanitization changed unexpectedly",
+);
+assert.deepEqual(
+  nativeFileHelperReport.results.dirtyBackup.sanitizedPatterns,
+  [{ name: "脏备份图纸", beadCount: 1, beads: [{ mard: "F2", coco: "C02", count: 2 }] }],
+  "native file helper dirty backup pattern sanitization changed unexpectedly",
+);
+assert(
   nativeFileHelperReport.checks.includes(
     "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
   ),
@@ -3698,6 +3760,7 @@ assert.deepEqual(
     "web-import-backup",
     "web-incomplete-backup",
     "web-missing-pattern-image-backup",
+    "web-dirty-backup",
   ],
   "native fixture staging must cover the picker and backup fixtures",
 );
@@ -4605,6 +4668,7 @@ const requiredManualNegativeCases = [
   "passed-human-review-screenshot-status-stale-sha",
   "passed-missing-semantic-outcome",
   "passed-missing-backup-missing-image-outcome",
+  "passed-missing-backup-dirty-sanitization-outcome",
   "passed-template-evidence",
   "passed-capture-template-as-notes",
   "passed-notes-template-warning",
@@ -5283,6 +5347,11 @@ assert(
 assert(
   /web-missing-pattern-image-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
   "verification doc must describe staging missing-pattern-image backup fixture",
+);
+assert(/docs\/test-cases\/ui\/web-dirty-backup\.zip/.test(verificationDoc), "verification doc must list dirty backup fixture");
+assert(
+  /web-dirty-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
+  "verification doc must describe staging dirty backup fixture",
 );
 assert(/busy/.test(appSource), "App busy labels are not discoverable in source");
 assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP Web UI test is missing");

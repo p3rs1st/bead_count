@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import {
   parseBackupZipFromReader,
   parseExcelDeltasFromReader,
+  sanitizeImportedData,
 } from "../src/lib/files";
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -21,10 +22,12 @@ const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const incompleteBackupFixturePath = path.join(UI_DIR, "web-incomplete-backup.zip");
 const missingPatternImageBackupFixturePath = path.join(UI_DIR, "web-missing-pattern-image-backup.zip");
+const dirtyBackupFixturePath = path.join(UI_DIR, "web-dirty-backup.zip");
 const excelUri = pathToFileURL(excelFixturePath).toString();
 const backupUri = pathToFileURL(backupFixturePath).toString();
 const incompleteBackupUri = pathToFileURL(incompleteBackupFixturePath).toString();
 const missingPatternImageBackupUri = pathToFileURL(missingPatternImageBackupFixturePath).toString();
+const dirtyBackupUri = pathToFileURL(dirtyBackupFixturePath).toString();
 
 const main = async () => {
   const excelDeltas = await parseExcelDeltasFromReader(excelUri, readNodeFileAsBase64);
@@ -57,6 +60,32 @@ const main = async () => {
     "missing-pattern-image backup should keep a manifest image mapping without storing the referenced image",
   );
 
+  const dirtyBackup = await parseBackupZipFromReader(dirtyBackupUri, readNodeFileAsBase64);
+  assert.deepEqual(
+    dirtyBackup.manifest.data.inventory.map((item) => [item.mard, item.coco, item.count]),
+    [
+      ["F2", "C02", 5],
+      ["A5", "D03", 0.5],
+      ["C5", "H07", -3],
+      ["UNKNOWN", "", 12],
+    ],
+    "dirty backup file URI parser should preserve raw manifest inventory rows for app-level sanitization",
+  );
+  const sanitizedDirtyBackup = sanitizeImportedData(dirtyBackup.manifest.data);
+  assert.deepEqual(
+    sanitizedDirtyBackup.inventory.map((item) => [item.mard, item.coco, item.count]),
+    [["F2", "C02", 5]],
+    "dirty backup import sanitizer should filter fractional, negative, and unknown inventory rows",
+  );
+  assert.deepEqual(
+    sanitizedDirtyBackup.patterns.map((pattern) => ({
+      name: pattern.name,
+      beads: pattern.beads.map((bead) => [bead.mard, bead.coco, bead.count]),
+    })),
+    [{ name: "脏备份图纸", beads: [["F2", "C02", 2]] }],
+    "dirty backup import sanitizer should filter invalid pattern beads and empty patterns",
+  );
+
   let incompleteBackupError = "";
   try {
     await parseBackupZipFromReader(incompleteBackupUri, readNodeFileAsBase64);
@@ -77,6 +106,7 @@ const main = async () => {
       backupUri,
       incompleteBackupUri,
       missingPatternImageBackupUri,
+      dirtyBackupUri,
     },
     checks: [
       "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
@@ -84,6 +114,8 @@ const main = async () => {
       "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
       "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
       "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
+      "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
+      "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
       "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
     ],
     results: {
@@ -106,6 +138,38 @@ const main = async () => {
         patternCount: missingImageBackup.manifest.data.patterns.length,
         patternImagePath: missingImagePath,
         storedPatternImagePresent: Boolean(await missingImageBackup.zip.file(missingImagePath)?.async("base64")),
+      },
+      dirtyBackup: {
+        schema: dirtyBackup.manifest.schema,
+        version: dirtyBackup.manifest.version,
+        rawInventory: dirtyBackup.manifest.data.inventory.map((item) => ({
+          mard: item.mard,
+          coco: item.coco,
+          count: item.count,
+        })),
+        rawPatterns: dirtyBackup.manifest.data.patterns.map((pattern) => ({
+          name: pattern.name,
+          beadCount: pattern.beads.length,
+          beads: pattern.beads.map((bead) => ({
+            mard: bead.mard,
+            coco: bead.coco,
+            count: bead.count,
+          })),
+        })),
+        sanitizedInventory: sanitizedDirtyBackup.inventory.map((item) => ({
+          mard: item.mard,
+          coco: item.coco,
+          count: item.count,
+        })),
+        sanitizedPatterns: sanitizedDirtyBackup.patterns.map((pattern) => ({
+          name: pattern.name,
+          beadCount: pattern.beads.length,
+          beads: pattern.beads.map((bead) => ({
+            mard: bead.mard,
+            coco: bead.coco,
+            count: bead.count,
+          })),
+        })),
       },
       incompleteBackupError,
     },

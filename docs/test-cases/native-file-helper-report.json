@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-07-28T18:18:14.020Z",
+  "generatedAt": "2026-07-28T18:28:27.022Z",
   "passed": true,
   "inputs": {
     "excelUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-deltas.xlsx",
     "backupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-backup.zip",
     "incompleteBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-incomplete-backup.zip",
-    "missingPatternImageBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-missing-pattern-image-backup.zip"
+    "missingPatternImageBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+    "dirtyBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-dirty-backup.zip"
   },
   "checks": [
     "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
@@ -13,6 +14,8 @@
     "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
     "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
     "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
+    "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
+    "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
     "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error"
   ],
   "results": {
@@ -47,6 +50,96 @@
       "patternCount": 1,
       "patternImagePath": "patterns/missing-pattern-image.jpg",
       "storedPatternImagePresent": false
+    },
+    "dirtyBackup": {
+      "schema": "bead-count-backup",
+      "version": 1,
+      "rawInventory": [
+        {
+          "mard": "F2",
+          "coco": "C02",
+          "count": 5
+        },
+        {
+          "mard": "A5",
+          "coco": "D03",
+          "count": 0.5
+        },
+        {
+          "mard": "C5",
+          "coco": "H07",
+          "count": -3
+        },
+        {
+          "mard": "UNKNOWN",
+          "coco": "",
+          "count": 12
+        }
+      ],
+      "rawPatterns": [
+        {
+          "name": "脏备份图纸",
+          "beadCount": 4,
+          "beads": [
+            {
+              "mard": "F2",
+              "coco": "C02",
+              "count": 2
+            },
+            {
+              "mard": "A5",
+              "coco": "D03",
+              "count": 0.5
+            },
+            {
+              "mard": "C5",
+              "coco": "H07",
+              "count": -1
+            },
+            {
+              "mard": "UNKNOWN",
+              "coco": "",
+              "count": 9
+            }
+          ]
+        },
+        {
+          "name": "清洗后空图纸",
+          "beadCount": 2,
+          "beads": [
+            {
+              "mard": "A5",
+              "coco": "D03",
+              "count": 0.5
+            },
+            {
+              "mard": "UNKNOWN",
+              "coco": "",
+              "count": 9
+            }
+          ]
+        }
+      ],
+      "sanitizedInventory": [
+        {
+          "mard": "F2",
+          "coco": "C02",
+          "count": 5
+        }
+      ],
+      "sanitizedPatterns": [
+        {
+          "name": "脏备份图纸",
+          "beadCount": 1,
+          "beads": [
+            {
+              "mard": "F2",
+              "coco": "C02",
+              "count": 2
+            }
+          ]
+        }
+      ]
     },
     "incompleteBackupError": "备份文件内容不完整，请重新导出完整备份后再导入。"
   },
