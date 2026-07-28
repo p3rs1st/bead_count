@@ -121,7 +121,9 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "unknown color query shows an explicit empty state",
     "unknown color query shows no stock status",
     "reselecting the active account preserves transient inventory inputs",
+    "account creation save failure keeps typed name and active account",
     "account creation and switch through UI",
+    "account switch save failure keeps active account and transient inputs",
     "transient inventory inputs reset after account switch",
     "account switch resets inventory filter to all",
     "account switch resets pattern filter to all",
@@ -335,6 +337,18 @@ const completionNoticeCoverage = [
     action: "account rename and delete",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "visible completion notices after account rename and delete",
+  },
+  {
+    id: "account-create-save-failure",
+    action: "account creation save failure",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "account creation save failure keeps typed name and active account",
+  },
+  {
+    id: "account-switch-save-failure",
+    action: "account switch save failure",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "account switch save failure keeps active account and transient inputs",
   },
   {
     id: "account-rename-save-failure",
@@ -796,6 +810,8 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "invalid single inventory edit preserves editable input without entering save busy state",
       "invalid batch inventory edit preserves editable input without entering save busy state",
       "reselecting the active account preserves transient inventory inputs",
+      "account creation save failure keeps typed name and active account",
+      "account switch save failure keeps active account and transient inputs",
     ],
   },
   {
@@ -1220,6 +1236,7 @@ summary.interactionEvidence.persistenceReports.push({
 const transientResetReportNames = ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"];
 const transientResetCheckedItems = [
   "reselecting the active account preserves transient inventory inputs",
+  "account switch save failure keeps active account and transient inputs",
   "transient inventory inputs reset after account switch",
   "account switch resets inventory filter to all",
   "account switch resets pattern filter to all",

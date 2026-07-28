@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-28T16:56:30.809Z",
+  "generatedAt": "2026-07-28T17:03:27.057Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "36cb8491ad5939c2a88d9814815dd59b95f3f1e75dbfb7539bfcf9072d5ba31a"
+      "sha256": "d4fc4f680bbdb9ce82bb40709ecf537d7e9b86b6b53494a704c439e2a413c3df"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c78134a6b23ed8e7a8edcea119dec11857c66c9c0a7ec9fca21b49ae79ef121d"
+      "sha256": "28f6c0d72289a29915476b41ce6a6de6116406af07bc1783d379198beeb17591"
     }
   ],
   "contracts": [
@@ -203,7 +203,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 43,
+      "sourceCheckCount": 45,
       "reportEvidence": [
         {
           "reports": [
@@ -240,7 +240,9 @@
             "mobile-direct-actions-report.json"
           ],
           "checkedItems": [
-            "reselecting the active account preserves transient inventory inputs"
+            "reselecting the active account preserves transient inventory inputs",
+            "account creation save failure keeps typed name and active account",
+            "account switch save failure keeps active account and transient inputs"
           ],
           "reportCount": 2
         },

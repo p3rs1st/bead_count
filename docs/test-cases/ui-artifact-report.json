@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T16:56:29.257Z",
+  "generatedAt": "2026-07-28T17:05:45.965Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f87b44bd1655b4869bea8ae76e9ba281ac5bf482375099c40e70c843a3ae1ffc"
+      "sha256": "b6cedbcf5766706be78c8a660d4dec35105d6cef5af12779c6eb51bf399237b6"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c78134a6b23ed8e7a8edcea119dec11857c66c9c0a7ec9fca21b49ae79ef121d"
+      "sha256": "28f6c0d72289a29915476b41ce6a6de6116406af07bc1783d379198beeb17591"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 30916,
+      "bytes": 31163,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92617,
+      "bytes": 92553,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 51,
+      "checkedCount": 53,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 51,
+      "checkedCount": 53,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -514,6 +514,26 @@
           "mobile-account-management-report.json"
         ],
         "checkedItem": "visible completion notices after account rename and delete",
+        "reportCount": 2
+      },
+      {
+        "id": "account-create-save-failure",
+        "action": "account creation save failure",
+        "reports": [
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "checkedItem": "account creation save failure keeps typed name and active account",
+        "reportCount": 2
+      },
+      {
+        "id": "account-switch-save-failure",
+        "action": "account switch save failure",
+        "reports": [
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "checkedItem": "account switch save failure keeps active account and transient inputs",
         "reportCount": 2
       },
       {
@@ -873,6 +893,7 @@
         ],
         "checkedItems": [
           "reselecting the active account preserves transient inventory inputs",
+          "account switch save failure keeps active account and transient inputs",
           "transient inventory inputs reset after account switch",
           "account switch resets inventory filter to all",
           "account switch resets pattern filter to all"
@@ -982,7 +1003,9 @@
           "missing single inventory amount shows failure notice and preserves inventory",
           "invalid single inventory edit preserves editable input without entering save busy state",
           "invalid batch inventory edit preserves editable input without entering save busy state",
-          "reselecting the active account preserves transient inventory inputs"
+          "reselecting the active account preserves transient inventory inputs",
+          "account creation save failure keeps typed name and active account",
+          "account switch save failure keeps active account and transient inputs"
         ],
         "screenshotCount": 2,
         "reportCount": 4

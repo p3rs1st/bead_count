@@ -315,6 +315,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('账号已删除', account.name);" },
       { file: "App.tsx", snippet: "notify('无法删除账号', '账号数据尚未加载完成，请稍后再试。', 'error');" },
       { file: "App.tsx", snippet: "notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
+      { file: "tests/web-ui.spec.ts", snippet: "account creation save failure keeps typed name and active account" },
+      { file: "tests/web-ui.spec.ts", snippet: "account switch save failure keeps active account and transient inputs" },
       { file: "tests/web-ui.spec.ts", snippet: "account rename save failure keeps editable name and restores account list" },
       { file: "tests/web-ui.spec.ts", snippet: "account delete save failure keeps confirmation open and restores account list" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern rollback save failure keeps deducted state and inventory" },
@@ -346,6 +348,8 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
         checkedItems: [
           "reselecting the active account preserves transient inventory inputs",
+          "account creation save failure keeps typed name and active account",
+          "account switch save failure keeps active account and transient inputs",
         ],
       },
       {

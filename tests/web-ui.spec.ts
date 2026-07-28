@@ -1084,6 +1084,27 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("H07");
 
   await page.getByText("账号", { exact: true }).click();
+  await page.getByPlaceholder("新账号名称").fill("失败账号");
+  await failNextStateSave(page, "模拟账号创建保存失败");
+  await page.getByText("创建并切换", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("保存账号");
+  await expect(operationNotice(page)).toContainText("模拟账号创建保存失败");
+  await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await expect(page.getByPlaceholder("新账号名称")).toHaveValue("失败账号");
+  await expect(page.getByPlaceholder("新账号名称")).toBeEditable();
+  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await expect(page.getByLabel("失败账号 切换")).toHaveCount(0);
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      accounts?: Array<{ name?: string }>;
+    };
+    return {
+      activeAccountId: saved.activeAccountId,
+      accountNames: saved.accounts?.map((account) => account.name) ?? [],
+    };
+  }, STORAGE_KEY)).resolves.toEqual({ activeAccountId: "acct_default", accountNames: ["默认账号"] });
+  await restoreStateSave(page);
   await page.getByPlaceholder("新账号名称").fill("新账号");
   await page.getByText("创建并切换", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已创建");
@@ -1092,9 +1113,41 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
   await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("");
 
+  await page.getByText("库存", { exact: true }).click();
+  await page.getByPlaceholder("mard").first().fill("C5");
+  await page.getByPlaceholder("数量，负数为删").fill("6");
+  await batchCodesInput(page).fill("F2 C02 2");
+  await page.getByPlaceholder("coco").nth(1).fill("F08");
+  await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 10")).toBeVisible();
+  await page.getByText("账号", { exact: true }).click();
+  await failNextStateSave(page, "模拟账号切换保存失败");
+  await page.getByLabel("默认账号 切换").click();
+  await expect(operationNotice(page)).toContainText("保存账号");
+  await expect(operationNotice(page)).toContainText("模拟账号切换保存失败");
+  await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
+  await expect(page.getByLabel("默认账号 切换")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      accounts?: Array<{ id?: string; name?: string }>;
+    };
+    const activeName = saved.accounts?.find((account) => account.id === saved.activeAccountId)?.name;
+    return { activeAccountId: saved.activeAccountId, activeName };
+  }, STORAGE_KEY)).resolves.toEqual(expect.objectContaining({ activeName: "新账号" }));
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
+  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("6");
+  await expect(batchCodesInput(page)).toHaveValue("F2 C02 2");
+  await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("F08");
+  await restoreStateSave(page);
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换").click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
+  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("");
+  await expect(batchCodesInput(page)).toHaveValue("");
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("筛选重置图纸");
   const filterResetPatternChooserPromise = page.waitForEvent("filechooser");
@@ -1169,7 +1222,9 @@ test("single and batch inventory edits plus account creation work from UI contro
         "unknown color query shows an explicit empty state",
         "unknown color query shows no stock status",
         "reselecting the active account preserves transient inventory inputs",
+        "account creation save failure keeps typed name and active account",
         "account creation and switch through UI",
+        "account switch save failure keeps active account and transient inputs",
         "transient inventory inputs reset after account switch",
         "account switch resets inventory filter to all",
         "account switch resets pattern filter to all",

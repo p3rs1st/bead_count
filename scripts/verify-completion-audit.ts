@@ -342,6 +342,20 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "account-create-save-failure",
+    action: "account creation save failure",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "account creation save failure keeps typed name and active account",
+    reportCount: 2,
+  },
+  {
+    id: "account-switch-save-failure",
+    action: "account switch save failure",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "account switch save failure keeps active account and transient inputs",
+    reportCount: 2,
+  },
+  {
     id: "account-rename-save-failure",
     action: "account rename save failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
@@ -589,6 +603,7 @@ const expectedTransientResetReportEvidence = [
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "reselecting the active account preserves transient inventory inputs",
+      "account switch save failure keeps active account and transient inputs",
       "transient inventory inputs reset after account switch",
       "account switch resets inventory filter to all",
       "account switch resets pattern filter to all",
@@ -688,6 +703,8 @@ const expectedFeatureEntryEvidence = [
       "invalid single inventory edit preserves editable input without entering save busy state",
       "invalid batch inventory edit preserves editable input without entering save busy state",
       "reselecting the active account preserves transient inventory inputs",
+      "account creation save failure keeps typed name and active account",
+      "account switch save failure keeps active account and transient inputs",
     ],
     screenshotCount: 2,
     reportCount: 4,
