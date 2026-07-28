@@ -606,6 +606,23 @@ export default function App() {
     selectInventoryItemForEdit(queryColor.mard, queryColor.coco);
   };
 
+  const fillLowStockToBatch = () => {
+    if (isActionBusy()) {
+      return;
+    }
+    const rows = activeData.inventory
+      .filter((item) => item.count < lowStockThreshold)
+      .sort((left, right) => left.count - right.count || displayCode(left.mard, left.coco).localeCompare(displayCode(right.mard, right.coco)))
+      .map((item) => `${item.mard} ${item.coco} ${lowStockThreshold - item.count}`);
+    if (!rows.length) {
+      notify('库存已充足', `没有低于 ${lowStockThreshold} 个的颜色。`, 'info');
+      return;
+    }
+    setBatchCodes(rows.join('\n'));
+    setBatchDelta('');
+    notify('已生成补库存记录', `已填入 ${rows.length} 种低库存颜色。`, 'info');
+  };
+
   const onImportExcel = async () => {
     if (isActionBusy()) {
       return;
@@ -1282,16 +1299,27 @@ export default function App() {
                   </Text>
                 </View>
                 {lowStockItems.length ? (
-                  <View style={styles.lowStockList}>
-                    {lowStockItems.map((item) => (
-                      <View key={item.id} style={styles.lowStockItem}>
-                        <Text style={styles.lowStockCode} numberOfLines={1} adjustsFontSizeToFit>
-                          {displayCode(item.mard, item.coco)}
-                        </Text>
-                        <Text style={styles.lowStockCount}>{item.count}</Text>
-                      </View>
-                    ))}
-                  </View>
+                  <>
+                    <View style={styles.lowStockList}>
+                      {lowStockItems.map((item) => (
+                        <View key={item.id} style={styles.lowStockItem}>
+                          <Text style={styles.lowStockCode} numberOfLines={1} adjustsFontSizeToFit>
+                            {displayCode(item.mard, item.coco)}
+                          </Text>
+                          <Text style={styles.lowStockCount}>{item.count}</Text>
+                        </View>
+                      ))}
+                    </View>
+                    <Pressable
+                      style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+                      disabled={isBusy}
+                      accessibilityRole="button"
+                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                      onPress={fillLowStockToBatch}
+                    >
+                      <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>补到 10 个</Text>
+                    </Pressable>
+                  </>
                 ) : (
                   <Text style={styles.lowStockOkText}>暂无 10 个及以下的颜色。</Text>
                 )}

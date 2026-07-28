@@ -668,6 +668,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("7", { exact: true }).first()).toBeVisible();
 
+  await page.getByText("补到 10 个", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("已生成补库存记录");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+
   await page.getByRole("button", { name: "MARD/COCO 221色" }).click();
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
@@ -737,6 +742,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch inventory add through UI",
         "batch inventory supports per-row quantities",
         "low stock warning highlights colors at or below threshold",
+        "low stock warning can generate replenishment batch rows",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch reset clears palette rows and amount",
         "inventory swatch fills single-edit inputs",
