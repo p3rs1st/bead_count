@@ -19,8 +19,10 @@ const readNodeFileAsBase64 = async (uri: string) => {
 
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
+const incompleteBackupFixturePath = path.join(UI_DIR, "web-incomplete-backup.zip");
 const excelUri = pathToFileURL(excelFixturePath).toString();
 const backupUri = pathToFileURL(backupFixturePath).toString();
+const incompleteBackupUri = pathToFileURL(incompleteBackupFixturePath).toString();
 
 const main = async () => {
   const excelDeltas = await parseExcelDeltasFromReader(excelUri, readNodeFileAsBase64);
@@ -44,18 +46,32 @@ const main = async () => {
   assert(imagePath, "backup file URI missing pattern image mapping");
   assert(await zip.file(imagePath)?.async("base64"), "backup file URI missing stored pattern image");
 
+  let incompleteBackupError = "";
+  try {
+    await parseBackupZipFromReader(incompleteBackupUri, readNodeFileAsBase64);
+  } catch (error) {
+    incompleteBackupError = error instanceof Error ? error.message : String(error);
+  }
+  assert.equal(
+    incompleteBackupError,
+    "备份文件内容不完整，请重新导出完整备份后再导入。",
+    "incomplete backup file URI should fail with the friendly structural error",
+  );
+
   const report = {
     generatedAt: new Date().toISOString(),
     passed: true,
     inputs: {
       excelUri,
       backupUri,
+      incompleteBackupUri,
     },
     checks: [
       "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
       "parsed Excel deltas match the Web picker fixture used by UI tests",
       "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
       "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
+      "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
     ],
     results: {
       excelDeltas: excelDeltas.map((delta) => ({
@@ -70,6 +86,7 @@ const main = async () => {
         patternCount: manifest.data.patterns.length,
         patternImagePath: imagePath,
       },
+      incompleteBackupError,
     },
     limitation:
       "This verifies native-style file URI parsing helpers with an injected base64 reader. It does not execute the OS DocumentPicker, FileSystem module, or share sheet on a simulator or real device.",

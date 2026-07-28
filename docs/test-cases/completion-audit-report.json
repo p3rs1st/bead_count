@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T09:39:29.598Z",
+  "generatedAt": "2026-07-28T09:43:15.281Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -1187,7 +1187,7 @@
     "nativeContractChecks": 14,
     "nativeContractLimitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
     "nativeReadinessLimitation": "This readiness report only checks whether this machine can launch or support native validation. It does not execute picker, share-sheet, gesture, or responsiveness cases.",
-    "nativeFileHelperChecks": 4,
+    "nativeFileHelperChecks": 5,
     "nativeFileHelperLimitation": "This verifies native-style file URI parsing helpers with an injected base64 reader. It does not execute the OS DocumentPicker, FileSystem module, or share sheet on a simulator or real device.",
     "nativeBundlePlatforms": [
       "android",

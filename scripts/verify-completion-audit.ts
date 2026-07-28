@@ -932,6 +932,7 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
       patternCount: number;
       patternImagePath: string;
     };
+    incompleteBackupError: string;
   };
   limitation: string;
 };
@@ -2045,6 +2046,17 @@ assert.deepEqual(
 assert.equal(nativeFileHelperReport.results.backup.schema, "bead-count-backup", "native file helper backup schema mismatch");
 assert.equal(nativeFileHelperReport.results.backup.inventoryCount, 2, "native file helper backup inventory mismatch");
 assert.equal(nativeFileHelperReport.results.backup.patternCount, 1, "native file helper backup pattern mismatch");
+assert(
+  nativeFileHelperReport.checks.includes(
+    "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
+  ),
+  "native file helper report must include incomplete backup rejection coverage",
+);
+assert.equal(
+  nativeFileHelperReport.results.incompleteBackupError,
+  "备份文件内容不完整，请重新导出完整备份后再导入。",
+  "native file helper incomplete backup error changed unexpectedly",
+);
 assert(
   /does not execute the OS DocumentPicker, FileSystem module, or share sheet/.test(nativeFileHelperReport.limitation),
   "native file helper limitation must keep device gap explicit",
