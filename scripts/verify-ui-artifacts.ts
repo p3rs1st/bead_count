@@ -179,6 +179,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "busy-interactions-report": [
     "Excel import shows busy live region before file selection completes",
+    "single inventory save shows busy live region before local persistence completes",
+    "single inventory save disables edit controls while local persistence is pending",
     "Excel import button is disabled while the file picker is pending",
     "inventory mutating controls are disabled while a file action is pending",
     "inventory edit inputs are read-only while a file action is pending",
@@ -368,12 +370,13 @@ const busyProtectedActionCoverage = [
   {
     id: "inventory-mutating-actions",
     action: "single and batch inventory edits",
-    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    busyLabels: ["保存库存", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
     sourceChecks: [
       "if (isActionBusy()) {\n      return;\n    }\n    const delta = buildBeadDelta",
-      "if (isActionBusy()) {\n      return;\n    }\n    await applyInventoryDeltas(parseBatchDeltas()",
+      "await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
+      "await runBusy('保存库存', () => applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新'));",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       "应用",
       "批量应用",

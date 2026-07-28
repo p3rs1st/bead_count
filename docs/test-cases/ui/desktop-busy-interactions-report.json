@@ -2,6 +2,8 @@
   "project": "desktop",
   "checked": [
     "Excel import shows busy live region before file selection completes",
+    "single inventory save shows busy live region before local persistence completes",
+    "single inventory save disables edit controls while local persistence is pending",
     "Excel import button is disabled while the file picker is pending",
     "inventory mutating controls are disabled while a file action is pending",
     "inventory edit inputs are read-only while a file action is pending",

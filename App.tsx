@@ -219,6 +219,13 @@ const loadFileTools = () => import('./src/lib/files');
 const loadPatternStorageTools = () => import('./src/lib/storage');
 const loadRecognitionTools = () => import('./src/lib/patternRecognition');
 const waitForUiPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const getSaveDelayForTesting = () => {
+  if (!isWeb || typeof window === 'undefined') {
+    return 0;
+  }
+  const delayMs = Number(window.localStorage.getItem('bead-count/test-save-delay-ms') ?? '0');
+  return Number.isFinite(delayMs) && delayMs > 0 ? Math.min(Math.trunc(delayMs), 3000) : 0;
+};
 
 const extensionFromFileName = (fileName: string, fallback = 'jpg') =>
   fileName.split('.').pop()?.split('?')[0]?.replace(/[^a-zA-Z0-9]+/g, '').toLowerCase() || fallback;
@@ -690,6 +697,10 @@ export default function App() {
     };
     stateRef.current = next;
     setState(next);
+    const saveDelay = getSaveDelayForTesting();
+    if (saveDelay) {
+      await new Promise((resolve) => setTimeout(resolve, saveDelay));
+    }
     await saveState(next);
   };
 
@@ -701,6 +712,10 @@ export default function App() {
     const next = updater(current);
     stateRef.current = next;
     setState(next);
+    const saveDelay = getSaveDelayForTesting();
+    if (saveDelay) {
+      await new Promise((resolve) => setTimeout(resolve, saveDelay));
+    }
     await saveState(next);
   };
 
@@ -746,7 +761,7 @@ export default function App() {
       notify('无法操作', '请填写 mard 或 coco，并填写有效数量。', 'error');
       return;
     }
-    await applyInventoryDeltas([delta]);
+    await runBusy('保存库存', () => applyInventoryDeltas([delta]));
     setSingleDelta('');
   };
 
@@ -766,7 +781,7 @@ export default function App() {
     if (isActionBusy()) {
       return;
     }
-    await applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新');
+    await runBusy('保存库存', () => applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新'));
     setBatchDelta('');
   };
 

@@ -1212,6 +1212,19 @@ test("busy states disable long-action controls before file selection completes",
   await page.goto("/");
   const excelImportButton = page.getByRole("button", { name: "从 Excel 导入增删记录" });
 
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
+  await page.getByPlaceholder("mard").first().fill("H7");
+  await page.getByPlaceholder("数量，负数为删").fill("4");
+  await page.getByRole("button", { name: "应用", exact: true }).click();
+  await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
+  await expect(page.getByRole("button", { name: "应用", exact: true })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByPlaceholder("mard").first()).not.toBeEditable();
+  await expect(page.getByPlaceholder("数量，负数为删")).not.toBeEditable();
+  await expect(operationNotice(page)).toContainText("库存已更新");
+  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await expect(page.getByText("主账号 · 4 色 · 199 个")).toBeVisible();
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
+
   const excelChooserPromise = page.waitForEvent("filechooser");
   await excelImportButton.click();
   await expect(page.getByLabel("正在处理：导入 Excel")).toBeVisible();
@@ -1235,7 +1248,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("已取消选择文件");
   await expect(operationNotice(page)).toContainText("Excel 导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：导入 Excel")).toHaveCount(0);
-  await expect(page.getByText("主账号 · 3 色 · 208 个")).toBeVisible();
+  await expect(page.getByText("主账号 · 4 色 · 212 个")).toBeVisible();
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("备用账号 重命名").click();
@@ -1271,7 +1284,7 @@ test("busy states disable long-action controls before file selection completes",
   await (await backupCancelChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("完整备份导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
-  await expect(page.getByText("主账号 · 3 色 · 228 个")).toBeVisible();
+  await expect(page.getByText("主账号 · 4 色 · 232 个")).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("Busy 图纸");
@@ -1299,6 +1312,8 @@ test("busy states disable long-action controls before file selection completes",
       project: testInfo.project.name,
       checked: [
         "Excel import shows busy live region before file selection completes",
+        "single inventory save shows busy live region before local persistence completes",
+        "single inventory save disables edit controls while local persistence is pending",
         "Excel import button is disabled while the file picker is pending",
         "inventory mutating controls are disabled while a file action is pending",
         "inventory edit inputs are read-only while a file action is pending",

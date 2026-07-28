@@ -371,10 +371,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "inventory-mutating-actions",
     action: "single and batch inventory edits",
-    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    busyLabels: ["保存库存", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "backup-export",
@@ -424,6 +424,8 @@ const expectedBusyInteractionReportEvidence = [
     reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
     checkedItems: [
       "Excel import shows busy live region before file selection completes",
+      "single inventory save shows busy live region before local persistence completes",
+      "single inventory save disables edit controls while local persistence is pending",
       "Excel import button is disabled while the file picker is pending",
       "inventory mutating controls are disabled while a file action is pending",
       "inventory edit inputs are read-only while a file action is pending",
