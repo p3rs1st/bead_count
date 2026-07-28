@@ -3659,6 +3659,86 @@ const checklist: ChecklistItem[] = [
     status: "covered",
   },
   {
+    requirement: "多次测试并保证功能正确性",
+    evidence: [
+      "docs/test-cases/local-audit-report.json records 23 prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation",
+      "docs/test-cases/core-report.json records generated inventory, file, backup, and recognition fixtures",
+      "docs/test-cases/ui-artifact-report.json records desktop and mobile saved UI evidence plus checked report items",
+      "docs/test-cases/manual-native-plan-report.json records the remaining native/manual cases that still block correctness claims",
+    ],
+    artifacts: [
+      "docs/test-cases/local-audit-report.json",
+      "docs/test-cases/core-report.json",
+      "docs/test-cases/ui-artifact-report.json",
+      "docs/test-cases/manual-native-plan-report.json",
+    ],
+    commands: ["npm run test:local-audit", "npm run test:manual-plan"],
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered
+      ? undefined
+      : "Native/manual cases still need real-device or stable-simulator execution before all objective behavior is repeatedly verified.",
+  },
+  {
+    requirement: "测试所有功能",
+    evidence: [
+      "docs/test-cases/core-report.json verifies inventory math, workbook export/import, backup merge, and recognition priority",
+      "docs/test-cases/ui-artifact-report.json verifies saved Web reports for inventory, direct actions, account management, Excel import, pattern actions, pattern imports, real WebP import, backup import, and layout audit",
+      "docs/test-cases/native-contract-report.json statically checks native picker, share-sheet, zoom, and Web/native branch contracts",
+      "docs/test-cases/manual-native-plan-report.json enumerates required native picker, document-picker, share-sheet, gesture, responsiveness, and visual-review cases",
+    ],
+    artifacts: [
+      "docs/test-cases/core-report.json",
+      "docs/test-cases/ui-artifact-report.json",
+      "docs/test-cases/native-contract-report.json",
+      "docs/test-cases/manual-native-plan-report.json",
+    ],
+    commands: ["npm run test:core", "npm run test:ui-artifacts", "npm run test:native-contracts", "npm run test:manual-plan"],
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered
+      ? undefined
+      : "All Web/core/static function checks pass, but native picker, document picker, share sheet, gesture, and runtime responsiveness remain unexecuted.",
+  },
+  {
+    requirement: "测试所有 UI",
+    evidence: [
+      "docs/test-cases/ui-artifact-report.json validates the desktop/mobile screenshot and report matrix",
+      "docs/test-cases/visual-review-report.json verifies saved screenshots are nonblank and visually substantive",
+      "docs/test-cases/web-visual-review-report.json records Web visual review status",
+      "docs/test-cases/manual-native-plan-report.json keeps native screen review and touch gesture validation explicit",
+    ],
+    artifacts: [
+      "docs/test-cases/ui-artifact-report.json",
+      "docs/test-cases/visual-review-report.json",
+      "docs/test-cases/web-visual-review-report.json",
+      "docs/test-cases/manual-native-plan-report.json",
+    ],
+    commands: ["npm run test:ui-artifacts", "npm run test:visual-review", "npm run test:web-visual-review", "npm run test:manual-plan"],
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered
+      ? undefined
+      : "Web desktop/mobile UI is covered, but native app screens, touch gesture, and real-device visual review remain unexecuted.",
+  },
+  {
+    requirement: "测试用例尽可能覆盖",
+    evidence: [
+      "docs/test-cases/local-audit-report.json records the locally executable sweep",
+      "docs/test-cases/manual-native-plan.json covers native/manual cases that Web automation cannot prove",
+      "docs/test-cases/manual-native-plan-negative-report.json records invalid native/manual result shapes rejected by the verifier",
+      "docs/test-cases/completion-audit-report.json maps objective requirements to concrete artifacts, commands, and blocker gaps",
+    ],
+    artifacts: [
+      "docs/test-cases/local-audit-report.json",
+      "docs/test-cases/manual-native-plan.json",
+      "docs/test-cases/manual-native-plan-negative-report.json",
+      "docs/test-cases/completion-audit-report.json",
+    ],
+    commands: ["npm run test:local-audit", "npm run test:manual-plan-negative", "npm run test:completion-audit"],
+    status: manualNativeCovered ? "covered" : "partial",
+    gap: manualNativeCovered
+      ? undefined
+      : "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available.",
+  },
+  {
     requirement: "部分图纸测试用例来自网上下载",
     evidence: [
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp is a downloaded Pixelbeads fixture",
@@ -3687,6 +3767,10 @@ const requiredChecklistRequirements = [
   "使用功能按钮时不能无提示卡住，长操作完成时提示",
   "UI 符合现代审美且可读",
   "自行生成并保存测试用例、方式和结果",
+  "多次测试并保证功能正确性",
+  "测试所有功能",
+  "测试所有 UI",
+  "测试用例尽可能覆盖",
   "部分图纸测试用例来自网上下载",
 ];
 const actualChecklistRequirements = new Set(checklist.map((item) => item.requirement));
@@ -3758,6 +3842,22 @@ const requiredUnfinishedNativeBlockers = [
     requirement: "UI 符合现代审美且可读",
     gap: "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence.",
   },
+  {
+    requirement: "多次测试并保证功能正确性",
+    gap: "Native/manual cases still need real-device or stable-simulator execution before all objective behavior is repeatedly verified.",
+  },
+  {
+    requirement: "测试所有功能",
+    gap: "All Web/core/static function checks pass, but native picker, document picker, share sheet, gesture, and runtime responsiveness remain unexecuted.",
+  },
+  {
+    requirement: "测试所有 UI",
+    gap: "Web desktop/mobile UI is covered, but native app screens, touch gesture, and real-device visual review remain unexecuted.",
+  },
+  {
+    requirement: "测试用例尽可能覆盖",
+    gap: "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available.",
+  },
 ];
 if (!manualNativeCovered) {
   assert.equal(
@@ -3791,6 +3891,7 @@ const report = {
       "Inventory viewing, single and batch edit, query, pattern import, recognition, account switching, and account import/export",
       "Visible busy and completion feedback for long or mutating operations",
       "Saved generated/manual test cases, reports, screenshots, downloaded public pattern fixture, and verification commands",
+      "Prompt-to-artifact completion checklist for every explicit feature, UI, responsiveness, and testing-method requirement",
       "Automated UI checks for layout, touch targets, overlap, text contrast, and saved artifacts",
       "Native picker, share-sheet, and gesture execution on a simulator or real device before final completion",
     ],

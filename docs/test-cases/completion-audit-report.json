@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T02:25:20.760Z",
+  "generatedAt": "2026-07-28T02:30:45.519Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -7,6 +7,7 @@
       "Inventory viewing, single and batch edit, query, pattern import, recognition, account switching, and account import/export",
       "Visible busy and completion feedback for long or mutating operations",
       "Saved generated/manual test cases, reports, screenshots, downloaded public pattern fixture, and verification commands",
+      "Prompt-to-artifact completion checklist for every explicit feature, UI, responsiveness, and testing-method requirement",
       "Automated UI checks for layout, touch targets, overlap, text contrast, and saved artifacts",
       "Native picker, share-sheet, and gesture execution on a simulator or real device before final completion"
     ]
@@ -304,6 +305,95 @@
       "status": "covered"
     },
     {
+      "requirement": "多次测试并保证功能正确性",
+      "evidence": [
+        "docs/test-cases/local-audit-report.json records 23 prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation",
+        "docs/test-cases/core-report.json records generated inventory, file, backup, and recognition fixtures",
+        "docs/test-cases/ui-artifact-report.json records desktop and mobile saved UI evidence plus checked report items",
+        "docs/test-cases/manual-native-plan-report.json records the remaining native/manual cases that still block correctness claims"
+      ],
+      "artifacts": [
+        "docs/test-cases/local-audit-report.json",
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:local-audit",
+        "npm run test:manual-plan"
+      ],
+      "status": "partial",
+      "gap": "Native/manual cases still need real-device or stable-simulator execution before all objective behavior is repeatedly verified."
+    },
+    {
+      "requirement": "测试所有功能",
+      "evidence": [
+        "docs/test-cases/core-report.json verifies inventory math, workbook export/import, backup merge, and recognition priority",
+        "docs/test-cases/ui-artifact-report.json verifies saved Web reports for inventory, direct actions, account management, Excel import, pattern actions, pattern imports, real WebP import, backup import, and layout audit",
+        "docs/test-cases/native-contract-report.json statically checks native picker, share-sheet, zoom, and Web/native branch contracts",
+        "docs/test-cases/manual-native-plan-report.json enumerates required native picker, document-picker, share-sheet, gesture, responsiveness, and visual-review cases"
+      ],
+      "artifacts": [
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/native-contract-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:core",
+        "npm run test:ui-artifacts",
+        "npm run test:native-contracts",
+        "npm run test:manual-plan"
+      ],
+      "status": "partial",
+      "gap": "All Web/core/static function checks pass, but native picker, document picker, share sheet, gesture, and runtime responsiveness remain unexecuted."
+    },
+    {
+      "requirement": "测试所有 UI",
+      "evidence": [
+        "docs/test-cases/ui-artifact-report.json validates the desktop/mobile screenshot and report matrix",
+        "docs/test-cases/visual-review-report.json verifies saved screenshots are nonblank and visually substantive",
+        "docs/test-cases/web-visual-review-report.json records Web visual review status",
+        "docs/test-cases/manual-native-plan-report.json keeps native screen review and touch gesture validation explicit"
+      ],
+      "artifacts": [
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/visual-review-report.json",
+        "docs/test-cases/web-visual-review-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts",
+        "npm run test:visual-review",
+        "npm run test:web-visual-review",
+        "npm run test:manual-plan"
+      ],
+      "status": "partial",
+      "gap": "Web desktop/mobile UI is covered, but native app screens, touch gesture, and real-device visual review remain unexecuted."
+    },
+    {
+      "requirement": "测试用例尽可能覆盖",
+      "evidence": [
+        "docs/test-cases/local-audit-report.json records the locally executable sweep",
+        "docs/test-cases/manual-native-plan.json covers native/manual cases that Web automation cannot prove",
+        "docs/test-cases/manual-native-plan-negative-report.json records invalid native/manual result shapes rejected by the verifier",
+        "docs/test-cases/completion-audit-report.json maps objective requirements to concrete artifacts, commands, and blocker gaps"
+      ],
+      "artifacts": [
+        "docs/test-cases/local-audit-report.json",
+        "docs/test-cases/manual-native-plan.json",
+        "docs/test-cases/manual-native-plan-negative-report.json",
+        "docs/test-cases/completion-audit-report.json"
+      ],
+      "commands": [
+        "npm run test:local-audit",
+        "npm run test:manual-plan-negative",
+        "npm run test:completion-audit"
+      ],
+      "status": "partial",
+      "gap": "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available."
+    },
+    {
       "requirement": "部分图纸测试用例来自网上下载",
       "evidence": [
         "docs/test-cases/patterns/pixelbeads-cute-cat.webp is a downloaded Pixelbeads fixture",
@@ -341,6 +431,26 @@
       "requirement": "UI 符合现代审美且可读",
       "status": "partial",
       "gap": "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence."
+    },
+    {
+      "requirement": "多次测试并保证功能正确性",
+      "status": "partial",
+      "gap": "Native/manual cases still need real-device or stable-simulator execution before all objective behavior is repeatedly verified."
+    },
+    {
+      "requirement": "测试所有功能",
+      "status": "partial",
+      "gap": "All Web/core/static function checks pass, but native picker, document picker, share sheet, gesture, and runtime responsiveness remain unexecuted."
+    },
+    {
+      "requirement": "测试所有 UI",
+      "status": "partial",
+      "gap": "Web desktop/mobile UI is covered, but native app screens, touch gesture, and real-device visual review remain unexecuted."
+    },
+    {
+      "requirement": "测试用例尽可能覆盖",
+      "status": "partial",
+      "gap": "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available."
     }
   ],
   "nativeTooling": {
@@ -621,27 +731,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "93ab273105cbb8f01074ae4ee167924693f8f6642593b8c40674c354da46824c"
+          "sha256": "e1d1eabc7e9bc0da96f82adb711837e36cf8e1447559072a0792d3b8f94e231f"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "c03b7adc786f026ba9ded1d9d67b0674d3a18436cf720960ecd0b19c0bb339bd"
+          "sha256": "43fe370dd6c7b754cab91b6ba54e68515ecaa88218faf93b8fef484d9cbbbcb9"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "092142f61b902704fadfa2ca7e78e3977382a2ac98194d780582e088e70e5903"
+          "sha256": "d3453f4e76b948ba911926b806dc90f3c34eadb4b391473150f337875588a702"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "fa760c1d9e8a9dfa28d988215ba654319a67ec06bf335c7de9417543f0a88878"
+          "sha256": "9855430b3b5423309e47e14fce0d408b69d2233ab4ddafe8c65f990c4f0dbf0d"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "38345407eb887898fb3634dc5a76dae766d7d76c94c9de3c25a13d91178fa2e3"
+          "sha256": "12aa0357e7b14f975b836fe2ac3838363d5c46c95c68fbbaa14e12103241a04e"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "e1b1436f187133249fe9db827d5d861f015dc2ab6291846c79bdc76d143349d5"
+          "sha256": "10f8e6f75b8d90f0b474d8bd72840ee0837ef5ca7e842d658948228da1d0419c"
         }
       ],
       "nativeManualResultDraft": [
@@ -709,7 +819,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "aaefbd5477978e5d414fcc1f716dd0ab9d5fbce480e5857328dd87f13de43bc2"
+          "sha256": "5c7d013ae5a76e5a97e4aa6100dbbd5aaa201ef85ba663c1ada84d8955da69ba"
         }
       ],
       "nativeDeviceEvidence": [
@@ -731,7 +841,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "a147902b82ffebb188bfa66b3ac259b710165ea853cfba4222d282d9ea09ec8f"
+          "sha256": "35b3522dedba6f6e2b1723a75d03706a048bb298d31f9f3d407b083d1fec68d9"
         }
       ],
       "nativeCaseEvidenceCapture": [
