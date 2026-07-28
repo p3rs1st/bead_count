@@ -561,6 +561,16 @@ const expectedFileTaskResponsivenessEvidence = [
     sourceCheckCount: 4,
   },
 ];
+const expectedLowStockTargetValidationEvidence = [
+  {
+    id: "low-stock-target-validation",
+    requirement: "invalid low-stock replenishment target input shows an inline default-value hint",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "invalid low stock replenishment target shows default-value hint",
+    sourceCheckCount: 5,
+    reportCount: 2,
+  },
+];
 const expectedFeatureEntryEvidence = [
   {
     id: "inventory-view",
@@ -579,6 +589,7 @@ const expectedFeatureEntryEvidence = [
       "low stock warning shows total replenishment amount",
       "low stock warning shows per-color replenishment amount",
       "low stock replenishment target can be adjusted",
+      "invalid low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
       "inventory filters show all, empty, low-stock, enough, and empty states",
       "inventory swatch fills single-edit inputs",
@@ -879,6 +890,14 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
       operation: string;
       sourceFile: string;
       sourceCheckCount: number;
+    }>;
+    lowStockTargetValidation: Array<{
+      id: string;
+      requirement: string;
+      reports: string[];
+      checkedItem: string;
+      sourceCheckCount: number;
+      reportCount: number;
     }>;
     featureEntries: Array<{
       id: string;
@@ -2200,6 +2219,11 @@ assert.deepEqual(
   "UI file-task responsiveness evidence matrix changed unexpectedly",
 );
 assert.deepEqual(
+  uiArtifactReport.interactionEvidence.lowStockTargetValidation,
+  expectedLowStockTargetValidationEvidence,
+  "UI low-stock target validation evidence matrix changed unexpectedly",
+);
+assert.deepEqual(
   uiArtifactReport.interactionEvidence.featureEntries,
   expectedFeatureEntryEvidence,
   "UI feature-entry evidence matrix changed unexpectedly",
@@ -2213,6 +2237,7 @@ assert(
     uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("operation notices avoid blocking system dialogs") &&
     uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
+    uiArtifactReport.assertions.includes("invalid low-stock target input shows an inline default-value hint") &&
     uiArtifactReport.assertions.includes(
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     ) &&

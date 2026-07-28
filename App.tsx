@@ -507,8 +507,11 @@ export default function App() {
     [activeData.patterns],
   );
   const parsedLowStockTarget = Number(lowStockTargetText);
+  const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
+  const lowStockTargetInputInvalid =
+    hasLowStockTargetInput && (!Number.isFinite(parsedLowStockTarget) || parsedLowStockTarget <= 0);
   const lowStockTarget =
-    Number.isFinite(parsedLowStockTarget) && parsedLowStockTarget > 0
+    !lowStockTargetInputInvalid && hasLowStockTargetInput
       ? Math.trunc(parsedLowStockTarget)
       : defaultLowStockTarget;
   const lowStockItems = useMemo(
@@ -1791,6 +1794,11 @@ export default function App() {
                     keyboardType={numericKeyboard}
                   />
                 </View>
+                {lowStockTargetInputInvalid ? (
+                  <Text style={styles.lowStockTargetHint}>
+                    补货目标需大于 0，已按默认 {defaultLowStockTarget} 个统计。
+                  </Text>
+                ) : null}
                 {lowStockTotal ? (
                   <Text style={styles.note}>补到 {lowStockTarget} 个还需 {lowStockReplenishTotal} 个。</Text>
                 ) : null}
@@ -2718,6 +2726,11 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     paddingHorizontal: 10,
     textAlign: 'right',
+  },
+  lowStockTargetHint: {
+    color: '#8A4F00',
+    fontSize: 12,
+    lineHeight: 17,
   },
   lowStockList: {
     flexDirection: 'row',

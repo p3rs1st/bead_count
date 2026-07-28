@@ -89,6 +89,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "low stock warning shows total replenishment amount",
     "low stock warning shows per-color replenishment amount",
     "low stock replenishment target can be adjusted",
+    "invalid low stock replenishment target shows default-value hint",
     "low stock warning can generate replenishment batch rows",
     "inventory filters show all, empty, low-stock, enough, and empty states",
     "batch palette shortcut fills all MARD/COCO rows",
@@ -631,6 +632,20 @@ const fileTaskResponsivenessCoverage = [
   },
 ] as const;
 
+const lowStockTargetValidationCoverage = {
+  id: "low-stock-target-validation",
+  requirement: "invalid low-stock replenishment target input shows an inline default-value hint",
+  reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+  checkedItem: "invalid low stock replenishment target shows default-value hint",
+  sourceChecks: [
+    "const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());",
+    "const lowStockTargetInputInvalid =",
+    "!lowStockTargetInputInvalid && hasLowStockTargetInput",
+    "补货目标需大于 0，已按默认 {defaultLowStockTarget} 个统计。",
+    "lowStockTargetHint:",
+  ],
+} as const;
+
 const featureEntryCoverage: FeatureEntryCoverage[] = [
   {
     id: "inventory-view",
@@ -649,6 +664,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "low stock warning shows total replenishment amount",
       "low stock warning shows per-color replenishment amount",
       "low stock replenishment target can be adjusted",
+      "invalid low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
       "inventory filters show all, empty, low-stock, enough, and empty states",
       "inventory swatch fills single-edit inputs",
@@ -837,6 +853,14 @@ const summary = {
       sourceFile: string;
       sourceCheckCount: number;
     }>,
+    lowStockTargetValidation: [] as Array<{
+      id: string;
+      requirement: string;
+      reports: string[];
+      checkedItem: string;
+      sourceCheckCount: number;
+      reportCount: number;
+    }>,
     featureEntries: [] as Array<{
       id: string;
       requirement: string;
@@ -862,6 +886,7 @@ const summary = {
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "operation notices avoid blocking system dialogs",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
+    "invalid low-stock target input shows an inline default-value hint",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web Excel missing-amount fixture exists and is non-empty",
@@ -1102,6 +1127,29 @@ for (const item of fileTaskResponsivenessCoverage) {
     sourceCheckCount: item.sourceChecks.length,
   });
 }
+
+for (const sourceCheck of lowStockTargetValidationCoverage.sourceChecks) {
+  assert(
+    appSource.includes(sourceCheck),
+    `${lowStockTargetValidationCoverage.id} source check is missing: ${sourceCheck}`,
+  );
+}
+for (const reportFileName of lowStockTargetValidationCoverage.reports) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `${lowStockTargetValidationCoverage.id} report is missing: ${reportFileName}`);
+  assert(
+    report.checked?.includes(lowStockTargetValidationCoverage.checkedItem),
+    `${reportFileName} does not include low-stock target validation coverage`,
+  );
+}
+summary.interactionEvidence.lowStockTargetValidation.push({
+  id: lowStockTargetValidationCoverage.id,
+  requirement: lowStockTargetValidationCoverage.requirement,
+  reports: [...lowStockTargetValidationCoverage.reports],
+  checkedItem: lowStockTargetValidationCoverage.checkedItem,
+  sourceCheckCount: lowStockTargetValidationCoverage.sourceChecks.length,
+  reportCount: lowStockTargetValidationCoverage.reports.length,
+});
 
 for (const item of featureEntryCoverage) {
   const checkedItems = "checkedItem" in item ? [item.checkedItem] : [...item.checkedItems];

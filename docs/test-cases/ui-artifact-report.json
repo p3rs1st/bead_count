@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T11:52:32.036Z",
+  "generatedAt": "2026-07-28T12:00:57.577Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ba34170b503778f7b11a25cc9027f44c35a0c493f3e57751a80d9756fb9d664f"
+      "sha256": "030157042ff3161271cf147e5f9785c8733e99f1b4699beb9e6019ed1ff473a4"
     },
     {
       "file": "App.tsx",
-      "sha256": "d6eb2934ba6f50d732ebc18cfa7a52c92e78b5db5bfd71895e60af428009df55"
+      "sha256": "f9dc8d75e9cff322ea73e828fd49b72e04d686cba707352abccc3489d341ff7a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "15e2797a20946dca1b2344c6055198af40842d3690373afbe78293e6a7a15bf3"
+      "sha256": "c1ccd6bd0639e4129f64fbe36ac7085b0aa1a7b301d6470c905efdae51d22655"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35228,
+      "bytes": 35361,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 27550,
+      "bytes": 26674,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29713,
+      "bytes": 29457,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 28705,
+      "bytes": 34581,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126494,
+      "bytes": 132827,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 66824,
+      "bytes": 63401,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 71926,
+      "bytes": 72351,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 477590,
+      "bytes": 466078,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 35,
+      "checkedCount": 36,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 35,
+      "checkedCount": 36,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -809,6 +809,19 @@
         "sourceCheckCount": 4
       }
     ],
+    "lowStockTargetValidation": [
+      {
+        "id": "low-stock-target-validation",
+        "requirement": "invalid low-stock replenishment target input shows an inline default-value hint",
+        "reports": [
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "checkedItem": "invalid low stock replenishment target shows default-value hint",
+        "sourceCheckCount": 5,
+        "reportCount": 2
+      }
+    ],
     "featureEntries": [
       {
         "id": "inventory-view",
@@ -835,6 +848,7 @@
           "low stock warning shows total replenishment amount",
           "low stock warning shows per-color replenishment amount",
           "low stock replenishment target can be adjusted",
+          "invalid low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
           "inventory filters show all, empty, low-stock, enough, and empty states",
           "inventory swatch fills single-edit inputs",
@@ -957,6 +971,7 @@
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "operation notices avoid blocking system dialogs",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
+    "invalid low-stock target input shows an inline default-value hint",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web Excel missing-amount fixture exists and is non-empty",
