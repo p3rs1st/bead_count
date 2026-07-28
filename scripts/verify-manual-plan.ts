@@ -324,10 +324,13 @@ const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => 
   assertStructurallyValidRepoEvidence(caseId, evidencePath);
 };
 
+const isCaseNotesEvidencePath = (caseId: string, evidencePath: string) =>
+  evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(`${caseId}-notes.txt`);
+
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   assert(
-    result.evidence.some((evidencePath) => evidencePath.endsWith(`${result.caseId}-notes.txt`)),
-    `${result.caseId} passed evidence must include case-specific notes`,
+    result.evidence.some((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath)),
+    `${result.caseId} passed evidence must include case-specific notes under native-device-evidence`,
   );
   if (result.caseId === "human-visual-review") {
     assert(
@@ -409,7 +412,7 @@ const passedOutcomeRequirements: Record<string, Array<{ label: string; pattern: 
 };
 
 const readCaseNotesEvidence = (caseId: string, evidencePath: string) => {
-  if (!evidencePath.endsWith(`${caseId}-notes.txt`)) {
+  if (!isCaseNotesEvidencePath(caseId, evidencePath)) {
     return "";
   }
   if (!isRepoEvidencePath(evidencePath)) {

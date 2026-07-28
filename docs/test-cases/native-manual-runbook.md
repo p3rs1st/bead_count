@@ -131,7 +131,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - `.png` evidence must not be visually flat, mostly blank white, or mostly blank dark.
 - `.json` evidence must be parseable JSON.
 - `.txt`, `.md`, `.csv`, `.log`, `.xml`, `.ts`, and `.tsx` evidence must contain nonblank text.
-- Case-specific notes evidence must not contain TODO placeholders or the generated notes-template warning.
+- Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning.
 - `.mp4` and other binary evidence must be at least 1024 bytes.
 - Every non-visual-review `passed` result must include base device evidence plus at least one non-notes, case-specific native evidence file under `docs/test-cases/native-device-evidence/`.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one native screen image or video under `docs/test-cases/native-device-evidence/`.

@@ -168,6 +168,13 @@ const passedNotesByCase: Record<string, string> = {
 };
 
 const makeCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId]) => {
+  const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.txt`);
+  assert(content, `${caseId} is missing passed-note fixture text`);
+  writeFileSync(notesPath, content);
+  createdTemporaryDeviceEvidencePaths.push(notesPath);
+  return path.relative(process.cwd(), notesPath);
+};
+const makeTempCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId]) => {
   const notesPath = path.join(TEMP_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
   writeFileSync(notesPath, content);
@@ -379,6 +386,21 @@ const negativeCases: NegativeCase[] = [
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
         result.observations = "Passed with real-device evidence.";
         result.evidence = [...cleanPassedEvidence, makeCaseNotesEvidence(result.caseId)];
+      }
+    },
+  },
+  {
+    id: "passed-notes-outside-device-evidence",
+    expectedError: /passed evidence must include case-specific notes under native-device-evidence/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId).map((evidencePath) =>
+          evidencePath.endsWith(`${result.caseId}-notes.txt`) ? makeTempCaseNotesEvidence(result.caseId) : evidencePath,
+        );
       }
     },
   },
