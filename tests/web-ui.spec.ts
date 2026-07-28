@@ -2421,7 +2421,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M F2 / C C02 当前 40 · 需 12 · 扣后 28");
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
-  const deductButton = page.getByRole("button", { name: "数量扣减" });
+  const deductButton = page.getByRole("button", { name: "确认扣减图纸库存" });
   await failNextStateSave(page, "模拟图纸扣减保存失败");
   await deductButton.click();
   await expect(operationNotice(page)).toContainText("保存图纸");
@@ -2502,7 +2502,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M C5 / C H07 当前 6 · 需 10 · 扣后 0");
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
-  await page.getByText("补齐缺口", { exact: true }).click();
+  await page.getByRole("button", { name: "填入图纸缺口到批量输入" }).click();
   await expect(operationNotice(page)).toContainText("已填入缺口");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -2510,7 +2510,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 扣减").click();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
-  await page.getByText("数量强制扣减", { exact: true }).click();
+  await page.getByRole("button", { name: "强制扣减图纸库存到零" }).click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已强制扣减");
@@ -2609,6 +2609,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit also updates the query result",
         "pattern deduct action and dialog are labelled as deduct instead of select",
+        "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "pattern deduct save failure keeps action dialog and restores inventory",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T23:25:13.319Z",
+  "generatedAt": "2026-07-28T23:31:36.326Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "db79e39940b59e3884065b8169faa1ab79855dc73827a988feb55b3794f023ff"
+      "sha256": "7ad1a748063c56e1560400a0e9e326bddbabcc14f3733b1e9e850a61d4704f78"
     },
     {
       "file": "App.tsx",
-      "sha256": "a9c86e8fc014886bd39d76d39546cb942de90345626fc3909422dcde24a90c47"
+      "sha256": "d805d21a821280a10e3c9e7e8c075aecc4150d30cb98c41c0ffa6d4391cc66fb"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "38f6fdf7ac4af11f7a14a6f79f05971a15b85066ebfbf498774a18d3d10ed25d"
+      "sha256": "ddba5d3faadffd9d09e99fe964cdbf1cdbee112b0f344b8bfc7853df866e031c"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 29977,
+      "bytes": 30928,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129954,
+      "bytes": 125425,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76554,
+      "bytes": 79886,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 64834,
+      "bytes": 73376,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 40,
+      "checkedCount": 41,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 40,
+      "checkedCount": 41,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -887,7 +887,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 25
+        "sourceCheckCount": 28
       },
       {
         "id": "account-mutating-actions",
@@ -1178,6 +1178,7 @@
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail inventory edit also updates the query result",
           "pattern deduct action and dialog are labelled as deduct instead of select",
+          "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",

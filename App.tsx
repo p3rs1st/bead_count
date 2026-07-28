@@ -2678,6 +2678,7 @@ export default function App() {
                   style={[styles.secondaryButton, isBusy && styles.disabledButton]}
                   disabled={!patternAction || isBusy}
                   accessibilityRole="button"
+                  accessibilityLabel="填入图纸缺口到批量输入"
                   accessibilityState={{ disabled: !patternAction || isBusy, busy: isBusy }}
                   onPress={() => patternAction && fillShortageToBatch(patternAction)}
                 >
@@ -2688,6 +2689,7 @@ export default function App() {
                 style={[styles.primaryButton, (patternActionShortage.length > 0 || isBusy) && styles.disabledButton]}
                 disabled={patternActionShortage.length > 0 || !patternAction || isBusy}
                 accessibilityRole="button"
+                accessibilityLabel="确认扣减图纸库存"
                 accessibilityState={{ disabled: patternActionShortage.length > 0 || !patternAction || isBusy, busy: isBusy }}
                 onPress={() => patternAction && deductPattern(patternAction, false)}
               >
@@ -2698,6 +2700,7 @@ export default function App() {
                   style={[styles.dangerButton, isBusy && styles.disabledButton]}
                   disabled={!patternAction || isBusy}
                   accessibilityRole="button"
+                  accessibilityLabel="强制扣减图纸库存到零"
                   accessibilityState={{ disabled: !patternAction || isBusy, busy: isBusy }}
                   onPress={() => patternAction && deductPattern(patternAction, true)}
                 >

@@ -667,7 +667,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 25,
+    sourceCheckCount: 28,
   },
   {
     id: "account-mutating-actions",
@@ -908,6 +908,7 @@ const expectedFeatureEntryEvidence = [
       "pattern detail rows can fill inventory edit inputs",
       "pattern detail inventory edit also updates the query result",
       "pattern deduct action and dialog are labelled as deduct instead of select",
+      "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
       "pattern detail and zoom entry points are disabled while local persistence is pending",
       "available pattern enables deduct and disables rollback",
       "deducted pattern disables repeat deduct and enables rollback",
