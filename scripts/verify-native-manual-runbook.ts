@@ -235,6 +235,7 @@ const requiredLiterals = [
   "Do not list a `.template.txt` file as `passed` evidence",
   "copy the completed observations into the canonical notes file",
   "replace every TODO line with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations",
+  "Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations",
   "For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`",
   "For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256",
   "Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning",

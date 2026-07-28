@@ -202,7 +202,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 Use `docs/test-cases/manual-native-results.template.json` for shape reference, but update `docs/test-cases/manual-native-results.json` directly.
 
-`docs/test-cases/manual-native-results.device-draft.json` can be used as a safer starting point after device execution because it already includes the required case ids and suggested evidence paths. Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester, timestamp, environment, evidence, and observations.
+`docs/test-cases/manual-native-results.device-draft.json` can be used as a safer starting point after device execution because it already includes the required case ids and suggested evidence paths. Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations.
 
 The draft also includes `requiredOutcomeNotes` for each case. These are prompts for what the real notes or observations must say; they are not execution evidence by themselves.
 
