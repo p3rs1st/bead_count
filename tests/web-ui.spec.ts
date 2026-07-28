@@ -890,6 +890,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写有效整数数量。");
+  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
+  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("abc");
   await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
 
   await batchCodesInput(page).fill("bad line");
@@ -1013,6 +1017,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory swatch fills single-edit inputs",
         "missing single inventory amount shows failure notice and preserves inventory",
         "invalid single inventory edit shows failure notice and preserves inventory",
+        "invalid single inventory edit preserves editable input without entering save busy state",
         "invalid batch inventory edit shows failure notice and preserves inventory",
         "invalid batch inventory edit preserves editable input without entering save busy state",
         "COCO query through UI",

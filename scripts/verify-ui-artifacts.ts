@@ -100,6 +100,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "inventory swatch fills single-edit inputs",
     "missing single inventory amount shows failure notice and preserves inventory",
     "invalid single inventory edit shows failure notice and preserves inventory",
+    "invalid single inventory edit preserves editable input without entering save busy state",
     "invalid batch inventory edit shows failure notice and preserves inventory",
     "invalid batch inventory edit preserves editable input without entering save busy state",
     "COCO query through UI",
@@ -267,6 +268,12 @@ const completionNoticeCoverage = [
     action: "invalid single inventory edit",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "invalid single inventory edit shows failure notice and preserves inventory",
+  },
+  {
+    id: "invalid-single-inventory-edit-input-preservation",
+    action: "invalid single inventory edit input preservation",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "invalid single inventory edit preserves editable input without entering save busy state",
   },
   {
     id: "fractional-single-inventory-edit",
@@ -705,6 +712,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "inventory filters show all, empty, low-stock, enough, and empty states",
       "inventory swatch fills single-edit inputs",
       "missing single inventory amount shows failure notice and preserves inventory",
+      "invalid single inventory edit preserves editable input without entering save busy state",
       "invalid batch inventory edit preserves editable input without entering save busy state",
     ],
   },
