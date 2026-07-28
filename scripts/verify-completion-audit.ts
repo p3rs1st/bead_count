@@ -533,6 +533,7 @@ const expectedFeatureEntryEvidence = [
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
       "batch inventory supports per-row quantities",
+      "batch preview rejects rows without shared or row quantities",
       "low stock warning highlights colors at or below threshold",
       "low stock warning shows total replenishment amount",
       "low stock warning shows per-color replenishment amount",
@@ -3758,7 +3759,7 @@ const checklist: ChecklistItem[] = [
     requirement: "单色/批量增删库存数量",
     evidence: [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
-      "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit with shared or per-row quantities, batch palette shortcut/reset, and Excel deltas",
+      "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit with shared or per-row quantities, missing batch amounts, batch palette shortcut/reset, and Excel deltas",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
     artifacts: ["scripts/verify-core.ts", "tests/web-ui.spec.ts", "docs/test-cases/core-report.json", "docs/test-cases/web-ui-run-report.json"],

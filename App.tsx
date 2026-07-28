@@ -170,7 +170,8 @@ const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPrevie
   }
   return lines.reduce<BatchPreview>((preview, line) => {
     const [mard = '', coco = '', rowAmount = ''] = line.split(/[,\s]+/);
-    const delta = buildBeadDelta(mard, coco, sharedAmount ?? Number(rowAmount));
+    const amount = sharedAmount ?? (rowAmount ? Number(rowAmount) : null);
+    const delta = amount === null ? null : buildBeadDelta(mard, coco, amount);
     if (delta) {
       preview.deltas.push(delta);
     } else {

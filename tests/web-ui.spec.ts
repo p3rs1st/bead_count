@@ -759,6 +759,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +1");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · 无效行");
 
+  await batchCodesInput(page).fill("F2 C02");
+  await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · F2 C02");
+
   await page.getByRole("button", { name: "MARD/COCO 221色" }).click();
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
@@ -871,6 +875,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch preview summarizes valid rows before applying",
         "batch preview shows ignored invalid rows before applying",
         "batch inventory supports per-row quantities",
+        "batch preview rejects rows without shared or row quantities",
         "low stock warning highlights colors at or below threshold",
         "low stock warning shows total replenishment amount",
         "low stock warning shows per-color replenishment amount",
