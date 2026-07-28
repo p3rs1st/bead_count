@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T00:42:48.635Z",
+  "generatedAt": "2026-07-28T00:46:52.510Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "f8fb89d0d210a99c39fc2fb1e73053aaa3fc8919ed81815a8b89dc5935f9372c"
+      "sha256": "1143813bfb9994b41642e9d9ea861276c843f299f1296124bb7f42dd49e06fcd"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "fff5ab51b3b1c8afa56c0edbdbc8738a8ae56affadf05567efedb9ad4a361c85"
+      "sha256": "61ab5e1c456c3bd8aa2a8e2340af83dd1c7d5d48e5bf779babfd0dd6d75909da"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 26,
+  "caseCount": 27,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:683:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:694:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -426,6 +426,28 @@
       ],
       "stderrTail": [
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-base-device-props-too-thin",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed base device evidence must include manufacturer, model, OS, SDK, and ABI",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",

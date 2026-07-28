@@ -235,7 +235,7 @@ const requiredLiterals = [
   "copy the completed observations into the canonical notes file",
   "replace every TODO line with the real tester, timestamp, environment, required evidence notes, outcome notes, and observations",
   "Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning",
-  "Every `passed` result must include base device evidence with an online adb device. Every non-visual-review `passed` result must also include at least one non-notes, case-specific native evidence file under `docs/test-cases/native-device-evidence/`",
+  "Every `passed` result must include base device evidence with an online adb device and populated device properties. Every non-visual-review `passed` result must also include at least one non-notes, case-specific native evidence file under `docs/test-cases/native-device-evidence/`",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
   "/sdcard/Download/bead-count-test-fixtures/",
   "Do not mark a case as `passed` from collector output alone",

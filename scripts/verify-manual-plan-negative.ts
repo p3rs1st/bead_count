@@ -489,6 +489,20 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-base-device-props-too-thin",
+    expectedError: /passed base device evidence must include manufacturer, model, OS, SDK, and ABI/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps, "Pixel 6\n");
+    },
+  },
+  {
     id: "passed-notes-outside-device-evidence",
     expectedError: /passed evidence must include case-specific notes under native-device-evidence/,
     mutate: (results) => {

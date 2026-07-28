@@ -339,10 +339,21 @@ const adbDevicesHasOnlineDevice = (value: string) =>
       return state === "device";
     });
 
+const assertDevicePropsEvidence = (caseId: string) => {
+  const devicePropsPath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
+  const props = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  assert(props.length >= 5, `${caseId} passed base device evidence must include manufacturer, model, OS, SDK, and ABI`);
+  assert(/^\d+$/.test(props[3]), `${caseId} passed base device evidence must include numeric Android SDK`);
+};
+
 const assertPassedBaseDeviceEvidence = (caseId: string) => {
   const adbDevicesPath = `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`;
   const adbDevicesText = readFileSync(path.join(process.cwd(), adbDevicesPath), "utf8");
   assert(adbDevicesHasOnlineDevice(adbDevicesText), `${caseId} passed base device evidence must include an online adb device`);
+  assertDevicePropsEvidence(caseId);
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
