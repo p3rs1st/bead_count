@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-28T16:36:50.016Z",
+  "generatedAt": "2026-07-28T16:43:10.368Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f7b090350f6566c793d1938fead88b83fade615b3d8a8fb7d1d1abbe8b47aec1"
+      "sha256": "2e2b1d0b66c94a407b240205090abf587d137edb9fcdd960693c321161455ad6"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "637325d0b015ecdfcedb16b9178898aec72616a9737c3350f93eb665748fa1ac"
+      "sha256": "fc2d012ec7e85fee20147e6dd47de7d905fae6b67181110c8bc11de4a7f5d127"
     }
   ],
   "contracts": [
@@ -203,7 +203,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 40,
+      "sourceCheckCount": 41,
       "reportEvidence": [
         {
           "reports": [
@@ -249,6 +249,7 @@
           "checkedItems": [
             "account rename shows busy state while local persistence is pending",
             "account rename save failure keeps editable name and restores account list",
+            "account delete save failure keeps confirmation open and restores account list",
             "account delete shows busy state while local persistence is pending",
             "visible completion notices after account rename and delete"
           ],

@@ -138,6 +138,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account rename save failure keeps editable name and restores account list",
     "account rename shows busy state while local persistence is pending",
     "non-active account delete uses in-app confirmation",
+    "account delete save failure keeps confirmation open and restores account list",
     "account delete shows busy state while local persistence is pending",
     "account delete cancel is disabled while local persistence is pending",
     "active account delete switches to a remaining account",
@@ -337,6 +338,12 @@ const completionNoticeCoverage = [
     action: "account rename save failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account rename save failure keeps editable name and restores account list",
+  },
+  {
+    id: "account-delete-save-failure",
+    action: "account delete save failure",
+    reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+    checkedItem: "account delete save failure keeps confirmation open and restores account list",
   },
   {
     id: "excel-import",

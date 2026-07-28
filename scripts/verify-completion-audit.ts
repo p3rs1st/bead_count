@@ -349,6 +349,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "account-delete-save-failure",
+    action: "account delete save failure",
+    reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+    checkedItem: "account delete save failure keeps confirmation open and restores account list",
+    reportCount: 2,
+  },
+  {
     id: "excel-import",
     action: "Excel inventory import",
     reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],

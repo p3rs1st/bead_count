@@ -1242,6 +1242,38 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.getByLabel("旅行备用 删除").click();
   await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await page.evaluate((storageKey: string) => {
+    const originalSetItem = Storage.prototype.setItem;
+    let failNextStateSave = true;
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem = () => {
+      Storage.prototype.setItem = originalSetItem;
+    };
+    Storage.prototype.setItem = function setItemWithOneFailure(key: string, value: string) {
+      if (failNextStateSave && key === storageKey) {
+        failNextStateSave = false;
+        throw new Error("模拟账号删除失败");
+      }
+      return originalSetItem.call(this, key, value);
+    };
+  }, STORAGE_KEY);
+  await page.getByLabel("确认删除账号").click();
+  await expect(operationNotice(page)).toContainText("保存账号");
+  await expect(operationNotice(page)).toContainText("模拟账号删除失败");
+  await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await expect(page.getByLabel("确认删除账号")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消删除账号")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("旅行备用 切换")).toBeVisible();
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      accounts?: Array<{ name?: string }>;
+    };
+    return saved.accounts?.map((account) => account.name) ?? [];
+  }, STORAGE_KEY)).resolves.toEqual(["主账号", "旅行备用", "临时账号"]);
+  await page.evaluate(() => {
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
+    delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
+  });
   await page.getByLabel("确认删除账号").click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(page.getByLabel("确认删除账号")).toHaveAttribute("aria-disabled", "true");
@@ -1285,6 +1317,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename save failure keeps editable name and restores account list",
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",
+        "account delete save failure keeps confirmation open and restores account list",
         "account delete shows busy state while local persistence is pending",
         "account delete cancel is disabled while local persistence is pending",
         "active account delete switches to a remaining account",
