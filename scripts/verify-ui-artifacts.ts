@@ -222,6 +222,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "backup zip fixture imports into the active account",
     "imported inventory merges with existing active-account inventory",
     "imported pattern and image record appear in pattern management",
+    "backup import save failure restores account data and clears busy state",
     "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
     "dirty backup import filters invalid pattern beads and empty patterns",
     "source account remains isolated after importing into the backup account",
@@ -428,6 +429,12 @@ const completionNoticeCoverage = [
     action: "full backup import",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
     checkedItem: "visible completion notice after backup import",
+  },
+  {
+    id: "backup-import-save-failure",
+    action: "full backup import save failure",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "backup import save failure restores account data and clears busy state",
   },
   {
     id: "invalid-backup-import",
@@ -890,6 +897,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "Excel import save failure restores inventory and clears busy state",
       "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
+      "backup import save failure restores account data and clears busy state",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",
     ],

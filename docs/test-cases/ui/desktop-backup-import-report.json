@@ -5,6 +5,7 @@
     "backup zip fixture imports into the active account",
     "imported inventory merges with existing active-account inventory",
     "imported pattern and image record appear in pattern management",
+    "backup import save failure restores account data and clears busy state",
     "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
     "dirty backup import filters invalid pattern beads and empty patterns",
     "source account remains isolated after importing into the backup account",

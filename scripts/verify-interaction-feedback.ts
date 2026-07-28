@@ -249,6 +249,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "busyRef.current = '还原图纸';\n        setBusy('还原图纸');" },
       { file: "App.tsx", snippet: "busyRef.current = '保存数据';\n      setBusy('保存数据');" },
       { file: "App.tsx", snippet: "notify('数据已导入', '库存已合并到当前账号，图纸已加入图纸管理。');" },
+      { file: "tests/web-ui.spec.ts", snippet: "backup import save failure restores account data and clears busy state" },
       { file: "tests/web-ui.spec.ts", snippet: "incomplete backup manifest shows failure notice and preserves account data" },
     ],
     reportEvidence: [
@@ -256,6 +257,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
         checkedItems: [
           "visible completion notice after backup import",
+          "backup import save failure restores account data and clears busy state",
           "invalid backup import shows friendly failure notice and preserves account data",
           "corrupt backup manifest shows friendly failure notice and preserves account data",
           "missing backup manifest shows failure notice and preserves account data",

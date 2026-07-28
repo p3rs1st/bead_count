@@ -1662,6 +1662,42 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
 
   await page.getByText("数据", { exact: true }).click();
+  await failNextStateSave(page, "模拟备份导入保存失败");
+  const failedBackupChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await (await failedBackupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
+  await expect(operationNotice(page)).toContainText("保存数据");
+  await expect(operationNotice(page)).toContainText("模拟备份导入保存失败");
+  await expect(page.getByLabel("正在处理：保存数据")).toHaveCount(0);
+  await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await page.getByPlaceholder("mard").nth(1).fill("H7");
+  await expect(page.getByText("H7 / B09")).toBeVisible();
+  await expect(page.getByText("7", { exact: true }).first()).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("F2");
+  await expect(page.getByText("F2 / C02")).toBeVisible();
+  await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("备份导入图纸")).toHaveCount(0);
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      accounts?: Array<{ id?: string; name?: string }>;
+      dataByAccount?: Record<string, { inventory?: Array<{ mard?: string; count?: number }>; patterns?: Array<{ name?: string }> }>;
+    };
+    const backupAccountId = saved.accounts?.find((account) => account.name === "备用账号")?.id;
+    const data = backupAccountId ? saved.dataByAccount?.[backupAccountId] : undefined;
+    return {
+      inventory: data?.inventory?.map((item) => ({ mard: item.mard, count: item.count })),
+      patterns: data?.patterns?.map((item) => item.name) ?? [],
+    };
+  }, STORAGE_KEY)).resolves.toEqual({ inventory: [{ mard: "H7", count: 7 }], patterns: [] });
+  await restoreStateSave(page);
+  await page.getByText("库存", { exact: true }).click();
+  await page.getByLabel("清空查询颜色").click();
+  await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
+
+  await page.getByText("数据", { exact: true }).click();
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("导入完整数据到当前账号", { exact: true }).click();
   const fileChooser = await fileChooserPromise;
@@ -1751,6 +1787,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "backup zip fixture imports into the active account",
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",
+        "backup import save failure restores account data and clears busy state",
         "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
         "dirty backup import filters invalid pattern beads and empty patterns",
         "source account remains isolated after importing into the backup account",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T17:10:10.107Z",
+  "generatedAt": "2026-07-28T17:16:59.911Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d0370fbaee50ec02675569b4bf7cb3f6cd384b4edb1b8e35bb27413daa1cacd0"
+      "sha256": "e36a3666b351d060a1b44ab42c673288682aeab6729209cadb9d1a0f222fa1fd"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "26866a7518e9a73745d358a5aa8717b81bdd26e7822391b0636d626c93163ca6"
+      "sha256": "fc7efbb2e50d1f93942c0b89356e1af412b1c0d5bae92d0de5bc57b6a8533886"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35760,
+      "bytes": 35903,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39417,
+      "bytes": 39101,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 22674,
+      "bytes": 23091,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129954,
+      "bytes": 125007,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 71926,
+      "bytes": 72351,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100493,
+      "bytes": 100714,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -664,6 +664,16 @@
           "mobile-backup-import-report.json"
         ],
         "checkedItem": "visible completion notice after backup import",
+        "reportCount": 2
+      },
+      {
+        "id": "backup-import-save-failure",
+        "action": "full backup import save failure",
+        "reports": [
+          "desktop-backup-import-report.json",
+          "mobile-backup-import-report.json"
+        ],
+        "checkedItem": "backup import save failure restores account data and clears busy state",
         "reportCount": 2
       },
       {
@@ -1116,6 +1126,7 @@
           "Excel import save failure restores inventory and clears busy state",
           "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
           "web file picker opens from the backup import button",
+          "backup import save failure restores account data and clears busy state",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
           "dirty backup import filters invalid pattern beads and empty patterns"
         ],
