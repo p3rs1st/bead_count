@@ -666,6 +666,8 @@ const runInventoryChecks = () => {
   ]);
   assert.equal(inventoryCount(updated, "F2"), 100, "single color decrement");
   assert.equal(inventoryCount(updated, "A5"), 42, "single color add after zero");
+  const zeroApplied = applyDeltas(updated, [{ mard: "F2", coco: "C02", delta: 0 }]);
+  assert.deepEqual(zeroApplied, updated, "direct zero deltas are ignored without refreshing inventory records");
 
   const shortage = getPatternShortage(updated, [
     { key: "F2::C02", mard: "F2", coco: "C02", count: 90, colorHex: "#F73D48" },
@@ -702,6 +704,7 @@ const runInventoryChecks = () => {
     ignoredInvalidDelta: true,
     rejectedFractionalDelta: decimalDelta === null,
     rejectedZeroDelta: zeroDelta === null,
+    ignoredAppliedZeroDelta: JSON.stringify(zeroApplied) === JSON.stringify(updated),
     afterInitialDeltas: {
       F2: inventoryCount(inventory, "F2"),
       B2: inventoryCount(inventory, "B2"),
@@ -1040,6 +1043,7 @@ const saveArtifacts = (
           "F08 +80 by COCO completion",
           "A5 -15 clamps at zero",
           "F2 0 is rejected as a no-op delta",
+          "direct F2 0 apply leaves inventory records unchanged",
           "F2 -20 decrements existing stock",
           "B2 shortage is detected",
           "MARD suggestions, inventory, low-stock rows, and pattern shortages use natural prefix-number sorting",

@@ -830,6 +830,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     ignoredInvalidDelta: boolean;
     rejectedFractionalDelta: boolean;
     rejectedZeroDelta: boolean;
+    ignoredAppliedZeroDelta: boolean;
     afterInitialDeltas: Record<string, number>;
     afterUpdateDeltas: Record<string, number>;
     naturalMardSort: string[];
@@ -2010,6 +2011,7 @@ assert.deepEqual(
     "F08 +80 by COCO completion",
     "A5 -15 clamps at zero",
     "F2 0 is rejected as a no-op delta",
+    "direct F2 0 apply leaves inventory records unchanged",
     "F2 -20 decrements existing stock",
     "B2 shortage is detected",
     "MARD suggestions, inventory, low-stock rows, and pattern shortages use natural prefix-number sorting",
@@ -2094,6 +2096,7 @@ assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory 
 assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
 assert.equal(coreReport.inventoryResults.rejectedFractionalDelta, true, "core inventory fractional-delta behavior changed unexpectedly");
 assert.equal(coreReport.inventoryResults.rejectedZeroDelta, true, "core inventory zero-delta behavior changed unexpectedly");
+assert.equal(coreReport.inventoryResults.ignoredAppliedZeroDelta, true, "core inventory direct zero-delta behavior changed unexpectedly");
 assert.deepEqual(
   coreReport.inventoryResults.afterInitialDeltas,
   { F2: 120, B2: 80, A5: 0 },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T14:25:49.389Z",
+  "generatedAt": "2026-07-28T14:29:52.732Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -717,11 +717,11 @@
       "core": [
         {
           "file": "scripts/verify-core.ts",
-          "sha256": "554fa8130e09e007052c2731b1a6e4161d42a08862c0037d68ace9a244a46dda"
+          "sha256": "6b179fde6c743f5750e763203585f88cf91cbde8a30f0954c0856d5377979125"
         },
         {
           "file": "src/lib/inventory.ts",
-          "sha256": "b241ca833cab41ab806863cafbbad51d842c493c43c5f0bbfb4fdbbf3008198f"
+          "sha256": "e2952b38ae7d8ad1b0daa22d0436abc0ab2296c3553331bbac16ab526a4980c0"
         },
         {
           "file": "src/lib/files.ts",
@@ -901,7 +901,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "956f2cc154461552a244ea09dc313e243b98288d00ba26cae3aaf0403879825c"
+          "sha256": "d45954258ab345eca33b52423976e3c612bffe3951fcb654452084c1c545596f"
         },
         {
           "file": "scripts/generate-native-manual-result-draft.ts",
@@ -1081,6 +1081,7 @@
         "ignoredInvalidDelta": true,
         "rejectedFractionalDelta": true,
         "rejectedZeroDelta": true,
+        "ignoredAppliedZeroDelta": true,
         "afterInitialDeltas": {
           "F2": 120,
           "B2": 80,
