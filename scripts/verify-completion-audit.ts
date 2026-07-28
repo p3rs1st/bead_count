@@ -560,6 +560,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list shows stock readiness before opening the action dialog",
       "pattern list shows first missing color and amount before opening the action dialog",
       "pattern list shows total missing bead count before opening the action dialog",
+      "pattern readiness filters show all, ready, shortage, deducted, and empty states",
       "pattern detail rows show current stock and shortage",
       "available pattern enables deduct and disables rollback",
       "deducted pattern disables repeat deduct and enables rollback",

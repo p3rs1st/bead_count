@@ -25,6 +25,7 @@ import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
 
 type Tab = 'inventory' | 'patterns' | 'data' | 'accounts';
+type PatternFilter = 'all' | 'ready' | 'shortage' | 'deducted' | 'attention';
 type Notice = {
   kind: 'success' | 'error' | 'info';
   title: string;
@@ -42,6 +43,13 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'patterns', label: '图纸' },
   { key: 'data', label: '数据' },
   { key: 'accounts', label: '账号' },
+];
+const PATTERN_FILTERS: { key: PatternFilter; label: string }[] = [
+  { key: 'all', label: '全部' },
+  { key: 'ready', label: '可开工' },
+  { key: 'shortage', label: '需补货' },
+  { key: 'deducted', label: '已扣减' },
+  { key: 'attention', label: '识别异常' },
 ];
 
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
@@ -93,6 +101,23 @@ const totalPatternBeads = (pattern: Pattern) =>
 
 const totalPatternsBeads = (patterns: Pattern[]) =>
   patterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0);
+
+const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory: AccountData['inventory']) => {
+  if (filter === 'all') {
+    return true;
+  }
+  if (filter === 'deducted') {
+    return pattern.status === 'deducted';
+  }
+  if (filter === 'attention') {
+    return pattern.recognitionStatus !== 'success' || pattern.beads.length === 0;
+  }
+  if (!canDeductPattern(pattern)) {
+    return false;
+  }
+  const hasShortage = getPatternShortage(inventory, pattern.beads).length > 0;
+  return filter === 'shortage' ? hasShortage : !hasShortage;
+};
 
 const hexToRgb = (hex?: string) => {
   const normalized = hex?.replace('#', '') ?? '';
@@ -343,6 +368,7 @@ export default function App() {
   const [batchCodes, setBatchCodes] = useState('');
   const [batchDelta, setBatchDelta] = useState('');
   const [patternName, setPatternName] = useState('');
+  const [patternFilter, setPatternFilter] = useState<PatternFilter>('all');
   const [patternError, setPatternError] = useState('');
   const [accountName, setAccountName] = useState('');
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
@@ -391,6 +417,34 @@ export default function App() {
   const lowStockReplenishTotal = useMemo(
     () => activeData.inventory.reduce((sum, item) => sum + Math.max(0, lowStockThreshold - item.count), 0),
     [activeData.inventory],
+  );
+  const patternFilterCounts = useMemo(() => {
+    const counts: Record<PatternFilter, number> = {
+      all: activeData.patterns.length,
+      ready: 0,
+      shortage: 0,
+      deducted: 0,
+      attention: 0,
+    };
+    activeData.patterns.forEach((pattern) => {
+      if (patternMatchesFilter(pattern, 'ready', activeData.inventory)) {
+        counts.ready += 1;
+      }
+      if (patternMatchesFilter(pattern, 'shortage', activeData.inventory)) {
+        counts.shortage += 1;
+      }
+      if (patternMatchesFilter(pattern, 'deducted', activeData.inventory)) {
+        counts.deducted += 1;
+      }
+      if (patternMatchesFilter(pattern, 'attention', activeData.inventory)) {
+        counts.attention += 1;
+      }
+    });
+    return counts;
+  }, [activeData.inventory, activeData.patterns]);
+  const filteredPatterns = useMemo(
+    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, patternFilter, activeData.inventory)),
+    [activeData.inventory, activeData.patterns, patternFilter],
   );
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard)),
@@ -1462,7 +1516,28 @@ export default function App() {
             </View>
 
             <Text style={styles.sectionTitle}>图纸管理</Text>
-            {activeData.patterns.length ? activeData.patterns.map((pattern) => {
+            {activeData.patterns.length ? (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectionChips} accessibilityLabel="图纸筛选">
+                {PATTERN_FILTERS.map((filter) => {
+                  const selected = patternFilter === filter.key;
+                  return (
+                    <Pressable
+                      key={filter.key}
+                      style={[styles.collectionChip, selected && styles.collectionChipActive]}
+                      accessibilityRole="button"
+                      accessibilityLabel={`筛选${filter.label}图纸`}
+                      accessibilityState={{ selected }}
+                      onPress={() => setPatternFilter(filter.key)}
+                    >
+                      <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText]}>
+                        {filter.label} {patternFilterCounts[filter.key]}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+            ) : null}
+            {filteredPatterns.length ? filteredPatterns.map((pattern) => {
               const canInspect = canInspectPattern(pattern);
               const canDeduct = canDeductPattern(pattern);
               const canRollback = canRollbackPattern(pattern);
@@ -1548,7 +1623,11 @@ export default function App() {
                   </View>
                 </View>
               );
-            }) : <Text style={styles.emptyText}>还没有导入图纸。</Text>}
+            }) : (
+              <Text style={styles.emptyText}>
+                {activeData.patterns.length ? '当前筛选下没有图纸。' : '还没有导入图纸。'}
+              </Text>
+            )}
           </View>
         ) : null}
 
@@ -2094,10 +2173,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 12,
   },
+  collectionChipActive: {
+    borderColor: '#1565C0',
+    backgroundColor: '#E8F1FF',
+  },
   collectionChipText: {
     color: '#263238',
     fontSize: 13,
     fontWeight: '700',
+  },
+  collectionChipActiveText: {
+    color: '#0D47A1',
   },
   lowStockPanel: {
     gap: 10,

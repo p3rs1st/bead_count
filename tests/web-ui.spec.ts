@@ -1374,6 +1374,18 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个 · M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "筛选全部图纸" })).toContainText("全部 2");
+  await expect(page.getByRole("button", { name: "筛选可开工图纸" })).toContainText("可开工 1");
+  await expect(page.getByRole("button", { name: "筛选需补货图纸" })).toContainText("需补货 1");
+  await page.getByRole("button", { name: "筛选可开工图纸" }).click();
+  await expect(page.getByText("库存充足图纸")).toBeVisible();
+  await expect(page.getByText("库存不足图纸")).toHaveCount(0);
+  await page.getByRole("button", { name: "筛选需补货图纸" }).click();
+  await expect(page.getByText("库存不足图纸")).toBeVisible();
+  await expect(page.getByText("库存充足图纸")).toHaveCount(0);
+  await page.getByRole("button", { name: "筛选识别异常图纸" }).click();
+  await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
+  await page.getByRole("button", { name: "筛选全部图纸" }).click();
 
   await page.getByLabel("库存充足图纸 明细").click();
   await expect(page.getByText("库存 40 · 充足", { exact: true })).toBeVisible();
@@ -1388,6 +1400,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 选择")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "筛选已扣减图纸" })).toContainText("已扣减 1");
+  await page.getByRole("button", { name: "筛选已扣减图纸" }).click();
+  await expect(page.getByText("库存充足图纸")).toBeVisible();
+  await expect(page.getByText("库存不足图纸")).toHaveCount(0);
+  await page.getByRole("button", { name: "筛选全部图纸" }).click();
   await expect(operationNotice(page)).toContainText("已扣减");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();
@@ -1463,6 +1480,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list shows stock readiness before opening the action dialog",
         "pattern list shows first missing color and amount before opening the action dialog",
         "pattern list shows total missing bead count before opening the action dialog",
+        "pattern readiness filters show all, ready, shortage, deducted, and empty states",
         "pattern detail rows show current stock and shortage",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
