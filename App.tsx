@@ -752,10 +752,16 @@ export default function App() {
     stateRef.current = next;
     setState(next);
     const saveDelay = getSaveDelayForTesting();
-    if (saveDelay) {
-      await new Promise((resolve) => setTimeout(resolve, saveDelay));
+    try {
+      if (saveDelay) {
+        await new Promise((resolve) => setTimeout(resolve, saveDelay));
+      }
+      await saveState(next);
+    } catch (error) {
+      stateRef.current = current;
+      setState(current);
+      throw error;
     }
-    await saveState(next);
   };
 
   const updateState = async (updater: (current: AppState) => AppState) => {
@@ -767,16 +773,22 @@ export default function App() {
     stateRef.current = next;
     setState(next);
     const saveDelay = getSaveDelayForTesting();
-    if (saveDelay) {
-      await new Promise((resolve) => setTimeout(resolve, saveDelay));
+    try {
+      if (saveDelay) {
+        await new Promise((resolve) => setTimeout(resolve, saveDelay));
+      }
+      await saveState(next);
+    } catch (error) {
+      stateRef.current = current;
+      setState(current);
+      throw error;
     }
-    await saveState(next);
   };
 
   const runBusy = async (label: string, action: () => Promise<void>, success?: Notice) => {
     if (busyRef.current) {
       notifyActionBusy();
-      return;
+      return false;
     }
     try {
       setNotice(null);
@@ -787,8 +799,10 @@ export default function App() {
       if (success) {
         notify(success.title, success.message, success.kind);
       }
+      return true;
     } catch (error) {
       notify(busyRef.current || label, error instanceof Error ? error.message : String(error), 'error');
+      return false;
     } finally {
       busyRef.current = '';
       setBusy('');
@@ -824,8 +838,10 @@ export default function App() {
       notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');
       return;
     }
-    await runBusy('保存库存', () => applyInventoryDeltas([delta]));
-    setSingleDelta('');
+    const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));
+    if (saved) {
+      setSingleDelta('');
+    }
   };
 
   const batchPreview = useMemo(() => {

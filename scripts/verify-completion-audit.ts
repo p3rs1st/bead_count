@@ -286,6 +286,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "single-inventory-save-failure",
+    action: "single inventory save failure",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "single inventory save failure keeps typed amount and restores inventory",
+    reportCount: 2,
+  },
+  {
     id: "invalid-single-inventory-edit-input-preservation",
     action: "invalid single inventory edit input preservation",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
@@ -443,7 +450,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 17,
+    sourceCheckCount: 18,
   },
   {
     id: "backup-export",
@@ -611,6 +618,7 @@ const expectedFeatureEntryEvidence = [
       "inventory summary and swatches",
       "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
+      "single inventory save failure keeps typed amount and restores inventory",
       "single inventory unmatched MARD clears stale COCO code",
       "single inventory unmatched COCO clears stale MARD code",
       "successful batch inventory apply clears rows and shared amount",

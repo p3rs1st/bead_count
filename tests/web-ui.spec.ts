@@ -755,6 +755,31 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").first().fill("");
   await page.getByPlaceholder("coco").first().fill("F08");
   await page.getByPlaceholder("数量，负数为删").fill("5");
+  await page.evaluate((storageKey: string) => {
+    const originalSetItem = Storage.prototype.setItem;
+    let failNextStateSave = true;
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem = () => {
+      Storage.prototype.setItem = originalSetItem;
+    };
+    Storage.prototype.setItem = function setItemWithOneFailure(key: string, value: string) {
+      if (failNextStateSave && key === storageKey) {
+        failNextStateSave = false;
+        throw new Error("模拟保存失败");
+      }
+      return originalSetItem.call(this, key, value);
+    };
+  }, STORAGE_KEY);
+  await page.getByText("应用", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("保存库存");
+  await expect(operationNotice(page)).toContainText("模拟保存失败");
+  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("5");
+  await expect(page.getByPlaceholder("数量，负数为删")).toBeEditable();
+  await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
+  await page.evaluate(() => {
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
+    delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
+  });
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 2 色 · 30 个")).toBeVisible();
 
@@ -1053,6 +1078,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "MARD input filters suggestions and fills the paired COCO code",
         "single inventory preview shows current and next count",
         "visible completion notice after inventory edit",
+        "single inventory save failure keeps typed amount and restores inventory",
         "single inventory unmatched MARD clears stale COCO code",
         "single inventory unmatched COCO clears stale MARD code",
         "COCO-only single inventory add through UI",

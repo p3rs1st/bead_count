@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T16:12:44.712Z",
+  "generatedAt": "2026-07-28T16:25:04.409Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6c3e3842a7e0d138b62e34f945da133b9ef2053033aa9d85949ee745665199c8"
+      "sha256": "fb9e423af14b413dfb60dfe944c95db17ae0147240705573f246a6eb142edc0a"
     },
     {
       "file": "App.tsx",
-      "sha256": "4201fb9293871be2fa39c1b46db50a4045e4b5e3591f0f28f945b887f23baba0"
+      "sha256": "619ec064c6651873aa12f49fec5da130603c3f4c4494825caaca7329c3ca89f8"
     },
     {
       "file": "src/lib/files.ts",
@@ -16,14 +16,14 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "07aa0f007f86dcaa7061368e1fc00b9b201212b3f586b576d7eed0ea2c0c0290"
+      "sha256": "d98a1d0f65ee523c8be63267f7459b798a4e99c24ffe5eb25015b03afcd31a7c"
     }
   ],
   "contracts": [
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [
@@ -59,7 +59,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices.",
-      "sourceCheckCount": 16,
+      "sourceCheckCount": 19,
       "reportEvidence": [
         {
           "reports": [
@@ -68,6 +68,7 @@
           ],
           "checkedItems": [
             "visible completion notice after inventory edit",
+            "single inventory save failure keeps typed amount and restores inventory",
             "single inventory unmatched MARD clears stale COCO code",
             "single inventory unmatched COCO clears stale MARD code",
             "successful batch inventory apply clears rows and shared amount",
