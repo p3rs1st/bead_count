@@ -324,7 +324,9 @@ export default function App() {
   const [editingAccountId, setEditingAccountId] = useState<string | null>(null);
   const [editingAccountName, setEditingAccountName] = useState('');
   const [deleteAccountId, setDeleteAccountId] = useState<string | null>(null);
+  const busyRef = useRef('');
   const isBusy = Boolean(busy);
+  const isActionBusy = () => Boolean(busyRef.current || busy);
 
   const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
     setNotice({ kind, title, message });
@@ -448,8 +450,12 @@ export default function App() {
   };
 
   const runBusy = async (label: string, action: () => Promise<void>, success?: Notice) => {
+    if (busyRef.current) {
+      return;
+    }
     try {
       setNotice(null);
+      busyRef.current = label;
       setBusy(label);
       await waitForUiPaint();
       await action();
@@ -459,6 +465,7 @@ export default function App() {
     } catch (error) {
       notify(label, error instanceof Error ? error.message : String(error), 'error');
     } finally {
+      busyRef.current = '';
       setBusy('');
     }
   };
@@ -476,7 +483,7 @@ export default function App() {
   };
 
   const onSingleApply = async () => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
@@ -505,7 +512,7 @@ export default function App() {
   };
 
   const onBatchApply = async () => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     await applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新');
@@ -535,7 +542,7 @@ export default function App() {
   };
 
   const fillCollectionToBatch = (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     const collection = COLOR_COLLECTIONS.find((item) => item.id === collectionId);
@@ -546,6 +553,9 @@ export default function App() {
   };
 
   const onImportExcel = async () => {
+    if (isActionBusy()) {
+      return;
+    }
     await runBusy('导入 Excel', async () => {
       const { parseExcelDeltas, parseExcelDeltasBase64Responsive } = await loadFileTools();
       const deltas = isWeb
@@ -576,6 +586,9 @@ export default function App() {
   };
 
   const onImportPattern = async () => {
+    if (isActionBusy()) {
+      return;
+    }
     setPatternError('');
     let importedPatternId = '';
     try {
@@ -697,7 +710,7 @@ export default function App() {
   };
 
   const deductPattern = async (pattern: Pattern, force: boolean) => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     if (!canDeductPattern(pattern)) {
@@ -717,7 +730,7 @@ export default function App() {
   };
 
   const onPatternUsePress = (pattern: Pattern) => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     if (!canDeductPattern(pattern)) {
@@ -727,7 +740,7 @@ export default function App() {
   };
 
   const rollbackPattern = async (pattern: Pattern) => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     if (!canRollbackPattern(pattern)) {
@@ -742,7 +755,7 @@ export default function App() {
   };
 
   const confirmDeletePattern = async (pattern: Pattern) => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     await updateActiveData((data) => ({
@@ -757,6 +770,9 @@ export default function App() {
   };
 
   const onExportBackup = async () => {
+    if (isActionBusy()) {
+      return;
+    }
     if (!activeAccount) {
       return;
     }
@@ -771,6 +787,9 @@ export default function App() {
   };
 
   const onExportInventory = async () => {
+    if (isActionBusy()) {
+      return;
+    }
     await runBusy(
       '导出库存',
       async () => {
@@ -782,6 +801,9 @@ export default function App() {
   };
 
   const onExportPattern = async (pattern: Pattern) => {
+    if (isActionBusy()) {
+      return;
+    }
     await runBusy(
       '导出图纸',
       async () => {
@@ -793,6 +815,9 @@ export default function App() {
   };
 
   const onImportBackup = async () => {
+    if (isActionBusy()) {
+      return;
+    }
     await runBusy('导入数据', async () => {
       const { parseBackupZip, parseBackupZipBase64 } = await loadFileTools();
       const backupFile = isWeb
@@ -852,7 +877,7 @@ export default function App() {
   };
 
   const addAccount = async () => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     const account = createAccount(accountName);
@@ -871,7 +896,7 @@ export default function App() {
   };
 
   const switchAccount = async (accountId: string) => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     const current = stateRef.current;
@@ -887,7 +912,7 @@ export default function App() {
   };
 
   const startRenameAccount = (accountId: string, name: string) => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     setEditingAccountId(accountId);
@@ -900,7 +925,7 @@ export default function App() {
   };
 
   const saveRenameAccount = async () => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     const current = stateRef.current;
@@ -929,7 +954,7 @@ export default function App() {
   };
 
   const requestDeleteAccount = (accountId: string) => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     const current = stateRef.current;
@@ -944,7 +969,7 @@ export default function App() {
   };
 
   const confirmDeleteAccount = async () => {
-    if (isBusy) {
+    if (isActionBusy()) {
       return;
     }
     const current = stateRef.current;

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T04:01:52.212Z",
+  "generatedAt": "2026-07-28T04:06:01.835Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a80295a121cbfd71427bf312e4153a62fe95a443b71a3e11e47ebe43018a7875"
+      "sha256": "e5bb7eec6884f6698755d4070debb8f8d297ebc73b8652688c51a82fac764dd0"
     },
     {
       "file": "App.tsx",
-      "sha256": "abb89e0283957b4439d680a88837d1ce0e001002b3280215cb8f68e9310e1716"
+      "sha256": "fc8de0cb81fd3ae60b489415132c1a2da738bc4803d0b63a51babff28e9ae68b"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -474,7 +474,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 6
+        "sourceCheckCount": 12
       },
       {
         "id": "pattern-import",
@@ -486,7 +486,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 8
+        "sourceCheckCount": 9
       },
       {
         "id": "inventory-export",
@@ -496,7 +496,7 @@
         ],
         "disabledControl": "导出库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 6
+        "sourceCheckCount": 7
       },
       {
         "id": "inventory-mutating-actions",
@@ -519,7 +519,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 6
+        "sourceCheckCount": 7
       },
       {
         "id": "backup-import",
@@ -529,7 +529,7 @@
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 6
+        "sourceCheckCount": 7
       },
       {
         "id": "pattern-export",
@@ -539,7 +539,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 导出`}",
         "completionFeedback": "导出图纸 Excel 完成",
-        "sourceCheckCount": 5
+        "sourceCheckCount": 6
       },
       {
         "id": "pattern-mutating-actions",

@@ -220,6 +220,12 @@ const busyProtectedActionCoverage = [
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
     sourceChecks: [
+      "const busyRef = useRef('');",
+      "const isActionBusy = () => Boolean(busyRef.current || busy);",
+      "if (busyRef.current) {\n      return;\n    }",
+      "busyRef.current = label;",
+      "busyRef.current = '';",
+      "if (isActionBusy()) {\n      return;\n    }\n    await runBusy('导入 Excel'",
       "await runBusy('导入 Excel'",
       "disabled={isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
@@ -235,6 +241,7 @@ const busyProtectedActionCoverage = [
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
     sourceChecks: [
+      "if (isActionBusy()) {\n      return;\n    }\n    setPatternError('');",
       "setBusy('选择图纸')",
       "setBusy('准备图纸')",
       "setBusy('识别图纸')",
@@ -252,6 +259,7 @@ const busyProtectedActionCoverage = [
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
     sourceChecks: [
+      "if (isActionBusy()) {\n      return;\n    }\n    await runBusy(\n      '导出库存'",
       "'导出库存'",
       "disabled={isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
@@ -267,8 +275,8 @@ const busyProtectedActionCoverage = [
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
     sourceChecks: [
-      "if (isBusy) {\n      return;\n    }\n    const delta = buildBeadDelta",
-      "if (isBusy) {\n      return;\n    }\n    await applyInventoryDeltas(parseBatchDeltas()",
+      "if (isActionBusy()) {\n      return;\n    }\n    const delta = buildBeadDelta",
+      "if (isActionBusy()) {\n      return;\n    }\n    await applyInventoryDeltas(parseBatchDeltas()",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       "应用",
       "批量应用",
@@ -281,6 +289,7 @@ const busyProtectedActionCoverage = [
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
     sourceChecks: [
+      "if (isActionBusy()) {\n      return;\n    }\n    if (!activeAccount)",
       "'导出数据'",
       "disabled={isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
@@ -296,6 +305,7 @@ const busyProtectedActionCoverage = [
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
     sourceChecks: [
+      "if (isActionBusy()) {\n      return;\n    }\n    await runBusy('导入数据'",
       "await runBusy('导入数据'",
       "disabled={isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
@@ -311,6 +321,7 @@ const busyProtectedActionCoverage = [
     disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
     completionFeedback: "导出图纸 Excel 完成",
     sourceChecks: [
+      "if (isActionBusy()) {\n      return;\n    }\n    await runBusy(\n      '导出图纸'",
       "'导出图纸'",
       "disabled={!canInspect || isBusy}",
       "accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}",
@@ -328,8 +339,8 @@ const busyProtectedActionCoverage = [
       "style={[styles.smallButton, (!canDeduct || isBusy) && styles.disabledButton]}",
       "style={[styles.smallButton, (!canRollback || isBusy) && styles.disabledButton]}",
       "style={[styles.dangerSmallButton, isBusy && styles.disabledButton]}",
-      "if (isBusy) {\n      return;\n    }\n    if (!canDeductPattern(pattern))",
-      "if (isBusy) {\n      return;\n    }\n    if (!canRollbackPattern(pattern))",
+      "if (isActionBusy()) {\n      return;\n    }\n    if (!canDeductPattern(pattern))",
+      "if (isActionBusy()) {\n      return;\n    }\n    if (!canRollbackPattern(pattern))",
     ],
   },
   {
@@ -343,8 +354,8 @@ const busyProtectedActionCoverage = [
       "style={[styles.smallButton, isBusy && styles.disabledButton]}",
       "style={[styles.dangerSmallButton, (isOnlyAccount || isBusy) && styles.disabledButton]}",
       "style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}",
-      "if (isBusy) {\n      return;\n    }\n    const account = createAccount(accountName);",
-      "if (isBusy) {\n      return;\n    }\n    const current = stateRef.current;",
+      "if (isActionBusy()) {\n      return;\n    }\n    const account = createAccount(accountName);",
+      "if (isActionBusy()) {\n      return;\n    }\n    const current = stateRef.current;",
     ],
   },
 ] as const;
