@@ -1044,8 +1044,58 @@ const classifyGlyph = (
 
 const findPaletteByMard = (mard: string) => PALETTE_SAMPLES.find((item) => item.mard === mard) ?? null;
 
+const SINGLE_LETTER_MARD_PREFIXES = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "P",
+  "Q",
+  "R",
+  "S",
+  "T",
+  "W",
+  "Y",
+  "Z",
+] as const;
+
+const MARD_CODE_PATTERNS = [
+  {
+    length: 3,
+    allowedAt: [
+      ["Z"],
+      ["G"],
+      ["1", "2", "3", "4", "5", "6", "7", "8"],
+    ],
+  },
+  {
+    length: 3,
+    allowedAt: [
+      SINGLE_LETTER_MARD_PREFIXES,
+      ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    ],
+  },
+  {
+    length: 2,
+    allowedAt: [
+      SINGLE_LETTER_MARD_PREFIXES,
+      ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    ],
+  },
+] as const;
+
 const parseMardCodeFromLabel = async (image: ReturnType<typeof decodeJpegPixels>, box: Rect) => {
-  const split = Math.round(box.left + box.width * 0.42);
+  const split = Math.round(box.left + box.width * 0.48);
   const codeRect: Rect = {
     left: box.left + 3,
     right: Math.max(box.left + 3, split - 2),
@@ -1079,19 +1129,24 @@ const parseMardCodeFromLabel = async (image: ReturnType<typeof decodeJpegPixels>
     if (components.length < 2) {
       continue;
     }
-    const chars = components.map((component, index) => classifyGlyph(
-      image,
-      component,
-      mode.isInk,
-      index === 0 ? ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "W", "Y", "Z"] : ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
-    ));
-    if (chars.some((item) => !item || item.score < 0.72 || item.margin < 0.015)) {
-      continue;
-    }
-    const value = chars.map((item) => item?.value).join("");
-    const score = chars.reduce((sum, item) => sum + (item?.score ?? 0), 0) / chars.length;
-    if (findPaletteByMard(value) && (!best || score > best.score)) {
-      best = { mard: value, score };
+    for (const pattern of MARD_CODE_PATTERNS) {
+      if (components.length !== pattern.length) {
+        continue;
+      }
+      const chars = components.map((component, index) => classifyGlyph(
+        image,
+        component,
+        mode.isInk,
+        [...pattern.allowedAt[index]],
+      ));
+      if (chars.some((item) => !item || item.score < 0.72 || item.margin < 0.015)) {
+        continue;
+      }
+      const value = chars.map((item) => item?.value).join("");
+      const score = chars.reduce((sum, item) => sum + (item?.score ?? 0), 0) / chars.length;
+      if (findPaletteByMard(value) && (!best || score > best.score)) {
+        best = { mard: value, score };
+      }
     }
   }
 

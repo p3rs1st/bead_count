@@ -2021,8 +2021,8 @@ assert.deepEqual(
     "single-color grid counts H7=64",
     "generated two-color legend usage labels",
     "two-color legend counts F2=7, B2=3",
-    "extended single-letter MARD legend prefixes A/C/D are recognized",
-    "extended-prefix legend counts A1=5, C5=4, D4=2",
+    "extended single-letter and ZG-series MARD legend prefixes are recognized",
+    "extended-prefix legend counts A1=5, C5=4, ZG1=3, D4=2, ZG8=1",
     "generated complete legend usage labels",
     "legend-usage priority over conflicting grid counts",
     "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
@@ -2207,7 +2207,9 @@ assert.deepEqual(
   [
     ["A1", "E02", 5, "#FAF5CD"],
     ["C5", "H07", 4, "#06ABE3"],
+    ["ZG1", "GB01", 3, "#DAABB3"],
     ["D4", "H20", 2, "#162C7E"],
+    ["ZG8", "GB08", 1, "#AB91C0"],
   ],
   "core extended-prefix legend recognition counts changed unexpectedly",
 );
@@ -4506,7 +4508,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "scripts/verify-core.ts verifies legend-usage wins over a conflicting grid fixture",
       "scripts/verify-core.ts verifies two-color legend usage wins over a conflicting grid fixture and reads B-series labels",
-      "scripts/verify-core.ts verifies extended single-letter MARD legend prefixes A/C/D before falling back to grid colors",
+      "scripts/verify-core.ts verifies extended single-letter and ZG-series MARD legend prefixes before falling back to grid colors",
       "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
       "scripts/verify-core.ts verifies grid-color-count on a non-29px rectangular grid fixture using detected grid lines",
       "scripts/verify-core.ts verifies grid-color-count keeps a one-cell rare color and a single-color grid",

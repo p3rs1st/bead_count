@@ -579,7 +579,9 @@ const buildExtendedPrefixLegendPattern = () => {
   [
     ["A1", 5],
     ["C5", 4],
+    ["ZG1", 3],
     ["D4", 2],
+    ["ZG8", 1],
   ].forEach(([mard, count], index) => {
     const left = 52;
     const top = 52 + index * 44;
@@ -933,7 +935,9 @@ const runRecognitionChecks = async () => {
   const extendedPrefixLegendCounts = new Map(extendedPrefixLegendResult.beads.map((item) => [item.mard, item.count]));
   assert.equal(extendedPrefixLegendCounts.get("A1"), 5, `extended-prefix legend reads A1 count: ${JSON.stringify(extendedPrefixLegendResult.beads)}`);
   assert.equal(extendedPrefixLegendCounts.get("C5"), 4, `extended-prefix legend reads C5 count: ${JSON.stringify(extendedPrefixLegendResult.beads)}`);
+  assert.equal(extendedPrefixLegendCounts.get("ZG1"), 3, `extended-prefix legend reads ZG1 count: ${JSON.stringify(extendedPrefixLegendResult.beads)}`);
   assert.equal(extendedPrefixLegendCounts.get("D4"), 2, `extended-prefix legend reads D4 count: ${JSON.stringify(extendedPrefixLegendResult.beads)}`);
+  assert.equal(extendedPrefixLegendCounts.get("ZG8"), 1, `extended-prefix legend reads ZG8 count: ${JSON.stringify(extendedPrefixLegendResult.beads)}`);
 
   const legendPatternBase64 = buildLegendPriorityPattern();
   const legendResult = await recognizePatternImageBase64(legendPatternBase64, gridPatternBase64);
@@ -1018,8 +1022,8 @@ const saveArtifacts = (
           "single-color grid counts H7=64",
           "generated two-color legend usage labels",
           "two-color legend counts F2=7, B2=3",
-          "extended single-letter MARD legend prefixes A/C/D are recognized",
-          "extended-prefix legend counts A1=5, C5=4, D4=2",
+          "extended single-letter and ZG-series MARD legend prefixes are recognized",
+          "extended-prefix legend counts A1=5, C5=4, ZG1=3, D4=2, ZG8=1",
           "generated complete legend usage labels",
           "legend-usage priority over conflicting grid counts",
           "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
