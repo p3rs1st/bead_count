@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T08:50:19.258Z",
+  "generatedAt": "2026-07-28T08:56:37.946Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "57d7a4d85842c17e81cbe1c22f159f79c540cf2167674131b6c9aa0f43c9f523"
+      "sha256": "46fc7d71a72e9ce981a205623b642f6ed87bb277ab093ebed8f23afc4815ac0b"
     },
     {
       "file": "App.tsx",
-      "sha256": "9ada75bcdbc23f542eaf358f2359843d7d6c3d957dead5379eb44389a6939220"
+      "sha256": "a1cfc1e8a7908a19c4dbe8b952115effbac105ff40fa366b261606bb4b4a59b9"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "78258758a1f05168cb6ed4ee252cf4692312ff354a6d6b26f5c152ac6637b4de"
+      "sha256": "7b58e267d86d8cbf2ac25364f061c96f970620f1a7819ce6805bd0f887de338a"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34529,
+      "bytes": 34357,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29457,
+      "bytes": 29713,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 32521,
+      "bytes": 31592,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 22523,
+      "bytes": 22582,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 88403,
+      "bytes": 88339,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 72870,
+      "bytes": 72406,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 54611,
+      "bytes": 63106,
       "width": 1081,
       "height": 1999
     },
@@ -191,7 +191,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 14,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -290,7 +290,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 14,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -658,7 +658,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 12
+        "sourceCheckCount": 15
       }
     ],
     "busyInteractionReports": [

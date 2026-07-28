@@ -414,7 +414,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 12,
+    sourceCheckCount: 15,
   },
 ];
 const expectedBusyInteractionReportEvidence = [

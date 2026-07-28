@@ -1253,6 +1253,13 @@ export default function App() {
     });
   };
 
+  const accountNameExists = (name: string, excludeAccountId = '') => {
+    const normalizedName = name.trim();
+    return stateRef.current?.accounts.some((account) =>
+      account.id !== excludeAccountId && account.name.trim() === normalizedName,
+    ) ?? false;
+  };
+
   const addAccount = async () => {
     if (isActionBusy()) {
       return;
@@ -1260,6 +1267,10 @@ export default function App() {
     const nextName = accountName.trim();
     if (!nextName) {
       notify('无法创建账号', '账号名称不能为空。', 'error');
+      return;
+    }
+    if (accountNameExists(nextName)) {
+      notify('无法创建账号', '已存在同名账号。', 'error');
       return;
     }
     const account = createAccount(nextName);
@@ -1325,6 +1336,10 @@ export default function App() {
     }
     if (!nextName) {
       notify('无法重命名', '账号名称不能为空。', 'error');
+      return;
+    }
+    if (accountNameExists(nextName, accountId)) {
+      notify('无法重命名', '已存在同名账号。', 'error');
       return;
     }
     const account = current.accounts.find((item) => item.id === accountId);

@@ -923,8 +923,23 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("账号名称不能为空。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("默认账号 切换")).toHaveCount(0);
+  await page.getByPlaceholder("新账号名称").fill("备用账号");
+  await page.getByRole("button", { name: "创建并切换" }).click();
+  await expect(operationNotice(page)).toContainText("无法创建账号");
+  await expect(operationNotice(page)).toContainText("已存在同名账号。");
+  await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
+  await expect(page.getByLabel("备用账号 切换")).toHaveCount(1);
 
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
+  await page.getByLabel("临时账号 重命名").click();
+  await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("主账号");
+  await page.getByText("保存", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("无法重命名");
+  await expect(operationNotice(page)).toContainText("已存在同名账号。");
+  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toHaveValue("主账号");
+  await page.getByText("取消", { exact: true }).click();
+  await expect(page.getByLabel("临时账号 切换")).toBeVisible();
+
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("旅行备用");
   await page.getByText("保存", { exact: true }).click();
@@ -975,6 +990,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account list shows pattern bead totals before account management",
         "account list shows low-stock replenishment needs before account management",
         "blank account creation shows failure notice and does not create a fallback account",
+        "duplicate account creation shows failure notice and preserves account list",
+        "duplicate account rename shows failure notice and preserves account name",
         "renamed account appears in account list and old name is removed",
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",
