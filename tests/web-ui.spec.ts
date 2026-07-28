@@ -952,6 +952,9 @@ test("busy states disable long-action controls before file selection completes",
   await excelImportButton.click();
   await expect(page.getByLabel("正在处理：导入 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "应用", exact: true })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("Excel 已导入");
 
@@ -963,6 +966,14 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：导入数据")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByLabel("优先级测试图纸 选择")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("优先级测试图纸 删除")).toHaveAttribute("aria-disabled", "true");
+  await page.getByText("账号", { exact: true }).click();
+  await expect(page.getByLabel("备用账号 切换")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("备用账号 重命名")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("备用账号 删除")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "创建并切换" })).toHaveAttribute("aria-disabled", "true");
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("数据已导入");
 
@@ -984,8 +995,11 @@ test("busy states disable long-action controls before file selection completes",
       checked: [
         "Excel import shows busy live region before file selection completes",
         "Excel import button is disabled while the file picker is pending",
+        "inventory mutating controls are disabled while a file action is pending",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
+        "pattern mutating controls are disabled while a file action is pending",
+        "account mutating controls are disabled while a file action is pending",
         "pattern import shows busy live region before image selection completes",
         "pattern import button is disabled while the file picker is pending",
         "long file-based actions still show completion notices after fixture selection",

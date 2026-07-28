@@ -320,6 +320,14 @@ const expectedBusyProtectedActionEvidence = [
     sourceCheckCount: 6,
   },
   {
+    id: "inventory-mutating-actions",
+    action: "single and batch inventory edits",
+    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    disabledControl: "批量应用",
+    completionFeedback: "库存已更新",
+    sourceCheckCount: 5,
+  },
+  {
     id: "backup-export",
     action: "full account backup export",
     busyLabels: ["导出数据"],
@@ -343,6 +351,22 @@ const expectedBusyProtectedActionEvidence = [
     completionFeedback: "导出图纸 Excel 完成",
     sourceCheckCount: 5,
   },
+  {
+    id: "pattern-mutating-actions",
+    action: "pattern deduct, rollback, and delete",
+    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
+    completionFeedback: "图纸已删除",
+    sourceCheckCount: 5,
+  },
+  {
+    id: "account-mutating-actions",
+    action: "account switch, rename, delete, and create",
+    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    disabledControl: "创建并切换",
+    completionFeedback: "账号已创建",
+    sourceCheckCount: 6,
+  },
 ];
 const expectedBusyInteractionReportEvidence = [
   {
@@ -352,8 +376,11 @@ const expectedBusyInteractionReportEvidence = [
     checkedItems: [
       "Excel import shows busy live region before file selection completes",
       "Excel import button is disabled while the file picker is pending",
+      "inventory mutating controls are disabled while a file action is pending",
       "backup import shows busy live region before file selection completes",
       "backup import disables data action buttons while the file picker is pending",
+      "pattern mutating controls are disabled while a file action is pending",
+      "account mutating controls are disabled while a file action is pending",
       "pattern import shows busy live region before image selection completes",
       "pattern import button is disabled while the file picker is pending",
       "long file-based actions still show completion notices after fixture selection",

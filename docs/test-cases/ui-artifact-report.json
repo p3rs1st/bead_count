@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T03:52:24.451Z",
+  "generatedAt": "2026-07-28T04:01:52.212Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "448dc0788815c958bb5e7748d582084f9e95e5b90111376a30c62f3112d54aeb"
+      "sha256": "a80295a121cbfd71427bf312e4153a62fe95a443b71a3e11e47ebe43018a7875"
     },
     {
       "file": "App.tsx",
-      "sha256": "b041c87db647021b5fb4082e808a902f8f61a10246bfc0ae28454940a8a27ff9"
+      "sha256": "abb89e0283957b4439d680a88837d1ce0e001002b3280215cb8f68e9310e1716"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9c44e4c96d058857fe92f5cc2ef72ada1b34694ed40a32592957d0e7f727c61e"
+      "sha256": "c6c1cbf6413f2d0abc0aadc79c67beabd2bec59ff4fccae447049ebd7fba1620"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31547,
+      "bytes": 31356,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 18273,
+      "bytes": 18334,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 17265,
+      "bytes": 17266,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 69443,
+      "bytes": 77322,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 39070,
+      "bytes": 45432,
       "width": 1081,
       "height": 1999
     },
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 7,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 7,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -499,6 +499,19 @@
         "sourceCheckCount": 6
       },
       {
+        "id": "inventory-mutating-actions",
+        "action": "single and batch inventory edits",
+        "busyLabels": [
+          "导入 Excel",
+          "导入数据",
+          "选择图纸",
+          "识别图纸"
+        ],
+        "disabledControl": "批量应用",
+        "completionFeedback": "库存已更新",
+        "sourceCheckCount": 5
+      },
+      {
         "id": "backup-export",
         "action": "full account backup export",
         "busyLabels": [
@@ -527,6 +540,32 @@
         "disabledControl": "accessibilityLabel={`${pattern.name} 导出`}",
         "completionFeedback": "导出图纸 Excel 完成",
         "sourceCheckCount": 5
+      },
+      {
+        "id": "pattern-mutating-actions",
+        "action": "pattern deduct, rollback, and delete",
+        "busyLabels": [
+          "导入 Excel",
+          "导入数据",
+          "选择图纸",
+          "识别图纸"
+        ],
+        "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
+        "completionFeedback": "图纸已删除",
+        "sourceCheckCount": 5
+      },
+      {
+        "id": "account-mutating-actions",
+        "action": "account switch, rename, delete, and create",
+        "busyLabels": [
+          "导入 Excel",
+          "导入数据",
+          "选择图纸",
+          "识别图纸"
+        ],
+        "disabledControl": "创建并切换",
+        "completionFeedback": "账号已创建",
+        "sourceCheckCount": 6
       }
     ],
     "busyInteractionReports": [
@@ -540,8 +579,11 @@
         "checkedItems": [
           "Excel import shows busy live region before file selection completes",
           "Excel import button is disabled while the file picker is pending",
+          "inventory mutating controls are disabled while a file action is pending",
           "backup import shows busy live region before file selection completes",
           "backup import disables data action buttons while the file picker is pending",
+          "pattern mutating controls are disabled while a file action is pending",
+          "account mutating controls are disabled while a file action is pending",
           "pattern import shows busy live region before image selection completes",
           "pattern import button is disabled while the file picker is pending",
           "long file-based actions still show completion notices after fixture selection"

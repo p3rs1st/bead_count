@@ -476,6 +476,9 @@ export default function App() {
   };
 
   const onSingleApply = async () => {
+    if (isBusy) {
+      return;
+    }
     const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
     if (!delta) {
       notify('无法操作', '请填写 mard 或 coco，并填写有效数量。', 'error');
@@ -502,6 +505,9 @@ export default function App() {
   };
 
   const onBatchApply = async () => {
+    if (isBusy) {
+      return;
+    }
     await applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新');
     setBatchDelta('');
   };
@@ -529,6 +535,9 @@ export default function App() {
   };
 
   const fillCollectionToBatch = (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {
+    if (isBusy) {
+      return;
+    }
     const collection = COLOR_COLLECTIONS.find((item) => item.id === collectionId);
     if (!collection) {
       return;
@@ -688,6 +697,9 @@ export default function App() {
   };
 
   const deductPattern = async (pattern: Pattern, force: boolean) => {
+    if (isBusy) {
+      return;
+    }
     if (!canDeductPattern(pattern)) {
       return;
     }
@@ -705,6 +717,9 @@ export default function App() {
   };
 
   const onPatternUsePress = (pattern: Pattern) => {
+    if (isBusy) {
+      return;
+    }
     if (!canDeductPattern(pattern)) {
       return;
     }
@@ -712,6 +727,9 @@ export default function App() {
   };
 
   const rollbackPattern = async (pattern: Pattern) => {
+    if (isBusy) {
+      return;
+    }
     if (!canRollbackPattern(pattern)) {
       return;
     }
@@ -724,6 +742,9 @@ export default function App() {
   };
 
   const confirmDeletePattern = async (pattern: Pattern) => {
+    if (isBusy) {
+      return;
+    }
     await updateActiveData((data) => ({
       ...data,
       patterns: data.patterns.filter((item) => item.id !== pattern.id),
@@ -831,6 +852,9 @@ export default function App() {
   };
 
   const addAccount = async () => {
+    if (isBusy) {
+      return;
+    }
     const account = createAccount(accountName);
     await updateState((current) => ({
       activeAccountId: account.id,
@@ -847,6 +871,9 @@ export default function App() {
   };
 
   const switchAccount = async (accountId: string) => {
+    if (isBusy) {
+      return;
+    }
     const current = stateRef.current;
     if (!current) {
       return;
@@ -860,6 +887,9 @@ export default function App() {
   };
 
   const startRenameAccount = (accountId: string, name: string) => {
+    if (isBusy) {
+      return;
+    }
     setEditingAccountId(accountId);
     setEditingAccountName(name);
   };
@@ -870,6 +900,9 @@ export default function App() {
   };
 
   const saveRenameAccount = async () => {
+    if (isBusy) {
+      return;
+    }
     const current = stateRef.current;
     const accountId = editingAccountId;
     const nextName = editingAccountName.trim();
@@ -896,6 +929,9 @@ export default function App() {
   };
 
   const requestDeleteAccount = (accountId: string) => {
+    if (isBusy) {
+      return;
+    }
     const current = stateRef.current;
     if (!current) {
       return;
@@ -908,6 +944,9 @@ export default function App() {
   };
 
   const confirmDeleteAccount = async () => {
+    if (isBusy) {
+      return;
+    }
     const current = stateRef.current;
     const account = deleteAccountTarget;
     if (!current || !account) {
@@ -1021,8 +1060,14 @@ export default function App() {
                 onChangeText={setSingleDelta}
                 keyboardType={numericKeyboard}
               />
-              <Pressable style={styles.primaryButton} onPress={onSingleApply}>
-                <Text style={styles.primaryButtonText}>应用</Text>
+              <Pressable
+                style={[styles.primaryButton, isBusy && styles.disabledButton]}
+                disabled={isBusy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                onPress={onSingleApply}
+              >
+                <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>应用</Text>
               </Pressable>
             </View>
 
@@ -1057,8 +1102,15 @@ export default function App() {
             <Text style={styles.sectionTitle}>批量增删</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.collectionChips}>
               {COLOR_COLLECTIONS.map((collection) => (
-                <Pressable key={collection.id} style={styles.collectionChip} onPress={() => fillCollectionToBatch(collection.id)}>
-                  <Text style={styles.collectionChipText}>{collection.label}</Text>
+                <Pressable
+                  key={collection.id}
+                  style={[styles.collectionChip, isBusy && styles.disabledButton]}
+                  disabled={isBusy}
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                  onPress={() => fillCollectionToBatch(collection.id)}
+                >
+                  <Text style={[styles.collectionChipText, isBusy && styles.disabledButtonText]}>{collection.label}</Text>
                 </Pressable>
               ))}
             </ScrollView>
@@ -1078,8 +1130,14 @@ export default function App() {
                 onChangeText={setBatchDelta}
                 keyboardType={numericKeyboard}
               />
-              <Pressable style={styles.primaryButton} onPress={onBatchApply}>
-                <Text style={styles.primaryButtonText}>批量应用</Text>
+              <Pressable
+                style={[styles.primaryButton, isBusy && styles.disabledButton]}
+                disabled={isBusy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                onPress={onBatchApply}
+              >
+                <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>批量应用</Text>
               </Pressable>
               <Pressable style={styles.compactSecondaryButton} onPress={resetBatchInput}>
                 <Text style={styles.compactSecondaryButtonText}>重置</Text>
@@ -1175,24 +1233,24 @@ export default function App() {
                         <Text style={styles.smallButtonText}>放大</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, !canDeduct && styles.disabledButton]}
-                        disabled={!canDeduct}
+                        style={[styles.smallButton, (!canDeduct || isBusy) && styles.disabledButton]}
+                        disabled={!canDeduct || isBusy}
                         accessibilityRole="button"
-                        accessibilityState={{ disabled: !canDeduct }}
+                        accessibilityState={{ disabled: !canDeduct || isBusy, busy: isBusy }}
                         accessibilityLabel={`${pattern.name} 选择`}
                         onPress={() => onPatternUsePress(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, !canDeduct && styles.disabledButtonText]}>选择</Text>
+                        <Text style={[styles.smallButtonText, (!canDeduct || isBusy) && styles.disabledButtonText]}>选择</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, !canRollback && styles.disabledButton]}
-                        disabled={!canRollback}
+                        style={[styles.smallButton, (!canRollback || isBusy) && styles.disabledButton]}
+                        disabled={!canRollback || isBusy}
                         accessibilityRole="button"
-                        accessibilityState={{ disabled: !canRollback }}
+                        accessibilityState={{ disabled: !canRollback || isBusy, busy: isBusy }}
                         accessibilityLabel={`${pattern.name} 回退`}
                         onPress={() => rollbackPattern(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, !canRollback && styles.disabledButtonText]}>回退</Text>
+                        <Text style={[styles.smallButtonText, (!canRollback || isBusy) && styles.disabledButtonText]}>回退</Text>
                       </Pressable>
                       <Pressable
                         style={[styles.smallButton, (!canInspect || isBusy) && styles.disabledButton]}
@@ -1204,8 +1262,15 @@ export default function App() {
                       >
                         <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>导出</Text>
                       </Pressable>
-                      <Pressable style={styles.dangerSmallButton} accessibilityLabel={`${pattern.name} 删除`} onPress={() => setDeletePatternId(pattern.id)}>
-                        <Text style={styles.dangerSmallButtonText}>删除</Text>
+                      <Pressable
+                        style={[styles.dangerSmallButton, isBusy && styles.disabledButton]}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        accessibilityLabel={`${pattern.name} 删除`}
+                        onPress={() => setDeletePatternId(pattern.id)}
+                      >
+                        <Text style={[styles.dangerSmallButtonText, isBusy && styles.disabledButtonText]}>删除</Text>
                       </Pressable>
                     </View>
                   </View>
@@ -1273,16 +1338,25 @@ export default function App() {
                         <Pressable style={styles.compactSecondaryButton} onPress={cancelRenameAccount}>
                           <Text style={styles.compactSecondaryButtonText}>取消</Text>
                         </Pressable>
-                        <Pressable style={styles.primaryButton} onPress={saveRenameAccount}>
-                          <Text style={styles.primaryButtonText}>保存</Text>
+                        <Pressable
+                          style={[styles.primaryButton, isBusy && styles.disabledButton]}
+                          disabled={isBusy}
+                          accessibilityRole="button"
+                          accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                          onPress={saveRenameAccount}
+                        >
+                          <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>保存</Text>
                         </Pressable>
                       </View>
                     </View>
                   ) : (
                     <>
                       <Pressable
-                        style={styles.accountMain}
+                        style={[styles.accountMain, isBusy && styles.disabledButton]}
                         accessibilityLabel={`${account.name} 切换`}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
                         onPress={() => switchAccount(account.id)}
                       >
                         <View style={styles.accountTitleRow}>
@@ -1295,19 +1369,24 @@ export default function App() {
                       </Pressable>
                       <View style={styles.accountActions}>
                         <Pressable
-                          style={styles.smallButton}
+                          style={[styles.smallButton, isBusy && styles.disabledButton]}
                           accessibilityLabel={`${account.name} 重命名`}
+                          disabled={isBusy}
+                          accessibilityRole="button"
+                          accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           onPress={() => startRenameAccount(account.id, account.name)}
                         >
-                          <Text style={styles.smallButtonText}>重命名</Text>
+                          <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>重命名</Text>
                         </Pressable>
                         <Pressable
-                          style={[styles.dangerSmallButton, isOnlyAccount && styles.disabledButton]}
+                          style={[styles.dangerSmallButton, (isOnlyAccount || isBusy) && styles.disabledButton]}
                           accessibilityLabel={`${account.name} 删除`}
-                          disabled={isOnlyAccount}
+                          disabled={isOnlyAccount || isBusy}
+                          accessibilityRole="button"
+                          accessibilityState={{ disabled: isOnlyAccount || isBusy, busy: isBusy }}
                           onPress={() => requestDeleteAccount(account.id)}
                         >
-                          <Text style={[styles.dangerSmallButtonText, isOnlyAccount && styles.disabledButtonText]}>删除</Text>
+                          <Text style={[styles.dangerSmallButtonText, (isOnlyAccount || isBusy) && styles.disabledButtonText]}>删除</Text>
                         </Pressable>
                       </View>
                     </>
@@ -1316,8 +1395,14 @@ export default function App() {
               );
             })}
             <TextInput style={styles.inputFull} placeholder="新账号名称" value={accountName} onChangeText={setAccountName} />
-            <Pressable style={styles.primaryButtonWide} onPress={addAccount}>
-              <Text style={styles.primaryButtonText}>创建并切换</Text>
+            <Pressable
+              style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
+              disabled={isBusy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              onPress={addAccount}
+            >
+              <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>创建并切换</Text>
             </Pressable>
           </View>
         ) : null}
@@ -1400,19 +1485,23 @@ export default function App() {
                 <Text style={styles.compactSecondaryButtonText}>取消</Text>
               </Pressable>
               <Pressable
-                style={[styles.primaryButton, patternActionShortage.length > 0 && styles.disabledButton]}
-                disabled={patternActionShortage.length > 0 || !patternAction}
+                style={[styles.primaryButton, (patternActionShortage.length > 0 || isBusy) && styles.disabledButton]}
+                disabled={patternActionShortage.length > 0 || !patternAction || isBusy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: patternActionShortage.length > 0 || !patternAction || isBusy, busy: isBusy }}
                 onPress={() => patternAction && deductPattern(patternAction, false)}
               >
-                <Text style={[styles.primaryButtonText, patternActionShortage.length > 0 && styles.disabledButtonText]}>数量扣减</Text>
+                <Text style={[styles.primaryButtonText, (patternActionShortage.length > 0 || isBusy) && styles.disabledButtonText]}>数量扣减</Text>
               </Pressable>
               {patternActionShortage.length ? (
                 <Pressable
-                  style={styles.dangerButton}
-                  disabled={!patternAction}
+                  style={[styles.dangerButton, isBusy && styles.disabledButton]}
+                  disabled={!patternAction || isBusy}
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: !patternAction || isBusy, busy: isBusy }}
                   onPress={() => patternAction && deductPattern(patternAction, true)}
                 >
-                  <Text style={styles.dangerButtonText}>数量强制扣减</Text>
+                  <Text style={[styles.dangerButtonText, isBusy && styles.disabledButtonText]}>数量强制扣减</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -1430,11 +1519,13 @@ export default function App() {
                 <Text style={styles.compactSecondaryButtonText}>取消</Text>
               </Pressable>
               <Pressable
-                style={styles.dangerButton}
-                disabled={!deletePatternTarget}
+                style={[styles.dangerButton, isBusy && styles.disabledButton]}
+                disabled={!deletePatternTarget || isBusy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !deletePatternTarget || isBusy, busy: isBusy }}
                 onPress={() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)}
               >
-                <Text style={styles.dangerButtonText}>删除</Text>
+                <Text style={[styles.dangerButtonText, isBusy && styles.disabledButtonText]}>删除</Text>
               </Pressable>
             </View>
           </View>
@@ -1451,12 +1542,14 @@ export default function App() {
                 <Text style={styles.compactSecondaryButtonText}>取消</Text>
               </Pressable>
               <Pressable
-                style={styles.dangerButton}
+                style={[styles.dangerButton, isBusy && styles.disabledButton]}
                 accessibilityLabel="确认删除账号"
-                disabled={!deleteAccountTarget}
+                disabled={!deleteAccountTarget || isBusy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !deleteAccountTarget || isBusy, busy: isBusy }}
                 onPress={confirmDeleteAccount}
               >
-                <Text style={styles.dangerButtonText}>删除账号</Text>
+                <Text style={[styles.dangerButtonText, isBusy && styles.disabledButtonText]}>删除账号</Text>
               </Pressable>
             </View>
           </View>
