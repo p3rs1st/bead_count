@@ -108,7 +108,7 @@ Suggested names:
 | `native-pattern-generated-grid` | `native-pattern-generated-grid-busy.png`, `native-pattern-generated-grid-detail.png`, `native-pattern-generated-grid-notes.txt` |
 | `native-pattern-downloaded-webp` | `native-pattern-downloaded-webp-picker.png`, `native-pattern-downloaded-webp-result.png`, `native-pattern-downloaded-webp-notes.txt` |
 | `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-after.png`, `native-backup-import-notes.txt` |
-| `native-export-share-sheets` | `native-export-share-sheet.png`, `native-export-completion.png`, `native-export-share-sheets-notes.txt` |
+| `native-export-share-sheets` | `native-export-share-sheets-share-sheet.png`, `native-export-share-sheets-completion.png`, `native-export-share-sheets-notes.txt` |
 | `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png` or `native-runtime-responsiveness.mp4`, `native-runtime-responsiveness-notes.txt` |
 | `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
 | `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-screens.png`, plus any other native screenshots or videos that show reviewed screens |

@@ -67,8 +67,8 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-notes.txt`,
   ],
   "native-export-share-sheets": [
-    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheet.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-export-completion.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-share-sheet.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-completion.png`,
     `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-notes.txt`,
   ],
   "native-runtime-responsiveness": [
