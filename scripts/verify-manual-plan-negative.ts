@@ -161,6 +161,20 @@ const writeIfMissing = (filePath: string, write: () => void) => {
     createdBaseEvidencePaths.push(filePath);
   }
 };
+const DEVICE_PROPS_COMMAND =
+  "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5554 shell getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi";
+const wrappedDevicePropsEvidence = (props: string[]) =>
+  [
+    `$ ${DEVICE_PROPS_COMMAND}`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    ...props,
+    "",
+    "stderr:",
+    "",
+  ].join("\n");
 const ensureTemporaryBaseDeviceEvidence = () => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices);
@@ -183,7 +197,7 @@ const ensureTemporaryBaseDeviceEvidence = () => {
   );
   writeFileSync(
     BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
-    "Google\nPixel 6\n15\n35\nx86_64\n",
+    wrappedDevicePropsEvidence(["Google", "Pixel 6", "15", "35", "x86_64"]),
   );
   writeSubstantivePng(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
 };
@@ -544,7 +558,21 @@ const negativeCases: NegativeCase[] = [
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
-      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps, "Pixel 6\n");
+      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps, wrappedDevicePropsEvidence(["Pixel 6"]));
+    },
+  },
+  {
+    id: "passed-base-device-props-raw-lines",
+    expectedError: /passed base device evidence must include device getprop command/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps, "Google\nPixel 6\n15\n35\nx86_64\n");
     },
   },
   {
@@ -558,7 +586,10 @@ const negativeCases: NegativeCase[] = [
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
-      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps, "unknown\nPixel 6\n15\n35\nx86_64\n");
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
+        wrappedDevicePropsEvidence(["unknown", "Pixel 6", "15", "35", "x86_64"]),
+      );
     },
   },
   {

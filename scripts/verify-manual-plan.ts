@@ -376,12 +376,22 @@ const assertAdbDevicesEvidence = (caseId: string, value: string) => {
   assert(adbDevicesHasOnlineDevice(value), `${caseId} passed base device evidence must include an online adb device`);
 };
 
+const commandStdoutLines = (value: string) => {
+  const lines = value.split(/\r?\n/);
+  const stdoutIndex = lines.findIndex((line) => line.trim() === "stdout:");
+  const stderrIndex = lines.findIndex((line, index) => index > stdoutIndex && line.trim() === "stderr:");
+  if (stdoutIndex === -1 || stderrIndex === -1) {
+    return [];
+  }
+  return lines.slice(stdoutIndex + 1, stderrIndex).map((line) => line.trim()).filter(Boolean);
+};
+
 const assertDevicePropsEvidence = (caseId: string) => {
   const devicePropsPath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
-  const props = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8")
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
+  const devicePropsText = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8");
+  assert(/getprop ro\.product\.manufacturer/.test(devicePropsText), `${caseId} passed base device evidence must include device getprop command`);
+  assert(/exitCode=0/.test(devicePropsText), `${caseId} passed base device evidence must include successful device getprop exitCode`);
+  const props = commandStdoutLines(devicePropsText);
   assert(props.length >= 5, `${caseId} passed base device evidence must include manufacturer, model, OS, SDK, and ABI`);
   assert(/^\d+$/.test(props[3]), `${caseId} passed base device evidence must include numeric Android SDK`);
   const propLabels = ["manufacturer", "model", "OS", "SDK", "ABI"];
