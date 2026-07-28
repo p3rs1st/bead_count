@@ -230,6 +230,28 @@ const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact:
 const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5");
 const batchDeltaInput = (page: Page) => page.getByPlaceholder("每种同增删数量，可留空用每行数量");
 const accountNameInput = (page: Page) => page.getByRole("textbox", { name: "账号名称", exact: true });
+const failNextStateSave = async (page: Page, errorMessage: string) => {
+  await page.evaluate(({ storageKey, message }) => {
+    const originalSetItem = Storage.prototype.setItem;
+    let failNextStateSave = true;
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem = () => {
+      Storage.prototype.setItem = originalSetItem;
+    };
+    Storage.prototype.setItem = function setItemWithOneFailure(key: string, value: string) {
+      if (failNextStateSave && key === storageKey) {
+        failNextStateSave = false;
+        throw new Error(message);
+      }
+      return originalSetItem.call(this, key, value);
+    };
+  }, { storageKey: STORAGE_KEY, message: errorMessage });
+};
+const restoreStateSave = async (page: Page) => {
+  await page.evaluate(() => {
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
+    delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
+  });
+};
 
 const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
   await page.getByText("数据", { exact: true }).click();
@@ -2006,20 +2028,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   const deductButton = page.getByRole("button", { name: "数量扣减" });
-  await page.evaluate((storageKey: string) => {
-    const originalSetItem = Storage.prototype.setItem;
-    let failNextStateSave = true;
-    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem = () => {
-      Storage.prototype.setItem = originalSetItem;
-    };
-    Storage.prototype.setItem = function setItemWithOneFailure(key: string, value: string) {
-      if (failNextStateSave && key === storageKey) {
-        failNextStateSave = false;
-        throw new Error("模拟图纸扣减保存失败");
-      }
-      return originalSetItem.call(this, key, value);
-    };
-  }, STORAGE_KEY);
+  await failNextStateSave(page, "模拟图纸扣减保存失败");
   await deductButton.click();
   await expect(operationNotice(page)).toContainText("保存图纸");
   await expect(operationNotice(page)).toContainText("模拟图纸扣减保存失败");
@@ -2038,10 +2047,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       patternStatus: data?.patterns?.find((item) => item.name === "库存充足图纸")?.status,
     };
   }, STORAGE_KEY)).resolves.toEqual({ f2: 40, patternStatus: "available" });
-  await page.evaluate(() => {
-    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
-    delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
-  });
+  await restoreStateSave(page);
   await deductButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deductButton).toHaveAttribute("aria-disabled", "true");
@@ -2065,13 +2071,32 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("28", { exact: true }).first()).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();
-  await page.getByLabel("库存充足图纸 回退").click();
+  const enoughPatternRollbackButton = page.getByLabel("库存充足图纸 回退");
+  await failNextStateSave(page, "模拟图纸回退保存失败");
+  await enoughPatternRollbackButton.click();
+  await expect(operationNotice(page)).toContainText("模拟图纸回退保存失败");
+  await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
+  await expect(enoughPatternRollbackButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      dataByAccount?: Record<string, { inventory?: Array<{ mard?: string; count?: number }>; patterns?: Array<{ name?: string; status?: string }> }>;
+    };
+    const data = saved.dataByAccount?.[saved.activeAccountId as string];
+    return {
+      f2: data?.inventory?.find((item) => item.mard === "F2")?.count,
+      patternStatus: data?.patterns?.find((item) => item.name === "库存充足图纸")?.status,
+    };
+  }, STORAGE_KEY)).resolves.toEqual({ f2: 28, patternStatus: "deducted" });
+  await restoreStateSave(page);
+  await enoughPatternRollbackButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
-  await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
+  await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
+  await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
@@ -2134,6 +2159,23 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
   const deletePatternButton = page.getByRole("button", { name: "确认删除图纸" });
+  await failNextStateSave(page, "模拟图纸删除保存失败");
+  await deletePatternButton.click();
+  await expect(operationNotice(page)).toContainText("模拟图纸删除保存失败");
+  await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
+  await expect(deletePatternButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消删除图纸")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      dataByAccount?: Record<string, { patterns?: Array<{ name?: string }> }>;
+    };
+    const data = saved.dataByAccount?.[saved.activeAccountId as string];
+    return data?.patterns?.map((item) => item.name).sort();
+  }, STORAGE_KEY)).resolves.toEqual(["库存不足图纸", "库存充足图纸"]);
+  await restoreStateSave(page);
   await deletePatternButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deletePatternButton).toHaveAttribute("aria-disabled", "true");
@@ -2171,6 +2213,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail and zoom entry points are disabled while local persistence is pending",
         "deducted pattern disables repeat deduct and enables rollback",
         "pattern rollback through UI",
+        "pattern rollback save failure keeps deducted state and inventory",
         "pattern rollback shows busy state while local persistence is pending",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
@@ -2185,6 +2228,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern workbook downloaded content matches selected pattern beads",
         "pattern delete confirmation through UI",
         "pattern delete confirmation exposes an explicit confirm label",
+        "pattern delete save failure keeps confirmation open and restores pattern list",
         "pattern delete shows busy state while local persistence is pending",
         "pattern delete cancel is disabled while local persistence is pending",
         "visible completion notices after pattern actions",

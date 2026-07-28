@@ -19,6 +19,7 @@
     "pattern detail and zoom entry points are disabled while local persistence is pending",
     "deducted pattern disables repeat deduct and enables rollback",
     "pattern rollback through UI",
+    "pattern rollback save failure keeps deducted state and inventory",
     "pattern rollback shows busy state while local persistence is pending",
     "rolled back pattern re-enables deduct and disables rollback",
     "shortage explanation through UI",
@@ -33,6 +34,7 @@
     "pattern workbook downloaded content matches selected pattern beads",
     "pattern delete confirmation through UI",
     "pattern delete confirmation exposes an explicit confirm label",
+    "pattern delete save failure keeps confirmation open and restores pattern list",
     "pattern delete shows busy state while local persistence is pending",
     "pattern delete cancel is disabled while local persistence is pending",
     "visible completion notices after pattern actions"

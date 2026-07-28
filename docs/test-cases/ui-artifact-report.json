@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T16:48:37.612Z",
+  "generatedAt": "2026-07-28T16:56:29.257Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e8c33efb1d3e05ffbdf5a647995ec027ee39b2313d280fe8a93ecdc1cbe28f81"
+      "sha256": "f87b44bd1655b4869bea8ae76e9ba281ac5bf482375099c40e70c843a3ae1ffc"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "162fe0dedb5b94a4ac7a2a1e407f564b1fca3857324ad47f4671aea535cd30b2"
+      "sha256": "c78134a6b23ed8e7a8edcea119dec11857c66c9c0a7ec9fca21b49ae79ef121d"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34180,
+      "bytes": 30722,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129954,
+      "bytes": 125007,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 79049,
+      "bytes": 79417,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 35,
+      "checkedCount": 37,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 35,
+      "checkedCount": 37,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -574,6 +574,26 @@
           "mobile-pattern-actions-report.json"
         ],
         "checkedItem": "pattern deduct save failure keeps action dialog and restores inventory",
+        "reportCount": 2
+      },
+      {
+        "id": "pattern-rollback-save-failure",
+        "action": "pattern rollback save failure",
+        "reports": [
+          "desktop-pattern-actions-report.json",
+          "mobile-pattern-actions-report.json"
+        ],
+        "checkedItem": "pattern rollback save failure keeps deducted state and inventory",
+        "reportCount": 2
+      },
+      {
+        "id": "pattern-delete-save-failure",
+        "action": "pattern delete save failure",
+        "reports": [
+          "desktop-pattern-actions-report.json",
+          "mobile-pattern-actions-report.json"
+        ],
+        "checkedItem": "pattern delete save failure keeps confirmation open and restores pattern list",
         "reportCount": 2
       },
       {

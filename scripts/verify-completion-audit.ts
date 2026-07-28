@@ -384,6 +384,20 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "pattern-rollback-save-failure",
+    action: "pattern rollback save failure",
+    reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItem: "pattern rollback save failure keeps deducted state and inventory",
+    reportCount: 2,
+  },
+  {
+    id: "pattern-delete-save-failure",
+    action: "pattern delete save failure",
+    reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItem: "pattern delete save failure keeps confirmation open and restores pattern list",
+    reportCount: 2,
+  },
+  {
     id: "generated-pattern-import",
     action: "generated pattern image import",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],

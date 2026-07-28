@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-28T16:48:39.177Z",
+  "generatedAt": "2026-07-28T16:56:30.809Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d7a67e7f42a8daa0a687c0278683c6943faf2bc60feea589401e39661bb0bc6e"
+      "sha256": "36cb8491ad5939c2a88d9814815dd59b95f3f1e75dbfb7539bfcf9072d5ba31a"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "162fe0dedb5b94a4ac7a2a1e407f564b1fca3857324ad47f4671aea535cd30b2"
+      "sha256": "c78134a6b23ed8e7a8edcea119dec11857c66c9c0a7ec9fca21b49ae79ef121d"
     }
   ],
   "contracts": [
@@ -203,7 +203,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 41,
+      "sourceCheckCount": 43,
       "reportEvidence": [
         {
           "reports": [
@@ -224,6 +224,8 @@
           "checkedItems": [
             "pattern workbook download through UI",
             "pattern deduct save failure keeps action dialog and restores inventory",
+            "pattern rollback save failure keeps deducted state and inventory",
+            "pattern delete save failure keeps confirmation open and restores pattern list",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
             "pattern rollback shows busy state while local persistence is pending",

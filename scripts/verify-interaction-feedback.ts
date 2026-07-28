@@ -317,6 +317,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
       { file: "tests/web-ui.spec.ts", snippet: "account rename save failure keeps editable name and restores account list" },
       { file: "tests/web-ui.spec.ts", snippet: "account delete save failure keeps confirmation open and restores account list" },
+      { file: "tests/web-ui.spec.ts", snippet: "pattern rollback save failure keeps deducted state and inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "pattern delete save failure keeps confirmation open and restores pattern list" },
     ],
     reportEvidence: [
       {
@@ -331,6 +333,8 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "pattern workbook download through UI",
           "pattern deduct save failure keeps action dialog and restores inventory",
+          "pattern rollback save failure keeps deducted state and inventory",
+          "pattern delete save failure keeps confirmation open and restores pattern list",
           "pattern deduct shows busy state while local persistence is pending",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "pattern rollback shows busy state while local persistence is pending",
