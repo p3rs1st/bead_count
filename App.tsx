@@ -1828,6 +1828,7 @@ export default function App() {
                 style={[styles.primaryButton, isBusy && styles.disabledButton]}
                 disabled={isBusy}
                 accessibilityRole="button"
+                accessibilityLabel="应用单色库存"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={onSingleApply}
               >
@@ -2898,6 +2899,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(12, 18, 24, 0.18)',
     paddingHorizontal: 18,
     paddingTop: 126,
+    zIndex: 40,
+    elevation: 40,
   },
   dropdownPanel: {
     maxHeight: 420,
@@ -2911,6 +2914,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.18,
     shadowRadius: 14,
     elevation: 10,
+    zIndex: 41,
   },
   dropdownTitle: {
     color: '#1C242C',
@@ -2945,6 +2949,7 @@ const styles = StyleSheet.create({
     borderColor: '#B9C2CC',
     backgroundColor: '#FFFFFF',
     overflow: 'hidden',
+    zIndex: 42,
   },
   suggestionItem: {
     minHeight: 40,
@@ -2952,6 +2957,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#EDF1F5',
     paddingHorizontal: 12,
+    zIndex: 43,
   },
   suggestionText: {
     color: '#1C242C',

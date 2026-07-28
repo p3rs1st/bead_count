@@ -897,7 +897,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleMardInput, "F2");
   await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 · 应用后 25");
-  await page.getByText("应用", { exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存已更新");
   await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。");
@@ -919,7 +919,7 @@ test("single and batch inventory edits plus account creation work from UI contro
       return originalSetItem.call(this, key, value);
     };
   }, STORAGE_KEY);
-  await page.getByText("应用", { exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("保存库存");
   await expect(operationNotice(page)).toContainText("模拟保存失败");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
@@ -930,13 +930,13 @@ test("single and batch inventory edits plus account creation work from UI contro
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
   });
-  await page.getByText("应用", { exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 2 色 · 30 个")).toBeVisible();
 
   await replaceInputValue(singleCocoInput, "F08");
   await replaceInputValue(singleDeltaInput, "-50");
   await expect(page.getByLabel("单色预览")).toContainText("M B2 / C F08 · 当前 5 · 变化 -50 · 应用后 0");
-  await page.getByText("应用", { exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
@@ -1113,7 +1113,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleCocoInput).toHaveValue("H07");
 
   await replaceInputValue(singleDeltaInput, "");
-  await page.getByText("应用", { exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
@@ -1121,7 +1121,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleMardInput, "F2");
   await replaceInputValue(singleCocoInput, "");
   await replaceInputValue(singleDeltaInput, "0.5");
-  await page.getByText("应用", { exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
@@ -1129,7 +1129,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleMardInput, "");
   await replaceInputValue(singleCocoInput, "");
   await replaceInputValue(singleDeltaInput, "abc");
-  await page.getByText("应用", { exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
@@ -2055,9 +2055,9 @@ test("busy states disable long-action controls before file selection completes",
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByPlaceholder("mard").first().fill("H7");
   await page.getByPlaceholder("数量，负数为删").fill("4");
-  await page.getByRole("button", { name: "应用", exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
-  await expect(page.getByRole("button", { name: "应用", exact: true })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByPlaceholder("mard").first()).not.toBeEditable();
   await expect(page.getByPlaceholder("数量，负数为删")).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("库存已更新");
@@ -2077,7 +2077,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByPlaceholder("数量，负数为删")).not.toBeEditable();
   await expect(batchCodesInput(page)).not.toBeEditable();
   await expect(batchDeltaInput(page)).not.toBeEditable();
-  await expect(page.getByRole("button", { name: "应用", exact: true })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
@@ -2223,13 +2223,13 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await expect(corruptPage.getByText("默认账号 · 0 色 · 0 个")).toBeVisible();
   await replaceInputValue(corruptPage.getByPlaceholder("mard").first(), "C5");
   await replaceInputValue(corruptPage.getByPlaceholder("数量，负数为删"), "3");
-  await corruptPage.getByText("应用", { exact: true }).click();
+  await corruptPage.getByLabel("应用单色库存").click();
   await expect(corruptPage.getByText("默认账号 · 1 色 · 3 个")).toBeVisible();
   await corruptPage.close();
 
   await replaceInputValue(page.getByPlaceholder("mard").first(), "F2");
   await replaceInputValue(page.getByPlaceholder("数量，负数为删"), "22");
-  await page.getByText("应用", { exact: true }).click();
+  await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 1 色 · 22 个")).toBeVisible();
 
   await page.getByText("账号", { exact: true }).click();

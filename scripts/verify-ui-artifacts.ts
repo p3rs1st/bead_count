@@ -615,6 +615,7 @@ const busyProtectedActionCoverage = [
       "if (saved) {\n      setSingleDelta('');\n    }",
       "const clearSingleEditInput = () => {",
       "setSingleMard('');\n    setSingleCoco('');\n    setSingleDelta('');",
+      'accessibilityLabel="应用单色库存"',
       "accessibilityLabel=\"清空单色编辑\"",
       "const ignoredDetail = preview.ignored",
       "applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`)",
