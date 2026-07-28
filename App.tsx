@@ -2015,6 +2015,7 @@ export default function App() {
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
               accessibilityRole="button"
+              accessibilityLabel="导入 Excel 库存增删记录"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportExcel}
             >
@@ -2187,6 +2188,7 @@ export default function App() {
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}
               accessibilityRole="button"
+              accessibilityLabel="选择图纸图片并识别"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportPattern}
             >

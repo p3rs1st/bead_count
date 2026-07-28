@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T23:50:02.441Z",
+  "generatedAt": "2026-07-28T23:59:15.941Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ebee1c043e7c579927167e55141b3f31bb95288ee6455ca9de9ffb52a6c652cd"
+      "sha256": "71dc16fcbd5d55164933f5ee8b813edbf1a4113ace0bf95a754e494f93592fd1"
     },
     {
       "file": "App.tsx",
-      "sha256": "60320e5e221a4aa0f83a4c108fc6cdd234f7294393ee4b132b31931ee4dfa382"
+      "sha256": "1de841213b7c3042a26ef45a1a8d15f7e40d0ee04bd94b3e542bae7d33f2e1a3"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "8f6d4aa2377ae3afd0ca655589a1527f67b9832ebc04e8f94c3a0b80ac17fba9"
+      "sha256": "59b8a3d5149d869cf651c6f8e08d8a197689a6d9cbe84265bdd8d829a3dc2637"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31361,
+      "bytes": 31098,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31220,
+      "bytes": 31413,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 78961,
+      "bytes": 79969,
       "width": 1081,
       "height": 1999
     },
@@ -200,7 +200,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import-report.json",
       "project": "desktop",
       "kind": "excel-import-report",
-      "checkedCount": 8,
+      "checkedCount": 9,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -218,7 +218,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 12,
+      "checkedCount": 13,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -227,7 +227,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import-report.json",
       "project": "desktop",
       "kind": "real-pattern-import-report",
-      "checkedCount": 7,
+      "checkedCount": 8,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 25,
+      "checkedCount": 27,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -299,7 +299,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import-report.json",
       "project": "mobile",
       "kind": "excel-import-report",
-      "checkedCount": 8,
+      "checkedCount": 9,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -317,7 +317,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 12,
+      "checkedCount": 13,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -326,7 +326,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import-report.json",
       "project": "mobile",
       "kind": "real-pattern-import-report",
-      "checkedCount": 7,
+      "checkedCount": 8,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 25,
+      "checkedCount": 27,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -792,7 +792,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 19
+        "sourceCheckCount": 20
       },
       {
         "id": "pattern-import",
@@ -804,7 +804,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 14
+        "sourceCheckCount": 15
       },
       {
         "id": "inventory-export",
@@ -917,6 +917,7 @@
           "single inventory save shows busy live region before local persistence completes",
           "single inventory save disables edit controls while local persistence is pending",
           "Excel import button is disabled while the file picker is pending",
+          "Excel import busy state is checked through the explicit inventory-delta action label",
           "inventory mutating controls are disabled while a file action is pending",
           "inventory edit inputs are read-only while a file action is pending",
           "query inputs and clear action are disabled while a file action is pending",
@@ -931,6 +932,7 @@
           "pattern import shows busy live region before image selection completes",
           "pattern name input is read-only while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
+          "pattern import busy state is checked through the explicit image-recognition action label",
           "pattern filters are disabled while image selection is pending",
           "busy pattern filters do not change the active pattern list",
           "file picker cancellation shows a completion notice and clears busy state",
@@ -1224,6 +1226,7 @@
           "pattern workbook downloaded content matches selected pattern beads",
           "pattern export download failure shows error notice and clears busy state",
           "web file picker opens from the Excel import button",
+          "Excel import button exposes an explicit inventory-delta action label",
           "Excel import save failure restores inventory and clears busy state",
           "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
           "web file picker opens from the backup import button",

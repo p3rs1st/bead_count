@@ -1305,7 +1305,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("筛选重置图纸");
   const filterResetPatternChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("选择图片并识别", { exact: true }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   await (await filterResetPatternChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
   await expect(page.getByText("筛选重置图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
@@ -1607,7 +1607,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
 
   await failNextStateSave(page, "模拟 Excel 导入保存失败");
   const failedImportChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
   await (await failedImportChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("保存库存");
   await expect(operationNotice(page)).toContainText("模拟 Excel 导入保存失败");
@@ -1637,7 +1637,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await restoreStateSave(page);
 
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(WEB_IMPORT_EXCEL_PATH);
 
@@ -1653,7 +1653,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await expect(page.getByText("8", { exact: true }).first()).toBeVisible();
 
   const missingAmountFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
   await (await missingAmountFileChooserPromise).setFiles(WEB_MISSING_AMOUNT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("Excel 已导入");
   await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。");
@@ -1668,7 +1668,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await expect(page.getByText("20", { exact: true }).first()).toBeVisible();
 
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_EMPTY_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
@@ -1685,6 +1685,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
       project: testInfo.project.name,
       checked: [
         "web file picker opens from the Excel import button",
+        "Excel import button exposes an explicit inventory-delta action label",
         "xlsx fixture imports three inventory deltas",
         "positive imported deltas merge into existing inventory",
         "negative imported delta decrements existing inventory",
@@ -1723,7 +1724,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await patternNameInput.fill("Web 导入图纸");
   await failNextStateSave(page, "模拟图纸导入保存失败");
   const failedImportChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("选择图片并识别", { exact: true }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   await (await failedImportChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("图纸识别失败");
   await expect(operationNotice(page)).toContainText("模拟图纸导入保存失败");
@@ -1742,7 +1743,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await restoreStateSave(page);
 
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("选择图片并识别", { exact: true }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(GENERATED_LEGEND_PATTERN_PATH);
 
@@ -1758,7 +1759,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await page.getByLabel("关闭图纸明细").click();
   await patternNameInput.fill("坏图纸");
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("选择图片并识别", { exact: true }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_INVALID_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("图纸识别失败");
   await expect(operationNotice(page)).toContainText("图片加载失败");
@@ -1771,7 +1772,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await patternNameInput.fill("重试图纸");
   await expect(page.getByText("图片加载失败")).toHaveCount(1);
   const retryFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("选择图片并识别", { exact: true }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   await (await retryFileChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("图纸导入未执行，数据未改变。");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
@@ -1788,6 +1789,7 @@ test("pattern image import recognizes a local file from the web picker", async (
       project: testInfo.project.name,
       checked: [
         "web file picker opens from the pattern import button",
+        "pattern import button exposes an explicit image-recognition action label",
         "pattern name input can be cleared before import",
         "generated JPEG pattern imports into pattern management",
         "browser base64 recognition completes through the UI",
@@ -1818,7 +1820,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("真实猫咪图纸");
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("选择图片并识别", { exact: true }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   const fileChooser = await fileChooserPromise;
   await fileChooser.setFiles(REAL_WEBP_PATTERN_PATH);
 
@@ -1847,6 +1849,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
       project: testInfo.project.name,
       checked: [
         "real downloaded WebP pattern opens from the web file picker",
+        "real WebP import uses the explicit pattern image recognition action",
         "browser image conversion feeds WebP content into recognition",
         "fallback grid-color recognition completes through the UI",
         "real WebP recognized color count is recorded without exceeding source-page color count",
@@ -2057,7 +2060,7 @@ test("busy states disable long-action controls before file selection completes",
   });
 
   await page.goto("/");
-  const excelImportButton = page.getByRole("button", { name: "从 Excel 导入增删记录" });
+  const excelImportButton = page.getByRole("button", { name: "导入 Excel 库存增删记录" });
 
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByPlaceholder("mard").first().fill("H7");
@@ -2146,7 +2149,7 @@ test("busy states disable long-action controls before file selection completes",
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("Busy 图纸");
-  const patternImportButton = page.getByRole("button", { name: "选择图片并识别" });
+  const patternImportButton = page.getByRole("button", { name: "选择图纸图片并识别" });
   const patternChooserPromise = page.waitForEvent("filechooser");
   await patternImportButton.click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
@@ -2180,6 +2183,7 @@ test("busy states disable long-action controls before file selection completes",
         "single inventory save shows busy live region before local persistence completes",
         "single inventory save disables edit controls while local persistence is pending",
         "Excel import button is disabled while the file picker is pending",
+        "Excel import busy state is checked through the explicit inventory-delta action label",
         "inventory mutating controls are disabled while a file action is pending",
         "inventory edit inputs are read-only while a file action is pending",
         "query inputs and clear action are disabled while a file action is pending",
@@ -2194,6 +2198,7 @@ test("busy states disable long-action controls before file selection completes",
         "pattern import shows busy live region before image selection completes",
         "pattern name input is read-only while image selection is pending",
         "pattern import button is disabled while the file picker is pending",
+        "pattern import busy state is checked through the explicit image-recognition action label",
         "pattern filters are disabled while image selection is pending",
         "busy pattern filters do not change the active pattern list",
         "file picker cancellation shows a completion notice and clears busy state",
@@ -2252,7 +2257,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("持久化图纸");
   const fileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("选择图片并识别", { exact: true }).click();
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   await (await fileChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
   await expect(page.getByText("持久化图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
