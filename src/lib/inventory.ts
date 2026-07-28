@@ -1,4 +1,4 @@
-import { BeadDelta, BeadItem, Pattern, PatternBead } from "./types";
+import { BeadDelta, BeadItem, Pattern, PatternBead, PatternRecognitionMethod, PatternRecognitionStatus } from "./types";
 import { completePaletteCodes, isKnownPalettePair, normalizeCocoCode, normalizeMardCode } from "./palette";
 
 export const normalizeCode = (value: unknown) => String(value ?? "").trim().toUpperCase();
@@ -62,6 +62,11 @@ export const sortPatternBeadsByMard = <T extends Pick<PatternBead, "mard" | "coc
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === "object";
+
+const patternStatuses = new Set<Pattern["status"]>(["available", "deducted"]);
+const recognitionStatuses = new Set<PatternRecognitionStatus>(["unrecognized", "recognizing", "success", "failed"]);
+const recognitionMethods = new Set<PatternRecognitionMethod>(["legend-usage", "grid-color-count", "pixel-color-cluster"]);
+const recognitionConfidences = new Set<Pattern["recognition"]["confidence"]>(["low", "medium", "high"]);
 
 export const buildBeadDelta = (
   mard: unknown,
@@ -149,6 +154,34 @@ export const sanitizeDeductedDeltas = (
       return delta;
     })
     .filter((delta): delta is BeadDelta => Boolean(delta));
+};
+
+export const sanitizePattern = (pattern: Pattern): Pattern => {
+  const beads = sanitizePatternBeads(pattern.beads);
+  const status = patternStatuses.has(pattern.status) ? pattern.status : "available";
+  const deductedDeltas = status === "deducted"
+    ? sanitizeDeductedDeltas(pattern.deductedDeltas, beads)
+    : [];
+  return {
+    ...pattern,
+    beads,
+    status,
+    deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
+    recognitionStatus: recognitionStatuses.has(pattern.recognitionStatus)
+      ? pattern.recognitionStatus
+      : beads.length
+        ? "success"
+        : "unrecognized",
+    recognition: {
+      confidence: recognitionConfidences.has(pattern.recognition?.confidence) ? pattern.recognition.confidence : "low",
+      note: typeof pattern.recognition?.note === "string" && pattern.recognition.note.trim()
+        ? pattern.recognition.note
+        : "历史图纸记录。",
+      method: recognitionMethods.has(pattern.recognition?.method as PatternRecognitionMethod)
+        ? pattern.recognition?.method
+        : undefined,
+    },
+  };
 };
 
 export const sanitizeInventory = (inventory: BeadItem[]) => {

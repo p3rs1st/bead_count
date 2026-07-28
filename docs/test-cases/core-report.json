@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-07-28T16:01:00.899Z",
+  "generatedAt": "2026-07-28T16:05:51.977Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "fdb972818bdf01c57635f7d8484f507c45908bab5080f90984a7d5ab1125f9b7"
+      "sha256": "6241c56e1251b813cfc765dbda6191a129a9e2c646931294dab39753f4f386ad"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "bfc9fd93cd73760a6b43a000f3e37fca9c8edaff4b807138625b213f8ac4ad2f"
+      "sha256": "d5638847e607bfba0e026f588b553f2e7782e2a26f57f22ba4ccf7da98dd7790"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "ae50322deeeb802683980fa1935786b4d08ce5cc150d302dc9961ffa48aa20ab"
+      "sha256": "0a56cbb5894e379683de3444d3b1397bc8fe50c8bf18f93d9763293206f2a9fe"
     },
     {
       "file": "src/lib/storage.ts",
-      "sha256": "3a6913ad646b78347491bf34248dde685f66dd451c30edae4e1d95b2df84aeda"
+      "sha256": "5d893da0edf3d50271e60e8ea1556db74c2232a8991fe386a66d3e44b257758e"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -192,6 +192,10 @@
           "id": "pattern_dirty",
           "status": "deducted",
           "recognitionStatus": "success",
+          "recognition": {
+            "confidence": "low",
+            "note": "历史图纸记录。"
+          },
           "deductedDeltas": [
             {
               "mard": "F2",
@@ -211,6 +215,11 @@
           "id": "pattern_invalid_status",
           "status": "available",
           "recognitionStatus": "success",
+          "recognition": {
+            "confidence": "medium",
+            "note": "测试图纸。",
+            "method": "grid-color-count"
+          },
           "deductedDeltas": [],
           "beads": [
             {

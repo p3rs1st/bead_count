@@ -886,6 +886,11 @@ const runFileChecks = async () => {
         name: "脏备份图纸",
         status: "deducted",
         recognitionStatus: "not-a-real-status" as Pattern["recognitionStatus"],
+        recognition: {
+          method: "legacy-method" as Pattern["recognition"]["method"],
+          confidence: "certain" as Pattern["recognition"]["confidence"],
+          note: "",
+        },
         deductedDeltas: [
           { mard: "F2", coco: "C02", delta: -1 },
           { mard: "B2", coco: "F08", delta: -1 },
@@ -937,6 +942,11 @@ const runFileChecks = async () => {
   );
   assert.equal(sanitizedImport.patterns[0].status, "deducted", "backup import preserves valid deducted status");
   assert.equal(sanitizedImport.patterns[0].recognitionStatus, "success", "backup import resets invalid recognition status");
+  assert.deepEqual(
+    sanitizedImport.patterns[0].recognition,
+    { confidence: "low", note: "历史图纸记录。", method: undefined },
+    "backup import sanitizes invalid pattern recognition metadata",
+  );
   assert.deepEqual(
     patternRollbackDeltas(sanitizedImport.patterns[0]),
     [{ mard: "F2", coco: "C02", delta: 1 }],
@@ -995,6 +1005,7 @@ const runFileChecks = async () => {
         id: item.id,
         status: item.status,
         recognitionStatus: item.recognitionStatus,
+        recognition: item.recognition,
         deductedDeltas: item.deductedDeltas ?? [],
         beads: item.beads.map((bead) => ({
           mard: bead.mard,

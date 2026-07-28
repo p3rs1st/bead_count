@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T16:02:50.467Z",
+  "generatedAt": "2026-07-28T16:07:32.061Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -717,19 +717,19 @@
       "core": [
         {
           "file": "scripts/verify-core.ts",
-          "sha256": "fdb972818bdf01c57635f7d8484f507c45908bab5080f90984a7d5ab1125f9b7"
+          "sha256": "6241c56e1251b813cfc765dbda6191a129a9e2c646931294dab39753f4f386ad"
         },
         {
           "file": "src/lib/inventory.ts",
-          "sha256": "bfc9fd93cd73760a6b43a000f3e37fca9c8edaff4b807138625b213f8ac4ad2f"
+          "sha256": "d5638847e607bfba0e026f588b553f2e7782e2a26f57f22ba4ccf7da98dd7790"
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "ae50322deeeb802683980fa1935786b4d08ce5cc150d302dc9961ffa48aa20ab"
+          "sha256": "0a56cbb5894e379683de3444d3b1397bc8fe50c8bf18f93d9763293206f2a9fe"
         },
         {
           "file": "src/lib/storage.ts",
-          "sha256": "3a6913ad646b78347491bf34248dde685f66dd451c30edae4e1d95b2df84aeda"
+          "sha256": "5d893da0edf3d50271e60e8ea1556db74c2232a8991fe386a66d3e44b257758e"
         },
         {
           "file": "src/lib/patternRecognition.ts",
@@ -777,7 +777,7 @@
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "ae50322deeeb802683980fa1935786b4d08ce5cc150d302dc9961ffa48aa20ab"
+          "sha256": "0a56cbb5894e379683de3444d3b1397bc8fe50c8bf18f93d9763293206f2a9fe"
         },
         {
           "file": "src/lib/patternRecognition.ts",
@@ -795,7 +795,7 @@
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "ae50322deeeb802683980fa1935786b4d08ce5cc150d302dc9961ffa48aa20ab"
+          "sha256": "0a56cbb5894e379683de3444d3b1397bc8fe50c8bf18f93d9763293206f2a9fe"
         },
         {
           "file": "tests/web-ui.spec.ts",
@@ -879,7 +879,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "d27d86fe03e0643b37da0bbe4b09cab445f79c34c59700b350a4fcff01df96fe"
+          "sha256": "ba0ea67497a8a4d29f451c4251160d35c5c36b5225e9eb7c201350ed6d4d82e6"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -905,7 +905,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "1654d4007e9956924ff6d356155538d2a144aa9f11cf16528737ccd6f90d8cbc"
+          "sha256": "26a2e7ccca1451a638a2e6274d5199a6cabce982348d978b281f4a28f561f394"
         },
         {
           "file": "scripts/generate-native-manual-result-draft.ts",
@@ -925,7 +925,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-runbook-report.json",
-          "sha256": "98680c0a6217ff47eb9aa277f9eab44fa1d0b936832d5a337aaa2f51db09f9ff"
+          "sha256": "1f827d244dbf1f27845c2237eb3ac9729d0eac8568f6072710f0fa36998caf5b"
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -945,7 +945,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "d27d86fe03e0643b37da0bbe4b09cab445f79c34c59700b350a4fcff01df96fe"
+          "sha256": "ba0ea67497a8a4d29f451c4251160d35c5c36b5225e9eb7c201350ed6d4d82e6"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -1188,6 +1188,10 @@
               "id": "pattern_dirty",
               "status": "deducted",
               "recognitionStatus": "success",
+              "recognition": {
+                "confidence": "low",
+                "note": "历史图纸记录。"
+              },
               "deductedDeltas": [
                 {
                   "mard": "F2",
@@ -1207,6 +1211,11 @@
               "id": "pattern_invalid_status",
               "status": "available",
               "recognitionStatus": "success",
+              "recognition": {
+                "confidence": "medium",
+                "note": "测试图纸。",
+                "method": "grid-color-count"
+              },
               "deductedDeltas": [],
               "beads": [
                 {

@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { sanitizeDeductedDeltas, sanitizeInventory, sanitizePatternBeads } from "./inventory";
-import type { Account, AccountData, AppState, Pattern, PatternRecognitionStatus } from "./types";
+import { sanitizeInventory, sanitizePattern } from "./inventory";
+import type { Account, AccountData, AppState } from "./types";
 
 const STORAGE_KEY = "bead-count/state/v1";
 
@@ -31,33 +31,6 @@ export const createInitialState = (): AppState => {
   };
 };
 
-const patternStatuses = new Set<Pattern["status"]>(["available", "deducted"]);
-const recognitionStatuses = new Set<PatternRecognitionStatus>(["unrecognized", "recognizing", "success", "failed"]);
-
-const normalizePattern = (pattern: Pattern): Pattern => {
-  const beads = sanitizePatternBeads(pattern.beads);
-  const status = patternStatuses.has(pattern.status) ? pattern.status : "available";
-  const deductedDeltas = status === "deducted"
-    ? sanitizeDeductedDeltas(pattern.deductedDeltas, beads)
-    : [];
-  return {
-    ...pattern,
-    beads,
-    status,
-    deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
-    recognitionStatus: recognitionStatuses.has(pattern.recognitionStatus)
-      ? pattern.recognitionStatus
-      : beads.length
-        ? "success"
-        : "unrecognized",
-    recognition: {
-      confidence: pattern.recognition?.confidence ?? "low",
-      note: pattern.recognition?.note ?? "历史图纸记录。",
-      method: pattern.recognition?.method,
-    },
-  };
-};
-
 export const loadState = async (): Promise<AppState> => {
   const raw = await AsyncStorage.getItem(STORAGE_KEY);
   if (!raw) {
@@ -76,7 +49,7 @@ export const loadState = async (): Promise<AppState> => {
         parsed.dataByAccount[account.id].inventory,
       );
       parsed.dataByAccount[account.id].patterns = (parsed.dataByAccount[account.id].patterns ?? [])
-        .map(normalizePattern);
+        .map(sanitizePattern);
     });
     await saveState(parsed);
     return parsed;

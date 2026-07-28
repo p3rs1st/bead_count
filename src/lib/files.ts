@@ -3,18 +3,14 @@ import * as XLSX from "xlsx";
 import {
   applyDeltas,
   buildBeadDelta,
-  sanitizeDeductedDeltas,
-  sanitizePatternBeads,
+  sanitizePattern,
   sortPatternBeadsByMard,
 } from "./inventory";
-import type { Account, AccountData, BackupFile, BeadDelta, Pattern, PatternRecognitionStatus } from "./types";
+import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./types";
 
 const loadStorage = () => import("./storage");
 const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 type FileProgress = (label: string) => void | Promise<void>;
-
-const patternStatuses = new Set<Pattern["status"]>(["available", "deducted"]);
-const recognitionStatuses = new Set<PatternRecognitionStatus>(["unrecognized", "recognizing", "success", "failed"]);
 
 const mimeTypeForFile = (fileName: string) => {
   const lowerName = fileName.toLowerCase();
@@ -304,24 +300,7 @@ export const sanitizeImportedData = (imported: AccountData): AccountData => {
   return {
     inventory: applyDeltas([], inventoryDeltas),
     patterns: importedPatterns
-      .map((pattern) => {
-        const beads = sanitizePatternBeads(pattern.beads);
-        const status = patternStatuses.has(pattern.status) ? pattern.status : "available";
-        const deductedDeltas = status === "deducted"
-          ? sanitizeDeductedDeltas(pattern.deductedDeltas, beads)
-          : [];
-        return {
-          ...pattern,
-          beads,
-          status,
-          deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
-          recognitionStatus: recognitionStatuses.has(pattern.recognitionStatus)
-            ? pattern.recognitionStatus
-            : beads.length
-              ? "success"
-              : "unrecognized",
-        };
-      })
+      .map(sanitizePattern)
       .filter((pattern) => pattern.beads.length > 0),
   };
 };
