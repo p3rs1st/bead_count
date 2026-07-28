@@ -47,6 +47,12 @@ const BACKUP_IMPORT_EVIDENCE_LABELS = [
   "incompatible-version",
   "incomplete-failure",
 ] as const;
+const EXPORT_SHARE_SHEET_EVIDENCE_LABELS = [
+  "inventory-share-sheet",
+  "backup-share-sheet",
+  "pattern-share-sheet",
+  "completion",
+] as const;
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
@@ -305,6 +311,7 @@ const requiredLiterals = [
   "Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file",
   "A `passed` `native-backup-import` result must include native media and UI hierarchy XML evidence for before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure states",
+  "A `passed` `native-export-share-sheets` result must include native media and UI hierarchy XML evidence for inventory-share-sheet, backup-share-sheet, pattern-share-sheet, and completion states",
   "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens under `docs/test-cases/native-device-evidence/`, using the `native-visual-review-inventory`, `native-visual-review-pattern-detail`, and `native-visual-review-account-export` evidence groups",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -313,6 +320,9 @@ const requiredLiterals = [
   "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
   "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
   "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
+  "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+  "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+  "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
   "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
   "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
   "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -591,6 +601,32 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
       assert(
         result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
         `native-backup-import draft capture commands must include ${label}`,
+      );
+    }
+  }
+  if (manualCase.id === "native-export-share-sheets") {
+    for (const label of EXPORT_SHARE_SHEET_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-export-share-sheets-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-export-share-sheets draft evidence must include ${label} native media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-export-share-sheets-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-export-share-sheets draft evidence must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-export-share-sheets draft capture commands must include ${label}`,
       );
     }
   }

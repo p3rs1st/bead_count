@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T20:10:12.547Z",
+  "generatedAt": "2026-07-28T20:14:54.205Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "57691aecd13791f56a288f9f228c4f40bc9980aef9c0b2dbbd166e3a22832528"
+      "sha256": "4250ac683f6b1a7578c6ff463517c60e0a1a08213ecab9d69fb13329510a1319"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -26,7 +26,7 @@
     "native-pattern-downloaded-webp": 13,
     "native-excel-import": 17,
     "native-backup-import": 43,
-    "native-export-share-sheets": 13,
+    "native-export-share-sheets": 23,
     "native-runtime-responsiveness": 22,
     "native-zoom-gesture": 11,
     "human-visual-review": 21
@@ -58,7 +58,9 @@
       "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence"
     ],
     "native-export-share-sheets": [
-      "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
+      "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+      "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+      "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
       "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
     ],
     "native-runtime-responsiveness": [

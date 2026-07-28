@@ -69,6 +69,12 @@ const BACKUP_IMPORT_EVIDENCE_LABELS = [
   "incompatible-version",
   "incomplete-failure",
 ] as const;
+const EXPORT_SHARE_SHEET_EVIDENCE_LABELS = [
+  "inventory-share-sheet",
+  "backup-share-sheet",
+  "pattern-share-sheet",
+  "completion",
+] as const;
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -549,6 +555,8 @@ const makeResponsivenessActionEvidence = (caseId: string) =>
   ]);
 const makeBackupImportEvidence = (caseId: string) =>
   BACKUP_IMPORT_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
+const makeExportShareSheetEvidence = (caseId: string) =>
+  EXPORT_SHARE_SHEET_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
@@ -571,6 +579,8 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
       ? makeResponsivenessActionEvidence(caseId)
       : caseId === "native-backup-import"
         ? makeBackupImportEvidence(caseId)
+      : caseId === "native-export-share-sheets"
+        ? makeExportShareSheetEvidence(caseId)
       : makeCaseSpecificVisualEvidence(caseId)),
   ];
 };

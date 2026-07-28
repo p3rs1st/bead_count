@@ -95,9 +95,14 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-notes.txt`,
   ],
   "native-export-share-sheets": [
-    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-share-sheet.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-inventory-share-sheet.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-inventory-share-sheet-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-backup-share-sheet.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-backup-share-sheet-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-pattern-share-sheet.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-pattern-share-sheet-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-completion.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-share-sheet-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-completion-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-notes.txt`,
   ],
   "native-runtime-responsiveness": [
@@ -169,7 +174,9 @@ const suggestedCaptureCommandsByCase: Record<string, string[]> = {
     captureCommand("native-backup-import", "incomplete-failure"),
   ],
   "native-export-share-sheets": [
-    captureCommand("native-export-share-sheets", "share-sheet"),
+    captureCommand("native-export-share-sheets", "inventory-share-sheet"),
+    captureCommand("native-export-share-sheets", "backup-share-sheet"),
+    captureCommand("native-export-share-sheets", "pattern-share-sheet"),
     captureCommand("native-export-share-sheets", "completion"),
   ],
   "native-runtime-responsiveness": [

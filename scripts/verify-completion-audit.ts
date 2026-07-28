@@ -310,6 +310,12 @@ const expectedBackupImportEvidenceLabels = [
   "incompatible-version",
   "incomplete-failure",
 ] as const;
+const expectedExportShareSheetEvidenceLabels = [
+  "inventory-share-sheet",
+  "backup-share-sheet",
+  "pattern-share-sheet",
+  "completion",
+] as const;
 const expectedNativeReadinessSourceSnapshotFiles = [
   "scripts/verify-native-readiness.ts",
   "package.json",
@@ -4313,6 +4319,14 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       assert(
         commands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
         `native-backup-import native manual result draft capture command must include ${label}`,
+      );
+    }
+  }
+  if (caseId === "native-export-share-sheets") {
+    for (const label of expectedExportShareSheetEvidenceLabels) {
+      assert(
+        commands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-export-share-sheets native manual result draft capture command must include ${label}`,
       );
     }
   }

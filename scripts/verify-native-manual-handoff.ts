@@ -44,6 +44,12 @@ const BACKUP_IMPORT_EVIDENCE_LABELS = [
   "incompatible-version",
   "incomplete-failure",
 ] as const;
+const EXPORT_SHARE_SHEET_EVIDENCE_LABELS = [
+  "inventory-share-sheet",
+  "backup-share-sheet",
+  "pattern-share-sheet",
+  "completion",
+] as const;
 const REQUIRED_CASE_IDS = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
@@ -426,6 +432,32 @@ for (const result of draft.results) {
       );
     }
   }
+  if (result.caseId === "native-export-share-sheets") {
+    for (const label of EXPORT_SHARE_SHEET_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-export-share-sheets-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-export-share-sheets draft must include ${label} media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-export-share-sheets-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-export-share-sheets draft must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-export-share-sheets draft must include ${label} capture command`,
+      );
+    }
+  }
 }
 
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
@@ -530,6 +562,7 @@ const boundaryLiterals = [
   "UI hierarchy XML evidence must have an XML declaration, a `<hierarchy>` root, at least one `<node>`, and at least one `text`, `content-desc`, or `resource-id` attribute",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact",
   "A `passed` `native-backup-import` result must include native media and UI hierarchy XML evidence for before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure states",
+  "A `passed` `native-export-share-sheets` result must include native media and UI hierarchy XML evidence for inventory-share-sheet, backup-share-sheet, pattern-share-sheet, and completion states",
   "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens",
   "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",

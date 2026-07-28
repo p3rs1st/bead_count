@@ -376,6 +376,12 @@ const BACKUP_IMPORT_EVIDENCE_LABELS = [
   "incompatible-version",
   "incomplete-failure",
 ] as const;
+const EXPORT_SHARE_SHEET_EVIDENCE_LABELS = [
+  "inventory-share-sheet",
+  "backup-share-sheet",
+  "pattern-share-sheet",
+  "completion",
+] as const;
 
 const commandStdoutLines = (value: string) => {
   const lines = value.split(/\r?\n/);
@@ -816,6 +822,18 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       assert(
         uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-backup-import-${label}`)),
         `native-backup-import passed evidence must include ${label} UI hierarchy evidence`,
+      );
+    }
+  }
+  if (result.caseId === "native-export-share-sheets") {
+    for (const label of EXPORT_SHARE_SHEET_EVIDENCE_LABELS) {
+      assert(
+        nativeMediaEvidence.some((evidencePath) => evidencePath.includes(`native-export-share-sheets-${label}`)),
+        `native-export-share-sheets passed evidence must include ${label} native media evidence`,
+      );
+      assert(
+        uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-export-share-sheets-${label}`)),
+        `native-export-share-sheets passed evidence must include ${label} UI hierarchy evidence`,
       );
     }
   }
