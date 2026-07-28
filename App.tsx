@@ -69,7 +69,7 @@ const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
 const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.currentHeight ?? 0 : 0;
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
 const bottomTabsHeight = 66 + bottomSafeInset;
-const lowStockThreshold = 10;
+const defaultLowStockTarget = 10;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   if (status === 'success') {
@@ -132,15 +132,15 @@ const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory
   return filter === 'shortage' ? hasShortage : !hasShortage;
 };
 
-const inventoryMatchesFilter = (count: number, filter: InventoryFilter) => {
+const inventoryMatchesFilter = (count: number, filter: InventoryFilter, lowStockTarget = defaultLowStockTarget) => {
   if (filter === 'empty') {
     return count <= 0;
   }
   if (filter === 'low') {
-    return count > 0 && count <= lowStockThreshold;
+    return count > 0 && count <= lowStockTarget;
   }
   if (filter === 'enough') {
-    return count > lowStockThreshold;
+    return count > lowStockTarget;
   }
   return true;
 };
@@ -424,6 +424,7 @@ export default function App() {
   const [queryMard, setQueryMard] = useState('');
   const [queryCoco, setQueryCoco] = useState('');
   const [inventoryFilter, setInventoryFilter] = useState<InventoryFilter>('all');
+  const [lowStockTargetText, setLowStockTargetText] = useState(String(defaultLowStockTarget));
   const [batchCodes, setBatchCodes] = useState('');
   const [batchDelta, setBatchDelta] = useState('');
   const [patternName, setPatternName] = useState('');
@@ -469,20 +470,25 @@ export default function App() {
     () => totalPatternsBeads(activeData.patterns),
     [activeData.patterns],
   );
+  const parsedLowStockTarget = Number(lowStockTargetText);
+  const lowStockTarget =
+    Number.isFinite(parsedLowStockTarget) && parsedLowStockTarget > 0
+      ? Math.trunc(parsedLowStockTarget)
+      : defaultLowStockTarget;
   const lowStockItems = useMemo(
     () => activeData.inventory
-      .filter((item) => item.count <= lowStockThreshold)
+      .filter((item) => item.count <= lowStockTarget)
       .sort((left, right) => left.count - right.count || displayCode(left.mard, left.coco).localeCompare(displayCode(right.mard, right.coco)))
       .slice(0, 6),
-    [activeData.inventory],
+    [activeData.inventory, lowStockTarget],
   );
   const lowStockTotal = useMemo(
-    () => activeData.inventory.filter((item) => item.count <= lowStockThreshold).length,
-    [activeData.inventory],
+    () => activeData.inventory.filter((item) => item.count <= lowStockTarget).length,
+    [activeData.inventory, lowStockTarget],
   );
   const lowStockReplenishTotal = useMemo(
-    () => activeData.inventory.reduce((sum, item) => sum + Math.max(0, lowStockThreshold - item.count), 0),
-    [activeData.inventory],
+    () => activeData.inventory.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0),
+    [activeData.inventory, lowStockTarget],
   );
   const inventoryFilterCounts = useMemo(() => {
     const counts: Record<InventoryFilter, number> = {
@@ -492,19 +498,19 @@ export default function App() {
       enough: 0,
     };
     activeData.inventory.forEach((item) => {
-      if (inventoryMatchesFilter(item.count, 'empty')) {
+      if (inventoryMatchesFilter(item.count, 'empty', lowStockTarget)) {
         counts.empty += 1;
-      } else if (inventoryMatchesFilter(item.count, 'low')) {
+      } else if (inventoryMatchesFilter(item.count, 'low', lowStockTarget)) {
         counts.low += 1;
       } else {
         counts.enough += 1;
       }
     });
     return counts;
-  }, [activeData.inventory]);
+  }, [activeData.inventory, lowStockTarget]);
   const filteredInventory = useMemo(
-    () => activeData.inventory.filter((item) => inventoryMatchesFilter(item.count, inventoryFilter)),
-    [activeData.inventory, inventoryFilter],
+    () => activeData.inventory.filter((item) => inventoryMatchesFilter(item.count, inventoryFilter, lowStockTarget)),
+    [activeData.inventory, inventoryFilter, lowStockTarget],
   );
   const patternFilterCounts = useMemo(() => {
     const counts: Record<PatternFilter, number> = {
@@ -604,10 +610,10 @@ export default function App() {
       ? '未找到该色号'
       : '请选择或输入 MARD/COCO 色号';
   const queryResultCount = queryColor ? String(queryInventoryItem?.count ?? 0) : '-';
-  const queryReplenishAmount = queryColor ? Math.max(0, lowStockThreshold - (queryInventoryItem?.count ?? 0)) : 0;
+  const queryReplenishAmount = queryColor ? Math.max(0, lowStockTarget - (queryInventoryItem?.count ?? 0)) : 0;
   const queryResultStatus = queryColor
-    ? (queryInventoryItem?.count ?? 0) <= lowStockThreshold
-      ? `低库存 · 建议补到 ${lowStockThreshold} 个 · 需补 ${queryReplenishAmount}`
+    ? (queryInventoryItem?.count ?? 0) <= lowStockTarget
+      ? `低库存 · 建议补到 ${lowStockTarget} 个 · 需补 ${queryReplenishAmount}`
       : '库存充足'
     : hasQueryInput
       ? '无法判断库存状态'
@@ -827,11 +833,11 @@ export default function App() {
       return;
     }
     const rows = activeData.inventory
-      .filter((item) => item.count < lowStockThreshold)
+      .filter((item) => item.count < lowStockTarget)
       .sort((left, right) => left.count - right.count || displayCode(left.mard, left.coco).localeCompare(displayCode(right.mard, right.coco)))
-      .map((item) => `${item.mard} ${item.coco} ${lowStockThreshold - item.count}`);
+      .map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`);
     if (!rows.length) {
-      notify('库存已充足', `没有低于 ${lowStockThreshold} 个的颜色。`, 'info');
+      notify('库存已充足', `没有低于 ${lowStockTarget} 个的颜色。`, 'info');
       return;
     }
     setBatchCodes(rows.join('\n'));
@@ -1556,11 +1562,23 @@ export default function App() {
                 <View style={styles.lowStockHeaderRow}>
                   <Text style={styles.lowStockTitle}>低库存预警</Text>
                   <Text style={styles.lowStockSummary}>
-                    {lowStockTotal ? `${lowStockTotal} 色 ≤ ${lowStockThreshold} 个` : '全部充足'}
+                    {lowStockTotal ? `${lowStockTotal} 色 ≤ ${lowStockTarget} 个` : '全部充足'}
                   </Text>
                 </View>
+                <View style={styles.lowStockTargetRow}>
+                  <Text style={styles.lowStockTargetLabel}>补货目标</Text>
+                  <TextInput
+                    style={[styles.lowStockTargetInput, isBusy && styles.disabledInput]}
+                    value={lowStockTargetText}
+                    onChangeText={setLowStockTargetText}
+                    editable={!isBusy}
+                    accessibilityLabel="低库存补货目标"
+                    accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                    keyboardType={numericKeyboard}
+                  />
+                </View>
                 {lowStockTotal ? (
-                  <Text style={styles.note}>补到 {lowStockThreshold} 个还需 {lowStockReplenishTotal} 个。</Text>
+                  <Text style={styles.note}>补到 {lowStockTarget} 个还需 {lowStockReplenishTotal} 个。</Text>
                 ) : null}
                 {lowStockItems.length ? (
                   <>
@@ -1571,7 +1589,7 @@ export default function App() {
                             {displayCode(item.mard, item.coco)}
                           </Text>
                           <Text style={styles.lowStockCount} numberOfLines={1} adjustsFontSizeToFit>
-                            当前 {item.count} · 需补 {Math.max(0, lowStockThreshold - item.count)}
+                            当前 {item.count} · 需补 {Math.max(0, lowStockTarget - item.count)}
                           </Text>
                         </View>
                       ))}
@@ -1583,11 +1601,11 @@ export default function App() {
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
                       onPress={fillLowStockToBatch}
                     >
-                      <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>补到 10 个</Text>
+                      <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>补到 {lowStockTarget} 个</Text>
                     </Pressable>
                   </>
                 ) : (
-                  <Text style={styles.lowStockOkText}>暂无 10 个及以下的颜色。</Text>
+                  <Text style={styles.lowStockOkText}>暂无 {lowStockTarget} 个及以下的颜色。</Text>
                 )}
               </View>
             ) : null}
@@ -2422,6 +2440,31 @@ const styles = StyleSheet.create({
     color: '#7A4B00',
     fontSize: 13,
     fontWeight: '700',
+  },
+  lowStockTargetRow: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  lowStockTargetLabel: {
+    color: '#52616F',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  lowStockTargetInput: {
+    width: 96,
+    minHeight: 40,
+    borderWidth: 1,
+    borderColor: '#D5DBE3',
+    borderRadius: 8,
+    backgroundColor: '#FFFFFF',
+    color: '#1C242C',
+    fontSize: 15,
+    fontWeight: '800',
+    paddingHorizontal: 10,
+    textAlign: 'right',
   },
   lowStockList: {
     flexDirection: 'row',

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T07:03:55.189Z",
+  "generatedAt": "2026-07-28T07:10:02.653Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "8ada935a9fbdd0d49f0cbeb7113d541c35caff2b82870735ac8cffff5d64c212"
+      "sha256": "25d5a017865562baaf8430833aa58920e9636b5fd435e888df5b75779f01dc3a"
     },
     {
       "file": "App.tsx",
-      "sha256": "2ed191805bd54de82296f98fead096fe236f810e84fbf75fe93701f0758b44e7"
+      "sha256": "142253724ce53ee279fc1ebb5363829a67a8b7cc8b399a542fa7915ef05dfde6"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "095166ab3328335f1966c0ecec78b10150a00a7c521e8db255a6d80193908a43"
+      "sha256": "9d1d22601e6ca4304fec3ed06e18918ea1b8dab80ff59fe1d5d7222abc15cecd"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35400,
+      "bytes": 35533,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24179,
+      "bytes": 22794,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 81026,
+      "bytes": 81278,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 466078,
+      "bytes": 477590,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 45666,
+      "bytes": 43507,
       "width": 1081,
       "height": 1999
     }
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 28,
+      "checkedCount": 29,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 28,
+      "checkedCount": 29,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -784,6 +784,7 @@
           "low stock warning highlights colors at or below threshold",
           "low stock warning shows total replenishment amount",
           "low stock warning shows per-color replenishment amount",
+          "low stock replenishment target can be adjusted",
           "low stock warning can generate replenishment batch rows",
           "inventory filters show all, empty, low-stock, enough, and empty states",
           "inventory swatch fills single-edit inputs"
