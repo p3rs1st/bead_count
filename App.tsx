@@ -797,6 +797,15 @@ export default function App() {
     notify('已选择颜色', displayCode(mard, coco), 'info');
   };
 
+  const editPatternBeadInventory = (mard: string, coco: string) => {
+    if (isActionBusy()) {
+      return;
+    }
+    setSelectedPattern(null);
+    setTab('inventory');
+    selectInventoryItemForEdit(mard, coco);
+  };
+
   const selectQueryColorForEdit = () => {
     if (!queryColor) {
       return;
@@ -2013,7 +2022,17 @@ export default function App() {
                       </Text>
                     </View>
                   </View>
-                  <Text style={styles.count}>{bead.count}</Text>
+                  <View style={styles.detailRowActions}>
+                    <Text style={styles.count}>{bead.count}</Text>
+                    <Pressable
+                      style={styles.smallButton}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${displayCode(bead.mard, bead.coco)} 编辑库存`}
+                      onPress={() => editPatternBeadInventory(bead.mard, bead.coco)}
+                    >
+                      <Text style={styles.smallButtonText}>编辑</Text>
+                    </Pressable>
+                  </View>
                 </View>
               );
             })}
@@ -2667,6 +2686,11 @@ const styles = StyleSheet.create({
     color: '#1B5E20',
     fontSize: 20,
     fontWeight: '800',
+  },
+  detailRowActions: {
+    minWidth: 72,
+    alignItems: 'flex-end',
+    gap: 6,
   },
   emptyText: {
     color: '#687684',

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T06:58:53.623Z",
+  "generatedAt": "2026-07-28T07:03:55.189Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "8bff97bb3678db20f7da0ea1a1100626ef49e26833b09bb1c174122f00a6aee9"
+      "sha256": "8ada935a9fbdd0d49f0cbeb7113d541c35caff2b82870735ac8cffff5d64c212"
     },
     {
       "file": "App.tsx",
-      "sha256": "aeee5a7cc2acf1ae81f34afeb7508a305446d35176bd87a144930c8ade030ced"
+      "sha256": "2ed191805bd54de82296f98fead096fe236f810e84fbf75fe93701f0758b44e7"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "77505c846b22f8d7d932bab1a84fd7524120710d21f10d385b53b4f2084eef39"
+      "sha256": "095166ab3328335f1966c0ecec78b10150a00a7c521e8db255a6d80193908a43"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35230,
+      "bytes": 35400,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 33153,
+      "bytes": 33177,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 130175,
+      "bytes": 132827,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 22794,
+      "bytes": 24179,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 81721,
+      "bytes": 81026,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 465907,
+      "bytes": 466078,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 22,
+      "checkedCount": 23,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 22,
+      "checkedCount": 23,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -843,6 +843,7 @@
           "pattern list shows total missing bead count before opening the action dialog",
           "pattern readiness filters show all, ready, shortage, deducted, and empty states",
           "pattern detail rows show current stock and shortage",
+          "pattern detail rows can fill inventory edit inputs",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",
           "rolled back pattern re-enables deduct and disables rollback",

@@ -1465,7 +1465,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("关闭图纸明细").click();
   await page.getByLabel("库存不足图纸 明细").click();
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
-  await page.getByLabel("关闭图纸明细").click();
+  await page.getByLabel("M C5 / C H07 编辑库存").click();
+  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("H07");
+  await expect(operationNotice(page)).toContainText("已选择颜色");
+  await page.getByText("图纸", { exact: true }).click();
 
   await page.getByLabel("库存充足图纸 选择").click();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
@@ -1559,6 +1564,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list shows total missing bead count before opening the action dialog",
         "pattern readiness filters show all, ready, shortage, deducted, and empty states",
         "pattern detail rows show current stock and shortage",
+        "pattern detail rows can fill inventory edit inputs",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "deducted pattern disables repeat deduct and enables rollback",
