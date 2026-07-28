@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T08:03:13.948Z",
+  "generatedAt": "2026-07-28T08:08:54.538Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -730,11 +730,11 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "5bb7f4274b264eff3d274907bc195d0976a1549d2d25ee7773523488c29efbc5"
+          "sha256": "400daee696bb8429f4d089366424753dd63021226a565ac56a569e9393ad2d6d"
         },
         {
           "file": "App.tsx",
-          "sha256": "0babf3fffa30e4ccdcc598a283731bd28261e41ea709038f26e3759fdf66ff14"
+          "sha256": "504304328120a6e1c3807e82ede4c12c39cf71e74bd807081117dfb6bcc491a1"
         },
         {
           "file": "tests/web-ui.spec.ts",
@@ -812,7 +812,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "89e316da3d1fb1da79d9006de84b5d538586fc67e7e42d9550ee23c1d051006a"
+          "sha256": "8ee2604cd5ebc9771f69a1d9d48a6d436c111119f70a873bd485e4d07847bf6b"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -1133,6 +1133,7 @@
       "transient inputs and filters reset after account switch",
       "busy-protected long action controls are pinned to App.tsx source checks",
       "busy and notice accessible live-region states are pinned to App.tsx source checks",
+      "operation notices avoid blocking system dialogs",
       "heavy file import/export work is pinned to cooperative UI-yield source checks",
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
       "web Excel import fixture exists and is non-empty",

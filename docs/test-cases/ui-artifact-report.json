@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T08:02:34.232Z",
+  "generatedAt": "2026-07-28T08:08:25.791Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5bb7f4274b264eff3d274907bc195d0976a1549d2d25ee7773523488c29efbc5"
+      "sha256": "400daee696bb8429f4d089366424753dd63021226a565ac56a569e9393ad2d6d"
     },
     {
       "file": "App.tsx",
-      "sha256": "0babf3fffa30e4ccdcc598a283731bd28261e41ea709038f26e3759fdf66ff14"
+      "sha256": "504304328120a6e1c3807e82ede4c12c39cf71e74bd807081117dfb6bcc491a1"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35429,
+      "bytes": 35361,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 27756,
+      "bytes": 26674,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 91612,
+      "bytes": 91671,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 66814,
+      "bytes": 63401,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 72860,
+      "bytes": 72681,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 54611,
+      "bytes": 62903,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 466078,
+      "bytes": 477590,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 43507,
+      "bytes": 45666,
       "width": 1081,
       "height": 1999
     }
@@ -736,7 +736,7 @@
       {
         "id": "notice-live-region",
         "requirement": "operation notices are announced and dismissible",
-        "sourceCheckCount": 4
+        "sourceCheckCount": 5
       }
     ],
     "fileTaskResponsiveness": [
@@ -913,6 +913,7 @@
     "transient inputs and filters reset after account switch",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
+    "operation notices avoid blocking system dialogs",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",

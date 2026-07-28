@@ -2,7 +2,6 @@ import { StatusBar } from 'expo-status-bar';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import {
-  Alert,
   Image,
   Modal,
   Platform,
@@ -463,7 +462,6 @@ export default function App() {
 
   const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
     setNotice({ kind, title, message });
-    Alert.alert(title, message);
   };
   const notifyFileSelectionCanceled = (target: string) => {
     notify('已取消选择文件', `${target}未执行，数据未改变。`, 'info');

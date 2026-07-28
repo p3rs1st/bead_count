@@ -483,7 +483,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
-    sourceCheckCount: 4,
+    sourceCheckCount: 5,
   },
 ];
 const expectedFileTaskResponsivenessEvidence = [
@@ -1916,6 +1916,7 @@ assert(
     uiArtifactReport.assertions.includes("transient inputs and filters reset after account switch") &&
     uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
+    uiArtifactReport.assertions.includes("operation notices avoid blocking system dialogs") &&
     uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
     uiArtifactReport.assertions.includes(
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",

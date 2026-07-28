@@ -484,7 +484,13 @@ const accessibilityStateCoverage = [
   {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
-    sourceChecks: ['accessibilityLabel="操作通知"', 'accessibilityLiveRegion="polite"', 'accessibilityRole="button"', 'accessibilityLabel="关闭操作通知"'],
+    sourceChecks: [
+      "setNotice({ kind, title, message });",
+      'accessibilityLabel="操作通知"',
+      'accessibilityLiveRegion="polite"',
+      'accessibilityRole="button"',
+      'accessibilityLabel="关闭操作通知"',
+    ],
   },
 ] as const;
 
@@ -769,6 +775,7 @@ const summary = {
     "transient inputs and filters reset after account switch",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
+    "operation notices avoid blocking system dialogs",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
@@ -977,6 +984,8 @@ for (const item of accessibilityStateCoverage) {
     sourceCheckCount: item.sourceChecks.length,
   });
 }
+assert(!appSource.includes("Alert.alert"), "operation notices must not use blocking system dialogs");
+assert(!appSource.includes("  Alert,"), "Alert import should stay out of the default non-blocking notice path");
 
 for (const item of fileTaskResponsivenessCoverage) {
   const source = item.sourceFile === "App.tsx" ? appSource : fileSource;
