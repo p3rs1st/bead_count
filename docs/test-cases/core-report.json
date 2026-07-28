@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T13:30:45.235Z",
+  "generatedAt": "2026-07-28T13:34:59.616Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "a7186c91619e4f0b356e16a9c48e440a3e1a4918d74b88be443efcf36f83ef87"
+      "sha256": "3266336f694931ce40abf4f8e84b47e37885d000b11249cfd36779b79c377c31"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -37,7 +37,7 @@
       "A5 -15 clamps at zero",
       "F2 -20 decrements existing stock",
       "B2 shortage is detected",
-      "MARD suggestions and inventory use natural prefix-number sorting"
+      "MARD suggestions, inventory, and low-stock rows use natural prefix-number sorting"
     ],
     "files": [
       "inventory workbook rows",
@@ -92,6 +92,12 @@
       "A5": 42
     },
     "naturalMardSort": [
+      "A2",
+      "A10",
+      "ZG2",
+      "ZG8"
+    ],
+    "lowStockTieBreakSort": [
       "A2",
       "A10",
       "ZG2",

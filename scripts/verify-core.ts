@@ -5,7 +5,7 @@ import path from "node:path";
 import jpeg from "jpeg-js";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, buildBeadDelta, compareMardCode, getPatternShortage } from "../src/lib/inventory";
+import { applyDeltas, buildBeadDelta, compareInventoryByMard, compareMardCode, getPatternShortage } from "../src/lib/inventory";
 import { findPaletteColorByMard } from "../src/lib/palette";
 import {
   createBackupZipBase64,
@@ -672,6 +672,17 @@ const runInventoryChecks = () => {
   assert.deepEqual(shortage.map((item) => [item.bead.mard, item.missing]), [["B2", 20]], "shortage is calculated per color");
   const naturallySortedMard = ["A10", "A2", "ZG8", "ZG2"].sort(compareMardCode);
   assert.deepEqual(naturallySortedMard, ["A2", "A10", "ZG2", "ZG8"], "MARD code sorting keeps numeric order inside each prefix");
+  const lowStockTieBreakOrder = [
+    { id: "ZG8", mard: "ZG8", coco: "GB08", count: 5, updatedAt: "2026-07-28T00:00:00.000Z" },
+    { id: "A10", mard: "A10", coco: "D07", count: 5, updatedAt: "2026-07-28T00:00:00.000Z" },
+    { id: "A2", mard: "A2", coco: "E01", count: 5, updatedAt: "2026-07-28T00:00:00.000Z" },
+    { id: "ZG2", mard: "ZG2", coco: "GB02", count: 5, updatedAt: "2026-07-28T00:00:00.000Z" },
+  ].sort((left, right) => left.count - right.count || compareInventoryByMard(left, right)).map((item) => item.mard);
+  assert.deepEqual(
+    lowStockTieBreakOrder,
+    ["A2", "A10", "ZG2", "ZG8"],
+    "low-stock equal-count rows use natural MARD tie-break sorting",
+  );
 
   return {
     acceptedDeltaCount: deltas.length,
@@ -688,6 +699,7 @@ const runInventoryChecks = () => {
       A5: inventoryCount(updated, "A5"),
     },
     naturalMardSort: naturallySortedMard,
+    lowStockTieBreakSort: lowStockTieBreakOrder,
     shortage: shortage.map((item) => ({
       mard: item.bead.mard,
       coco: item.bead.coco,
@@ -1001,7 +1013,7 @@ const saveArtifacts = (
           "A5 -15 clamps at zero",
           "F2 -20 decrements existing stock",
           "B2 shortage is detected",
-          "MARD suggestions and inventory use natural prefix-number sorting",
+          "MARD suggestions, inventory, and low-stock rows use natural prefix-number sorting",
         ],
         files: [
           "inventory workbook rows",

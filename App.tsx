@@ -16,7 +16,7 @@ import {
   type KeyboardTypeOptions,
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { applyDeltas, buildBeadDelta, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternToDeltas } from './src/lib/inventory';
+import { applyDeltas, buildBeadDelta, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternToDeltas } from './src/lib/inventory';
 import { createAccount, createEntityId, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
@@ -518,7 +518,7 @@ export default function App() {
   const lowStockItems = useMemo(
     () => activeData.inventory
       .filter((item) => item.count <= lowStockTarget)
-      .sort((left, right) => left.count - right.count || displayCode(left.mard, left.coco).localeCompare(displayCode(right.mard, right.coco)))
+      .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right))
       .slice(0, 6),
     [activeData.inventory, lowStockTarget],
   );
@@ -912,7 +912,7 @@ export default function App() {
     }
     const rows = activeData.inventory
       .filter((item) => item.count < lowStockTarget)
-      .sort((left, right) => left.count - right.count || displayCode(left.mard, left.coco).localeCompare(displayCode(right.mard, right.coco)))
+      .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right))
       .map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`);
     if (!rows.length) {
       notify('库存已充足', `没有低于 ${lowStockTarget} 个的颜色。`, 'info');
