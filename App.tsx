@@ -62,6 +62,19 @@ const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   return '未识别';
 };
 
+const recognitionMethodLabel = (method?: Pattern['recognition']['method']) => {
+  if (method === 'legend-usage') {
+    return '色号栏';
+  }
+  if (method === 'grid-color-count') {
+    return '按格取色';
+  }
+  if (method === 'pixel-color-cluster') {
+    return '颜色聚类';
+  }
+  return '方式待定';
+};
+
 const canInspectPattern = (pattern: Pattern) =>
   pattern.recognitionStatus === 'success' && pattern.beads.length > 0;
 
@@ -1274,7 +1287,9 @@ export default function App() {
                   <View style={styles.patternBody}>
                     <Text style={styles.itemTitle}>{pattern.name}</Text>
                     <Text style={styles.itemMeta}>
-                      {recognitionStatusLabel(pattern.recognitionStatus)} · {pattern.beads.length} 色 · {pattern.status === 'deducted' ? '已扣减' : '未扣减'}
+                      {recognitionStatusLabel(pattern.recognitionStatus)}
+                      {pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''}
+                      {` · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
                     </Text>
                     {canDeduct ? (
                       <Text style={shortage.length ? styles.patternStockWarningText : styles.patternStockOkText}>

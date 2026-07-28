@@ -506,7 +506,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("选择图片并识别")).toBeVisible();
   await expect(page.getByText("优先级测试图纸")).toBeVisible();
-  await expect(page.getByText("识别成功 · 2 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await page.getByText("明细", { exact: true }).click();
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
@@ -864,7 +864,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await fileChooser.setFiles(GENERATED_LEGEND_PATTERN_PATH);
 
   await expect(page.getByText("Web 导入图纸")).toBeVisible();
-  await expect(page.getByText("识别成功 · 5 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Web 导入图纸 识别成功");
   await page.getByLabel("Web 导入图纸 明细").click();
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
@@ -926,7 +926,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   await fileChooser.setFiles(REAL_WEBP_PATTERN_PATH);
 
   await expect(page.getByText("真实猫咪图纸")).toBeVisible();
-  await expect(page.getByText("识别成功 · 12 色 · 未扣减")).toBeVisible({ timeout: 30000 });
+  await expect(page.getByText("识别成功 · 按格取色 · 12 色 · 未扣减")).toBeVisible({ timeout: 30000 });
   await expect(operationNotice(page)).toContainText("真实猫咪图纸 识别成功");
   await expect(operationNotice(page)).toContainText("识别到 12 种颜色。");
   await page.getByLabel("真实猫咪图纸 明细").click();
@@ -991,7 +991,7 @@ test("full backup import merges inventory and patterns into the active web accou
 
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("备份导入图纸")).toBeVisible();
-  await expect(page.getByText("识别成功 · 2 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 按格取色 · 2 色 · 未扣减")).toBeVisible();
   await page.getByLabel("备份导入图纸 明细").click();
   await expect(page.getByText("备份导入测试图纸。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
@@ -1112,7 +1112,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
-  await expect(page.getByText("识别成功 · 5 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-busy-interactions-report.json`),
@@ -1170,7 +1170,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await page.getByText("选择图片并识别", { exact: true }).click();
   await (await fileChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
   await expect(page.getByText("持久化图纸")).toBeVisible();
-  await expect(page.getByText("识别成功 · 3 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
 
   await page.reload();
   await expect(page.getByText("隔离账号 · 1 色 · 9 个")).toBeVisible();
@@ -1179,7 +1179,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await expect(page.getByText("9", { exact: true }).first()).toBeVisible();
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("持久化图纸")).toBeVisible();
-  await expect(page.getByText("识别成功 · 3 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换").click();
@@ -1296,7 +1296,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存充足图纸 选择").click();
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
   await page.getByText("数量扣减", { exact: true }).click();
-  await expect(page.getByText("识别成功 · 2 色 · 已扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 选择")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("已扣减");
@@ -1308,7 +1308,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存充足图纸 回退").click();
-  await expect(page.getByText("识别成功 · 2 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("已回退图纸");
@@ -1320,7 +1320,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足 1 种，可强制扣减到 0。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await page.getByText("数量强制扣减", { exact: true }).click();
-  await expect(page.getByText("识别成功 · 1 色 · 已扣减")).toBeVisible();
+  await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已强制扣减");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 70 个")).toBeVisible();
@@ -1361,6 +1361,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       project: testInfo.project.name,
       checked: [
         "pattern detail action entry through UI",
+        "pattern list shows recognition method labels",
         "pattern list shows stock readiness before opening the action dialog",
         "pattern list shows first missing color and amount before opening the action dialog",
         "available pattern enables deduct and disables rollback",
