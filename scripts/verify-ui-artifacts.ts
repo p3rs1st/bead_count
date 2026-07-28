@@ -582,6 +582,7 @@ const fileTaskResponsivenessCoverage = [
       "export const exportPatternExcel = async",
       "const base64 = createPatternWorkbook(pattern);",
       "await waitForFileTaskYield();",
+      "当前设备不支持系统分享面板，请稍后重试或换用支持分享的设备。",
     ],
   },
   {
@@ -596,6 +597,7 @@ const fileTaskResponsivenessCoverage = [
       "let zip: JSZip;",
       "zip = await JSZip.loadAsync(base64, { base64: true });",
       "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
+      "当前设备不支持系统分享面板，请稍后重试或换用支持分享的设备。",
       "await waitForFileTaskYield();",
     ],
   },

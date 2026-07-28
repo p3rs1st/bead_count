@@ -546,13 +546,13 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "workbook-export",
     operation: "inventory and pattern workbook exports yield around synchronous XLSX generation",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "backup-zip",
     operation: "backup zip creation and parsing yield between heavy zip steps",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 8,
+    sourceCheckCount: 9,
   },
   {
     id: "backup-restore",

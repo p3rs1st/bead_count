@@ -296,7 +296,8 @@ export const mergeImportedData = (current: AccountData, imported: AccountData) =
 
 export const shareFile = async (uri: string) => {
   const Sharing = await import("expo-sharing");
-  if (await Sharing.isAvailableAsync()) {
-    await Sharing.shareAsync(uri);
+  if (!(await Sharing.isAvailableAsync())) {
+    throw new Error("当前设备不支持系统分享面板，请稍后重试或换用支持分享的设备。");
   }
+  await Sharing.shareAsync(uri);
 };

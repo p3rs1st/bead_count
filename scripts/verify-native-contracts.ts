@@ -72,8 +72,8 @@ const checks = [
   {
     name: "native exports use share sheet",
     file: "src/lib/files.ts",
-    assertion: "Native export fallback writes files and calls expo-sharing",
-    pass: /export const shareFile = async \(uri: string\)[\s\S]*?import\("expo-sharing"\)[\s\S]*?Sharing\.shareAsync\(uri\)/.test(filesSource),
+    assertion: "Native export fallback writes files, calls expo-sharing, and reports unavailable share sheets as errors",
+    pass: /export const shareFile = async \(uri: string\)[\s\S]*?import\("expo-sharing"\)[\s\S]*?if \(!\(await Sharing\.isAvailableAsync\(\)\)\) \{[\s\S]*?throw new Error\("当前设备不支持系统分享面板，请稍后重试或换用支持分享的设备。"\)[\s\S]*?Sharing\.shareAsync\(uri\)/.test(filesSource),
   },
   {
     name: "web exports use browser downloads",

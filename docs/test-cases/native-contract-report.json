@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T11:19:51.474Z",
+  "generatedAt": "2026-07-28T11:25:59.884Z",
   "checkedCount": 14,
   "checks": [
     {
@@ -53,7 +53,7 @@
     {
       "name": "native exports use share sheet",
       "file": "src/lib/files.ts",
-      "assertion": "Native export fallback writes files and calls expo-sharing",
+      "assertion": "Native export fallback writes files, calls expo-sharing, and reports unavailable share sheets as errors",
       "pass": true
     },
     {

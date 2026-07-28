@@ -260,6 +260,7 @@ const contracts: FeedbackContract[] = [
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"准备图纸文件\");" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"保存图纸文件\");" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"分享图纸文件\");" },
+      { file: "src/lib/files.ts", snippet: "throw new Error(\"当前设备不支持系统分享面板，请稍后重试或换用支持分享的设备。\");" },
       { file: "App.tsx", snippet: "title: '导出图纸 Excel 完成'" },
       { file: "App.tsx", snippet: "await runBusy('保存图纸', async () =>" },
       { file: "App.tsx", snippet: "notify(force ? '已强制扣减' : '已扣减', '库存已经更新。');" },
