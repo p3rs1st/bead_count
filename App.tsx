@@ -1271,7 +1271,7 @@ export default function App() {
     }
     if (!canDeductPattern(pattern)) {
       notify(
-        '无法选择图纸',
+        '无法扣减图纸',
         pattern.status === 'deducted' ? '该图纸已经扣减过，可先回退后再重新扣减。' : patternUnavailableReason(pattern),
         'error',
       );
@@ -2605,7 +2605,7 @@ export default function App() {
       <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={closePatternActionDialog}>
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel}>
-            <Text style={styles.dialogTitle}>选择图纸操作</Text>
+            <Text style={styles.dialogTitle}>扣减图纸库存</Text>
             <Text style={styles.dialogBody}>{patternAction?.name}</Text>
             {patternActionPreview ? (
               <View style={styles.deductPreviewPanel} accessibilityLabel="图纸扣减预览">

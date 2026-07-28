@@ -2409,6 +2409,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
 
   await page.getByLabel("库存充足图纸 扣减").click();
+  await expect(page.getByText("扣减图纸库存", { exact: true })).toBeVisible();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
   const naturalPreviewOrder = (await page.getByLabel("图纸扣减预览").textContent()) ?? "";
   const previewB2Index = naturalPreviewOrder.indexOf("M B2 / C F08");
@@ -2606,7 +2607,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit also updates the query result",
-        "pattern deduct action is labelled as deduct instead of select",
+        "pattern deduct action and dialog are labelled as deduct instead of select",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "pattern deduct save failure keeps action dialog and restores inventory",

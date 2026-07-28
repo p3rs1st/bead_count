@@ -354,7 +354,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "title: '导出图纸 Excel 完成'" },
       { file: "App.tsx", snippet: "await runBusy('保存图纸', async () =>" },
       { file: "App.tsx", snippet: "notify(\n        '无法扣减图纸'," },
-      { file: "App.tsx", snippet: "notify(\n        '无法选择图纸'," },
+      { file: "App.tsx", snippet: "<Text style={styles.dialogTitle}>扣减图纸库存</Text>" },
       { file: "App.tsx", snippet: "notify(\n        '无法回退图纸'," },
       { file: "App.tsx", snippet: "notify('需要确认缺口', `当前缺少 ${shortage.length} 种拼豆，请补齐缺口或使用强制扣减。`, 'info');" },
       { file: "App.tsx", snippet: "notify(force ? '已强制扣减' : '已扣减', '库存已经更新。');" },

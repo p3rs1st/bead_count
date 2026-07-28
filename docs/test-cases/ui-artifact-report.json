@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T22:26:56.452Z",
+  "generatedAt": "2026-07-28T22:35:37.999Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "da7e3f3c5eb2b1f77e26efbcd1b0e448554a46989a8242fc993c2a45fdb01b9b"
+      "sha256": "364e02359cce10748fe5e57a48f560b2448d291fcdd48a4b1cfca34f534458dd"
     },
     {
       "file": "App.tsx",
-      "sha256": "9d86bdfbe44855de8dd69de5b205839bd886ca0b9f13c3a0f5ea2de52b3d2e3e"
+      "sha256": "b0dde81f2aea0c1c779385ac75e7ed906abeda6e4f42b0363ff87c40e66e3570"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "56b6d37d33a3328031331e691a63974611c9c1cff3556d1c5a9716ac0bf92142"
+      "sha256": "c2da7bb083b90faf5f7317b35c12cfbf49692ee4e41841e27957937b4fe3a6f5"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39646,
+      "bytes": 39650,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 93834,
+      "bytes": 93835,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 96339,
+      "bytes": 100948,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -1172,7 +1172,7 @@
           "pattern detail rows show current stock and shortage",
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail inventory edit also updates the query result",
-          "pattern deduct action is labelled as deduct instead of select",
+          "pattern deduct action and dialog are labelled as deduct instead of select",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",
