@@ -970,10 +970,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   const lowStockPanel = page.getByLabel("低库存预警");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
-  await expect(lowStockPanel).toContainText("补到 10 个还需 0 个。");
+  await expect(lowStockPanel).toContainText("阈值内颜色均已达到补货目标。");
   await expect(lowStockPanel).toContainText("M B2 / C F08");
-  await expect(lowStockPanel).toContainText("当前 10 · 需补 0");
+  await expect(lowStockPanel).toContainText("当前 10 · 已达目标");
   await expect(lowStockPanel).toContainText("M C5 / C H07");
+  await expect(page.getByText("补到 10 个", { exact: true })).toHaveCount(0);
 
   await page.getByLabel("清空查询颜色").click();
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
@@ -1205,8 +1206,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await replaceInputValue(singleDeltaInput, "4");
   await batchCodesInput(page).fill("B2 F08 1");
-  await page.getByPlaceholder("mard").nth(1).fill("C5");
-  await page.getByPlaceholder("coco").nth(1).fill("H07");
+  await replaceInputValue(page.getByPlaceholder("mard").nth(1), "C5");
+  await replaceInputValue(page.getByPlaceholder("coco").nth(1), "H07");
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换").click();
@@ -1345,6 +1346,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning highlights colors at or below threshold",
         "low stock warning shows total replenishment amount",
         "low stock warning shows per-color replenishment amount",
+        "low stock warning hides replenishment action when every threshold color is already at target",
         "low stock replenishment target can be adjusted",
         "low stock replenishment target can be reset to default",
         "fractional low stock replenishment target shows default-value hint",

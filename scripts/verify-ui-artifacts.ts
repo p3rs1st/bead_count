@@ -103,6 +103,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "low stock warning highlights colors at or below threshold",
     "low stock warning shows total replenishment amount",
     "low stock warning shows per-color replenishment amount",
+    "low stock warning hides replenishment action when every threshold color is already at target",
     "low stock replenishment target can be adjusted",
     "low stock replenishment target can be reset to default",
     "fractional low stock replenishment target shows default-value hint",
@@ -854,6 +855,18 @@ const lowStockTargetValidationCoverage = {
   ],
 } as const;
 
+const lowStockThresholdCopyCoverage = {
+  id: "low-stock-threshold-copy",
+  requirement: "threshold colors that already meet the replenishment target do not show zero-replenishment copy or a no-op replenishment action",
+  reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+  checkedItem: "low stock warning hides replenishment action when every threshold color is already at target",
+  sourceChecks: [
+    "阈值内颜色均已达到补货目标。",
+    "当前 ${item.count} · 已达目标",
+    "lowStockReplenishTotal > 0 ? (",
+  ],
+} as const;
+
 const featureEntryCoverage: FeatureEntryCoverage[] = [
   {
     id: "inventory-view",
@@ -884,6 +897,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "low stock warning highlights colors at or below threshold",
       "low stock warning shows total replenishment amount",
       "low stock warning shows per-color replenishment amount",
+      "low stock warning hides replenishment action when every threshold color is already at target",
       "low stock replenishment target can be adjusted",
       "low stock replenishment target can be reset to default",
       "fractional low stock replenishment target shows default-value hint",
@@ -1410,6 +1424,29 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   checkedItem: lowStockTargetValidationCoverage.checkedItem,
   sourceCheckCount: lowStockTargetValidationCoverage.sourceChecks.length,
   reportCount: lowStockTargetValidationCoverage.reports.length,
+});
+
+for (const sourceCheck of lowStockThresholdCopyCoverage.sourceChecks) {
+  assert(
+    appSource.includes(sourceCheck),
+    `${lowStockThresholdCopyCoverage.id} source check is missing: ${sourceCheck}`,
+  );
+}
+for (const reportFileName of lowStockThresholdCopyCoverage.reports) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `${lowStockThresholdCopyCoverage.id} report is missing: ${reportFileName}`);
+  assert(
+    report.checked?.includes(lowStockThresholdCopyCoverage.checkedItem),
+    `${reportFileName} does not include low-stock threshold copy coverage`,
+  );
+}
+summary.interactionEvidence.lowStockTargetValidation.push({
+  id: lowStockThresholdCopyCoverage.id,
+  requirement: lowStockThresholdCopyCoverage.requirement,
+  reports: [...lowStockThresholdCopyCoverage.reports],
+  checkedItem: lowStockThresholdCopyCoverage.checkedItem,
+  sourceCheckCount: lowStockThresholdCopyCoverage.sourceChecks.length,
+  reportCount: lowStockThresholdCopyCoverage.reports.length,
 });
 
 for (const item of featureEntryCoverage) {

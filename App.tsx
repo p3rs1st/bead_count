@@ -2035,7 +2035,11 @@ export default function App() {
                   </Text>
                 ) : null}
                 {lowStockTotal ? (
-                  <Text style={styles.note}>补到 {lowStockTarget} 个还需 {lowStockReplenishTotal} 个。</Text>
+                  <Text style={styles.note}>
+                    {lowStockReplenishTotal > 0
+                      ? `补到 ${lowStockTarget} 个还需 ${lowStockReplenishTotal} 个。`
+                      : '阈值内颜色均已达到补货目标。'}
+                  </Text>
                 ) : null}
                 {lowStockItems.length ? (
                   <>
@@ -2046,20 +2050,24 @@ export default function App() {
                             {displayCode(item.mard, item.coco)}
                           </Text>
                           <Text style={styles.lowStockCount} numberOfLines={1} adjustsFontSizeToFit>
-                            当前 {item.count} · 需补 {Math.max(0, lowStockTarget - item.count)}
+                            {item.count < lowStockTarget
+                              ? `当前 ${item.count} · 需补 ${lowStockTarget - item.count}`
+                              : `当前 ${item.count} · 已达目标`}
                           </Text>
                         </View>
                       ))}
                     </View>
-                    <Pressable
-                      style={[styles.secondaryButton, isBusy && styles.disabledButton]}
-                      disabled={isBusy}
-                      accessibilityRole="button"
-                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                      onPress={fillLowStockToBatch}
-                    >
-                      <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>补到 {lowStockTarget} 个</Text>
-                    </Pressable>
+                    {lowStockReplenishTotal > 0 ? (
+                      <Pressable
+                        style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        onPress={fillLowStockToBatch}
+                      >
+                        <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>补到 {lowStockTarget} 个</Text>
+                      </Pressable>
+                    ) : null}
                   </>
                 ) : (
                   <Text style={styles.lowStockOkText}>暂无 {lowStockTarget} 个及以下的颜色。</Text>

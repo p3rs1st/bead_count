@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T22:06:46.042Z",
+  "generatedAt": "2026-07-28T22:13:29.592Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "29b4672799c22d50ad329f76fa683d93deefe1ed5a0d25185142fdc877ad6814"
+      "sha256": "efece03c7be2be9951cc241c54fee5d12c6bd5e0c95649eac97f1c008d93e9ee"
     },
     {
       "file": "App.tsx",
-      "sha256": "170cd59db80ee9496ced77f3a8540c25c8e9d92fc630b10b88ec5a29f3ff01b4"
+      "sha256": "fcc9bb4df3f18d3c014a93fe63cdb07c81c8f9be2783831c7da5aef6d5e31b59"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "aed4fe0469774de8429eae4cb34394559417f8924ba50719920c3033fedd4ffa"
+      "sha256": "2d38829960afc2d5c119523755c0e0e426d82967e2b0df56ecac41527a596833"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39650,
+      "bytes": 39846,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 98362,
+      "bytes": 100948,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 473246,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 59,
+      "checkedCount": 60,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 59,
+      "checkedCount": 60,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1035,6 +1035,17 @@
         "checkedItem": "fractional low stock replenishment target shows default-value hint",
         "sourceCheckCount": 11,
         "reportCount": 2
+      },
+      {
+        "id": "low-stock-threshold-copy",
+        "requirement": "threshold colors that already meet the replenishment target do not show zero-replenishment copy or a no-op replenishment action",
+        "reports": [
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "checkedItem": "low stock warning hides replenishment action when every threshold color is already at target",
+        "sourceCheckCount": 3,
+        "reportCount": 2
       }
     ],
     "featureEntries": [
@@ -1075,6 +1086,7 @@
           "low stock warning highlights colors at or below threshold",
           "low stock warning shows total replenishment amount",
           "low stock warning shows per-color replenishment amount",
+          "low stock warning hides replenishment action when every threshold color is already at target",
           "low stock replenishment target can be adjusted",
           "low stock replenishment target can be reset to default",
           "fractional low stock replenishment target shows default-value hint",
