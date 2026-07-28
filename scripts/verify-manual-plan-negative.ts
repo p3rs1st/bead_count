@@ -162,7 +162,7 @@ const writeIfMissing = (filePath: string, write: () => void) => {
   }
 };
 const devicePropsCommand = (serial: string) =>
-  `/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi`;
+  `/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell 'getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi'`;
 const wrappedDevicePropsEvidence = (props: string[], serial = "emulator-5554") =>
   [
     `$ ${devicePropsCommand(serial)}`,

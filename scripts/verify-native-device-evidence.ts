@@ -148,6 +148,30 @@ const run = (command: string, timeout = 15000): RunResult => {
   };
 };
 
+const shellQuote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
+const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
+  const result = spawnSync(command, args, {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout,
+    env: {
+      ...process.env,
+      ANDROID_HOME: SDK_ROOT,
+      ANDROID_SDK_ROOT: SDK_ROOT,
+    },
+  });
+
+  return {
+    command: [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" "),
+    exitCode: result.status,
+    signal: result.signal,
+    stdout: result.stdout,
+    stderr: result.stderr,
+    stdoutTail: tail(result.stdout),
+    stderrTail: tail(result.stderr),
+  };
+};
+
 const writeCommand = (fileName: string, result: RunResult) => {
   const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
   writeFileSync(
@@ -287,7 +311,7 @@ let report: NativeDeviceEvidenceReport = blockedReport;
 
 if (selectedSerial) {
   const adbPrefix = `${ADB} -s ${selectedSerial}`;
-  const shell = (command: string, timeout = 15000) => run(`${adbPrefix} shell ${command}`, timeout);
+  const shell = (command: string, timeout = 15000) => runCommand(ADB, ["-s", selectedSerial, "shell", command], timeout);
   const deviceProps = shell("getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi");
   const wmSize = shell("wm size");
   const wmDensity = shell("wm density");

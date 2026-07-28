@@ -392,7 +392,7 @@ const devicePropsCommandSerial = (value: string) => {
     .split(/\r?\n/)
     .map((line) => line.trim())
     .find((line) => line.startsWith("$") && /getprop ro\.product\.manufacturer/.test(line));
-  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+shell\s+getprop\s+ro\.product\.manufacturer\b/)?.[1] ?? null;
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+shell\s+['"]?getprop\s+ro\.product\.manufacturer\b/)?.[1] ?? null;
 };
 
 const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
