@@ -917,6 +917,12 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 1 色 · 补到 10 个还需 3 个", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 2 色 · 补到 10 个还需 9 个", { exact: true })).toBeVisible();
+  await page.getByPlaceholder("新账号名称").fill("   ");
+  await page.getByRole("button", { name: "创建并切换" }).click();
+  await expect(operationNotice(page)).toContainText("无法创建账号");
+  await expect(operationNotice(page)).toContainText("账号名称不能为空。");
+  await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
+  await expect(page.getByLabel("默认账号 切换")).toHaveCount(0);
 
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("备用账号 重命名").click();
@@ -967,6 +973,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account list shows inventory totals before account management",
         "account list shows pattern bead totals before account management",
         "account list shows low-stock replenishment needs before account management",
+        "blank account creation shows failure notice and does not create a fallback account",
         "renamed account appears in account list and old name is removed",
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",

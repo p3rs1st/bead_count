@@ -1239,7 +1239,12 @@ export default function App() {
     if (isActionBusy()) {
       return;
     }
-    const account = createAccount(accountName);
+    const nextName = accountName.trim();
+    if (!nextName) {
+      notify('无法创建账号', '账号名称不能为空。', 'error');
+      return;
+    }
+    const account = createAccount(nextName);
     await runBusy('保存账号', async () => {
       await updateState((current) => ({
         activeAccountId: account.id,
