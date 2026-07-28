@@ -734,6 +734,12 @@ test("single and batch inventory edits plus account creation work from UI contro
   await f2Suggestion.click();
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("F2");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("C02");
+  await page.getByPlaceholder("mard").first().fill("ZZZ");
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("ZZZ");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
+  await page.getByPlaceholder("coco").first().fill("BAD");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("BAD");
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
 
   await page.getByPlaceholder("mard").first().fill("F2");
   await page.getByPlaceholder("数量，负数为删").fill("25");
@@ -1019,6 +1025,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "MARD input filters suggestions and fills the paired COCO code",
         "single inventory preview shows current and next count",
         "visible completion notice after inventory edit",
+        "single inventory unmatched MARD clears stale COCO code",
+        "single inventory unmatched COCO clears stale MARD code",
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",

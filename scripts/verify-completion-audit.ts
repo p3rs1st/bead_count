@@ -609,6 +609,8 @@ const expectedFeatureEntryEvidence = [
       "inventory summary and swatches",
       "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
+      "single inventory unmatched MARD clears stale COCO code",
+      "single inventory unmatched COCO clears stale MARD code",
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
       "batch apply notice reports ignored invalid rows",

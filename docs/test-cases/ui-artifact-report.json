@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T15:05:07.771Z",
+  "generatedAt": "2026-07-28T15:10:49.952Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "b23a193d33957ed924fee1cc50e917b6e42e5f1ceb16f9ce46c05622dbffc45c"
+      "sha256": "fd47df2da0740e88525100873def25996007ce20cce32f7b79b8b0c6b3820417"
     },
     {
       "file": "App.tsx",
-      "sha256": "88027e17cef84015daeba4c7e82caaa02b4950bbdca06e6f060839a328f4156e"
+      "sha256": "5f04b1da4f2b486934f4ff73480473ab580a60877dbcb8fbe37ce4c1df8d9ced"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "83ece745111b6b4b9b9e1a680118f20d63c6ab6814bf08509dc90a9734389079"
+      "sha256": "f31cbadd946e24989d8edf54fed0fa99812129042181ee96ca23e6c533650d16"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35760,
+      "bytes": 36731,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 28088,
+      "bytes": 28996,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 29582,
+      "bytes": 29007,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92617,
+      "bytes": 95824,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 63401,
+      "bytes": 66814,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 54611,
+      "bytes": 62903,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 45,
+      "checkedCount": 47,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 45,
+      "checkedCount": 47,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -884,6 +884,8 @@
           "inventory summary and swatches",
           "MARD input filters suggestions and fills the paired COCO code",
           "single inventory preview shows current and next count",
+          "single inventory unmatched MARD clears stale COCO code",
+          "single inventory unmatched COCO clears stale MARD code",
           "batch preview summarizes valid rows before applying",
           "batch preview shows ignored invalid rows before applying",
           "batch apply notice reports ignored invalid rows",

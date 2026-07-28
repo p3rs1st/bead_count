@@ -634,9 +634,7 @@ export default function App() {
     }
     const matchedColor = findPaletteColorByMard(value);
     setSingleMard(matchedColor?.mard ?? value);
-    if (matchedColor) {
-      setSingleCoco(matchedColor.coco);
-    }
+    setSingleCoco(matchedColor?.coco ?? '');
   };
 
   const onSingleCocoChange = (value: string) => {
@@ -647,9 +645,7 @@ export default function App() {
     }
     const matchedColor = findPaletteColorByCoco(value);
     setSingleCoco(matchedColor?.coco ?? value);
-    if (matchedColor) {
-      setSingleMard(matchedColor.mard);
-    }
+    setSingleMard(matchedColor?.mard ?? '');
   };
 
   const onQueryMardChange = (value: string) => {

@@ -110,6 +110,8 @@ const contracts: FeedbackContract[] = [
     requirement: "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices.",
     sourceChecks: [
       { file: "App.tsx", snippet: "await runBusy('保存库存', () => applyInventoryDeltas([delta]));" },
+      { file: "App.tsx", snippet: "setSingleCoco(matchedColor?.coco ?? '');" },
+      { file: "App.tsx", snippet: "setSingleMard(matchedColor?.mard ?? '');" },
       { file: "App.tsx", snippet: "const ignoredDetail = preview.ignored" },
       { file: "App.tsx", snippet: "共享数量需填写非 0 整数" },
       { file: "App.tsx", snippet: "applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`)" },
@@ -128,6 +130,8 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
         checkedItems: [
           "visible completion notice after inventory edit",
+          "single inventory unmatched MARD clears stale COCO code",
+          "single inventory unmatched COCO clears stale MARD code",
           "batch apply notice reports ignored invalid rows",
           "invalid single inventory edit shows failure notice and preserves inventory",
           "fractional single inventory amount is rejected without changing inventory",
