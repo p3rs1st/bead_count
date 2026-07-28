@@ -58,6 +58,14 @@ const BASE_DEVICE_EVIDENCE = [
 const TEMPLATE_EVIDENCE =
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt";
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const GENERATED_GRID_EVIDENCE_LABELS = [
+  "busy",
+  "detail",
+] as const;
+const DOWNLOADED_WEBP_EVIDENCE_LABELS = [
+  "picker",
+  "result",
+] as const;
 const EXCEL_IMPORT_EVIDENCE_LABELS = [
   "before",
   "after-main",
@@ -565,6 +573,10 @@ const makeResponsivenessActionEvidence = (caseId: string) =>
     ...makeCaseSpecificLabeledVisualEvidence(caseId, label),
     makeCaseSpecificGfxinfoEvidence(caseId, label),
   ]);
+const makeGeneratedGridEvidence = (caseId: string) =>
+  GENERATED_GRID_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
+const makeDownloadedWebpEvidence = (caseId: string) =>
+  DOWNLOADED_WEBP_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
 const makeExcelImportEvidence = (caseId: string) =>
   EXCEL_IMPORT_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
 const makeBackupImportEvidence = (caseId: string) =>
@@ -573,6 +585,22 @@ const makeExportShareSheetEvidence = (caseId: string) =>
   EXPORT_SHARE_SHEET_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
 const makeZoomGestureEvidence = (caseId: string) =>
   ZOOM_GESTURE_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
+const makeCompleteCaseSpecificVisualEvidence = (caseId: string) =>
+  caseId === "native-runtime-responsiveness"
+    ? makeResponsivenessActionEvidence(caseId)
+    : caseId === "native-pattern-generated-grid"
+      ? makeGeneratedGridEvidence(caseId)
+    : caseId === "native-pattern-downloaded-webp"
+      ? makeDownloadedWebpEvidence(caseId)
+    : caseId === "native-excel-import"
+      ? makeExcelImportEvidence(caseId)
+    : caseId === "native-backup-import"
+      ? makeBackupImportEvidence(caseId)
+    : caseId === "native-export-share-sheets"
+      ? makeExportShareSheetEvidence(caseId)
+    : caseId === "native-zoom-gesture"
+      ? makeZoomGestureEvidence(caseId)
+    : makeCaseSpecificVisualEvidence(caseId);
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
@@ -591,17 +619,7 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
     ...BASE_DEVICE_EVIDENCE,
     ...cleanPassedEvidence,
     notesEvidence,
-    ...(caseId === "native-runtime-responsiveness"
-      ? makeResponsivenessActionEvidence(caseId)
-      : caseId === "native-excel-import"
-        ? makeExcelImportEvidence(caseId)
-      : caseId === "native-backup-import"
-        ? makeBackupImportEvidence(caseId)
-      : caseId === "native-export-share-sheets"
-        ? makeExportShareSheetEvidence(caseId)
-      : caseId === "native-zoom-gesture"
-        ? makeZoomGestureEvidence(caseId)
-      : makeCaseSpecificVisualEvidence(caseId)),
+    ...makeCompleteCaseSpecificVisualEvidence(caseId),
   ];
 };
 const markSummaryPassed = (results: ManualResults) => {
@@ -1165,7 +1183,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
         ),
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1195,7 +1213,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
         ),
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1225,7 +1243,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
         ),
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1254,7 +1272,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
         ),
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1301,7 +1319,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-case-screenshot-status-missing",
-    expectedError: /passed native screenshot evidence must include docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-negative-temp-detail-screenshot-status\.txt/,
+    expectedError: /passed native screenshot evidence must include docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-screenshot-status\.txt/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1312,14 +1330,14 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
-      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-negative-temp-detail.png`));
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-busy.png`));
       assert(mediaPath, "case-specific PNG evidence must exist in fixture");
       rmSync(screenshotStatusPathFor(mediaPath), { force: true });
     },
   },
   {
     id: "passed-case-screenshot-status-wrong-output",
-    expectedError: /passed native screenshot evidence must write adb screencap to docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-negative-temp-detail\.png/,
+    expectedError: /passed native screenshot evidence must write adb screencap to docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1330,14 +1348,14 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
-      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-negative-temp-detail.png`));
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-busy.png`));
       assert(mediaPath, "case-specific PNG evidence must exist in fixture");
       writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-case-screen.png`));
     },
   },
   {
     id: "passed-case-screenshot-status-serial-mismatch",
-    expectedError: /passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-negative-temp-detail\.png/,
+    expectedError: /passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1348,14 +1366,14 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
-      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-negative-temp-detail.png`));
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-busy.png`));
       assert(mediaPath, "case-specific PNG evidence must exist in fixture");
       writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
     },
   },
   {
     id: "passed-case-screenshot-status-stale-sha",
-    expectedError: /passed native screenshot evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-negative-temp-detail\.png/,
+    expectedError: /passed native screenshot evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1366,7 +1384,7 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
-      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-negative-temp-detail.png`));
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-busy.png`));
       assert(mediaPath, "case-specific PNG evidence must exist in fixture");
       writeFileSync(
         screenshotStatusPathFor(mediaPath),
@@ -1683,7 +1701,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.",
           ].join("\n"),
         ),
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1704,7 +1722,7 @@ const negativeCases: NegativeCase[] = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
         makeCaseNotesEvidence(target.caseId, passedNotesByCase[target.caseId], false),
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1865,7 +1883,7 @@ const negativeCases: NegativeCase[] = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
         TEMPLATE_EVIDENCE,
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1892,7 +1910,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15.",
           ].join("\n"),
         ),
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },

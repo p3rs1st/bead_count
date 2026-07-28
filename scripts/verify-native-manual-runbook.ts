@@ -36,6 +36,14 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ];
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const GENERATED_GRID_EVIDENCE_LABELS = [
+  "busy",
+  "detail",
+] as const;
+const DOWNLOADED_WEBP_EVIDENCE_LABELS = [
+  "picker",
+  "result",
+] as const;
 const EXCEL_IMPORT_EVIDENCE_LABELS = [
   "before",
   "after-main",
@@ -322,13 +330,18 @@ const requiredLiterals = [
   "Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file",
   "Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file",
+  "A `passed` `native-pattern-generated-grid` result must include native media and UI hierarchy XML evidence for busy and detail states",
+  "A `passed` `native-pattern-downloaded-webp` result must include native media and UI hierarchy XML evidence for picker and result states",
   "A `passed` `native-excel-import` result must include native media and UI hierarchy XML evidence for before, after-main, filtered-rows, and empty-failure states",
   "A `passed` `native-backup-import` result must include native media and UI hierarchy XML evidence for before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure states",
   "A `passed` `native-export-share-sheets` result must include native media and UI hierarchy XML evidence for inventory-share-sheet, backup-share-sheet, pattern-share-sheet, and completion states",
   "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
   "A `passed` `native-zoom-gesture` result must include native media and UI hierarchy XML evidence for viewer-open, pinch-zoomed, dragged-zoomed, and viewer-closed states",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens under `docs/test-cases/native-device-evidence/`, using the `native-visual-review-inventory`, `native-visual-review-pattern-detail`, and `native-visual-review-account-export` evidence groups",
+  "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
+  "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+  "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
   "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
   "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
   "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
@@ -599,6 +612,58 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
       ),
       "native-runtime-responsiveness draft evidence must include gfxinfo performance evidence",
     );
+  }
+  if (manualCase.id === "native-pattern-generated-grid") {
+    for (const label of GENERATED_GRID_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-pattern-generated-grid-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-pattern-generated-grid draft evidence must include ${label} native media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-pattern-generated-grid-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-pattern-generated-grid draft evidence must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-pattern-generated-grid draft capture commands must include ${label}`,
+      );
+    }
+  }
+  if (manualCase.id === "native-pattern-downloaded-webp") {
+    for (const label of DOWNLOADED_WEBP_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-pattern-downloaded-webp-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-pattern-downloaded-webp draft evidence must include ${label} native media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-pattern-downloaded-webp-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-pattern-downloaded-webp draft evidence must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-pattern-downloaded-webp draft capture commands must include ${label}`,
+      );
+    }
   }
   if (manualCase.id === "native-excel-import") {
     for (const label of EXCEL_IMPORT_EVIDENCE_LABELS) {

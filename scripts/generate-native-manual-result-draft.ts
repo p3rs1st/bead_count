@@ -55,12 +55,14 @@ const buildSourceSnapshots = () =>
 const suggestedEvidenceByCase: Record<string, string[]> = {
   "native-pattern-generated-grid": [
     `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-busy.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-busy-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-detail.png`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-detail-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-notes.txt`,
   ],
   "native-pattern-downloaded-webp": [
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-picker.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-picker-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-result.png`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-result-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-notes.txt`,

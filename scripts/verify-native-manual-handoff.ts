@@ -33,6 +33,14 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ] as const;
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const GENERATED_GRID_EVIDENCE_LABELS = [
+  "busy",
+  "detail",
+] as const;
+const DOWNLOADED_WEBP_EVIDENCE_LABELS = [
+  "picker",
+  "result",
+] as const;
 const EXCEL_IMPORT_EVIDENCE_LABELS = [
   "before",
   "after-main",
@@ -441,6 +449,58 @@ for (const result of draft.results) {
       assert(
         result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
         `native-backup-import draft must include ${label} capture command`,
+      );
+    }
+  }
+  if (result.caseId === "native-pattern-generated-grid") {
+    for (const label of GENERATED_GRID_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-pattern-generated-grid-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-pattern-generated-grid draft must include ${label} media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-pattern-generated-grid-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-pattern-generated-grid draft must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-pattern-generated-grid draft must include ${label} capture command`,
+      );
+    }
+  }
+  if (result.caseId === "native-pattern-downloaded-webp") {
+    for (const label of DOWNLOADED_WEBP_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-pattern-downloaded-webp-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-pattern-downloaded-webp draft must include ${label} media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-pattern-downloaded-webp-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-pattern-downloaded-webp draft must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-pattern-downloaded-webp draft must include ${label} capture command`,
       );
     }
   }

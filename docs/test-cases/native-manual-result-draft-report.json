@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T20:29:16.395Z",
+  "generatedAt": "2026-07-28T20:36:26.099Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "8ff3ec7d41e2bedc10098c2bab2d666cdcece3ed0133c26b78b91fd808abcac5"
+      "sha256": "a6eafca17478aea9a37c1fbf9768305e7860e33d602022ff8c968911afec33e1"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "587a79746a181505063c88991b5f9c81cd78def82528ba2b9197fea1e30009b0"
+      "sha256": "f658bc8f12f0da5357e2412f7c7d61eb1cc883e2415e70b064a776011a287b3c"
     }
   ],
   "passed": true,
@@ -22,8 +22,8 @@
     "failed": 0
   },
   "evidenceCounts": {
-    "native-pattern-generated-grid": 13,
-    "native-pattern-downloaded-webp": 13,
+    "native-pattern-generated-grid": 15,
+    "native-pattern-downloaded-webp": 15,
     "native-excel-import": 23,
     "native-backup-import": 43,
     "native-export-share-sheets": 23,
@@ -83,15 +83,16 @@
   "requiredEvidenceChecklist": {
     "native-pattern-generated-grid": [
       "E1: Device or simulator platform and OS version",
-      "E2: Screenshot of busy/import state or note explaining why it was too fast to capture",
-      "E3: Screenshot of pattern detail counts",
+      "E2: Screenshot and UI hierarchy of busy/import state or note explaining why it was too fast to capture",
+      "E3: Screenshot and UI hierarchy of pattern detail counts",
       "E4: Tester notes on responsiveness"
     ],
     "native-pattern-downloaded-webp": [
       "E1: Device or simulator platform and OS version",
-      "E2: Screenshot of success or user-visible failure",
-      "E3: Notes on picker WebP behavior",
-      "E4: Tester notes on responsiveness"
+      "E2: Screenshot and UI hierarchy of picker WebP state",
+      "E3: Screenshot and UI hierarchy of success or user-visible failure",
+      "E4: Notes on picker WebP behavior",
+      "E5: Tester notes on responsiveness"
     ],
     "native-excel-import": [
       "E1: Device or simulator platform and OS version",

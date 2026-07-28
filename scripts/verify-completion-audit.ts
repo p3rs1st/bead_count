@@ -299,6 +299,14 @@ const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDev
   "human-visual-review": [/reviewer identity/i, /review date/i, /saved Web screenshots/i, /native inventory/i, /pattern detail/i, /account\/export/i, /clipping/i, /long-action state clarity/i],
 };
 const expectedVisualReviewScreenLabels = ["inventory", "pattern-detail", "account-export"] as const;
+const expectedGeneratedGridEvidenceLabels = [
+  "busy",
+  "detail",
+] as const;
+const expectedDownloadedWebpEvidenceLabels = [
+  "picker",
+  "result",
+] as const;
 const expectedExcelImportEvidenceLabels = [
   "before",
   "after-main",
@@ -4323,6 +4331,22 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       assert(
         commands.some((command) => command.includes(`CAPTURE_LABEL=native-visual-review-${label}`)),
         `human-visual-review native manual result draft capture command must include native-visual-review-${label}`,
+      );
+    }
+  }
+  if (caseId === "native-pattern-generated-grid") {
+    for (const label of expectedGeneratedGridEvidenceLabels) {
+      assert(
+        commands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-pattern-generated-grid native manual result draft capture command must include ${label}`,
+      );
+    }
+  }
+  if (caseId === "native-pattern-downloaded-webp") {
+    for (const label of expectedDownloadedWebpEvidenceLabels) {
+      assert(
+        commands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-pattern-downloaded-webp native manual result draft capture command must include ${label}`,
       );
     }
   }

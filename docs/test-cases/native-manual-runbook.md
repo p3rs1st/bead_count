@@ -110,8 +110,8 @@ Suggested names:
 
 | Case id | Suggested evidence files |
 | --- | --- |
-| `native-pattern-generated-grid` | `native-pattern-generated-grid-busy.png`, `native-pattern-generated-grid-detail.png`, `native-pattern-generated-grid-notes.txt` |
-| `native-pattern-downloaded-webp` | `native-pattern-downloaded-webp-picker.png`, `native-pattern-downloaded-webp-result.png`, `native-pattern-downloaded-webp-notes.txt` |
+| `native-pattern-generated-grid` | `native-pattern-generated-grid-busy.png`, `native-pattern-generated-grid-busy-ui.xml`, `native-pattern-generated-grid-detail.png`, `native-pattern-generated-grid-detail-ui.xml`, `native-pattern-generated-grid-notes.txt` |
+| `native-pattern-downloaded-webp` | `native-pattern-downloaded-webp-picker.png`, `native-pattern-downloaded-webp-picker-ui.xml`, `native-pattern-downloaded-webp-result.png`, `native-pattern-downloaded-webp-result-ui.xml`, `native-pattern-downloaded-webp-notes.txt` |
 | `native-excel-import` | `native-excel-import-before.png`, `native-excel-import-before-ui.xml`, `native-excel-import-after-main.png`, `native-excel-import-after-main-ui.xml`, `native-excel-import-filtered-rows.png`, `native-excel-import-filtered-rows-ui.xml`, `native-excel-import-empty-failure.png`, `native-excel-import-empty-failure-ui.xml`, `native-excel-import-notes.txt` |
 | `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-before-ui.xml`, `native-backup-import-after.png`, `native-backup-import-after-ui.xml`, `native-backup-import-missing-image-warning.png`, `native-backup-import-missing-image-warning-ui.xml`, `native-backup-import-dirty-sanitized.png`, `native-backup-import-dirty-sanitized-ui.xml`, `native-backup-import-invalid-nonzip.png`, `native-backup-import-invalid-nonzip-ui.xml`, `native-backup-import-corrupt-manifest.png`, `native-backup-import-corrupt-manifest-ui.xml`, `native-backup-import-missing-manifest.png`, `native-backup-import-missing-manifest-ui.xml`, `native-backup-import-incompatible-version.png`, `native-backup-import-incompatible-version-ui.xml`, `native-backup-import-incomplete-failure.png`, `native-backup-import-incomplete-failure-ui.xml`, `native-backup-import-notes.txt` |
 | `native-export-share-sheets` | `native-export-share-sheets-inventory-share-sheet.png`, `native-export-share-sheets-inventory-share-sheet-ui.xml`, `native-export-share-sheets-backup-share-sheet.png`, `native-export-share-sheets-backup-share-sheet-ui.xml`, `native-export-share-sheets-pattern-share-sheet.png`, `native-export-share-sheets-pattern-share-sheet-ui.xml`, `native-export-share-sheets-completion.png`, `native-export-share-sheets-completion-ui.xml`, `native-export-share-sheets-notes.txt` |
@@ -154,6 +154,8 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file.
 - Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file.
 - Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file.
+- A `passed` `native-pattern-generated-grid` result must include native media and UI hierarchy XML evidence for busy and detail states.
+- A `passed` `native-pattern-downloaded-webp` result must include native media and UI hierarchy XML evidence for picker and result states.
 - A `passed` `native-excel-import` result must include native media and UI hierarchy XML evidence for before, after-main, filtered-rows, and empty-failure states.
 - A `passed` `native-backup-import` result must include native media and UI hierarchy XML evidence for before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure states.
 - A `passed` `native-export-share-sheets` result must include native media and UI hierarchy XML evidence for inventory-share-sheet, backup-share-sheet, pattern-share-sheet, and completion states.
@@ -171,6 +173,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Import `docs/test-cases/patterns/generated-grid-pattern.jpg` through the native image picker.
 - Capture busy/import state when possible and the recognized pattern detail.
 - Suggested capture commands: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence` and `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`.
+- Keep the screenshot, matching screenshot status, UI hierarchy XML, and matching UI hierarchy status for both busy and detail states.
 - Confirm `grid-color-count` and counts for `F2=40`, `B2=30`, and `C5=15`.
 
 `native-pattern-downloaded-webp`:
@@ -178,6 +181,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Import `docs/test-cases/patterns/pixelbeads-cute-cat.webp` through the native image picker.
 - Record whether the picker accepts WebP directly or returns a normalized asset.
 - Suggested capture commands: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence` and `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`.
+- Keep the screenshot, matching screenshot status, UI hierarchy XML, and matching UI hierarchy status for both picker and result states.
 - Capture success or the user-visible failure state; a silent hang is a failure.
 
 `native-excel-import`:

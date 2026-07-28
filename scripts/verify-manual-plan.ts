@@ -365,6 +365,14 @@ const isVisualReviewNativeMediaEvidencePath = (evidencePath: string) =>
   !BASE_DEVICE_EVIDENCE.includes(evidencePath);
 
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const GENERATED_GRID_EVIDENCE_LABELS = [
+  "busy",
+  "detail",
+] as const;
+const DOWNLOADED_WEBP_EVIDENCE_LABELS = [
+  "picker",
+  "result",
+] as const;
 const EXCEL_IMPORT_EVIDENCE_LABELS = [
   "before",
   "after-main",
@@ -824,6 +832,30 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   }
   if (result.caseId === "native-runtime-responsiveness") {
     assertResponsivenessActionEvidence(result, nativeMediaEvidence, uiHierarchyEvidence, onlineSerials);
+  }
+  if (result.caseId === "native-pattern-generated-grid") {
+    for (const label of GENERATED_GRID_EVIDENCE_LABELS) {
+      assert(
+        nativeMediaEvidence.some((evidencePath) => evidencePath.includes(`native-pattern-generated-grid-${label}`)),
+        `native-pattern-generated-grid passed evidence must include ${label} native media evidence`,
+      );
+      assert(
+        uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-pattern-generated-grid-${label}`)),
+        `native-pattern-generated-grid passed evidence must include ${label} UI hierarchy evidence`,
+      );
+    }
+  }
+  if (result.caseId === "native-pattern-downloaded-webp") {
+    for (const label of DOWNLOADED_WEBP_EVIDENCE_LABELS) {
+      assert(
+        nativeMediaEvidence.some((evidencePath) => evidencePath.includes(`native-pattern-downloaded-webp-${label}`)),
+        `native-pattern-downloaded-webp passed evidence must include ${label} native media evidence`,
+      );
+      assert(
+        uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-pattern-downloaded-webp-${label}`)),
+        `native-pattern-downloaded-webp passed evidence must include ${label} UI hierarchy evidence`,
+      );
+    }
   }
   if (result.caseId === "native-excel-import") {
     for (const label of EXCEL_IMPORT_EVIDENCE_LABELS) {

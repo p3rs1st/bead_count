@@ -27,6 +27,8 @@
         "docs/test-cases/native-device-evidence/current-ui.xml",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+        "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
@@ -39,8 +41,8 @@
       ],
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of busy/import state or note explaining why it was too fast to capture",
-        "E3: Screenshot of pattern detail counts",
+        "E2: Screenshot and UI hierarchy of busy/import state or note explaining why it was too fast to capture",
+        "E3: Screenshot and UI hierarchy of pattern detail counts",
         "E4: Tester notes on responsiveness"
       ],
       "requiredOutcomeNotes": [
@@ -66,6 +68,8 @@
         "docs/test-cases/native-device-evidence/current-ui.xml",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
+        "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
@@ -78,9 +82,10 @@
       ],
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of success or user-visible failure",
-        "E3: Notes on picker WebP behavior",
-        "E4: Tester notes on responsiveness"
+        "E2: Screenshot and UI hierarchy of picker WebP state",
+        "E3: Screenshot and UI hierarchy of success or user-visible failure",
+        "E4: Notes on picker WebP behavior",
+        "E5: Tester notes on responsiveness"
       ],
       "requiredOutcomeNotes": [
         "Describe the native picker WebP behavior.",

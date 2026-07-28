@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T20:29:25.494Z",
+  "generatedAt": "2026-07-28T20:36:35.171Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "a3c30cd8ced3de3cb9e3a0e5654207478a748adbc2a65bd07e2a8de674f2fa4a"
+      "sha256": "5b4c993427c1718d25d9ffe849dd3361f6b00531596f33276d95e12410a90c83"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "587a79746a181505063c88991b5f9c81cd78def82528ba2b9197fea1e30009b0"
+      "sha256": "f658bc8f12f0da5357e2412f7c7d61eb1cc883e2415e70b064a776011a287b3c"
     },
     {
       "file": "docs/test-cases/manual-native-results.template.json",
@@ -56,15 +56,16 @@
     "requiredEvidenceChecklistIds": {
       "native-pattern-generated-grid": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of busy/import state or note explaining why it was too fast to capture",
-        "E3: Screenshot of pattern detail counts",
+        "E2: Screenshot and UI hierarchy of busy/import state or note explaining why it was too fast to capture",
+        "E3: Screenshot and UI hierarchy of pattern detail counts",
         "E4: Tester notes on responsiveness"
       ],
       "native-pattern-downloaded-webp": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of success or user-visible failure",
-        "E3: Notes on picker WebP behavior",
-        "E4: Tester notes on responsiveness"
+        "E2: Screenshot and UI hierarchy of picker WebP state",
+        "E3: Screenshot and UI hierarchy of success or user-visible failure",
+        "E4: Notes on picker WebP behavior",
+        "E5: Tester notes on responsiveness"
       ],
       "native-excel-import": [
         "E1: Device or simulator platform and OS version",

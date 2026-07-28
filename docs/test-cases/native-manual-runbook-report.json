@@ -1,45 +1,45 @@
 {
-  "generatedAt": "2026-07-28T20:29:23.545Z",
+  "generatedAt": "2026-07-28T20:36:33.190Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "64aebfba961537aade54ffaf201f4e74f2c13d526ef21e8da53f8476dc4b58c6"
+      "sha256": "a4a80015ceb3e1e110fbacfbbe89fa2196ac05d2561f9a0253293d8005f5ed17"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "eb70e2f18776a7e6f3bd819587ba51d0e94d71d7ec0783f021949dca6ae5f71c"
+      "sha256": "d577aa640d0f34099d0e856f3c1c4812da66b9d5313a42557564f67b73d079b9"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "587a79746a181505063c88991b5f9c81cd78def82528ba2b9197fea1e30009b0"
+      "sha256": "f658bc8f12f0da5357e2412f7c7d61eb1cc883e2415e70b064a776011a287b3c"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "6d28a7e653bd89e3fd644571175e053107dc345591241c5c8a9234e734fff660"
+      "sha256": "09592747de0966a157650e0c1a6617121a5bfa7e7c739f917bf2bc251f8efdc0"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "9508183953d27199f51b8f7984d41dc9b593d9e8049c178054357488fa79f0ce"
+      "sha256": "3cd72f0d79afafdef0af72c19f9a5a96eb7e5b596612b50d3c03a49c442c27a1"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "fe0e446819d0244373a805f4401ab015416a56dcb74e91abe26caa18d78ecb14"
+      "sha256": "351d06c5b7d47afaab4f4c53122891d62c158ef3d34393430bb19960450864f6"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "de8b8278dc51269801d1e6525af41d8a9c5d5ceb7f9c8c666edb13e70253a66e"
+      "sha256": "340733b44b35e9ced5ba6daeadb1fd1d26932d8202bf93f397ee114e08183feb"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "5e61d90e9cf61d10d4fdde708ed8bf0e526b28aa038505d026bcf2f889be7e5f"
+      "sha256": "581295c98312ca2a0e12a45c4a10b2be8cf9229c4113bda86b9167f90f6eca21"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "d2a75613f89ab662a86c0bbd86d074a60667a1af71a8ff93ec06f07c8010cb6d"
+      "sha256": "7becd402cb4e1a27c14e2f94c8aff9e351b7e165d887453523a6c9e00ee143a5"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "6776b230da2671e366555d0cbfe6b06ee85d5f9b60eaf9ae677eaa119a49971b"
+      "sha256": "d6d4c11f5cf3cd89cfb2a76aa8e78fe2f5341d543c49c1e37a88bbe1202c0a6d"
     }
   ],
   "passed": true,
@@ -62,14 +62,14 @@
       "category": "native-pattern-import",
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
-      "runbookOccurrences": 17
+      "runbookOccurrences": 20
     },
     {
       "id": "native-pattern-downloaded-webp",
       "category": "native-pattern-import",
       "fixtureCount": 1,
-      "requiredEvidenceCount": 4,
-      "runbookOccurrences": 7
+      "requiredEvidenceCount": 5,
+      "runbookOccurrences": 10
     },
     {
       "id": "native-excel-import",
@@ -210,8 +210,8 @@
     "report": "docs/test-cases/native-manual-result-draft-report.json",
     "pending": 8,
     "evidenceCounts": {
-      "native-pattern-generated-grid": 13,
-      "native-pattern-downloaded-webp": 13,
+      "native-pattern-generated-grid": 15,
+      "native-pattern-downloaded-webp": 15,
       "native-excel-import": 23,
       "native-backup-import": 43,
       "native-export-share-sheets": 23,
@@ -271,15 +271,16 @@
     "requiredEvidenceChecklist": {
       "native-pattern-generated-grid": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of busy/import state or note explaining why it was too fast to capture",
-        "E3: Screenshot of pattern detail counts",
+        "E2: Screenshot and UI hierarchy of busy/import state or note explaining why it was too fast to capture",
+        "E3: Screenshot and UI hierarchy of pattern detail counts",
         "E4: Tester notes on responsiveness"
       ],
       "native-pattern-downloaded-webp": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of success or user-visible failure",
-        "E3: Notes on picker WebP behavior",
-        "E4: Tester notes on responsiveness"
+        "E2: Screenshot and UI hierarchy of picker WebP state",
+        "E3: Screenshot and UI hierarchy of success or user-visible failure",
+        "E4: Notes on picker WebP behavior",
+        "E5: Tester notes on responsiveness"
       ],
       "native-excel-import": [
         "E1: Device or simulator platform and OS version",
@@ -386,15 +387,15 @@
     "evidenceCoverage": [
       {
         "id": "native-pattern-generated-grid",
-        "evidenceCount": 13,
+        "evidenceCount": 15,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 7
+        "caseSpecificEvidenceCount": 9
       },
       {
         "id": "native-pattern-downloaded-webp",
-        "evidenceCount": 13,
+        "evidenceCount": 15,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 7
+        "caseSpecificEvidenceCount": 9
       },
       {
         "id": "native-excel-import",
