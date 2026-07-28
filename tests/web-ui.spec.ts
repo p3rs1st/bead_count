@@ -559,6 +559,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByText("账号", { exact: true }).click();
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
+  await expect(page.getByText("3 色 · 195 个 · 1 张图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 色 · 7 个 · 0 张图纸", { exact: true })).toBeVisible();
   await page.getByText("备用账号", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
@@ -588,6 +590,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "inventory workbook downloaded content matches active account",
         "full backup download through UI",
         "full backup downloaded content contains account, inventory, pattern, and image",
+        "account list shows inventory totals before switching",
         "account switching",
       ],
       consoleErrors,
@@ -780,6 +783,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
+  await expect(page.getByText("2 色 · 180 个 · 0 张图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
 
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("旅行备用");
@@ -818,6 +823,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
       project: testInfo.project.name,
       checked: [
         "account rename opens inline edit controls",
+        "account list shows inventory totals before account management",
         "renamed account appears in account list and old name is removed",
         "non-active account delete uses in-app confirmation",
         "active account delete switches to a remaining account",

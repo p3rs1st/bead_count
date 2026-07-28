@@ -67,6 +67,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "inventory workbook downloaded content matches active account",
     "full backup download through UI",
     "full backup downloaded content contains account, inventory, pattern, and image",
+    "account list shows inventory totals before switching",
     "account switching",
   ],
   "direct-actions-report": [
@@ -93,6 +94,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "account-management-report": [
     "account rename opens inline edit controls",
+    "account list shows inventory totals before account management",
     "renamed account appears in account list and old name is removed",
     "non-active account delete uses in-app confirmation",
     "active account delete switches to a remaining account",

@@ -1559,6 +1559,8 @@ export default function App() {
             {state.accounts.map((account) => {
               const isEditing = editingAccountId === account.id;
               const isOnlyAccount = state.accounts.length <= 1;
+              const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
+              const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);
               return (
                 <View
                   key={account.id}
@@ -1611,7 +1613,7 @@ export default function App() {
                           {account.id === state.activeAccountId ? <Text style={styles.activeBadge}>当前</Text> : null}
                         </View>
                         <Text style={styles.itemMeta}>
-                          {state.dataByAccount[account.id]?.inventory.length ?? 0} 色 · {state.dataByAccount[account.id]?.patterns.length ?? 0} 张图纸
+                          {accountData.inventory.length} 色 · {accountTotalBeads} 个 · {accountData.patterns.length} 张图纸
                         </Text>
                       </Pressable>
                       <View style={styles.accountActions}>
