@@ -683,6 +683,17 @@ const runInventoryChecks = () => {
     ["A2", "A10", "ZG2", "ZG8"],
     "low-stock equal-count rows use natural MARD tie-break sorting",
   );
+  const shortageSortOrder = getPatternShortage([], [
+    { key: "ZG8::GB08", mard: "ZG8", coco: "GB08", count: 1, colorHex: "#AB91C0" },
+    { key: "A10::D07", mard: "A10", coco: "D07", count: 1, colorHex: "#F47E36" },
+    { key: "A2::E01", mard: "A2", coco: "E01", count: 1, colorHex: "#FCFED6" },
+    { key: "ZG2::GB02", mard: "ZG2", coco: "GB02", count: 1, colorHex: "#D6AA87" },
+  ]).map((item) => item.bead.mard);
+  assert.deepEqual(
+    shortageSortOrder,
+    ["A2", "A10", "ZG2", "ZG8"],
+    "pattern shortage rows use natural MARD sorting",
+  );
 
   return {
     acceptedDeltaCount: deltas.length,
@@ -700,6 +711,7 @@ const runInventoryChecks = () => {
     },
     naturalMardSort: naturallySortedMard,
     lowStockTieBreakSort: lowStockTieBreakOrder,
+    patternShortageSort: shortageSortOrder,
     shortage: shortage.map((item) => ({
       mard: item.bead.mard,
       coco: item.bead.coco,
@@ -1013,7 +1025,7 @@ const saveArtifacts = (
           "A5 -15 clamps at zero",
           "F2 -20 decrements existing stock",
           "B2 shortage is detected",
-          "MARD suggestions, inventory, and low-stock rows use natural prefix-number sorting",
+          "MARD suggestions, inventory, low-stock rows, and pattern shortages use natural prefix-number sorting",
         ],
         files: [
           "inventory workbook rows",

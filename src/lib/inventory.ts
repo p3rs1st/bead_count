@@ -167,4 +167,5 @@ export const getPatternShortage = (
         missing: Math.max(0, bead.count - available),
       };
     })
-    .filter((item) => item.missing > 0);
+    .filter((item) => item.missing > 0)
+    .sort((left, right) => compareInventoryByMard(left.bead, right.bead));

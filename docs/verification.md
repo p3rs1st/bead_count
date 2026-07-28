@@ -7,7 +7,7 @@ Updated: 2026-07-28
 | Requirement | Current evidence | Status |
 | --- | --- | --- |
 | View inventory count | `App.tsx` renders inventory grid and total count; `scripts/verify-core.ts` verifies inventory delta results. | Covered by code + core test |
-| Single-color add/delete inventory | Core test checks add/decrement/lower bound and natural MARD sorting for inventory, suggestions, and low-stock replenishment rows; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, negative single-color edits, and Excel-imported positive/negative deltas. | Covered by core + web UI test |
+| Single-color add/delete inventory | Core test checks add/decrement/lower bound and natural MARD sorting for inventory, suggestions, low-stock replenishment rows, and pattern shortages; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, negative single-color edits, and Excel-imported positive/negative deltas. | Covered by core + web UI test |
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and imports an Excel delta workbook, then verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
 | Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG plus a downloaded Pixelbeads WebP fixture and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
@@ -158,7 +158,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Delete below zero: A5 -15 clamps to 0.
    - Decrement existing stock: F2 -20 becomes 100.
    - Pattern shortage: B2 missing 20.
-   - Natural MARD sorting keeps A2 before A10 and ZG2 before ZG8 for inventory, suggestion, low-stock, and replenishment ordering.
+   - Natural MARD sorting keeps A2 before A10 and ZG2 before ZG8 for inventory, suggestion, low-stock, replenishment, and pattern shortage ordering.
 
 2. Workbook and backup data:
    - Inventory workbook contains all inventory colors and counts.

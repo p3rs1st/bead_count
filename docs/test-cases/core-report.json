@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T13:34:59.616Z",
+  "generatedAt": "2026-07-28T13:39:44.015Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "3266336f694931ce40abf4f8e84b47e37885d000b11249cfd36779b79c377c31"
+      "sha256": "d51d79a6cfe9718313f7dca834d04fff4575ea467badad1ea5adb916574f1f33"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "11523a0b2bdbe77d3c190aeaac054c9a4dab270549fed95608cf99d34a78bcba"
+      "sha256": "28829794b095b0ddb8554acc2adc1d1f2300c4cad2eddc5069306c05075f30d0"
     },
     {
       "file": "src/lib/files.ts",
@@ -37,7 +37,7 @@
       "A5 -15 clamps at zero",
       "F2 -20 decrements existing stock",
       "B2 shortage is detected",
-      "MARD suggestions, inventory, and low-stock rows use natural prefix-number sorting"
+      "MARD suggestions, inventory, low-stock rows, and pattern shortages use natural prefix-number sorting"
     ],
     "files": [
       "inventory workbook rows",
@@ -98,6 +98,12 @@
       "ZG8"
     ],
     "lowStockTieBreakSort": [
+      "A2",
+      "A10",
+      "ZG2",
+      "ZG8"
+    ],
+    "patternShortageSort": [
       "A2",
       "A10",
       "ZG2",
