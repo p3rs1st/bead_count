@@ -592,6 +592,7 @@ const expectedFeatureEntryEvidence = [
     ],
     checkedItems: [
       "data import/export controls",
+      "data screen shows current export and import target account summary",
       "inventory workbook download through UI",
       "inventory workbook downloaded content matches active account",
       "full backup download through UI",

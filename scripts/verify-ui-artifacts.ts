@@ -63,6 +63,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern full-screen zoom modal",
     "recognition method note",
     "data import/export controls",
+    "data screen shows current export and import target account summary",
     "inventory workbook download through UI",
     "inventory workbook downloaded content matches active account",
     "full backup download through UI",
@@ -598,6 +599,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     ],
     checkedItems: [
       "data import/export controls",
+      "data screen shows current export and import target account summary",
       "inventory workbook download through UI",
       "inventory workbook downloaded content matches active account",
       "full backup download through UI",

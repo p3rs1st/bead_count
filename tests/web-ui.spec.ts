@@ -539,6 +539,13 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("导出库存 Excel")).toBeVisible();
   await expect(page.getByText("导出完整数据备份")).toBeVisible();
   await expect(page.getByText("导入完整数据到当前账号")).toBeVisible();
+  const dataSummary = page.getByLabel("导入导出账号概览");
+  await expect(dataSummary).toContainText("当前账号");
+  await expect(dataSummary).toContainText("主账号");
+  await expect(dataSummary).toContainText("库存规模");
+  await expect(dataSummary).toContainText("3 色 / 195 个");
+  await expect(dataSummary).toContainText("图纸用量");
+  await expect(dataSummary).toContainText("1 张 / 20 个");
   const inventoryDownloadPromise = page.waitForEvent("download");
   await page.getByText("导出库存 Excel").click();
   const inventoryDownload = await inventoryDownloadPromise;
@@ -603,6 +610,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "pattern full-screen zoom modal",
         "recognition method note",
         "data import/export controls",
+        "data screen shows current export and import target account summary",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
         "full backup download through UI",

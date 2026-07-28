@@ -462,6 +462,10 @@ export default function App() {
     () => activeData.inventory.reduce((sum, item) => sum + item.count, 0),
     [activeData.inventory],
   );
+  const activePatternBeadTotal = useMemo(
+    () => totalPatternsBeads(activeData.patterns),
+    [activeData.patterns],
+  );
   const lowStockItems = useMemo(
     () => activeData.inventory
       .filter((item) => item.count <= lowStockThreshold)
@@ -1777,6 +1781,26 @@ export default function App() {
         {tab === 'data' ? (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>导入导出</Text>
+            <View style={styles.dataSummaryPanel} accessibilityLabel="导入导出账号概览">
+              <View>
+                <Text style={styles.batchPreviewLabel}>当前账号</Text>
+                <Text style={styles.dataSummaryTitle}>{activeAccount?.name ?? '未选择账号'}</Text>
+              </View>
+              <View style={styles.dataSummaryGrid}>
+                <View style={styles.dataSummaryItem}>
+                  <Text style={styles.dataSummaryLabel}>库存规模</Text>
+                  <Text style={styles.dataSummaryValue}>
+                    {activeData.inventory.length} 色 / {totalBeads} 个
+                  </Text>
+                </View>
+                <View style={styles.dataSummaryItem}>
+                  <Text style={styles.dataSummaryLabel}>图纸用量</Text>
+                  <Text style={styles.dataSummaryValue}>
+                    {activeData.patterns.length} 张 / {activePatternBeadTotal} 个
+                  </Text>
+                </View>
+              </View>
+            </View>
             <Pressable
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
@@ -2501,6 +2525,45 @@ const styles = StyleSheet.create({
     color: '#1C242C',
     fontSize: 14,
     fontWeight: '700',
+    lineHeight: 20,
+  },
+  dataSummaryPanel: {
+    gap: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#D9E0E8',
+    backgroundColor: '#FFFFFF',
+    padding: 12,
+  },
+  dataSummaryTitle: {
+    color: '#1C242C',
+    fontSize: 18,
+    fontWeight: '800',
+    lineHeight: 24,
+  },
+  dataSummaryGrid: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  dataSummaryItem: {
+    flex: 1,
+    minHeight: 58,
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: '#F5F7FA',
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  dataSummaryLabel: {
+    color: '#52616F',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  dataSummaryValue: {
+    marginTop: 3,
+    color: '#1C242C',
+    fontSize: 14,
+    fontWeight: '800',
     lineHeight: 20,
   },
   inventoryGrid: {

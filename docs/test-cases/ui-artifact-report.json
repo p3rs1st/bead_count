@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T06:46:06.260Z",
+  "generatedAt": "2026-07-28T06:53:45.289Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7595b0411219da9a47e8fe1c0679dcb51f642949348cfee4a93cd2d5254db580"
+      "sha256": "5a624e10f6b1eb93e100e593b81484e529b68131b4b3280b401a1aad0ab9078a"
     },
     {
       "file": "App.tsx",
-      "sha256": "04744aa37b1d4a9122b3ba64d72a494e8708e439426095b4a4be39f41eb2d9fb"
+      "sha256": "db570d94f8b9cdbf7c2a471125707ff54e54ca760d372c527558b7925d83cc70"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d4e47aed49ce2355e247c5139fb28a10c0df1f9e2b335c6a36664adc23e5b82c"
+      "sha256": "e6e907a779e790f6c211390baaaeb65b994a36a23245d935053530ece5df79ba"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 33408,
+      "bytes": 33177,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 130175,
+      "bytes": 133422,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 90842,
+      "bytes": 90735,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 81278,
+      "bytes": 80268,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 478024,
+      "bytes": 463270,
       "width": 1081,
       "height": 1999
     },
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 13,
+      "checkedCount": 14,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -272,7 +272,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 13,
+      "checkedCount": 14,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -873,6 +873,7 @@
         ],
         "checkedItems": [
           "data import/export controls",
+          "data screen shows current export and import target account summary",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
           "full backup download through UI",
