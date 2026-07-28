@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T17:55:11.952Z",
+  "generatedAt": "2026-07-28T18:07:12.256Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "778b25876f5336e779a90ffae22835c1c84fadd95a78efc1c4b55adeb1215e3e"
+      "sha256": "4932a07399b2f9cee718c6b8892e90c03e2f66ef3f5836b77ad6a0d55181d004"
     },
     {
       "file": "App.tsx",
-      "sha256": "4150f1012dcde10201697dbccab47fab25c94a38162e448f26a0c92874aef5b7"
+      "sha256": "6464873d9702081fff3fe31000ddef0036fd243ab706636b7775099cef5342e0"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ccce63e3d8bc89939c89155ba5d2a34f14f785ff2a41419505cc2239d25bbabd"
+      "sha256": "5c444ea4ff6b1990338e2d8e6b35d8a33cb4f9276c251de2b2c4f444a3ba98bc"
     }
   ],
   "contracts": [
@@ -192,7 +192,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 19,
+      "sourceCheckCount": 22,
       "reportEvidence": [
         {
           "reports": [
@@ -207,6 +207,7 @@
             "missing backup manifest shows failure notice and preserves account data",
             "incompatible backup manifest shows failure notice and preserves account data",
             "incomplete backup manifest shows failure notice and preserves account data",
+            "backup import with missing pattern image keeps pattern and reports image recovery warning",
             "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
             "dirty backup import filters invalid pattern beads and empty patterns"
           ],

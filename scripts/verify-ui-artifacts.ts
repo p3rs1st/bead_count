@@ -227,6 +227,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "imported inventory merges with existing active-account inventory",
     "imported pattern and image record appear in pattern management",
     "backup import save failure restores account data and clears busy state",
+    "backup import with missing pattern image keeps pattern and reports image recovery warning",
     "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
     "dirty backup import filters invalid pattern beads and empty patterns",
     "source account remains isolated after importing into the backup account",
@@ -931,6 +932,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
       "backup import save failure restores account data and clears busy state",
+      "backup import with missing pattern image keeps pattern and reports image recovery warning",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",
     ],
@@ -1087,6 +1089,7 @@ const summary = {
     "web Excel import fixture exists and is non-empty",
     "web Excel missing-amount fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
+    "web missing-pattern-image backup fixture exists and is non-empty",
     "web corrupt manifest backup fixture exists and is non-empty",
     "web missing manifest backup fixture exists and is non-empty",
     "web incompatible backup fixture exists and is non-empty",
@@ -1120,6 +1123,7 @@ for (const project of projects) {
 
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const dirtyBackupFixturePath = path.join(UI_DIR, "web-dirty-backup.zip");
+const missingPatternImageBackupFixturePath = path.join(UI_DIR, "web-missing-pattern-image-backup.zip");
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
 const missingAmountExcelFixturePath = path.join(UI_DIR, "web-missing-amount-deltas.xlsx");
 const emptyExcelFixturePath = path.join(UI_DIR, "web-empty-deltas.xlsx");
@@ -1162,6 +1166,13 @@ assert(dirtyBackupFixture.length > 1024, "web dirty backup import ZIP fixture is
 summary.fixtures.push({
   file: path.relative(process.cwd(), dirtyBackupFixturePath),
   bytes: dirtyBackupFixture.length,
+});
+
+const missingPatternImageBackupFixture = readFileSync(missingPatternImageBackupFixturePath);
+assert(missingPatternImageBackupFixture.length > 1024, "web missing-pattern-image backup fixture is unexpectedly small");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), missingPatternImageBackupFixturePath),
+  bytes: missingPatternImageBackupFixture.length,
 });
 
 const invalidBackupFixture = readFileSync(invalidBackupFixturePath);

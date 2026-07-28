@@ -1432,6 +1432,7 @@ export default function App() {
       const { manifest, zip } = parsedBackup;
       const imported = sanitizeImportedData(manifest.data);
       const restoredPatterns: Pattern[] = [];
+      let skippedPatternImageCount = 0;
       if (imported.patterns.length) {
         busyRef.current = '还原图纸';
         setBusy('还原图纸');
@@ -1442,22 +1443,32 @@ export default function App() {
         const restoredPatternId = createEntityId('pattern');
         const zipPath = manifest.patternImages?.[pattern.id];
         if (!zipPath) {
-          restoredPatterns.push({ ...pattern, id: restoredPatternId });
+          const dataUriImage = pattern.imageUri?.startsWith('data:') ? pattern.imageUri : undefined;
+          if (!dataUriImage && pattern.imageUri) {
+            skippedPatternImageCount += 1;
+          }
+          restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri: dataUriImage });
           continue;
         }
         const base64 = await zip.file(zipPath)?.async('base64');
         if (!base64) {
-          restoredPatterns.push({ ...pattern, id: restoredPatternId });
+          skippedPatternImageCount += 1;
+          restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri: undefined });
           continue;
         }
         const fileName = zipPath.split('/').pop() || `${pattern.id}.jpg`;
-        const imageUri = isWeb
-          ? `data:${imageMimeFromFileName(fileName)};base64,${base64}`
-          : await (async () => {
-            const { writePatternImageBase64 } = await loadPatternStorageTools();
-            return writePatternImageBase64(fileName, base64);
-          })();
-        restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri });
+        try {
+          const imageUri = isWeb
+            ? `data:${imageMimeFromFileName(fileName)};base64,${base64}`
+            : await (async () => {
+              const { writePatternImageBase64 } = await loadPatternStorageTools();
+              return writePatternImageBase64(fileName, base64);
+            })();
+          restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri });
+        } catch {
+          skippedPatternImageCount += 1;
+          restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri: undefined });
+        }
       }
       busyRef.current = '保存数据';
       setBusy('保存数据');
@@ -1469,7 +1480,10 @@ export default function App() {
         ),
         patterns: [...restoredPatterns, ...data.patterns],
       }));
-      notify('数据已导入', '库存已合并到当前账号，图纸已加入图纸管理。');
+      const backupImportDetail = skippedPatternImageCount
+        ? `库存已合并到当前账号，图纸已加入图纸管理。${skippedPatternImageCount} 张图纸图片未恢复，可重新导入图片。`
+        : '库存已合并到当前账号，图纸已加入图纸管理。';
+      notify('数据已导入', backupImportDetail);
     });
   };
 

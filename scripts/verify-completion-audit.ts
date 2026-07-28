@@ -831,6 +831,7 @@ const expectedFeatureEntryEvidence = [
       "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
       "backup import save failure restores account data and clears busy state",
+      "backup import with missing pattern image keeps pattern and reports image recovery warning",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",
     ],
@@ -2661,6 +2662,7 @@ assert(
     uiArtifactReport.assertions.includes("web missing manifest backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web incompatible backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web incomplete backup fixture exists and is non-empty") &&
+    uiArtifactReport.assertions.includes("web missing-pattern-image backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web invalid pattern fixture exists and is non-empty"),
   "UI artifact report must keep structured interaction assertions",
 );
@@ -2709,6 +2711,12 @@ assert(
 assert(
   uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-dirty-backup.zip" && fixture.bytes > 0),
   "UI artifact report must record dirty backup fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some(
+    (fixture) => fixture.file === "docs/test-cases/ui/web-missing-pattern-image-backup.zip" && fixture.bytes > 0,
+  ),
+  "UI artifact report must record missing-pattern-image backup fixture",
 );
 assert.deepEqual(
   actualVisualReviewScreenshotIds,

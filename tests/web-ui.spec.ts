@@ -40,6 +40,7 @@ const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx
 const WEB_MISSING_AMOUNT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-amount-deltas.xlsx");
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
 const WEB_DIRTY_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-dirty-backup.zip");
+const WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-pattern-image-backup.zip");
 const WEB_EMPTY_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-empty-deltas.xlsx");
 const WEB_INVALID_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-invalid-backup.zip");
 const WEB_CORRUPT_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-corrupt-manifest-backup.zip");
@@ -616,6 +617,41 @@ test.beforeAll(async () => {
     },
   );
   writeFileSync(WEB_DIRTY_BACKUP_PATH, Buffer.from(dirtyBackupBase64, "base64"));
+  const missingPatternImageBackupZip = new JSZip();
+  missingPatternImageBackupZip.file("bead-count-backup.json", JSON.stringify({
+    schema: "bead-count-backup",
+    version: 1,
+    exportedAt: "2026-07-27T00:00:00.000Z",
+    account: { id: "acct_missing_image", name: "缺图备份", createdAt: "2026-07-27T00:00:00.000Z" },
+    data: {
+      inventory: [
+        { id: "C5", mard: "C5", coco: "H07", count: 6, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [
+        {
+          id: "pattern_missing_image",
+          name: "缺图备份图纸",
+          imageUri: "file:///missing-pattern-image.jpg",
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [
+            { key: "C5::H07", mard: "C5", coco: "H07", count: 6, colorHex: "#06ABE3" },
+          ],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "grid-color-count",
+            confidence: "medium",
+            note: "缺图备份导入测试图纸。",
+          },
+        },
+      ],
+    },
+    patternImages: {
+      pattern_missing_image: "patterns/missing-pattern-image.jpg",
+    },
+  }, null, 2));
+  const missingPatternImageBackupBase64 = await missingPatternImageBackupZip.generateAsync({ type: "base64" });
+  writeFileSync(WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH, Buffer.from(missingPatternImageBackupBase64, "base64"));
   const corruptManifestZip = new JSZip();
   corruptManifestZip.file("bead-count-backup.json", "{not valid json");
   const corruptManifestBase64 = await corruptManifestZip.generateAsync({ type: "base64" });
@@ -1818,11 +1854,25 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByRole("button", { name: "筛选全部图纸" }).click();
 
   await page.getByText("数据", { exact: true }).click();
+  const missingPatternImageChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await (await missingPatternImageChooserPromise).setFiles(WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH);
+  await expect(operationNotice(page)).toContainText("数据已导入");
+  await expect(operationNotice(page)).toContainText("1 张图纸图片未恢复，可重新导入图片。");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("缺图备份图纸")).toBeVisible();
+  await expect(page.getByLabel("缺图备份图纸 放大")).toHaveAttribute("aria-disabled", "true");
+  await page.getByLabel("缺图备份图纸 明细").click();
+  await expect(page.getByText("缺图备份导入测试图纸。")).toBeVisible();
+  await expect(page.getByText("M C5 / C H07")).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+
+  await page.getByText("数据", { exact: true }).click();
   const dirtyBackupChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("导入完整数据到当前账号", { exact: true }).click();
   await (await dirtyBackupChooserPromise).setFiles(WEB_DIRTY_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("数据已导入");
-  await expect(page.getByText("备用账号 · 3 色 · 32 个")).toBeVisible();
+  await expect(page.getByText("备用账号 · 4 色 · 38 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await expect(page.getByText("F2 / C02")).toBeVisible();
@@ -1880,6 +1930,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",
         "backup import save failure restores account data and clears busy state",
+        "backup import with missing pattern image keeps pattern and reports image recovery warning",
         "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
         "dirty backup import filters invalid pattern beads and empty patterns",
         "source account remains isolated after importing into the backup account",
@@ -1894,6 +1945,7 @@ test("full backup import merges inventory and patterns into the active web accou
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
       dirtyBackupFixture: path.relative(process.cwd(), WEB_DIRTY_BACKUP_PATH),
+      missingPatternImageBackupFixture: path.relative(process.cwd(), WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH),
       invalidBackupFixture: path.relative(process.cwd(), WEB_INVALID_BACKUP_PATH),
       corruptManifestBackupFixture: path.relative(process.cwd(), WEB_CORRUPT_MANIFEST_BACKUP_PATH),
       missingManifestBackupFixture: path.relative(process.cwd(), WEB_MISSING_MANIFEST_BACKUP_PATH),

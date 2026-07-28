@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T17:55:10.382Z",
+  "generatedAt": "2026-07-28T18:08:44.680Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2af95fd4bf61d14c51363acfc08dc806f93fbf6ea9905e00eb7f73f2a6371860"
+      "sha256": "50954acd5a1cc12c1f00d91dc49db3104f5292a7cb01f611c51ce4fef5082c3a"
     },
     {
       "file": "App.tsx",
-      "sha256": "4150f1012dcde10201697dbccab47fab25c94a38162e448f26a0c92874aef5b7"
+      "sha256": "6464873d9702081fff3fe31000ddef0036fd243ab706636b7775099cef5342e0"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ccce63e3d8bc89939c89155ba5d2a34f14f785ff2a41419505cc2239d25bbabd"
+      "sha256": "5c444ea4ff6b1990338e2d8e6b35d8a33cb4f9276c251de2b2c4f444a3ba98bc"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31163,
+      "bytes": 30916,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39440,
+      "bytes": 39197,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100984,
+      "bytes": 100714,
       "width": 1081,
       "height": 1999
     },
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 15,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 15,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -388,6 +388,10 @@
     {
       "file": "docs/test-cases/ui/web-dirty-backup.zip",
       "bytes": 225035
+    },
+    {
+      "file": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+      "bytes": 1298
     },
     {
       "file": "docs/test-cases/ui/web-invalid-backup.zip",
@@ -1172,6 +1176,7 @@
           "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
           "web file picker opens from the backup import button",
           "backup import save failure restores account data and clears busy state",
+          "backup import with missing pattern image keeps pattern and reports image recovery warning",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
           "dirty backup import filters invalid pattern beads and empty patterns"
         ],
@@ -1200,6 +1205,7 @@
     "web Excel import fixture exists and is non-empty",
     "web Excel missing-amount fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
+    "web missing-pattern-image backup fixture exists and is non-empty",
     "web corrupt manifest backup fixture exists and is non-empty",
     "web missing manifest backup fixture exists and is non-empty",
     "web incompatible backup fixture exists and is non-empty",
