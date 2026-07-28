@@ -502,6 +502,23 @@ export default function App() {
     setBatchDelta('');
   };
 
+  const resetTransientInputs = () => {
+    setSingleMard('');
+    setSingleCoco('');
+    setSingleDelta('');
+    setQueryMard('');
+    setQueryCoco('');
+    setBatchCodes('');
+    setBatchDelta('');
+    setPatternName('');
+    setPatternError('');
+    setSelectedPattern(null);
+    setZoomedPattern(null);
+    setPatternActionId(null);
+    setDeletePatternId(null);
+    setDeleteAccountId(null);
+  };
+
   const fillCollectionToBatch = (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {
     const collection = COLOR_COLLECTIONS.find((item) => item.id === collectionId);
     if (!collection) {
@@ -805,6 +822,7 @@ export default function App() {
       },
     }));
     setAccountName('');
+    resetTransientInputs();
     setTab('inventory');
     notify('账号已创建', account.name);
   };
@@ -816,6 +834,7 @@ export default function App() {
     }
     const account = current.accounts.find((item) => item.id === accountId);
     await updateState((current) => ({ ...current, activeAccountId: accountId }));
+    resetTransientInputs();
     if (account) {
       notify('账号已切换', account.name);
     }
@@ -896,6 +915,9 @@ export default function App() {
     });
     if (editingAccountId === account.id) {
       cancelRenameAccount();
+    }
+    if (current.activeAccountId === account.id) {
+      resetTransientInputs();
     }
     setDeleteAccountId(null);
     notify('账号已删除', account.name);

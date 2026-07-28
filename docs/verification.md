@@ -15,7 +15,7 @@ Updated: 2026-07-28
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid and verifies `grid-color-count` returns F2=40, B2=30, C5=15. | Covered by core test |
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
-| Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account. | Covered by web UI test |
+| Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account and verifies transient inventory inputs reset before editing the new account. | Covered by web UI test |
 | Rename and delete accounts | `tests/web-ui.spec.ts` renames an account inline, deletes a non-active account, deletes the active account with automatic fallback to another account, and verifies the last remaining account cannot be deleted. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel/full backup and imports a backup ZIP into another Web account. | Covered by core + web UI test |
 | No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; long-action buttons are disabled while busy; completion/errors and account actions are mirrored into an in-app notification bar; recognition loops yield with `setTimeout(0)`. | Covered by code + web UI notice tests; native runtime performance still pending |
@@ -179,6 +179,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Adds B2 and C5 through the batch form.
    - Queries B2 by COCO code F08.
    - Creates and switches to a new account.
+   - Verifies transient inventory inputs reset after the account switch.
    - Verifies the visible completion notification after account creation.
 
 6. Web UI account-management test:

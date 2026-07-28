@@ -369,6 +369,15 @@ const expectedPersistenceReportEvidence = [
     reportCount: 2,
   },
 ];
+const expectedTransientResetReportEvidence = [
+  {
+    id: "account-switch-transient-input-reset",
+    action: "Account switching clears inventory edit inputs before editing the next account",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "transient inventory inputs reset after account switch",
+    reportCount: 2,
+  },
+];
 const expectedAccessibilityStateEvidence = [
   {
     id: "busy-live-region",
@@ -638,6 +647,13 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
       action: string;
       reports: string[];
       checkedItems: string[];
+      reportCount: number;
+    }>;
+    transientResetReports: Array<{
+      id: string;
+      action: string;
+      reports: string[];
+      checkedItem: string;
       reportCount: number;
     }>;
     accessibilityStates: Array<{
@@ -1736,6 +1752,11 @@ assert.deepEqual(
   "UI persistence report evidence matrix changed unexpectedly",
 );
 assert.deepEqual(
+  uiArtifactReport.interactionEvidence.transientResetReports,
+  expectedTransientResetReportEvidence,
+  "UI transient reset evidence matrix changed unexpectedly",
+);
+assert.deepEqual(
   uiArtifactReport.interactionEvidence.accessibilityStates,
   expectedAccessibilityStateEvidence,
   "UI accessible state evidence matrix changed unexpectedly",
@@ -1754,6 +1775,7 @@ assert(
   uiArtifactReport.assertions.includes("completion notice coverage is pinned for mutating and long-running Web UI actions") &&
     uiArtifactReport.assertions.includes("busy state and disabled controls are observed during Web file-picker interactions") &&
     uiArtifactReport.assertions.includes("Web persistence and account-isolation behavior is observed after page reload") &&
+    uiArtifactReport.assertions.includes("transient inventory inputs reset after account switch") &&
     uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
@@ -3645,7 +3667,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "支持切换账号、重命名和安全删除账号",
     evidence: [
-      "tests/web-ui.spec.ts verifies account switching, account creation, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
+      "tests/web-ui.spec.ts verifies account switching, account creation, transient input reset after switching, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
       "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
     ],

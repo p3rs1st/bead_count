@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T03:25:30.453Z",
+  "generatedAt": "2026-07-28T03:32:22.868Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -153,7 +153,7 @@
     {
       "requirement": "支持切换账号、重命名和安全删除账号",
       "evidence": [
-        "tests/web-ui.spec.ts verifies account switching, account creation, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
+        "tests/web-ui.spec.ts verifies account switching, account creation, transient input reset after switching, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
         "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
         "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method"
       ],
@@ -715,7 +715,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "e4a19b550965bffed408383969907368dfa29efaa5f28c77884df58cb26bac08"
+          "sha256": "1a43c16484029137e799359bf11850351d49e3b57a9a22254f73bee318104b71"
         },
         {
           "file": "playwright.config.ts",
@@ -729,15 +729,15 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "aed862c2c60e3bcd5bcf753b5400df95e088decfe041f1373062e92052a00aba"
+          "sha256": "eb151d94e7a5ba919dcedc5865ab7d4ed542e53c6ed73efdf720a3ea14b99f64"
         },
         {
           "file": "App.tsx",
-          "sha256": "f11ceaa5527ea58c32002c2ef7f3d27d35a07e33555d189c6708d6678aec963d"
+          "sha256": "5b2cd249858e2f7bba4ed2ccca61c46d19014d9a859d274330b8c3be69800835"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "e4a19b550965bffed408383969907368dfa29efaa5f28c77884df58cb26bac08"
+          "sha256": "1a43c16484029137e799359bf11850351d49e3b57a9a22254f73bee318104b71"
         },
         {
           "file": "src/lib/files.ts",
@@ -799,27 +799,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "8183408c202f176cbf9c48adfa28eb5202e364572fa2f1f406ed31d353461c88"
+          "sha256": "084f9f2beeaca1306bca12c910c4d780260a8f1645f7fa1f2443adad1d6373ba"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "a38b08c09fbee8ebdcf0b1db20126d3c0336950e790745a3f22f6e18a59eafce"
+          "sha256": "e83a535a50a2d039946a698c73d2b8bde20efff5499aa83befb0d4077b55aa1b"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "72de87199c29ce02811db2e19c5b5ac1876ec14b234b4c2b8f86b746297fe842"
+          "sha256": "c58ce1369c62f57330dcb00c09317fb578d74b886bf31213fe9dd74ac185cfa9"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "15733ad2488daefd561d8554e678fcc14f1505fe74ee9570f66eae25d1a5f8c8"
+          "sha256": "aebb50d83e0b64823da054a8ded5219a4e5a8b2ab7c15178e0e94b345659ea99"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "0cef6707243d3644abe701d04520950f251c08ff29561e2e20655ea8628558c5"
+          "sha256": "cbc6bdaa6bdc50982d0aaed15ae8caf9e8462a84d86897862f4c65d0453458c3"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "9575ba0bf3db5c91b0a541f59c28c1a65caaa0923c2fe5ca7fb7517b5fcebf03"
+          "sha256": "b5ab50691f98bd19b6e8badb9c5e5838f0eefa5bb9da11a80bd8f9796c10eab6"
         }
       ],
       "nativeManualResultDraft": [
@@ -887,7 +887,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "95acea4de651182939123354239a8c378db147b9f8a3e69693cd6865ca3b50cc"
+          "sha256": "142103ef5edd86d0ec0f8830174d7fb292f3a207495def3e037fc99126ba827a"
         }
       ],
       "nativeDeviceEvidence": [
@@ -909,7 +909,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "227692727f1205a8796a110cc1eb8009341395102b1e11a72550b8bbe31737e5"
+          "sha256": "dd6eec6dedd14b01de9704a1e47f717cc4900805bf7693f9a41a9ccefc7ca3be"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -1129,6 +1129,7 @@
       "completion notice coverage is pinned for mutating and long-running Web UI actions",
       "busy state and disabled controls are observed during Web file-picker interactions",
       "Web persistence and account-isolation behavior is observed after page reload",
+      "transient inventory inputs reset after account switch",
       "busy-protected long action controls are pinned to App.tsx source checks",
       "busy and notice accessible live-region states are pinned to App.tsx source checks",
       "heavy file import/export work is pinned to cooperative UI-yield source checks",

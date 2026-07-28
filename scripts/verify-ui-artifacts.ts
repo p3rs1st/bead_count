@@ -71,6 +71,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "batch inventory add through UI",
     "COCO query through UI",
     "account creation and switch through UI",
+    "transient inventory inputs reset after account switch",
   ],
   "account-management-report": [
     "account rename opens inline edit controls",
@@ -502,6 +503,13 @@ const summary = {
       checkedItems: string[];
       reportCount: number;
     }>,
+    transientResetReports: [] as Array<{
+      id: string;
+      action: string;
+      reports: string[];
+      checkedItem: string;
+      reportCount: number;
+    }>,
     accessibilityStates: [] as Array<{
       id: string;
       requirement: string;
@@ -533,6 +541,7 @@ const summary = {
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy state and disabled controls are observed during Web file-picker interactions",
     "Web persistence and account-isolation behavior is observed after page reload",
+    "transient inventory inputs reset after account switch",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
@@ -655,6 +664,24 @@ summary.interactionEvidence.persistenceReports.push({
   reports: persistenceReportNames,
   checkedItems: persistenceCheckedItems,
   reportCount: persistenceReportNames.length,
+});
+
+const transientResetReportNames = ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"];
+const transientResetCheckedItem = "transient inventory inputs reset after account switch";
+for (const reportFileName of transientResetReportNames) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `transient reset report is missing: ${reportFileName}`);
+  assert(
+    report.checked?.includes(transientResetCheckedItem),
+    `${reportFileName} does not include transient input reset coverage`,
+  );
+}
+summary.interactionEvidence.transientResetReports.push({
+  id: "account-switch-transient-input-reset",
+  action: "Account switching clears inventory edit inputs before editing the next account",
+  reports: transientResetReportNames,
+  checkedItem: transientResetCheckedItem,
+  reportCount: transientResetReportNames.length,
 });
 
 for (const item of accessibilityStateCoverage) {

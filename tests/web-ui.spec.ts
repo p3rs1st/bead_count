@@ -615,6 +615,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("创建并切换", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已创建");
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
+  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("");
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-direct-actions.png`),
@@ -633,6 +636,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch inventory add through UI",
         "COCO query through UI",
         "account creation and switch through UI",
+        "transient inventory inputs reset after account switch",
       ],
       dialogMessages,
     }, null, 2)}\n`,
