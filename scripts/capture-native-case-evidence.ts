@@ -57,6 +57,13 @@ type UiHierarchyArtifact = {
   textLikeAttributeCount?: number;
 };
 
+type TextArtifact = {
+  path: string;
+  present: boolean;
+  bytes: number;
+  nonblank: boolean;
+};
+
 type NativeCaseEvidenceCaptureReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
@@ -84,6 +91,7 @@ type NativeCaseEvidenceCaptureReport = {
   screenshot?: PngArtifact;
   video?: VideoArtifact;
   uiHierarchy?: UiHierarchyArtifact;
+  performance?: TextArtifact;
   assessment: {
     captureReady: boolean;
     result:
@@ -368,6 +376,24 @@ const uiHierarchyArtifact = (relativePath: string): UiHierarchyArtifact => {
 const uiHierarchyIsSubstantive = (artifact?: UiHierarchyArtifact) =>
   Boolean(artifact?.present && artifact.validXml && artifact.bytes > 256 && (artifact.nodeCount ?? 0) > 0);
 
+const textArtifact = (relativePath: string): TextArtifact => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  if (!existsSync(absolutePath)) {
+    return { path: relativePath, present: false, bytes: 0, nonblank: false };
+  }
+
+  const text = readFileSync(absolutePath, "utf8");
+  return {
+    path: relativePath,
+    present: true,
+    bytes: statSync(absolutePath).size,
+    nonblank: text.trim().length > 0,
+  };
+};
+
+const performanceIsSubstantive = (artifact?: TextArtifact) =>
+  Boolean(artifact?.present && artifact.nonblank && artifact.bytes > 128);
+
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
@@ -490,6 +516,7 @@ if (!selectedCaseId) {
           stderrTail: ["Skipped because uiautomator dump did not exit successfully."],
         };
   const uiHierarchy = uiHierarchyArtifact(uiHierarchyRelativePath);
+  const gfxinfoResult = shell(`dumpsys gfxinfo ${PACKAGE_NAME}`, 15000);
   let video: VideoArtifact | undefined;
   let videoStatusArtifact: string | undefined;
   let videoArtifactPath: string | undefined;
@@ -536,10 +563,13 @@ if (!selectedCaseId) {
     );
   }
   const packageInstalled = /^package:/m.test(packagePath.stdout);
+  const performanceArtifact = writeCommand(`${selectedCaseId}-${captureLabel}-gfxinfo.txt`, gfxinfoResult);
+  const performance = textArtifact(performanceArtifact);
   const captureReady =
     packageInstalled &&
     pngIsSubstantive(screenshot) &&
     uiHierarchyIsSubstantive(uiHierarchy) &&
+    (selectedCaseId !== "native-runtime-responsiveness" || performanceIsSubstantive(performance)) &&
     (!captureVideo || videoIsSubstantive(video));
   const caseArtifacts = {
     adbDevices: adbDevicesArtifact,
@@ -571,6 +601,7 @@ if (!selectedCaseId) {
       ],
     ),
     uiHierarchy: uiHierarchyRelativePath,
+    performance: performanceArtifact,
     ...(videoArtifactPath ? { video: videoArtifactPath } : {}),
     ...(videoStatusArtifact ? { videoStatus: videoStatusArtifact } : {}),
   };
@@ -586,6 +617,7 @@ if (!selectedCaseId) {
     capturedArtifacts: caseArtifacts,
     screenshot,
     uiHierarchy,
+    performance,
     video,
     assessment: {
       captureReady,
@@ -602,6 +634,8 @@ if (!selectedCaseId) {
             ? `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenrecord is not a valid substantive MP4.`
             : !uiHierarchyIsSubstantive(uiHierarchy)
               ? `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} UI hierarchy XML is not valid or substantive.`
+              : selectedCaseId === "native-runtime-responsiveness" && !performanceIsSubstantive(performance)
+                ? `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} gfxinfo performance evidence is not substantive.`
               : `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenshot is not a valid substantive PNG.`,
     },
   };
@@ -641,6 +675,10 @@ if (report.status === "captured") {
   assert(pngIsSubstantive(report.screenshot), "captured native case evidence must save a substantive screenshot");
   assert(uiHierarchyIsSubstantive(report.uiHierarchy), "captured native case evidence must save a substantive UI hierarchy XML");
   assert(report.capturedArtifacts.uiHierarchyStatus, "captured native case evidence must include a UI hierarchy status artifact");
+  if (report.selectedCaseId === "native-runtime-responsiveness") {
+    assert(performanceIsSubstantive(report.performance), "captured responsiveness evidence must save substantive gfxinfo output");
+    assert(report.capturedArtifacts.performance, "captured responsiveness evidence must include a gfxinfo artifact");
+  }
   if (captureVideo) {
     assert(videoIsSubstantive(report.video), "captured native case video evidence must save a substantive MP4");
     assert(report.capturedArtifacts.videoStatus, "captured native case video evidence must include a screenrecord status artifact");

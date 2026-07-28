@@ -671,6 +671,38 @@ const assertCaseUiHierarchyStatusEvidence = (caseId: string, hierarchyPath: stri
   assertUiHierarchyEvidence(caseId, hierarchyPath);
 };
 
+const assertResponsivenessPerformanceEvidence = (result: ManualResult, onlineSerials: string[]) => {
+  const performanceEvidence = result.evidence.filter(
+    (evidencePath) =>
+      evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+      evidencePath.includes(result.caseId) &&
+      evidencePath.endsWith("-gfxinfo.txt"),
+  );
+  assert(
+    performanceEvidence.length > 0,
+    `${result.caseId} passed evidence must include case-specific gfxinfo performance evidence`,
+  );
+  for (const evidencePath of performanceEvidence) {
+    const text = readFileSync(path.join(process.cwd(), evidencePath), "utf8");
+    assert(/\bdumpsys\s+gfxinfo\s+com\.anonymous\.bead_count\b/.test(text), `${result.caseId} gfxinfo evidence must include the adb dumpsys command`);
+    assert(/exitCode=0/.test(text), `${result.caseId} gfxinfo evidence must include successful exitCode`);
+    const serial = text
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .find((line) => line.startsWith("$") && /\bdumpsys\s+gfxinfo\b/.test(line))
+      ?.match(/\badb\s+-s\s+(\S+)\s+shell\s+dumpsys\s+gfxinfo\b/)?.[1];
+    assert(serial, `${result.caseId} gfxinfo evidence must include adb serial`);
+    assert(
+      onlineSerials.includes(serial),
+      `${result.caseId} gfxinfo evidence must use the same online adb device serial`,
+    );
+    assert(
+      /Profile data in ms|Janky frames|Total frames rendered|Stats since|Draw\s+Prepare\s+Process\s+Execute/i.test(text),
+      `${result.caseId} gfxinfo evidence must include Android frame timing output`,
+    );
+  }
+};
+
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   assert(
     result.evidence.some((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath)),
@@ -731,6 +763,9 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   );
   for (const hierarchyPath of uiHierarchyEvidence) {
     assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, onlineSerials);
+  }
+  if (result.caseId === "native-runtime-responsiveness") {
+    assertResponsivenessPerformanceEvidence(result, onlineSerials);
   }
 };
 

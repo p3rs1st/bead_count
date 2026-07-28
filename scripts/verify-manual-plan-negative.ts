@@ -291,6 +291,23 @@ const wrappedScreenrecordStatusEvidence = (
     "",
   ].join("\n");
 };
+const wrappedGfxinfoEvidence = (serial = "emulator-5554") =>
+  [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys gfxinfo com.anonymous.bead_count`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "Stats since: 123456789ns",
+    "Total frames rendered: 120",
+    "Janky frames: 2 (1.67%)",
+    "Profile data in ms:",
+    "Draw Prepare Process Execute",
+    "1.00 0.50 2.00 0.25",
+    "",
+    "stderr:",
+    "",
+  ].join("\n");
 const ensureTemporaryBaseDeviceEvidence = () => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices);
@@ -476,6 +493,12 @@ const makeValidCaseSpecificMp4Evidence = (caseId: string) => {
   createdTemporaryDeviceEvidencePaths.push(statusPath);
   return relativeVideoPath;
 };
+const makeCaseSpecificGfxinfoEvidence = (caseId: string) => {
+  const gfxinfoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-detail-gfxinfo.txt`);
+  writeFileSync(gfxinfoPath, wrappedGfxinfoEvidence());
+  createdTemporaryDeviceEvidencePaths.push(gfxinfoPath);
+  return path.relative(process.cwd(), gfxinfoPath);
+};
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
@@ -495,6 +518,7 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
     ...cleanPassedEvidence,
     notesEvidence,
     ...makeCaseSpecificVisualEvidence(caseId),
+    ...(caseId === "native-runtime-responsiveness" ? [makeCaseSpecificGfxinfoEvidence(caseId)] : []),
   ];
 };
 const markSummaryPassed = (results: ManualResults) => {

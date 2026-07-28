@@ -92,7 +92,7 @@ The draft pre-fills case ids, suggested evidence paths, and TODO fields in `manu
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
 ```
 
-Use the case id from `manual-native-plan.json` and a short `CAPTURE_LABEL`, for example `busy`, `detail`, `share-sheet`, `after-import`, or `viewer`. This helper writes a current screenshot, UI hierarchy XML, focus/activity output, and logcat tail under `docs/test-cases/native-device-evidence/`, then refreshes `docs/test-cases/native-case-evidence-capture-report.json`. It still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never updates `manual-native-results.json` or marks a case as passed.
+Use the case id from `manual-native-plan.json` and a short `CAPTURE_LABEL`, for example `busy`, `detail`, `share-sheet`, `after-import`, or `viewer`. This helper writes a current screenshot, UI hierarchy XML, gfxinfo performance output, focus/activity output, and logcat tail under `docs/test-cases/native-device-evidence/`, then refreshes `docs/test-cases/native-case-evidence-capture-report.json`. It still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never updates `manual-native-results.json` or marks a case as passed.
 
 For responsiveness or visual-review evidence that is clearer as motion, set `CAPTURE_VIDEO=1`. The helper records a short adb `screenrecord`, pulls the MP4 into `docs/test-cases/native-device-evidence/`, and writes the matching `-screenrecord-status.txt` artifact with the adb `screenrecord` command, adb `pull` command, output byte count, and output sha256 required by `npm run test:manual-plan`. The default video length is 8 seconds; set `CAPTURE_VIDEO_SECONDS=1..30` to adjust it.
 
@@ -102,7 +102,7 @@ The required evidence notes must keep the exact numbered checklist prefixes gene
 
 ## Evidence Naming
 
-Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit. For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`. For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256.
+Save case-specific screenshots, videos, performance output, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit. For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`. For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256. For `native-runtime-responsiveness`, keep the case-specific `-gfxinfo.txt` artifact from the capture helper.
 
 For every case, including `human-visual-review`, the generated draft must include the base device evidence paths `adb-devices.txt`, `device-props.txt`, `screenshot-status.txt`, `current-screen.png`, `ui-hierarchy-status.txt`, and `current-ui.xml`. Every non-visual-review case must also include at least one case-specific image or video evidence path, one case-specific UI hierarchy XML path with its `-ui-hierarchy-status.txt` artifact, and one case-specific notes file.
 
@@ -115,7 +115,7 @@ Suggested names:
 | `native-excel-import` | `native-excel-import-before.png`, `native-excel-import-after-main.png`, `native-excel-import-filtered-rows.png`, `native-excel-import-empty-failure.png`, `native-excel-import-notes.txt` |
 | `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-after.png`, `native-backup-import-missing-image-warning.png`, `native-backup-import-dirty-sanitized.png`, `native-backup-import-invalid-failures.png`, `native-backup-import-notes.txt` |
 | `native-export-share-sheets` | `native-export-share-sheets-share-sheet.png`, `native-export-share-sheets-completion.png`, `native-export-share-sheets-notes.txt` |
-| `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png` or `native-runtime-responsiveness.mp4` plus `native-runtime-responsiveness-screenrecord-status.txt`, `native-runtime-responsiveness-notes.txt` |
+| `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png`, `native-runtime-responsiveness-busy.mp4` plus `native-runtime-responsiveness-busy-screenrecord-status.txt`, `native-runtime-responsiveness-busy-ui.xml`, `native-runtime-responsiveness-busy-gfxinfo.txt`, `native-runtime-responsiveness-notes.txt` |
 | `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
 | `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-screens.png`, plus any other native screenshots or videos that show reviewed screens; videos also need matching `-screenrecord-status.txt` |
 
@@ -154,6 +154,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file.
 - Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file.
 - Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file.
+- A `passed` `native-runtime-responsiveness` result must include a case-specific `-gfxinfo.txt` artifact from `adb shell dumpsys gfxinfo com.anonymous.bead_count` on the same online adb device serial, with successful exitCode and Android frame timing output.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename.
 - For `passed` cases, the verifier also checks the case-specific notes or observations for required evidence checklist coverage and required outcome details. Record the literal required-evidence checklist entries with their `E*:` prefixes, and record outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
 
@@ -213,7 +214,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Run generated-grid recognition, backup import, and backup export.
 - Observe busy labels, disabled conflicting buttons, completion/failure notices, and approximate delay.
 - Suggested capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
-- Capture a busy state or short video and write notes for all three long actions.
+- Capture a busy state or short video, include the matching gfxinfo performance artifact, and write notes for all three long actions.
 
 `native-zoom-gesture`:
 

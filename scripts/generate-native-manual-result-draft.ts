@@ -90,8 +90,9 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
   ],
   "native-runtime-responsiveness": [
     `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness.mp4`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy.mp4`,
     `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy-gfxinfo.txt`,
     `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-notes.txt`,
   ],
   "native-zoom-gesture": [
