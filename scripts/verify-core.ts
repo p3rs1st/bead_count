@@ -5,7 +5,7 @@ import path from "node:path";
 import jpeg from "jpeg-js";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, buildBeadDelta, getPatternShortage } from "../src/lib/inventory";
+import { applyDeltas, buildBeadDelta, compareMardCode, getPatternShortage } from "../src/lib/inventory";
 import { findPaletteColorByMard } from "../src/lib/palette";
 import {
   createBackupZipBase64,
@@ -670,6 +670,8 @@ const runInventoryChecks = () => {
     { key: "B2::F08", mard: "B2", coco: "F08", count: 100, colorHex: "#64F343" },
   ]);
   assert.deepEqual(shortage.map((item) => [item.bead.mard, item.missing]), [["B2", 20]], "shortage is calculated per color");
+  const naturallySortedMard = ["A10", "A2", "ZG8", "ZG2"].sort(compareMardCode);
+  assert.deepEqual(naturallySortedMard, ["A2", "A10", "ZG2", "ZG8"], "MARD code sorting keeps numeric order inside each prefix");
 
   return {
     acceptedDeltaCount: deltas.length,
@@ -685,6 +687,7 @@ const runInventoryChecks = () => {
       B2: inventoryCount(updated, "B2"),
       A5: inventoryCount(updated, "A5"),
     },
+    naturalMardSort: naturallySortedMard,
     shortage: shortage.map((item) => ({
       mard: item.bead.mard,
       coco: item.bead.coco,
@@ -998,6 +1001,7 @@ const saveArtifacts = (
           "A5 -15 clamps at zero",
           "F2 -20 decrements existing stock",
           "B2 shortage is detected",
+          "MARD suggestions and inventory use natural prefix-number sorting",
         ],
         files: [
           "inventory workbook rows",

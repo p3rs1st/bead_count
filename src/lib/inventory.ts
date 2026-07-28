@@ -36,15 +36,23 @@ const splitMardCode = (mard: string) => {
   };
 };
 
-export const compareInventoryByMard = (a: Pick<BeadItem, "mard" | "coco">, b: Pick<BeadItem, "mard" | "coco">) => {
-  const left = splitMardCode(a.mard);
-  const right = splitMardCode(b.mard);
+export const compareMardCode = (a: string, b: string) => {
+  const left = splitMardCode(a);
+  const right = splitMardCode(b);
   const prefixCompare = left.prefix.localeCompare(right.prefix);
   if (prefixCompare !== 0) {
     return prefixCompare;
   }
   if (left.number !== right.number) {
     return left.number - right.number;
+  }
+  return normalizeMardCode(a).localeCompare(normalizeMardCode(b));
+};
+
+export const compareInventoryByMard = (a: Pick<BeadItem, "mard" | "coco">, b: Pick<BeadItem, "mard" | "coco">) => {
+  const mardCompare = compareMardCode(a.mard, b.mard);
+  if (mardCompare !== 0) {
+    return mardCompare;
   }
   return normalizeCocoCode(a.coco).localeCompare(normalizeCocoCode(b.coco));
 };

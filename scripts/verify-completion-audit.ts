@@ -815,6 +815,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     rejectedFractionalDelta: boolean;
     afterInitialDeltas: Record<string, number>;
     afterUpdateDeltas: Record<string, number>;
+    naturalMardSort: string[];
     shortage: Array<{ mard: string; coco: string; available: number; missing: number }>;
   };
   fileResults: {
@@ -1989,6 +1990,7 @@ assert.deepEqual(
     "A5 -15 clamps at zero",
     "F2 -20 decrements existing stock",
     "B2 shortage is detected",
+    "MARD suggestions and inventory use natural prefix-number sorting",
   ],
   "core inventory case list changed unexpectedly",
 );
@@ -2077,6 +2079,11 @@ assert.deepEqual(
   coreReport.inventoryResults.afterUpdateDeltas,
   { F2: 100, B2: 80, A5: 42 },
   "core updated inventory counts changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.inventoryResults.naturalMardSort,
+  ["A2", "A10", "ZG2", "ZG8"],
+  "core natural MARD sort result changed unexpectedly",
 );
 assert.deepEqual(
   coreReport.inventoryResults.shortage,
@@ -4443,6 +4450,7 @@ const checklist: ChecklistItem[] = [
     requirement: "单色/批量增删库存数量",
     evidence: [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
+      "scripts/verify-core.ts pins natural MARD sorting so suggestions keep A2 before A10 and ZG2 before ZG8",
       "tests/web-ui.spec.ts covers single MARD input, MARD suggestion selection with paired COCO fill, COCO-only input, missing and invalid single amounts, negative edit, batch edit with shared or per-row quantities, missing batch amounts, batch palette shortcut/reset, and Excel deltas",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],

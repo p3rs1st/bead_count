@@ -16,7 +16,7 @@ import {
   type KeyboardTypeOptions,
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { applyDeltas, buildBeadDelta, displayCode, getInventoryCount, getPatternShortage, patternToDeltas } from './src/lib/inventory';
+import { applyDeltas, buildBeadDelta, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternToDeltas } from './src/lib/inventory';
 import { createAccount, createEntityId, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
@@ -213,8 +213,8 @@ const readableTextColor = (hex?: string) => {
   return luminance > 120 ? '#1C242C' : '#FFFFFF';
 };
 
-const uniqueSorted = (values: string[]) =>
-  Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+const uniqueSorted = (values: string[], compare: (a: string, b: string) => number = (a, b) => a.localeCompare(b)) =>
+  Array.from(new Set(values.map((value) => value.trim()).filter(Boolean))).sort(compare);
 
 const isWeb = Platform.OS === 'web';
 
@@ -581,7 +581,7 @@ export default function App() {
     [activeData.inventory, activeData.patterns, patternFilter],
   );
   const mardOptions = useMemo(
-    () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard)),
+    () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode),
     [],
   );
   const cocoOptions = useMemo(
