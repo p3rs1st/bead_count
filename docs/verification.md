@@ -273,10 +273,10 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves layout audit reports with empty `issues` arrays under `docs/test-cases/ui/`.
 
 16. Native contract verification:
-   - Statically verifies app startup defers Excel, backup ZIP, pattern recognition, and Expo FileSystem helper modules until the user triggers those workflows.
-   - Statically verifies the native Excel import branch still uses `DocumentPicker`.
-   - Statically verifies the native pattern import branch still uses `ImagePicker` and copies the image into app storage.
-   - Statically verifies the native backup import branch still uses `DocumentPicker`.
+   - Statically verifies app startup defers Excel, backup ZIP, pattern recognition, Expo FileSystem, native `DocumentPicker`, and native `ImagePicker` helper modules until the user triggers those workflows.
+   - Statically verifies the native Excel import branch lazy-loads `DocumentPicker`.
+   - Statically verifies the native pattern import branch lazy-loads `ImagePicker` and copies the image into app storage.
+   - Statically verifies the native backup import branch lazy-loads `DocumentPicker`.
    - Statically verifies native export fallbacks call `expo-sharing`.
    - Statically verifies the full-screen image viewer keeps native `ScrollView` pinch-zoom settings.
    - Statically verifies Web import/export branches bypass Expo FileSystem where browser file APIs are required.

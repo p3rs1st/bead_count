@@ -16,11 +16,15 @@ const checks = [
   {
     name: "startup defers file and recognition tools",
     file: "App.tsx",
-    assertion: "App startup uses dynamic imports for Excel, backup, and recognition helpers instead of static heavy-module imports",
+    assertion: "App startup uses dynamic imports for Excel, backup, recognition, and native picker helpers instead of static heavy-module imports",
     pass: !/from ['"]\.\/src\/lib\/files['"]/.test(appSource) &&
       !/from ['"]\.\/src\/lib\/patternRecognition['"]/.test(appSource) &&
+      !/import \* as DocumentPicker from ['"]expo-document-picker['"]/.test(appSource) &&
+      !/import \* as ImagePicker from ['"]expo-image-picker['"]/.test(appSource) &&
       /const loadFileTools = \(\) => import\(['"]\.\/src\/lib\/files['"]\)/.test(appSource) &&
-      /const loadRecognitionTools = \(\) => import\(['"]\.\/src\/lib\/patternRecognition['"]\)/.test(appSource),
+      /const loadRecognitionTools = \(\) => import\(['"]\.\/src\/lib\/patternRecognition['"]\)/.test(appSource) &&
+      /const loadDocumentPicker = \(\) => import\(['"]expo-document-picker['"]\)/.test(appSource) &&
+      /const loadImagePicker = \(\) => import\(['"]expo-image-picker['"]\)/.test(appSource),
   },
   {
     name: "startup defers Expo FileSystem",
@@ -32,8 +36,8 @@ const checks = [
   {
     name: "native Excel import uses DocumentPicker",
     file: "App.tsx",
-    assertion: "DocumentPicker.getDocumentAsync is used in the non-Web Excel import branch",
-    pass: /const onImportExcel[\s\S]*?isWeb[\s\S]*?DocumentPicker\.getDocumentAsync[\s\S]*?parseExcelDeltas\(file\.assets\[0\]\.uri\)/.test(appSource),
+    assertion: "DocumentPicker.getDocumentAsync is lazy-loaded and used in the non-Web Excel import branch",
+    pass: /const onImportExcel[\s\S]*?isWeb[\s\S]*?const DocumentPicker = await loadDocumentPicker\(\)[\s\S]*?DocumentPicker\.getDocumentAsync[\s\S]*?parseExcelDeltas\(file\.assets\[0\]\.uri\)/.test(appSource),
   },
   {
     name: "web Excel import bypasses Expo FileSystem",
@@ -44,8 +48,8 @@ const checks = [
   {
     name: "native pattern import uses ImagePicker",
     file: "App.tsx",
-    assertion: "Pattern import keeps the ImagePicker branch for native devices",
-    pass: /ImagePicker\.launchImageLibraryAsync\([\s\S]*?mediaTypes: ImagePicker\.MediaTypeOptions\.Images[\s\S]*?copyPatternImage\(asset\.uri, ext\)/.test(appSource),
+    assertion: "Pattern import lazy-loads ImagePicker for native devices",
+    pass: /const ImagePicker = await loadImagePicker\(\)[\s\S]*?ImagePicker\.launchImageLibraryAsync\([\s\S]*?mediaTypes: ImagePicker\.MediaTypeOptions\.Images[\s\S]*?copyPatternImage\(asset\.uri, ext\)/.test(appSource),
   },
   {
     name: "web pattern import bypasses Expo image picker",
@@ -56,8 +60,8 @@ const checks = [
   {
     name: "native backup import uses DocumentPicker",
     file: "App.tsx",
-    assertion: "Backup import keeps a DocumentPicker branch for native ZIP restore",
-    pass: /const onImportBackup[\s\S]*?DocumentPicker\.getDocumentAsync\([\s\S]*?application\/zip[\s\S]*?parseBackupZip\(file\.assets\[0\]\.uri\)/.test(appSource),
+    assertion: "Backup import lazy-loads DocumentPicker for native ZIP restore",
+    pass: /const onImportBackup[\s\S]*?const DocumentPicker = await loadDocumentPicker\(\)[\s\S]*?DocumentPicker\.getDocumentAsync\([\s\S]*?application\/zip[\s\S]*?parseBackupZip\(file\.assets\[0\]\.uri\)/.test(appSource),
   },
   {
     name: "web backup import bypasses Expo FileSystem",

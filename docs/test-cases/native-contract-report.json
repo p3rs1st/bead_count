@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-28T10:39:22.434Z",
+  "generatedAt": "2026-07-28T10:46:47.647Z",
   "checkedCount": 14,
   "checks": [
     {
       "name": "startup defers file and recognition tools",
       "file": "App.tsx",
-      "assertion": "App startup uses dynamic imports for Excel, backup, and recognition helpers instead of static heavy-module imports",
+      "assertion": "App startup uses dynamic imports for Excel, backup, recognition, and native picker helpers instead of static heavy-module imports",
       "pass": true
     },
     {
@@ -17,7 +17,7 @@
     {
       "name": "native Excel import uses DocumentPicker",
       "file": "App.tsx",
-      "assertion": "DocumentPicker.getDocumentAsync is used in the non-Web Excel import branch",
+      "assertion": "DocumentPicker.getDocumentAsync is lazy-loaded and used in the non-Web Excel import branch",
       "pass": true
     },
     {
@@ -29,7 +29,7 @@
     {
       "name": "native pattern import uses ImagePicker",
       "file": "App.tsx",
-      "assertion": "Pattern import keeps the ImagePicker branch for native devices",
+      "assertion": "Pattern import lazy-loads ImagePicker for native devices",
       "pass": true
     },
     {
@@ -41,7 +41,7 @@
     {
       "name": "native backup import uses DocumentPicker",
       "file": "App.tsx",
-      "assertion": "Backup import keeps a DocumentPicker branch for native ZIP restore",
+      "assertion": "Backup import lazy-loads DocumentPicker for native ZIP restore",
       "pass": true
     },
     {
