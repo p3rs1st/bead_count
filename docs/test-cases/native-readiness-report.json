@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T18:29:16.427Z",
+  "generatedAt": "2026-07-28T18:37:51.767Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "e9dd5ab309e043a16a025bc8bd0580851773a9aaeddda50360a96a911745a82c"
+      "sha256": "7476b7b7043d79f4ff07ca104e40bb34bc418be8232a68937c39c66d99e0697c"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
@@ -481,6 +481,30 @@
     {
       "id": "web-dirty-backup",
       "path": "docs/test-cases/ui/web-dirty-backup.zip",
+      "required": true,
+      "present": true
+    },
+    {
+      "id": "web-invalid-backup",
+      "path": "docs/test-cases/ui/web-invalid-backup.zip",
+      "required": true,
+      "present": true
+    },
+    {
+      "id": "web-corrupt-manifest-backup",
+      "path": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+      "required": true,
+      "present": true
+    },
+    {
+      "id": "web-missing-manifest-backup",
+      "path": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+      "required": true,
+      "present": true
+    },
+    {
+      "id": "web-incompatible-backup",
+      "path": "docs/test-cases/ui/web-incompatible-backup.zip",
       "required": true,
       "present": true
     },

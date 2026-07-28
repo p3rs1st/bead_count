@@ -15,6 +15,7 @@ Required evidence from plan:
 - TODO: Screenshot after import showing inventory or pattern merge
 - TODO: Screenshot of missing-pattern-image warning and retained pattern detail
 - TODO: Screenshot or notes showing dirty backup sanitization results
+- TODO: Screenshot or notes showing invalid, corrupt-manifest, missing-manifest, and incompatible-version backup failure results
 - TODO: Screenshot of incomplete-backup failure notice
 - TODO: Tester notes on picker and responsiveness
 
@@ -29,6 +30,10 @@ Required outcome notes:
 - TODO: Dirty backup sanitization result
 - TODO: Whether fractional, negative, unknown, invalid, or empty rows were filtered
 - TODO: Whether the valid dirty backup pattern remained available
+- TODO: Invalid non-ZIP backup unreadable-file failure notice and unchanged account data
+- TODO: Corrupt-manifest backup parse failure notice and unchanged account data
+- TODO: Missing-manifest backup failure notice and unchanged account data
+- TODO: Incompatible-version backup failure notice and unchanged account data
 - TODO: Incomplete backup failure notice
 - TODO: Whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure
 

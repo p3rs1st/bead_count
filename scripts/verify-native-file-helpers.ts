@@ -23,11 +23,30 @@ const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const incompleteBackupFixturePath = path.join(UI_DIR, "web-incomplete-backup.zip");
 const missingPatternImageBackupFixturePath = path.join(UI_DIR, "web-missing-pattern-image-backup.zip");
 const dirtyBackupFixturePath = path.join(UI_DIR, "web-dirty-backup.zip");
+const invalidBackupFixturePath = path.join(UI_DIR, "web-invalid-backup.zip");
+const corruptManifestBackupFixturePath = path.join(UI_DIR, "web-corrupt-manifest-backup.zip");
+const missingManifestBackupFixturePath = path.join(UI_DIR, "web-missing-manifest-backup.zip");
+const incompatibleBackupFixturePath = path.join(UI_DIR, "web-incompatible-backup.zip");
 const excelUri = pathToFileURL(excelFixturePath).toString();
 const backupUri = pathToFileURL(backupFixturePath).toString();
 const incompleteBackupUri = pathToFileURL(incompleteBackupFixturePath).toString();
 const missingPatternImageBackupUri = pathToFileURL(missingPatternImageBackupFixturePath).toString();
 const dirtyBackupUri = pathToFileURL(dirtyBackupFixturePath).toString();
+const invalidBackupUri = pathToFileURL(invalidBackupFixturePath).toString();
+const corruptManifestBackupUri = pathToFileURL(corruptManifestBackupFixturePath).toString();
+const missingManifestBackupUri = pathToFileURL(missingManifestBackupFixturePath).toString();
+const incompatibleBackupUri = pathToFileURL(incompatibleBackupFixturePath).toString();
+
+const expectBackupParseError = async (uri: string, expectedMessage: string) => {
+  let message = "";
+  try {
+    await parseBackupZipFromReader(uri, readNodeFileAsBase64);
+  } catch (error) {
+    message = error instanceof Error ? error.message : String(error);
+  }
+  assert.equal(message, expectedMessage, `${uri} should fail with the expected friendly backup error`);
+  return message;
+};
 
 const main = async () => {
   const excelDeltas = await parseExcelDeltasFromReader(excelUri, readNodeFileAsBase64);
@@ -86,16 +105,22 @@ const main = async () => {
     "dirty backup import sanitizer should filter invalid pattern beads and empty patterns",
   );
 
-  let incompleteBackupError = "";
-  try {
-    await parseBackupZipFromReader(incompleteBackupUri, readNodeFileAsBase64);
-  } catch (error) {
-    incompleteBackupError = error instanceof Error ? error.message : String(error);
-  }
-  assert.equal(
-    incompleteBackupError,
+  const invalidBackupError = await expectBackupParseError(
+    invalidBackupUri,
+    "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
+  );
+  const corruptManifestBackupError = await expectBackupParseError(
+    corruptManifestBackupUri,
+    "备份文件清单无法解析，请重新导出完整备份后再导入。",
+  );
+  const missingManifestBackupError = await expectBackupParseError(
+    missingManifestBackupUri,
+    "备份文件缺少 bead-count-backup.json",
+  );
+  const incompatibleBackupError = await expectBackupParseError(incompatibleBackupUri, "备份文件格式不兼容");
+  const incompleteBackupError = await expectBackupParseError(
+    incompleteBackupUri,
     "备份文件内容不完整，请重新导出完整备份后再导入。",
-    "incomplete backup file URI should fail with the friendly structural error",
   );
 
   const report = {
@@ -107,6 +132,10 @@ const main = async () => {
       incompleteBackupUri,
       missingPatternImageBackupUri,
       dirtyBackupUri,
+      invalidBackupUri,
+      corruptManifestBackupUri,
+      missingManifestBackupUri,
+      incompatibleBackupUri,
     },
     checks: [
       "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
@@ -116,6 +145,10 @@ const main = async () => {
       "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
       "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
       "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
+      "parseBackupZipFromReader rejects invalid non-ZIP file:// backup with a friendly error",
+      "parseBackupZipFromReader rejects corrupt-manifest file:// backup with a friendly error",
+      "parseBackupZipFromReader rejects missing-manifest file:// backup with a friendly error",
+      "parseBackupZipFromReader rejects incompatible file:// backup with a friendly error",
       "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
     ],
     results: {
@@ -171,6 +204,10 @@ const main = async () => {
           })),
         })),
       },
+      invalidBackupError,
+      corruptManifestBackupError,
+      missingManifestBackupError,
+      incompatibleBackupError,
       incompleteBackupError,
     },
     limitation:

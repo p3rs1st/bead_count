@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T18:29:08.373Z",
+  "generatedAt": "2026-07-28T18:37:43.714Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "1fab08a59dd22a3977141a8e94ad3d063dde66c7d05d8960a872af69564f66dc"
+      "sha256": "52b002f3b76e2f3e2058d92ac2444d53cfc4061d624c000ca6bb6c8352bb5271"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "e9dd5ab309e043a16a025bc8bd0580851773a9aaeddda50360a96a911745a82c"
+      "sha256": "7476b7b7043d79f4ff07ca104e40bb34bc418be8232a68937c39c66d99e0697c"
     }
   ],
   "passed": true,
@@ -24,7 +24,7 @@
   "evidenceCounts": {
     "native-pattern-generated-grid": 9,
     "native-pattern-downloaded-webp": 9,
-    "native-backup-import": 13,
+    "native-backup-import": 15,
     "native-export-share-sheets": 9,
     "native-runtime-responsiveness": 9,
     "native-zoom-gesture": 7,
@@ -52,6 +52,10 @@
       "State whether the missing image zoom entry is disabled.",
       "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
       "Confirm the valid dirty backup pattern remains available after sanitization.",
+      "Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
+      "Record the corrupt-manifest backup parse failure notice and unchanged account data.",
+      "Record the missing-manifest backup failure notice and unchanged account data.",
+      "Record the incompatible-version backup failure notice and unchanged account data.",
       "Record the incomplete backup failure notice.",
       "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
     ],

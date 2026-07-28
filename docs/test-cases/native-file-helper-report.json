@@ -1,12 +1,16 @@
 {
-  "generatedAt": "2026-07-28T18:28:27.022Z",
+  "generatedAt": "2026-07-28T18:37:00.857Z",
   "passed": true,
   "inputs": {
     "excelUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-deltas.xlsx",
     "backupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-backup.zip",
     "incompleteBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-incomplete-backup.zip",
     "missingPatternImageBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-missing-pattern-image-backup.zip",
-    "dirtyBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-dirty-backup.zip"
+    "dirtyBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-dirty-backup.zip",
+    "invalidBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-invalid-backup.zip",
+    "corruptManifestBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+    "missingManifestBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-missing-manifest-backup.zip",
+    "incompatibleBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-incompatible-backup.zip"
   },
   "checks": [
     "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
@@ -16,6 +20,10 @@
     "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
     "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
     "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
+    "parseBackupZipFromReader rejects invalid non-ZIP file:// backup with a friendly error",
+    "parseBackupZipFromReader rejects corrupt-manifest file:// backup with a friendly error",
+    "parseBackupZipFromReader rejects missing-manifest file:// backup with a friendly error",
+    "parseBackupZipFromReader rejects incompatible file:// backup with a friendly error",
     "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error"
   ],
   "results": {
@@ -141,6 +149,10 @@
         }
       ]
     },
+    "invalidBackupError": "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
+    "corruptManifestBackupError": "备份文件清单无法解析，请重新导出完整备份后再导入。",
+    "missingManifestBackupError": "备份文件缺少 bead-count-backup.json",
+    "incompatibleBackupError": "备份文件格式不兼容",
     "incompleteBackupError": "备份文件内容不完整，请重新导出完整备份后再导入。"
   },
   "limitation": "This verifies native-style file URI parsing helpers with an injected base64 reader. It does not execute the OS DocumentPicker, FileSystem module, or share sheet on a simulator or real device."

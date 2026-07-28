@@ -55,6 +55,10 @@ const draftOutcomePromptPatterns: Record<string, RegExp[]> = {
     /dirty backup/i,
     /filtered/i,
     /valid dirty backup pattern/i,
+    /invalid non-ZIP backup/i,
+    /corrupt-manifest backup/i,
+    /missing-manifest backup/i,
+    /incompatible-version backup/i,
     /incomplete backup/i,
     /unchanged/i,
   ],
@@ -513,7 +517,7 @@ assert.equal(
   "/sdcard/Download/bead-count-test-fixtures",
   "native fixture staging device directory changed unexpectedly",
 );
-assert.equal(fixtureStagingReport.localFixtures.length, 6, "native fixture staging must list required picker fixtures");
+assert.equal(fixtureStagingReport.localFixtures.length, 10, "native fixture staging must list required picker fixtures");
 assert(
   fixtureStagingReport.localFixtures.every((fixture) => fixture.present && fixture.bytes > 0),
   "native fixture staging local fixtures must exist",

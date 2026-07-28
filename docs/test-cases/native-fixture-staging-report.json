@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T18:28:44.805Z",
+  "generatedAt": "2026-07-28T18:37:18.590Z",
   "sourceSnapshots": [
     {
       "file": "scripts/stage-native-fixtures.ts",
-      "sha256": "5d808d16489af396f2a2fd1f565983ba9a4892ecec021e767543b4927a134adc"
+      "sha256": "ace8a3422f380aae056a055932a5b8d08a8c8925204c16c1deff796f8fb2c672"
     }
   ],
   "passed": true,
@@ -76,6 +76,46 @@
       "bytes": 225035,
       "sha256": "a987a2641bf5bd74615be41a8670fa26574e2344334ce89ab6e2c7a590a14e30",
       "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip"
+    },
+    {
+      "id": "web-invalid-backup",
+      "localPath": "docs/test-cases/ui/web-invalid-backup.zip",
+      "deviceFileName": "web-invalid-backup.zip",
+      "purpose": "Native DocumentPicker unreadable-backup error fixture.",
+      "present": true,
+      "bytes": 16,
+      "sha256": "30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip"
+    },
+    {
+      "id": "web-corrupt-manifest-backup",
+      "localPath": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+      "deviceFileName": "web-corrupt-manifest-backup.zip",
+      "purpose": "Native DocumentPicker corrupt manifest error fixture.",
+      "present": true,
+      "bytes": 157,
+      "sha256": "866403d69ab8b783302417f75b1ee39a37af3ad88c982f841e0938b9ca2ed9e2",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip"
+    },
+    {
+      "id": "web-missing-manifest-backup",
+      "localPath": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+      "deviceFileName": "web-missing-manifest-backup.zip",
+      "purpose": "Native DocumentPicker missing manifest error fixture.",
+      "present": true,
+      "bytes": 141,
+      "sha256": "62b2286ff5b169f52dff4012c1d2a2d6bc3737b494d87b952fe5c3f0e1fc9072",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip"
+    },
+    {
+      "id": "web-incompatible-backup",
+      "localPath": "docs/test-cases/ui/web-incompatible-backup.zip",
+      "deviceFileName": "web-incompatible-backup.zip",
+      "purpose": "Native DocumentPicker incompatible backup error fixture.",
+      "present": true,
+      "bytes": 236,
+      "sha256": "93598e7bd9df272578b657f50e9bc2e2447585a00b82fc680444772f00344129",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip"
     }
   ],
   "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",

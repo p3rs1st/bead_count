@@ -270,6 +270,10 @@ const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDev
     /dirty backup/i,
     /filtered/i,
     /valid dirty backup pattern/i,
+    /invalid non-ZIP backup/i,
+    /corrupt-manifest backup/i,
+    /missing-manifest backup/i,
+    /incompatible-version backup/i,
     /incomplete backup/i,
     /unchanged/i,
   ],
@@ -1322,6 +1326,10 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
         beads: Array<{ mard: string; coco: string; count: number }>;
       }>;
     };
+    invalidBackupError: string;
+    corruptManifestBackupError: string;
+    missingManifestBackupError: string;
+    incompatibleBackupError: string;
     incompleteBackupError: string;
   };
   limitation: string;
@@ -2875,6 +2883,42 @@ assert.deepEqual(
   "native file helper dirty backup pattern sanitization changed unexpectedly",
 );
 assert(
+  nativeFileHelperReport.checks.includes("parseBackupZipFromReader rejects invalid non-ZIP file:// backup with a friendly error"),
+  "native file helper report must include invalid backup rejection coverage",
+);
+assert(
+  nativeFileHelperReport.checks.includes("parseBackupZipFromReader rejects corrupt-manifest file:// backup with a friendly error"),
+  "native file helper report must include corrupt-manifest backup rejection coverage",
+);
+assert(
+  nativeFileHelperReport.checks.includes("parseBackupZipFromReader rejects missing-manifest file:// backup with a friendly error"),
+  "native file helper report must include missing-manifest backup rejection coverage",
+);
+assert(
+  nativeFileHelperReport.checks.includes("parseBackupZipFromReader rejects incompatible file:// backup with a friendly error"),
+  "native file helper report must include incompatible backup rejection coverage",
+);
+assert.equal(
+  nativeFileHelperReport.results.invalidBackupError,
+  "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
+  "native file helper invalid backup error changed unexpectedly",
+);
+assert.equal(
+  nativeFileHelperReport.results.corruptManifestBackupError,
+  "备份文件清单无法解析，请重新导出完整备份后再导入。",
+  "native file helper corrupt manifest backup error changed unexpectedly",
+);
+assert.equal(
+  nativeFileHelperReport.results.missingManifestBackupError,
+  "备份文件缺少 bead-count-backup.json",
+  "native file helper missing manifest backup error changed unexpectedly",
+);
+assert.equal(
+  nativeFileHelperReport.results.incompatibleBackupError,
+  "备份文件格式不兼容",
+  "native file helper incompatible backup error changed unexpectedly",
+);
+assert(
   nativeFileHelperReport.checks.includes(
     "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
   ),
@@ -3761,6 +3805,10 @@ assert.deepEqual(
     "web-incomplete-backup",
     "web-missing-pattern-image-backup",
     "web-dirty-backup",
+    "web-invalid-backup",
+    "web-corrupt-manifest-backup",
+    "web-missing-manifest-backup",
+    "web-incompatible-backup",
   ],
   "native fixture staging must cover the picker and backup fixtures",
 );
@@ -4669,6 +4717,7 @@ const requiredManualNegativeCases = [
   "passed-missing-semantic-outcome",
   "passed-missing-backup-missing-image-outcome",
   "passed-missing-backup-dirty-sanitization-outcome",
+  "passed-missing-backup-invalid-fixtures-outcome",
   "passed-template-evidence",
   "passed-capture-template-as-notes",
   "passed-notes-template-warning",
@@ -5352,6 +5401,35 @@ assert(/docs\/test-cases\/ui\/web-dirty-backup\.zip/.test(verificationDoc), "ver
 assert(
   /web-dirty-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
   "verification doc must describe staging dirty backup fixture",
+);
+assert(/docs\/test-cases\/ui\/web-invalid-backup\.zip/.test(verificationDoc), "verification doc must list invalid backup fixture");
+assert(
+  /web-invalid-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
+  "verification doc must describe staging invalid backup fixture",
+);
+assert(
+  /docs\/test-cases\/ui\/web-corrupt-manifest-backup\.zip/.test(verificationDoc),
+  "verification doc must list corrupt-manifest backup fixture",
+);
+assert(
+  /web-corrupt-manifest-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
+  "verification doc must describe staging corrupt-manifest backup fixture",
+);
+assert(
+  /docs\/test-cases\/ui\/web-missing-manifest-backup\.zip/.test(verificationDoc),
+  "verification doc must list missing-manifest backup fixture",
+);
+assert(
+  /web-missing-manifest-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
+  "verification doc must describe staging missing-manifest backup fixture",
+);
+assert(
+  /docs\/test-cases\/ui\/web-incompatible-backup\.zip/.test(verificationDoc),
+  "verification doc must list incompatible backup fixture",
+);
+assert(
+  /web-incompatible-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
+  "verification doc must describe staging incompatible backup fixture",
 );
 assert(/busy/.test(appSource), "App busy labels are not discoverable in source");
 assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP Web UI test is missing");

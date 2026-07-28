@@ -46,6 +46,30 @@
       "purpose": "Generated backup ZIP fixture with fractional, negative, unknown, and empty rows for native import sanitization validation."
     },
     {
+      "id": "web-invalid-backup",
+      "path": "docs/test-cases/ui/web-invalid-backup.zip",
+      "required": true,
+      "purpose": "Generated non-ZIP backup fixture for native DocumentPicker unreadable-backup error validation."
+    },
+    {
+      "id": "web-corrupt-manifest-backup",
+      "path": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+      "required": true,
+      "purpose": "Generated backup ZIP fixture with corrupt JSON manifest for native DocumentPicker parse-error validation."
+    },
+    {
+      "id": "web-missing-manifest-backup",
+      "path": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+      "required": true,
+      "purpose": "Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation."
+    },
+    {
+      "id": "web-incompatible-backup",
+      "path": "docs/test-cases/ui/web-incompatible-backup.zip",
+      "required": true,
+      "purpose": "Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation."
+    },
+    {
       "id": "saved-web-screenshots",
       "path": "docs/test-cases/ui",
       "required": true,
@@ -118,7 +142,7 @@
       "category": "native-backup",
       "title": "Native backup ZIP import into another account",
       "required": true,
-      "fixtures": ["web-import-backup", "web-incomplete-backup", "web-missing-pattern-image-backup", "web-dirty-backup"],
+      "fixtures": ["web-import-backup", "web-incomplete-backup", "web-missing-pattern-image-backup", "web-dirty-backup", "web-invalid-backup", "web-corrupt-manifest-backup", "web-missing-manifest-backup", "web-incompatible-backup"],
       "codePaths": [
         "App.tsx:onImportBackup",
         "src/lib/files.ts:parseBackupZip",
@@ -134,6 +158,8 @@
         "Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.",
         "Import the dirty backup ZIP fixture through the document picker.",
         "Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.",
+        "Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.",
+        "Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.",
         "Import the incomplete backup ZIP fixture through the document picker.",
         "Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged."
       ],
@@ -144,6 +170,10 @@
         "Other accounts remain isolated.",
         "The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.",
         "The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.",
+        "The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.",
+        "The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.",
+        "The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.",
+        "The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.",
         "The incomplete backup fails with a visible friendly error.",
         "The failed incomplete backup import does not change inventory, patterns, or the active account."
       ],
@@ -153,6 +183,7 @@
         "Screenshot after import showing inventory or pattern merge",
         "Screenshot of missing-pattern-image warning and retained pattern detail",
         "Screenshot or notes showing dirty backup sanitization results",
+        "Screenshot or notes showing invalid, corrupt-manifest, missing-manifest, and incompatible-version backup failure results",
         "Screenshot of incomplete-backup failure notice",
         "Tester notes on picker and responsiveness"
       ]

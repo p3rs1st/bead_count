@@ -63,6 +63,30 @@ const fixtures: Fixture[] = [
     deviceFileName: "web-dirty-backup.zip",
     purpose: "Native DocumentPicker backup sanitization fixture.",
   },
+  {
+    id: "web-invalid-backup",
+    localPath: "docs/test-cases/ui/web-invalid-backup.zip",
+    deviceFileName: "web-invalid-backup.zip",
+    purpose: "Native DocumentPicker unreadable-backup error fixture.",
+  },
+  {
+    id: "web-corrupt-manifest-backup",
+    localPath: "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+    deviceFileName: "web-corrupt-manifest-backup.zip",
+    purpose: "Native DocumentPicker corrupt manifest error fixture.",
+  },
+  {
+    id: "web-missing-manifest-backup",
+    localPath: "docs/test-cases/ui/web-missing-manifest-backup.zip",
+    deviceFileName: "web-missing-manifest-backup.zip",
+    purpose: "Native DocumentPicker missing manifest error fixture.",
+  },
+  {
+    id: "web-incompatible-backup",
+    localPath: "docs/test-cases/ui/web-incompatible-backup.zip",
+    deviceFileName: "web-incompatible-backup.zip",
+    purpose: "Native DocumentPicker incompatible backup error fixture.",
+  },
 ];
 
 const sha256File = (relativePath: string) =>

@@ -66,6 +66,7 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-after.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-missing-image-warning.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-dirty-sanitized.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-backup-import-invalid-failures.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-notes.txt`,
   ],
   "native-export-share-sheets": [
@@ -119,6 +120,10 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
     "State whether the missing image zoom entry is disabled.",
     "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
     "Confirm the valid dirty backup pattern remains available after sanitization.",
+    "Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
+    "Record the corrupt-manifest backup parse failure notice and unchanged account data.",
+    "Record the missing-manifest backup failure notice and unchanged account data.",
+    "Record the incompatible-version backup failure notice and unchanged account data.",
     "Record the incomplete backup failure notice.",
     "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure.",
   ],

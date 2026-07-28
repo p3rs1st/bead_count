@@ -81,6 +81,8 @@
         "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
         "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-backup-import-invalid-failures.png",
+        "docs/test-cases/native-device-evidence/native-backup-import-invalid-failures-screenshot-status.txt",
         "docs/test-cases/native-device-evidence/native-backup-import-notes.txt"
       ],
       "requiredOutcomeNotes": [
@@ -92,6 +94,10 @@
         "State whether the missing image zoom entry is disabled.",
         "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
         "Confirm the valid dirty backup pattern remains available after sanitization.",
+        "Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
+        "Record the corrupt-manifest backup parse failure notice and unchanged account data.",
+        "Record the missing-manifest backup failure notice and unchanged account data.",
+        "Record the incompatible-version backup failure notice and unchanged account data.",
         "Record the incomplete backup failure notice.",
         "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
       ],

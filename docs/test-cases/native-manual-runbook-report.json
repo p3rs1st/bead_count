@@ -1,52 +1,52 @@
 {
-  "generatedAt": "2026-07-28T18:29:15.437Z",
+  "generatedAt": "2026-07-28T18:37:50.776Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "14b06317a63d0a0b5db44f7123525270291acffb9e2625b601f04f0c402856fc"
+      "sha256": "7ae671216b3f333783e1d52f339c64c0157fa079030d91eb470c6a63afc64343"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "4374ff2e1750dc58271c78ebbec2a77a55f33549061585680392d2b31a3cc7e1"
+      "sha256": "6ff5dd6fda563162d99896d82aa5e357ec69ba4ba8b882cecd65ea210b9cfe97"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "e9dd5ab309e043a16a025bc8bd0580851773a9aaeddda50360a96a911745a82c"
+      "sha256": "7476b7b7043d79f4ff07ca104e40bb34bc418be8232a68937c39c66d99e0697c"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "46603a6a4327a4d2dbde4d99ed2391796ba25e6d5c271ffd6bf5ac8c8eb21058"
+      "sha256": "4b688339d76dcedcccd9eb5ef2270b2db7f91401e1101c0b3ca9f139904cb677"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "ac28f3cdc0dfe8602d514cf7be2e50408606405a85ede9b269d31c41f5b79944"
+      "sha256": "8e1545746b718a77deebc51205cb57c9ac00926838f013f75e0c35db258f4f2e"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "5433ba498d01af91f9cbacf05cb1eb4d6bc806ffba5976740107c7bb00f02cc8"
+      "sha256": "49722c36640b7093ff49822dd668fc3c57e91c478b573e879b903c19e97902a5"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "fd248ab9afeab57e036b4be908b4b9b5495b2ccd25d29dcb713b185d4be22156"
+      "sha256": "90c415fd968289bef2c8d5fb5281a96151688365e764df3192e3ed3c0b8827d8"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "9c2702d333f12419190b7792c9b8d64fdb2782b2cd6380bd7d6bf84c33618268"
+      "sha256": "51b2e35892b24cd9c24144ef7f5cdc15483694caa76365bd0847a2dd1a838225"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "8c2639b90ac9e9c48f778ac8976db107726d1684f538e8a3315d547dda3b4f7a"
+      "sha256": "0fdde0e5efb4f85de23e8b1d6be96007703aa67487c2bc40c83653caaa24fd93"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "508dbbf04d0ff6679e7ce02cd4291d90af20ab2157f7207044dcbeb7549551d9"
+      "sha256": "8e59f332d2eee51c3649fab19afb9d3eb15f5aa89e12f11a12d106e5a5cc1db1"
     }
   ],
   "passed": true,
   "runbook": "docs/test-cases/native-manual-runbook.md",
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 7,
-  "fixtureCount": 7,
+  "fixtureCount": 11,
   "categories": [
     "manual-visual-review",
     "native-backup",
@@ -73,9 +73,9 @@
     {
       "id": "native-backup-import",
       "category": "native-backup",
-      "fixtureCount": 4,
-      "requiredEvidenceCount": 7,
-      "runbookOccurrences": 11
+      "fixtureCount": 8,
+      "requiredEvidenceCount": 8,
+      "runbookOccurrences": 13
     },
     {
       "id": "native-export-share-sheets",
@@ -131,6 +131,10 @@
       "docs/test-cases/ui/web-incomplete-backup.zip",
       "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
       "docs/test-cases/ui/web-dirty-backup.zip",
+      "docs/test-cases/ui/web-invalid-backup.zip",
+      "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+      "docs/test-cases/ui/web-missing-manifest-backup.zip",
+      "docs/test-cases/ui/web-incompatible-backup.zip",
       "docs/test-cases/ui"
     ],
     "commands": [
@@ -195,7 +199,7 @@
     "evidenceCounts": {
       "native-pattern-generated-grid": 9,
       "native-pattern-downloaded-webp": 9,
-      "native-backup-import": 13,
+      "native-backup-import": 15,
       "native-export-share-sheets": 9,
       "native-runtime-responsiveness": 9,
       "native-zoom-gesture": 7,
@@ -223,6 +227,10 @@
         "State whether the missing image zoom entry is disabled.",
         "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
         "Confirm the valid dirty backup pattern remains available after sanitization.",
+        "Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
+        "Record the corrupt-manifest backup parse failure notice and unchanged account data.",
+        "Record the missing-manifest backup failure notice and unchanged account data.",
+        "Record the incompatible-version backup failure notice and unchanged account data.",
         "Record the incomplete backup failure notice.",
         "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
       ],
@@ -263,9 +271,9 @@
       },
       {
         "id": "native-backup-import",
-        "evidenceCount": 13,
+        "evidenceCount": 15,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 9
+        "caseSpecificEvidenceCount": 11
       },
       {
         "id": "native-export-share-sheets",

@@ -282,6 +282,10 @@ Evidence reviewed: base adb/device screenshots plus case-specific before/after b
 Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.
 The missing pattern image backup showed a visible image was not restored warning, the retained pattern detail remained available, and the missing image zoom entry was disabled.
 The dirty backup sanitization filtered fractional, negative, unknown, invalid, and empty rows, while the valid dirty backup pattern 脏备份图纸 remained available.
+The invalid non-ZIP backup showed the unreadable failure notice and left inventory, patterns, and active account unchanged.
+The corrupt-manifest backup showed the manifest parse failure notice and left inventory, patterns, and active account unchanged.
+The missing-manifest backup showed the missing bead-count-backup.json failure notice and left inventory, patterns, and active account unchanged.
+The incompatible-version backup showed the incompatible format failure notice and left inventory, patterns, and active account unchanged.
 The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.
 `,
   "native-export-share-sheets":
@@ -1528,6 +1532,39 @@ const negativeCases: NegativeCase[] = [
             "Evidence reviewed: base adb/device screenshots plus case-specific before/after backup import evidence.",
             "Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.",
             "The missing pattern image backup showed a visible image was not restored warning, the retained pattern detail remained available, and the missing image zoom entry was disabled.",
+            "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
+          ].join("\n"),
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-missing-backup-invalid-fixtures-outcome",
+    expectedError: /native-backup-import passed outcome must mention invalid non-ZIP backup failure/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-backup-import");
+      assert(target, "native-backup-import result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:32:00Z",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "Evidence reviewed: base adb/device screenshots plus case-specific before/after backup import evidence.",
+            "Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.",
+            "The missing pattern image backup showed a visible image was not restored warning, the retained pattern detail remained available, and the missing image zoom entry was disabled.",
+            "The dirty backup sanitization filtered fractional, negative, unknown, invalid, and empty rows, while the valid dirty backup pattern 脏备份图纸 remained available.",
             "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
           ].join("\n"),
         ),
