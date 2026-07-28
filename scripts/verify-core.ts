@@ -32,6 +32,17 @@ const sourceSnapshotPaths = [
   "src/lib/types.ts",
 ] as const;
 const GLYPH_TEMPLATES: Record<string, string[]> = {
+  A: [
+    ".#####.",
+    "#######",
+    "##...##",
+    "##...##",
+    "#######",
+    "#######",
+    "##...##",
+    "##...##",
+    "##...##",
+  ],
   B: [
     "######.",
     "#######",
@@ -42,6 +53,39 @@ const GLYPH_TEMPLATES: Record<string, string[]> = {
     "##...##",
     "#######",
     "######.",
+  ],
+  C: [
+    ".######",
+    "#######",
+    "###....",
+    "##.....",
+    "##.....",
+    "##.....",
+    "###....",
+    "#######",
+    ".######",
+  ],
+  D: [
+    "######.",
+    "#######",
+    "##...##",
+    "##...##",
+    "##...##",
+    "##...##",
+    "##...##",
+    "#######",
+    "######.",
+  ],
+  E: [
+    "#######",
+    "#######",
+    "##.....",
+    "######.",
+    "#######",
+    "######.",
+    "##.....",
+    "#######",
+    "#######",
   ],
   F: [
     "#######",
@@ -75,6 +119,149 @@ const GLYPH_TEMPLATES: Record<string, string[]> = {
     "##...##",
     "##...##",
     "##...##",
+  ],
+  J: [
+    "#######",
+    "#######",
+    "....##.",
+    "....##.",
+    "....##.",
+    "....##.",
+    "##..##.",
+    "######.",
+    ".####..",
+  ],
+  K: [
+    "##...##",
+    "##..##.",
+    "##.##..",
+    "####...",
+    "###....",
+    "####...",
+    "##.##..",
+    "##..##.",
+    "##...##",
+  ],
+  L: [
+    "##.....",
+    "##.....",
+    "##.....",
+    "##.....",
+    "##.....",
+    "##.....",
+    "##.....",
+    "#######",
+    "#######",
+  ],
+  M: [
+    "##...##",
+    "###.###",
+    "#######",
+    "#######",
+    "##.#.##",
+    "##...##",
+    "##...##",
+    "##...##",
+    "##...##",
+  ],
+  N: [
+    "##...##",
+    "###..##",
+    "####.##",
+    "#######",
+    "##.####",
+    "##..###",
+    "##...##",
+    "##...##",
+    "##...##",
+  ],
+  P: [
+    "######.",
+    "#######",
+    "##...##",
+    "##...##",
+    "#######",
+    "######.",
+    "##.....",
+    "##.....",
+    "##.....",
+  ],
+  Q: [
+    ".#####.",
+    "#######",
+    "##...##",
+    "##...##",
+    "##...##",
+    "##.####",
+    "##..##.",
+    "#######",
+    ".####.#",
+  ],
+  R: [
+    "######.",
+    "#######",
+    "##...##",
+    "##...##",
+    "#######",
+    "######.",
+    "##.##..",
+    "##..##.",
+    "##...##",
+  ],
+  S: [
+    ".######",
+    "#######",
+    "##.....",
+    "######.",
+    ".######",
+    ".....##",
+    "##...##",
+    "#######",
+    "######.",
+  ],
+  T: [
+    "#######",
+    "#######",
+    "..###..",
+    "..###..",
+    "..###..",
+    "..###..",
+    "..###..",
+    "..###..",
+    "..###..",
+  ],
+  W: [
+    "##...##",
+    "##...##",
+    "##...##",
+    "##...##",
+    "##.#.##",
+    "#######",
+    "#######",
+    "###.###",
+    "##...##",
+  ],
+  Y: [
+    "##...##",
+    "##...##",
+    ".##.##.",
+    ".#####.",
+    "..###..",
+    "..###..",
+    "..###..",
+    "..###..",
+    "..###..",
+  ],
+  Z: [
+    "#######",
+    "#######",
+    "....##.",
+    "...##..",
+    "..###..",
+    ".##....",
+    "##.....",
+    "#######",
+    "#######",
   ],
   "0": [
     ".#####.",
@@ -361,6 +548,38 @@ const buildTwoColorLegendPattern = () => {
   [
     ["F2", 7],
     ["B2", 3],
+  ].forEach(([mard, count], index) => {
+    const left = 52;
+    const top = 52 + index * 44;
+    const labelWidth = 126;
+    const labelHeight = 32;
+    drawRect(frame, width, left, top, labelWidth, labelHeight, label);
+    drawText(frame, width, left + 8, top + 7, String(mard), 2, ink);
+    drawText(frame, width, left + 62, top + 7, String(count), 2, ink);
+  });
+
+  return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
+};
+
+const buildExtendedPrefixLegendPattern = () => {
+  const width = 720;
+  const height = 720;
+  const frame = Buffer.alloc(width * height * 4);
+  const paper = { r: 255, g: 255, b: 255 };
+  const label = { r: 218, g: 224, b: 232 };
+  const ink = { r: 18, g: 24, b: 31 };
+  for (let index = 0; index < width * height; index += 1) {
+    const offset = index * 4;
+    frame[offset] = paper.r;
+    frame[offset + 1] = paper.g;
+    frame[offset + 2] = paper.b;
+    frame[offset + 3] = 255;
+  }
+
+  [
+    ["A1", 5],
+    ["C5", 4],
+    ["D4", 2],
   ].forEach(([mard, count], index) => {
     const left = 52;
     const top = 52 + index * 44;
@@ -707,6 +926,15 @@ const runRecognitionChecks = async () => {
   assert.equal(twoColorLegendCounts.get("F2"), 7, `two-color legend keeps F2 legend count: ${JSON.stringify(twoColorLegendResult.beads)}`);
   assert.equal(twoColorLegendCounts.get("B2"), 3, `two-color legend keeps B2 legend count: ${JSON.stringify(twoColorLegendResult.beads)}`);
 
+  const extendedPrefixLegendPatternBase64 = buildExtendedPrefixLegendPattern();
+  const extendedPrefixLegendResult = await recognizePatternImageBase64(extendedPrefixLegendPatternBase64, gridPatternBase64);
+  assert.equal(extendedPrefixLegendResult.method, "legend-usage", "extended-prefix legend usage must take priority over grid color counting");
+  assert.equal(extendedPrefixLegendResult.confidence, "high", "extended-prefix legend usage returns high confidence");
+  const extendedPrefixLegendCounts = new Map(extendedPrefixLegendResult.beads.map((item) => [item.mard, item.count]));
+  assert.equal(extendedPrefixLegendCounts.get("A1"), 5, `extended-prefix legend reads A1 count: ${JSON.stringify(extendedPrefixLegendResult.beads)}`);
+  assert.equal(extendedPrefixLegendCounts.get("C5"), 4, `extended-prefix legend reads C5 count: ${JSON.stringify(extendedPrefixLegendResult.beads)}`);
+  assert.equal(extendedPrefixLegendCounts.get("D4"), 2, `extended-prefix legend reads D4 count: ${JSON.stringify(extendedPrefixLegendResult.beads)}`);
+
   const legendPatternBase64 = buildLegendPriorityPattern();
   const legendResult = await recognizePatternImageBase64(legendPatternBase64, gridPatternBase64);
   assert.equal(legendResult.method, "legend-usage", "complete legend usage must take priority over grid color counting");
@@ -727,6 +955,8 @@ const runRecognitionChecks = async () => {
     singleColorGridResult,
     twoColorLegendPatternBase64,
     twoColorLegendResult,
+    extendedPrefixLegendPatternBase64,
+    extendedPrefixLegendResult,
     legendPatternBase64,
     legendResult,
   };
@@ -743,11 +973,13 @@ const saveArtifacts = (
   const variableCellGridImagePath = path.join(PATTERN_DIR, "generated-variable-cell-grid-pattern.jpg");
   const singleColorGridImagePath = path.join(PATTERN_DIR, "generated-single-color-grid-pattern.jpg");
   const twoColorLegendImagePath = path.join(PATTERN_DIR, "generated-two-color-legend-pattern.jpg");
+  const extendedPrefixLegendImagePath = path.join(PATTERN_DIR, "generated-extended-prefix-legend-pattern.jpg");
   const legendImagePath = path.join(PATTERN_DIR, "generated-legend-priority-pattern.jpg");
   writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
   writeFileSync(variableCellGridImagePath, Buffer.from(recognition.variableCellGridPatternBase64, "base64"));
   writeFileSync(singleColorGridImagePath, Buffer.from(recognition.singleColorGridPatternBase64, "base64"));
   writeFileSync(twoColorLegendImagePath, Buffer.from(recognition.twoColorLegendPatternBase64, "base64"));
+  writeFileSync(extendedPrefixLegendImagePath, Buffer.from(recognition.extendedPrefixLegendPatternBase64, "base64"));
   writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
   writeFileSync(
     path.join(ARTIFACT_DIR, "core-report.json"),
@@ -786,6 +1018,8 @@ const saveArtifacts = (
           "single-color grid counts H7=64",
           "generated two-color legend usage labels",
           "two-color legend counts F2=7, B2=3",
+          "extended single-letter MARD legend prefixes A/C/D are recognized",
+          "extended-prefix legend counts A1=5, C5=4, D4=2",
           "generated complete legend usage labels",
           "legend-usage priority over conflicting grid counts",
           "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
@@ -796,6 +1030,7 @@ const saveArtifacts = (
         generatedVariableCellGridPattern: "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
         generatedSingleColorGridPattern: "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
         generatedTwoColorLegendPattern: "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
+        generatedExtendedPrefixLegendPattern: "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
         generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
       },
       inventoryResults: inventory,
@@ -805,6 +1040,7 @@ const saveArtifacts = (
         variableCellGrid: recognition.variableCellGridResult,
         singleColorGrid: recognition.singleColorGridResult,
         twoColorLegend: recognition.twoColorLegendResult,
+        extendedPrefixLegend: recognition.extendedPrefixLegendResult,
         legendPriority: recognition.legendResult,
       },
     }, null, 2)}\n`,

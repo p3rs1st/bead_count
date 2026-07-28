@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T13:10:23.376Z",
+  "generatedAt": "2026-07-28T13:18:28.905Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "79dcfff0571a7d23f0042c746249eeecac2b1f59bd6f2f359c2ba0307a310f5f"
+      "sha256": "26f4982abfe33805adbfcca341294f0459c1b915a0866cb7436fbc6ac4769eb6"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "f8117667a4ea150a37e8e33ab76934b105a695b95f6b07f62e22a2555f03bc96"
+      "sha256": "eebd21db5ca21dccbb438aec7616eed525344792dbb914f57b8c8263129e99a8"
     },
     {
       "file": "src/lib/palette.ts",
@@ -61,6 +61,8 @@
       "single-color grid counts H7=64",
       "generated two-color legend usage labels",
       "two-color legend counts F2=7, B2=3",
+      "extended single-letter MARD legend prefixes A/C/D are recognized",
+      "extended-prefix legend counts A1=5, C5=4, D4=2",
       "generated complete legend usage labels",
       "legend-usage priority over conflicting grid counts",
       "legend counts F2=12, F3=8, F4=6, G1=4, H7=2"
@@ -71,6 +73,7 @@
     "generatedVariableCellGridPattern": "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
     "generatedSingleColorGridPattern": "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
     "generatedTwoColorLegendPattern": "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
+    "generatedExtendedPrefixLegendPattern": "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
     "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg"
   },
   "inventoryResults": {
@@ -250,6 +253,34 @@
           "coco": "F08",
           "count": 3,
           "colorHex": "#64F343"
+        }
+      ],
+      "method": "legend-usage",
+      "confidence": "high",
+      "note": "已优先读取图纸色号用量栏；未使用豆子颜色估算。"
+    },
+    "extendedPrefixLegend": {
+      "beads": [
+        {
+          "key": "A1::E02",
+          "mard": "A1",
+          "coco": "E02",
+          "count": 5,
+          "colorHex": "#FAF5CD"
+        },
+        {
+          "key": "C5::H07",
+          "mard": "C5",
+          "coco": "H07",
+          "count": 4,
+          "colorHex": "#06ABE3"
+        },
+        {
+          "key": "D4::H20",
+          "mard": "D4",
+          "coco": "H20",
+          "count": 2,
+          "colorHex": "#162C7E"
         }
       ],
       "method": "legend-usage",

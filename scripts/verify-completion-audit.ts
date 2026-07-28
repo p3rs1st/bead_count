@@ -806,6 +806,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     generatedVariableCellGridPattern: string;
     generatedSingleColorGridPattern: string;
     generatedTwoColorLegendPattern: string;
+    generatedExtendedPrefixLegendPattern: string;
     generatedLegendPriorityPattern: string;
   };
   inventoryResults: {
@@ -869,6 +870,12 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       note: string;
     };
     twoColorLegend: {
+      beads: Array<{ mard: string; coco: string; count: number; colorHex: string }>;
+      method: string;
+      confidence: string;
+      note: string;
+    };
+    extendedPrefixLegend: {
       beads: Array<{ mard: string; coco: string; count: number; colorHex: string }>;
       method: string;
       confidence: string;
@@ -2014,6 +2021,8 @@ assert.deepEqual(
     "single-color grid counts H7=64",
     "generated two-color legend usage labels",
     "two-color legend counts F2=7, B2=3",
+    "extended single-letter MARD legend prefixes A/C/D are recognized",
+    "extended-prefix legend counts A1=5, C5=4, D4=2",
     "generated complete legend usage labels",
     "legend-usage priority over conflicting grid counts",
     "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
@@ -2041,6 +2050,11 @@ assert.equal(
   "core generated two-color legend artifact path changed unexpectedly",
 );
 assert.equal(
+  coreReport.artifacts.generatedExtendedPrefixLegendPattern,
+  "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
+  "core generated extended-prefix legend artifact path changed unexpectedly",
+);
+assert.equal(
   coreReport.artifacts.generatedLegendPriorityPattern,
   "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
   "core generated legend artifact path changed unexpectedly",
@@ -2049,6 +2063,7 @@ assert(fileExists(coreReport.artifacts.generatedGridPattern), "core generated gr
 assert(fileExists(coreReport.artifacts.generatedVariableCellGridPattern), "core generated variable-cell grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedSingleColorGridPattern), "core generated single-color grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedTwoColorLegendPattern), "core generated two-color legend artifact is missing");
+assert(fileExists(coreReport.artifacts.generatedExtendedPrefixLegendPattern), "core generated extended-prefix legend artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core generated legend artifact is missing");
 assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory accepted delta count changed unexpectedly");
 assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
@@ -2176,6 +2191,25 @@ assert.deepEqual(
     ["B2", "F08", 3, "#64F343"],
   ],
   "core two-color legend recognition counts changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.extendedPrefixLegend.method,
+  "legend-usage",
+  "core extended-prefix legend recognition method changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.extendedPrefixLegend.confidence,
+  "high",
+  "core extended-prefix legend recognition confidence changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.recognitionResults.extendedPrefixLegend.beads.map((bead) => [bead.mard, bead.coco, bead.count, bead.colorHex]),
+  [
+    ["A1", "E02", 5, "#FAF5CD"],
+    ["C5", "H07", 4, "#06ABE3"],
+    ["D4", "H20", 2, "#162C7E"],
+  ],
+  "core extended-prefix legend recognition counts changed unexpectedly",
 );
 assert.equal(
   coreReport.recognitionResults.legendPriority.method,
@@ -4472,13 +4506,20 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "scripts/verify-core.ts verifies legend-usage wins over a conflicting grid fixture",
       "scripts/verify-core.ts verifies two-color legend usage wins over a conflicting grid fixture and reads B-series labels",
+      "scripts/verify-core.ts verifies extended single-letter MARD legend prefixes A/C/D before falling back to grid colors",
       "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
       "scripts/verify-core.ts verifies grid-color-count on a non-29px rectangular grid fixture using detected grid lines",
       "scripts/verify-core.ts verifies grid-color-count keeps a one-cell rare color and a single-color grid",
       "tests/web-ui.spec.ts verifies fallback grid-color recognition note on the downloaded WebP fixture",
       "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP recognition Playwright tests",
     ],
-    artifacts: ["scripts/verify-core.ts", "src/lib/patternRecognition.ts", "docs/test-cases/core-report.json", "docs/test-cases/web-ui-run-report.json"],
+    artifacts: [
+      "scripts/verify-core.ts",
+      "src/lib/patternRecognition.ts",
+      "docs/test-cases/core-report.json",
+      "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
+      "docs/test-cases/web-ui-run-report.json",
+    ],
     commands: ["npm run test:core", "npm run test:web-run-report"],
     status: "covered",
   },
@@ -5011,6 +5052,11 @@ const report = {
         method: coreReport.recognitionResults.twoColorLegend.method,
         confidence: coreReport.recognitionResults.twoColorLegend.confidence,
         beads: coreReport.recognitionResults.twoColorLegend.beads,
+      },
+      extendedPrefixLegendRecognition: {
+        method: coreReport.recognitionResults.extendedPrefixLegend.method,
+        confidence: coreReport.recognitionResults.extendedPrefixLegend.confidence,
+        beads: coreReport.recognitionResults.extendedPrefixLegend.beads,
       },
       legendPriorityRecognition: {
         method: coreReport.recognitionResults.legendPriority.method,
