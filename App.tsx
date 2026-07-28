@@ -880,6 +880,7 @@ export default function App() {
       totalDelta: preview.deltas.reduce((sum, item) => sum + item.delta, 0),
     };
   }, [batchCodes, batchDelta]);
+  const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());
 
   const onBatchApply = async () => {
     if (isActionBlockedByBusy()) {
@@ -1971,13 +1972,13 @@ export default function App() {
                 <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>批量应用</Text>
               </Pressable>
               <Pressable
-                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                disabled={isBusy}
+                style={[styles.compactSecondaryButton, (!hasBatchInput || isBusy) && styles.disabledButton]}
+                disabled={!hasBatchInput || isBusy}
                 accessibilityRole="button"
-                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: !hasBatchInput || isBusy, busy: isBusy }}
                 onPress={resetBatchInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>重置</Text>
+                <Text style={[styles.compactSecondaryButtonText, (!hasBatchInput || isBusy) && styles.disabledButtonText]}>重置</Text>
               </Pressable>
             </View>
             <Pressable

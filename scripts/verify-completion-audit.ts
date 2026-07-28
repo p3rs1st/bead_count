@@ -635,7 +635,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 21,
+    sourceCheckCount: 23,
   },
   {
     id: "backup-export",
@@ -834,6 +834,7 @@ const expectedFeatureEntryEvidence = [
       "fractional low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
       "inventory filters show all, empty, low-stock, enough, and empty states",
+      "batch reset is disabled until batch rows or amount are entered",
       "inventory swatch fills single-edit inputs",
       "missing single inventory amount shows failure notice and preserves inventory",
       "invalid single inventory edit preserves editable input without entering save busy state",

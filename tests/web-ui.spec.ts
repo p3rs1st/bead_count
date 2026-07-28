@@ -858,7 +858,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   const singleCocoInput = page.getByPlaceholder("coco").first();
   const singleDeltaInput = page.getByPlaceholder("数量，负数为删");
   const singleClearButton = page.getByLabel("清空单色编辑");
+  const batchResetButton = page.getByRole("button", { name: "重置", exact: true });
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
 
   await singleMardInput.fill("F");
   await expect(page.getByText("mard 色号")).toBeVisible();
@@ -1089,9 +1091,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
   await batchDeltaInput(page).fill("3");
-  await page.getByRole("button", { name: "重置", exact: true }).click();
+  await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
+  await batchResetButton.click();
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
 
   await page.getByLabel("M C5 / C H07 选择编辑").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
@@ -1345,6 +1349,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory filters show all, empty, low-stock, enough, and empty states",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch reset clears palette rows and amount",
+        "batch reset is disabled until batch rows or amount are entered",
         "inventory swatch fills single-edit inputs",
         "missing single inventory amount shows failure notice and preserves inventory",
         "invalid single inventory edit shows failure notice and preserves inventory",
