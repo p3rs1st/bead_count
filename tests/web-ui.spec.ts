@@ -1422,6 +1422,37 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 30 个")).toBeVisible();
 
+  await failNextStateSave(page, "模拟 Excel 导入保存失败");
+  const failedImportChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
+  await (await failedImportChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
+  await expect(operationNotice(page)).toContainText("保存库存");
+  await expect(operationNotice(page)).toContainText("模拟 Excel 导入保存失败");
+  await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
+  await expect(page.getByText("默认账号 · 3 色 · 30 个")).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("F2");
+  await expect(page.getByText("F2 / C02")).toBeVisible();
+  await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      dataByAccount?: Record<string, { inventory?: Array<{ mard?: string; count?: number }> }>;
+    };
+    const inventory = saved.dataByAccount?.[saved.activeAccountId as string]?.inventory ?? [];
+    return inventory
+      .map((item) => ({ mard: item.mard, count: item.count }))
+      .sort((left, right) => String(left.mard).localeCompare(String(right.mard)));
+  }, STORAGE_KEY)).resolves.toEqual([
+    { mard: "B2", count: 10 },
+    { mard: "C5", count: 10 },
+    { mard: "F2", count: 10 },
+  ]);
+  await restoreStateSave(page);
+
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
   const fileChooser = await fileChooserPromise;
@@ -1476,6 +1507,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
         "negative imported delta decrements existing inventory",
         "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
         "visible completion notice after Excel import",
+        "Excel import save failure restores inventory and clears busy state",
         "empty Excel import shows actionable failure notice and preserves inventory",
       ],
       dialogMessages,

@@ -170,6 +170,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "busyRef.current = '保存库存';\n      setBusy('保存库存');" },
       { file: "App.tsx", snippet: "await applyInventoryDeltas(deltas, 'Excel 已导入');" },
       { file: "tests/web-ui.spec.ts", snippet: "Excel import shows busy live region before file selection completes" },
+      { file: "tests/web-ui.spec.ts", snippet: "Excel import save failure restores inventory and clears busy state" },
       { file: "tests/web-ui.spec.ts", snippet: "empty Excel import shows actionable failure notice and preserves inventory" },
     ],
     reportEvidence: [
@@ -177,6 +178,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
         checkedItems: [
           "visible completion notice after Excel import",
+          "Excel import save failure restores inventory and clears busy state",
           "empty Excel import shows actionable failure notice and preserves inventory",
         ],
       },

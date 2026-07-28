@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T17:05:45.965Z",
+  "generatedAt": "2026-07-28T17:10:10.107Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "b6cedbcf5766706be78c8a660d4dec35105d6cef5af12779c6eb51bf399237b6"
+      "sha256": "d0370fbaee50ec02675569b4bf7cb3f6cd384b4edb1b8e35bb27413daa1cacd0"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "28f6c0d72289a29915476b41ce6a6de6116406af07bc1783d379198beeb17591"
+      "sha256": "26866a7518e9a73745d358a5aa8717b81bdd26e7822391b0636d626c93163ca6"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35903,
+      "bytes": 35760,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31163,
+      "bytes": 30916,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30722,
+      "bytes": 39417,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 23091,
+      "bytes": 22674,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125007,
+      "bytes": 129954,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92553,
+      "bytes": 92617,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 79417,
+      "bytes": 100493,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -200,7 +200,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import-report.json",
       "project": "desktop",
       "kind": "excel-import-report",
-      "checkedCount": 7,
+      "checkedCount": 8,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -299,7 +299,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import-report.json",
       "project": "mobile",
       "kind": "excel-import-report",
-      "checkedCount": 7,
+      "checkedCount": 8,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -564,6 +564,16 @@
           "mobile-excel-import-report.json"
         ],
         "checkedItem": "visible completion notice after Excel import",
+        "reportCount": 2
+      },
+      {
+        "id": "excel-import-save-failure",
+        "action": "Excel inventory import save failure",
+        "reports": [
+          "desktop-excel-import-report.json",
+          "mobile-excel-import-report.json"
+        ],
+        "checkedItem": "Excel import save failure restores inventory and clears busy state",
         "reportCount": 2
       },
       {
@@ -1103,6 +1113,7 @@
           "full backup downloaded content contains account, inventory, pattern, and image",
           "pattern workbook downloaded content matches selected pattern beads",
           "web file picker opens from the Excel import button",
+          "Excel import save failure restores inventory and clears busy state",
           "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
           "web file picker opens from the backup import button",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",

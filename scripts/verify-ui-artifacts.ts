@@ -155,6 +155,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "negative imported delta decrements existing inventory",
     "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
     "visible completion notice after Excel import",
+    "Excel import save failure restores inventory and clears busy state",
     "empty Excel import shows actionable failure notice and preserves inventory",
   ],
   "pattern-actions-report": [
@@ -367,6 +368,12 @@ const completionNoticeCoverage = [
     action: "Excel inventory import",
     reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
     checkedItem: "visible completion notice after Excel import",
+  },
+  {
+    id: "excel-import-save-failure",
+    action: "Excel inventory import save failure",
+    reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
+    checkedItem: "Excel import save failure restores inventory and clears busy state",
   },
   {
     id: "empty-excel-import",
@@ -880,6 +887,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "full backup downloaded content contains account, inventory, pattern, and image",
       "pattern workbook downloaded content matches selected pattern beads",
       "web file picker opens from the Excel import button",
+      "Excel import save failure restores inventory and clears busy state",
       "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
