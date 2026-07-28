@@ -3245,6 +3245,7 @@ const requiredManualNegativeCases = [
   "passed-text-only-case-specific-evidence",
   "passed-fake-mp4-evidence",
   "passed-human-review-without-native-screen",
+  "passed-human-review-with-unrelated-native-screen",
   "passed-missing-semantic-outcome",
   "passed-template-evidence",
   "passed-capture-template-as-notes",

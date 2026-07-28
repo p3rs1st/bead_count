@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T01:08:16.275Z",
+  "generatedAt": "2026-07-28T01:12:08.696Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "81fef0daf7b667e6731635b503c112d05543a9b7e10eaedbcce022caf7baa6bd"
+      "sha256": "fa1d2db7e34125aaf373d0096c0490505585f89a689f49995e48ceec99673d9d"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "373b37509bfdcb56e486241546f44e188f75d52e47e83fd47c98130eac52f047"
+      "sha256": "2bb6712aca1dd90d26823c854079f02bdc5c50d340492e2d68f39ee7bffaf407"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 30,
+  "caseCount": 31,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -573,7 +573,29 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed evidence must include native screen image or video evidence",
+      "expectedError": "human-visual-review passed evidence must include visual-review native screen image or video evidence",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-human-review-with-unrelated-native-screen",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "human-visual-review passed evidence must include visual-review native screen image or video evidence",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

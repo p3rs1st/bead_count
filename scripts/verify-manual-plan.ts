@@ -350,6 +350,11 @@ const isCaseNativeMediaEvidencePath = (caseId: string, evidencePath: string) =>
   evidencePath.includes(caseId) &&
   (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")) &&
   !BASE_DEVICE_EVIDENCE.includes(evidencePath);
+const isVisualReviewNativeMediaEvidencePath = (evidencePath: string) =>
+  evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+  (evidencePath.includes("human-visual-review") || evidencePath.includes("visual-review")) &&
+  (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")) &&
+  !BASE_DEVICE_EVIDENCE.includes(evidencePath);
 
 const adbDevicesHasOnlineDevice = (value: string) =>
   value
@@ -396,13 +401,8 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       "human-visual-review passed evidence must include saved Web visual review reports",
     );
     assert(
-      result.evidence.some(
-        (evidencePath) =>
-          evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
-          (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")) &&
-          !BASE_DEVICE_EVIDENCE.includes(evidencePath),
-      ),
-      "human-visual-review passed evidence must include native screen image or video evidence",
+      result.evidence.some((evidencePath) => isVisualReviewNativeMediaEvidencePath(evidencePath)),
+      "human-visual-review passed evidence must include visual-review native screen image or video evidence",
     );
     return;
   }

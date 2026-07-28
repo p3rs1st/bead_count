@@ -611,7 +611,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-human-review-without-native-screen",
-    expectedError: /human-visual-review passed evidence must include native screen image or video evidence/,
+    expectedError: /human-visual-review passed evidence must include visual-review native screen image or video evidence/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -625,6 +625,30 @@ const negativeCases: NegativeCase[] = [
             "docs/test-cases/visual-review-report.json",
             "docs/test-cases/web-visual-review-report.json",
             makeCaseNotesEvidence(result.caseId),
+          ];
+        } else {
+          result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+        }
+      }
+    },
+  },
+  {
+    id: "passed-human-review-with-unrelated-native-screen",
+    expectedError: /human-visual-review passed evidence must include visual-review native screen image or video evidence/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        if (result.caseId === "human-visual-review") {
+          result.evidence = [
+            ...BASE_DEVICE_EVIDENCE,
+            ...cleanPassedEvidence,
+            "docs/test-cases/visual-review-report.json",
+            "docs/test-cases/web-visual-review-report.json",
+            makeCaseNotesEvidence(result.caseId),
+            makeNativeDeviceImageEvidence("native-zoom-gesture"),
           ];
         } else {
           result.evidence = makeCleanPassedEvidenceFor(result.caseId);
