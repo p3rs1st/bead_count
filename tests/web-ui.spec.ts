@@ -865,7 +865,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   const singleCocoInput = page.getByPlaceholder("coco").first();
   const singleDeltaInput = page.getByPlaceholder("数量，负数为删");
   const singleClearButton = page.getByLabel("清空单色编辑");
-  const batchResetButton = page.getByRole("button", { name: "重置", exact: true });
+  const batchResetButton = page.getByLabel("重置批量输入");
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
 
@@ -2081,7 +2081,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "重置", exact: true })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "筛选缺货库存" })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "筛选缺货库存" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);

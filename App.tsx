@@ -1983,6 +1983,7 @@ export default function App() {
                 style={[styles.compactSecondaryButton, (!hasBatchInput || isBusy) && styles.disabledButton]}
                 disabled={!hasBatchInput || isBusy}
                 accessibilityRole="button"
+                accessibilityLabel="重置批量输入"
                 accessibilityState={{ disabled: !hasBatchInput || isBusy, busy: isBusy }}
                 onPress={resetBatchInput}
               >

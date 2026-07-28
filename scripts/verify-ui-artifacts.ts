@@ -622,6 +622,7 @@ const busyProtectedActionCoverage = [
       "setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\\n'));",
       "setBatchDelta('');",
       "const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());",
+      'accessibilityLabel="重置批量输入"',
       "disabled={!hasBatchInput || isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       "应用",
