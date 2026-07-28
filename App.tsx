@@ -523,6 +523,9 @@ export default function App() {
   };
 
   const resetBatchInput = () => {
+    if (isActionBusy()) {
+      return;
+    }
     setBatchCodes('');
     setBatchDelta('');
   };
@@ -1165,8 +1168,14 @@ export default function App() {
               >
                 <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>批量应用</Text>
               </Pressable>
-              <Pressable style={styles.compactSecondaryButton} onPress={resetBatchInput}>
-                <Text style={styles.compactSecondaryButtonText}>重置</Text>
+              <Pressable
+                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                disabled={isBusy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                onPress={resetBatchInput}
+              >
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>重置</Text>
               </Pressable>
             </View>
             <Pressable

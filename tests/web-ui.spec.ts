@@ -207,6 +207,7 @@ const seedPageState = async (page: Page, state: unknown) => {
 };
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
+const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02");
 
 const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
   await page.getByText("数据", { exact: true }).click();
@@ -639,7 +640,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
 
-  await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("B2 F08\nC5 H07");
+  await batchCodesInput(page).fill("B2 F08\nC5 H07");
   await page.getByPlaceholder("每种同增删数量").fill("10");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
@@ -647,6 +648,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: "MARD/COCO 221色" }).click();
+  await expect(batchCodesInput(page)).toContainText("F2 C02");
+  await expect(batchCodesInput(page)).toContainText("H7 B09");
+  await page.getByPlaceholder("每种同增删数量").fill("3");
+  await page.getByText("重置", { exact: true }).click();
+  await expect(batchCodesInput(page)).toHaveValue("");
+  await expect(page.getByPlaceholder("每种同增删数量")).toHaveValue("");
 
   await page.getByPlaceholder("mard").first().fill("");
   await page.getByPlaceholder("coco").first().fill("");
@@ -656,7 +665,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写有效数量。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
 
-  await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("bad line");
+  await batchCodesInput(page).fill("bad line");
   await page.getByPlaceholder("每种同增删数量").fill("abc");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
@@ -698,6 +707,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
+        "batch palette shortcut fills all MARD/COCO rows",
+        "batch reset clears palette rows and amount",
         "invalid single inventory edit shows failure notice and preserves inventory",
         "invalid batch inventory edit shows failure notice and preserves inventory",
         "COCO query through UI",
@@ -1054,6 +1065,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: "应用", exact: true })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "重置" })).toHaveAttribute("aria-disabled", "true");
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("Excel 已导入");
 
@@ -1095,6 +1107,7 @@ test("busy states disable long-action controls before file selection completes",
         "Excel import shows busy live region before file selection completes",
         "Excel import button is disabled while the file picker is pending",
         "inventory mutating controls are disabled while a file action is pending",
+        "batch reset is disabled while a file action is pending",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
         "pattern mutating controls are disabled while a file action is pending",

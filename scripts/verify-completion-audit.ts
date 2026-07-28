@@ -426,6 +426,7 @@ const expectedBusyInteractionReportEvidence = [
       "Excel import shows busy live region before file selection completes",
       "Excel import button is disabled while the file picker is pending",
       "inventory mutating controls are disabled while a file action is pending",
+      "batch reset is disabled while a file action is pending",
       "backup import shows busy live region before file selection completes",
       "backup import disables data action buttons while the file picker is pending",
       "pattern mutating controls are disabled while a file action is pending",
@@ -3707,7 +3708,7 @@ const checklist: ChecklistItem[] = [
     requirement: "单色/批量增删库存数量",
     evidence: [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
-      "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit, and Excel deltas",
+      "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit, batch palette shortcut/reset, and Excel deltas",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
     artifacts: ["scripts/verify-core.ts", "tests/web-ui.spec.ts", "docs/test-cases/core-report.json", "docs/test-cases/web-ui-run-report.json"],

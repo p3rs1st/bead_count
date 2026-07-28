@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T04:36:13.680Z",
+  "generatedAt": "2026-07-28T04:42:18.779Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "68dbaab7d73fd8e8d99f719f89febfd38ce75a5aeb6d742b94c6e819aae5fa00"
+      "sha256": "84575376b304d717a3be1f8868278e0aefc63d961d90b67db423c92a8c38e861"
     },
     {
       "file": "App.tsx",
-      "sha256": "fc17a5fe83153eee966ed6a26d638f024a653f5b972f44f7a7e871222bb5b606"
+      "sha256": "5c79037ad6453197f9011158ca6d6c5d9a27c1b5161737e23307a787b3c13144"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4f8cf5db90083a058cef32417299e737873207f11acceab604d312e0abd41855"
+      "sha256": "86410ae70e19f4d20b7c5b1ed75f9e0c8412813d15581d0632831f0d679ec032"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30576,
+      "bytes": 30452,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 76357,
+      "bytes": 77661,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 451546,
+      "bytes": 465388,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 11,
+      "checkedCount": 13,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 10,
+      "checkedCount": 11,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 11,
+      "checkedCount": 13,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 10,
+      "checkedCount": 11,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -670,6 +670,7 @@
           "Excel import shows busy live region before file selection completes",
           "Excel import button is disabled while the file picker is pending",
           "inventory mutating controls are disabled while a file action is pending",
+          "batch reset is disabled while a file action is pending",
           "backup import shows busy live region before file selection completes",
           "backup import disables data action buttons while the file picker is pending",
           "pattern mutating controls are disabled while a file action is pending",
