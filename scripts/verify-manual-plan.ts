@@ -695,6 +695,16 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
   }
 };
 
+const assertPassedCaseNotesProvenance = (result: ManualResult) => {
+  const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
+  assert(/tester|reviewer|测试人|执行人|评审/i.test(notesText), `${result.caseId} passed notes must record tester or reviewer identity`);
+  assert(/executed at|review date|执行时间|日期/i.test(notesText), `${result.caseId} passed notes must record execution or review time`);
+  assert(/\d{4}-\d{2}-\d{2}T/.test(notesText), `${result.caseId} passed notes must include an ISO-like execution timestamp`);
+  assert(/environment|Android|device|simulator|emulator|环境/i.test(notesText), `${result.caseId} passed notes must record native environment`);
+  assert(/com\.anonymous\.bead_count/.test(notesText), `${result.caseId} passed notes must include app package com.anonymous.bead_count`);
+  assert(/evidence reviewed|evidence|证据/i.test(notesText), `${result.caseId} passed notes must mention reviewed evidence`);
+};
+
 const assertPassedEnvironmentCoverage = ({ caseId, environment }: EnvironmentContext) => {
   assert(/com\.anonymous\.bead_count/.test(environment), `${caseId} passed environment must include app package com.anonymous.bead_count`);
   assert(/Android/i.test(environment), `${caseId} passed environment must identify the Android runtime`);
@@ -839,6 +849,7 @@ for (const result of results.results) {
         `${result.caseId} passed environment still describes blocked runtime evidence`,
       );
       assertPassedEnvironmentCoverage(result);
+      assertPassedCaseNotesProvenance(result);
       assertPassedCaseOutcomeCoverage(result);
     }
   } else {

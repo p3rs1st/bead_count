@@ -257,21 +257,58 @@ const ensureTemporaryBaseDeviceEvidence = () => {
   writeSubstantivePng(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
   writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus, wrappedScreenshotStatusEvidence());
 };
+const PASSED_ENVIRONMENT =
+  "Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture";
 const passedNotesByCase: Record<string, string> = {
   "native-pattern-generated-grid":
-    "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible and the detail screen matched expected totals.\n",
+    `Tester: negative verifier
+Executed at: 2026-07-28T00:30:00Z
+Environment: ${PASSED_ENVIRONMENT}
+Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.
+grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible and the detail screen matched expected totals.
+`,
   "native-pattern-downloaded-webp":
-    "WebP picker result was user-visible success. The native picker accepted or normalized the WebP fixture, recognition returned a visible result, and there was no silent hang.\n",
+    `Tester: negative verifier
+Executed at: 2026-07-28T00:31:00Z
+Environment: ${PASSED_ENVIRONMENT}
+Evidence reviewed: base adb/device screenshots plus case-specific native picker/result screenshot evidence.
+WebP picker result was user-visible success. The native picker accepted or normalized the WebP fixture, recognition returned a visible result, and there was no silent hang.
+`,
   "native-backup-import":
-    "Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.\n",
+    `Tester: negative verifier
+Executed at: 2026-07-28T00:32:00Z
+Environment: ${PASSED_ENVIRONMENT}
+Evidence reviewed: base adb/device screenshots plus case-specific before/after backup import evidence.
+Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.
+`,
   "native-export-share-sheets":
-    "Inventory export, backup export, and pattern export each opened a native share sheet. After returning, the app showed a completion notice for the export flow.\n",
+    `Tester: negative verifier
+Executed at: 2026-07-28T00:33:00Z
+Environment: ${PASSED_ENVIRONMENT}
+Evidence reviewed: base adb/device screenshots plus case-specific native share sheet screenshot evidence.
+Inventory export, backup export, and pattern export each opened a native share sheet. After returning, the app showed a completion notice for the export flow.
+`,
   "native-runtime-responsiveness":
-    "Recognition, backup import, and backup export responsiveness were observed. Busy state appeared, conflicting buttons were disabled, completion feedback appeared, and the observed delay duration was under 2 seconds for each action.\n",
+    `Tester: negative verifier
+Executed at: 2026-07-28T00:34:00Z
+Environment: ${PASSED_ENVIRONMENT}
+Evidence reviewed: base adb/device screenshots plus case-specific busy screenshot or native screenrecord evidence.
+Recognition, backup import, and backup export responsiveness were observed. Busy state appeared, conflicting buttons were disabled, completion feedback appeared, and the observed delay duration was under 2 seconds for each action.
+`,
   "native-zoom-gesture":
-    "Pinch zoom changed the image scale, drag worked while zoomed, and the close control remained usable in the native viewer.\n",
+    `Tester: negative verifier
+Executed at: 2026-07-28T00:35:00Z
+Environment: ${PASSED_ENVIRONMENT}
+Evidence reviewed: base adb/device screenshots plus case-specific native zoom viewer screenshot evidence.
+Pinch zoom changed the image scale, drag worked while zoomed, and the close control remained usable in the native viewer.
+`,
   "human-visual-review":
-    "Reviewer: negative verifier. Saved Web screenshots and native screens were reviewed. Visual pass criteria met: no material clipping, no overlap, and no hidden controls.\n",
+    `Reviewer: negative verifier
+Review date: 2026-07-28T00:36:00Z
+Environment: ${PASSED_ENVIRONMENT}
+Evidence reviewed: saved Web screenshots, visual-review reports, and native screens.
+Saved Web screenshots and native screens were reviewed. Visual pass criteria met: no material clipping, no overlap, and no hidden controls.
+`,
 };
 
 const makeCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId]) => {
@@ -351,8 +388,6 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
   ensureTemporaryBaseDeviceEvidence();
   return [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, notesEvidence, makeCaseSpecificImageEvidence(caseId)];
 };
-const PASSED_ENVIRONMENT =
-  "Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture";
 const markSummaryPassed = (results: ManualResults) => {
   results.summary.overallStatus = "passed";
   results.summary.completionClaim = "All required native/manual cases passed with real-device evidence in this negative verifier fixture.";
@@ -890,6 +925,124 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-notes-missing-tester",
+    expectedError: /passed notes must record tester or reviewer identity/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Executed at: 2026-07-28T00:30:00Z",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+            "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          ].join("\n"),
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-notes-missing-iso-time",
+    expectedError: /passed notes must include an ISO-like execution timestamp/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: July 28 2026",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+            "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          ].join("\n"),
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-notes-missing-package",
+    expectedError: /passed notes must include app package com\.anonymous\.bead_count/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:30:00Z",
+            "Environment: Real Android device model Pixel 6, Android 15 SDK 35, source revision negative-fixture-sha, build debug negative-fixture",
+            "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+            "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          ].join("\n"),
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-notes-missing-evidence-review",
+    expectedError: /passed notes must mention reviewed evidence/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:30:00Z",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          ].join("\n"),
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
     id: "passed-only-notes-case-specific-evidence",
     expectedError: /passed evidence must include case-specific native image or video evidence/,
     mutate: (results) => {
@@ -1304,7 +1457,13 @@ const negativeCases: NegativeCase[] = [
         ...cleanPassedEvidence,
         makeCaseNotesEvidence(
           target.caseId,
-          "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.\n",
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:30:00Z",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+            "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.",
+          ].join("\n"),
         ),
         makeCaseSpecificImageEvidence(target.caseId),
       ];
