@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T10:14:41.973Z",
+  "generatedAt": "2026-07-28T10:23:16.559Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -273,6 +273,7 @@
         "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 22 reports",
         "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
         "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
+        "docs/test-cases/design-system-report.json verifies source guardrails for radius, typography, palette variety, stable dimensions, touch targets, and readable inventory swatches",
         "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
         "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced app-debug.apk and app-release.apk",
         "docs/test-cases/native-launch-attempt-report.json records saved API 35 debug and release native launch screenshots, but focused ANR dialogs prevent visual approval",
@@ -291,6 +292,7 @@
         "docs/test-cases/web-ui-run-report.json",
         "docs/test-cases/visual-review-report.json",
         "docs/test-cases/web-visual-review-report.json",
+        "docs/test-cases/design-system-report.json",
         "docs/test-cases/native-launch-attempt-report.json",
         "docs/test-cases/manual-native-plan-report.json"
       ],
@@ -299,6 +301,7 @@
         "npm run test:web-run-report",
         "npm run test:visual-review",
         "npm run test:web-visual-review",
+        "npm run test:design-system",
         "npm run test:native-launch-attempt",
         "npm run test:manual-plan"
       ],
@@ -674,21 +677,25 @@
     ]
   },
   "verifiedArtifacts": {
-    "localAuditSteps": 24,
+    "localAuditSteps": 25,
     "localAuditLimitation": "This local audit runs all prerequisite verification that can execute directly in this shell without an externally running Web server or native device. It reuses the existing Android emulator probe report instead of repeating the known no-KVM emulator launch. It does not replace Web Playwright reruns, native/manual execution, or the final completion audit.",
     "sourceSnapshots": {
       "localAudit": [
         {
           "file": "scripts/verify-local-audit.ts",
-          "sha256": "dfcdae6f3944057c391eb5a263e6f430adb8047ad87f506bbbd580019919ccf6"
+          "sha256": "a1d70762ffbdbcbd109caead8a61e0dcbeb6fc791a9f6b894fe75389817521b4"
         },
         {
           "file": "package.json",
-          "sha256": "365f7279cbfe316c1404e8a7a39dbecadb6f1e1fe673c2fbfdf6a912c8a63017"
+          "sha256": "348e4e54ba2e4159e3edf200e1ae5403f6f0e32e3bb1f1a51071a048dab44998"
         },
         {
           "file": "scripts/verify-interaction-feedback.ts",
           "sha256": "dff45ebc3c8719655a21225266b6f76e3014dbd9aa65e864474a5035f0966096"
+        },
+        {
+          "file": "scripts/verify-design-system.ts",
+          "sha256": "d74a6c915cde3a74a9ca195b5930f009576bed5a45c15b58d5bab557f52fff3f"
         }
       ],
       "core": [
@@ -732,7 +739,7 @@
         },
         {
           "file": "package.json",
-          "sha256": "365f7279cbfe316c1404e8a7a39dbecadb6f1e1fe673c2fbfdf6a912c8a63017"
+          "sha256": "348e4e54ba2e4159e3edf200e1ae5403f6f0e32e3bb1f1a51071a048dab44998"
         }
       ],
       "uiArtifacts": [
@@ -761,6 +768,20 @@
         {
           "file": "scripts/verify-interaction-feedback.ts",
           "sha256": "dff45ebc3c8719655a21225266b6f76e3014dbd9aa65e864474a5035f0966096"
+        },
+        {
+          "file": "App.tsx",
+          "sha256": "8e75cddebe3e1f28259879213f392c8c00d782fbb3ce3c3bd299e77197fd45ce"
+        },
+        {
+          "file": "tests/web-ui.spec.ts",
+          "sha256": "128f051a00efb4412f02e93ae76a81195ebf52c137a8d0b2139e74a263b27736"
+        }
+      ],
+      "designSystem": [
+        {
+          "file": "scripts/verify-design-system.ts",
+          "sha256": "d74a6c915cde3a74a9ca195b5930f009576bed5a45c15b58d5bab557f52fff3f"
         },
         {
           "file": "App.tsx",
@@ -822,27 +843,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "8db9ef58a3276820891bfe95d68483ff5b907772f19b4aa3285ac5283ab6f98d"
+          "sha256": "45dd56fbe27185ef3b6812b8d133692ff4f7eb040787765cb9f0104d20bc6bd1"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "b2de88a61f59332400058aaf05803e2eeaf3fe1f0383a09ff8e56c7276c0f899"
+          "sha256": "4ed155591bb6273ef0eaff430b2514ebb45735106c253fad6107ae9a8a5f37cc"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "8253f2c1896808ddcb77b0c43ca3cdccef326e9ece7c9c80291541cf4f1121ee"
+          "sha256": "9331eb7f49a32e7cf33606a710b585bd385abe90e91268c6deaf52ce2d31e576"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "3e3366b64c5ac241b3f43b4e35e646c5136866c82d9e8266e53cd56f3fa0af1e"
+          "sha256": "c152f65baf3b43d8d0e2230be5552b3ddc7f4a10457eb054b6d0e9a96102829b"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "210d1680330f4097b87293c1a0ac6e79136983b66939fe17a5a88eb9ee45a73f"
+          "sha256": "4a34afe31ba3ef2a6be9ddae593cfcc5ec634abaae881edf3c96148561fac657"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "f6a6bb19b68a28e180ee1f38fa48991478045a4606a9fab822be0ccf49cdf202"
+          "sha256": "71f01ab17ba16aa15a8779721bd0bee5992393bb034c5bc93dba36b54c78860d"
         }
       ],
       "nativeManualResultDraft": [
@@ -910,7 +931,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "6d25fba5283babaaecb16cc8e028990cf10923ad2a2a127189b26667da5a3b2c"
+          "sha256": "cf8522eed601ea3f896c17bc212ff7abc8060b993364382a86608c4bd829be3c"
         }
       ],
       "nativeDeviceEvidence": [
@@ -936,7 +957,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "f58d276d1facd47a510e399569fdc7fa2367bb5618b3c5fc91d45c20ee41f612"
+          "sha256": "4ab6a40c590ea2acd075e354d1553f36745914362aa48f348fa23395bac41fd1"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -956,7 +977,7 @@
         },
         {
           "file": "package.json",
-          "sha256": "365f7279cbfe316c1404e8a7a39dbecadb6f1e1fe673c2fbfdf6a912c8a63017"
+          "sha256": "348e4e54ba2e4159e3edf200e1ae5403f6f0e32e3bb1f1a51071a048dab44998"
         },
         {
           "file": "docs/test-cases/manual-native-plan.json",
@@ -1218,6 +1239,59 @@
     "webVisualReviewLimitation": "This is a Web-only visual review based on saved screenshots and layout reports. It does not replace native screen review, touch gesture review, or real-device visual judgment.",
     "interactionFeedbackContracts": 7,
     "interactionFeedbackLimitation": "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases.",
+    "designSystem": {
+      "radius": {
+        "count": 36,
+        "max": 8
+      },
+      "typography": {
+        "count": 58,
+        "max": 28,
+        "viewportScaledFontSize": false,
+        "letterSpacingUsed": false
+      },
+      "palette": {
+        "uniqueHexColors": 52,
+        "familyCounts": {
+          "neutral": 25,
+          "blue": 14,
+          "green": 3,
+          "red": 3,
+          "amber": 6,
+          "mixed": 1
+        },
+        "accentFamilies": [
+          "blue",
+          "green",
+          "red",
+          "amber",
+          "mixed"
+        ]
+      },
+      "stableDimensions": [
+        "inventory grid uses width, minWidth, and aspectRatio",
+        "pattern thumbnails use fixed width and height",
+        "buttons and tabs keep explicit minHeight touch targets"
+      ],
+      "readability": [
+        "inventory swatch text uses luminance-based text color",
+        "inventory swatch labels use one-line fitting text",
+        "desktop and mobile layout audit reports contain no issues"
+      ],
+      "layoutReports": [
+        {
+          "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
+          "project": "desktop",
+          "issueCount": 0
+        },
+        {
+          "file": "docs/test-cases/ui/mobile-layout-audit-report.json",
+          "project": "mobile",
+          "issueCount": 0
+        }
+      ]
+    },
+    "designSystemLimitation": "This source and saved-Web-layout verifier checks design-system guardrails for the Web-rendered app. It does not replace native screen review or final human visual judgment.",
     "nativeContractChecks": 14,
     "nativeContractLimitation": "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",
     "nativeReadinessLimitation": "This readiness report only checks whether this machine can launch or support native validation. It does not execute picker, share-sheet, gesture, or responsiveness cases.",

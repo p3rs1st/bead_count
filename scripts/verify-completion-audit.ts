@@ -152,9 +152,15 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "package.json",
   "scripts/verify-interaction-feedback.ts",
+  "scripts/verify-design-system.ts",
 ] as const;
 const expectedInteractionFeedbackSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
+  "App.tsx",
+  "tests/web-ui.spec.ts",
+] as const;
+const expectedDesignSystemSourceSnapshotFiles = [
+  "scripts/verify-design-system.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
 ] as const;
@@ -657,6 +663,7 @@ const requiredFiles = [
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-visual-review.ts",
   "scripts/verify-interaction-feedback.ts",
+  "scripts/verify-design-system.ts",
   "scripts/verify-native-contracts.ts",
   "scripts/verify-native-readiness.ts",
   "scripts/verify-native-file-helpers.ts",
@@ -684,6 +691,7 @@ const requiredFiles = [
   "docs/test-cases/web-visual-review.json",
   "docs/test-cases/web-visual-review-report.json",
   "docs/test-cases/interaction-feedback-report.json",
+  "docs/test-cases/design-system-report.json",
   "docs/test-cases/native-contract-report.json",
   "docs/test-cases/native-readiness-report.json",
   "docs/test-cases/native-file-helper-report.json",
@@ -909,6 +917,35 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
       reportCount: number;
     }>;
   }>;
+  limitation: string;
+};
+const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  checks: {
+    radius: {
+      count: number;
+      max: number;
+    };
+    typography: {
+      count: number;
+      max: number;
+      viewportScaledFontSize: boolean;
+      letterSpacingUsed: boolean;
+    };
+    palette: {
+      uniqueHexColors: number;
+      familyCounts: Record<string, number>;
+      accentFamilies: string[];
+    };
+    stableDimensions: string[];
+    readability: string[];
+    layoutReports: Array<{
+      file: string;
+      project: string;
+      issueCount: number;
+    }>;
+  };
   limitation: string;
 };
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
@@ -1763,6 +1800,10 @@ const localInteractionFeedbackStep = localAuditReport.steps.find((step) => step.
 assert(localInteractionFeedbackStep, "local audit must include interaction feedback verification");
 assert.equal(localInteractionFeedbackStep.command, "npm run test:interaction-feedback", "interaction feedback command changed unexpectedly");
 assert.equal(localInteractionFeedbackStep.passed, true, "local audit interaction feedback verification must pass");
+const localDesignSystemStep = localAuditReport.steps.find((step) => step.id === "design-system");
+assert(localDesignSystemStep, "local audit must include design system verification");
+assert.equal(localDesignSystemStep.command, "npm run test:design-system", "design system command changed unexpectedly");
+assert.equal(localDesignSystemStep.passed, true, "local audit design system verification must pass");
 const localNativeCaseEvidenceStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence");
 assert(localNativeCaseEvidenceStep, "local audit must include native case evidence capture");
 assert.deepEqual(
@@ -1984,6 +2025,43 @@ assert(
     interactionFeedbackReport.limitation,
   ),
   "interaction feedback limitation must keep native/manual gap explicit",
+);
+assert.equal(designSystemReport.passed, true, "design system report must pass");
+assertSourceSnapshotsCurrent(
+  "design system report",
+  designSystemReport.sourceSnapshots,
+  expectedDesignSystemSourceSnapshotFiles,
+);
+assert(designSystemReport.checks.radius.count > 20, "design system report must verify enough rounded elements");
+assert(designSystemReport.checks.radius.max <= 8, "design system radius guardrail changed unexpectedly");
+assert(designSystemReport.checks.typography.count > 20, "design system report must verify enough text styles");
+assert(designSystemReport.checks.typography.max <= 28, "design system typography guardrail changed unexpectedly");
+assert.equal(designSystemReport.checks.typography.viewportScaledFontSize, false, "font sizes must not scale with viewport width");
+assert.equal(designSystemReport.checks.typography.letterSpacingUsed, false, "letter spacing must stay unused");
+assert(designSystemReport.checks.palette.uniqueHexColors >= 20, "design system report must verify a varied color palette");
+assert(designSystemReport.checks.palette.accentFamilies.length >= 4, "design palette must keep multiple accent families");
+assert((designSystemReport.checks.palette.familyCounts.blue ?? 0) > 0, "design palette must keep blue actions");
+assert((designSystemReport.checks.palette.familyCounts.green ?? 0) > 0, "design palette must keep green inventory states");
+assert((designSystemReport.checks.palette.familyCounts.red ?? 0) > 0, "design palette must keep red destructive/error states");
+assert((designSystemReport.checks.palette.familyCounts.amber ?? 0) > 0, "design palette must keep amber warning states");
+assert(
+  designSystemReport.checks.stableDimensions.includes("inventory grid uses width, minWidth, and aspectRatio") &&
+    designSystemReport.checks.stableDimensions.includes("buttons and tabs keep explicit minHeight touch targets"),
+  "design system stable-dimension checks changed unexpectedly",
+);
+assert(
+  designSystemReport.checks.readability.includes("inventory swatch text uses luminance-based text color") &&
+    designSystemReport.checks.readability.includes("desktop and mobile layout audit reports contain no issues"),
+  "design system readability checks changed unexpectedly",
+);
+assert.deepEqual(
+  designSystemReport.checks.layoutReports.map((report) => report.issueCount),
+  [0, 0],
+  "design system layout reports must have no issues",
+);
+assert(
+  /does not replace native screen review or final human visual judgment/.test(designSystemReport.limitation),
+  "design system limitation must keep native/manual visual gap explicit",
 );
 assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
 const actualUiScreenshotIds = uiArtifactReport.screenshots.map((screenshot) => `${screenshot.project}-${screenshot.view}`).sort();
@@ -4108,6 +4186,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 22 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
       "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
+      "docs/test-cases/design-system-report.json verifies source guardrails for radius, typography, palette variety, stable dimensions, touch targets, and readable inventory swatches",
       "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
       "docs/test-cases/native-direct-build-attempt-report.json records that direct APK build produced app-debug.apk and app-release.apk",
       "docs/test-cases/native-launch-attempt-report.json records saved API 35 debug and release native launch screenshots, but focused ANR dialogs prevent visual approval",
@@ -4126,6 +4205,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/visual-review-report.json",
       "docs/test-cases/web-visual-review-report.json",
+      "docs/test-cases/design-system-report.json",
       "docs/test-cases/native-launch-attempt-report.json",
       "docs/test-cases/manual-native-plan-report.json",
     ],
@@ -4134,6 +4214,7 @@ const checklist: ChecklistItem[] = [
       "npm run test:web-run-report",
       "npm run test:visual-review",
       "npm run test:web-visual-review",
+      "npm run test:design-system",
       "npm run test:native-launch-attempt",
       "npm run test:manual-plan",
     ],
@@ -4455,6 +4536,7 @@ const report = {
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
+      designSystem: designSystemReport.sourceSnapshots,
       manualPlan: manualPlanReport.sourceSnapshots,
       manualPlanNegative: manualPlanNegativeReport.sourceSnapshots,
       nativeManualRunbook: nativeManualRunbookReport.sourceSnapshots,
@@ -4503,6 +4585,8 @@ const report = {
     webVisualReviewLimitation: webVisualReviewReport.limitation,
     interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
     interactionFeedbackLimitation: interactionFeedbackReport.limitation,
+    designSystem: designSystemReport.checks,
+    designSystemLimitation: designSystemReport.limitation,
     nativeContractChecks: nativeContractReport.checkedCount,
     nativeContractLimitation: nativeContractReport.limitation,
     nativeReadinessLimitation: nativeReadinessReport.limitation,

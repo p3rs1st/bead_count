@@ -20,6 +20,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-local-audit.ts",
   "package.json",
   "scripts/verify-interaction-feedback.ts",
+  "scripts/verify-design-system.ts",
 ] as const;
 
 const sha256File = (relativePath: string) =>
@@ -74,6 +75,12 @@ const steps: Step[] = [
     command: "npm run test:interaction-feedback",
     purpose: "Verify source and saved-Web-report contracts for busy states, completion notices, cancellation notices, and disabled controls.",
     requiredArtifacts: ["docs/test-cases/interaction-feedback-report.json"],
+  },
+  {
+    id: "design-system",
+    command: "npm run test:design-system",
+    purpose: "Verify source and saved-Web-layout guardrails for modern, readable UI styling.",
+    requiredArtifacts: ["docs/test-cases/design-system-report.json"],
   },
   {
     id: "native-contracts",

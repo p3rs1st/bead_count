@@ -19,7 +19,7 @@ Updated: 2026-07-28
 | Rename and delete accounts | `tests/web-ui.spec.ts` renames an account inline, deletes a non-active account, deletes the active account with automatic fallback to another account, and verifies the last remaining account cannot be deleted. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel/full backup and imports a backup ZIP into another Web account. | Covered by core + web UI test |
 | No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; long-action buttons are disabled while busy; completion/errors and account actions are mirrored into an in-app notification bar; `scripts/verify-interaction-feedback.ts` pins those source contracts against saved Web UI evidence; recognition loops yield with `setTimeout(0)`. | Covered by source verifier + web UI notice tests; native runtime performance still pending |
-| Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors, layout issues, screenshot substance, and Web visual review status. | Web visual review covered; native screen review still pending |
+| Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors, layout issues, screenshot substance, Web visual review status, and `scripts/verify-design-system.ts` pins source guardrails for radius, typography, palette variety, stable dimensions, touch targets, and readable inventory swatches. | Web visual/design review covered; native screen review still pending |
 | Run repeated tests to prove correctness | `docs/test-cases/local-audit-report.json` records the locally executable verification sweep, but native/manual cases still need real-device or stable-simulator execution before all behavior is repeatedly verified. | Local sweep covered; native/manual repetition pending |
 | Test all functions | Core, Web UI, native-contract, and manual-plan reports cover all function groups, but native picker, document picker, share sheet, gesture, and runtime responsiveness still need execution. | Partial until native/manual pass |
 | Test all UI | Desktop/mobile Web screenshots, layout audits, visual review, and Web visual review are saved; native screens and touch gesture review still need device evidence. | Partial until native/manual pass |
@@ -39,6 +39,7 @@ npm run test:ui-artifacts
 npm run test:visual-review
 npm run test:web-visual-review
 npm run test:interaction-feedback
+npm run test:design-system
 npm run test:native-contracts
 npm run test:native-file-helpers
 npm run test:native-bundles
@@ -120,6 +121,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/web-visual-review.json`
 - `docs/test-cases/web-visual-review-report.json`
 - `docs/test-cases/interaction-feedback-report.json`
+- `docs/test-cases/design-system-report.json`
 - `docs/test-cases/native-contract-report.json`
 - `docs/test-cases/native-file-helper-report.json`
 - `docs/test-cases/native-bundle-report.json`

@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-07-28T10:22:05.833Z",
+  "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-design-system.ts",
+      "sha256": "d74a6c915cde3a74a9ca195b5930f009576bed5a45c15b58d5bab557f52fff3f"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "8e75cddebe3e1f28259879213f392c8c00d782fbb3ce3c3bd299e77197fd45ce"
+    },
+    {
+      "file": "tests/web-ui.spec.ts",
+      "sha256": "128f051a00efb4412f02e93ae76a81195ebf52c137a8d0b2139e74a263b27736"
+    }
+  ],
+  "checks": {
+    "radius": {
+      "count": 36,
+      "max": 8
+    },
+    "typography": {
+      "count": 58,
+      "max": 28,
+      "viewportScaledFontSize": false,
+      "letterSpacingUsed": false
+    },
+    "palette": {
+      "uniqueHexColors": 52,
+      "familyCounts": {
+        "neutral": 25,
+        "blue": 14,
+        "green": 3,
+        "red": 3,
+        "amber": 6,
+        "mixed": 1
+      },
+      "accentFamilies": [
+        "blue",
+        "green",
+        "red",
+        "amber",
+        "mixed"
+      ]
+    },
+    "stableDimensions": [
+      "inventory grid uses width, minWidth, and aspectRatio",
+      "pattern thumbnails use fixed width and height",
+      "buttons and tabs keep explicit minHeight touch targets"
+    ],
+    "readability": [
+      "inventory swatch text uses luminance-based text color",
+      "inventory swatch labels use one-line fitting text",
+      "desktop and mobile layout audit reports contain no issues"
+    ],
+    "layoutReports": [
+      {
+        "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
+        "project": "desktop",
+        "issueCount": 0
+      },
+      {
+        "file": "docs/test-cases/ui/mobile-layout-audit-report.json",
+        "project": "mobile",
+        "issueCount": 0
+      }
+    ]
+  },
+  "limitation": "This source and saved-Web-layout verifier checks design-system guardrails for the Web-rendered app. It does not replace native screen review or final human visual judgment."
+}

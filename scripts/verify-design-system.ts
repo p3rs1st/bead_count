@@ -1,0 +1,183 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type LayoutReport = {
+  project: string;
+  issues: unknown[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const UI_DIR = path.join(ARTIFACT_DIR, "ui");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "design-system-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-design-system.ts",
+  "App.tsx",
+  "tests/web-ui.spec.ts",
+] as const;
+
+const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+const appSource = readText("App.tsx");
+const webTestSource = readText("tests/web-ui.spec.ts");
+
+const styleBlock = appSource.match(/const styles = StyleSheet\.create\(\{([\s\S]*)\}\);\s*$/)?.[1] ?? "";
+assert(styleBlock, "App.tsx StyleSheet block was not found");
+
+const hexColors = Array.from(new Set(appSource.match(/#[0-9A-Fa-f]{6}/g) ?? [])).map((value) => value.toUpperCase());
+const hexToRgb = (hex: string) => ({
+  r: Number.parseInt(hex.slice(1, 3), 16),
+  g: Number.parseInt(hex.slice(3, 5), 16),
+  b: Number.parseInt(hex.slice(5, 7), 16),
+});
+const colorFamily = (hex: string) => {
+  const { r, g, b } = hexToRgb(hex);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  if (max - min < 24) {
+    return "neutral";
+  }
+  if (b >= r + 20 && b >= g - 5) {
+    return "blue";
+  }
+  if (g >= r + 18 && g >= b + 8) {
+    return "green";
+  }
+  if (r >= g + 28 && r >= b + 28) {
+    return g > b + 16 ? "amber" : "red";
+  }
+  if (g >= r && b >= r) {
+    return "teal";
+  }
+  return "mixed";
+};
+const familyCounts = hexColors.reduce<Record<string, number>>((counts, hex) => {
+  const family = colorFamily(hex);
+  counts[family] = (counts[family] ?? 0) + 1;
+  return counts;
+}, {});
+const accentFamilies = Object.keys(familyCounts).filter((family) => family !== "neutral" && familyCounts[family] > 0);
+
+const numericValues = (property: string) =>
+  Array.from(styleBlock.matchAll(new RegExp(`${property}:\\s*(-?\\d+(?:\\.\\d+)?)`, "g"))).map((match) => Number(match[1]));
+const borderRadii = numericValues("borderRadius");
+const fontSizes = numericValues("fontSize");
+
+const requiredStyleSnippets = [
+  {
+    id: "restrained-radius",
+    snippets: ["borderRadius: 8", "borderRadius: 6", "borderRadius: 5"],
+  },
+  {
+    id: "comfortable-primary-touch-targets",
+    snippets: ["primaryButton: {\n    minWidth: 96,\n    minHeight: 44", "primaryButtonWide: {\n    minHeight: 46"],
+  },
+  {
+    id: "comfortable-secondary-touch-targets",
+    snippets: ["secondaryButton: {\n    minHeight: 44", "compactSecondaryButton: {\n    minWidth: 68,\n    minHeight: 44"],
+  },
+  {
+    id: "compact-touch-target-floor",
+    snippets: ["smallButton: {\n    minHeight: 34", "dangerSmallButton: {\n    minHeight: 34"],
+  },
+  {
+    id: "stable-inventory-grid",
+    snippets: ["inventoryCell: {\n    width: '23%'", "aspectRatio: 1", "minWidth: 74"],
+  },
+  {
+    id: "stable-pattern-thumbnail",
+    snippets: ["patternImage: {\n    width: 76,\n    height: 76"],
+  },
+  {
+    id: "readable-swatch-text",
+    snippets: [
+      "const readableTextColor = (hex?: string) =>",
+      "return luminance > 120 ? '#1C242C' : '#FFFFFF';",
+      "numberOfLines={1} adjustsFontSizeToFit",
+    ],
+  },
+  {
+    id: "accessible-layout-audit",
+    snippets: [
+      'kind: "text-overflow" | "small-touch-target" | "interactive-overlap" | "low-contrast-text"',
+      "visible text contrast against rendered backgrounds",
+    ],
+    source: webTestSource,
+  },
+] as const;
+
+for (const check of requiredStyleSnippets) {
+  const source = "source" in check ? check.source : appSource;
+  const missing = check.snippets.filter((snippet) => !source.includes(snippet));
+  assert.deepEqual(missing, [], `${check.id} design snippet is missing`);
+}
+
+assert.equal(appSource.includes("letterSpacing"), false, "UI must not use negative or viewport-sensitive letter spacing");
+assert.equal(/fontSize:\s*windowSize|fontSize:\s*window\.innerWidth|fontSize:\s*Dimensions/.test(appSource), false, "font sizes must not scale with viewport width");
+assert(borderRadii.length > 20, "style sheet must expose enough rounded controls to verify radius policy");
+assert(Math.max(...borderRadii) <= 8, "rounded UI elements must stay at 8px radius or less");
+assert(fontSizes.length > 20, "style sheet must expose enough text styles to verify typography policy");
+assert(Math.max(...fontSizes) <= 28, "compact app UI must not use oversized hero typography");
+assert(accentFamilies.length >= 4, "palette must use multiple accent families instead of a one-note hue");
+assert((familyCounts.blue ?? 0) > 0, "palette must retain the primary blue action family");
+assert((familyCounts.green ?? 0) > 0, "palette must retain the inventory-success green family");
+assert((familyCounts.red ?? 0) > 0, "palette must retain the destructive/error red family");
+assert((familyCounts.amber ?? 0) > 0, "palette must retain the low-stock amber warning family");
+
+const layoutReports = ["desktop-layout-audit-report.json", "mobile-layout-audit-report.json"].map((file) => {
+  const report = JSON.parse(readFileSync(path.join(UI_DIR, file), "utf8")) as LayoutReport;
+  assert.deepEqual(report.issues, [], `${file} must not contain layout issues`);
+  return {
+    file: path.relative(process.cwd(), path.join(UI_DIR, file)),
+    project: report.project,
+    issueCount: report.issues.length,
+  };
+});
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  passed: true,
+  sourceSnapshots: buildSourceSnapshots(),
+  checks: {
+    radius: {
+      count: borderRadii.length,
+      max: Math.max(...borderRadii),
+    },
+    typography: {
+      count: fontSizes.length,
+      max: Math.max(...fontSizes),
+      viewportScaledFontSize: false,
+      letterSpacingUsed: false,
+    },
+    palette: {
+      uniqueHexColors: hexColors.length,
+      familyCounts,
+      accentFamilies,
+    },
+    stableDimensions: [
+      "inventory grid uses width, minWidth, and aspectRatio",
+      "pattern thumbnails use fixed width and height",
+      "buttons and tabs keep explicit minHeight touch targets",
+    ],
+    readability: [
+      "inventory swatch text uses luminance-based text color",
+      "inventory swatch labels use one-line fitting text",
+      "desktop and mobile layout audit reports contain no issues",
+    ],
+    layoutReports,
+  },
+  limitation:
+    "This source and saved-Web-layout verifier checks design-system guardrails for the Web-rendered app. It does not replace native screen review or final human visual judgment.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Design system verification passed: ${hexColors.length} colors, ${borderRadii.length} radii.`);
