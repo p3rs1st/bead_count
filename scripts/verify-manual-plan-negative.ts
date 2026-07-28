@@ -161,11 +161,11 @@ const writeIfMissing = (filePath: string, write: () => void) => {
     createdBaseEvidencePaths.push(filePath);
   }
 };
-const DEVICE_PROPS_COMMAND =
-  "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5554 shell getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi";
-const wrappedDevicePropsEvidence = (props: string[]) =>
+const devicePropsCommand = (serial: string) =>
+  `/data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi`;
+const wrappedDevicePropsEvidence = (props: string[], serial = "emulator-5554") =>
   [
-    `$ ${DEVICE_PROPS_COMMAND}`,
+    `$ ${devicePropsCommand(serial)}`,
     "exitCode=0",
     "signal=null",
     "",
@@ -589,6 +589,23 @@ const negativeCases: NegativeCase[] = [
       writeFileSync(
         BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
         wrappedDevicePropsEvidence(["unknown", "Pixel 6", "15", "35", "x86_64"]),
+      );
+    },
+  },
+  {
+    id: "passed-base-device-props-serial-mismatch",
+    expectedError: /passed base device evidence must use the same online adb device serial for device getprop/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
+        wrappedDevicePropsEvidence(["Google", "Pixel 6", "15", "35", "x86_64"], "emulator-5580"),
       );
     },
   },

@@ -3243,6 +3243,7 @@ const requiredManualNegativeCases = [
   "passed-base-device-props-too-thin",
   "passed-base-device-props-raw-lines",
   "passed-base-device-props-placeholder",
+  "passed-base-device-props-serial-mismatch",
   "passed-notes-outside-device-evidence",
   "passed-only-notes-case-specific-evidence",
   "passed-text-only-case-specific-evidence",

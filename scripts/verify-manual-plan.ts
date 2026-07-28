@@ -356,26 +356,6 @@ const isVisualReviewNativeMediaEvidencePath = (evidencePath: string) =>
   (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")) &&
   !BASE_DEVICE_EVIDENCE.includes(evidencePath);
 
-const adbDevicesHasOnlineDevice = (value: string) =>
-  value
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .some((line) => {
-      if (!line || line.startsWith("$") || line.startsWith("List of devices")) {
-        return false;
-      }
-      const [, state] = line.split(/\s+/);
-      return state === "device";
-    });
-
-const assertAdbDevicesEvidence = (caseId: string, value: string) => {
-  assert(/adb devices -l/.test(value), `${caseId} passed base device evidence must include adb devices -l command`);
-  assert(/exitCode=0/.test(value), `${caseId} passed base device evidence must include successful adb exitCode`);
-  assert(/stdout:\s*\r?\n/.test(value), `${caseId} passed base device evidence must include stdout block`);
-  assert(/List of devices attached/.test(value), `${caseId} passed base device evidence must include adb devices header`);
-  assert(adbDevicesHasOnlineDevice(value), `${caseId} passed base device evidence must include an online adb device`);
-};
-
 const commandStdoutLines = (value: string) => {
   const lines = value.split(/\r?\n/);
   const stdoutIndex = lines.findIndex((line) => line.trim() === "stdout:");
@@ -386,11 +366,46 @@ const commandStdoutLines = (value: string) => {
   return lines.slice(stdoutIndex + 1, stderrIndex).map((line) => line.trim()).filter(Boolean);
 };
 
-const assertDevicePropsEvidence = (caseId: string) => {
+const onlineAdbDeviceSerials = (value: string) =>
+  commandStdoutLines(value)
+    .map((line) => line.trim())
+    .flatMap((line) => {
+      if (!line || line.startsWith("$") || line.startsWith("List of devices")) {
+        return [];
+      }
+      const [serial, state] = line.split(/\s+/);
+      return serial && state === "device" ? [serial] : [];
+    });
+
+const assertAdbDevicesEvidence = (caseId: string, value: string) => {
+  assert(/adb devices -l/.test(value), `${caseId} passed base device evidence must include adb devices -l command`);
+  assert(/exitCode=0/.test(value), `${caseId} passed base device evidence must include successful adb exitCode`);
+  assert(/stdout:\s*\r?\n/.test(value), `${caseId} passed base device evidence must include stdout block`);
+  assert(/List of devices attached/.test(value), `${caseId} passed base device evidence must include adb devices header`);
+  const serials = onlineAdbDeviceSerials(value);
+  assert(serials.length > 0, `${caseId} passed base device evidence must include an online adb device`);
+  return serials;
+};
+
+const devicePropsCommandSerial = (value: string) => {
+  const commandLine = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("$") && /getprop ro\.product\.manufacturer/.test(line));
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+shell\s+getprop\s+ro\.product\.manufacturer\b/)?.[1] ?? null;
+};
+
+const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
   const devicePropsPath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
   const devicePropsText = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8");
   assert(/getprop ro\.product\.manufacturer/.test(devicePropsText), `${caseId} passed base device evidence must include device getprop command`);
   assert(/exitCode=0/.test(devicePropsText), `${caseId} passed base device evidence must include successful device getprop exitCode`);
+  const serial = devicePropsCommandSerial(devicePropsText);
+  assert(serial, `${caseId} passed base device evidence must include device getprop serial`);
+  assert(
+    onlineSerials.includes(serial),
+    `${caseId} passed base device evidence must use the same online adb device serial for device getprop`,
+  );
   const props = commandStdoutLines(devicePropsText);
   assert(props.length >= 5, `${caseId} passed base device evidence must include manufacturer, model, OS, SDK, and ABI`);
   assert(/^\d+$/.test(props[3]), `${caseId} passed base device evidence must include numeric Android SDK`);
@@ -406,8 +421,8 @@ const assertDevicePropsEvidence = (caseId: string) => {
 const assertPassedBaseDeviceEvidence = (caseId: string) => {
   const adbDevicesPath = `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`;
   const adbDevicesText = readFileSync(path.join(process.cwd(), adbDevicesPath), "utf8");
-  assertAdbDevicesEvidence(caseId, adbDevicesText);
-  assertDevicePropsEvidence(caseId);
+  const onlineSerials = assertAdbDevicesEvidence(caseId, adbDevicesText);
+  assertDevicePropsEvidence(caseId, onlineSerials);
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {

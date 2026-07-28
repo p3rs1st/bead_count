@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T01:24:36.316Z",
+  "generatedAt": "2026-07-28T01:28:25.327Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "9d27e5da6235223a8693a5d509438e598030d07e8af60b90636c44fbecb82438"
+      "sha256": "4a7a9c667acedf1174a84eb53f30f75186202fb5ed3f4f8661e7155f736d5e52"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "6dca6fc4efa7e1bb54444e40d08970506086b4ab0bd406f128e5523d05bd0648"
+      "sha256": "3de51f2da10ca0cdf1abbefe7b2d1d885c290731eb5f94f569b539139640ce97"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 34,
+  "caseCount": 35,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:738:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:753:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -530,6 +530,28 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base device evidence must include non-placeholder manufacturer",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-base-device-props-serial-mismatch",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed base device evidence must use the same online adb device serial for device getprop",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
