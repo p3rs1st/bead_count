@@ -925,6 +925,7 @@ export default function App() {
     setPatternError('');
     let importedPatternId = '';
     try {
+      busyRef.current = '选择图纸';
       setBusy('选择图纸');
       await waitForUiPaint();
       let imageUri = '';
@@ -936,6 +937,7 @@ export default function App() {
           notifyFileSelectionCanceled('图纸导入');
           return;
         }
+        busyRef.current = '准备图纸';
         setBusy('准备图纸');
         await waitForUiPaint();
         const jpegImage = browserFile.mimeType === 'image/jpeg'
@@ -985,6 +987,7 @@ export default function App() {
         patterns: [pendingPattern, ...data.patterns],
       }));
       setPatternName('');
+      busyRef.current = '识别图纸';
       setBusy('识别图纸');
       await waitForUiPaint();
       const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
@@ -1040,6 +1043,7 @@ export default function App() {
         }));
       }
     } finally {
+      busyRef.current = '';
       setBusy('');
     }
   };

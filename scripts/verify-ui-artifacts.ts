@@ -357,9 +357,11 @@ const busyProtectedActionCoverage = [
     completionFeedback: "识别成功",
     sourceChecks: [
       "if (isActionBusy()) {\n      return;\n    }\n    setPatternError('');",
+      "busyRef.current = '选择图纸';",
       "setBusy('选择图纸')",
       "setBusy('准备图纸')",
       "setBusy('识别图纸')",
+      "busyRef.current = '';",
       "const waitForUiPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 0));",
       "await waitForUiPaint();",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
