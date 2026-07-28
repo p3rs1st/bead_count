@@ -406,7 +406,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 7,
+    sourceCheckCount: 9,
   },
   {
     id: "account-mutating-actions",
@@ -414,7 +414,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 9,
+    sourceCheckCount: 10,
   },
 ];
 const expectedBusyInteractionReportEvidence = [

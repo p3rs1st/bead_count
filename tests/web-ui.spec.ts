@@ -941,6 +941,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByLabel("确认删除账号").click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(page.getByLabel("确认删除账号")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消删除账号")).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("账号已删除");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByLabel("旅行备用 切换")).toHaveCount(0);
@@ -978,6 +979,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",
         "account delete shows busy state while local persistence is pending",
+        "account delete cancel is disabled while local persistence is pending",
         "active account delete switches to a remaining account",
         "deleted account inventory is no longer visible",
         "last remaining account delete button is disabled",
@@ -1582,6 +1584,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await deductButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deductButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消图纸操作")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 选择")).toHaveAttribute("aria-disabled", "true");
@@ -1657,6 +1660,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await deletePatternButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deletePatternButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消删除图纸")).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("图纸已删除");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 删除")).toHaveCount(0);
@@ -1684,6 +1688,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "pattern deduct shows busy state while local persistence is pending",
+        "pattern action cancel is disabled while local persistence is pending",
         "deducted pattern disables repeat deduct and enables rollback",
         "pattern rollback through UI",
         "pattern rollback shows busy state while local persistence is pending",
@@ -1698,6 +1703,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete confirmation through UI",
         "pattern delete confirmation exposes an explicit confirm label",
         "pattern delete shows busy state while local persistence is pending",
+        "pattern delete cancel is disabled while local persistence is pending",
         "visible completion notices after pattern actions",
       ],
       dialogMessages,

@@ -2174,8 +2174,15 @@ export default function App() {
               <Text style={styles.note}>当前库存满足该图纸。</Text>
             )}
             <View style={styles.dialogActions}>
-              <Pressable style={styles.compactSecondaryButton} onPress={() => setPatternActionId(null)}>
-                <Text style={styles.compactSecondaryButtonText}>取消</Text>
+              <Pressable
+                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                disabled={isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="取消图纸操作"
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                onPress={() => setPatternActionId(null)}
+              >
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
               {patternActionShortage.length ? (
                 <Pressable
@@ -2219,8 +2226,15 @@ export default function App() {
             <Text style={styles.dialogTitle}>删除图纸</Text>
             <Text style={styles.dialogBody}>确认删除「{deletePatternTarget?.name}」？</Text>
             <View style={styles.dialogActions}>
-              <Pressable style={styles.compactSecondaryButton} onPress={() => setDeletePatternId(null)}>
-                <Text style={styles.compactSecondaryButtonText}>取消</Text>
+              <Pressable
+                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                disabled={isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="取消删除图纸"
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                onPress={() => setDeletePatternId(null)}
+              >
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
               <Pressable
                 style={[styles.dangerButton, isBusy && styles.disabledButton]}
@@ -2243,8 +2257,15 @@ export default function App() {
             <Text style={styles.dialogTitle}>删除账号</Text>
             <Text style={styles.dialogBody}>确认删除「{deleteAccountTarget?.name}」？该账号的库存和图纸记录会一并删除。</Text>
             <View style={styles.dialogActions}>
-              <Pressable style={styles.compactSecondaryButton} onPress={() => setDeleteAccountId(null)}>
-                <Text style={styles.compactSecondaryButtonText}>取消</Text>
+              <Pressable
+                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                disabled={isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="取消删除账号"
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                onPress={() => setDeleteAccountId(null)}
+              >
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
               <Pressable
                 style={[styles.dangerButton, isBusy && styles.disabledButton]}

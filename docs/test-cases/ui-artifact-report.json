@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T08:15:03.131Z",
+  "generatedAt": "2026-07-28T08:22:41.140Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "fa032397100aa9b7f78e3c9123f08ea97b1616764d7188e96167a82386639b41"
+      "sha256": "fed53c63926be601298bf7467e5005a9fcee2e98b3408047895031a84c746eb0"
     },
     {
       "file": "App.tsx",
-      "sha256": "cbd66a6517ad40d916ce7963d598ab35ebdf3f6e9687fed44e2de218b2fd247b"
+      "sha256": "befca4d8492463199e26fee56250432874eeb9e6d0e3d0a1850ab2d274629eb6"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "fa7bc8994d83b6c1765a7c5fef6055ec4a36e64b2faea1acc3e9bffd71dec480"
+      "sha256": "69e7a158732850f49138dce9da491478328140aeb8c327064b7bc6725ff88a67"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31597,
+      "bytes": 31792,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 22981,
+      "bytes": 22523,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24179,
+      "bytes": 22794,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 72681,
+      "bytes": 72406,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 63106,
+      "bytes": 54611,
       "width": 1081,
       "height": 1999
     },
@@ -191,7 +191,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 13,
+      "checkedCount": 14,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 27,
+      "checkedCount": 29,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -290,7 +290,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 13,
+      "checkedCount": 14,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 27,
+      "checkedCount": 29,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -644,7 +644,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 7
+        "sourceCheckCount": 9
       },
       {
         "id": "account-mutating-actions",
@@ -658,7 +658,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 9
+        "sourceCheckCount": 10
       }
     ],
     "busyInteractionReports": [
