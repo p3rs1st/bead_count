@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T22:19:09.861Z",
+  "generatedAt": "2026-07-28T22:26:56.452Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0387fc5241685dc96eaa671a7a748a9d7a3386e917821ae8fd2d020e9cfe3f62"
+      "sha256": "da7e3f3c5eb2b1f77e26efbcd1b0e448554a46989a8242fc993c2a45fdb01b9b"
     },
     {
       "file": "App.tsx",
-      "sha256": "dc708078e462f3c9bd44f1ac359c0dc77b2c27648c9eb54516f5bbb2d0b73c87"
+      "sha256": "9d86bdfbe44855de8dd69de5b205839bd886ca0b9f13c3a0f5ea2de52b3d2e3e"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "3f9efc27a442dfdf9d11598096b7296a8b05e2d3abe54d0abb868544e47cf918"
+      "sha256": "56b6d37d33a3328031331e691a63974611c9c1cff3556d1c5a9716ac0bf92142"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39846,
+      "bytes": 39646,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129954,
+      "bytes": 125425,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100380,
+      "bytes": 96339,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 457841,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -191,7 +191,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 19,
+      "checkedCount": 20,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -290,7 +290,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 19,
+      "checkedCount": 20,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1045,6 +1045,17 @@
         ],
         "checkedItem": "low stock warning hides replenishment action when every threshold color is already at target",
         "sourceCheckCount": 3,
+        "reportCount": 2
+      },
+      {
+        "id": "account-low-stock-summary-copy",
+        "requirement": "account cards show target-reached low-stock summaries without zero-replenishment copy",
+        "reports": [
+          "desktop-account-management-report.json",
+          "mobile-account-management-report.json"
+        ],
+        "checkedItem": "account list shows target-reached low-stock accounts without zero replenishment copy",
+        "sourceCheckCount": 2,
         "reportCount": 2
       }
     ],

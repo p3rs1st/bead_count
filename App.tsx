@@ -2438,7 +2438,9 @@ export default function App() {
                         </Text>
                         {accountLowStock.count ? (
                           <Text style={styles.accountStockAlert}>
-                            低库存 {accountLowStock.count} 色 · 补到 {lowStockTarget} 个还需 {accountLowStock.replenish} 个
+                            {accountLowStock.replenish > 0
+                              ? `低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个`
+                              : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`}
                           </Text>
                         ) : null}
                       </Pressable>

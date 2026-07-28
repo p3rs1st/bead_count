@@ -142,6 +142,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account list shows inventory totals before account management",
     "account list shows pattern bead totals before account management",
     "account list shows low-stock replenishment needs before account management",
+    "account list shows target-reached low-stock accounts without zero replenishment copy",
     "blank account creation shows failure notice and does not create a fallback account",
     "duplicate account creation shows failure notice and preserves account list",
     "duplicate account rename shows failure notice and preserves account name",
@@ -870,6 +871,17 @@ const lowStockThresholdCopyCoverage = {
   ],
 } as const;
 
+const accountLowStockSummaryCoverage = {
+  id: "account-low-stock-summary-copy",
+  requirement: "account cards show target-reached low-stock summaries without zero-replenishment copy",
+  reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+  checkedItem: "account list shows target-reached low-stock accounts without zero replenishment copy",
+  sourceChecks: [
+    "accountLowStock.replenish > 0",
+    "低库存 ${accountLowStock.count} 色 · 均已达到补货目标",
+  ],
+} as const;
+
 const featureEntryCoverage: FeatureEntryCoverage[] = [
   {
     id: "inventory-view",
@@ -1451,6 +1463,29 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   checkedItem: lowStockThresholdCopyCoverage.checkedItem,
   sourceCheckCount: lowStockThresholdCopyCoverage.sourceChecks.length,
   reportCount: lowStockThresholdCopyCoverage.reports.length,
+});
+
+for (const sourceCheck of accountLowStockSummaryCoverage.sourceChecks) {
+  assert(
+    appSource.includes(sourceCheck),
+    `${accountLowStockSummaryCoverage.id} source check is missing: ${sourceCheck}`,
+  );
+}
+for (const reportFileName of accountLowStockSummaryCoverage.reports) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `${accountLowStockSummaryCoverage.id} report is missing: ${reportFileName}`);
+  assert(
+    report.checked?.includes(accountLowStockSummaryCoverage.checkedItem),
+    `${reportFileName} does not include account low-stock summary coverage`,
+  );
+}
+summary.interactionEvidence.lowStockTargetValidation.push({
+  id: accountLowStockSummaryCoverage.id,
+  requirement: accountLowStockSummaryCoverage.requirement,
+  reports: [...accountLowStockSummaryCoverage.reports],
+  checkedItem: accountLowStockSummaryCoverage.checkedItem,
+  sourceCheckCount: accountLowStockSummaryCoverage.sourceChecks.length,
+  reportCount: accountLowStockSummaryCoverage.reports.length,
 });
 
 for (const item of featureEntryCoverage) {

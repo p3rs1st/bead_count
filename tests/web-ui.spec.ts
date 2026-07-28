@@ -125,6 +125,7 @@ const accountManagementState = {
     { id: "acct_a", name: "主账号", createdAt: "2026-07-27T00:00:00.000Z" },
     { id: "acct_b", name: "备用账号", createdAt: "2026-07-27T00:00:00.000Z" },
     { id: "acct_c", name: "临时账号", createdAt: "2026-07-27T00:00:00.000Z" },
+    { id: "acct_target", name: "达标账号", createdAt: "2026-07-27T00:00:00.000Z" },
   ],
   dataByAccount: {
     acct_a: {
@@ -161,6 +162,12 @@ const accountManagementState = {
       inventory: [
         { id: "C5", mard: "C5", coco: "H07", count: 5, updatedAt: "2026-07-27T00:00:00.000Z" },
         { id: "F3", mard: "F3", coco: "C03", count: 6, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [],
+    },
+    acct_target: {
+      inventory: [
+        { id: "B2", mard: "B2", coco: "F08", count: 10, updatedAt: "2026-07-27T00:00:00.000Z" },
       ],
       patterns: [],
     },
@@ -1398,10 +1405,13 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
+  await expect(page.getByText("达标账号", { exact: true })).toBeVisible();
   await expect(page.getByText("2 色 · 180 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 色 · 10 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 1 色 · 补到 10 个还需 3 个", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 2 色 · 补到 10 个还需 9 个", { exact: true })).toBeVisible();
+  await expect(page.getByText("低库存 1 色 · 均已达到补货目标", { exact: true })).toBeVisible();
   await page.getByPlaceholder("新账号名称").fill("   ");
   await page.getByRole("button", { name: "创建并切换" }).click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
@@ -1456,7 +1466,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
       accounts?: Array<{ name?: string }>;
     };
     return saved.accounts?.map((account) => account.name) ?? [];
-  }, STORAGE_KEY)).resolves.toEqual(["主账号", "备用账号", "临时账号"]);
+  }, STORAGE_KEY)).resolves.toEqual(["主账号", "备用账号", "临时账号", "达标账号"]);
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
@@ -1505,7 +1515,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
       accounts?: Array<{ name?: string }>;
     };
     return saved.accounts?.map((account) => account.name) ?? [];
-  }, STORAGE_KEY)).resolves.toEqual(["主账号", "旅行备用", "临时账号"]);
+  }, STORAGE_KEY)).resolves.toEqual(["主账号", "旅行备用", "临时账号", "达标账号"]);
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
@@ -1519,6 +1529,12 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("旅行备用 切换")).toHaveCount(0);
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
+
+  await page.getByLabel("达标账号 删除").click();
+  await expect(page.getByText("确认删除「达标账号」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await page.getByLabel("确认删除账号").click();
+  await expect(operationNotice(page)).toContainText("账号已删除");
+  await expect(page.getByLabel("达标账号 切换")).toHaveCount(0);
 
   await page.getByLabel("主账号 删除").click();
   await expect(page.getByText("确认删除「主账号」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
@@ -1546,6 +1562,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account list shows inventory totals before account management",
         "account list shows pattern bead totals before account management",
         "account list shows low-stock replenishment needs before account management",
+        "account list shows target-reached low-stock accounts without zero replenishment copy",
         "blank account creation shows failure notice and does not create a fallback account",
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account rename shows failure notice and preserves account name",
