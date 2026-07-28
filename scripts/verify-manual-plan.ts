@@ -376,6 +376,13 @@ const assertDevicePropsEvidence = (caseId: string) => {
     .filter(Boolean);
   assert(props.length >= 5, `${caseId} passed base device evidence must include manufacturer, model, OS, SDK, and ABI`);
   assert(/^\d+$/.test(props[3]), `${caseId} passed base device evidence must include numeric Android SDK`);
+  const propLabels = ["manufacturer", "model", "OS", "SDK", "ABI"];
+  for (const [index, value] of props.slice(0, 5).entries()) {
+    assert(
+      !/^(unknown|null|undefined|n\/a|na|-|todo)$/i.test(value),
+      `${caseId} passed base device evidence must include non-placeholder ${propLabels[index]}`,
+    );
+  }
 };
 
 const assertPassedBaseDeviceEvidence = (caseId: string) => {
