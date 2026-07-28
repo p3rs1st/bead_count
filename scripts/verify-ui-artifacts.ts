@@ -189,6 +189,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern import shows busy live region before image selection completes",
     "pattern name input is read-only while image selection is pending",
     "pattern import button is disabled while the file picker is pending",
+    "file picker cancellation shows a completion notice and clears busy state",
     "long file-based actions still show completion notices after fixture selection",
   ],
   "persistence-report": [

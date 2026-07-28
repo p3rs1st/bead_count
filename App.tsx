@@ -445,6 +445,9 @@ export default function App() {
     setNotice({ kind, title, message });
     Alert.alert(title, message);
   };
+  const notifyFileSelectionCanceled = (target: string) => {
+    notify('已取消选择文件', `${target}未执行，数据未改变。`, 'info');
+  };
 
   useEffect(() => {
     loadState().then(setState).catch((error) => {
@@ -836,7 +839,11 @@ export default function App() {
       const deltas = isWeb
         ? await (async () => {
           const browserFile = await pickBrowserFileAsBase64('.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv');
-          return browserFile ? parseExcelDeltasBase64Responsive(browserFile.base64) : null;
+          if (!browserFile) {
+            notifyFileSelectionCanceled('Excel 导入');
+            return null;
+          }
+          return parseExcelDeltasBase64Responsive(browserFile.base64);
         })()
         : await (async () => {
           const file = await DocumentPicker.getDocumentAsync({
@@ -849,6 +856,7 @@ export default function App() {
             copyToCacheDirectory: true,
           });
           if (file.canceled) {
+            notifyFileSelectionCanceled('Excel 导入');
             return null;
           }
           return parseExcelDeltas(file.assets[0].uri);
@@ -875,6 +883,7 @@ export default function App() {
       if (isWeb) {
         const browserFile = await pickBrowserFileAsBase64('image/*');
         if (!browserFile) {
+          notifyFileSelectionCanceled('图纸导入');
           return;
         }
         setBusy('准备图纸');
@@ -892,6 +901,7 @@ export default function App() {
           quality: 1,
         });
         if (result.canceled) {
+          notifyFileSelectionCanceled('图纸导入');
           return;
         }
         const asset = result.assets[0];
@@ -1115,6 +1125,7 @@ export default function App() {
         ? await pickBrowserFileAsBase64('.zip,application/zip,application/x-zip-compressed')
         : null;
       if (isWeb && !backupFile) {
+        notifyFileSelectionCanceled('完整备份导入');
         return;
       }
       const parsedBackup = backupFile
@@ -1125,6 +1136,7 @@ export default function App() {
             copyToCacheDirectory: true,
           });
           if (file.canceled) {
+            notifyFileSelectionCanceled('完整备份导入');
             return null;
           }
           return parseBackupZip(file.assets[0].uri);

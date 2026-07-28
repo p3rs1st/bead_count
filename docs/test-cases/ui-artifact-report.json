@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T06:53:45.289Z",
+  "generatedAt": "2026-07-28T06:58:53.623Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5a624e10f6b1eb93e100e593b81484e529b68131b4b3280b401a1aad0ab9078a"
+      "sha256": "8bff97bb3678db20f7da0ea1a1100626ef49e26833b09bb1c174122f00a6aee9"
     },
     {
       "file": "App.tsx",
-      "sha256": "db570d94f8b9cdbf7c2a471125707ff54e54ca760d372c527558b7925d83cc70"
+      "sha256": "aeee5a7cc2acf1ae81f34afeb7508a305446d35176bd87a144930c8ade030ced"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e6e907a779e790f6c211390baaaeb65b994a36a23245d935053530ece5df79ba"
+      "sha256": "77505c846b22f8d7d932bab1a84fd7524120710d21f10d385b53b4f2084eef39"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35400,
+      "bytes": 35230,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 33177,
+      "bytes": 33153,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 22521,
+      "bytes": 22523,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 133422,
+      "bytes": 130175,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78308,
+      "bytes": 78759,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 80268,
+      "bytes": 81721,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 54580,
+      "bytes": 54611,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 463270,
+      "bytes": 465907,
       "width": 1081,
       "height": 1999
     },
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 15,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 15,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -681,6 +681,7 @@
           "pattern import shows busy live region before image selection completes",
           "pattern name input is read-only while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
+          "file picker cancellation shows a completion notice and clears busy state",
           "long file-based actions still show completion notices after fixture selection"
         ],
         "reportCount": 2
