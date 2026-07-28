@@ -47,7 +47,7 @@ npm run test:native-unblocker
 npm run test:native-device-evidence
 npm run test:native-fixture-staging
 npm run test:native-app-launch-prep
-npm run test:native-case-evidence
+CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=no-device-probe npm run test:native-case-evidence
 npm run test:native-result-draft
 npm run test:native-result-apply
 npm run test:native-result-apply-negative
@@ -366,6 +366,7 @@ Generated cases in `scripts/verify-core.ts`:
 
 27. Native case evidence capture:
    - Uses `CASE_ID=<manual-case-id> CAPTURE_LABEL=<short-label> npm run test:native-case-evidence` to capture current-screen, focus/activity, and logcat artifacts for a specific manual case.
+   - The local audit runs `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=no-device-probe npm run test:native-case-evidence` so the saved report records a representative capture attempt, or the current no-device blocker.
    - Saves `docs/test-cases/native-case-evidence-capture-report.json`.
    - This is an evidence capture helper only; it does not update `manual-native-results.json` or mark cases as passed.
 

@@ -9,6 +9,7 @@ type Step = {
   command: string;
   purpose: string;
   requiredArtifacts: string[];
+  env?: Record<string, string>;
   timeoutMs?: number;
   reuseExistingArtifacts?: boolean;
 };
@@ -125,7 +126,11 @@ const steps: Step[] = [
     id: "native-case-evidence",
     command: "npm run test:native-case-evidence",
     purpose:
-      "Validate per-case native evidence capture commands, or collect current-screen/logcat artifacts when CASE_ID and a device are supplied.",
+      "Attempt representative per-case native evidence capture, or record the current no-device blocker.",
+    env: {
+      CASE_ID: "native-pattern-generated-grid",
+      CAPTURE_LABEL: "no-device-probe",
+    },
     requiredArtifacts: ["docs/test-cases/native-case-evidence-capture-report.json"],
   },
   {
@@ -202,6 +207,10 @@ const runStep = (step: Step) => {
     : spawnSync("bash", ["-lc", step.command], {
         cwd: process.cwd(),
         encoding: "utf8",
+        env: {
+          ...process.env,
+          ...step.env,
+        },
         timeout: step.timeoutMs ?? 120000,
       });
   const finishedAt = new Date().toISOString();
@@ -217,6 +226,7 @@ const runStep = (step: Step) => {
   const stepResult = {
     id: step.id,
     command: step.command,
+    env: step.env,
     purpose: step.purpose,
     startedAt,
     finishedAt,
