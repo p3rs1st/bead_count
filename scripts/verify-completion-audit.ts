@@ -537,8 +537,10 @@ const expectedFeatureEntryEvidence = [
     checkedItems: [
       "query by MARD",
       "COCO query through UI",
+      "query result shows low-stock status",
       "query result fills single-edit inputs",
       "unknown color query shows an explicit empty state",
+      "unknown color query shows no stock status",
     ],
     screenshotCount: 4,
     reportCount: 4,

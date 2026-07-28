@@ -734,12 +734,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("Z999");
   await expect(page.getByText("未找到该色号")).toBeVisible();
+  await expect(page.getByText("无法判断库存状态")).toBeVisible();
   await expect(page.getByText("-", { exact: true }).first()).toBeVisible();
 
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("低库存 · 建议补到 10 个")).toBeVisible();
   await page.getByLabel("编辑查询颜色").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("B2");
@@ -781,8 +783,10 @@ test("single and batch inventory edits plus account creation work from UI contro
         "invalid single inventory edit shows failure notice and preserves inventory",
         "invalid batch inventory edit shows failure notice and preserves inventory",
         "COCO query through UI",
+        "query result shows low-stock status",
         "query result fills single-edit inputs",
         "unknown color query shows an explicit empty state",
+        "unknown color query shows no stock status",
         "account creation and switch through UI",
         "transient inventory inputs reset after account switch",
       ],

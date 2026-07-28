@@ -462,6 +462,13 @@ export default function App() {
       ? '未找到该色号'
       : '请选择或输入 MARD/COCO 色号';
   const queryResultCount = queryColor ? String(queryInventoryItem?.count ?? 0) : '-';
+  const queryResultStatus = queryColor
+    ? (queryInventoryItem?.count ?? 0) <= lowStockThreshold
+      ? `低库存 · 建议补到 ${lowStockThreshold} 个`
+      : '库存充足'
+    : hasQueryInput
+      ? '无法判断库存状态'
+      : '';
   const singlePreview = useMemo(() => {
     const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
     if (!delta || !String(singleDelta).trim()) {
@@ -1256,7 +1263,10 @@ export default function App() {
               />
             </View>
             <View style={styles.queryResultCard}>
-              <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
+              <View style={styles.queryResultBody}>
+                <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
+                {queryResultStatus ? <Text style={styles.itemMeta}>{queryResultStatus}</Text> : null}
+              </View>
               <Text style={styles.queryResultCount}>{queryResultCount}</Text>
               <Pressable
                 style={[styles.compactSecondaryButton, (!queryColor || isBusy) && styles.disabledButton]}
@@ -2293,8 +2303,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
-  queryResultLabel: {
+  queryResultBody: {
     flex: 1,
+  },
+  queryResultLabel: {
     color: '#52616F',
     fontSize: 14,
     fontWeight: '600',

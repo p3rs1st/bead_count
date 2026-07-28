@@ -89,8 +89,10 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "invalid single inventory edit shows failure notice and preserves inventory",
     "invalid batch inventory edit shows failure notice and preserves inventory",
     "COCO query through UI",
+    "query result shows low-stock status",
     "query result fills single-edit inputs",
     "unknown color query shows an explicit empty state",
+    "unknown color query shows no stock status",
     "account creation and switch through UI",
     "transient inventory inputs reset after account switch",
   ],
@@ -538,8 +540,10 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     checkedItems: [
       "query by MARD",
       "COCO query through UI",
+      "query result shows low-stock status",
       "query result fills single-edit inputs",
       "unknown color query shows an explicit empty state",
+      "unknown color query shows no stock status",
     ],
   },
   {
