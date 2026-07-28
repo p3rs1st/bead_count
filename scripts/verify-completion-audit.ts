@@ -3200,6 +3200,8 @@ assert.equal(manualPlanNegativeReport.passed, true, "manual negative verificatio
 const requiredManualNegativeCases = [
   "summary-status-mismatch",
   "executed-at-not-iso",
+  "summary-window-reversed",
+  "executed-at-outside-summary-window",
   "todo-placeholder-in-executed-result",
   "duplicate-evidence",
   "absolute-evidence-path",

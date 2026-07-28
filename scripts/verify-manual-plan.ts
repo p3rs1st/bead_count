@@ -103,15 +103,28 @@ const assertNoNotesTemplatePlaceholder = (label: string, value: string) => {
   assert(!hasNotesTemplatePlaceholder(value), `${label} still contains a notes-template placeholder`);
 };
 const isTemplateEvidencePath = (value: string) => /\.template\./.test(value);
-const assertIsoTimestamp = (label: string, value: string) => {
-  assert(!Number.isNaN(Date.parse(value)), `${label} is not a parseable timestamp: ${value}`);
+const parseIsoTimestampMs = (label: string, value: string) => {
+  const timestampMs = Date.parse(value);
+  assert(!Number.isNaN(timestampMs), `${label} is not a parseable timestamp: ${value}`);
   assert(/\d{4}-\d{2}-\d{2}T/.test(value), `${label} should be recorded as an ISO-like timestamp: ${value}`);
+  return timestampMs;
 };
-const assertExecutionWindow = (value: string) => {
+const assertIsoTimestamp = (label: string, value: string) => {
+  parseIsoTimestampMs(label, value);
+};
+const assertExecutionWindow = (value: string, executedResults: ManualResult[]) => {
   const [start, end] = value.split("/");
   assert(start && end, `manual summary executionWindow must be a timestamp range: ${value}`);
-  assertIsoTimestamp("manual summary executionWindow start", start);
-  assertIsoTimestamp("manual summary executionWindow end", end);
+  const startMs = parseIsoTimestampMs("manual summary executionWindow start", start);
+  const endMs = parseIsoTimestampMs("manual summary executionWindow end", end);
+  assert(startMs <= endMs, "manual summary executionWindow start must not be after end");
+  for (const result of executedResults) {
+    const executedAtMs = parseIsoTimestampMs(`${result.caseId} executedAt`, result.executedAt);
+    assert(
+      executedAtMs >= startMs && executedAtMs <= endMs,
+      `${result.caseId} executedAt must fall within manual summary executionWindow`,
+    );
+  }
 };
 
 const pngChannels = (colorType: number) => {
@@ -558,9 +571,10 @@ assert.equal(
   "manual summary overallStatus must match required case result statuses",
 );
 if (results.summary.overallStatus !== "pending") {
+  const executedResults = requiredResults.filter((result) => ["passed", "blocked", "failed"].includes(result.status));
   assert(results.summary.testedBy.trim().length > 0, "manual summary testedBy must be filled for executed results");
   assert(results.summary.executionWindow.trim().length > 0, "manual summary executionWindow must be filled for executed results");
-  assertExecutionWindow(results.summary.executionWindow);
+  assertExecutionWindow(results.summary.executionWindow, executedResults);
   assert(results.summary.environments.length > 0, "manual summary environments must be filled for executed results");
   assertNoTodoPlaceholder("manual summary completionClaim", results.summary.completionClaim);
   assertNoTodoPlaceholder("manual summary testedBy", results.summary.testedBy);

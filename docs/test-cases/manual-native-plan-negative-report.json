@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T00:11:19.050Z",
+  "generatedAt": "2026-07-28T00:17:55.857Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "8c1ab0866bc4548f5ba5ea659034c42f30a54a6186bc09fcd1f2451da41b40d6"
+      "sha256": "f1f03b6530cb89e79ea9217e68cb0a3748420c0a5a4b9f7d83aa687a838d46d4"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "3ccb01268e09b70c55862a22ff1063bfb269aeaa72093c542123f9c93098a4d8"
+      "sha256": "9fc45f4d20e652edf8faea7fa7e0d3df92f1ae7d9aacbaab2a57bec5e610fb30"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 20,
+  "caseCount": 22,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -46,6 +46,50 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "executedAt should be recorded as an ISO-like timestamp",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "summary-window-reversed",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "manual summary executionWindow start must not be after end",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "executed-at-outside-summary-window",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "executedAt must fall within manual summary executionWindow",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -183,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:630:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:644:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",

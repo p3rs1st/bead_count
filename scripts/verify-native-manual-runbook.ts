@@ -257,6 +257,8 @@ const requiredLiterals = [
   "Use an ISO-like timestamp for `executedAt`",
   "any `blocked` case means `blocked`",
   "summary.executionWindow` must be a start/end ISO-like timestamp range",
+  "the start must not be after the end",
+  "every executed case `executedAt` must fall inside that window",
   "summary.overallStatus",
   "summary.completionClaim",
   "A `passed` summary must not retain blocked-runtime language",

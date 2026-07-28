@@ -194,7 +194,7 @@ const markSummaryPassed = (results: ManualResults) => {
   results.summary.overallStatus = "passed";
   results.summary.completionClaim = "All required native/manual cases passed with real-device evidence in this negative verifier fixture.";
   results.summary.testedBy = "TRAE CLI";
-  results.summary.executionWindow = "2026-07-28T00:00:00Z/2026-07-28T00:01:00Z";
+  results.summary.executionWindow = "2026-07-28T00:00:00Z/2026-07-28T01:00:00Z";
   results.summary.environments = ["Real Android device fixture for negative verifier"];
 };
 
@@ -229,6 +229,20 @@ const negativeCases: NegativeCase[] = [
     expectedError: /executedAt should be recorded as an ISO-like timestamp/,
     mutate: (results) => {
       results.results[0].executedAt = "2026-07-28 00:28:30";
+    },
+  },
+  {
+    id: "summary-window-reversed",
+    expectedError: /manual summary executionWindow start must not be after end/,
+    mutate: (results) => {
+      results.summary.executionWindow = "2026-07-28T01:00:00Z/2026-07-28T00:00:00Z";
+    },
+  },
+  {
+    id: "executed-at-outside-summary-window",
+    expectedError: /executedAt must fall within manual summary executionWindow/,
+    mutate: (results) => {
+      results.summary.executionWindow = "2026-07-28T00:00:00Z/2026-07-28T00:01:00Z";
     },
   },
   {
