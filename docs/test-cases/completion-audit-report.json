@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T04:18:53.116Z",
+  "generatedAt": "2026-07-28T04:23:17.077Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -716,7 +716,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "c868797338eefac78165a7651864918e4bd91bbfbd15484370844a07c72e401c"
+          "sha256": "2a8bb6a19a9d1ccd82b7fad40f7cfad2ea57f5a500fdc980fe7d8f0a7989977a"
         },
         {
           "file": "playwright.config.ts",
@@ -730,7 +730,7 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "743399694e7ef7642996d8be67c2afc6b8c476d48f589261b617da2ee2678377"
+          "sha256": "2b585233952130c6c1247ff4f98f3e20d3623a7e53445c1a7e2d1322475e3568"
         },
         {
           "file": "App.tsx",
@@ -738,7 +738,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "c868797338eefac78165a7651864918e4bd91bbfbd15484370844a07c72e401c"
+          "sha256": "2a8bb6a19a9d1ccd82b7fad40f7cfad2ea57f5a500fdc980fe7d8f0a7989977a"
         },
         {
           "file": "src/lib/files.ts",
@@ -812,7 +812,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "6c7d98db6ecc2efa2778794a8fe8c93bbb9e88cea22eed0c6dc176d40e990b99"
+          "sha256": "aaf81c2c79428af62fe878f275f4dfc8581792f5faf9985794690be9a80b4dfb"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -1137,6 +1137,7 @@
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
       "web Excel import fixture exists and is non-empty",
       "web backup import ZIP fixture exists and is non-empty",
+      "web corrupt manifest backup fixture exists and is non-empty",
       "web invalid pattern fixture exists and is non-empty"
     ],
     "visualReviewScreenshots": 18,

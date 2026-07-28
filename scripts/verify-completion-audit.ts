@@ -307,6 +307,13 @@ const expectedCompletionNoticeEvidence = [
     checkedItem: "invalid backup import shows friendly failure notice and preserves account data",
     reportCount: 2,
   },
+  {
+    id: "corrupt-backup-manifest-import",
+    action: "backup import with corrupt manifest JSON",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "corrupt backup manifest shows friendly failure notice and preserves account data",
+    reportCount: 2,
+  },
 ];
 const expectedBusyProtectedActionEvidence = [
   {
@@ -1838,6 +1845,7 @@ assert(
     uiArtifactReport.assertions.includes(
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     ) &&
+    uiArtifactReport.assertions.includes("web corrupt manifest backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web invalid pattern fixture exists and is non-empty"),
   "UI artifact report must keep structured interaction assertions",
 );
@@ -1852,6 +1860,12 @@ assert(
 assert(
   uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-invalid-backup.zip" && fixture.bytes > 0),
   "UI artifact report must record invalid backup fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some(
+    (fixture) => fixture.file === "docs/test-cases/ui/web-corrupt-manifest-backup.zip" && fixture.bytes > 0,
+  ),
+  "UI artifact report must record corrupt manifest backup fixture",
 );
 assert.deepEqual(
   actualVisualReviewScreenshotIds,

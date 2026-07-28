@@ -40,6 +40,7 @@ const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
 const WEB_EMPTY_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-empty-deltas.xlsx");
 const WEB_INVALID_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-invalid-backup.zip");
+const WEB_CORRUPT_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-corrupt-manifest-backup.zip");
 const WEB_INVALID_PATTERN_PATH = path.join(UI_ARTIFACT_DIR, "invalid-pattern.txt");
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   GENERATED_LEGEND_PATTERN_PATH,
@@ -442,6 +443,10 @@ test.beforeAll(async () => {
     },
   );
   writeFileSync(WEB_IMPORT_BACKUP_PATH, Buffer.from(base64, "base64"));
+  const corruptManifestZip = new JSZip();
+  corruptManifestZip.file("bead-count-backup.json", "{not valid json");
+  const corruptManifestBase64 = await corruptManifestZip.generateAsync({ type: "base64" });
+  writeFileSync(WEB_CORRUPT_MANIFEST_BACKUP_PATH, Buffer.from(corruptManifestBase64, "base64"));
 });
 
 test("inventory, query, patterns, data, and accounts render without layout regressions", async ({ page }, testInfo) => {
@@ -944,6 +949,16 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
 
+  await page.getByText("数据", { exact: true }).click();
+  const corruptManifestFileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await (await corruptManifestFileChooserPromise).setFiles(WEB_CORRUPT_MANIFEST_BACKUP_PATH);
+  await expect(operationNotice(page)).toContainText("导入数据");
+  await expect(operationNotice(page)).toContainText("备份文件清单无法解析，请重新导出完整备份后再导入。");
+  await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import-report.json`),
     `${JSON.stringify({
@@ -956,10 +971,12 @@ test("full backup import merges inventory and patterns into the active web accou
         "source account remains isolated after importing into the backup account",
         "visible completion notice after backup import",
         "invalid backup import shows friendly failure notice and preserves account data",
+        "corrupt backup manifest shows friendly failure notice and preserves account data",
       ],
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
       invalidBackupFixture: path.relative(process.cwd(), WEB_INVALID_BACKUP_PATH),
+      corruptManifestBackupFixture: path.relative(process.cwd(), WEB_CORRUPT_MANIFEST_BACKUP_PATH),
     }, null, 2)}\n`,
   );
 });
