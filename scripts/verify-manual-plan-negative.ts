@@ -351,6 +351,8 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
   ensureTemporaryBaseDeviceEvidence();
   return [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, notesEvidence, makeCaseSpecificImageEvidence(caseId)];
 };
+const PASSED_ENVIRONMENT =
+  "Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture";
 const markSummaryPassed = (results: ManualResults) => {
   results.summary.overallStatus = "passed";
   results.summary.completionClaim = "All required native/manual cases passed with real-device evidence in this negative verifier fixture.";
@@ -480,7 +482,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
         result.observations = "Passed with real-device evidence.";
       }
@@ -499,7 +501,62 @@ const negativeCases: NegativeCase[] = [
       results.summary.completionClaim = "All cases passed, but no real-device evidence was recorded.";
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
+    id: "passed-environment-missing-package",
+    expectedError: /passed environment must include app package com\.anonymous\.bead_count/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment =
+          "Real Android device model Pixel 6, Android 15 SDK 35, source revision negative-fixture-sha, build debug negative-fixture";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
+    id: "passed-environment-missing-device-model",
+    expectedError: /passed environment must identify the native device or stable simulator|passed environment must include a device or simulator model/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment =
+          "Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
+    id: "passed-environment-missing-android-version",
+    expectedError: /passed environment must include Android OS or SDK version/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment =
+          "Real Android device model Pixel 6, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
+    id: "passed-environment-missing-build-source",
+    expectedError: /passed environment must include app build or source revision/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded";
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -514,7 +571,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = [path.relative(process.cwd(), flatPngPath), ...makeCleanPassedEvidenceFor(result.caseId)];
       }
@@ -527,7 +584,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = [...cleanPassedEvidence, makeCaseNotesEvidence(result.caseId)];
       }
@@ -540,7 +597,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -567,7 +624,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -584,7 +641,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -618,7 +675,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -634,7 +691,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId).filter((evidencePath) => evidencePath !== BASE_DEVICE_EVIDENCE[2]);
       }
@@ -647,7 +704,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -661,7 +718,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -678,7 +735,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -704,7 +761,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -732,7 +789,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -746,7 +803,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -760,7 +817,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -777,7 +834,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -794,7 +851,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId).map((evidencePath) =>
           evidencePath.endsWith(`${result.caseId}-notes.txt`) ? makeTempCaseNotesEvidence(result.caseId) : evidencePath,
@@ -809,7 +866,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         if (result.caseId === "human-visual-review") {
           result.evidence = makeCleanPassedEvidenceFor(result.caseId);
@@ -827,7 +884,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         if (result.caseId === "human-visual-review") {
           result.evidence = makeCleanPassedEvidenceFor(result.caseId);
@@ -850,7 +907,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -868,7 +925,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -886,7 +943,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -904,7 +961,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -928,7 +985,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         if (result.caseId === "human-visual-review") {
           result.evidence = makeCleanPassedEvidenceFor(result.caseId);
@@ -951,7 +1008,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -974,7 +1031,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1000,7 +1057,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1023,7 +1080,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1052,7 +1109,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1081,7 +1138,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         if (result.caseId === "human-visual-review") {
           result.evidence = [
@@ -1104,7 +1161,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         if (result.caseId === "human-visual-review") {
           result.evidence = [
@@ -1128,7 +1185,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1146,7 +1203,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1164,7 +1221,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1182,7 +1239,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1206,7 +1263,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1231,7 +1288,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1248,7 +1305,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
@@ -1269,7 +1326,7 @@ const negativeCases: NegativeCase[] = [
       markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
-        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.environment = PASSED_ENVIRONMENT;
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }

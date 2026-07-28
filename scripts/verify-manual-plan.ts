@@ -690,6 +690,27 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
   }
 };
 
+const assertPassedEnvironmentCoverage = (result: ManualResult) => {
+  assert(/com\.anonymous\.bead_count/.test(result.environment), `${result.caseId} passed environment must include app package com.anonymous.bead_count`);
+  assert(/Android/i.test(result.environment), `${result.caseId} passed environment must identify the Android runtime`);
+  assert(
+    /device|simulator|emulator/i.test(result.environment),
+    `${result.caseId} passed environment must identify the native device or stable simulator`,
+  );
+  assert(
+    /model|Pixel|SM-|sdk_gphone|emulator|simulator/i.test(result.environment),
+    `${result.caseId} passed environment must include a device or simulator model`,
+  );
+  assert(
+    /OS|Android\s+\d+|SDK\s+\d+/i.test(result.environment),
+    `${result.caseId} passed environment must include Android OS or SDK version`,
+  );
+  assert(
+    /build|source|commit|revision|sha/i.test(result.environment),
+    `${result.caseId} passed environment must include app build or source revision`,
+  );
+};
+
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
 
@@ -812,6 +833,7 @@ for (const result of results.results) {
         !/no real-device evidence|no adb device|FallbackHome|ANR|not usable/i.test(result.environment),
         `${result.caseId} passed environment still describes blocked runtime evidence`,
       );
+      assertPassedEnvironmentCoverage(result);
       assertPassedCaseOutcomeCoverage(result);
     }
   } else {

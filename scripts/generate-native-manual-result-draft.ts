@@ -184,7 +184,8 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
     status: "pending",
     tester: "TODO: tester name after real-device execution",
     executedAt: "TODO: ISO timestamp after real-device execution",
-    environment: "TODO: device or stable simulator model, OS version, app build, and package state",
+    environment:
+      "TODO: Android device or stable simulator model, Android OS/SDK version, app package com.anonymous.bead_count, and app build or source revision",
     evidence,
     requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
     observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist.`,
@@ -201,8 +202,8 @@ const draft = {
     testedBy: "TODO: tester name after real-device execution",
     executionWindow: "TODO: execution window after real-device execution",
     environments: [
-      "TODO: real Android device or stable emulator details",
-      "TODO: app package com.anonymous.bead_count and build/source revision",
+      "TODO: real Android device or stable emulator model plus Android OS/SDK version",
+      "TODO: app package com.anonymous.bead_count plus app build/source revision",
     ],
   },
   results,

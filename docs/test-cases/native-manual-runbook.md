@@ -219,7 +219,7 @@ Run `npm run test:native-result-apply-negative` before relying on this write pat
 For every executed case:
 
 - Set `status` to `passed`, `failed`, or `blocked`.
-- Fill `tester`, `executedAt`, and `environment`.
+- Fill `tester`, `executedAt`, and `environment`. For `passed` results, `environment` must identify the Android device or stable simulator model, Android OS or SDK version, app package `com.anonymous.bead_count`, and the app build or source revision under test.
 - Use an ISO-like timestamp for `executedAt`, for example `2026-07-28T09:30:00+08:00`.
 - Add repo-relative evidence paths.
 - Write concrete observations. For `passed`, do not leave blocked-runtime language such as no-device, FallbackHome, ANR, pending, or cannot execute.
