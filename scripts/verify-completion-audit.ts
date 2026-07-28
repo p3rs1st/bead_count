@@ -442,7 +442,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 16,
+    sourceCheckCount: 17,
   },
   {
     id: "backup-export",
@@ -618,6 +618,7 @@ const expectedFeatureEntryEvidence = [
       "fractional single inventory amount is rejected without changing inventory",
       "fractional and zero batch row amounts are ignored without changing inventory",
       "batch preview rejects rows without shared or row quantities",
+      "invalid shared batch quantity shows a specific preview and notice",
       "low stock warning highlights colors at or below threshold",
       "low stock warning shows total replenishment amount",
       "low stock warning shows per-color replenishment amount",

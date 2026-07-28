@@ -111,7 +111,8 @@ const contracts: FeedbackContract[] = [
     sourceChecks: [
       { file: "App.tsx", snippet: "await runBusy('保存库存', () => applyInventoryDeltas([delta]));" },
       { file: "App.tsx", snippet: "const ignoredDetail = preview.ignored" },
-      { file: "App.tsx", snippet: "await runBusy('保存库存', () => applyInventoryDeltas(preview.deltas, '批量库存已更新', ignoredDetail));" },
+      { file: "App.tsx", snippet: "共享数量需填写非 0 整数" },
+      { file: "App.tsx", snippet: "applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`)" },
       { file: "App.tsx", snippet: "notify('无法操作', '请填写 mard 或 coco，并填写非 0 整数数量。', 'error');" },
       { file: "App.tsx", snippet: "detail ? `请填写 MARD 或 COCO，并填写非 0 整数数量。${detail}` : '请填写 MARD 或 COCO，并填写非 0 整数数量。'" },
       { file: "App.tsx", snippet: "notify(title, `已处理 ${deltas.length} 种拼豆。${detail ?? ''}`);" },
@@ -131,6 +132,7 @@ const contracts: FeedbackContract[] = [
           "invalid single inventory edit shows failure notice and preserves inventory",
           "fractional single inventory amount is rejected without changing inventory",
           "fractional and zero batch row amounts are ignored without changing inventory",
+          "invalid shared batch quantity shows a specific preview and notice",
           "invalid batch inventory edit shows actionable failure notice and preserves inventory",
         ],
       },

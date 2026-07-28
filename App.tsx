@@ -199,7 +199,10 @@ const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPrevie
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
   const lines = codes.split(/\n+/).map((line) => line.trim()).filter(Boolean);
-  if (sharedAmount !== null && !Number.isFinite(sharedAmount)) {
+  if (
+    sharedAmount !== null &&
+    (!Number.isFinite(sharedAmount) || !Number.isInteger(sharedAmount) || sharedAmount === 0)
+  ) {
     return {
       deltas: [],
       ignored: lines.length,
@@ -843,14 +846,18 @@ export default function App() {
       return;
     }
     const preview = buildBatchPreview(batchCodes, batchDelta);
+    const invalidSharedAmountDetail = preview.invalidSharedAmount ? '共享数量需填写非 0 整数。' : '';
     const ignoredDetail = preview.ignored
       ? `已忽略 ${preview.ignored} 行${preview.firstIgnoredLine ? `，首行：${preview.firstIgnoredLine}` : ''}。`
       : '';
     if (!preview.deltas.length) {
-      await applyInventoryDeltas(preview.deltas, '批量库存已更新', ignoredDetail);
+      await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
       return;
     }
-    await runBusy('保存库存', () => applyInventoryDeltas(preview.deltas, '批量库存已更新', ignoredDetail));
+    await runBusy(
+      '保存库存',
+      () => applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`),
+    );
     setBatchDelta('');
   };
 
@@ -1805,7 +1812,9 @@ export default function App() {
               <View style={styles.batchPreviewCard} accessibilityLabel="批量预览">
                 <Text style={styles.batchPreviewLabel}>批量预览</Text>
                 <Text style={styles.batchPreviewText}>
-                  {batchPreview.count
+                  {batchPreview.invalidSharedAmount
+                    ? '共享数量需填写非 0 整数'
+                    : batchPreview.count
                     ? `将处理 ${batchPreview.count} 种，合计 ${batchPreview.totalDelta >= 0 ? '+' : ''}${batchPreview.totalDelta}`
                     : '没有可处理的有效颜色或数量'}
                 </Text>

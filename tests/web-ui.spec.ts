@@ -907,11 +907,12 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("bad line");
   await batchDeltaInput(page).fill("abc");
-  await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
+  await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · bad line");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
+  await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("bad line");
   await expect(batchDeltaInput(page)).toHaveValue("abc");
@@ -1016,6 +1017,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "fractional single inventory amount is rejected without changing inventory",
         "fractional and zero batch row amounts are ignored without changing inventory",
         "batch preview rejects rows without shared or row quantities",
+        "invalid shared batch quantity shows a specific preview and notice",
         "low stock warning highlights colors at or below threshold",
         "low stock warning shows total replenishment amount",
         "low stock warning shows per-color replenishment amount",

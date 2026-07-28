@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T14:53:07.005Z",
+  "generatedAt": "2026-07-28T14:59:54.977Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "907064ba1cc6bad369ade64f49ca6e29497f1883839ad9a3ea5db9e67cd24095"
+      "sha256": "6c76701f14d9a8b64bccbfdbb98bb86faea2f512666c87d6d9f7dff201c47c93"
     },
     {
       "file": "App.tsx",
-      "sha256": "68f48dd7a13467ffaebdf9d02885614145f94aeb38b705903d5cda7e9688b9fb"
+      "sha256": "88027e17cef84015daeba4c7e82caaa02b4950bbdca06e6f060839a328f4156e"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2448d6811c487dbfde438da9f6a704f1b89fff4700c91b8dfdba0bac998456c1"
+      "sha256": "d187b94a9071d78fccbc47673ad04a2f1652d4004fe9a42549a878c5db1480ba"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 36614,
+      "bytes": 36731,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 28995,
+      "bytes": 28996,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 29004,
+      "bytes": 35992,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 60353,
+      "bytes": 94595,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 43,
+      "checkedCount": 44,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 43,
+      "checkedCount": 44,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -668,7 +668,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 16
+        "sourceCheckCount": 17
       },
       {
         "id": "backup-export",
@@ -893,6 +893,7 @@
           "fractional single inventory amount is rejected without changing inventory",
           "fractional and zero batch row amounts are ignored without changing inventory",
           "batch preview rejects rows without shared or row quantities",
+          "invalid shared batch quantity shows a specific preview and notice",
           "low stock warning highlights colors at or below threshold",
           "low stock warning shows total replenishment amount",
           "low stock warning shows per-color replenishment amount",
