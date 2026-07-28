@@ -285,6 +285,35 @@ const buildGridPattern = () => {
   });
 };
 
+const buildVariableCellGridPattern = () => {
+  const red = hexToRgb(findPaletteColorByMard("F2")?.hex ?? "#F73D48");
+  const green = hexToRgb(findPaletteColorByMard("B2")?.hex ?? "#64F343");
+  const blue = hexToRgb(findPaletteColorByMard("C5")?.hex ?? "#06ABE3");
+  const columns = 12;
+  const rows = 9;
+  const cellWidth = 23;
+  const cellHeight = 31;
+  const line = { r: 120, g: 120, b: 120 };
+  const paper = { r: 255, g: 255, b: 255 };
+  return encodeJpeg(columns * cellWidth + 1, rows * cellHeight + 1, (x, y) => {
+    if (x % cellWidth === 0 || y % cellHeight === 0) {
+      return line;
+    }
+    const column = Math.floor(x / cellWidth);
+    const row = Math.floor(y / cellHeight);
+    if (row < 3) {
+      return red;
+    }
+    if (row < 6 && column < 8) {
+      return green;
+    }
+    if (row >= 6 && column < 4) {
+      return blue;
+    }
+    return paper;
+  });
+};
+
 const buildLegendPriorityPattern = () => {
   const width = 720;
   const height = 720;
@@ -594,6 +623,14 @@ const runRecognitionChecks = async () => {
   assert.equal(counts.get("B2"), 30, `grid recognition counts green cells: ${JSON.stringify(gridResult.beads)}`);
   assert.equal(counts.get("C5"), 15, `grid recognition ignores white paper cells: ${JSON.stringify(gridResult.beads)}`);
 
+  const variableCellGridPatternBase64 = buildVariableCellGridPattern();
+  const variableCellGridResult = await recognizePatternImageBase64(variableCellGridPatternBase64);
+  assert.equal(variableCellGridResult.method, "grid-color-count", "variable-size grid image still uses cell color counting");
+  const variableCounts = new Map(variableCellGridResult.beads.map((item) => [item.mard, item.count]));
+  assert.equal(variableCounts.get("F2"), 36, `variable grid counts red cells by cell, not pixel area: ${JSON.stringify(variableCellGridResult.beads)}`);
+  assert.equal(variableCounts.get("B2"), 24, `variable grid counts green cells by cell, not pixel area: ${JSON.stringify(variableCellGridResult.beads)}`);
+  assert.equal(variableCounts.get("C5"), 12, `variable grid counts blue cells by cell, not pixel area: ${JSON.stringify(variableCellGridResult.beads)}`);
+
   const legendPatternBase64 = buildLegendPriorityPattern();
   const legendResult = await recognizePatternImageBase64(legendPatternBase64, gridPatternBase64);
   assert.equal(legendResult.method, "legend-usage", "complete legend usage must take priority over grid color counting");
@@ -605,7 +642,14 @@ const runRecognitionChecks = async () => {
   assert.equal(legendCounts.get("G1"), 4, `legend priority reads G1 count: ${JSON.stringify(legendResult.beads)}`);
   assert.equal(legendCounts.get("H7"), 2, `legend priority reads H7 count: ${JSON.stringify(legendResult.beads)}`);
 
-  return { gridPatternBase64, gridResult, legendPatternBase64, legendResult };
+  return {
+    gridPatternBase64,
+    gridResult,
+    variableCellGridPatternBase64,
+    variableCellGridResult,
+    legendPatternBase64,
+    legendResult,
+  };
 };
 
 const saveArtifacts = (
@@ -616,8 +660,10 @@ const saveArtifacts = (
   mkdirSync(PATTERN_DIR, { recursive: true });
   const generatedAt = new Date().toISOString();
   const gridImagePath = path.join(PATTERN_DIR, "generated-grid-pattern.jpg");
+  const variableCellGridImagePath = path.join(PATTERN_DIR, "generated-variable-cell-grid-pattern.jpg");
   const legendImagePath = path.join(PATTERN_DIR, "generated-legend-priority-pattern.jpg");
   writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
+  writeFileSync(variableCellGridImagePath, Buffer.from(recognition.variableCellGridPatternBase64, "base64"));
   writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
   writeFileSync(
     path.join(ARTIFACT_DIR, "core-report.json"),
@@ -650,6 +696,8 @@ const saveArtifacts = (
           "grid-color-count method",
           "F2=40, B2=30, C5=15",
           "white cells ignored",
+          "non-29px rectangular grid cells counted by detected grid lines",
+          "variable grid counts F2=36, B2=24, C5=12",
           "generated complete legend usage labels",
           "legend-usage priority over conflicting grid counts",
           "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
@@ -657,12 +705,14 @@ const saveArtifacts = (
       },
       artifacts: {
         generatedGridPattern: "docs/test-cases/patterns/generated-grid-pattern.jpg",
+        generatedVariableCellGridPattern: "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
         generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
       },
       inventoryResults: inventory,
       fileResults: files,
       recognitionResults: {
         grid: recognition.gridResult,
+        variableCellGrid: recognition.variableCellGridResult,
         legendPriority: recognition.legendResult,
       },
     }, null, 2)}\n`,

@@ -53,6 +53,15 @@ type LegendRecognition = {
   parsedCount: number;
 };
 
+type GridLineBounds = {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+  verticalLines: number[];
+  horizontalLines: number[];
+};
+
 const hexToRgb = (hex: string) => {
   const normalized = hex.replace("#", "");
   if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) {
@@ -213,29 +222,58 @@ const recognizeByPalette = async (
     }));
 };
 
-const findGridBounds = (pixels: SampledPixel[], imageWidth: number, imageHeight: number) => {
-  const xCounts = new Array(imageWidth).fill(0);
-  const yCounts = new Array(imageHeight).fill(0);
-  pixels.forEach((pixel) => {
-    if (isGridLine(pixel)) {
-      xCounts[pixel.x] += 1;
-      yCounts[pixel.y] += 1;
+const compactLinePositions = (positions: number[]) => {
+  const lines: number[] = [];
+  let current: number[] = [];
+
+  positions.forEach((position) => {
+    if (!current.length || position <= current[current.length - 1] + 1) {
+      current.push(position);
+      return;
     }
+    lines.push(Math.round(current.reduce((sum, value) => sum + value, 0) / current.length));
+    current = [position];
   });
 
-  const xThreshold = imageHeight * 0.22;
-  const yThreshold = imageWidth * 0.22;
+  if (current.length) {
+    lines.push(Math.round(current.reduce((sum, value) => sum + value, 0) / current.length));
+  }
+
+  return lines;
+};
+
+const findGridBounds = (image: ReturnType<typeof decodeJpegPixels>): GridLineBounds | null => {
+  const xCounts = new Array(image.width).fill(0);
+  const yCounts = new Array(image.height).fill(0);
+  for (let y = 0; y < image.height; y += 1) {
+    for (let x = 0; x < image.width; x += 1) {
+      if (isGridLine(readImagePixel(image, x, y))) {
+        xCounts[x] += 1;
+        yCounts[y] += 1;
+      }
+    }
+  }
+
+  const xThreshold = image.height * 0.22;
+  const yThreshold = image.width * 0.22;
   const xs = xCounts.map((count, x) => ({ count, x })).filter((item) => item.count >= xThreshold);
   const ys = yCounts.map((count, y) => ({ count, y })).filter((item) => item.count >= yThreshold);
   if (xs.length < 2 || ys.length < 2) {
     return null;
   }
+  const verticalLines = compactLinePositions(xs.map((item) => item.x));
+  const horizontalLines = compactLinePositions(ys.map((item) => item.y));
+  if (verticalLines.length < 2 || horizontalLines.length < 2) {
+    return null;
+  }
 
   return {
-    left: Math.max(0, xs[0].x),
-    right: Math.min(imageWidth - 1, xs[xs.length - 1].x),
-    top: Math.max(0, ys[0].y),
-    bottom: Math.min(imageHeight - 1, ys[ys.length - 1].y),
+    left: Math.max(0, verticalLines[0]),
+    right: Math.min(image.width - 1, verticalLines[verticalLines.length - 1]),
+    top: Math.max(0, horizontalLines[0]),
+    bottom: Math.min(image.height - 1, horizontalLines[horizontalLines.length - 1]),
+    verticalLines,
+    horizontalLines,
   };
 };
 
@@ -951,20 +989,16 @@ const recognizeLegendUsage = async (image: ReturnType<typeof decodeJpegPixels>):
 
 const recognizeByGridCells = async (
   image: ReturnType<typeof decodeJpegPixels>,
-  gridBounds: { left: number; right: number; top: number; bottom: number } | null,
+  gridBounds: GridLineBounds | null,
 ): Promise<PatternBead[]> => {
   if (!gridBounds) {
     return [];
   }
-  const gridWidth = gridBounds.right - gridBounds.left;
-  const gridHeight = gridBounds.bottom - gridBounds.top;
-  const columns = Math.round(gridWidth / 29);
-  const rows = Math.round(gridHeight / 29);
+  const columns = gridBounds.verticalLines.length - 1;
+  const rows = gridBounds.horizontalLines.length - 1;
   if (columns < 8 || rows < 8) {
     return [];
   }
-  const cellWidth = gridWidth / columns;
-  const cellHeight = gridHeight / rows;
   const samplePositions: [number, number][] = [];
 
   [0.22, 0.28, 0.72, 0.78].forEach((fy) => {
@@ -998,9 +1032,16 @@ const recognizeByGridCells = async (
     if (row > 0 && row % 8 === 0) {
       await yieldToUI();
     }
-    const y1 = gridBounds.top + row * cellHeight;
+    const y1 = gridBounds.horizontalLines[row];
+    const y2 = gridBounds.horizontalLines[row + 1];
+    const cellHeight = y2 - y1;
     for (let column = 0; column < columns; column += 1) {
-      const x1 = gridBounds.left + column * cellWidth;
+      const x1 = gridBounds.verticalLines[column];
+      const x2 = gridBounds.verticalLines[column + 1];
+      const cellWidth = x2 - x1;
+      if (cellWidth < 3 || cellHeight < 3) {
+        continue;
+      }
       const samples = samplePositions
         .map(([fx, fy]) => readPixel(x1 + cellWidth * fx, y1 + cellHeight * fy))
         .filter((pixel) => !isGridLine(pixel) && !isGoldWatermark(pixel));
@@ -1040,16 +1081,16 @@ const recognizeByGridCells = async (
     if (!matched || colorDistance(color, matched) > 95) {
       matched = findNearestPaletteColor(color);
     }
-      if (!matched || colorDistance(color, matched) > 95) {
+    if (!matched || colorDistance(color, matched) > 95) {
       return;
-      }
-      const key = paletteKey(matched);
-      const existing = counts.get(key);
-      if (existing) {
-        existing.count += 1;
-      } else {
-        counts.set(key, { ...matched, count: 1 });
-      }
+    }
+    const key = paletteKey(matched);
+    const existing = counts.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      counts.set(key, { ...matched, count: 1 });
+    }
   });
 
   return Array.from(counts.values())
@@ -1116,7 +1157,7 @@ export const recognizePatternImageBase64 = async (
     }
   }
 
-  const gridBounds = findGridBounds(pixels, image.width, image.height);
+  const gridBounds = findGridBounds(image);
   const chartPixels = cropToBounds(beadPixels, gridBounds);
 
   if (chartPixels.length < 20) {

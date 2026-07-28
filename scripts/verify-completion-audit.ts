@@ -803,6 +803,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
   };
   artifacts: {
     generatedGridPattern: string;
+    generatedVariableCellGridPattern: string;
     generatedLegendPriorityPattern: string;
   };
   inventoryResults: {
@@ -848,6 +849,12 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
   };
   recognitionResults: {
     grid: {
+      beads: Array<{ mard: string; coco: string; count: number; colorHex: string }>;
+      method: string;
+      confidence: string;
+      note: string;
+    };
+    variableCellGrid: {
       beads: Array<{ mard: string; coco: string; count: number; colorHex: string }>;
       method: string;
       confidence: string;
@@ -1987,6 +1994,8 @@ assert.deepEqual(
     "grid-color-count method",
     "F2=40, B2=30, C5=15",
     "white cells ignored",
+    "non-29px rectangular grid cells counted by detected grid lines",
+    "variable grid counts F2=36, B2=24, C5=12",
     "generated complete legend usage labels",
     "legend-usage priority over conflicting grid counts",
     "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
@@ -1999,11 +2008,17 @@ assert.equal(
   "core generated grid artifact path changed unexpectedly",
 );
 assert.equal(
+  coreReport.artifacts.generatedVariableCellGridPattern,
+  "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
+  "core generated variable-cell grid artifact path changed unexpectedly",
+);
+assert.equal(
   coreReport.artifacts.generatedLegendPriorityPattern,
   "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
   "core generated legend artifact path changed unexpectedly",
 );
 assert(fileExists(coreReport.artifacts.generatedGridPattern), "core generated grid artifact is missing");
+assert(fileExists(coreReport.artifacts.generatedVariableCellGridPattern), "core generated variable-cell grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core generated legend artifact is missing");
 assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory accepted delta count changed unexpectedly");
 assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
@@ -2078,6 +2093,25 @@ assert.deepEqual(
     ["C5", "H07", 15, "#06ABE3"],
   ],
   "core grid recognition counts changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.variableCellGrid.method,
+  "grid-color-count",
+  "core variable-cell grid recognition method changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.variableCellGrid.confidence,
+  "medium",
+  "core variable-cell grid recognition confidence changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.recognitionResults.variableCellGrid.beads.map((bead) => [bead.mard, bead.coco, bead.count, bead.colorHex]),
+  [
+    ["F2", "C02", 36, "#F73D48"],
+    ["B2", "F08", 24, "#64F343"],
+    ["C5", "H07", 12, "#06ABE3"],
+  ],
+  "core variable-cell grid recognition counts changed unexpectedly",
 );
 assert.equal(
   coreReport.recognitionResults.legendPriority.method,
@@ -4374,6 +4408,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "scripts/verify-core.ts verifies legend-usage wins over a conflicting grid fixture",
       "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
+      "scripts/verify-core.ts verifies grid-color-count on a non-29px rectangular grid fixture using detected grid lines",
       "tests/web-ui.spec.ts verifies fallback grid-color recognition note on the downloaded WebP fixture",
       "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP recognition Playwright tests",
     ],
@@ -4895,6 +4930,11 @@ const report = {
         method: coreReport.recognitionResults.grid.method,
         confidence: coreReport.recognitionResults.grid.confidence,
         beads: coreReport.recognitionResults.grid.beads,
+      },
+      variableCellGridRecognition: {
+        method: coreReport.recognitionResults.variableCellGrid.method,
+        confidence: coreReport.recognitionResults.variableCellGrid.confidence,
+        beads: coreReport.recognitionResults.variableCellGrid.beads,
       },
       legendPriorityRecognition: {
         method: coreReport.recognitionResults.legendPriority.method,

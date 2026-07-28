@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T12:47:09.865Z",
+  "generatedAt": "2026-07-28T12:55:34.474Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "bfcdcc24a5293175effd6b2a18049e7f8b693f0087cd5034b8610e910736142e"
+      "sha256": "fc41b89b9616c6797907dc7840197888aae7b67660c3fe5e6e80b376a06741e0"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "62ac2cc5b22fb11d350cf5d0b8e09b9eabb3814b7c80c36e8c01a7f4b0c5b3e4"
+      "sha256": "5d681bb05f1d18bc07ba923da6e2a103c72fb3d8b7294b14ec100769a6aec938"
     },
     {
       "file": "src/lib/palette.ts",
@@ -55,6 +55,8 @@
       "grid-color-count method",
       "F2=40, B2=30, C5=15",
       "white cells ignored",
+      "non-29px rectangular grid cells counted by detected grid lines",
+      "variable grid counts F2=36, B2=24, C5=12",
       "generated complete legend usage labels",
       "legend-usage priority over conflicting grid counts",
       "legend counts F2=12, F3=8, F4=6, G1=4, H7=2"
@@ -62,6 +64,7 @@
   },
   "artifacts": {
     "generatedGridPattern": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+    "generatedVariableCellGridPattern": "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
     "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg"
   },
   "inventoryResults": {
@@ -170,6 +173,34 @@
           "mard": "C5",
           "coco": "H07",
           "count": 15,
+          "colorHex": "#06ABE3"
+        }
+      ],
+      "method": "grid-color-count",
+      "confidence": "medium",
+      "note": "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。"
+    },
+    "variableCellGrid": {
+      "beads": [
+        {
+          "key": "F2::C02",
+          "mard": "F2",
+          "coco": "C02",
+          "count": 36,
+          "colorHex": "#F73D48"
+        },
+        {
+          "key": "B2::F08",
+          "mard": "B2",
+          "coco": "F08",
+          "count": 24,
+          "colorHex": "#64F343"
+        },
+        {
+          "key": "C5::H07",
+          "mard": "C5",
+          "coco": "H07",
+          "count": 12,
           "colorHex": "#06ABE3"
         }
       ],
