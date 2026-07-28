@@ -89,6 +89,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/desktop-backup-import.png`
 - `docs/test-cases/ui/desktop-backup-import-report.json`
 - `docs/test-cases/ui/desktop-busy-interactions-report.json`
+- `docs/test-cases/ui/desktop-persistence-report.json`
 - `docs/test-cases/ui/desktop-layout-audit-report.json`
 - `docs/test-cases/ui/mobile-inventory.png`
 - `docs/test-cases/ui/mobile-accounts.png`
@@ -108,6 +109,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-backup-import.png`
 - `docs/test-cases/ui/mobile-backup-import-report.json`
 - `docs/test-cases/ui/mobile-busy-interactions-report.json`
+- `docs/test-cases/ui/mobile-persistence-report.json`
 - `docs/test-cases/ui/mobile-layout-audit-report.json`
 - `docs/test-cases/ui/web-import-deltas.xlsx`
 - `docs/test-cases/ui/web-import-backup.zip`
@@ -235,6 +237,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies screenshots are non-empty PNG files with valid dimensions.
    - Reads every saved Web UI JSON report.
    - Verifies each report records a coverage checklist and has no console errors or unexpected dialogs.
+   - Verifies saved reload persistence and account-isolation reports.
    - Verifies the Web backup-import ZIP fixture exists and is non-empty.
 
 13. Visual review verification:

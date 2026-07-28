@@ -191,7 +191,12 @@ const patternActionState = {
 
 const seedPageState = async (page: Page, state: unknown) => {
   await page.addInitScript(({ key, value }) => {
+    const seedFlag = `${key}/seeded`;
+    if (window.sessionStorage.getItem(seedFlag)) {
+      return;
+    }
     window.localStorage.setItem(key, JSON.stringify(value));
+    window.sessionStorage.setItem(seedFlag, "1");
   }, { key: STORAGE_KEY, value: state });
 };
 
@@ -964,6 +969,74 @@ test("busy states disable long-action controls before file selection completes",
         "pattern import shows busy live region before image selection completes",
         "pattern import button is disabled while the file picker is pending",
         "long file-based actions still show completion notices after fixture selection",
+      ],
+      dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
+test("UI changes persist across reloads and stay account-isolated", async ({ page }, testInfo) => {
+  await seedPageState(page, emptyState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await page.getByPlaceholder("mard").first().fill("F2");
+  await page.getByPlaceholder("数量，负数为删").fill("22");
+  await page.getByText("应用", { exact: true }).click();
+  await expect(page.getByText("默认账号 · 1 色 · 22 个")).toBeVisible();
+
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByPlaceholder("新账号名称").fill("隔离账号");
+  await page.getByText("创建并切换", { exact: true }).click();
+  await expect(page.getByText("隔离账号 · 0 色 · 0 个")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02").fill("B2 F08");
+  await page.getByPlaceholder("每种同增删数量").fill("9");
+  await page.getByText("批量应用", { exact: true }).click();
+  await expect(page.getByText("隔离账号 · 1 色 · 9 个")).toBeVisible();
+
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByPlaceholder("图纸名称").fill("持久化图纸");
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("选择图片并识别", { exact: true }).click();
+  await (await fileChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
+  await expect(page.getByText("持久化图纸")).toBeVisible();
+  await expect(page.getByText("识别成功 · 3 色 · 未扣减")).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByText("隔离账号 · 1 色 · 9 个")).toBeVisible();
+  await page.getByPlaceholder("coco").nth(1).fill("F08");
+  await expect(page.getByText("B2 / F08")).toBeVisible();
+  await expect(page.getByText("9", { exact: true }).first()).toBeVisible();
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("持久化图纸")).toBeVisible();
+  await expect(page.getByText("识别成功 · 3 色 · 未扣减")).toBeVisible();
+
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByLabel("默认账号 切换").click();
+  await expect(page.getByText("默认账号 · 1 色 · 22 个")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("F2", { exact: true })).toBeVisible();
+  await expect(page.getByText("C02", { exact: true })).toBeVisible();
+  await expect(page.getByText("22", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("B2", { exact: true })).toHaveCount(0);
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("持久化图纸")).toHaveCount(0);
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-persistence-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "inventory edit persists after page reload",
+        "created account remains active after page reload",
+        "imported pattern remains available after page reload",
+        "secondary account inventory remains isolated from default account",
+        "secondary account patterns remain isolated from default account",
       ],
       dialogMessages,
     }, null, 2)}\n`,

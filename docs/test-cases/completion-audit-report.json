@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T03:13:09.333Z",
+  "generatedAt": "2026-07-28T03:25:30.453Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -265,7 +265,7 @@
         "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
         "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright UI run",
         "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
-        "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 20 reports",
+        "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 22 reports",
         "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
         "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
         "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
@@ -343,7 +343,7 @@
       "requirement": "多次测试并保证功能正确性",
       "evidence": [
         "docs/test-cases/local-audit-report.json records 23 prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation",
-        "docs/test-cases/web-ui-run-report.json records a fresh 18-test desktop/mobile Playwright Web UI run",
+        "docs/test-cases/web-ui-run-report.json records a fresh 22-test desktop/mobile Playwright Web UI run",
         "docs/test-cases/core-report.json records generated inventory, file, backup, and recognition fixtures",
         "docs/test-cases/ui-artifact-report.json records desktop and mobile saved UI evidence plus checked report items",
         "docs/test-cases/manual-native-plan-report.json records the remaining native/manual cases that still block correctness claims"
@@ -419,7 +419,7 @@
       "requirement": "测试用例尽可能覆盖",
       "evidence": [
         "docs/test-cases/local-audit-report.json records the locally executable sweep",
-        "docs/test-cases/web-ui-run-report.json records the fresh 18-test Playwright Web UI matrix",
+        "docs/test-cases/web-ui-run-report.json records the fresh 22-test Playwright Web UI matrix",
         "docs/test-cases/manual-native-plan.json covers native/manual cases that Web automation cannot prove",
         "docs/test-cases/manual-native-plan-negative-report.json records invalid native/manual result shapes rejected by the verifier",
         "docs/test-cases/completion-audit-report.json maps objective requirements to concrete artifacts, commands, and blocker gaps"
@@ -711,11 +711,11 @@
       "webUiRun": [
         {
           "file": "scripts/verify-web-ui-run.ts",
-          "sha256": "c9b85b7dd3a5ae1f72c8604929c6e01801ab26ff8296cf72d1aa6d034c6f4f34"
+          "sha256": "c42531195109b98f4399f97d1b930f7b138b2d92e37a6aebdf5cae99bcb65b82"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "c1b17adba100f789e6fcae607b90e4801dfa2c2a819418ab89118879caad8b27"
+          "sha256": "e4a19b550965bffed408383969907368dfa29efaa5f28c77884df58cb26bac08"
         },
         {
           "file": "playwright.config.ts",
@@ -729,7 +729,7 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "ab96b92d19e6332622beeb66b8bae19d7dcc789e971480fb561eeac3ea9c3771"
+          "sha256": "aed862c2c60e3bcd5bcf753b5400df95e088decfe041f1373062e92052a00aba"
         },
         {
           "file": "App.tsx",
@@ -737,7 +737,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "c1b17adba100f789e6fcae607b90e4801dfa2c2a819418ab89118879caad8b27"
+          "sha256": "e4a19b550965bffed408383969907368dfa29efaa5f28c77884df58cb26bac08"
         },
         {
           "file": "src/lib/files.ts",
@@ -799,27 +799,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "d55fd771555eff5c3e6be2842a4519aebcb5595914928ae90b5da5c26f1985f7"
+          "sha256": "8183408c202f176cbf9c48adfa28eb5202e364572fa2f1f406ed31d353461c88"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "feff6d33188cc4bc5fa6ebed487f06e7646a0e460f15337cd7f646fa1d128345"
+          "sha256": "a38b08c09fbee8ebdcf0b1db20126d3c0336950e790745a3f22f6e18a59eafce"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "7319bac46e88a672678331d9e401f73dc0497695afbc83e67ea136c09a70ad8f"
+          "sha256": "72de87199c29ce02811db2e19c5b5ac1876ec14b234b4c2b8f86b746297fe842"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "33ad7f8521b66d1fff6a7a1974e566d2a97b6d4d10f2ebab34c00f3d22684f67"
+          "sha256": "15733ad2488daefd561d8554e678fcc14f1505fe74ee9570f66eae25d1a5f8c8"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "889737a3bcaec06ebbf688efdb275e35de4d84aea1dfecba27a5bbd405a690a7"
+          "sha256": "0cef6707243d3644abe701d04520950f251c08ff29561e2e20655ea8628558c5"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "70a1140fa07dc90a86a009a03075c802f119141be477e49b3b28407b3d56c4e7"
+          "sha256": "9575ba0bf3db5c91b0a541f59c28c1a65caaa0923c2fe5ca7fb7517b5fcebf03"
         }
       ],
       "nativeManualResultDraft": [
@@ -887,7 +887,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "ebe8c0a692f803ea8e1f43b4bee29aec851cead4792bb1ff5512afe5b58c8039"
+          "sha256": "95acea4de651182939123354239a8c378db147b9f8a3e69693cd6865ca3b50cc"
         }
       ],
       "nativeDeviceEvidence": [
@@ -909,7 +909,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "e19cca6e0dfd47ae0da4a3ff04221f712aff1ccdd9c23c40295ea15292a17d8a"
+          "sha256": "227692727f1205a8796a110cc1eb8009341395102b1e11a72550b8bbe31737e5"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -1069,12 +1069,12 @@
       "command": "npx playwright test --reporter=json",
       "appUrl": "http://localhost:8082",
       "projectCount": 2,
-      "titleCount": 10,
-      "testCount": 20,
+      "titleCount": 11,
+      "testCount": 22,
       "limitation": "This report is a fresh Playwright Web UI execution against APP_URL. It does not execute native picker, share-sheet, gesture, or real-device visual review cases."
     },
     "uiScreenshots": 18,
-    "uiReports": 20,
+    "uiReports": 22,
     "uiScreenshotMatrix": [
       "desktop-account-management",
       "desktop-accounts",
@@ -1104,6 +1104,7 @@
       "desktop-layout-audit-report",
       "desktop-pattern-actions-report",
       "desktop-pattern-import-report",
+      "desktop-persistence-report",
       "desktop-real-pattern-import-report",
       "desktop-report",
       "mobile-account-management-report",
@@ -1114,6 +1115,7 @@
       "mobile-layout-audit-report",
       "mobile-pattern-actions-report",
       "mobile-pattern-import-report",
+      "mobile-persistence-report",
       "mobile-real-pattern-import-report",
       "mobile-report"
     ],
@@ -1126,6 +1128,7 @@
       "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
       "completion notice coverage is pinned for mutating and long-running Web UI actions",
       "busy state and disabled controls are observed during Web file-picker interactions",
+      "Web persistence and account-isolation behavior is observed after page reload",
       "busy-protected long action controls are pinned to App.tsx source checks",
       "busy and notice accessible live-region states are pinned to App.tsx source checks",
       "heavy file import/export work is pinned to cooperative UI-yield source checks",

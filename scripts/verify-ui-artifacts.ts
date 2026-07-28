@@ -45,6 +45,7 @@ const requiredReports = [
   "real-pattern-import-report",
   "backup-import-report",
   "busy-interactions-report",
+  "persistence-report",
   "layout-audit-report",
 ] as const;
 
@@ -130,6 +131,13 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern import shows busy live region before image selection completes",
     "pattern import button is disabled while the file picker is pending",
     "long file-based actions still show completion notices after fixture selection",
+  ],
+  "persistence-report": [
+    "inventory edit persists after page reload",
+    "created account remains active after page reload",
+    "imported pattern remains available after page reload",
+    "secondary account inventory remains isolated from default account",
+    "secondary account patterns remain isolated from default account",
   ],
   "layout-audit-report": [
     "inventory screen text overflow",
@@ -487,6 +495,13 @@ const summary = {
       checkedItems: string[];
       reportCount: number;
     }>,
+    persistenceReports: [] as Array<{
+      id: string;
+      action: string;
+      reports: string[];
+      checkedItems: string[];
+      reportCount: number;
+    }>,
     accessibilityStates: [] as Array<{
       id: string;
       requirement: string;
@@ -517,6 +532,7 @@ const summary = {
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy state and disabled controls are observed during Web file-picker interactions",
+    "Web persistence and account-isolation behavior is observed after page reload",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
@@ -571,6 +587,8 @@ const reportByFileName = new Map(
 const screenshotFileNames = new Set(summary.screenshots.map((screenshot) => path.basename(screenshot.file)));
 const busyInteractionReportNames = ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"];
 const busyInteractionCheckedItems = expectedCheckedByReport["busy-interactions-report"];
+const persistenceReportNames = ["desktop-persistence-report.json", "mobile-persistence-report.json"];
+const persistenceCheckedItems = expectedCheckedByReport["persistence-report"];
 
 for (const item of completionNoticeCoverage) {
   for (const reportFileName of item.reports) {
@@ -624,6 +642,19 @@ summary.interactionEvidence.busyInteractionReports.push({
   reports: busyInteractionReportNames,
   checkedItems: busyInteractionCheckedItems,
   reportCount: busyInteractionReportNames.length,
+});
+
+for (const reportFileName of persistenceReportNames) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `persistence report is missing: ${reportFileName}`);
+  assert.deepEqual(report.checked, persistenceCheckedItems, `${reportFileName} persistence checks changed unexpectedly`);
+}
+summary.interactionEvidence.persistenceReports.push({
+  id: "web-reload-persistence-account-isolation",
+  action: "Inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
+  reports: persistenceReportNames,
+  checkedItems: persistenceCheckedItems,
+  reportCount: persistenceReportNames.length,
 });
 
 for (const item of accessibilityStateCoverage) {

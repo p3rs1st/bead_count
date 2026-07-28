@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T03:11:58.228Z",
+  "generatedAt": "2026-07-28T03:24:10.358Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ab96b92d19e6332622beeb66b8bae19d7dcc789e971480fb561eeac3ea9c3771"
+      "sha256": "aed862c2c60e3bcd5bcf753b5400df95e088decfe041f1373062e92052a00aba"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c1b17adba100f789e6fcae607b90e4801dfa2c2a819418ab89118879caad8b27"
+      "sha256": "e4a19b550965bffed408383969907368dfa29efaa5f28c77884df58cb26bac08"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 27506,
+      "bytes": 27937,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31547,
+      "bytes": 31358,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125475,
+      "bytes": 127852,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 82816,
+      "bytes": 82446,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 77322,
+      "bytes": 69443,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 48497,
+      "bytes": 46589,
       "width": 1081,
       "height": 1999
     },
@@ -251,6 +251,15 @@
       "hasIssuesField": false
     },
     {
+      "file": "docs/test-cases/ui/desktop-persistence-report.json",
+      "project": "desktop",
+      "kind": "persistence-report",
+      "checkedCount": 5,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
       "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
       "project": "desktop",
       "kind": "layout-audit-report",
@@ -336,6 +345,15 @@
       "project": "mobile",
       "kind": "busy-interactions-report",
       "checkedCount": 7,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-persistence-report.json",
+      "project": "mobile",
+      "kind": "persistence-report",
+      "checkedCount": 5,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -517,6 +535,24 @@
         "reportCount": 2
       }
     ],
+    "persistenceReports": [
+      {
+        "id": "web-reload-persistence-account-isolation",
+        "action": "Inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
+        "reports": [
+          "desktop-persistence-report.json",
+          "mobile-persistence-report.json"
+        ],
+        "checkedItems": [
+          "inventory edit persists after page reload",
+          "created account remains active after page reload",
+          "imported pattern remains available after page reload",
+          "secondary account inventory remains isolated from default account",
+          "secondary account patterns remain isolated from default account"
+        ],
+        "reportCount": 2
+      }
+    ],
     "accessibilityStates": [
       {
         "id": "busy-live-region",
@@ -665,6 +701,7 @@
     "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy state and disabled controls are observed during Web file-picker interactions",
+    "Web persistence and account-isolation behavior is observed after page reload",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",

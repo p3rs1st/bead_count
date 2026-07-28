@@ -107,6 +107,7 @@ const expectedUiReportKinds = [
   "real-pattern-import-report",
   "backup-import-report",
   "busy-interactions-report",
+  "persistence-report",
   "layout-audit-report",
 ] as const;
 const expectedUiScreenshotIds = expectedUiProjects.flatMap((project) => expectedUiViews.map((view) => `${project}-${view}`));
@@ -122,6 +123,7 @@ const expectedWebUiRunTitles = [
   "real downloaded WebP pattern imports through the web picker",
   "full backup import merges inventory and patterns into the active web account",
   "busy states disable long-action controls before file selection completes",
+  "UI changes persist across reloads and stay account-isolated",
   "key screens pass automated layout quality checks",
   "pattern deduct, rollback, force deduct, and delete work from UI controls",
 ] as const;
@@ -348,6 +350,21 @@ const expectedBusyInteractionReportEvidence = [
       "pattern import shows busy live region before image selection completes",
       "pattern import button is disabled while the file picker is pending",
       "long file-based actions still show completion notices after fixture selection",
+    ],
+    reportCount: 2,
+  },
+];
+const expectedPersistenceReportEvidence = [
+  {
+    id: "web-reload-persistence-account-isolation",
+    action: "Inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
+    reports: ["desktop-persistence-report.json", "mobile-persistence-report.json"],
+    checkedItems: [
+      "inventory edit persists after page reload",
+      "created account remains active after page reload",
+      "imported pattern remains available after page reload",
+      "secondary account inventory remains isolated from default account",
+      "secondary account patterns remain isolated from default account",
     ],
     reportCount: 2,
   },
@@ -610,6 +627,13 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
       sourceCheckCount: number;
     }>;
     busyInteractionReports: Array<{
+      id: string;
+      action: string;
+      reports: string[];
+      checkedItems: string[];
+      reportCount: number;
+    }>;
+    persistenceReports: Array<{
       id: string;
       action: string;
       reports: string[];
@@ -1707,6 +1731,11 @@ assert.deepEqual(
   "UI busy interaction report evidence matrix changed unexpectedly",
 );
 assert.deepEqual(
+  uiArtifactReport.interactionEvidence.persistenceReports,
+  expectedPersistenceReportEvidence,
+  "UI persistence report evidence matrix changed unexpectedly",
+);
+assert.deepEqual(
   uiArtifactReport.interactionEvidence.accessibilityStates,
   expectedAccessibilityStateEvidence,
   "UI accessible state evidence matrix changed unexpectedly",
@@ -1724,6 +1753,7 @@ assert.deepEqual(
 assert(
   uiArtifactReport.assertions.includes("completion notice coverage is pinned for mutating and long-running Web UI actions") &&
     uiArtifactReport.assertions.includes("busy state and disabled controls are observed during Web file-picker interactions") &&
+    uiArtifactReport.assertions.includes("Web persistence and account-isolation behavior is observed after page reload") &&
     uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
@@ -3721,7 +3751,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright UI run",
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
-      "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 20 reports",
+      "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 22 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
       "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
       "docs/test-cases/native-launch-attempt-report.json records that native screen review could not be reached through the emulator launch attempt",
@@ -3797,7 +3827,7 @@ const checklist: ChecklistItem[] = [
     requirement: "多次测试并保证功能正确性",
     evidence: [
       "docs/test-cases/local-audit-report.json records 23 prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation",
-      "docs/test-cases/web-ui-run-report.json records a fresh 18-test desktop/mobile Playwright Web UI run",
+      "docs/test-cases/web-ui-run-report.json records a fresh 22-test desktop/mobile Playwright Web UI run",
       "docs/test-cases/core-report.json records generated inventory, file, backup, and recognition fixtures",
       "docs/test-cases/ui-artifact-report.json records desktop and mobile saved UI evidence plus checked report items",
       "docs/test-cases/manual-native-plan-report.json records the remaining native/manual cases that still block correctness claims",
@@ -3863,7 +3893,7 @@ const checklist: ChecklistItem[] = [
     requirement: "测试用例尽可能覆盖",
     evidence: [
       "docs/test-cases/local-audit-report.json records the locally executable sweep",
-      "docs/test-cases/web-ui-run-report.json records the fresh 18-test Playwright Web UI matrix",
+      "docs/test-cases/web-ui-run-report.json records the fresh 22-test Playwright Web UI matrix",
       "docs/test-cases/manual-native-plan.json covers native/manual cases that Web automation cannot prove",
       "docs/test-cases/manual-native-plan-negative-report.json records invalid native/manual result shapes rejected by the verifier",
       "docs/test-cases/completion-audit-report.json maps objective requirements to concrete artifacts, commands, and blocker gaps",
