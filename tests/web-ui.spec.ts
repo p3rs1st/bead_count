@@ -1646,7 +1646,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
-  const deletePatternButton = page.getByRole("button", { name: "删除" }).last();
+  const deletePatternButton = page.getByRole("button", { name: "确认删除图纸" });
   await deletePatternButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deletePatternButton).toHaveAttribute("aria-disabled", "true");
@@ -1689,6 +1689,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
         "pattern delete confirmation through UI",
+        "pattern delete confirmation exposes an explicit confirm label",
         "pattern delete shows busy state while local persistence is pending",
         "visible completion notices after pattern actions",
       ],

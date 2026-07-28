@@ -406,7 +406,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 6,
+    sourceCheckCount: 7,
   },
   {
     id: "account-mutating-actions",

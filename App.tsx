@@ -2221,6 +2221,7 @@ export default function App() {
               </Pressable>
               <Pressable
                 style={[styles.dangerButton, isBusy && styles.disabledButton]}
+                accessibilityLabel="确认删除图纸"
                 disabled={!deletePatternTarget || isBusy}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !deletePatternTarget || isBusy, busy: isBusy }}
