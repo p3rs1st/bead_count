@@ -1,4 +1,4 @@
-import { BeadDelta, BeadItem, PatternBead } from "./types";
+import { BeadDelta, BeadItem, Pattern, PatternBead } from "./types";
 import { completePaletteCodes, isKnownPalettePair, normalizeCocoCode, normalizeMardCode } from "./palette";
 
 export const normalizeCode = (value: unknown) => String(value ?? "").trim().toUpperCase();
@@ -154,6 +154,28 @@ export const patternToDeltas = (
     coco: bead.coco,
     delta: bead.count * multiplier,
   }));
+
+export const buildPatternDeductDeltas = (
+  pattern: Pattern,
+  inventory: BeadItem[],
+  force: boolean,
+) =>
+  sortPatternBeadsByMard(pattern.beads)
+    .map((bead) => {
+      const available = getInventoryCount(inventory, bead);
+      const actualDeduct = force ? Math.min(available, bead.count) : bead.count;
+      return {
+        mard: bead.mard,
+        coco: bead.coco,
+        delta: -actualDeduct,
+      };
+    })
+    .filter((delta) => delta.delta !== 0);
+
+export const patternRollbackDeltas = (pattern: Pattern) =>
+  pattern.deductedDeltas?.length
+    ? pattern.deductedDeltas.map((delta) => ({ ...delta, delta: -delta.delta }))
+    : patternToDeltas(pattern.beads, 1);
 
 export const getInventoryCount = (
   inventory: BeadItem[],

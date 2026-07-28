@@ -16,7 +16,7 @@ import {
   type KeyboardTypeOptions,
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { applyDeltas, buildBeadDelta, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternToDeltas, sortPatternBeadsByMard } from './src/lib/inventory';
+import { applyDeltas, buildBeadDelta, buildPatternDeductDeltas, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternRollbackDeltas, sortPatternBeadsByMard } from './src/lib/inventory';
 import { createAccount, createEntityId, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
@@ -1168,10 +1168,15 @@ export default function App() {
       return;
     }
     await runBusy('保存图纸', async () => {
-      await updateActiveData((data) => ({
-        inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, -1)),
-        patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'deducted' } : item),
-      }));
+      await updateActiveData((data) => {
+        const deductedDeltas = buildPatternDeductDeltas(pattern, data.inventory, force);
+        return {
+          inventory: applyDeltas(data.inventory, deductedDeltas),
+          patterns: data.patterns.map((item) =>
+            item.id === pattern.id ? { ...item, status: 'deducted', deductedDeltas } : item,
+          ),
+        };
+      });
       setSelectedPattern(null);
       setPatternActionId(null);
       notify(force ? '已强制扣减' : '已扣减', '库存已经更新。');
@@ -1207,8 +1212,10 @@ export default function App() {
     }
     await runBusy('保存图纸', async () => {
       await updateActiveData((data) => ({
-        inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, 1)),
-        patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'available' } : item),
+        inventory: applyDeltas(data.inventory, patternRollbackDeltas(pattern)),
+        patterns: data.patterns.map((item) =>
+          item.id === pattern.id ? { ...item, status: 'available', deductedDeltas: undefined } : item,
+        ),
       }));
       setPatternActionId(null);
       notify('已回退图纸', '图纸用量已经加回库存。');

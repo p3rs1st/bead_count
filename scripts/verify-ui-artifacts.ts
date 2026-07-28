@@ -178,6 +178,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "shortage dialog shows total missing bead count",
     "shortage can be copied into batch inventory input",
     "force pattern deduct clamps missing inventory through UI",
+    "forced pattern rollback restores only the actually deducted inventory",
     "pattern workbook download through UI",
     "pattern workbook downloaded content matches selected pattern beads",
     "pattern delete confirmation through UI",
@@ -782,6 +783,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "shortage dialog shows total missing bead count",
       "pattern action dialog previews deduction totals",
       "shortage can be copied into batch inventory input",
+      "forced pattern rollback restores only the actually deducted inventory",
     ],
   },
   {

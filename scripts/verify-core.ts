@@ -5,7 +5,7 @@ import path from "node:path";
 import jpeg from "jpeg-js";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, buildBeadDelta, compareInventoryByMard, compareMardCode, getPatternShortage, patternToDeltas } from "../src/lib/inventory";
+import { applyDeltas, buildBeadDelta, buildPatternDeductDeltas, compareInventoryByMard, compareMardCode, getPatternShortage, patternRollbackDeltas, patternToDeltas } from "../src/lib/inventory";
 import { findPaletteColorByMard } from "../src/lib/palette";
 import {
   createBackupZipBase64,
@@ -798,6 +798,25 @@ const runFileChecks = async () => {
     patternDeltaSortOrder,
     ["B2", "F2"],
     "pattern deduct deltas use natural MARD sorting",
+  );
+  const shortagePattern: Pattern = {
+    ...pattern,
+    id: "pattern_shortage",
+    beads: [{ key: "C5::H07", mard: "C5", coco: "H07", count: 10, colorHex: "#06ABE3" }],
+  };
+  const shortageInventory: AccountData["inventory"] = [
+    { id: "C5", mard: "C5", coco: "H07", count: 6, updatedAt: "2026-07-27T00:00:00.000Z" },
+  ];
+  const forcedDeductDeltas = buildPatternDeductDeltas(shortagePattern, shortageInventory, true);
+  assert.deepEqual(
+    forcedDeductDeltas,
+    [{ mard: "C5", coco: "H07", delta: -6 }],
+    "forced pattern deduct records only actual inventory removed",
+  );
+  assert.deepEqual(
+    patternRollbackDeltas({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas }),
+    [{ mard: "C5", coco: "H07", delta: 6 }],
+    "forced pattern rollback restores only the actual deducted inventory",
   );
 
   const importWorkbook = XLSX.utils.book_new();

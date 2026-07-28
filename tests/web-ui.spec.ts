@@ -1939,6 +1939,19 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();
+  await page.getByLabel("库存不足图纸 回退").click();
+  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 未扣减")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("已回退图纸");
+  await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await page.getByLabel("清空查询颜色").click();
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await expect(page.getByText("6", { exact: true }).first()).toBeVisible();
+
+  await page.getByText("图纸", { exact: true }).click();
   const patternDownloadPromise = page.waitForEvent("download");
   await page.getByLabel("库存充足图纸 导出").click();
   const patternDownload = await patternDownloadPromise;
@@ -2001,6 +2014,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "shortage dialog shows total missing bead count",
         "shortage can be copied into batch inventory input",
         "force pattern deduct clamps missing inventory through UI",
+        "forced pattern rollback restores only the actually deducted inventory",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
         "pattern delete confirmation through UI",

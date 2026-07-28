@@ -38,6 +38,7 @@ export type Pattern = {
   importedAt: string;
   beads: PatternBead[];
   status: "available" | "deducted";
+  deductedDeltas?: BeadDelta[];
   recognitionStatus: PatternRecognitionStatus;
   recognition: {
     method?: PatternRecognitionMethod;

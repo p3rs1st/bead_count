@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T15:30:00.476Z",
+  "generatedAt": "2026-07-28T15:39:12.363Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c950f1c4b188c44777b755487793d6b78aa0a8025fa7a996817b5c5608ab979c"
+      "sha256": "4cdd9e15bdc53bb913bfb6bedc43323c20d8c720dff294d9deb0a744d3f08dc3"
     },
     {
       "file": "App.tsx",
-      "sha256": "77bdc27f1362628f33b60049ef23d2df4c4b34b99c8e09f57c0768ab76983187"
+      "sha256": "12e6f4133d548441a84ed69e0f1ec3e879174924a02e3f2dda337168bf342d33"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0ca04973e78818d18165c134064723b0ecf6d665a4b3589cc712da2d6b3747d7"
+      "sha256": "f508ca16d6043b158da7fa99ecc1cca4bd690eaa673eeb1fd84f8bbd12a60181"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35903,
+      "bytes": 36614,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 28088,
+      "bytes": 28996,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 18683,
+      "bytes": 18689,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129954,
+      "bytes": 125007,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92553,
+      "bytes": 95878,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 63401,
+      "bytes": 66814,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 52857,
+      "bytes": 52909,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 33,
+      "checkedCount": 34,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 33,
+      "checkedCount": 34,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -974,7 +974,8 @@
           "rolled back pattern re-enables deduct and disables rollback",
           "shortage dialog shows total missing bead count",
           "pattern action dialog previews deduction totals",
-          "shortage can be copied into batch inventory input"
+          "shortage can be copied into batch inventory input",
+          "forced pattern rollback restores only the actually deducted inventory"
         ],
         "screenshotCount": 2,
         "reportCount": 4

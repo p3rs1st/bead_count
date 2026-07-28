@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T15:31:28.336Z",
+  "generatedAt": "2026-07-28T15:40:27.015Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -717,11 +717,11 @@
       "core": [
         {
           "file": "scripts/verify-core.ts",
-          "sha256": "6b179fde6c743f5750e763203585f88cf91cbde8a30f0954c0856d5377979125"
+          "sha256": "b759ba22a28a6230f9380ef9529492e0c1b4dd3899ec8bbbe3681e7f2660bcbb"
         },
         {
           "file": "src/lib/inventory.ts",
-          "sha256": "e2952b38ae7d8ad1b0daa22d0436abc0ab2296c3553331bbac16ab526a4980c0"
+          "sha256": "8758e0e0c1bcb016a811e495ec2ae8eb440c65293958c118d00ba7a689172734"
         },
         {
           "file": "src/lib/files.ts",
@@ -737,7 +737,7 @@
         },
         {
           "file": "src/lib/types.ts",
-          "sha256": "4db9ba1af8e52c235a05903ad9d710f6b9e318a6ca6c1e811372abc35b0ac30c"
+          "sha256": "b29ff9a29218cd716ccd4d7a44f519af644b9389ff9f43c7a8700b8e84a0a081"
         }
       ],
       "webUiRun": [
@@ -747,7 +747,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "0ca04973e78818d18165c134064723b0ecf6d665a4b3589cc712da2d6b3747d7"
+          "sha256": "f508ca16d6043b158da7fa99ecc1cca4bd690eaa673eeb1fd84f8bbd12a60181"
         },
         {
           "file": "playwright.config.ts",
@@ -761,15 +761,15 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "c950f1c4b188c44777b755487793d6b78aa0a8025fa7a996817b5c5608ab979c"
+          "sha256": "4cdd9e15bdc53bb913bfb6bedc43323c20d8c720dff294d9deb0a744d3f08dc3"
         },
         {
           "file": "App.tsx",
-          "sha256": "77bdc27f1362628f33b60049ef23d2df4c4b34b99c8e09f57c0768ab76983187"
+          "sha256": "12e6f4133d548441a84ed69e0f1ec3e879174924a02e3f2dda337168bf342d33"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "0ca04973e78818d18165c134064723b0ecf6d665a4b3589cc712da2d6b3747d7"
+          "sha256": "f508ca16d6043b158da7fa99ecc1cca4bd690eaa673eeb1fd84f8bbd12a60181"
         },
         {
           "file": "src/lib/files.ts",
@@ -787,7 +787,7 @@
         },
         {
           "file": "App.tsx",
-          "sha256": "77bdc27f1362628f33b60049ef23d2df4c4b34b99c8e09f57c0768ab76983187"
+          "sha256": "12e6f4133d548441a84ed69e0f1ec3e879174924a02e3f2dda337168bf342d33"
         },
         {
           "file": "src/lib/files.ts",
@@ -795,7 +795,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "0ca04973e78818d18165c134064723b0ecf6d665a4b3589cc712da2d6b3747d7"
+          "sha256": "f508ca16d6043b158da7fa99ecc1cca4bd690eaa673eeb1fd84f8bbd12a60181"
         }
       ],
       "designSystem": [
@@ -805,11 +805,11 @@
         },
         {
           "file": "App.tsx",
-          "sha256": "77bdc27f1362628f33b60049ef23d2df4c4b34b99c8e09f57c0768ab76983187"
+          "sha256": "12e6f4133d548441a84ed69e0f1ec3e879174924a02e3f2dda337168bf342d33"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "0ca04973e78818d18165c134064723b0ecf6d665a4b3589cc712da2d6b3747d7"
+          "sha256": "f508ca16d6043b158da7fa99ecc1cca4bd690eaa673eeb1fd84f8bbd12a60181"
         }
       ],
       "manualPlan": [
@@ -875,7 +875,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "fee9f412c74c13bd5c60a43408de9e08963f45658383e87bfa5e014473626834"
+          "sha256": "e6a0d7f33e4f378454570a0a384d3865197dd9ec55f6bc6a27f2a7c38e97e6ab"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -901,7 +901,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "0ade6a2307b6f403167eb95764560ce462b25b1cde08ada7aafaa360f3ba88f0"
+          "sha256": "11a5b2d8f0a0aa26ce971bb0d280f6efccb4b8e94d9efdf05786afcb60608e36"
         },
         {
           "file": "scripts/generate-native-manual-result-draft.ts",
@@ -921,7 +921,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-runbook-report.json",
-          "sha256": "0baaf5dab4d36ced5e5966b373d532e61c65af4a7bfdbdf6ea8fd16404a9d22a"
+          "sha256": "cba3a084ad0b0ae2748bef561e01380d2dd29a01e3ba77f4f4f93c8ca2ae2526"
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -941,7 +941,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "fee9f412c74c13bd5c60a43408de9e08963f45658383e87bfa5e014473626834"
+          "sha256": "e6a0d7f33e4f378454570a0a384d3865197dd9ec55f6bc6a27f2a7c38e97e6ab"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
