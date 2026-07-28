@@ -205,6 +205,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Import `docs/test-cases/ui/web-invalid-backup.zip`, `docs/test-cases/ui/web-corrupt-manifest-backup.zip`, `docs/test-cases/ui/web-missing-manifest-backup.zip`, and `docs/test-cases/ui/web-incompatible-backup.zip` through the native document picker.
 - Import `docs/test-cases/ui/web-incomplete-backup.zip` through the native document picker.
 - Suggested capture commands: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence`, `CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence`, and `CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence`.
+- Keep the screenshot, matching screenshot status, UI hierarchy XML, and matching UI hierarchy status for each backup state: before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure.
 - Capture the target account before import and inventory or pattern detail after merge.
 - Capture the missing-pattern-image warning, confirm the pattern detail remains available, and confirm the missing image zoom entry is disabled.
 - Capture the dirty backup sanitization result, confirm invalid fractional, negative, unknown, and empty rows are filtered, and confirm the valid dirty backup pattern remains available.
@@ -224,7 +225,8 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Run generated-grid recognition, backup import, and backup export.
 - Observe busy labels, disabled conflicting buttons, completion/failure notices, and approximate delay.
 - Suggested capture commands: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`, `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`, and `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
-- Capture a busy state or short video for each long action, include the matching gfxinfo performance artifact, and write notes for all three long actions.
+- Keep the screenshot or video, matching capture status, UI hierarchy XML, matching UI hierarchy status, and gfxinfo performance artifact for recognition, backup import, and backup export. Backup export must keep the MP4 and matching screenrecord status when video is used.
+- Write notes for all three long actions covering observed delay or duration, disabled conflicting buttons, and completion or failure feedback.
 
 `native-zoom-gesture`:
 

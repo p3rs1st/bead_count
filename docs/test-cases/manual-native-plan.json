@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-07-27",
+  "updatedAt": "2026-07-29",
   "objective": "Device/manual verification for native picker, share-sheet, gesture, responsiveness, and final visual review gaps that Web automation cannot prove.",
   "statusPolicy": {
     "pending": "Accepted only as an explicit unfinished state. It does not satisfy final completion.",
@@ -237,12 +237,15 @@
       ],
       "requiredEvidence": [
         "Device or simulator platform and OS version",
-        "Screenshot before import showing target account",
-        "Screenshot after import showing inventory or pattern merge",
-        "Screenshot of missing-pattern-image warning and retained pattern detail",
-        "Screenshot or notes showing dirty backup sanitization results",
-        "Screenshot or notes showing invalid, corrupt-manifest, missing-manifest, and incompatible-version backup failure results",
-        "Screenshot of incomplete-backup failure notice",
+        "Screenshot and UI hierarchy before import showing target account",
+        "Screenshot and UI hierarchy after import showing inventory or pattern merge",
+        "Screenshot and UI hierarchy of missing-pattern-image warning and retained pattern detail",
+        "Screenshot and UI hierarchy showing dirty backup sanitization results",
+        "Screenshot and UI hierarchy showing invalid non-ZIP backup failure result",
+        "Screenshot and UI hierarchy showing corrupt-manifest backup failure result",
+        "Screenshot and UI hierarchy showing missing-manifest backup failure result",
+        "Screenshot and UI hierarchy showing incompatible-version backup failure result",
+        "Screenshot and UI hierarchy of incomplete-backup failure notice",
         "Tester notes on picker and responsiveness"
       ]
     },
@@ -304,9 +307,13 @@
       ],
       "requiredEvidence": [
         "Device or simulator platform and OS version",
-        "Notes for recognition, import, and export responsiveness",
-        "Screenshot or short video of a busy state",
-        "Any observed delay duration"
+        "Screenshot or video and UI hierarchy of recognition responsiveness busy state",
+        "Gfxinfo artifact captured during recognition responsiveness",
+        "Screenshot or video and UI hierarchy of backup import responsiveness busy state",
+        "Gfxinfo artifact captured during backup import responsiveness",
+        "Video and UI hierarchy of backup export responsiveness busy state",
+        "Screenrecord status and gfxinfo artifact captured during backup export responsiveness",
+        "Notes for recognition, backup import, and backup export observed delay or duration, disabled conflicting buttons, and completion or failure feedback"
       ]
     },
     {
