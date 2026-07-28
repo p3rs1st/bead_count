@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T15:46:26.587Z",
+  "generatedAt": "2026-07-28T15:50:49.881Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -747,7 +747,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "4e021ad27768612a2e2bc581dd1c61432866e73d6b0cbde23f04053105d01c82"
+          "sha256": "07aa0f007f86dcaa7061368e1fc00b9b201212b3f586b576d7eed0ea2c0c0290"
         },
         {
           "file": "playwright.config.ts",
@@ -761,15 +761,15 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "53a0a00163526c031a34ac8b216d9f195e75abaf6e615076e8da7a87024735b4"
+          "sha256": "c10092a67a25c2cb99eacb30fea45826285634efb602027483048228eef6df70"
         },
         {
           "file": "App.tsx",
-          "sha256": "6b383d5c8c150c77067653b6aecaad23db93e99af1218172dcee0c829eaebb44"
+          "sha256": "4201fb9293871be2fa39c1b46db50a4045e4b5e3591f0f28f945b887f23baba0"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "4e021ad27768612a2e2bc581dd1c61432866e73d6b0cbde23f04053105d01c82"
+          "sha256": "07aa0f007f86dcaa7061368e1fc00b9b201212b3f586b576d7eed0ea2c0c0290"
         },
         {
           "file": "src/lib/files.ts",
@@ -787,7 +787,7 @@
         },
         {
           "file": "App.tsx",
-          "sha256": "6b383d5c8c150c77067653b6aecaad23db93e99af1218172dcee0c829eaebb44"
+          "sha256": "4201fb9293871be2fa39c1b46db50a4045e4b5e3591f0f28f945b887f23baba0"
         },
         {
           "file": "src/lib/files.ts",
@@ -795,7 +795,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "4e021ad27768612a2e2bc581dd1c61432866e73d6b0cbde23f04053105d01c82"
+          "sha256": "07aa0f007f86dcaa7061368e1fc00b9b201212b3f586b576d7eed0ea2c0c0290"
         }
       ],
       "designSystem": [
@@ -805,11 +805,11 @@
         },
         {
           "file": "App.tsx",
-          "sha256": "6b383d5c8c150c77067653b6aecaad23db93e99af1218172dcee0c829eaebb44"
+          "sha256": "4201fb9293871be2fa39c1b46db50a4045e4b5e3591f0f28f945b887f23baba0"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "4e021ad27768612a2e2bc581dd1c61432866e73d6b0cbde23f04053105d01c82"
+          "sha256": "07aa0f007f86dcaa7061368e1fc00b9b201212b3f586b576d7eed0ea2c0c0290"
         }
       ],
       "manualPlan": [
@@ -875,7 +875,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "5ebf63df6f384fad4b5636ec3a1ef488fb2dc951c0113f8dac262e0d6e01be4f"
+          "sha256": "0c3d0f8c362a214510bafec16899a6e179ed6b4982daa3c07dbd49a4567db96e"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -901,7 +901,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "11a5b2d8f0a0aa26ce971bb0d280f6efccb4b8e94d9efdf05786afcb60608e36"
+          "sha256": "f613567190c2e6fa4b0588306aa31753c9da5e64e7c7b46c15a12cfd0bf0a4b0"
         },
         {
           "file": "scripts/generate-native-manual-result-draft.ts",
@@ -921,7 +921,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-runbook-report.json",
-          "sha256": "dbc50bb32d46a4f1c874139dd744811114a0f6b49137ebf857ac863200e698f9"
+          "sha256": "eab27a72da4befdee0dd83e11c8ce31259b901388fd4d3f86ac6ed421c8b04b0"
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -941,7 +941,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "5ebf63df6f384fad4b5636ec3a1ef488fb2dc951c0113f8dac262e0d6e01be4f"
+          "sha256": "0c3d0f8c362a214510bafec16899a6e179ed6b4982daa3c07dbd49a4567db96e"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -1434,7 +1434,7 @@
       "busy and notice accessible live-region states are pinned to App.tsx source checks",
       "operation notices avoid blocking system dialogs",
       "heavy file import/export work is pinned to cooperative UI-yield source checks",
-      "invalid low-stock target input shows an inline default-value hint",
+      "fractional low-stock target input shows an inline default-value hint",
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
       "web Excel import fixture exists and is non-empty",
       "web Excel missing-amount fixture exists and is non-empty",

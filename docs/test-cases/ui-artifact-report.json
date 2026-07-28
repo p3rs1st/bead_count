@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T15:45:35.879Z",
+  "generatedAt": "2026-07-28T15:50:12.398Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "53a0a00163526c031a34ac8b216d9f195e75abaf6e615076e8da7a87024735b4"
+      "sha256": "c10092a67a25c2cb99eacb30fea45826285634efb602027483048228eef6df70"
     },
     {
       "file": "App.tsx",
-      "sha256": "6b383d5c8c150c77067653b6aecaad23db93e99af1218172dcee0c829eaebb44"
+      "sha256": "4201fb9293871be2fa39c1b46db50a4045e4b5e3591f0f28f945b887f23baba0"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4e021ad27768612a2e2bc581dd1c61432866e73d6b0cbde23f04053105d01c82"
+      "sha256": "07aa0f007f86dcaa7061368e1fc00b9b201212b3f586b576d7eed0ea2c0c0290"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30707,
+      "bytes": 30708,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 23091,
+      "bytes": 22674,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72351,
+      "bytes": 71926,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 43507,
+      "bytes": 45666,
       "width": 1081,
       "height": 1999
     }
@@ -857,13 +857,13 @@
     "lowStockTargetValidation": [
       {
         "id": "low-stock-target-validation",
-        "requirement": "invalid low-stock replenishment target input shows an inline default-value hint",
+        "requirement": "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
         "reports": [
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "invalid low stock replenishment target shows default-value hint",
-        "sourceCheckCount": 7,
+        "checkedItem": "fractional low stock replenishment target shows default-value hint",
+        "sourceCheckCount": 8,
         "reportCount": 2
       }
     ],
@@ -903,7 +903,7 @@
           "low stock warning shows total replenishment amount",
           "low stock warning shows per-color replenishment amount",
           "low stock replenishment target can be adjusted",
-          "invalid low stock replenishment target shows default-value hint",
+          "fractional low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
           "inventory filters show all, empty, low-stock, enough, and empty states",
           "inventory swatch fills single-edit inputs",
@@ -1033,7 +1033,7 @@
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "operation notices avoid blocking system dialogs",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
-    "invalid low-stock target input shows an inline default-value hint",
+    "fractional low-stock target input shows an inline default-value hint",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web Excel missing-amount fixture exists and is non-empty",

@@ -547,7 +547,7 @@ export default function App() {
   const integerLowStockTarget = Math.trunc(parsedLowStockTarget);
   const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
   const lowStockTargetInputInvalid =
-    hasLowStockTargetInput && (!Number.isFinite(parsedLowStockTarget) || integerLowStockTarget <= 0);
+    hasLowStockTargetInput && (!Number.isFinite(parsedLowStockTarget) || !Number.isInteger(parsedLowStockTarget) || integerLowStockTarget <= 0);
   const lowStockTarget =
     !lowStockTargetInputInvalid && hasLowStockTargetInput
       ? integerLowStockTarget
@@ -1903,7 +1903,7 @@ export default function App() {
                 </View>
                 {lowStockTargetInputInvalid ? (
                   <Text style={styles.lowStockTargetHint}>
-                    补货目标需大于 0，已按默认 {defaultLowStockTarget} 个统计。
+                    补货目标需填写正整数，已按默认 {defaultLowStockTarget} 个统计。
                   </Text>
                 ) : null}
                 {lowStockTotal ? (

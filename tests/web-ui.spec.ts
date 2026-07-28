@@ -836,11 +836,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("当前 10 · 需补 2");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 5");
   await page.getByLabel("低库存补货目标").fill("abc");
-  await expect(lowStockPanel).toContainText("补货目标需大于 0，已按默认 10 个统计。");
+  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
   await page.getByLabel("低库存补货目标").fill("0.5");
-  await expect(lowStockPanel).toContainText("补货目标需大于 0，已按默认 10 个统计。");
+  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
+  await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
+  await page.getByLabel("低库存补货目标").fill("11.5");
+  await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await page.getByLabel("低库存补货目标").fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
@@ -1071,7 +1074,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning shows total replenishment amount",
         "low stock warning shows per-color replenishment amount",
         "low stock replenishment target can be adjusted",
-        "invalid low stock replenishment target shows default-value hint",
+        "fractional low stock replenishment target shows default-value hint",
         "low stock warning can generate replenishment batch rows",
         "inventory filters show all, empty, low-stock, enough, and empty states",
         "batch palette shortcut fills all MARD/COCO rows",
