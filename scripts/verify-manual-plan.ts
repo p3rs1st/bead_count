@@ -331,7 +331,13 @@ const adbDevicesHasOnlineDevice = (value: string) =>
   value
     .split(/\r?\n/)
     .map((line) => line.trim())
-    .some((line) => line.length > 0 && !line.startsWith("$") && !line.startsWith("List of devices") && /\bdevice\b/.test(line));
+    .some((line) => {
+      if (!line || line.startsWith("$") || line.startsWith("List of devices")) {
+        return false;
+      }
+      const [, state] = line.split(/\s+/);
+      return state === "device";
+    });
 
 const assertPassedBaseDeviceEvidence = (caseId: string) => {
   const adbDevicesPath = `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`;
@@ -344,6 +350,7 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     result.evidence.some((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath)),
     `${result.caseId} passed evidence must include case-specific notes under native-device-evidence`,
   );
+  assertPassedBaseDeviceEvidence(result.caseId);
   if (result.caseId === "human-visual-review") {
     assert(
       result.evidence.includes("docs/test-cases/visual-review-report.json") &&
@@ -365,7 +372,6 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   for (const evidencePath of BASE_DEVICE_EVIDENCE) {
     assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
   }
-  assertPassedBaseDeviceEvidence(result.caseId);
   assert(
     result.evidence.some(
       (evidencePath) =>

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T00:38:29.833Z",
+  "generatedAt": "2026-07-28T00:42:48.635Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "1f4dc78d92737d764d151bf0b3d091fd91500c5681cac4f8fd89c387a90887d9"
+      "sha256": "f8fb89d0d210a99c39fc2fb1e73053aaa3fc8919ed81815a8b89dc5935f9372c"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "f73f0b2b01fbdb4bd4d5ba841e7e4960a5275e0addbba2c7ac1ac5653bbc48cf"
+      "sha256": "fff5ab51b3b1c8afa56c0edbdbc8738a8ae56affadf05567efedb9ad4a361c85"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 25,
+  "caseCount": 26,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:677:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:683:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -398,6 +398,28 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed base device evidence must include an online adb device",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-human-review-base-adb-without-online-device",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "human-visual-review passed base device evidence must include an online adb device",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

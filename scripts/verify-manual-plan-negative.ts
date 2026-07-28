@@ -234,6 +234,7 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
     return [
+      ...BASE_DEVICE_EVIDENCE,
       ...cleanPassedEvidence,
       "docs/test-cases/visual-review-report.json",
       "docs/test-cases/web-visual-review-report.json",
@@ -451,6 +452,40 @@ const negativeCases: NegativeCase[] = [
           "",
         ].join("\n"),
       );
+    },
+  },
+  {
+    id: "passed-human-review-base-adb-without-online-device",
+    expectedError: /human-visual-review passed base device evidence must include an online adb device/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
+        [
+          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb devices -l",
+          "exitCode=0",
+          "signal=null",
+          "",
+          "stdout:",
+          "List of devices attached",
+          "",
+          "stderr:",
+          "",
+        ].join("\n"),
+      );
+      for (const result of results.results) {
+        if (result.caseId !== "human-visual-review") {
+          result.status = "blocked";
+          result.observations = "Blocked fixture so this case targets human visual review base adb evidence only.";
+        }
+      }
+      results.summary.overallStatus = "blocked";
     },
   },
   {
