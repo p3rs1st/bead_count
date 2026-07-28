@@ -802,6 +802,8 @@ export default function App() {
     setBatchCodes('');
     setBatchDelta('');
     setPatternName('');
+    setInventoryFilter('all');
+    setPatternFilter('all');
     setPatternError('');
     setSelectedPattern(null);
     setZoomedPattern(null);

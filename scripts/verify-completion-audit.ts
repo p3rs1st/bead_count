@@ -464,9 +464,13 @@ const expectedPersistenceReportEvidence = [
 const expectedTransientResetReportEvidence = [
   {
     id: "account-switch-transient-input-reset",
-    action: "Account switching clears inventory edit inputs before editing the next account",
+    action: "Account switching clears edit inputs and resets inventory and pattern filters before editing the next account",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "transient inventory inputs reset after account switch",
+    checkedItems: [
+      "transient inventory inputs reset after account switch",
+      "account switch resets inventory filter to all",
+      "account switch resets pattern filter to all",
+    ],
     reportCount: 2,
   },
 ];
@@ -787,7 +791,7 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
       id: string;
       action: string;
       reports: string[];
-      checkedItem: string;
+      checkedItems: string[];
       reportCount: number;
     }>;
     accessibilityStates: Array<{
@@ -1909,7 +1913,7 @@ assert(
   uiArtifactReport.assertions.includes("completion notice coverage is pinned for mutating and long-running Web UI actions") &&
     uiArtifactReport.assertions.includes("busy state and disabled controls are observed during Web file-picker interactions") &&
     uiArtifactReport.assertions.includes("Web persistence and account-isolation behavior is observed after page reload") &&
-    uiArtifactReport.assertions.includes("transient inventory inputs reset after account switch") &&
+    uiArtifactReport.assertions.includes("transient inputs and filters reset after account switch") &&
     uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
     uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
@@ -3836,7 +3840,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "支持切换账号、重命名和安全删除账号",
     evidence: [
-      "tests/web-ui.spec.ts verifies account switching, account creation, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input reset after switching, inline rename, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling",
+      "tests/web-ui.spec.ts verifies account switching, account creation, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling",
       "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
     ],

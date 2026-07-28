@@ -71,6 +71,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account list shows inventory totals before switching",
     "account list shows pattern bead totals before switching",
     "account switching",
+    "account switch resets inventory filter to all",
   ],
   "direct-actions-report": [
     "single inventory add through UI",
@@ -103,6 +104,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "unknown color query shows no stock status",
     "account creation and switch through UI",
     "transient inventory inputs reset after account switch",
+    "account switch resets inventory filter to all",
+    "account switch resets pattern filter to all",
   ],
   "account-management-report": [
     "account rename opens inline edit controls",
@@ -177,6 +180,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "imported inventory merges with existing active-account inventory",
     "imported pattern and image record appear in pattern management",
     "source account remains isolated after importing into the backup account",
+    "account switch resets pattern filter to all",
     "visible completion notice after backup import",
     "invalid backup import shows friendly failure notice and preserves account data",
     "corrupt backup manifest shows friendly failure notice and preserves account data",
@@ -726,7 +730,7 @@ const summary = {
       id: string;
       action: string;
       reports: string[];
-      checkedItem: string;
+      checkedItems: string[];
       reportCount: number;
     }>,
     accessibilityStates: [] as Array<{
@@ -760,7 +764,7 @@ const summary = {
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy state and disabled controls are observed during Web file-picker interactions",
     "Web persistence and account-isolation behavior is observed after page reload",
-    "transient inventory inputs reset after account switch",
+    "transient inputs and filters reset after account switch",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
@@ -938,20 +942,26 @@ summary.interactionEvidence.persistenceReports.push({
 });
 
 const transientResetReportNames = ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"];
-const transientResetCheckedItem = "transient inventory inputs reset after account switch";
+const transientResetCheckedItems = [
+  "transient inventory inputs reset after account switch",
+  "account switch resets inventory filter to all",
+  "account switch resets pattern filter to all",
+];
 for (const reportFileName of transientResetReportNames) {
   const report = reportByFileName.get(reportFileName);
   assert(report, `transient reset report is missing: ${reportFileName}`);
-  assert(
-    report.checked?.includes(transientResetCheckedItem),
-    `${reportFileName} does not include transient input reset coverage`,
-  );
+  for (const checkedItem of transientResetCheckedItems) {
+    assert(
+      report.checked?.includes(checkedItem),
+      `${reportFileName} does not include transient reset coverage: ${checkedItem}`,
+    );
+  }
 }
 summary.interactionEvidence.transientResetReports.push({
   id: "account-switch-transient-input-reset",
-  action: "Account switching clears inventory edit inputs before editing the next account",
+  action: "Account switching clears edit inputs and resets inventory and pattern filters before editing the next account",
   reports: transientResetReportNames,
-  checkedItem: transientResetCheckedItem,
+  checkedItems: transientResetCheckedItems,
   reportCount: transientResetReportNames.length,
 });
 

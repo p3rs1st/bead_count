@@ -585,6 +585,10 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("3 色 · 195 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
   await expect(page.getByText("1 色 · 7 个 · 0 张图纸", { exact: true })).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await page.getByRole("button", { name: "筛选缺货库存" }).click();
+  await expect(page.getByText("当前筛选下没有库存。")).toBeVisible();
+  await page.getByText("账号", { exact: true }).click();
   await page.getByText("备用账号", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
@@ -618,6 +622,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "account list shows inventory totals before switching",
         "account list shows pattern bead totals before switching",
         "account switching",
+        "account switch resets inventory filter to all",
       ],
       consoleErrors,
       downloadContent: {
@@ -827,6 +832,26 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
   await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("");
 
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByLabel("默认账号 切换").click();
+  await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByPlaceholder("图纸名称").fill("筛选重置图纸");
+  const filterResetPatternChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("选择图片并识别", { exact: true }).click();
+  await (await filterResetPatternChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
+  await expect(page.getByText("筛选重置图纸")).toBeVisible();
+  await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
+  await page.getByRole("button", { name: "筛选识别异常图纸" }).click();
+  await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByLabel("新账号 切换").click();
+  await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByLabel("默认账号 切换").click();
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("筛选重置图纸")).toBeVisible();
+
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-direct-actions.png`),
     fullPage: true,
@@ -867,6 +892,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "unknown color query shows no stock status",
         "account creation and switch through UI",
         "transient inventory inputs reset after account switch",
+        "account switch resets inventory filter to all",
+        "account switch resets pattern filter to all",
       ],
       dialogMessages,
     }, null, 2)}\n`,
@@ -1169,10 +1196,14 @@ test("full backup import merges inventory and patterns into the active web accou
     fullPage: true,
   });
   await page.getByLabel("关闭图纸明细").click();
+  await page.getByRole("button", { name: "筛选识别异常图纸" }).click();
+  await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByText("主账号", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("优先级测试图纸")).toBeVisible();
 
   await importInvalidBackupAndExpectUnchangedInventory(
     page,
@@ -1201,6 +1232,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",
         "source account remains isolated after importing into the backup account",
+        "account switch resets pattern filter to all",
         "visible completion notice after backup import",
         "invalid backup import shows friendly failure notice and preserves account data",
         "corrupt backup manifest shows friendly failure notice and preserves account data",

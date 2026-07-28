@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T07:46:05.316Z",
+  "generatedAt": "2026-07-28T07:57:10.990Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -154,7 +154,7 @@
     {
       "requirement": "支持切换账号、重命名和安全删除账号",
       "evidence": [
-        "tests/web-ui.spec.ts verifies account switching, account creation, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input reset after switching, inline rename, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling",
+        "tests/web-ui.spec.ts verifies account switching, account creation, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling",
         "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
         "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method"
       ],
@@ -716,7 +716,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "5ea6b9f4e0cbc7b2a7b2ded8deaca391af5c7fc4f28929c5365a020a01950bf8"
+          "sha256": "9b6e1c2e56613b64d784e1908b817acf886a6a1cb750f698126cc3244fd65221"
         },
         {
           "file": "playwright.config.ts",
@@ -730,15 +730,15 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "3118119af17b568bb22b2ef80800cdd328ff850162beb52935c188f48ff0a389"
+          "sha256": "650f50bdb4ab0a89254104e863a885ebca7277e616f1aa770140c6932d885cf0"
         },
         {
           "file": "App.tsx",
-          "sha256": "4f45fd60878bb3ef803a3f7e93142889c8076510e7ed4cf05f39d3fb1b4a2b13"
+          "sha256": "ec7b1a5ffe2d2608136306ceeb7af58e8529e1679e9f392f0e4a0538af5a784e"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "5ea6b9f4e0cbc7b2a7b2ded8deaca391af5c7fc4f28929c5365a020a01950bf8"
+          "sha256": "9b6e1c2e56613b64d784e1908b817acf886a6a1cb750f698126cc3244fd65221"
         },
         {
           "file": "src/lib/files.ts",
@@ -812,7 +812,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "a532b7d9bbd8d868c0c8f65e315f0d8ebc3f4c28827bb28235084212a48eec72"
+          "sha256": "b4bec5d6ee68dc928d9b79f1119aba2abaad297726f3971656a847ca16ce255e"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -1130,7 +1130,7 @@
       "completion notice coverage is pinned for mutating and long-running Web UI actions",
       "busy state and disabled controls are observed during Web file-picker interactions",
       "Web persistence and account-isolation behavior is observed after page reload",
-      "transient inventory inputs reset after account switch",
+      "transient inputs and filters reset after account switch",
       "busy-protected long action controls are pinned to App.tsx source checks",
       "busy and notice accessible live-region states are pinned to App.tsx source checks",
       "heavy file import/export work is pinned to cooperative UI-yield source checks",

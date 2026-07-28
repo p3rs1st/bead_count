@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T07:45:20.510Z",
+  "generatedAt": "2026-07-28T07:56:41.158Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3118119af17b568bb22b2ef80800cdd328ff850162beb52935c188f48ff0a389"
+      "sha256": "650f50bdb4ab0a89254104e863a885ebca7277e616f1aa770140c6932d885cf0"
     },
     {
       "file": "App.tsx",
-      "sha256": "4f45fd60878bb3ef803a3f7e93142889c8076510e7ed4cf05f39d3fb1b4a2b13"
+      "sha256": "ec7b1a5ffe2d2608136306ceeb7af58e8529e1679e9f392f0e4a0538af5a784e"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5ea6b9f4e0cbc7b2a7b2ded8deaca391af5c7fc4f28929c5365a020a01950bf8"
+      "sha256": "9b6e1c2e56613b64d784e1908b817acf886a6a1cb750f698126cc3244fd65221"
     },
     {
       "file": "src/lib/files.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 26905,
+      "bytes": 23045,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29457,
+      "bytes": 29713,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31597,
+      "bytes": 32521,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 64435,
+      "bytes": 62155,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 43507,
+      "bytes": 45666,
       "width": 1081,
       "height": 1999
     }
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 30,
+      "checkedCount": 32,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 10,
+      "checkedCount": 11,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -272,7 +272,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 30,
+      "checkedCount": 32,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 10,
+      "checkedCount": 11,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -714,12 +714,16 @@
     "transientResetReports": [
       {
         "id": "account-switch-transient-input-reset",
-        "action": "Account switching clears inventory edit inputs before editing the next account",
+        "action": "Account switching clears edit inputs and resets inventory and pattern filters before editing the next account",
         "reports": [
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "transient inventory inputs reset after account switch",
+        "checkedItems": [
+          "transient inventory inputs reset after account switch",
+          "account switch resets inventory filter to all",
+          "account switch resets pattern filter to all"
+        ],
         "reportCount": 2
       }
     ],
@@ -906,7 +910,7 @@
     "completion notice coverage is pinned for mutating and long-running Web UI actions",
     "busy state and disabled controls are observed during Web file-picker interactions",
     "Web persistence and account-isolation behavior is observed after page reload",
-    "transient inventory inputs reset after account switch",
+    "transient inputs and filters reset after account switch",
     "busy-protected long action controls are pinned to App.tsx source checks",
     "busy and notice accessible live-region states are pinned to App.tsx source checks",
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
