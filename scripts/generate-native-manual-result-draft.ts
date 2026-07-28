@@ -91,6 +91,7 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
 const baseDeviceEvidence = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
+  `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ];
 

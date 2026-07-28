@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T01:31:50.154Z",
+  "generatedAt": "2026-07-28T01:37:02.797Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "d67f711be6e981c31d66be0347bf2c70394168d96b59e53655f9a1346a5656d2"
+      "sha256": "4f3fe9991fe532edea33644a5df0cbcb03baf37b769370833a7772fae76cf78f"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "09a0cb6f1336032789b1e6c3b5dc14e5f0b8fc8d15163d4a4dddcd846e45f7e4"
+      "sha256": "d1ad70cb5f575cde50137fba3b46b7bc9ddf34b125dc71dc539677e7eefe5a29"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "8303628514f1965267c93b723d9b7c32c4f19d70d98712ac20f13f5bcdd23da8"
+      "sha256": "4e97642fdf788f68199ad57bfff1206a148de63ed3f6431c379b3827d0d4c201"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "6c03cf925d4c7e29f4650539cfc13ae680c88f9ca26c578be8b2db9f96668be4"
+      "sha256": "9c5e34f39ef993f2abc42cd808a566324be5f46cffe3b4bb50d53edc62a90558"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "55c8bc3c3598e08f27502bb187b9783febbcce98bcbde75ac2ed527b89a4b0e9"
+      "sha256": "629e0792fed2b5efd3e141e108c09a68cd7225521ceacdb6cea8fb7d6160c1f7"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "6b2ae7339c107fa16b30ba23d77d3eccc2fe4cb89dc87c15bf8198c585095c94"
+      "sha256": "650c79a4bbe3d2333a8ea1c30a8918faf9dc3c46959a93c2cc9b42570923cf06"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "080930843507a5f46bb73a271d9c01c0129384056cf1f5ca46b67edc2abfff91"
+      "sha256": "97b17981c554072f1e50923ea957a1f4f309037771f999bd63d1fabe5392a4a2"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "4a703f551702283f9efa0ed1cf6d45ae780b5911404e5060cd784f99a5f510a0"
+      "sha256": "dbacef667a06cdbce743cb8c497554a018db045cf41f1dd2e2ead990faed3381"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "85e5ce4d08a2bbb5f8fc63600a11db3c1e1ead36f041eef6a6615cd245cf5f66"
+      "sha256": "1df9d03183c233f86e872c422106752b95b19852ad1b98f4506fa7bb701e2cca"
     }
   ],
   "passed": true,
@@ -189,13 +189,13 @@
     "report": "docs/test-cases/native-manual-result-draft-report.json",
     "pending": 7,
     "evidenceCounts": {
-      "native-pattern-generated-grid": 6,
-      "native-pattern-downloaded-webp": 6,
-      "native-backup-import": 6,
-      "native-export-share-sheets": 6,
-      "native-runtime-responsiveness": 6,
-      "native-zoom-gesture": 5,
-      "human-visual-review": 7
+      "native-pattern-generated-grid": 7,
+      "native-pattern-downloaded-webp": 7,
+      "native-backup-import": 7,
+      "native-export-share-sheets": 7,
+      "native-runtime-responsiveness": 7,
+      "native-zoom-gesture": 6,
+      "human-visual-review": 8
     },
     "requiredOutcomeNotes": {
       "native-pattern-generated-grid": [
@@ -241,43 +241,43 @@
     "evidenceCoverage": [
       {
         "id": "native-pattern-generated-grid",
-        "evidenceCount": 6,
+        "evidenceCount": 7,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 3
       },
       {
         "id": "native-pattern-downloaded-webp",
-        "evidenceCount": 6,
+        "evidenceCount": 7,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 3
       },
       {
         "id": "native-backup-import",
-        "evidenceCount": 6,
+        "evidenceCount": 7,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 3
       },
       {
         "id": "native-export-share-sheets",
-        "evidenceCount": 6,
+        "evidenceCount": 7,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 3
       },
       {
         "id": "native-runtime-responsiveness",
-        "evidenceCount": 6,
+        "evidenceCount": 7,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 3
       },
       {
         "id": "native-zoom-gesture",
-        "evidenceCount": 5,
+        "evidenceCount": 6,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 2
       },
       {
         "id": "human-visual-review",
-        "evidenceCount": 7,
+        "evidenceCount": 8,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 1
       }

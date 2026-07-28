@@ -3240,6 +3240,8 @@ const requiredManualNegativeCases = [
   "passed-base-adb-loose-device-row",
   "passed-human-review-base-adb-without-online-device",
   "passed-human-review-missing-current-screen",
+  "passed-base-screenshot-status-missing",
+  "passed-base-screenshot-status-serial-mismatch",
   "passed-base-device-props-too-thin",
   "passed-base-device-props-raw-lines",
   "passed-base-device-props-placeholder",

@@ -59,6 +59,7 @@ const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
+  `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ];
 
@@ -395,6 +396,14 @@ const devicePropsCommandSerial = (value: string) => {
   return commandLine?.match(/\badb\s+-s\s+(\S+)\s+shell\s+['"]?getprop\s+ro\.product\.manufacturer\b/)?.[1] ?? null;
 };
 
+const screenshotCommandSerial = (value: string) => {
+  const commandLine = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("$") && /exec-out\s+screencap\s+-p/.test(line));
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+exec-out\s+screencap\s+-p\b/)?.[1] ?? null;
+};
+
 const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
   const devicePropsPath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
   const devicePropsText = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8");
@@ -418,11 +427,25 @@ const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
   }
 };
 
+const assertScreenshotStatusEvidence = (caseId: string, onlineSerials: string[]) => {
+  const screenshotStatusPath = `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`;
+  const screenshotStatusText = readFileSync(path.join(process.cwd(), screenshotStatusPath), "utf8");
+  assert(/exec-out\s+screencap\s+-p/.test(screenshotStatusText), `${caseId} passed base screen evidence must include adb screencap command`);
+  assert(/exitCode=0/.test(screenshotStatusText), `${caseId} passed base screen evidence must include successful adb screencap exitCode`);
+  const serial = screenshotCommandSerial(screenshotStatusText);
+  assert(serial, `${caseId} passed base screen evidence must include adb screencap serial`);
+  assert(
+    onlineSerials.includes(serial),
+    `${caseId} passed base screen evidence must use the same online adb device serial for screencap`,
+  );
+};
+
 const assertPassedBaseDeviceEvidence = (caseId: string) => {
   const adbDevicesPath = `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`;
   const adbDevicesText = readFileSync(path.join(process.cwd(), adbDevicesPath), "utf8");
   const onlineSerials = assertAdbDevicesEvidence(caseId, adbDevicesText);
   assertDevicePropsEvidence(caseId, onlineSerials);
+  assertScreenshotStatusEvidence(caseId, onlineSerials);
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {

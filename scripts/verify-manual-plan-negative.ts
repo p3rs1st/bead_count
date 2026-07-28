@@ -42,6 +42,7 @@ const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
 const BASE_DEVICE_EVIDENCE = [
   "docs/test-cases/native-device-evidence/adb-devices.txt",
   "docs/test-cases/native-device-evidence/device-props.txt",
+  "docs/test-cases/native-device-evidence/screenshot-status.txt",
   "docs/test-cases/native-device-evidence/current-screen.png",
 ];
 const TEMPLATE_EVIDENCE =
@@ -130,6 +131,7 @@ const createdTemporaryOutsideEvidencePaths: string[] = [];
 const BASE_DEVICE_EVIDENCE_ABSOLUTE = {
   adbDevices: path.join(DEVICE_EVIDENCE_DIR, "adb-devices.txt"),
   deviceProps: path.join(DEVICE_EVIDENCE_DIR, "device-props.txt"),
+  screenshotStatus: path.join(DEVICE_EVIDENCE_DIR, "screenshot-status.txt"),
   currentScreen: path.join(DEVICE_EVIDENCE_DIR, "current-screen.png"),
 };
 const originalBaseDeviceEvidence = new Map<string, Buffer | null>();
@@ -175,10 +177,22 @@ const wrappedDevicePropsEvidence = (props: string[], serial = "emulator-5554") =
     "stderr:",
     "",
   ].join("\n");
+const wrappedScreenshotStatusEvidence = (serial = "emulator-5554") =>
+  [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} exec-out screencap -p > ${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+    "",
+  ].join("\n");
 const ensureTemporaryBaseDeviceEvidence = () => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices);
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps);
+  rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus);
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
   writeFileSync(
     BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
@@ -199,6 +213,7 @@ const ensureTemporaryBaseDeviceEvidence = () => {
     BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
     wrappedDevicePropsEvidence(["Google", "Pixel 6", "15", "35", "x86_64"]),
   );
+  writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus, wrappedScreenshotStatusEvidence());
   writeSubstantivePng(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
 };
 const passedNotesByCase: Record<string, string> = {
@@ -544,7 +559,34 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "human-visual-review");
       assert(target, "human-visual-review result must exist");
-      target.evidence = target.evidence.filter((evidencePath) => evidencePath !== BASE_DEVICE_EVIDENCE[2]);
+      target.evidence = target.evidence.filter((evidencePath) => evidencePath !== BASE_DEVICE_EVIDENCE[3]);
+    },
+  },
+  {
+    id: "passed-base-screenshot-status-missing",
+    expectedError: /passed evidence must include docs\/test-cases\/native-device-evidence\/screenshot-status\.txt/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId).filter((evidencePath) => evidencePath !== BASE_DEVICE_EVIDENCE[2]);
+      }
+    },
+  },
+  {
+    id: "passed-base-screenshot-status-serial-mismatch",
+    expectedError: /passed base screen evidence must use the same online adb device serial for screencap/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus, wrappedScreenshotStatusEvidence("emulator-5580"));
     },
   },
   {
