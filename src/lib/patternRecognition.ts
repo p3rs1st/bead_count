@@ -1094,7 +1094,7 @@ const recognizeByGridCells = async (
   });
 
   return Array.from(counts.values())
-    .filter((item) => item.count >= 2)
+    .filter((item) => item.count >= 1)
     .sort((a, b) => b.count - a.count)
     .map((item) => ({
       key: paletteKey(item),
@@ -1165,7 +1165,7 @@ export const recognizePatternImageBase64 = async (
   }
 
   const gridMatches = await recognizeByGridCells(image, gridBounds);
-  if (gridMatches.length >= 2) {
+  if (gridMatches.length >= 1) {
     return {
       beads: gridMatches,
       method: "grid-color-count",

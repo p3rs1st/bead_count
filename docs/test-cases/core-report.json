@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T12:55:34.474Z",
+  "generatedAt": "2026-07-28T13:01:08.203Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "fc41b89b9616c6797907dc7840197888aae7b67660c3fe5e6e80b376a06741e0"
+      "sha256": "0246549024f8c8e03d85880904f5aa84c7ca977309161b1e84287dbe7c95f615"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "5d681bb05f1d18bc07ba923da6e2a103c72fb3d8b7294b14ec100769a6aec938"
+      "sha256": "5755c0f2b25119fe3b5b159602cdbd2ed5cc617259258b57529f9d8ed53de368"
     },
     {
       "file": "src/lib/palette.ts",
@@ -56,7 +56,9 @@
       "F2=40, B2=30, C5=15",
       "white cells ignored",
       "non-29px rectangular grid cells counted by detected grid lines",
-      "variable grid counts F2=36, B2=24, C5=12",
+      "variable grid counts F2=36, B2=24, C5=12, H7=1",
+      "one-cell rare colors are kept in grid recognition",
+      "single-color grid counts H7=64",
       "generated complete legend usage labels",
       "legend-usage priority over conflicting grid counts",
       "legend counts F2=12, F3=8, F4=6, G1=4, H7=2"
@@ -65,6 +67,7 @@
   "artifacts": {
     "generatedGridPattern": "docs/test-cases/patterns/generated-grid-pattern.jpg",
     "generatedVariableCellGridPattern": "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
+    "generatedSingleColorGridPattern": "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
     "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg"
   },
   "inventoryResults": {
@@ -202,6 +205,27 @@
           "coco": "H07",
           "count": 12,
           "colorHex": "#06ABE3"
+        },
+        {
+          "key": "H7::B09",
+          "mard": "H7",
+          "coco": "B09",
+          "count": 1,
+          "colorHex": "#010101"
+        }
+      ],
+      "method": "grid-color-count",
+      "confidence": "medium",
+      "note": "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。"
+    },
+    "singleColorGrid": {
+      "beads": [
+        {
+          "key": "H7::B09",
+          "mard": "H7",
+          "coco": "B09",
+          "count": 64,
+          "colorHex": "#010101"
         }
       ],
       "method": "grid-color-count",

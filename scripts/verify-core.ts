@@ -289,6 +289,7 @@ const buildVariableCellGridPattern = () => {
   const red = hexToRgb(findPaletteColorByMard("F2")?.hex ?? "#F73D48");
   const green = hexToRgb(findPaletteColorByMard("B2")?.hex ?? "#64F343");
   const blue = hexToRgb(findPaletteColorByMard("C5")?.hex ?? "#06ABE3");
+  const black = hexToRgb(findPaletteColorByMard("H7")?.hex ?? "#010101");
   const columns = 12;
   const rows = 9;
   const cellWidth = 23;
@@ -301,6 +302,9 @@ const buildVariableCellGridPattern = () => {
     }
     const column = Math.floor(x / cellWidth);
     const row = Math.floor(y / cellHeight);
+    if (row === 8 && column === 11) {
+      return black;
+    }
     if (row < 3) {
       return red;
     }
@@ -311,6 +315,20 @@ const buildVariableCellGridPattern = () => {
       return blue;
     }
     return paper;
+  });
+};
+
+const buildSingleColorGridPattern = () => {
+  const black = hexToRgb(findPaletteColorByMard("H7")?.hex ?? "#010101");
+  const columns = 8;
+  const rows = 8;
+  const cell = 25;
+  const line = { r: 120, g: 120, b: 120 };
+  return encodeJpeg(columns * cell + 1, rows * cell + 1, (x, y) => {
+    if (x % cell === 0 || y % cell === 0) {
+      return line;
+    }
+    return black;
   });
 };
 
@@ -630,6 +648,14 @@ const runRecognitionChecks = async () => {
   assert.equal(variableCounts.get("F2"), 36, `variable grid counts red cells by cell, not pixel area: ${JSON.stringify(variableCellGridResult.beads)}`);
   assert.equal(variableCounts.get("B2"), 24, `variable grid counts green cells by cell, not pixel area: ${JSON.stringify(variableCellGridResult.beads)}`);
   assert.equal(variableCounts.get("C5"), 12, `variable grid counts blue cells by cell, not pixel area: ${JSON.stringify(variableCellGridResult.beads)}`);
+  assert.equal(variableCounts.get("H7"), 1, `variable grid keeps one-cell rare colors: ${JSON.stringify(variableCellGridResult.beads)}`);
+
+  const singleColorGridPatternBase64 = buildSingleColorGridPattern();
+  const singleColorGridResult = await recognizePatternImageBase64(singleColorGridPatternBase64);
+  assert.equal(singleColorGridResult.method, "grid-color-count", "single-color grid image still uses cell color counting");
+  const singleColorCounts = new Map(singleColorGridResult.beads.map((item) => [item.mard, item.count]));
+  assert.equal(singleColorCounts.get("H7"), 64, `single-color grid counts all cells: ${JSON.stringify(singleColorGridResult.beads)}`);
+  assert.equal(singleColorGridResult.beads.length, 1, `single-color grid keeps exactly one color: ${JSON.stringify(singleColorGridResult.beads)}`);
 
   const legendPatternBase64 = buildLegendPriorityPattern();
   const legendResult = await recognizePatternImageBase64(legendPatternBase64, gridPatternBase64);
@@ -647,6 +673,8 @@ const runRecognitionChecks = async () => {
     gridResult,
     variableCellGridPatternBase64,
     variableCellGridResult,
+    singleColorGridPatternBase64,
+    singleColorGridResult,
     legendPatternBase64,
     legendResult,
   };
@@ -661,9 +689,11 @@ const saveArtifacts = (
   const generatedAt = new Date().toISOString();
   const gridImagePath = path.join(PATTERN_DIR, "generated-grid-pattern.jpg");
   const variableCellGridImagePath = path.join(PATTERN_DIR, "generated-variable-cell-grid-pattern.jpg");
+  const singleColorGridImagePath = path.join(PATTERN_DIR, "generated-single-color-grid-pattern.jpg");
   const legendImagePath = path.join(PATTERN_DIR, "generated-legend-priority-pattern.jpg");
   writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
   writeFileSync(variableCellGridImagePath, Buffer.from(recognition.variableCellGridPatternBase64, "base64"));
+  writeFileSync(singleColorGridImagePath, Buffer.from(recognition.singleColorGridPatternBase64, "base64"));
   writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
   writeFileSync(
     path.join(ARTIFACT_DIR, "core-report.json"),
@@ -697,7 +727,9 @@ const saveArtifacts = (
           "F2=40, B2=30, C5=15",
           "white cells ignored",
           "non-29px rectangular grid cells counted by detected grid lines",
-          "variable grid counts F2=36, B2=24, C5=12",
+          "variable grid counts F2=36, B2=24, C5=12, H7=1",
+          "one-cell rare colors are kept in grid recognition",
+          "single-color grid counts H7=64",
           "generated complete legend usage labels",
           "legend-usage priority over conflicting grid counts",
           "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
@@ -706,6 +738,7 @@ const saveArtifacts = (
       artifacts: {
         generatedGridPattern: "docs/test-cases/patterns/generated-grid-pattern.jpg",
         generatedVariableCellGridPattern: "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
+        generatedSingleColorGridPattern: "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
         generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
       },
       inventoryResults: inventory,
@@ -713,6 +746,7 @@ const saveArtifacts = (
       recognitionResults: {
         grid: recognition.gridResult,
         variableCellGrid: recognition.variableCellGridResult,
+        singleColorGrid: recognition.singleColorGridResult,
         legendPriority: recognition.legendResult,
       },
     }, null, 2)}\n`,
