@@ -139,12 +139,18 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
 
 const screenshotStatusFor = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenshot-status.txt`;
+const screenrecordStatusFor = (evidencePath: string) =>
+  `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenrecord-status.txt`;
 const expandSuggestedEvidence = (evidencePaths: string[]) =>
-  evidencePaths.flatMap((evidencePath) =>
-    evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".png")
-      ? [evidencePath, screenshotStatusFor(evidencePath)]
-      : [evidencePath],
-  );
+  evidencePaths.flatMap((evidencePath) => {
+    if (evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".png")) {
+      return [evidencePath, screenshotStatusFor(evidencePath)];
+    }
+    if (evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".mp4")) {
+      return [evidencePath, screenrecordStatusFor(evidencePath)];
+    }
+    return [evidencePath];
+  });
 const buildEvidence = (manualCase: ManualCase) =>
   unique([...baseDeviceEvidence, ...expandSuggestedEvidence(suggestedEvidenceByCase[manualCase.id])]);
 

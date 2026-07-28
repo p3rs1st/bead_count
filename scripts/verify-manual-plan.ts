@@ -404,6 +404,22 @@ const screenshotCommandSerial = (value: string) => {
   return commandLine?.match(/\badb\s+-s\s+(\S+)\s+exec-out\s+screencap\s+-p\b/)?.[1] ?? null;
 };
 
+const screenrecordCommandSerial = (value: string) => {
+  const commandLine = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("$") && /\bshell\s+screenrecord\b/.test(line));
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+shell\s+screenrecord\b/)?.[1] ?? null;
+};
+
+const screenrecordPullCommandSerial = (value: string) => {
+  const commandLine = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("$") && /\bpull\b/.test(line));
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+pull\b/)?.[1] ?? null;
+};
+
 const screenshotCommandWritesPath = (value: string, evidencePath: string) =>
   value
     .split(/\r?\n/)
@@ -416,7 +432,20 @@ const screenshotCommandWritesPath = (value: string, evidencePath: string) =>
       return outputPath === evidencePath || outputPath === path.join(process.cwd(), evidencePath);
     });
 
-const assertScreenshotOutputFingerprint = (caseId: string, value: string, evidencePath: string, label: string) => {
+const pullCommandWritesPath = (value: string, evidencePath: string) =>
+  value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .some((line) => {
+      if (!line.startsWith("$") || !/\bpull\b/.test(line)) {
+        return false;
+      }
+      const parts = line.split(/\s+/);
+      const outputPath = parts.at(-1);
+      return outputPath === evidencePath || outputPath === path.join(process.cwd(), evidencePath);
+    });
+
+const assertOutputFingerprint = (caseId: string, value: string, evidencePath: string, label: string) => {
   const absolutePath = path.join(process.cwd(), evidencePath);
   const bytes = statSync(absolutePath).size;
   const sha256 = sha256Path(absolutePath);
@@ -468,7 +497,7 @@ const assertScreenshotStatusEvidence = (caseId: string, onlineSerials: string[])
     onlineSerials.includes(serial),
     `${caseId} passed base screen evidence must use the same online adb device serial for screencap`,
   );
-  assertScreenshotOutputFingerprint(
+  assertOutputFingerprint(
     caseId,
     screenshotStatusText,
     `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
@@ -487,6 +516,8 @@ const assertPassedBaseDeviceEvidence = (caseId: string) => {
 
 const caseScreenshotStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenshot-status.txt`;
+const caseVideoStatusPath = (evidencePath: string) =>
+  `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenrecord-status.txt`;
 
 const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
   if (!mediaPath.endsWith(".png")) {
@@ -507,7 +538,38 @@ const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: str
     onlineSerials.includes(serial),
     `${caseId} passed native screenshot evidence must use the same online adb device serial for ${mediaPath}`,
   );
-  assertScreenshotOutputFingerprint(caseId, statusText, mediaPath, "passed native screenshot evidence");
+  assertOutputFingerprint(caseId, statusText, mediaPath, "passed native screenshot evidence");
+};
+
+const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
+  if (!mediaPath.endsWith(".mp4")) {
+    return;
+  }
+  const statusPath = caseVideoStatusPath(mediaPath);
+  assert(existsInRepo(statusPath), `${caseId} passed native video evidence must include ${statusPath}`);
+  const statusText = readFileSync(path.join(process.cwd(), statusPath), "utf8");
+  assert(/\bshell\s+screenrecord\b/.test(statusText), `${caseId} passed native video evidence must include adb screenrecord command for ${mediaPath}`);
+  assert(/\bpull\b/.test(statusText), `${caseId} passed native video evidence must include adb pull command for ${mediaPath}`);
+  assert(/exitCode=0/.test(statusText), `${caseId} passed native video evidence must include successful adb screenrecord exitCode for ${mediaPath}`);
+  assert(/pullExitCode=0/.test(statusText), `${caseId} passed native video evidence must include successful adb pull exitCode for ${mediaPath}`);
+  assert(
+    pullCommandWritesPath(statusText, mediaPath),
+    `${caseId} passed native video evidence must pull screenrecord to ${mediaPath}`,
+  );
+  const recordSerial = screenrecordCommandSerial(statusText);
+  assert(recordSerial, `${caseId} passed native video evidence must include adb screenrecord serial for ${mediaPath}`);
+  assert(
+    onlineSerials.includes(recordSerial),
+    `${caseId} passed native video evidence must use the same online adb device serial for screenrecord ${mediaPath}`,
+  );
+  const pullSerial = screenrecordPullCommandSerial(statusText);
+  assert(pullSerial, `${caseId} passed native video evidence must include adb pull serial for ${mediaPath}`);
+  assert.equal(
+    pullSerial,
+    recordSerial,
+    `${caseId} passed native video evidence must use the same adb serial for screenrecord and pull ${mediaPath}`,
+  );
+  assertOutputFingerprint(caseId, statusText, mediaPath, "passed native video evidence");
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
@@ -532,6 +594,7 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     );
     for (const mediaPath of visualMediaEvidence) {
       assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, onlineSerials);
+      assertCaseNativeVideoStatusEvidence(result.caseId, mediaPath, onlineSerials);
     }
     return;
   }
@@ -543,6 +606,7 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   );
   for (const mediaPath of nativeMediaEvidence) {
     assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, onlineSerials);
+    assertCaseNativeVideoStatusEvidence(result.caseId, mediaPath, onlineSerials);
   }
 };
 

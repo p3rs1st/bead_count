@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T01:59:46.333Z",
+  "generatedAt": "2026-07-28T02:06:46.607Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "ccda5001966b1d162c0e49dc7efebe2fb6776042def253afdfaf935c7761f0a1"
+      "sha256": "6cee021814589ee95c6a55d595a3bf5c47fda4b64f928fb67955d0db84792f2c"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "a05ae35ea4e112b594b2a868c3c08395ad41ffda2baf8e33b9f1f3a73866aa61"
+      "sha256": "3857c28b202d0d90c6c8f07f4e1165cedfd329c7da8860f29358c7c4569d4d50"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 48,
+  "caseCount": 53,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:846:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:910:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -844,6 +844,116 @@
       ],
       "stderrTail": [
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-mp4-status-missing",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed native video evidence must include docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp-screenrecord-status\\.txt",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-mp4-status-wrong-output",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed native video evidence must pull screenrecord to docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp\\.mp4",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-mp4-status-serial-mismatch",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed native video evidence must use the same online adb device serial for screenrecord docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp\\.mp4",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-mp4-status-pull-serial-mismatch",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed native video evidence must use the same adb serial for screenrecord and pull docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp\\.mp4",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: 'emulator-5580',",
+        "  expected: 'emulator-5554',",
+        "  operator: 'strictEqual'",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-mp4-status-stale-sha",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed native video evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp\\.mp4",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",

@@ -201,6 +201,34 @@ const wrappedScreenshotStatusEvidence = (
 };
 const screenshotStatusPathFor = (relativeImagePath: string) =>
   path.join(process.cwd(), `${relativeImagePath.slice(0, -path.extname(relativeImagePath).length)}-screenshot-status.txt`);
+const screenrecordStatusPathFor = (relativeVideoPath: string) =>
+  path.join(process.cwd(), `${relativeVideoPath.slice(0, -path.extname(relativeVideoPath).length)}-screenrecord-status.txt`);
+const wrappedScreenrecordStatusEvidence = (
+  serial = "emulator-5554",
+  outputPath = `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-negative-temp.mp4`,
+  devicePath = "/sdcard/Download/bead-count-test-fixtures/native-runtime-responsiveness-negative-temp.mp4",
+) => {
+  const absoluteOutputPath = path.isAbsolute(outputPath) ? outputPath : path.join(process.cwd(), outputPath);
+  const outputBytes = existsSync(absoluteOutputPath) ? statSync(absoluteOutputPath).size : 0;
+  const outputSha256 = existsSync(absoluteOutputPath)
+    ? createHash("sha256").update(readFileSync(absoluteOutputPath)).digest("hex")
+    : "missing";
+  return [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell screenrecord --time-limit 8 ${devicePath}`,
+    "exitCode=0",
+    "signal=null",
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} pull ${devicePath} ${outputPath}`,
+    "pullExitCode=0",
+    "pullSignal=null",
+    `outputBytes=${outputBytes}`,
+    `outputSha256=${outputSha256}`,
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+    "",
+  ].join("\n");
+};
 const ensureTemporaryBaseDeviceEvidence = () => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices);
@@ -291,6 +319,22 @@ const makeFakeCaseSpecificMp4Evidence = (caseId: string) => {
   writeFileSync(videoPath, Buffer.concat([Buffer.from("not-an-mp4\n"), Buffer.alloc(2048, 1)]));
   createdTemporaryDeviceEvidencePaths.push(videoPath);
   return path.relative(process.cwd(), videoPath);
+};
+const makeValidCaseSpecificMp4Evidence = (caseId: string) => {
+  const videoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp.mp4`);
+  const ftypBox = Buffer.concat([
+    Buffer.from([0x00, 0x00, 0x00, 0x18]),
+    Buffer.from("ftypisom", "ascii"),
+    Buffer.from([0x00, 0x00, 0x02, 0x00]),
+    Buffer.from("isomiso2", "ascii"),
+  ]);
+  writeFileSync(videoPath, Buffer.concat([ftypBox, Buffer.alloc(2048, 1)]));
+  createdTemporaryDeviceEvidencePaths.push(videoPath);
+  const relativeVideoPath = path.relative(process.cwd(), videoPath);
+  const statusPath = screenrecordStatusPathFor(relativeVideoPath);
+  writeFileSync(statusPath, wrappedScreenrecordStatusEvidence("emulator-5554", relativeVideoPath));
+  createdTemporaryDeviceEvidencePaths.push(statusPath);
+  return relativeVideoPath;
 };
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
@@ -898,6 +942,136 @@ const negativeCases: NegativeCase[] = [
           ];
         }
       }
+    },
+  },
+  {
+    id: "passed-mp4-status-missing",
+    expectedError: /passed native video evidence must include docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp-screenrecord-status\.txt/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
+      assert(target, "native-runtime-responsiveness result must exist");
+      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(target.caseId),
+        videoPath,
+      ];
+      rmSync(screenrecordStatusPathFor(videoPath), { force: true });
+    },
+  },
+  {
+    id: "passed-mp4-status-wrong-output",
+    expectedError: /passed native video evidence must pull screenrecord to docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp\.mp4/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
+      assert(target, "native-runtime-responsiveness result must exist");
+      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(target.caseId),
+        videoPath,
+      ];
+      writeFileSync(
+        screenrecordStatusPathFor(videoPath),
+        wrappedScreenrecordStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-video.mp4`),
+      );
+    },
+  },
+  {
+    id: "passed-mp4-status-serial-mismatch",
+    expectedError: /passed native video evidence must use the same online adb device serial for screenrecord docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp\.mp4/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
+      assert(target, "native-runtime-responsiveness result must exist");
+      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(target.caseId),
+        videoPath,
+      ];
+      writeFileSync(screenrecordStatusPathFor(videoPath), wrappedScreenrecordStatusEvidence("emulator-5580", videoPath));
+    },
+  },
+  {
+    id: "passed-mp4-status-pull-serial-mismatch",
+    expectedError: /passed native video evidence must use the same adb serial for screenrecord and pull docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp\.mp4/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
+      assert(target, "native-runtime-responsiveness result must exist");
+      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(target.caseId),
+        videoPath,
+      ];
+      writeFileSync(
+        screenrecordStatusPathFor(videoPath),
+        wrappedScreenrecordStatusEvidence("emulator-5554", videoPath).replace(
+          /\$ \/data00\/home\/liucaiyu\/Android\/Sdk\/platform-tools\/adb -s emulator-5554 pull/,
+          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5580 pull",
+        ),
+      );
+    },
+  },
+  {
+    id: "passed-mp4-status-stale-sha",
+    expectedError: /passed native video evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp\.mp4/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
+      assert(target, "native-runtime-responsiveness result must exist");
+      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(target.caseId),
+        videoPath,
+      ];
+      writeFileSync(
+        screenrecordStatusPathFor(videoPath),
+        wrappedScreenrecordStatusEvidence("emulator-5554", videoPath).replace(
+          /^outputSha256=[a-f0-9]+$/m,
+          "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
+        ),
+      );
     },
   },
   {

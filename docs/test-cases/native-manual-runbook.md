@@ -97,7 +97,7 @@ When `CASE_ID` is provided, the helper also refreshes case-specific notes templa
 
 ## Evidence Naming
 
-Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit. For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`.
+Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit. For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`. For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256.
 
 For every case, including `human-visual-review`, the generated draft must include the base device evidence paths `adb-devices.txt`, `device-props.txt`, `screenshot-status.txt`, and `current-screen.png`. Every non-visual-review case must also include at least one case-specific evidence path and one case-specific notes file.
 
@@ -109,9 +109,9 @@ Suggested names:
 | `native-pattern-downloaded-webp` | `native-pattern-downloaded-webp-picker.png`, `native-pattern-downloaded-webp-result.png`, `native-pattern-downloaded-webp-notes.txt` |
 | `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-after.png`, `native-backup-import-notes.txt` |
 | `native-export-share-sheets` | `native-export-share-sheets-share-sheet.png`, `native-export-share-sheets-completion.png`, `native-export-share-sheets-notes.txt` |
-| `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png` or `native-runtime-responsiveness.mp4`, `native-runtime-responsiveness-notes.txt` |
+| `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png` or `native-runtime-responsiveness.mp4` plus `native-runtime-responsiveness-screenrecord-status.txt`, `native-runtime-responsiveness-notes.txt` |
 | `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
-| `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-screens.png`, plus any other native screenshots or videos that show reviewed screens |
+| `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-screens.png`, plus any other native screenshots or videos that show reviewed screens; videos also need matching `-screenrecord-status.txt` |
 
 Every `passed` result must include at least as many evidence entries as the `requiredEvidence` list for that case in `manual-native-plan.json`. Evidence paths must be supported repo-relative paths under `docs/`, `src/`, or `scripts/`, or the root `App.tsx`; absolute paths and ad-hoc relative paths are rejected. For example:
 
@@ -141,6 +141,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - Every `passed` result must list base device evidence with the saved `adb devices -l` command output, a successful adb exit code, an online adb device row, saved `getprop` command output from the same online adb device serial with non-placeholder populated device properties, a successful `adb exec-out screencap -p` status from the same online adb device serial writing to `current-screen.png`, `outputBytes`, `outputSha256`, and the current native screen capture. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file under `docs/test-cases/native-device-evidence/`.
 - Every case-specific `.png` evidence file in a non-visual-review `passed` result must have a matching `-screenshot-status.txt` artifact showing a successful `adb exec-out screencap -p` command from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file.
 - Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file.
+- Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename.
 - For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details. Record the literal outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
 
