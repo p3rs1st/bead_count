@@ -10,6 +10,12 @@ type Report = {
   dialogMessages?: string[];
   issues?: unknown[];
 };
+type FeatureEntryCoverage = {
+  id: string;
+  requirement: string;
+  screenshots: string[];
+  reports: string[];
+} & ({ checkedItem: string } | { checkedItems: string[] });
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
@@ -69,6 +75,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "COCO-only single inventory add through UI",
     "negative inventory edit clamps through UI",
     "batch inventory add through UI",
+    "low stock warning highlights colors at or below threshold",
     "batch palette shortcut fills all MARD/COCO rows",
     "batch reset clears palette rows and amount",
     "invalid single inventory edit shows failure notice and preserves inventory",
@@ -491,13 +498,13 @@ const fileTaskResponsivenessCoverage = [
   },
 ] as const;
 
-const featureEntryCoverage = [
+const featureEntryCoverage: FeatureEntryCoverage[] = [
   {
     id: "inventory-view",
-    requirement: "view inventory count and swatches",
+    requirement: "view inventory count, low-stock warnings, and swatches",
     screenshots: ["desktop-inventory.png", "mobile-inventory.png"],
-    reports: ["desktop-report.json", "mobile-report.json"],
-    checkedItem: "inventory summary and swatches",
+    reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItems: ["inventory summary and swatches", "low stock warning highlights colors at or below threshold"],
   },
   {
     id: "color-query",

@@ -513,12 +513,12 @@ const expectedFileTaskResponsivenessEvidence = [
 const expectedFeatureEntryEvidence = [
   {
     id: "inventory-view",
-    requirement: "view inventory count and swatches",
+    requirement: "view inventory count, low-stock warnings, and swatches",
     screenshots: ["desktop-inventory.png", "mobile-inventory.png"],
-    reports: ["desktop-report.json", "mobile-report.json"],
-    checkedItems: ["inventory summary and swatches"],
+    reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItems: ["inventory summary and swatches", "low stock warning highlights colors at or below threshold"],
     screenshotCount: 2,
-    reportCount: 2,
+    reportCount: 4,
   },
   {
     id: "color-query",

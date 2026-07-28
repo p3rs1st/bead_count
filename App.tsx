@@ -48,6 +48,7 @@ const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
 const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.currentHeight ?? 0 : 0;
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
 const bottomTabsHeight = 66 + bottomSafeInset;
+const lowStockThreshold = 10;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   if (status === 'success') {
@@ -365,6 +366,17 @@ export default function App() {
   const activeData = state ? state.dataByAccount[state.activeAccountId] ?? emptyAccountData() : emptyAccountData();
   const totalBeads = useMemo(
     () => activeData.inventory.reduce((sum, item) => sum + item.count, 0),
+    [activeData.inventory],
+  );
+  const lowStockItems = useMemo(
+    () => activeData.inventory
+      .filter((item) => item.count <= lowStockThreshold)
+      .sort((left, right) => left.count - right.count || displayCode(left.mard, left.coco).localeCompare(displayCode(right.mard, right.coco)))
+      .slice(0, 6),
+    [activeData.inventory],
+  );
+  const lowStockTotal = useMemo(
+    () => activeData.inventory.filter((item) => item.count <= lowStockThreshold).length,
     [activeData.inventory],
   );
   const mardOptions = useMemo(
@@ -1217,6 +1229,31 @@ export default function App() {
               <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>从 Excel 导入增删记录</Text>
             </Pressable>
 
+            {activeData.inventory.length ? (
+              <View style={styles.lowStockPanel} accessibilityLabel="低库存预警">
+                <View style={styles.lowStockHeaderRow}>
+                  <Text style={styles.lowStockTitle}>低库存预警</Text>
+                  <Text style={styles.lowStockSummary}>
+                    {lowStockTotal ? `${lowStockTotal} 色 ≤ ${lowStockThreshold} 个` : '全部充足'}
+                  </Text>
+                </View>
+                {lowStockItems.length ? (
+                  <View style={styles.lowStockList}>
+                    {lowStockItems.map((item) => (
+                      <View key={item.id} style={styles.lowStockItem}>
+                        <Text style={styles.lowStockCode} numberOfLines={1} adjustsFontSizeToFit>
+                          {displayCode(item.mard, item.coco)}
+                        </Text>
+                        <Text style={styles.lowStockCount}>{item.count}</Text>
+                      </View>
+                    ))}
+                  </View>
+                ) : (
+                  <Text style={styles.lowStockOkText}>暂无 10 个及以下的颜色。</Text>
+                )}
+              </View>
+            ) : null}
+
             <Text style={styles.sectionTitle}>当前库存</Text>
             {activeData.inventory.length ? (
               <View style={styles.inventoryGrid}>
@@ -1890,6 +1927,67 @@ const styles = StyleSheet.create({
     color: '#263238',
     fontSize: 13,
     fontWeight: '700',
+  },
+  lowStockPanel: {
+    gap: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E4C15B',
+    backgroundColor: '#FFF9E8',
+    padding: 12,
+  },
+  lowStockHeaderRow: {
+    minHeight: 24,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  lowStockTitle: {
+    color: '#1C242C',
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  lowStockSummary: {
+    color: '#7A4B00',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  lowStockList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  lowStockItem: {
+    minWidth: 116,
+    minHeight: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#EDCF7C',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 10,
+  },
+  lowStockCode: {
+    flex: 1,
+    color: '#263238',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  lowStockCount: {
+    minWidth: 24,
+    textAlign: 'right',
+    color: '#8A4B00',
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  lowStockOkText: {
+    color: '#52616F',
+    fontSize: 13,
+    lineHeight: 18,
   },
   inputFull: {
     minHeight: 44,

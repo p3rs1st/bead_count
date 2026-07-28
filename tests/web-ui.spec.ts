@@ -645,6 +645,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("每种同增删数量").fill("10");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  const lowStockPanel = page.getByLabel("低库存预警");
+  await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
+  await expect(lowStockPanel).toContainText("M B2 / C F08");
+  await expect(lowStockPanel).toContainText("M C5 / C H07");
 
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
@@ -708,6 +712,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
+        "low stock warning highlights colors at or below threshold",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch reset clears palette rows and amount",
         "invalid single inventory edit shows failure notice and preserves inventory",
