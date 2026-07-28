@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T20:20:26.766Z",
+  "generatedAt": "2026-07-28T20:29:16.395Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "054193debf38f0166f333e62aaf3137304710aa5890bd0fdf50ffaacdb50aecd"
+      "sha256": "8ff3ec7d41e2bedc10098c2bab2d666cdcece3ed0133c26b78b91fd808abcac5"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "4fe9ed3ad8377bae813348c03f8a390c1fd2ea3fe6c289d551aa93426979c96b"
+      "sha256": "587a79746a181505063c88991b5f9c81cd78def82528ba2b9197fea1e30009b0"
     }
   ],
   "passed": true,
@@ -24,7 +24,7 @@
   "evidenceCounts": {
     "native-pattern-generated-grid": 13,
     "native-pattern-downloaded-webp": 13,
-    "native-excel-import": 17,
+    "native-excel-import": 23,
     "native-backup-import": 43,
     "native-export-share-sheets": 23,
     "native-runtime-responsiveness": 22,
@@ -95,10 +95,10 @@
     ],
     "native-excel-import": [
       "E1: Device or simulator platform and OS version",
-      "E2: Screenshot before Excel import showing target inventory",
-      "E3: Screenshot after main Excel import showing updated inventory",
-      "E4: Screenshot or notes showing missing, zero, and fractional rows ignored",
-      "E5: Screenshot of empty Excel failure notice and unchanged inventory",
+      "E2: Screenshot and UI hierarchy before Excel import showing target inventory",
+      "E3: Screenshot and UI hierarchy after main Excel import showing updated inventory",
+      "E4: Screenshot and UI hierarchy showing missing, zero, and fractional rows ignored",
+      "E5: Screenshot and UI hierarchy of empty Excel failure notice and unchanged inventory",
       "E6: Tester notes on DocumentPicker behavior and responsiveness"
     ],
     "native-backup-import": [

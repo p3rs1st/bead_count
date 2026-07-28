@@ -1,45 +1,45 @@
 {
-  "generatedAt": "2026-07-28T20:20:33.886Z",
+  "generatedAt": "2026-07-28T20:29:23.545Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "d04fe997d5438ca567055d76e3f3655cd7a3ad12aa018c780cc272daf14880bb"
+      "sha256": "64aebfba961537aade54ffaf201f4e74f2c13d526ef21e8da53f8476dc4b58c6"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "19521799a870d33c28f6151736ded20bb903236da7d47b85b8160b4efd71c9a9"
+      "sha256": "eb70e2f18776a7e6f3bd819587ba51d0e94d71d7ec0783f021949dca6ae5f71c"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "4fe9ed3ad8377bae813348c03f8a390c1fd2ea3fe6c289d551aa93426979c96b"
+      "sha256": "587a79746a181505063c88991b5f9c81cd78def82528ba2b9197fea1e30009b0"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "2616c89611a27197484259261a7072390a85064835c258cfd92c53e7b2c38e41"
+      "sha256": "6d28a7e653bd89e3fd644571175e053107dc345591241c5c8a9234e734fff660"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "344c147f9c61865619aebf885a4728b91a857d0d906f714ed9017dc5504838d4"
+      "sha256": "9508183953d27199f51b8f7984d41dc9b593d9e8049c178054357488fa79f0ce"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "5179828087e441d4a985fd51e1d7187c97aad22396f3c15f84e0a10274a195c4"
+      "sha256": "fe0e446819d0244373a805f4401ab015416a56dcb74e91abe26caa18d78ecb14"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "15491295fe37cf0f82bf35722922a5458d6a6247b607272effd1078ec03c4bdb"
+      "sha256": "de8b8278dc51269801d1e6525af41d8a9c5d5ceb7f9c8c666edb13e70253a66e"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "cce277398920b136214c8a825e597fb11cc4f0a2c52a1bdda17c6345fa202e1f"
+      "sha256": "5e61d90e9cf61d10d4fdde708ed8bf0e526b28aa038505d026bcf2f889be7e5f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "bb51c7510c6b97ef5c8b279fa4e89327e54333b0fcb596d1687eef71d4a64c93"
+      "sha256": "d2a75613f89ab662a86c0bbd86d074a60667a1af71a8ff93ec06f07c8010cb6d"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "fb70b2bad4581e48a16736ce6d33c9c7cae332771455b7f769a3d490ce164ca6"
+      "sha256": "6776b230da2671e366555d0cbfe6b06ee85d5f9b60eaf9ae677eaa119a49971b"
     }
   ],
   "passed": true,
@@ -76,7 +76,7 @@
       "category": "native-inventory-import",
       "fixtureCount": 3,
       "requiredEvidenceCount": 6,
-      "runbookOccurrences": 11
+      "runbookOccurrences": 16
     },
     {
       "id": "native-backup-import",
@@ -184,7 +184,7 @@
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=detail npm run test:native-case-evidence",
-      "native-excel-import": "CASE_ID=native-excel-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
+      "native-excel-import": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
       "native-backup-import": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
       "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
       "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -212,7 +212,7 @@
     "evidenceCounts": {
       "native-pattern-generated-grid": 13,
       "native-pattern-downloaded-webp": 13,
-      "native-excel-import": 17,
+      "native-excel-import": 23,
       "native-backup-import": 43,
       "native-export-share-sheets": 23,
       "native-runtime-responsiveness": 22,
@@ -283,10 +283,10 @@
       ],
       "native-excel-import": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot before Excel import showing target inventory",
-        "E3: Screenshot after main Excel import showing updated inventory",
-        "E4: Screenshot or notes showing missing, zero, and fractional rows ignored",
-        "E5: Screenshot of empty Excel failure notice and unchanged inventory",
+        "E2: Screenshot and UI hierarchy before Excel import showing target inventory",
+        "E3: Screenshot and UI hierarchy after main Excel import showing updated inventory",
+        "E4: Screenshot and UI hierarchy showing missing, zero, and fractional rows ignored",
+        "E5: Screenshot and UI hierarchy of empty Excel failure notice and unchanged inventory",
         "E6: Tester notes on DocumentPicker behavior and responsiveness"
       ],
       "native-backup-import": [
@@ -398,9 +398,9 @@
       },
       {
         "id": "native-excel-import",
-        "evidenceCount": 17,
+        "evidenceCount": 23,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 11
+        "caseSpecificEvidenceCount": 17
       },
       {
         "id": "native-backup-import",

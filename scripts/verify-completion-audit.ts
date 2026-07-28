@@ -299,6 +299,12 @@ const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDev
   "human-visual-review": [/reviewer identity/i, /review date/i, /saved Web screenshots/i, /native inventory/i, /pattern detail/i, /account\/export/i, /clipping/i, /long-action state clarity/i],
 };
 const expectedVisualReviewScreenLabels = ["inventory", "pattern-detail", "account-export"] as const;
+const expectedExcelImportEvidenceLabels = [
+  "before",
+  "after-main",
+  "filtered-rows",
+  "empty-failure",
+] as const;
 const expectedBackupImportEvidenceLabels = [
   "before",
   "after",
@@ -4317,6 +4323,14 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       assert(
         commands.some((command) => command.includes(`CAPTURE_LABEL=native-visual-review-${label}`)),
         `human-visual-review native manual result draft capture command must include native-visual-review-${label}`,
+      );
+    }
+  }
+  if (caseId === "native-excel-import") {
+    for (const label of expectedExcelImportEvidenceLabels) {
+      assert(
+        commands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-excel-import native manual result draft capture command must include ${label}`,
       );
     }
   }

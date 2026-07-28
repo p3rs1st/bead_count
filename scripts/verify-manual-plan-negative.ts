@@ -58,6 +58,12 @@ const BASE_DEVICE_EVIDENCE = [
 const TEMPLATE_EVIDENCE =
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt";
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const EXCEL_IMPORT_EVIDENCE_LABELS = [
+  "before",
+  "after-main",
+  "filtered-rows",
+  "empty-failure",
+] as const;
 const BACKUP_IMPORT_EVIDENCE_LABELS = [
   "before",
   "after",
@@ -559,6 +565,8 @@ const makeResponsivenessActionEvidence = (caseId: string) =>
     ...makeCaseSpecificLabeledVisualEvidence(caseId, label),
     makeCaseSpecificGfxinfoEvidence(caseId, label),
   ]);
+const makeExcelImportEvidence = (caseId: string) =>
+  EXCEL_IMPORT_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
 const makeBackupImportEvidence = (caseId: string) =>
   BACKUP_IMPORT_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
 const makeExportShareSheetEvidence = (caseId: string) =>
@@ -585,6 +593,8 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
     notesEvidence,
     ...(caseId === "native-runtime-responsiveness"
       ? makeResponsivenessActionEvidence(caseId)
+      : caseId === "native-excel-import"
+        ? makeExcelImportEvidence(caseId)
       : caseId === "native-backup-import"
         ? makeBackupImportEvidence(caseId)
       : caseId === "native-export-share-sheets"
@@ -1726,7 +1736,7 @@ const negativeCases: NegativeCase[] = [
             "DocumentPicker behavior, busy labels, and responsiveness were observed during Excel imports with no silent hang.",
           ].join("\n"),
         ),
-        ...makeCaseSpecificVisualEvidence(target.caseId),
+        ...makeExcelImportEvidence(target.caseId),
       ];
     },
   },

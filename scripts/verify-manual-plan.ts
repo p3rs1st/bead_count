@@ -365,6 +365,12 @@ const isVisualReviewNativeMediaEvidencePath = (evidencePath: string) =>
   !BASE_DEVICE_EVIDENCE.includes(evidencePath);
 
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const EXCEL_IMPORT_EVIDENCE_LABELS = [
+  "before",
+  "after-main",
+  "filtered-rows",
+  "empty-failure",
+] as const;
 const BACKUP_IMPORT_EVIDENCE_LABELS = [
   "before",
   "after",
@@ -818,6 +824,18 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   }
   if (result.caseId === "native-runtime-responsiveness") {
     assertResponsivenessActionEvidence(result, nativeMediaEvidence, uiHierarchyEvidence, onlineSerials);
+  }
+  if (result.caseId === "native-excel-import") {
+    for (const label of EXCEL_IMPORT_EVIDENCE_LABELS) {
+      assert(
+        nativeMediaEvidence.some((evidencePath) => evidencePath.includes(`native-excel-import-${label}`)),
+        `native-excel-import passed evidence must include ${label} native media evidence`,
+      );
+      assert(
+        uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-excel-import-${label}`)),
+        `native-excel-import passed evidence must include ${label} UI hierarchy evidence`,
+      );
+    }
   }
   if (result.caseId === "native-backup-import") {
     for (const label of BACKUP_IMPORT_EVIDENCE_LABELS) {

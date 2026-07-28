@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T20:20:35.865Z",
+  "generatedAt": "2026-07-28T20:29:25.494Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "0315d837e611f93ee61adc974dd16321bf2d72f6c7ae1f6c501ccd7822ffcad6"
+      "sha256": "a3c30cd8ced3de3cb9e3a0e5654207478a748adbc2a65bd07e2a8de674f2fa4a"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "4fe9ed3ad8377bae813348c03f8a390c1fd2ea3fe6c289d551aa93426979c96b"
+      "sha256": "587a79746a181505063c88991b5f9c81cd78def82528ba2b9197fea1e30009b0"
     },
     {
       "file": "docs/test-cases/manual-native-results.template.json",
@@ -68,10 +68,10 @@
       ],
       "native-excel-import": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot before Excel import showing target inventory",
-        "E3: Screenshot after main Excel import showing updated inventory",
-        "E4: Screenshot or notes showing missing, zero, and fractional rows ignored",
-        "E5: Screenshot of empty Excel failure notice and unchanged inventory",
+        "E2: Screenshot and UI hierarchy before Excel import showing target inventory",
+        "E3: Screenshot and UI hierarchy after main Excel import showing updated inventory",
+        "E4: Screenshot and UI hierarchy showing missing, zero, and fractional rows ignored",
+        "E5: Screenshot and UI hierarchy of empty Excel failure notice and unchanged inventory",
         "E6: Tester notes on DocumentPicker behavior and responsiveness"
       ],
       "native-backup-import": [

@@ -67,10 +67,13 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
   ],
   "native-excel-import": [
     `${DEVICE_EVIDENCE_DIR}/native-excel-import-before.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-before-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-excel-import-after-main.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-excel-import-filtered-rows.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-excel-import-empty-failure.png`,
     `${DEVICE_EVIDENCE_DIR}/native-excel-import-after-main-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-filtered-rows.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-filtered-rows-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-empty-failure.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-empty-failure-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-excel-import-notes.txt`,
   ],
   "native-backup-import": [

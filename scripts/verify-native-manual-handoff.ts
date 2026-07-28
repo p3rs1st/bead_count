@@ -33,6 +33,12 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ] as const;
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+const EXCEL_IMPORT_EVIDENCE_LABELS = [
+  "before",
+  "after-main",
+  "filtered-rows",
+  "empty-failure",
+] as const;
 const BACKUP_IMPORT_EVIDENCE_LABELS = [
   "before",
   "after",
@@ -435,6 +441,32 @@ for (const result of draft.results) {
       assert(
         result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
         `native-backup-import draft must include ${label} capture command`,
+      );
+    }
+  }
+  if (result.caseId === "native-excel-import") {
+    for (const label of EXCEL_IMPORT_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-excel-import-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-excel-import draft must include ${label} media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-excel-import-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-excel-import draft must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-excel-import draft must include ${label} capture command`,
       );
     }
   }

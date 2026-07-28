@@ -429,6 +429,8 @@ const commandExamples = Object.fromEntries(
           ? "backup-export"
           : caseId === "human-visual-review"
             ? "native-visual-review-account-export"
+        : caseId === "native-excel-import"
+          ? "after-main"
         : caseId === "native-zoom-gesture"
           ? "pinch-zoomed"
           : "detail"
