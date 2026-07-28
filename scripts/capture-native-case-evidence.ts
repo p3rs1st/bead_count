@@ -131,6 +131,8 @@ const requiredOutcomePrompts: Record<string, string[]> = {
     "Backup import completion notice",
     "Imported inventory or pattern merge result",
     "Whether other accounts remained isolated",
+    "Incomplete backup failure notice",
+    "Whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure",
   ],
   "native-export-share-sheets": [
     "Inventory export result",

@@ -45,6 +45,12 @@ const fixtures: Fixture[] = [
     deviceFileName: "web-import-backup.zip",
     purpose: "Native DocumentPicker backup ZIP fixture.",
   },
+  {
+    id: "web-incomplete-backup",
+    localPath: "docs/test-cases/ui/web-incomplete-backup.zip",
+    deviceFileName: "web-incomplete-backup.zip",
+    purpose: "Native DocumentPicker incomplete backup ZIP error fixture.",
+  },
 ];
 
 const sha256File = (relativePath: string) =>

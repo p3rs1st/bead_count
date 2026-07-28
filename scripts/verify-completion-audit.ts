@@ -200,6 +200,7 @@ const expectedNativeUnblockerSourceSnapshotFiles = [
 ] as const;
 const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
   "scripts/verify-native-device-evidence.ts",
+  "docs/test-cases/manual-native-plan.json",
 ] as const;
 const expectedNativeFixtureStagingSourceSnapshotFiles = [
   "scripts/stage-native-fixtures.ts",
@@ -2955,7 +2956,7 @@ assert.equal(
 );
 assert.deepEqual(
   nativeFixtureStagingReport.localFixtures.map((fixture) => fixture.id),
-  ["generated-grid-pattern", "pixelbeads-cute-cat-webp", "web-import-backup"],
+  ["generated-grid-pattern", "pixelbeads-cute-cat-webp", "web-import-backup", "web-incomplete-backup"],
   "native fixture staging must cover the picker and backup fixtures",
 );
 for (const fixture of nativeFixtureStagingReport.localFixtures) {

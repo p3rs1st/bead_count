@@ -75,7 +75,7 @@ This collector records adb, device, package, foreground, screenshot, and logcat 
 npm run test:native-fixture-staging
 ```
 
-When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, and `web-import-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
+When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `web-import-backup.zip`, and `web-incomplete-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
 
 7. Regenerate the pending result-entry draft:
 
@@ -167,8 +167,10 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 - Switch to or create an account that does not already contain the backup data.
 - Import `docs/test-cases/ui/web-import-backup.zip` through the native document picker.
+- Import `docs/test-cases/ui/web-incomplete-backup.zip` through the native document picker.
 - Suggested capture commands: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence` and `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`.
 - Capture the target account before import and inventory or pattern detail after merge.
+- Capture the incomplete-backup failure notice and confirm inventory, patterns, and active account stay unchanged.
 
 `native-export-share-sheets`:
 

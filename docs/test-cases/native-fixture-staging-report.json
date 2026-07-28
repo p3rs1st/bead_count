@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T09:37:20.212Z",
+  "generatedAt": "2026-07-28T09:58:33.653Z",
   "sourceSnapshots": [
     {
       "file": "scripts/stage-native-fixtures.ts",
-      "sha256": "4b8cca447af97edd969524180d5c5b457a6250d33c0c601a07f829bd730a5b6c"
+      "sha256": "e87b37b0d542dcb9f6f82b13a6cc465acff2e85f5e5d502d5e596221954a1f82"
     }
   ],
   "passed": true,
@@ -46,6 +46,16 @@
       "bytes": 112594,
       "sha256": "566f495bb66ab212213e360c1550e580870bd12cccf26604ccfcfe34bf002ed4",
       "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
+    },
+    {
+      "id": "web-incomplete-backup",
+      "localPath": "docs/test-cases/ui/web-incomplete-backup.zip",
+      "deviceFileName": "web-incomplete-backup.zip",
+      "purpose": "Native DocumentPicker incomplete backup ZIP error fixture.",
+      "present": true,
+      "bytes": 239,
+      "sha256": "f7db96ee40f4e143eade7abf9faa1f8ba54e0198eca684c69f1ecabccfd9c990",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip"
     }
   ],
   "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",

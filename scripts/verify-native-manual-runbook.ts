@@ -499,7 +499,7 @@ assert.equal(
   "/sdcard/Download/bead-count-test-fixtures",
   "native fixture staging device directory changed unexpectedly",
 );
-assert.equal(fixtureStagingReport.localFixtures.length, 3, "native fixture staging must list required picker fixtures");
+assert.equal(fixtureStagingReport.localFixtures.length, 4, "native fixture staging must list required picker fixtures");
 assert(
   fixtureStagingReport.localFixtures.every((fixture) => fixture.present && fixture.bytes > 0),
   "native fixture staging local fixtures must exist",

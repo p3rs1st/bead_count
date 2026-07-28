@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-07-28T04:11:53.615Z",
+  "generatedAt": "2026-07-28T09:58:31.483Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "925b904dcc2ed45b9c005922d3deef75ce00d75c01105a7eea998137e9838fa4"
+      "sha256": "cc8074882a2e2270a899cd8934f08ce68f4d2d3bf5b7d44e9c2f6b745510adb3"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "e886288f87f24e7b97d2f0317b72cedb5f9964b2665b410181c63698e604fe38"
+      "sha256": "cb72673636a36eae496ce62cb3dbf38877d314dffe02ce80e98deb151afa42ce"
     }
   ],
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
   "caseCount": 7,
-  "selectedCaseId": "native-pattern-generated-grid",
-  "captureLabel": "no-device-probe",
+  "selectedCaseId": "",
+  "captureLabel": "snapshot",
   "adb": {
     "adbExists": true,
     "devices": [],
@@ -50,10 +50,10 @@
   },
   "manualCasesStillRequired": true,
   "limitation": "This helper captures current-device artifacts for a named manual case only. It does not execute native picker, document picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never marks manual-native-results.json cases as passed.",
-  "status": "blocked",
+  "status": "not_requested",
   "assessment": {
     "captureReady": false,
-    "result": "no_adb_device_online_for_native_case_capture",
-    "reason": "No adb device is currently online, so case-specific native evidence cannot be captured from this workstation."
+    "result": "no_case_selected_for_native_case_capture",
+    "reason": "No CASE_ID was provided. The helper validated manual case ids and command examples without collecting case-specific evidence."
   }
 }

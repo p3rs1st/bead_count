@@ -28,6 +28,12 @@
       "purpose": "Generated backup ZIP fixture for native restore into another account."
     },
     {
+      "id": "web-incomplete-backup",
+      "path": "docs/test-cases/ui/web-incomplete-backup.zip",
+      "required": true,
+      "purpose": "Generated incomplete backup ZIP fixture for native DocumentPicker error handling validation."
+    },
+    {
       "id": "saved-web-screenshots",
       "path": "docs/test-cases/ui",
       "required": true,
@@ -100,7 +106,7 @@
       "category": "native-backup",
       "title": "Native backup ZIP import into another account",
       "required": true,
-      "fixtures": ["web-import-backup"],
+      "fixtures": ["web-import-backup", "web-incomplete-backup"],
       "codePaths": [
         "App.tsx:onImportBackup",
         "src/lib/files.ts:parseBackupZip",
@@ -111,18 +117,23 @@
         "Run the Expo app on a native simulator or real device.",
         "Create or switch to an account that does not already contain the backup data.",
         "Open Data and import the backup ZIP fixture through the document picker.",
-        "Inspect inventory and imported pattern detail after merge."
+        "Inspect inventory and imported pattern detail after merge.",
+        "Import the incomplete backup ZIP fixture through the document picker.",
+        "Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged."
       ],
       "expectedResults": [
         "A visible busy label appears while importing.",
         "The backup import completes with a visible completion notice.",
         "Inventory and patterns from the ZIP merge into the active account.",
-        "Other accounts remain isolated."
+        "Other accounts remain isolated.",
+        "The incomplete backup fails with a visible friendly error.",
+        "The failed incomplete backup import does not change inventory, patterns, or the active account."
       ],
       "requiredEvidence": [
         "Device or simulator platform and OS version",
         "Screenshot before import showing target account",
         "Screenshot after import showing inventory or pattern merge",
+        "Screenshot of incomplete-backup failure notice",
         "Tester notes on picker and responsiveness"
       ]
     },

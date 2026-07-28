@@ -71,6 +71,16 @@ type NativeDeviceEvidenceReport = {
   limitation: string;
 };
 
+type ManualCase = {
+  id: string;
+  title: string;
+  requiredEvidence: string[];
+};
+
+type ManualPlan = {
+  cases: ManualCase[];
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-device-evidence-report.json");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
@@ -79,41 +89,51 @@ const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
 const MAIN_ACTIVITY = `${PACKAGE_NAME}/.MainActivity`;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-const sourceSnapshotPaths = ["scripts/verify-native-device-evidence.ts"] as const;
+const sourceSnapshotPaths = ["scripts/verify-native-device-evidence.ts", "docs/test-cases/manual-native-plan.json"] as const;
 const requiredOutcomeNotesByCase: Record<string, string[]> = {
   "native-pattern-generated-grid": [
-    "Mention grid-color-count as the recognized method.",
-    "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+    "Recognition method observed, including grid-color-count if the case passed",
+    "Recognized counts observed: F2=40, B2=30, and C5=15",
+    "Busy state or reason it was too fast to capture",
+    "Responsiveness notes during recognition",
   ],
   "native-pattern-downloaded-webp": [
-    "Describe the native picker WebP behavior.",
-    "Record the user-visible success or failure state.",
-    "State that no silent hang occurred, or mark the case failed/blocked.",
+    "Native picker WebP behavior",
+    "User-visible success or failure state",
+    "Whether any silent hang occurred",
+    "Responsiveness notes during image normalization or recognition",
   ],
   "native-backup-import": [
-    "Record the backup import completion notice.",
-    "Describe the imported inventory or pattern merge result.",
-    "State whether other accounts remained isolated.",
+    "Target account before import",
+    "Backup import completion notice",
+    "Imported inventory or pattern merge result",
+    "Whether other accounts remained isolated",
+    "Incomplete backup failure notice",
+    "Whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure",
   ],
   "native-export-share-sheets": [
-    "List inventory export, backup export, and pattern export outcomes.",
-    "Confirm a native share sheet opened.",
-    "Record the app completion notice after returning.",
+    "Inventory export result",
+    "Backup export result",
+    "Pattern export result",
+    "Native share sheet behavior and completion notice after returning",
   ],
   "native-runtime-responsiveness": [
-    "Record recognition, backup import, and backup export responsiveness.",
-    "Mention visible busy state and disabled conflicting buttons.",
-    "Record completion or failure feedback and observed delay or duration.",
+    "Recognition responsiveness",
+    "Backup import responsiveness",
+    "Backup export responsiveness",
+    "Busy state, disabled conflicting buttons, completion or failure feedback, and observed delay",
   ],
   "native-zoom-gesture": [
-    "Confirm pinch zoom changed image scale.",
-    "Confirm drag worked while zoomed.",
-    "Confirm the close control remained usable.",
+    "Pinch zoom behavior",
+    "Drag behavior while zoomed",
+    "Close control usability",
+    "Any native viewer clipping or overlap",
   ],
   "human-visual-review": [
-    "Record reviewer identity.",
-    "List saved Web screenshots and native screens reviewed.",
-    "State the pass/fail visual criteria, including clipping, overlap, and hidden controls.",
+    "Reviewer identity and review date",
+    "Saved Web screenshot groups reviewed",
+    "Native screens reviewed",
+    "Visual pass/fail criteria including clipping, overlap, hidden controls, and long-action state clarity",
   ],
 };
 
@@ -179,6 +199,7 @@ const fileFingerprintLines = (relativePath: string) => {
   }
   return [`outputBytes=${statSync(absolutePath).size}`, `outputSha256=${sha256File(relativePath)}`];
 };
+const readJson = <T>(relativePath: string) => JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
 
 const writeCommand = (fileName: string, result: RunResult, extraLines: string[] = []) => {
   const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
@@ -201,26 +222,40 @@ const writeCommand = (fileName: string, result: RunResult, extraLines: string[] 
   return path.relative(process.cwd(), filePath);
 };
 
+const manualPlan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const manualCaseById = new Map(manualPlan.cases.map((manualCase) => [manualCase.id, manualCase]));
+
+const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
+  [
+    `Case: ${manualCase.id}`,
+    `Title: ${manualCase.title}`,
+    "Capture label: snapshot",
+    "",
+    "This is a template for real-device execution notes. Do not list this template as passed evidence.",
+    `After executing the case, copy the completed observations into ${manualCase.id}-notes.txt and replace every TODO.`,
+    "",
+    "Tester: TODO",
+    "Executed at: TODO",
+    "Environment: TODO",
+    "",
+    "Required evidence from plan:",
+    ...manualCase.requiredEvidence.map((item) => `- TODO: ${item}`),
+    "",
+    "Required outcome notes:",
+    ...notes.map((note) => `- TODO: ${note}`),
+    "",
+    "Observations:",
+    "- TODO: replace this line with concrete native/manual observations before marking the case passed.",
+    "",
+  ].join("\n");
+
 const writeCaseNoteTemplates = () =>
   Object.fromEntries(
     Object.entries(requiredOutcomeNotesByCase).map(([caseId, notes]) => {
+      const manualCase = manualCaseById.get(caseId);
+      assert(manualCase, `manual plan missing case for notes template: ${caseId}`);
       const filePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.template.txt`);
-      writeFileSync(
-        filePath,
-        [
-          `Case: ${caseId}`,
-          "",
-          "This is a template for real-device execution notes. Do not list this template as passed evidence.",
-          `After executing the case, copy the completed observations into ${caseId}-notes.txt and replace every TODO.`,
-          "",
-          "Required outcome details:",
-          ...notes.map((note) => `- TODO: ${note}`),
-          "",
-          "Observed result:",
-          "- TODO: Record the real device or simulator result here.",
-          "",
-        ].join("\n"),
-      );
+      writeFileSync(filePath, buildNotesTemplate(manualCase, notes));
       return [caseId, path.relative(process.cwd(), filePath)];
     }),
   );
