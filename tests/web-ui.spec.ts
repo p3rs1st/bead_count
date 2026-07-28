@@ -1178,7 +1178,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 0")).toBeVisible();
+  await expect(page.getByText("已达到补货目标 · 当前 10 个")).toBeVisible();
   await expect(page.getByLabel("补齐查询颜色")).toHaveAttribute("aria-disabled", "true");
   await page.getByLabel("编辑查询颜色").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
@@ -1362,6 +1362,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "invalid batch inventory edit preserves editable input without entering save busy state",
         "new account name input can be cleared after save failure",
         "COCO query through UI",
+        "query result shows target-reached status without zero replenishment copy",
         "query result shows low-stock status",
         "query result shows exact replenishment amount",
         "query result can fill replenishment batch row",

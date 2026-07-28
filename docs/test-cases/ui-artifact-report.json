@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T22:00:57.383Z",
+  "generatedAt": "2026-07-28T22:06:46.042Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7dfb329c60206460eedc581dfafde051afcf98b142a92cdadf0809a15e725b35"
+      "sha256": "29b4672799c22d50ad329f76fa683d93deefe1ed5a0d25185142fdc877ad6814"
     },
     {
       "file": "App.tsx",
-      "sha256": "e2be7a04181e431c6edc7d5aedf0f29f8dca268f5c19b71f32bd10dea560c287"
+      "sha256": "170cd59db80ee9496ced77f3a8540c25c8e9d92fc630b10b88ec5a29f3ff01b4"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b9548a3cbc42e7cb81d5c05e0032260304ec51f91256906ab15e5a1d9b9dac75"
+      "sha256": "aed4fe0469774de8429eae4cb34394559417f8924ba50719920c3033fedd4ffa"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39846,
+      "bytes": 39650,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 96650,
+      "bytes": 98362,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 473246,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 58,
+      "checkedCount": 59,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 58,
+      "checkedCount": 59,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1113,6 +1113,7 @@
           "query by MARD",
           "COCO query through UI",
           "query result shows low-stock status",
+          "query result shows target-reached status without zero replenishment copy",
           "query result shows exact replenishment amount",
           "query result can fill replenishment batch row",
           "query result fills single-edit inputs",

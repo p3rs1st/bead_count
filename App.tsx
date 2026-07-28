@@ -702,9 +702,12 @@ export default function App() {
       : '请选择或输入 MARD/COCO 色号';
   const queryResultCount = queryColor ? String(queryInventoryItem?.count ?? 0) : '-';
   const queryReplenishAmount = queryColor ? Math.max(0, lowStockTarget - (queryInventoryItem?.count ?? 0)) : 0;
+  const queryInventoryCount = queryInventoryItem?.count ?? 0;
   const queryResultStatus = queryColor
-    ? (queryInventoryItem?.count ?? 0) <= lowStockTarget
+    ? queryInventoryCount < lowStockTarget
       ? `低库存 · 建议补到 ${lowStockTarget} 个 · 需补 ${queryReplenishAmount}`
+      : queryInventoryCount === lowStockTarget
+        ? `已达到补货目标 · 当前 ${queryInventoryCount} 个`
       : '库存充足'
     : hasQueryInput
       ? '无法判断库存状态'

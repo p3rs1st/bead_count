@@ -857,6 +857,7 @@ const expectedFeatureEntryEvidence = [
       "query by MARD",
       "COCO query through UI",
       "query result shows low-stock status",
+      "query result shows target-reached status without zero replenishment copy",
       "query result shows exact replenishment amount",
       "query result can fill replenishment batch row",
       "query result fills single-edit inputs",
