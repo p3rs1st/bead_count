@@ -312,6 +312,7 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "pattern workbook download through UI",
           "pattern deduct shows busy state while local persistence is pending",
+          "pattern detail and zoom entry points are disabled while local persistence is pending",
           "pattern rollback shows busy state while local persistence is pending",
           "pattern delete shows busy state while local persistence is pending",
           "visible completion notices after pattern actions",

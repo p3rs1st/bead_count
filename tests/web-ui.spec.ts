@@ -1819,6 +1819,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deductButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消图纸操作")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 放大")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 选择")).toHaveAttribute("aria-disabled", "true");
@@ -1925,6 +1927,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "normal pattern deduct through UI",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern action cancel is disabled while local persistence is pending",
+        "pattern detail and zoom entry points are disabled while local persistence is pending",
         "deducted pattern disables repeat deduct and enables rollback",
         "pattern rollback through UI",
         "pattern rollback shows busy state while local persistence is pending",

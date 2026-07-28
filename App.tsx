@@ -1191,6 +1191,42 @@ export default function App() {
     notify('已填入缺口', `已生成 ${shortage.length} 种缺少拼豆的批量补库存记录。`, 'info');
   };
 
+  const openSelectedPattern = (pattern: Pattern) => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    if (!canInspectPattern(pattern)) {
+      notify('无法查看图纸', patternUnavailableReason(pattern), 'error');
+      return;
+    }
+    setSelectedPattern(pattern);
+  };
+
+  const closeSelectedPattern = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setSelectedPattern(null);
+  };
+
+  const openZoomedPattern = (pattern: Pattern) => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    if (!pattern.imageUri) {
+      notify('无法放大图纸', '该图纸没有可预览图片。', 'error');
+      return;
+    }
+    setZoomedPattern(pattern);
+  };
+
+  const closeZoomedPattern = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setZoomedPattern(null);
+  };
+
   const closePatternActionDialog = () => {
     if (isActionBlockedByBusy()) {
       return;
@@ -1990,15 +2026,24 @@ export default function App() {
                     ) : null}
                     <View style={styles.patternActions}>
                       <Pressable
-                        style={[styles.smallButton, !canInspect && styles.disabledButton]}
-                        disabled={!canInspect}
+                        style={[styles.smallButton, (!canInspect || isBusy) && styles.disabledButton]}
+                        disabled={!canInspect || isBusy}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
                         accessibilityLabel={`${pattern.name} 明细`}
-                        onPress={() => setSelectedPattern(pattern)}
+                        onPress={() => openSelectedPattern(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, !canInspect && styles.disabledButtonText]}>明细</Text>
+                        <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>明细</Text>
                       </Pressable>
-                      <Pressable style={styles.smallButton} accessibilityLabel={`${pattern.name} 放大`} onPress={() => setZoomedPattern(pattern)}>
-                        <Text style={styles.smallButtonText}>放大</Text>
+                      <Pressable
+                        style={[styles.smallButton, (!pattern.imageUri || isBusy) && styles.disabledButton]}
+                        disabled={!pattern.imageUri || isBusy}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: !pattern.imageUri || isBusy, busy: isBusy }}
+                        accessibilityLabel={`${pattern.name} 放大`}
+                        onPress={() => openZoomedPattern(pattern)}
+                      >
+                        <Text style={[styles.smallButtonText, (!pattern.imageUri || isBusy) && styles.disabledButtonText]}>放大</Text>
                       </Pressable>
                       <Pressable
                         style={[styles.smallButton, (!canDeduct || isBusy) && styles.disabledButton]}
@@ -2242,12 +2287,19 @@ export default function App() {
         ))}
       </View>
 
-      <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={() => setSelectedPattern(null)}>
+      <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={closeSelectedPattern}>
         <SafeAreaView style={styles.modal}>
           <View style={styles.header}>
             <Text style={styles.title}>{selectedPattern?.name}</Text>
-            <Pressable style={styles.smallButton} accessibilityLabel="关闭图纸明细" onPress={() => setSelectedPattern(null)}>
-              <Text style={styles.smallButtonText}>关闭</Text>
+            <Pressable
+              style={[styles.smallButton, isBusy && styles.disabledButton]}
+              disabled={isBusy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              accessibilityLabel="关闭图纸明细"
+              onPress={closeSelectedPattern}
+            >
+              <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>关闭</Text>
             </Pressable>
           </View>
           <ScrollView style={styles.content} contentContainerStyle={styles.contentInner} accessibilityLabel="图纸明细内容">
@@ -2265,11 +2317,14 @@ export default function App() {
                   height={260}
                 />
                 <Pressable
-                  style={styles.imageHintButton}
+                  style={[styles.imageHintButton, isBusy && styles.disabledButton]}
+                  disabled={isBusy}
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   accessibilityLabel={`${selectedPattern.name} 打开全屏`}
-                  onPress={() => setZoomedPattern(selectedPattern)}
+                  onPress={() => openZoomedPattern(selectedPattern)}
                 >
-                  <Text style={styles.imageHint}>打开全屏</Text>
+                  <Text style={[styles.imageHint, isBusy && styles.disabledButtonText]}>打开全屏</Text>
                 </Pressable>
               </View>
             ) : null}
@@ -2293,12 +2348,14 @@ export default function App() {
                   <View style={styles.detailRowActions}>
                     <Text style={styles.count}>{bead.count}</Text>
                     <Pressable
-                      style={styles.smallButton}
+                      style={[styles.smallButton, isBusy && styles.disabledButton]}
+                      disabled={isBusy}
                       accessibilityRole="button"
+                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
                       accessibilityLabel={`${displayCode(bead.mard, bead.coco)} 编辑库存`}
                       onPress={() => editPatternBeadInventory(bead.mard, bead.coco)}
                     >
-                      <Text style={styles.smallButtonText}>编辑</Text>
+                      <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>编辑</Text>
                     </Pressable>
                   </View>
                 </View>
@@ -2454,12 +2511,19 @@ export default function App() {
         </View>
       </Modal>
 
-      <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={() => setZoomedPattern(null)}>
+      <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={closeZoomedPattern}>
         <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸">
           <View style={styles.zoomHeader}>
             <Text style={styles.zoomTitle}>{zoomedPattern?.name}</Text>
-            <Pressable style={styles.smallButton} accessibilityLabel="关闭全屏图纸" onPress={() => setZoomedPattern(null)}>
-              <Text style={styles.smallButtonText}>关闭</Text>
+            <Pressable
+              style={[styles.smallButton, isBusy && styles.disabledButton]}
+              disabled={isBusy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              accessibilityLabel="关闭全屏图纸"
+              onPress={closeZoomedPattern}
+            >
+              <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>关闭</Text>
             </Pressable>
           </View>
           <View style={styles.zoomCanvas}>
