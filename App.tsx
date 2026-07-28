@@ -88,6 +88,9 @@ const canRollbackPattern = (pattern: Pattern) =>
 const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
   shortage.reduce((sum, item) => sum + item.missing, 0);
 
+const totalPatternBeads = (pattern: Pattern) =>
+  pattern.beads.reduce((sum, bead) => sum + bead.count, 0);
+
 const hexToRgb = (hex?: string) => {
   const normalized = hex?.replace('#', '') ?? '';
   if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) {
@@ -1443,6 +1446,7 @@ export default function App() {
               const canRollback = canRollbackPattern(pattern);
               const shortage = canDeduct ? getPatternShortage(activeData.inventory, pattern.beads) : [];
               const missingTotal = totalMissingBeads(shortage);
+              const patternTotal = totalPatternBeads(pattern);
               return (
                 <View key={pattern.id} style={styles.patternCard}>
                   {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
@@ -1453,6 +1457,9 @@ export default function App() {
                       {pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''}
                       {` · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
                     </Text>
+                    {canInspect ? (
+                      <Text style={styles.itemMeta}>总用量 {patternTotal} 个</Text>
+                    ) : null}
                     {canDeduct ? (
                       <Text style={shortage.length ? styles.patternStockWarningText : styles.patternStockOkText}>
                         {shortage.length

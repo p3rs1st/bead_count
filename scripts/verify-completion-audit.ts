@@ -552,6 +552,7 @@ const expectedFeatureEntryEvidence = [
       "pattern full-screen zoom modal",
       "pattern detail action entry through UI",
       "pattern list shows recognition method labels",
+      "pattern list shows total bead usage before opening detail",
       "pattern list shows stock readiness before opening the action dialog",
       "pattern list shows first missing color and amount before opening the action dialog",
       "pattern list shows total missing bead count before opening the action dialog",

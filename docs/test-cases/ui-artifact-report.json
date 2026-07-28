@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T05:54:27.194Z",
+  "generatedAt": "2026-07-28T05:58:56.044Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3a51bdad906faea2b3633043574c3bfd9280353f10d3c9c3835dc5d1c394f779"
+      "sha256": "48b25f78fc5c0cdb7a532f19e0b3cbf0f18e7b2397731328d529332bff9e4bbd"
     },
     {
       "file": "App.tsx",
-      "sha256": "b3724934d3c31bf29f1def4b898b8b181b98e4ff832e3f22b6427d69697ab0b7"
+      "sha256": "1f755e115348fb83952738fdbe4fb29dc8b403a84df1deab3bb3c4b6c43fcfe7"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "31d4427b32163e264ea34bc2c8029d5115ce53eb4728ff7844af1a32a6e0807c"
+      "sha256": "50be8319e7bc65a82b86da5f7bebbb0ce678796e11f250fdebb7d0e23b258366"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29409,
+      "bytes": 29895,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 32277,
+      "bytes": 32264,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 18705,
+      "bytes": 18486,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 19653,
+      "bytes": 20226,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 133422,
+      "bytes": 130175,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 20421,
+      "bytes": 20737,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 79129,
+      "bytes": 77291,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 51315,
+      "bytes": 53214,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 42519,
+      "bytes": 52088,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 19,
+      "checkedCount": 20,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 19,
+      "checkedCount": 20,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -828,6 +828,7 @@
           "pattern full-screen zoom modal",
           "pattern detail action entry through UI",
           "pattern list shows recognition method labels",
+          "pattern list shows total bead usage before opening detail",
           "pattern list shows stock readiness before opening the action dialog",
           "pattern list shows first missing color and amount before opening the action dialog",
           "pattern list shows total missing bead count before opening the action dialog",

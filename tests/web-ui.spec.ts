@@ -1339,6 +1339,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toBeVisible();
+  await expect(page.getByText("总用量 20 个", { exact: true })).toBeVisible();
+  await expect(page.getByText("总用量 10 个", { exact: true })).toBeVisible();
   await expect(page.getByText("库存充足", { exact: true })).toBeVisible();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个 · M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
@@ -1428,6 +1430,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       checked: [
         "pattern detail action entry through UI",
         "pattern list shows recognition method labels",
+        "pattern list shows total bead usage before opening detail",
         "pattern list shows stock readiness before opening the action dialog",
         "pattern list shows first missing color and amount before opening the action dialog",
         "pattern list shows total missing bead count before opening the action dialog",
