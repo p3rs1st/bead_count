@@ -2427,6 +2427,7 @@ export default function App() {
                           style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
                           disabled={isBusy}
                           accessibilityRole="button"
+                          accessibilityLabel="取消重命名账号"
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           onPress={cancelRenameAccount}
                         >
@@ -2436,6 +2437,7 @@ export default function App() {
                           style={[styles.primaryButton, isBusy && styles.disabledButton]}
                           disabled={isBusy}
                           accessibilityRole="button"
+                          accessibilityLabel="保存重命名账号"
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           onPress={saveRenameAccount}
                         >
