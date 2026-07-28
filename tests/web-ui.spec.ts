@@ -1529,6 +1529,26 @@ test("pattern image import recognizes a local file from the web picker", async (
   await page.goto("/");
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("Web 导入图纸");
+  await failNextStateSave(page, "模拟图纸导入保存失败");
+  const failedImportChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("选择图片并识别", { exact: true }).click();
+  await (await failedImportChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
+  await expect(operationNotice(page)).toContainText("图纸识别失败");
+  await expect(operationNotice(page)).toContainText("模拟图纸导入保存失败");
+  await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
+  await expect(page.getByPlaceholder("图纸名称")).toHaveValue("Web 导入图纸");
+  await expect(page.getByPlaceholder("图纸名称")).toBeEditable();
+  await expect(page.getByText("Web 导入图纸")).toHaveCount(0);
+  await expect(page.getByText("模拟图纸导入保存失败")).toHaveCount(2);
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      dataByAccount?: Record<string, { patterns?: Array<{ name?: string; recognitionStatus?: string }> }>;
+    };
+    return saved.dataByAccount?.[saved.activeAccountId as string]?.patterns ?? [];
+  }, STORAGE_KEY)).resolves.toEqual([]);
+  await restoreStateSave(page);
+
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("选择图片并识别", { exact: true }).click();
   const fileChooser = await fileChooserPromise;
@@ -1577,6 +1597,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "legend-usage recognition note is shown after import",
         "recognized bead counts are visible in pattern detail",
         "visible completion notice after pattern image import",
+        "pattern import save failure preserves name and leaves no pattern record",
         "invalid pattern image shows failure notice and clears busy state",
         "pattern import retry clears stale failure panel",
         "cancelled retry after failed pattern import leaves no failed pattern record",

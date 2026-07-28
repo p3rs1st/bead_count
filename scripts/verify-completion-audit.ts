@@ -426,6 +426,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "pattern-import-save-failure",
+    action: "pattern image import save failure",
+    reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
+    checkedItem: "pattern import save failure preserves name and leaves no pattern record",
+    reportCount: 2,
+  },
+  {
     id: "invalid-pattern-import",
     action: "invalid pattern image import",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],

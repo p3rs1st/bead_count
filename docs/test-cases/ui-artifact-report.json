@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T17:16:59.911Z",
+  "generatedAt": "2026-07-28T17:22:42.392Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e36a3666b351d060a1b44ab42c673288682aeab6729209cadb9d1a0f222fa1fd"
+      "sha256": "1811efed7ab0d93b55317c8b55395a7e17c2c178ffb68376ee6ccd94490e78b2"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "fc7efbb2e50d1f93942c0b89356e1af412b1c0d5bae92d0de5bc57b6a8533886"
+      "sha256": "9ebbb80138663184d23ab52d20a7b1ffd58de9e23ac3e4c86677ddbb1981f2ae"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39101,
+      "bytes": 39206,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92617,
+      "bytes": 92553,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100714,
+      "bytes": 100984,
       "width": 1081,
       "height": 1999
     },
@@ -218,7 +218,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 9,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -317,7 +317,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 9,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -634,6 +634,16 @@
           "mobile-pattern-import-report.json"
         ],
         "checkedItem": "visible completion notice after pattern image import",
+        "reportCount": 2
+      },
+      {
+        "id": "pattern-import-save-failure",
+        "action": "pattern image import save failure",
+        "reports": [
+          "desktop-pattern-import-report.json",
+          "mobile-pattern-import-report.json"
+        ],
+        "checkedItem": "pattern import save failure preserves name and leaves no pattern record",
         "reportCount": 2
       },
       {

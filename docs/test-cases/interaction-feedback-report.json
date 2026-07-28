@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-28T17:17:01.503Z",
+  "generatedAt": "2026-07-28T17:22:44.020Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "49361f73ee5c907bf1f642df3d6499b7cfc0c3c796c8eeb41dcc89edfd17d73d"
+      "sha256": "130a04bf8fd991bdedd52fe4c8e5dd0ff303cc088a3f0fc39a0d391fea51b720"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "fc7efbb2e50d1f93942c0b89356e1af412b1c0d5bae92d0de5bc57b6a8533886"
+      "sha256": "9ebbb80138663184d23ab52d20a7b1ffd58de9e23ac3e4c86677ddbb1981f2ae"
     }
   ],
   "contracts": [
@@ -129,7 +129,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success and failure notices.",
-      "sourceCheckCount": 10,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -138,6 +138,7 @@
           ],
           "checkedItems": [
             "visible completion notice after pattern image import",
+            "pattern import save failure preserves name and leaves no pattern record",
             "invalid pattern image shows failure notice and clears busy state"
           ],
           "reportCount": 2

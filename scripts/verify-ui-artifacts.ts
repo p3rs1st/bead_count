@@ -204,6 +204,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "legend-usage recognition note is shown after import",
     "recognized bead counts are visible in pattern detail",
     "visible completion notice after pattern image import",
+    "pattern import save failure preserves name and leaves no pattern record",
     "invalid pattern image shows failure notice and clears busy state",
     "pattern import retry clears stale failure panel",
     "cancelled retry after failed pattern import leaves no failed pattern record",
@@ -411,6 +412,12 @@ const completionNoticeCoverage = [
     action: "generated pattern image import",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
     checkedItem: "visible completion notice after pattern image import",
+  },
+  {
+    id: "pattern-import-save-failure",
+    action: "pattern image import save failure",
+    reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
+    checkedItem: "pattern import save failure preserves name and leaves no pattern record",
   },
   {
     id: "invalid-pattern-import",
