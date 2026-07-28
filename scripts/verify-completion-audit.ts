@@ -520,6 +520,7 @@ const expectedFeatureEntryEvidence = [
       "inventory summary and swatches",
       "single inventory preview shows current and next count",
       "batch preview summarizes valid rows before applying",
+      "batch preview shows ignored invalid rows before applying",
       "batch inventory supports per-row quantities",
       "low stock warning highlights colors at or below threshold",
       "low stock warning shows total replenishment amount",

@@ -38,6 +38,12 @@ type BrowserFile = {
   fileName: string;
   mimeType: string;
 };
+type BatchPreview = {
+  deltas: BeadDelta[];
+  ignored: number;
+  firstIgnoredLine: string;
+  invalidSharedAmount: boolean;
+};
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'inventory', label: '库存' },
@@ -137,6 +143,38 @@ const inventoryMatchesFilter = (count: number, filter: InventoryFilter) => {
     return count > lowStockThreshold;
   }
   return true;
+};
+
+const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
+  const sharedAmountValue = sharedAmountText.trim();
+  const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
+  const lines = codes.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+  if (sharedAmount !== null && !Number.isFinite(sharedAmount)) {
+    return {
+      deltas: [],
+      ignored: lines.length,
+      firstIgnoredLine: lines[0] ?? '',
+      invalidSharedAmount: true,
+    };
+  }
+  return lines.reduce<BatchPreview>((preview, line) => {
+    const [mard = '', coco = '', rowAmount = ''] = line.split(/[,\s]+/);
+    const delta = buildBeadDelta(mard, coco, sharedAmount ?? Number(rowAmount));
+    if (delta) {
+      preview.deltas.push(delta);
+    } else {
+      preview.ignored += 1;
+      if (!preview.firstIgnoredLine) {
+        preview.firstIgnoredLine = line;
+      }
+    }
+    return preview;
+  }, {
+    deltas: [],
+    ignored: 0,
+    firstIgnoredLine: '',
+    invalidSharedAmount: false,
+  });
 };
 
 const hexToRgb = (hex?: string) => {
@@ -663,27 +701,14 @@ export default function App() {
   };
 
   const parseBatchDeltas = () => {
-    const sharedAmountText = batchDelta.trim();
-    const sharedAmount = sharedAmountText ? Number(sharedAmountText) : null;
-    if (sharedAmount !== null && !Number.isFinite(sharedAmount)) {
-      return [];
-    }
-    return batchCodes
-      .split(/\n+/)
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .map((line) => {
-        const [mard = '', coco = '', rowAmount = ''] = line.split(/[,\s]+/);
-        const amount = sharedAmount ?? Number(rowAmount);
-        return buildBeadDelta(mard, coco, amount);
-      })
-      .filter((item): item is BeadDelta => Boolean(item));
+    return buildBatchPreview(batchCodes, batchDelta).deltas;
   };
   const batchPreview = useMemo(() => {
-    const deltas = parseBatchDeltas();
+    const preview = buildBatchPreview(batchCodes, batchDelta);
     return {
-      count: deltas.length,
-      totalDelta: deltas.reduce((sum, item) => sum + item.delta, 0),
+      ...preview,
+      count: preview.deltas.length,
+      totalDelta: preview.deltas.reduce((sum, item) => sum + item.delta, 0),
     };
   }, [batchCodes, batchDelta]);
 
@@ -1430,6 +1455,11 @@ export default function App() {
                     ? `将处理 ${batchPreview.count} 种，合计 ${batchPreview.totalDelta >= 0 ? '+' : ''}${batchPreview.totalDelta}`
                     : '没有可处理的有效颜色或数量'}
                 </Text>
+                {batchPreview.ignored ? (
+                  <Text style={styles.itemMeta}>
+                    已忽略 {batchPreview.ignored} 行{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
+                  </Text>
+                ) : null}
               </View>
             ) : null}
             <View style={styles.row}>

@@ -719,6 +719,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
 
+  await batchCodesInput(page).fill("F2 C02 1\n无效行");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +1");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · 无效行");
+
   await page.getByRole("button", { name: "MARD/COCO 221色" }).click();
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
@@ -743,6 +747,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("bad line");
   await batchDeltaInput(page).fill("abc");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · bad line");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
@@ -766,6 +771,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("B2");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("F08");
 
+  await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(page.getByText("C5 / H07")).toBeVisible();
@@ -803,6 +809,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
         "batch preview summarizes valid rows before applying",
+        "batch preview shows ignored invalid rows before applying",
         "batch inventory supports per-row quantities",
         "low stock warning highlights colors at or below threshold",
         "low stock warning shows total replenishment amount",
