@@ -1199,6 +1199,38 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("旅行备用");
+  await page.evaluate((storageKey: string) => {
+    const originalSetItem = Storage.prototype.setItem;
+    let failNextStateSave = true;
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem = () => {
+      Storage.prototype.setItem = originalSetItem;
+    };
+    Storage.prototype.setItem = function setItemWithOneFailure(key: string, value: string) {
+      if (failNextStateSave && key === storageKey) {
+        failNextStateSave = false;
+        throw new Error("模拟账号保存失败");
+      }
+      return originalSetItem.call(this, key, value);
+    };
+  }, STORAGE_KEY);
+  await page.getByText("保存", { exact: true }).click();
+  await expect(operationNotice(page)).toContainText("保存账号");
+  await expect(operationNotice(page)).toContainText("模拟账号保存失败");
+  await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toHaveValue("旅行备用");
+  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toBeEditable();
+  await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("旅行备用 切换")).toHaveCount(0);
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      accounts?: Array<{ name?: string }>;
+    };
+    return saved.accounts?.map((account) => account.name) ?? [];
+  }, STORAGE_KEY)).resolves.toEqual(["主账号", "备用账号", "临时账号"]);
+  await page.evaluate(() => {
+    (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
+    delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
+  });
   await page.getByText("保存", { exact: true }).click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(page.getByRole("button", { name: "保存" })).toHaveAttribute("aria-disabled", "true");
@@ -1250,6 +1282,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account rename shows failure notice and preserves account name",
         "renamed account appears in account list and old name is removed",
+        "account rename save failure keeps editable name and restores account list",
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",
         "account delete shows busy state while local persistence is pending",

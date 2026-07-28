@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T16:30:36.323Z",
+  "generatedAt": "2026-07-28T16:36:48.423Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d8d613115c78a6501a5c40d3988dad4ee37237dd71470b0704a29e2dba82e8a7"
+      "sha256": "a57f490b0a0ab06970c4d27e9d2148c0e2e8f5120d292aca4e6dad3a5fdc00b6"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2ffd347df7eab5296e94635f126eed37546a60df0f1339e18edea18343f4cc98"
+      "sha256": "637325d0b015ecdfcedb16b9178898aec72616a9737c3350f93eb665748fa1ac"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35903,
+      "bytes": 35760,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30718,
+      "bytes": 38147,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129954,
+      "bytes": 125007,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 22794,
+      "bytes": 24179,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92553,
+      "bytes": 92617,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 71926,
+      "bytes": 71481,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 464370,
       "width": 1081,
       "height": 1999
     },
@@ -191,7 +191,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 16,
+      "checkedCount": 17,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -290,7 +290,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 16,
+      "checkedCount": 17,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -514,6 +514,16 @@
           "mobile-account-management-report.json"
         ],
         "checkedItem": "visible completion notices after account rename and delete",
+        "reportCount": 2
+      },
+      {
+        "id": "account-rename-save-failure",
+        "action": "account rename save failure",
+        "reports": [
+          "desktop-account-management-report.json",
+          "mobile-account-management-report.json"
+        ],
+        "checkedItem": "account rename save failure keeps editable name and restores account list",
         "reportCount": 2
       },
       {

@@ -342,6 +342,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "account-rename-save-failure",
+    action: "account rename save failure",
+    reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+    checkedItem: "account rename save failure keeps editable name and restores account list",
+    reportCount: 2,
+  },
+  {
     id: "excel-import",
     action: "Excel inventory import",
     reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],

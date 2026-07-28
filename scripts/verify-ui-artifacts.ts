@@ -135,6 +135,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "duplicate account creation shows failure notice and preserves account list",
     "duplicate account rename shows failure notice and preserves account name",
     "renamed account appears in account list and old name is removed",
+    "account rename save failure keeps editable name and restores account list",
     "account rename shows busy state while local persistence is pending",
     "non-active account delete uses in-app confirmation",
     "account delete shows busy state while local persistence is pending",
@@ -330,6 +331,12 @@ const completionNoticeCoverage = [
     action: "account rename and delete",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "visible completion notices after account rename and delete",
+  },
+  {
+    id: "account-rename-save-failure",
+    action: "account rename save failure",
+    reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+    checkedItem: "account rename save failure keeps editable name and restores account list",
   },
   {
     id: "excel-import",

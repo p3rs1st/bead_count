@@ -315,6 +315,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('账号已删除', account.name);" },
       { file: "App.tsx", snippet: "notify('无法删除账号', '账号数据尚未加载完成，请稍后再试。', 'error');" },
       { file: "App.tsx", snippet: "notify('无法删除账号', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
+      { file: "tests/web-ui.spec.ts", snippet: "account rename save failure keeps editable name and restores account list" },
     ],
     reportEvidence: [
       {
@@ -345,6 +346,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
         checkedItems: [
           "account rename shows busy state while local persistence is pending",
+          "account rename save failure keeps editable name and restores account list",
           "account delete shows busy state while local persistence is pending",
           "visible completion notices after account rename and delete",
         ],
