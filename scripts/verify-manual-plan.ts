@@ -404,6 +404,18 @@ const screenshotCommandSerial = (value: string) => {
   return commandLine?.match(/\badb\s+-s\s+(\S+)\s+exec-out\s+screencap\s+-p\b/)?.[1] ?? null;
 };
 
+const screenshotCommandWritesCurrentScreen = (value: string) =>
+  value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .some((line) => {
+      if (!line.startsWith("$")) {
+        return false;
+      }
+      const outputPath = line.match(/>\s+(.+)$/)?.[1]?.trim();
+      return outputPath === `${DEVICE_EVIDENCE_DIR}/current-screen.png` || outputPath === path.join(process.cwd(), DEVICE_EVIDENCE_DIR, "current-screen.png");
+    });
+
 const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
   const devicePropsPath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
   const devicePropsText = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8");
@@ -432,6 +444,10 @@ const assertScreenshotStatusEvidence = (caseId: string, onlineSerials: string[])
   const screenshotStatusText = readFileSync(path.join(process.cwd(), screenshotStatusPath), "utf8");
   assert(/exec-out\s+screencap\s+-p/.test(screenshotStatusText), `${caseId} passed base screen evidence must include adb screencap command`);
   assert(/exitCode=0/.test(screenshotStatusText), `${caseId} passed base screen evidence must include successful adb screencap exitCode`);
+  assert(
+    screenshotCommandWritesCurrentScreen(screenshotStatusText),
+    `${caseId} passed base screen evidence must write adb screencap to current-screen.png`,
+  );
   const serial = screenshotCommandSerial(screenshotStatusText);
   assert(serial, `${caseId} passed base screen evidence must include adb screencap serial`);
   assert(

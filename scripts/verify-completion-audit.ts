@@ -3242,6 +3242,7 @@ const requiredManualNegativeCases = [
   "passed-human-review-missing-current-screen",
   "passed-base-screenshot-status-missing",
   "passed-base-screenshot-status-serial-mismatch",
+  "passed-base-screenshot-status-wrong-output",
   "passed-base-device-props-too-thin",
   "passed-base-device-props-raw-lines",
   "passed-base-device-props-placeholder",

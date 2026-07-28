@@ -177,9 +177,12 @@ const wrappedDevicePropsEvidence = (props: string[], serial = "emulator-5554") =
     "stderr:",
     "",
   ].join("\n");
-const wrappedScreenshotStatusEvidence = (serial = "emulator-5554") =>
+const wrappedScreenshotStatusEvidence = (
+  serial = "emulator-5554",
+  outputPath = `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+) =>
   [
-    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} exec-out screencap -p > ${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} exec-out screencap -p > ${outputPath}`,
     "exitCode=0",
     "signal=null",
     "",
@@ -587,6 +590,23 @@ const negativeCases: NegativeCase[] = [
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
       writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus, wrappedScreenshotStatusEvidence("emulator-5580"));
+    },
+  },
+  {
+    id: "passed-base-screenshot-status-wrong-output",
+    expectedError: /passed base screen evidence must write adb screencap to current-screen\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus,
+        wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/other-screen.png`),
+      );
     },
   },
   {
