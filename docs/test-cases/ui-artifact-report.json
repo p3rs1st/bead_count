@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T03:04:47.841Z",
+  "generatedAt": "2026-07-28T03:11:58.228Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "14cc7609d699ed88e5a7b35ebf9917e23c8cae30a4a208241e99fbd0340b440a"
+      "sha256": "ab96b92d19e6332622beeb66b8bae19d7dcc789e971480fb561eeac3ea9c3771"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f1705b107daa5e0ae6540624ddb621abd62870d083f80f92f2b0d0059824fec0"
+      "sha256": "c1b17adba100f789e6fcae607b90e4801dfa2c2a819418ab89118879caad8b27"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31296,
+      "bytes": 31547,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 82446,
+      "bytes": 82816,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 71983,
+      "bytes": 77322,
       "width": 1081,
       "height": 1999
     },
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 9,
+      "checkedCount": 11,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 8,
+      "checkedCount": 9,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -263,7 +263,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 9,
+      "checkedCount": 11,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -299,7 +299,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 8,
+      "checkedCount": 9,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -637,17 +637,22 @@
           "desktop-excel-import-report.json",
           "mobile-excel-import-report.json",
           "desktop-backup-import-report.json",
-          "mobile-backup-import-report.json"
+          "mobile-backup-import-report.json",
+          "desktop-pattern-actions-report.json",
+          "mobile-pattern-actions-report.json"
         ],
         "checkedItems": [
           "data import/export controls",
           "inventory workbook download through UI",
+          "inventory workbook downloaded content matches active account",
           "full backup download through UI",
+          "full backup downloaded content contains account, inventory, pattern, and image",
+          "pattern workbook downloaded content matches selected pattern beads",
           "web file picker opens from the Excel import button",
           "web file picker opens from the backup import button"
         ],
         "screenshotCount": 4,
-        "reportCount": 6
+        "reportCount": 8
       }
     ]
   },

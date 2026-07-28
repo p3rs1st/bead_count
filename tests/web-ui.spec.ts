@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import JSZip from "jszip";
 import * as XLSX from "xlsx";
 import { createBackupZipBase64 } from "../src/lib/files";
 
@@ -479,11 +480,34 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByText("导出库存 Excel").click();
   const inventoryDownload = await inventoryDownloadPromise;
   expect(inventoryDownload.suggestedFilename()).toMatch(/^bead_inventory_\d+\.xlsx$/);
+  const inventoryDownloadPath = await inventoryDownload.path();
+  expect(inventoryDownloadPath).toBeTruthy();
+  const inventoryWorkbook = XLSX.read(readFileSync(inventoryDownloadPath ?? ""), { type: "buffer" });
+  const inventoryRows = XLSX.utils
+    .sheet_to_json<Record<string, unknown>>(inventoryWorkbook.Sheets["库存"], { defval: "" })
+    .sort((left, right) => String(left.mard).localeCompare(String(right.mard)));
+  expect(inventoryRows).toEqual([
+    { mard: "B2", coco: "F08", 数量: 80 },
+    { mard: "C5", coco: "H07", 数量: 15 },
+    { mard: "F2", coco: "C02", 数量: 100 },
+  ]);
   await expect(operationNotice(page)).toContainText("导出库存 Excel 完成");
   const backupDownloadPromise = page.waitForEvent("download");
   await page.getByText("导出完整数据备份").click();
   const backupDownload = await backupDownloadPromise;
   expect(backupDownload.suggestedFilename()).toMatch(/^bead_count_backup_\d+\.zip$/);
+  const backupDownloadPath = await backupDownload.path();
+  expect(backupDownloadPath).toBeTruthy();
+  const backupZip = await JSZip.loadAsync(readFileSync(backupDownloadPath ?? ""));
+  const backupManifestRaw = await backupZip.file("bead-count-backup.json")?.async("string");
+  expect(backupManifestRaw).toBeTruthy();
+  const backupManifest = JSON.parse(backupManifestRaw ?? "{}");
+  expect(backupManifest.schema).toBe("bead-count-backup");
+  expect(backupManifest.account.name).toBe("主账号");
+  expect(backupManifest.data.inventory).toHaveLength(3);
+  expect(backupManifest.data.patterns).toHaveLength(1);
+  expect(Object.values(backupManifest.patternImages)).toEqual(["patterns/pattern_legend.jpg"]);
+  expect(backupZip.file("patterns/pattern_legend.jpg")).toBeTruthy();
   await expect(operationNotice(page)).toContainText("导出完整数据备份完成");
 
   await page.getByText("账号", { exact: true }).click();
@@ -515,10 +539,26 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "recognition method note",
         "data import/export controls",
         "inventory workbook download through UI",
+        "inventory workbook downloaded content matches active account",
         "full backup download through UI",
+        "full backup downloaded content contains account, inventory, pattern, and image",
         "account switching",
       ],
       consoleErrors,
+      downloadContent: {
+        inventoryWorkbook: {
+          fileName: inventoryDownload.suggestedFilename(),
+          rows: inventoryRows,
+        },
+        backupZip: {
+          fileName: backupDownload.suggestedFilename(),
+          schema: backupManifest.schema,
+          accountName: backupManifest.account.name,
+          inventoryCount: backupManifest.data.inventory.length,
+          patternCount: backupManifest.data.patterns.length,
+          patternImages: backupManifest.patternImages,
+        },
+      },
     }, null, 2)}\n`,
   );
   expect(consoleErrors).toEqual([]);
@@ -1048,6 +1088,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存充足图纸 导出").click();
   const patternDownload = await patternDownloadPromise;
   expect(patternDownload.suggestedFilename()).toBe("pattern_库存充足图纸.xlsx");
+  const patternDownloadPath = await patternDownload.path();
+  expect(patternDownloadPath).toBeTruthy();
+  const patternWorkbook = XLSX.read(readFileSync(patternDownloadPath ?? ""), { type: "buffer" });
+  const patternRows = XLSX.utils.sheet_to_json<Record<string, unknown>>(patternWorkbook.Sheets["图纸用量"], { defval: "" });
+  expect(patternRows).toEqual([
+    { mard: "F2", coco: "C02", 数量: 12, color: "#F73D48" },
+    { mard: "B2", coco: "F08", 数量: 8, color: "#64F343" },
+  ]);
   await expect(operationNotice(page)).toContainText("导出图纸 Excel 完成");
 
   await page.getByLabel("库存不足图纸 删除").click();
@@ -1072,10 +1120,17 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "shortage explanation through UI",
         "force pattern deduct clamps missing inventory through UI",
         "pattern workbook download through UI",
+        "pattern workbook downloaded content matches selected pattern beads",
         "pattern delete confirmation through UI",
         "visible completion notices after pattern actions",
       ],
       dialogMessages,
+      downloadContent: {
+        patternWorkbook: {
+          fileName: patternDownload.suggestedFilename(),
+          rows: patternRows,
+        },
+      },
     }, null, 2)}\n`,
   );
 });

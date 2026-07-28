@@ -7,8 +7,28 @@
     "shortage explanation through UI",
     "force pattern deduct clamps missing inventory through UI",
     "pattern workbook download through UI",
+    "pattern workbook downloaded content matches selected pattern beads",
     "pattern delete confirmation through UI",
     "visible completion notices after pattern actions"
   ],
-  "dialogMessages": []
+  "dialogMessages": [],
+  "downloadContent": {
+    "patternWorkbook": {
+      "fileName": "pattern_库存充足图纸.xlsx",
+      "rows": [
+        {
+          "mard": "F2",
+          "coco": "C02",
+          "数量": 12,
+          "color": "#F73D48"
+        },
+        {
+          "mard": "B2",
+          "coco": "F08",
+          "数量": 8,
+          "color": "#64F343"
+        }
+      ]
+    }
+  }
 }

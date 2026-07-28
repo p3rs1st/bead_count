@@ -12,8 +12,42 @@
     "recognition method note",
     "data import/export controls",
     "inventory workbook download through UI",
+    "inventory workbook downloaded content matches active account",
     "full backup download through UI",
+    "full backup downloaded content contains account, inventory, pattern, and image",
     "account switching"
   ],
-  "consoleErrors": []
+  "consoleErrors": [],
+  "downloadContent": {
+    "inventoryWorkbook": {
+      "fileName": "bead_inventory_1785208277323.xlsx",
+      "rows": [
+        {
+          "mard": "B2",
+          "coco": "F08",
+          "数量": 80
+        },
+        {
+          "mard": "C5",
+          "coco": "H07",
+          "数量": 15
+        },
+        {
+          "mard": "F2",
+          "coco": "C02",
+          "数量": 100
+        }
+      ]
+    },
+    "backupZip": {
+      "fileName": "bead_count_backup_1785208277421.zip",
+      "schema": "bead-count-backup",
+      "accountName": "主账号",
+      "inventoryCount": 3,
+      "patternCount": 1,
+      "patternImages": {
+        "pattern_legend": "patterns/pattern_legend.jpg"
+      }
+    }
+  }
 }
