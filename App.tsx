@@ -85,6 +85,9 @@ const canDeductPattern = (pattern: Pattern) =>
 const canRollbackPattern = (pattern: Pattern) =>
   canInspectPattern(pattern) && pattern.status === 'deducted';
 
+const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
+  shortage.reduce((sum, item) => sum + item.missing, 0);
+
 const hexToRgb = (hex?: string) => {
   const normalized = hex?.replace('#', '') ?? '';
   if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) {
@@ -1439,6 +1442,7 @@ export default function App() {
               const canDeduct = canDeductPattern(pattern);
               const canRollback = canRollbackPattern(pattern);
               const shortage = canDeduct ? getPatternShortage(activeData.inventory, pattern.beads) : [];
+              const missingTotal = totalMissingBeads(shortage);
               return (
                 <View key={pattern.id} style={styles.patternCard}>
                   {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
@@ -1452,7 +1456,7 @@ export default function App() {
                     {canDeduct ? (
                       <Text style={shortage.length ? styles.patternStockWarningText : styles.patternStockOkText}>
                         {shortage.length
-                          ? `库存不足 ${shortage.length} 种 · ${displayCode(shortage[0].bead.mard, shortage[0].bead.coco)} 缺 ${shortage[0].missing}`
+                          ? `库存不足 ${shortage.length} 种 · 共缺 ${missingTotal} 个 · ${displayCode(shortage[0].bead.mard, shortage[0].bead.coco)} 缺 ${shortage[0].missing}`
                           : '库存充足'}
                       </Text>
                     ) : null}
@@ -1738,7 +1742,9 @@ export default function App() {
             <Text style={styles.dialogBody}>{patternAction?.name}</Text>
             {patternActionShortage.length ? (
               <View style={styles.shortagePanel}>
-                <Text style={styles.warningText}>库存不足 {patternActionShortage.length} 种，可强制扣减到 0。</Text>
+                <Text style={styles.warningText}>
+                  库存不足 {patternActionShortage.length} 种 · 共缺 {totalMissingBeads(patternActionShortage)} 个，可强制扣减到 0。
+                </Text>
                 {patternActionShortage.slice(0, 5).map((item) => (
                   <Text key={item.bead.key} style={styles.shortageText}>
                     {displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}

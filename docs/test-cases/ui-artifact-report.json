@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T05:49:00.723Z",
+  "generatedAt": "2026-07-28T05:54:27.194Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a200e4b347cf82de209bb32239e6f8ea332d086f646a2a9737460f0698daf643"
+      "sha256": "3a51bdad906faea2b3633043574c3bfd9280353f10d3c9c3835dc5d1c394f779"
     },
     {
       "file": "App.tsx",
-      "sha256": "606b84db9163fd3433425d113ce4c928fb2f567b7d1917d3243a3edbc1dede10"
+      "sha256": "b3724934d3c31bf29f1def4b898b8b181b98e4ff832e3f22b6427d69697ab0b7"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c8e6c220c3638123f23ae320b066c98b393c9f27943563f8ca20790b5a28b460"
+      "sha256": "31d4427b32163e264ea34bc2c8029d5115ce53eb4728ff7844af1a32a6e0807c"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 32264,
+      "bytes": 32277,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 18290,
+      "bytes": 18705,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 19384,
+      "bytes": 19653,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 130175,
+      "bytes": 133422,
       "width": 1280,
       "height": 900
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 49372,
+      "bytes": 42519,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 17,
+      "checkedCount": 19,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 17,
+      "checkedCount": 19,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -830,10 +830,12 @@
           "pattern list shows recognition method labels",
           "pattern list shows stock readiness before opening the action dialog",
           "pattern list shows first missing color and amount before opening the action dialog",
+          "pattern list shows total missing bead count before opening the action dialog",
           "pattern detail rows show current stock and shortage",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",
           "rolled back pattern re-enables deduct and disables rollback",
+          "shortage dialog shows total missing bead count",
           "shortage can be copied into batch inventory input"
         ],
         "screenshotCount": 2,
