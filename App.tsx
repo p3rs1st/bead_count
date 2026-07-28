@@ -1373,7 +1373,9 @@ export default function App() {
                           <Text style={styles.lowStockCode} numberOfLines={1} adjustsFontSizeToFit>
                             {displayCode(item.mard, item.coco)}
                           </Text>
-                          <Text style={styles.lowStockCount}>{item.count}</Text>
+                          <Text style={styles.lowStockCount} numberOfLines={1} adjustsFontSizeToFit>
+                            当前 {item.count} · 需补 {Math.max(0, lowStockThreshold - item.count)}
+                          </Text>
                         </View>
                       ))}
                     </View>
@@ -2128,8 +2130,8 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   lowStockItem: {
-    minWidth: 116,
-    minHeight: 40,
+    minWidth: 172,
+    minHeight: 46,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -2147,10 +2149,10 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   lowStockCount: {
-    minWidth: 24,
+    minWidth: 86,
     textAlign: 'right',
     color: '#8A4B00',
-    fontSize: 16,
+    fontSize: 13,
     fontWeight: '800',
   },
   lowStockOkText: {

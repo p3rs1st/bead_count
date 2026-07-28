@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T06:13:20.608Z",
+  "generatedAt": "2026-07-28T06:19:53.509Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f5409a347413fd59741d9f832d6eec92ebe16666f2cd06af953b6d0dfc37ffe7"
+      "sha256": "8cb3df618adc06c52e0da4fbdc5b1588c9859f4bdb53b0c9f4caf18289527894"
     },
     {
       "file": "App.tsx",
-      "sha256": "d480f73ef6fc88e23abf9006a7f3fa7146ca8e016c7ad1a5a4ef325e525d23fc"
+      "sha256": "9dfafaba641e17be9c6fff4b375042093755e50a04beeccf7d9bc1d559e35e88"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "896752f8ccfac61636b1a6fbaa0c28d36320e75db42de140730910d69893ef8b"
+      "sha256": "a4a85d9c5cb59a43a5b6ae53943b69c6c98f3067012044bae515e9be6f212536"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 32831,
+      "bytes": 33241,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 89413,
+      "bytes": 89605,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 23,
+      "checkedCount": 24,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 23,
+      "checkedCount": 24,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -781,6 +781,7 @@
           "batch inventory supports per-row quantities",
           "low stock warning highlights colors at or below threshold",
           "low stock warning shows total replenishment amount",
+          "low stock warning shows per-color replenishment amount",
           "low stock warning can generate replenishment batch rows",
           "inventory swatch fills single-edit inputs"
         ],
