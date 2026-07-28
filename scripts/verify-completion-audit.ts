@@ -285,6 +285,20 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "fractional-single-inventory-edit",
+    action: "fractional single inventory edit",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "fractional single inventory amount is rejected without changing inventory",
+    reportCount: 2,
+  },
+  {
+    id: "fractional-batch-inventory-edit",
+    action: "fractional batch inventory edit",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "fractional batch row amount is ignored without changing inventory",
+    reportCount: 2,
+  },
+  {
     id: "invalid-batch-inventory-edit",
     action: "invalid batch inventory edit",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
@@ -585,6 +599,8 @@ const expectedFeatureEntryEvidence = [
       "batch preview shows ignored invalid rows before applying",
       "batch apply notice reports ignored invalid rows",
       "batch inventory supports per-row quantities",
+      "fractional single inventory amount is rejected without changing inventory",
+      "fractional batch row amount is ignored without changing inventory",
       "batch preview rejects rows without shared or row quantities",
       "low stock warning highlights colors at or below threshold",
       "low stock warning shows total replenishment amount",
@@ -667,7 +683,7 @@ const expectedFeatureEntryEvidence = [
       "full backup downloaded content contains account, inventory, pattern, and image",
       "pattern workbook downloaded content matches selected pattern beads",
       "web file picker opens from the Excel import button",
-      "Excel rows missing quantities are ignored without creating zero-delta records",
+      "Excel rows missing or fractional quantities are ignored without creating zero-delta records",
       "web file picker opens from the backup import button",
     ],
     screenshotCount: 4,
@@ -790,6 +806,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
   inventoryResults: {
     acceptedDeltaCount: number;
     ignoredInvalidDelta: boolean;
+    rejectedFractionalDelta: boolean;
     afterInitialDeltas: Record<string, number>;
     afterUpdateDeltas: Record<string, number>;
     shortage: Array<{ mard: string; coco: string; available: number; missing: number }>;
@@ -1985,6 +2002,7 @@ assert(fileExists(coreReport.artifacts.generatedGridPattern), "core generated gr
 assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core generated legend artifact is missing");
 assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory accepted delta count changed unexpectedly");
 assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
+assert.equal(coreReport.inventoryResults.rejectedFractionalDelta, true, "core inventory fractional-delta behavior changed unexpectedly");
 assert.deepEqual(
   coreReport.inventoryResults.afterInitialDeltas,
   { F2: 120, B2: 80, A5: 0 },

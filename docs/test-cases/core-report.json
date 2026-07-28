@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T12:17:35.525Z",
+  "generatedAt": "2026-07-28T12:32:42.211Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "2241d5fb49d083b88218ebdbaa97ba9b1f042e5d8a130325af1e1386095ea1dc"
+      "sha256": "5faca89f01d5136164c6e0fbd5d9d59d93b29dbc7155c487e95cb3434a18d982"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "ac505c7f8fdc7d3bbc378fae76f91bfc4f9c37d431152b8c8325b6e5f9732628"
+      "sha256": "2fe78c6179344d384b86e7512a9c95f2ab7c5e04f6283e598d181c6755d36e9b"
     },
     {
       "file": "src/lib/files.ts",
@@ -67,6 +67,7 @@
   "inventoryResults": {
     "acceptedDeltaCount": 3,
     "ignoredInvalidDelta": true,
+    "rejectedFractionalDelta": true,
     "afterInitialDeltas": {
       "F2": 120,
       "B2": 80,

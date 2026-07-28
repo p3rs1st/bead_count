@@ -65,13 +65,13 @@ export const buildBeadDelta = (
     delta === "" || delta === null || delta === undefined
       ? 0
       : Number(delta);
-  if (!Number.isFinite(numericDelta)) {
+  if (!Number.isFinite(numericDelta) || !Number.isInteger(numericDelta)) {
     return null;
   }
   return {
     mard: normalizeMardCode(mardText),
     coco: normalizeCocoCode(cocoText),
-    delta: Math.trunc(numericDelta),
+    delta: numericDelta,
   };
 };
 

@@ -783,12 +783,12 @@ export default function App() {
       return;
     }
     if (!singleDelta.trim()) {
-      notify('无法操作', '请填写 mard 或 coco，并填写有效数量。', 'error');
+      notify('无法操作', '请填写 mard 或 coco，并填写有效整数数量。', 'error');
       return;
     }
     const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
     if (!delta) {
-      notify('无法操作', '请填写 mard 或 coco，并填写有效数量。', 'error');
+      notify('无法操作', '请填写 mard 或 coco，并填写有效整数数量。', 'error');
       return;
     }
     await runBusy('保存库存', () => applyInventoryDeltas([delta]));
