@@ -110,7 +110,7 @@ export const applyDeltas = (inventory: BeadItem[], deltas: BeadDelta[]) => {
   });
 
   deltas.forEach((delta) => {
-    if (!isKnownPalettePair(delta.mard, delta.coco)) {
+    if (!isKnownPalettePair(delta.mard, delta.coco) || !Number.isFinite(delta.delta) || !Number.isInteger(delta.delta)) {
       return;
     }
     const completed = completePaletteCodes(delta.mard, delta.coco);

@@ -572,7 +572,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "backup-restore",
     operation: "backup import restores pattern images sequentially with a UI yield between patterns",
     sourceFile: "App.tsx",
-    sourceCheckCount: 4,
+    sourceCheckCount: 5,
   },
 ];
 const expectedLowStockTargetValidationEvidence = [
@@ -685,6 +685,8 @@ const expectedFeatureEntryEvidence = [
       "web file picker opens from the Excel import button",
       "Excel rows missing or fractional quantities are ignored without creating zero-delta records",
       "web file picker opens from the backup import button",
+      "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
+      "dirty backup import filters invalid pattern beads and empty patterns",
     ],
     screenshotCount: 4,
     reportCount: 8,
@@ -839,6 +841,9 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     merge: {
       inventoryCount: number;
       patternCount: number;
+      sanitizedInventory: Array<{ mard: string; coco: string; count: number }>;
+      sanitizedPatternCount: number;
+      sanitizedPatternBeads: Array<{ mard: string; coco: string; count: number }>;
     };
   };
   recognitionResults: {
@@ -2054,7 +2059,13 @@ assert.deepEqual(
 );
 assert.deepEqual(
   coreReport.fileResults.merge,
-  { inventoryCount: 2, patternCount: 1 },
+  {
+    inventoryCount: 2,
+    patternCount: 1,
+    sanitizedInventory: [{ mard: "F2", coco: "C02", count: 5 }],
+    sanitizedPatternCount: 1,
+    sanitizedPatternBeads: [{ mard: "F2", coco: "C02", count: 2 }],
+  },
   "core import merge result changed unexpectedly",
 );
 assert.equal(coreReport.recognitionResults.grid.method, "grid-color-count", "core grid recognition method changed unexpectedly");
@@ -2309,6 +2320,10 @@ assert(
     (fixture) => fixture.file === "docs/test-cases/ui/web-incomplete-backup.zip" && fixture.bytes > 0,
   ),
   "UI artifact report must record incomplete backup fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-dirty-backup.zip" && fixture.bytes > 0),
+  "UI artifact report must record dirty backup fixture",
 );
 assert.deepEqual(
   actualVisualReviewScreenshotIds,

@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, buildBeadDelta } from "./inventory";
+import { applyDeltas, buildBeadDelta, beadKey } from "./inventory";
 import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./types";
 
 const loadStorage = () => import("./storage");
@@ -282,17 +282,52 @@ export const parseBackupZip = async (uri: string) => {
   return parseBackupZipFromReader(uri, readFileAsBase64);
 };
 
-export const mergeImportedData = (current: AccountData, imported: AccountData) => ({
-  inventory: applyDeltas(
-    current.inventory,
-    imported.inventory.map((item) => ({
+export const sanitizeImportedData = (imported: AccountData): AccountData => {
+  const importedInventory = Array.isArray(imported.inventory) ? imported.inventory : [];
+  const importedPatterns = Array.isArray(imported.patterns) ? imported.patterns : [];
+  const inventoryDeltas = importedInventory.reduce<BeadDelta[]>((deltas, item) => {
+    const delta = buildBeadDelta(item.mard, item.coco, item.count);
+    if (delta && delta.delta >= 0) {
+      deltas.push(delta);
+    }
+    return deltas;
+  }, []);
+  return {
+    inventory: applyDeltas([], inventoryDeltas),
+    patterns: importedPatterns
+      .map((pattern) => ({
+        ...pattern,
+        beads: (Array.isArray(pattern.beads) ? pattern.beads : [])
+          .map((bead) => {
+            const delta = buildBeadDelta(bead.mard, bead.coco, bead.count);
+            if (!delta || delta.delta <= 0) {
+              return null;
+            }
+            return {
+              ...bead,
+              key: beadKey(delta.mard, delta.coco),
+              mard: delta.mard,
+              coco: delta.coco,
+              count: delta.delta,
+            };
+          })
+          .filter((bead): bead is Pattern["beads"][number] => Boolean(bead)),
+      }))
+      .filter((pattern) => pattern.beads.length > 0),
+  };
+};
+
+export const mergeImportedData = (current: AccountData, imported: AccountData) => {
+  const sanitized = sanitizeImportedData(imported);
+  return {
+    inventory: applyDeltas(current.inventory, sanitized.inventory.map((item) => ({
       mard: item.mard,
       coco: item.coco,
       delta: item.count,
-    })),
-  ),
-  patterns: [...current.patterns, ...imported.patterns],
-});
+    }))),
+    patterns: [...current.patterns, ...sanitized.patterns],
+  };
+};
 
 export const shareFile = async (uri: string) => {
   const Sharing = await import("expo-sharing");

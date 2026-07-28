@@ -227,6 +227,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "busyRef.current = '解析备份';\n        setBusy('解析备份');" },
       { file: "App.tsx", snippet: "parseBackupZipBase64(backupFile.base64)" },
       { file: "App.tsx", snippet: "parseBackupZip(file.assets[0].uri)" },
+      { file: "App.tsx", snippet: "const imported = sanitizeImportedData(manifest.data);" },
       { file: "App.tsx", snippet: "busyRef.current = '还原图纸';\n        setBusy('还原图纸');" },
       { file: "App.tsx", snippet: "busyRef.current = '保存数据';\n      setBusy('保存数据');" },
       { file: "App.tsx", snippet: "notify('数据已导入', '库存已合并到当前账号，图纸已加入图纸管理。');" },
@@ -242,6 +243,8 @@ const contracts: FeedbackContract[] = [
           "missing backup manifest shows failure notice and preserves account data",
           "incompatible backup manifest shows failure notice and preserves account data",
           "incomplete backup manifest shows failure notice and preserves account data",
+          "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
+          "dirty backup import filters invalid pattern beads and empty patterns",
         ],
       },
       {

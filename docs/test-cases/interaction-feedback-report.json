@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-07-28T12:32:44.056Z",
+  "generatedAt": "2026-07-28T12:47:11.733Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "137328e56969a5f041fe90c27732290f1f8bfe608c5f09fd64836526ac2a0e47"
+      "sha256": "e37b6ebcbf4cc6d6d9e084376caf45d86838d74e314abadb6ac783b8e4246a5c"
     },
     {
       "file": "App.tsx",
-      "sha256": "6b9b6c22b4d394c7d1e53fa57c8bcc2ed57b735d2f1b47ca11ce17a38c0db7fa"
+      "sha256": "c11cb9bbae77bd2a8202a38e07634d584236ad15992bf540d8079a5a691000ff"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "58ab29ed3e35a6bf6a3d58f4397e01ee20c668ae0cb0602fd8cb13e290fd1eca"
+      "sha256": "e23f7cc0fbaa8520338fe4373d9ab531e5935bde927754cd55454ae9153481d3"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f8bffe019d3bfdc691d550fcde16b70c0986003e0c53f30dd970cb0211fd29d5"
+      "sha256": "1a7f974a7c9ec91828bee524977038481fb41c0b1cd4d528b89059a75bfa84a4"
     }
   ],
   "contracts": [
@@ -161,7 +161,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 17,
+      "sourceCheckCount": 18,
       "reportEvidence": [
         {
           "reports": [
@@ -174,7 +174,9 @@
             "corrupt backup manifest shows friendly failure notice and preserves account data",
             "missing backup manifest shows failure notice and preserves account data",
             "incompatible backup manifest shows failure notice and preserves account data",
-            "incomplete backup manifest shows failure notice and preserves account data"
+            "incomplete backup manifest shows failure notice and preserves account data",
+            "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
+            "dirty backup import filters invalid pattern beads and empty patterns"
           ],
           "reportCount": 2
         },

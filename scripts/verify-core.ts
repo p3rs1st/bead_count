@@ -14,6 +14,7 @@ import {
   mergeImportedData,
   parseBackupZipBase64,
   parseExcelDeltasBase64,
+  sanitizeImportedData,
 } from "../src/lib/files";
 import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
 import type { Account, AccountData, BeadItem, Pattern } from "../src/lib/types";
@@ -497,6 +498,48 @@ const runFileChecks = async () => {
   assert.equal(merged.inventory.length, 2, "import merge adds inventory");
   assert.equal(merged.patterns.length, 1, "import merge adds patterns");
 
+  const sanitizedImport = sanitizeImportedData({
+    inventory: [
+      { id: "F2", mard: "F2", coco: "C02", count: 5, updatedAt: "2026-07-27T00:00:00.000Z" },
+      { id: "A5", mard: "A5", coco: "D03", count: 0.5, updatedAt: "2026-07-27T00:00:00.000Z" },
+      { id: "C5", mard: "C5", coco: "H07", count: -3, updatedAt: "2026-07-27T00:00:00.000Z" },
+      { id: "bad", mard: "UNKNOWN", coco: "", count: 12, updatedAt: "2026-07-27T00:00:00.000Z" },
+    ],
+    patterns: [
+      {
+        ...pattern,
+        id: "pattern_dirty",
+        name: "脏备份图纸",
+        beads: [
+          { key: "F2::C02", mard: "F2", coco: "C02", count: 2, colorHex: "#F73D48" },
+          { key: "A5::D03", mard: "A5", coco: "D03", count: 0.5, colorHex: "#FFE44B" },
+          { key: "C5::H07", mard: "C5", coco: "H07", count: -1, colorHex: "#06ABE3" },
+          { key: "unknown", mard: "UNKNOWN", coco: "", count: 9, colorHex: "#000000" },
+        ],
+      },
+      {
+        ...pattern,
+        id: "pattern_empty_after_clean",
+        name: "清洗后空图纸",
+        beads: [
+          { key: "A5::D03", mard: "A5", coco: "D03", count: 0.5, colorHex: "#FFE44B" },
+          { key: "unknown", mard: "UNKNOWN", coco: "", count: 9, colorHex: "#000000" },
+        ],
+      },
+    ],
+  });
+  assert.deepEqual(
+    sanitizedImport.inventory.map((item) => [item.mard, item.coco, item.count]),
+    [["F2", "C02", 5]],
+    "backup import sanitizes invalid inventory rows",
+  );
+  assert.equal(sanitizedImport.patterns.length, 1, "backup import drops patterns with no valid beads");
+  assert.deepEqual(
+    sanitizedImport.patterns[0].beads.map((bead) => [bead.mard, bead.coco, bead.count]),
+    [["F2", "C02", 2]],
+    "backup import sanitizes invalid pattern beads",
+  );
+
   return {
     inventoryWorkbook: {
       rowCount: inventoryRows.length,
@@ -529,6 +572,13 @@ const runFileChecks = async () => {
     merge: {
       inventoryCount: merged.inventory.length,
       patternCount: merged.patterns.length,
+      sanitizedInventory: sanitizedImport.inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })),
+      sanitizedPatternCount: sanitizedImport.patterns.length,
+      sanitizedPatternBeads: sanitizedImport.patterns[0]?.beads.map((bead) => ({
+        mard: bead.mard,
+        coco: bead.coco,
+        count: bead.count,
+      })) ?? [],
     },
   };
 };

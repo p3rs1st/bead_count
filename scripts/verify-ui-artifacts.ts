@@ -194,6 +194,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "backup zip fixture imports into the active account",
     "imported inventory merges with existing active-account inventory",
     "imported pattern and image record appear in pattern management",
+    "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
+    "dirty backup import filters invalid pattern beads and empty patterns",
     "source account remains isolated after importing into the backup account",
     "account switch resets pattern filter to all",
     "visible completion notice after backup import",
@@ -643,8 +645,9 @@ const fileTaskResponsivenessCoverage = [
     sourceChecks: [
       "const restoredPatterns: Pattern[] = [];",
       "for (const pattern of imported.patterns)",
+      "const restoredPatternId = createEntityId('pattern');",
       "await waitForUiPaint();",
-      "restoredPatterns.push({ ...pattern, id: createEntityId('pattern'), imageUri });",
+      "restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri });",
     ],
   },
 ] as const;
@@ -759,6 +762,8 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "web file picker opens from the Excel import button",
       "Excel rows missing or fractional quantities are ignored without creating zero-delta records",
       "web file picker opens from the backup import button",
+      "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
+      "dirty backup import filters invalid pattern beads and empty patterns",
     ],
   },
 ] as const;
@@ -945,6 +950,7 @@ for (const project of projects) {
 }
 
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
+const dirtyBackupFixturePath = path.join(UI_DIR, "web-dirty-backup.zip");
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
 const missingAmountExcelFixturePath = path.join(UI_DIR, "web-missing-amount-deltas.xlsx");
 const emptyExcelFixturePath = path.join(UI_DIR, "web-empty-deltas.xlsx");
@@ -980,6 +986,13 @@ assert(backupFixture.length > 1024, "web backup import ZIP fixture is unexpected
 summary.fixtures.push({
   file: path.relative(process.cwd(), backupFixturePath),
   bytes: backupFixture.length,
+});
+
+const dirtyBackupFixture = readFileSync(dirtyBackupFixturePath);
+assert(dirtyBackupFixture.length > 1024, "web dirty backup import ZIP fixture is unexpectedly small");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), dirtyBackupFixturePath),
+  bytes: dirtyBackupFixture.length,
 });
 
 const invalidBackupFixture = readFileSync(invalidBackupFixturePath);

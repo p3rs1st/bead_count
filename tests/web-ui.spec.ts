@@ -39,6 +39,7 @@ const REAL_WEBP_PATTERN_METADATA_PATH = path.join(
 const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx");
 const WEB_MISSING_AMOUNT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-amount-deltas.xlsx");
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
+const WEB_DIRTY_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-dirty-backup.zip");
 const WEB_EMPTY_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-empty-deltas.xlsx");
 const WEB_INVALID_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-invalid-backup.zip");
 const WEB_CORRUPT_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-corrupt-manifest-backup.zip");
@@ -490,6 +491,56 @@ test.beforeAll(async () => {
     },
   );
   writeFileSync(WEB_IMPORT_BACKUP_PATH, Buffer.from(base64, "base64"));
+  const dirtyBackupBase64 = await createBackupZipBase64(
+    { id: "acct_dirty", name: "脏数据备份", createdAt: "2026-07-27T00:00:00.000Z" },
+    {
+      inventory: [
+        { id: "F2", mard: "F2", coco: "C02", count: 5, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "A5", mard: "A5", coco: "D03", count: 0.5, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "C5", mard: "C5", coco: "H07", count: -3, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "bad", mard: "UNKNOWN", coco: "", count: 12, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [
+        {
+          id: "pattern_dirty",
+          name: "脏备份图纸",
+          imageUri: TEST_GRID_PATTERN_IMAGE_URI,
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [
+            { key: "F2::C02", mard: "F2", coco: "C02", count: 2, colorHex: "#F73D48" },
+            { key: "A5::D03", mard: "A5", coco: "D03", count: 0.5, colorHex: "#FFE44B" },
+            { key: "C5::H07", mard: "C5", coco: "H07", count: -1, colorHex: "#06ABE3" },
+            { key: "unknown", mard: "UNKNOWN", coco: "", count: 9, colorHex: "#000000" },
+          ],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "grid-color-count",
+            confidence: "medium",
+            note: "脏备份清洗测试图纸。",
+          },
+        },
+        {
+          id: "pattern_empty_after_clean",
+          name: "清洗后空图纸",
+          imageUri: TEST_GRID_PATTERN_IMAGE_URI,
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [
+            { key: "A5::D03", mard: "A5", coco: "D03", count: 0.5, colorHex: "#FFE44B" },
+            { key: "unknown", mard: "UNKNOWN", coco: "", count: 9, colorHex: "#000000" },
+          ],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "grid-color-count",
+            confidence: "low",
+            note: "应被过滤的空图纸。",
+          },
+        },
+      ],
+    },
+  );
+  writeFileSync(WEB_DIRTY_BACKUP_PATH, Buffer.from(dirtyBackupBase64, "base64"));
   const corruptManifestZip = new JSZip();
   corruptManifestZip.file("bead-count-backup.json", "{not valid json");
   const corruptManifestBase64 = await corruptManifestZip.generateAsync({ type: "base64" });
@@ -1319,6 +1370,32 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByLabel("关闭图纸明细").click();
   await page.getByRole("button", { name: "筛选识别异常图纸" }).click();
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
+  await page.getByRole("button", { name: "筛选全部图纸" }).click();
+
+  await page.getByText("数据", { exact: true }).click();
+  const dirtyBackupChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await (await dirtyBackupChooserPromise).setFiles(WEB_DIRTY_BACKUP_PATH);
+  await expect(operationNotice(page)).toContainText("数据已导入");
+  await expect(page.getByText("备用账号 · 3 色 · 32 个")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await page.getByPlaceholder("mard").nth(1).fill("F2");
+  await expect(page.getByText("F2 / C02")).toBeVisible();
+  await expect(page.getByText("17", { exact: true }).first()).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("A5");
+  await expect(page.getByText("未找到该色号")).toHaveCount(0);
+  await expect(page.getByText("A5 / D03")).toBeVisible();
+  await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("脏备份图纸")).toBeVisible();
+  await expect(page.getByText("清洗后空图纸")).toHaveCount(0);
+  await page.getByLabel("脏备份图纸 明细").click();
+  await expect(page.getByText("脏备份清洗测试图纸。")).toBeVisible();
+  await expect(page.getByText("M F2 / C C02")).toBeVisible();
+  await expect(page.getByText("M A5 / C D03")).toHaveCount(0);
+  await expect(page.getByText("M C5 / C H07")).toHaveCount(0);
+  await page.getByLabel("关闭图纸明细").click();
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByText("主账号", { exact: true }).click();
@@ -1357,6 +1434,8 @@ test("full backup import merges inventory and patterns into the active web accou
         "backup zip fixture imports into the active account",
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",
+        "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
+        "dirty backup import filters invalid pattern beads and empty patterns",
         "source account remains isolated after importing into the backup account",
         "account switch resets pattern filter to all",
         "visible completion notice after backup import",
@@ -1368,6 +1447,7 @@ test("full backup import merges inventory and patterns into the active web accou
       ],
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
+      dirtyBackupFixture: path.relative(process.cwd(), WEB_DIRTY_BACKUP_PATH),
       invalidBackupFixture: path.relative(process.cwd(), WEB_INVALID_BACKUP_PATH),
       corruptManifestBackupFixture: path.relative(process.cwd(), WEB_CORRUPT_MANIFEST_BACKUP_PATH),
       missingManifestBackupFixture: path.relative(process.cwd(), WEB_MISSING_MANIFEST_BACKUP_PATH),

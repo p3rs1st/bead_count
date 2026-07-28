@@ -1281,7 +1281,7 @@ export default function App() {
       return;
     }
     await runBusy('选择备份', async () => {
-      const { parseBackupZip, parseBackupZipBase64 } = await loadFileTools();
+      const { parseBackupZip, parseBackupZipBase64, sanitizeImportedData } = await loadFileTools();
       let parsedBackup: Awaited<ReturnType<typeof parseBackupZipBase64>> | null = null;
       if (isWeb) {
         const backupFile = await pickBrowserFileAsBase64('.zip,application/zip,application/x-zip-compressed');
@@ -1314,7 +1314,7 @@ export default function App() {
         return;
       }
       const { manifest, zip } = parsedBackup;
-      const imported = manifest.data;
+      const imported = sanitizeImportedData(manifest.data);
       const restoredPatterns: Pattern[] = [];
       if (imported.patterns.length) {
         busyRef.current = '还原图纸';
@@ -1323,14 +1323,15 @@ export default function App() {
       }
       for (const pattern of imported.patterns) {
         await waitForUiPaint();
+        const restoredPatternId = createEntityId('pattern');
         const zipPath = manifest.patternImages?.[pattern.id];
         if (!zipPath) {
-          restoredPatterns.push(pattern);
+          restoredPatterns.push({ ...pattern, id: restoredPatternId });
           continue;
         }
         const base64 = await zip.file(zipPath)?.async('base64');
         if (!base64) {
-          restoredPatterns.push(pattern);
+          restoredPatterns.push({ ...pattern, id: restoredPatternId });
           continue;
         }
         const fileName = zipPath.split('/').pop() || `${pattern.id}.jpg`;
@@ -1340,7 +1341,7 @@ export default function App() {
             const { writePatternImageBase64 } = await loadPatternStorageTools();
             return writePatternImageBase64(fileName, base64);
           })();
-        restoredPatterns.push({ ...pattern, id: createEntityId('pattern'), imageUri });
+        restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri });
       }
       busyRef.current = '保存数据';
       setBusy('保存数据');
