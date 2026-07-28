@@ -63,6 +63,18 @@ const findValue = (row: Record<string, unknown>, names: string[]) => {
   return undefined;
 };
 
+const buildExcelBeadDelta = (row: Record<string, unknown>) => {
+  const amount = findValue(row, ["数量", "count", "quantity", "qty"]);
+  if (amount === "" || amount === null || amount === undefined) {
+    return null;
+  }
+  return buildBeadDelta(
+    findValue(row, ["mard", "马德", "mard色号"]),
+    findValue(row, ["coco", "coco色号"]),
+    amount,
+  );
+};
+
 export const parseExcelDeltasBase64 = (base64: string): BeadDelta[] => {
   const workbook = XLSX.read(base64, { type: "base64" });
   const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
@@ -73,13 +85,7 @@ export const parseExcelDeltasBase64 = (base64: string): BeadDelta[] => {
     defval: "",
   });
   return rows
-    .map((row) =>
-      buildBeadDelta(
-        findValue(row, ["mard", "马德", "mard色号"]),
-        findValue(row, ["coco", "coco色号"]),
-        findValue(row, ["数量", "count", "quantity", "qty"]),
-      ),
-    )
+    .map(buildExcelBeadDelta)
     .filter((item): item is BeadDelta => Boolean(item));
 };
 

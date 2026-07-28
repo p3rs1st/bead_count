@@ -133,6 +133,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "xlsx fixture imports three inventory deltas",
     "positive imported deltas merge into existing inventory",
     "negative imported delta decrements existing inventory",
+    "Excel rows missing quantities are ignored without creating zero-delta records",
     "visible completion notice after Excel import",
     "empty Excel import shows failure notice and preserves inventory",
   ],
@@ -670,6 +671,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "full backup downloaded content contains account, inventory, pattern, and image",
       "pattern workbook downloaded content matches selected pattern beads",
       "web file picker opens from the Excel import button",
+      "Excel rows missing quantities are ignored without creating zero-delta records",
       "web file picker opens from the backup import button",
     ],
   },
@@ -813,6 +815,7 @@ const summary = {
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
+    "web Excel missing-amount fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
     "web corrupt manifest backup fixture exists and is non-empty",
     "web missing manifest backup fixture exists and is non-empty",
@@ -846,6 +849,7 @@ for (const project of projects) {
 
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
+const missingAmountExcelFixturePath = path.join(UI_DIR, "web-missing-amount-deltas.xlsx");
 const emptyExcelFixturePath = path.join(UI_DIR, "web-empty-deltas.xlsx");
 const invalidBackupFixturePath = path.join(UI_DIR, "web-invalid-backup.zip");
 const corruptManifestBackupFixturePath = path.join(UI_DIR, "web-corrupt-manifest-backup.zip");
@@ -857,6 +861,13 @@ assert(excelFixture.length > 1024, "web Excel import fixture is unexpectedly sma
 summary.fixtures.push({
   file: path.relative(process.cwd(), excelFixturePath),
   bytes: excelFixture.length,
+});
+
+const missingAmountExcelFixture = readFileSync(missingAmountExcelFixturePath);
+assert(missingAmountExcelFixture.length > 1024, "web Excel missing-amount fixture is unexpectedly small");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), missingAmountExcelFixturePath),
+  bytes: missingAmountExcelFixture.length,
 });
 
 const emptyExcelFixture = readFileSync(emptyExcelFixturePath);

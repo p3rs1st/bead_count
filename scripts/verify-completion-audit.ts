@@ -615,6 +615,7 @@ const expectedFeatureEntryEvidence = [
       "full backup downloaded content contains account, inventory, pattern, and image",
       "pattern workbook downloaded content matches selected pattern beads",
       "web file picker opens from the Excel import button",
+      "Excel rows missing quantities are ignored without creating zero-delta records",
       "web file picker opens from the backup import button",
     ],
     screenshotCount: 4,
@@ -1927,6 +1928,7 @@ assert(
     uiArtifactReport.assertions.includes(
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     ) &&
+    uiArtifactReport.assertions.includes("web Excel missing-amount fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web corrupt manifest backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web missing manifest backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web incompatible backup fixture exists and is non-empty") &&
@@ -1940,6 +1942,12 @@ assert(
 assert(
   uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-empty-deltas.xlsx" && fixture.bytes > 0),
   "UI artifact report must record empty Excel fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some(
+    (fixture) => fixture.file === "docs/test-cases/ui/web-missing-amount-deltas.xlsx" && fixture.bytes > 0,
+  ),
+  "UI artifact report must record missing-amount Excel fixture",
 );
 assert(
   uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-invalid-backup.zip" && fixture.bytes > 0),
@@ -3864,6 +3872,7 @@ const checklist: ChecklistItem[] = [
     requirement: "支持导入导出账号内容",
     evidence: [
       "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
+      "scripts/verify-core.ts validates Excel delta parsing ignores rows with missing quantities",
       "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
       "docs/test-cases/web-ui-run-report.json records fresh Web backup export and import Playwright tests",
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",

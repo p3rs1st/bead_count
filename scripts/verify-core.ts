@@ -6,7 +6,14 @@ import jpeg from "jpeg-js";
 import * as XLSX from "xlsx";
 import { applyDeltas, buildBeadDelta, getPatternShortage } from "../src/lib/inventory";
 import { findPaletteColorByMard } from "../src/lib/palette";
-import { createBackupZipBase64, createInventoryWorkbook, createPatternWorkbook, mergeImportedData, parseBackupZipBase64 } from "../src/lib/files";
+import {
+  createBackupZipBase64,
+  createInventoryWorkbook,
+  createPatternWorkbook,
+  mergeImportedData,
+  parseBackupZipBase64,
+  parseExcelDeltasBase64,
+} from "../src/lib/files";
 import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
 import type { Account, AccountData, BeadItem, Pattern } from "../src/lib/types";
 
@@ -417,6 +424,18 @@ const runFileChecks = async () => {
   assert.equal(patternRows.length, 2, "pattern workbook exports every recognized color");
   assert.equal(patternRows[1].mard, "B2", "pattern workbook keeps bead MARD code");
 
+  const importWorkbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(
+    importWorkbook,
+    XLSX.utils.json_to_sheet([
+      { mard: "F2", coco: "C02", 数量: "" },
+      { mard: "B2", coco: "F08", 数量: 6 },
+    ]),
+    "库存增删",
+  );
+  const parsedDeltas = parseExcelDeltasBase64(XLSX.write(importWorkbook, { type: "base64", bookType: "xlsx" }));
+  assert.deepEqual(parsedDeltas, [{ mard: "B2", coco: "F08", delta: 6 }], "Excel import ignores rows without quantities");
+
   const backupBase64 = await createBackupZipBase64(account, data, async () => ({
     fileName: "pattern_test.jpg",
     base64: buildGridPattern(),
@@ -449,6 +468,7 @@ const runFileChecks = async () => {
         color: patternRows[1].color,
       },
     },
+    parsedExcelDeltas: parsedDeltas,
     backup: {
       schema: manifest.schema,
       version: manifest.version,

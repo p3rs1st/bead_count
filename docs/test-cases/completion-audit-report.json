@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T09:20:23.851Z",
+  "generatedAt": "2026-07-28T09:30:04.597Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -174,6 +174,7 @@
       "requirement": "支持导入导出账号内容",
       "evidence": [
         "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
+        "scripts/verify-core.ts validates Excel delta parsing ignores rows with missing quantities",
         "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
         "docs/test-cases/web-ui-run-report.json records fresh Web backup export and import Playwright tests",
         "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
@@ -686,7 +687,7 @@
       "core": [
         {
           "file": "scripts/verify-core.ts",
-          "sha256": "b1973a5ec798cfd01e6726b75177f9ba93353f724467c9ee30f1a1ce5237d49e"
+          "sha256": "e198c72ed8bfe87c76d73096cd16d4b946cccf4f224968a80770f608c4154b77"
         },
         {
           "file": "src/lib/inventory.ts",
@@ -694,7 +695,7 @@
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "90b6ad7ac179648148cb26882e5c37f8d262e8eb1180e040c6bcbf0a913ea34b"
+          "sha256": "86f099a31ec8487c918179c397cf5c5bd98811504c12e3ea810bc6376edc26ed"
         },
         {
           "file": "src/lib/patternRecognition.ts",
@@ -716,7 +717,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "4e1f388d0f9485e4be17afa5e5d40393870c7ef20377378a858b585c1697460f"
+          "sha256": "e156b20aada1cb5e70ee9a5445c71f9fd5970c592207e5e44c9bbbb4da895299"
         },
         {
           "file": "playwright.config.ts",
@@ -730,7 +731,7 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "4e8ddc525ccd9eca397dc3b260ed20a7585871be28a84100f97a2143af5fc44d"
+          "sha256": "f74a7aa238aa9dbd6ef417a73951b96f7f4a12fd21506a161ada24e8d69f5923"
         },
         {
           "file": "App.tsx",
@@ -738,11 +739,11 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "4e1f388d0f9485e4be17afa5e5d40393870c7ef20377378a858b585c1697460f"
+          "sha256": "e156b20aada1cb5e70ee9a5445c71f9fd5970c592207e5e44c9bbbb4da895299"
         },
         {
           "file": "src/lib/files.ts",
-          "sha256": "90b6ad7ac179648148cb26882e5c37f8d262e8eb1180e040c6bcbf0a913ea34b"
+          "sha256": "86f099a31ec8487c918179c397cf5c5bd98811504c12e3ea810bc6376edc26ed"
         },
         {
           "file": "src/lib/patternRecognition.ts",
@@ -812,7 +813,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "21d555c2c4a2665b1be77a266b67823722f73a248ed23a1c4eec31532d2d20bd"
+          "sha256": "aa61899e280014de4240ada765c16db025bb5b5fff6b0e85297983b144392e43"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -983,6 +984,13 @@
             "color": "#64F343"
           }
         },
+        "parsedExcelDeltas": [
+          {
+            "mard": "B2",
+            "coco": "F08",
+            "delta": 6
+          }
+        ],
         "backup": {
           "schema": "bead-count-backup",
           "version": 1,
@@ -1137,6 +1145,7 @@
       "heavy file import/export work is pinned to cooperative UI-yield source checks",
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
       "web Excel import fixture exists and is non-empty",
+      "web Excel missing-amount fixture exists and is non-empty",
       "web backup import ZIP fixture exists and is non-empty",
       "web corrupt manifest backup fixture exists and is non-empty",
       "web missing manifest backup fixture exists and is non-empty",

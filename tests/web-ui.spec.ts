@@ -37,6 +37,7 @@ const REAL_WEBP_PATTERN_METADATA_PATH = path.join(
   "pixelbeads-cute-cat.json",
 );
 const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx");
+const WEB_MISSING_AMOUNT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-amount-deltas.xlsx");
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
 const WEB_EMPTY_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-empty-deltas.xlsx");
 const WEB_INVALID_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-invalid-backup.zip");
@@ -440,6 +441,16 @@ test.beforeAll(() => {
     "库存增删",
   );
   writeFileSync(WEB_IMPORT_EXCEL_PATH, XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }));
+  const missingAmountWorkbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(
+    missingAmountWorkbook,
+    XLSX.utils.json_to_sheet([
+      { mard: "F2", coco: "C02", 数量: "" },
+      { mard: "B2", coco: "F08", 数量: 6 },
+    ]),
+    "库存增删",
+  );
+  writeFileSync(WEB_MISSING_AMOUNT_EXCEL_PATH, XLSX.write(missingAmountWorkbook, { type: "buffer", bookType: "xlsx" }));
   const emptyWorkbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(emptyWorkbook, XLSX.utils.json_to_sheet([{ note: "no bead delta columns" }]), "空导入");
   writeFileSync(WEB_EMPTY_EXCEL_PATH, XLSX.write(emptyWorkbook, { type: "buffer", bookType: "xlsx" }));
@@ -1059,12 +1070,27 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("8", { exact: true }).first()).toBeVisible();
 
+  const missingAmountFileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
+  await (await missingAmountFileChooserPromise).setFiles(WEB_MISSING_AMOUNT_EXCEL_PATH);
+  await expect(operationNotice(page)).toContainText("Excel 已导入");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。");
+  await expect(page.getByText("默认账号 · 3 色 · 49 个")).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("F2");
+  await expect(page.getByText("F2 / C02")).toBeVisible();
+  await expect(page.getByText("21", { exact: true }).first()).toBeVisible();
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("B2");
+  await expect(page.getByText("B2 / F08")).toBeVisible();
+  await expect(page.getByText("20", { exact: true }).first()).toBeVisible();
+
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("从 Excel 导入增删记录", { exact: true }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_EMPTY_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
-  await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
+  await expect(page.getByText("默认账号 · 3 色 · 49 个")).toBeVisible();
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-excel-import.png`),
@@ -1080,11 +1106,13 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
         "xlsx fixture imports three inventory deltas",
         "positive imported deltas merge into existing inventory",
         "negative imported delta decrements existing inventory",
+        "Excel rows missing quantities are ignored without creating zero-delta records",
         "visible completion notice after Excel import",
         "empty Excel import shows failure notice and preserves inventory",
       ],
       dialogMessages,
       excelFixture: path.relative(process.cwd(), WEB_IMPORT_EXCEL_PATH),
+      missingAmountExcelFixture: path.relative(process.cwd(), WEB_MISSING_AMOUNT_EXCEL_PATH),
       emptyExcelFixture: path.relative(process.cwd(), WEB_EMPTY_EXCEL_PATH),
     }, null, 2)}\n`,
   );
