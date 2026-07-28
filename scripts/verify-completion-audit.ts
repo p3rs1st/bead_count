@@ -112,6 +112,17 @@ const expectedUiScreenshotIds = expectedUiProjects.flatMap((project) => expected
 const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
   expectedUiReportKinds.map((reportKind) => `${project}-${reportKind}`),
 );
+const expectedWebUiRunTitles = [
+  "inventory, query, patterns, data, and accounts render without layout regressions",
+  "single and batch inventory edits plus account creation work from UI controls",
+  "account rename and safe delete work from UI controls",
+  "Excel inventory import merges deltas from the web file picker",
+  "pattern image import recognizes a local file from the web picker",
+  "real downloaded WebP pattern imports through the web picker",
+  "full backup import merges inventory and patterns into the active web account",
+  "key screens pass automated layout quality checks",
+  "pattern deduct, rollback, force deduct, and delete work from UI controls",
+] as const;
 const expectedCoreSourceSnapshotFiles = [
   "scripts/verify-core.ts",
   "src/lib/inventory.ts",
@@ -126,6 +137,12 @@ const expectedUiArtifactSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
   "src/lib/files.ts",
   "src/lib/patternRecognition.ts",
+] as const;
+const expectedWebUiRunSourceSnapshotFiles = [
+  "scripts/verify-web-ui-run.ts",
+  "tests/web-ui.spec.ts",
+  "playwright.config.ts",
+  "package.json",
 ] as const;
 const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
@@ -406,6 +423,7 @@ const requiredFiles = [
   "tests/web-ui.spec.ts",
   "scripts/verify-core.ts",
   "scripts/verify-local-audit.ts",
+  "scripts/verify-web-ui-run.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-visual-review.ts",
   "scripts/verify-native-contracts.ts",
@@ -429,6 +447,7 @@ const requiredFiles = [
   "docs/verification.md",
   "docs/test-cases/core-report.json",
   "docs/test-cases/local-audit-report.json",
+  "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/ui-artifact-report.json",
   "docs/test-cases/visual-review-report.json",
   "docs/test-cases/web-visual-review.json",
@@ -575,6 +594,19 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
     }>;
   };
   assertions: string[];
+};
+const webUiRunReport = JSON.parse(readText("docs/test-cases/web-ui-run-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  command: string;
+  appUrl: string;
+  passed: boolean;
+  projectCount: number;
+  titleCount: number;
+  testCount: number;
+  expectedProjects: string[];
+  expectedTitles: string[];
+  tests: Array<{ project: string; title: string; status: string; durationMs: number }>;
+  limitation: string;
 };
 const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-report.json")) as {
   screenshots: Array<{ file: string; project: string; view: string }>;
@@ -1575,6 +1607,37 @@ assertSourceSnapshotsCurrent(
   "UI artifact report",
   uiArtifactReport.sourceSnapshots,
   expectedUiArtifactSourceSnapshotFiles,
+);
+assertSourceSnapshotsCurrent(
+  "Web UI run report",
+  webUiRunReport.sourceSnapshots,
+  expectedWebUiRunSourceSnapshotFiles,
+);
+assert.equal(webUiRunReport.passed, true, "Web UI run report must pass");
+assert.equal(webUiRunReport.command, "npx playwright test --reporter=json", "Web UI run command changed unexpectedly");
+assert.match(webUiRunReport.appUrl, /^https?:\/\//, "Web UI run report must record APP_URL");
+assert.deepEqual(webUiRunReport.expectedProjects.sort(), [...expectedUiProjects].sort(), "Web UI run project list changed unexpectedly");
+assert.deepEqual(
+  webUiRunReport.expectedTitles.sort(),
+  [...expectedWebUiRunTitles].sort(),
+  "Web UI run title list changed unexpectedly",
+);
+assert.equal(webUiRunReport.titleCount, expectedWebUiRunTitles.length, "Web UI run title count changed unexpectedly");
+assert.equal(webUiRunReport.projectCount, expectedUiProjects.length, "Web UI run project count changed unexpectedly");
+assert.equal(webUiRunReport.testCount, expectedUiProjects.length * expectedWebUiRunTitles.length, "Web UI run test count changed unexpectedly");
+assert.deepEqual(
+  webUiRunReport.tests.filter((test) => test.status !== "passed"),
+  [],
+  "Web UI run report has non-passed tests",
+);
+assert(
+  webUiRunReport.tests.every((test) => expectedUiProjects.includes(test.project as (typeof expectedUiProjects)[number])),
+  "Web UI run report contains an unexpected project",
+);
+assert(webUiRunReport.tests.every((test) => test.durationMs > 0), "Web UI run report must include positive durations");
+assert(
+  /does not execute native picker, share-sheet, gesture, or real-device visual review cases/.test(webUiRunReport.limitation),
+  "Web UI run limitation must keep native/manual gap explicit",
 );
 assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
 const actualUiScreenshotIds = uiArtifactReport.screenshots.map((screenshot) => `${screenshot.project}-${screenshot.view}`).sort();
@@ -3406,10 +3469,11 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "App.tsx renders account subtitle totals and inventory cells",
       "tests/web-ui.spec.ts verifies seeded inventory summaries on desktop and mobile",
+      "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
       "docs/test-cases/ui-artifact-report.json validates saved inventory screenshots",
     ],
-    artifacts: ["App.tsx", "tests/web-ui.spec.ts", "docs/test-cases/ui-artifact-report.json"],
-    commands: ["npm run test:ui-artifacts"],
+    artifacts: ["App.tsx", "tests/web-ui.spec.ts", "docs/test-cases/web-ui-run-report.json", "docs/test-cases/ui-artifact-report.json"],
+    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts"],
     status: "covered",
   },
   {
@@ -3417,24 +3481,27 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "scripts/verify-core.ts covers positive deltas, negative deltas, and lower-bound clamping",
       "tests/web-ui.spec.ts covers single MARD input, COCO-only input, negative edit, batch edit, and Excel deltas",
+      "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
-    artifacts: ["scripts/verify-core.ts", "tests/web-ui.spec.ts", "docs/test-cases/core-report.json"],
-    commands: ["npm run test:core"],
+    artifacts: ["scripts/verify-core.ts", "tests/web-ui.spec.ts", "docs/test-cases/core-report.json", "docs/test-cases/web-ui-run-report.json"],
+    commands: ["npm run test:core", "npm run test:web-run-report"],
     status: "covered",
   },
   {
     requirement: "查询指定颜色库存数量",
     evidence: [
       "tests/web-ui.spec.ts verifies MARD query in the smoke flow and COCO query in the direct-actions flow",
+      "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
-    artifacts: ["tests/web-ui.spec.ts", "docs/test-cases/ui/desktop-direct-actions-report.json"],
-    commands: ["npm run test:ui-artifacts"],
+    artifacts: ["tests/web-ui.spec.ts", "docs/test-cases/web-ui-run-report.json", "docs/test-cases/ui/desktop-direct-actions-report.json"],
+    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts"],
     status: "covered",
   },
   {
     requirement: "导入拼豆图纸并自动识别数量",
     evidence: [
       "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
+      "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP pattern import Playwright tests",
       "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
       "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
@@ -3455,6 +3522,7 @@ const checklist: ChecklistItem[] = [
     ],
     artifacts: [
       "tests/web-ui.spec.ts",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/ui/desktop-real-pattern-import-report.json",
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
       "docs/test-cases/native-launch-attempt-report.json",
@@ -3463,6 +3531,7 @@ const checklist: ChecklistItem[] = [
     ],
     commands: [
       "npm run test:ui-artifacts",
+      "npm run test:web-run-report",
       "npm run test:native-launch-attempt",
       "npm run test:native-device-evidence",
       "npm run test:manual-plan",
@@ -3476,9 +3545,10 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts verifies legend-usage wins over a conflicting grid fixture",
       "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
       "tests/web-ui.spec.ts verifies fallback grid-color recognition note on the downloaded WebP fixture",
+      "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP recognition Playwright tests",
     ],
-    artifacts: ["scripts/verify-core.ts", "src/lib/patternRecognition.ts", "docs/test-cases/core-report.json"],
-    commands: ["npm run test:core"],
+    artifacts: ["scripts/verify-core.ts", "src/lib/patternRecognition.ts", "docs/test-cases/core-report.json", "docs/test-cases/web-ui-run-report.json"],
+    commands: ["npm run test:core", "npm run test:web-run-report"],
     status: "covered",
   },
   {
@@ -3486,23 +3556,26 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "App.tsx renders recognition method explanation and pattern detail recognition notes",
       "tests/web-ui.spec.ts verifies legend-usage and grid-color recognition notes in detail views",
+      "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP detail-view tests",
     ],
-    artifacts: ["App.tsx", "tests/web-ui.spec.ts", "docs/test-cases/ui/desktop-pattern-import-report.json"],
-    commands: ["npm run test:ui-artifacts"],
+    artifacts: ["App.tsx", "tests/web-ui.spec.ts", "docs/test-cases/web-ui-run-report.json", "docs/test-cases/ui/desktop-pattern-import-report.json"],
+    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts"],
     status: "covered",
   },
   {
     requirement: "支持切换账号、重命名和安全删除账号",
     evidence: [
       "tests/web-ui.spec.ts verifies account switching, account creation, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
+      "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
     ],
     artifacts: [
       "tests/web-ui.spec.ts",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/ui/desktop-account-management-report.json",
       "docs/test-cases/ui/mobile-account-management-report.json",
     ],
-    commands: ["npm run test:ui-artifacts"],
+    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts"],
     status: "covered",
   },
   {
@@ -3510,6 +3583,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "scripts/verify-core.ts validates backup ZIP manifest, account metadata, inventory, patterns, and pattern image inclusion",
       "tests/web-ui.spec.ts validates Web backup download and Web backup import into another account",
+      "docs/test-cases/web-ui-run-report.json records fresh Web backup export and import Playwright tests",
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundle generation",
       "docs/test-cases/android-emulator-probe-report.json records Android SDK/AVD adb-online boot probe status",
       "docs/test-cases/native-launch-attempt-report.json records that the Expo Android launch attempt did not install or open the app",
@@ -3532,12 +3606,14 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts",
       "src/lib/files.ts",
       "docs/test-cases/core-report.json",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/native-file-helper-report.json",
       "docs/test-cases/native-launch-attempt-report.json",
       "docs/test-cases/manual-native-plan-report.json",
     ],
     commands: [
       "npm run test:core",
+      "npm run test:web-run-report",
       "npm run test:native-file-helpers",
       "npm run test:native-launch-attempt",
       "npm run test:manual-plan",
@@ -3552,6 +3628,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "App.tsx uses busy labels and disables long-action buttons while busy",
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
+      "docs/test-cases/web-ui-run-report.json records fresh completion-notice Playwright tests",
       "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
       "src/lib/patternRecognition.ts yields during long recognition loops",
       "src/lib/files.ts yields around Excel parsing, workbook export, browser download conversion, backup ZIP generation, and backup ZIP parsing",
@@ -3576,12 +3653,13 @@ const checklist: ChecklistItem[] = [
       "App.tsx",
       "src/lib/patternRecognition.ts",
       "src/lib/files.ts",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/native-contract-report.json",
       "docs/test-cases/native-launch-attempt-report.json",
       "docs/test-cases/manual-native-plan-report.json",
     ],
-    commands: ["npm run test:native-contracts", "npm run test:native-launch-attempt", "npm run test:manual-plan"],
+    commands: ["npm run test:web-run-report", "npm run test:native-contracts", "npm run test:native-launch-attempt", "npm run test:manual-plan"],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered ? undefined : "Native runtime responsiveness still needs device or simulator observation.",
   },
@@ -3589,6 +3667,7 @@ const checklist: ChecklistItem[] = [
     requirement: "UI 符合现代审美且可读",
     evidence: [
       "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
+      "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright UI run",
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
       "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 18 reports",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
@@ -3608,6 +3687,7 @@ const checklist: ChecklistItem[] = [
     ],
     artifacts: [
       "docs/test-cases/ui-artifact-report.json",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/visual-review-report.json",
       "docs/test-cases/web-visual-review-report.json",
       "docs/test-cases/native-launch-attempt-report.json",
@@ -3615,6 +3695,7 @@ const checklist: ChecklistItem[] = [
     ],
     commands: [
       "npm run test:ui-artifacts",
+      "npm run test:web-run-report",
       "npm run test:visual-review",
       "npm run test:web-visual-review",
       "npm run test:native-launch-attempt",
@@ -3629,6 +3710,7 @@ const checklist: ChecklistItem[] = [
     requirement: "自行生成并保存测试用例、方式和结果",
     evidence: [
       "scripts/verify-core.ts generates local pattern fixtures",
+      "docs/test-cases/web-ui-run-report.json stores the fresh Playwright Web UI execution summary",
       "docs/test-cases/local-audit-report.json records the latest locally executable verification sweep",
       "tests/web-ui.spec.ts generates Web Excel and backup fixtures",
       "docs/test-cases/ stores generated reports, screenshots, fixtures, and metadata",
@@ -3648,6 +3730,7 @@ const checklist: ChecklistItem[] = [
     ],
     artifacts: [
       "docs/test-cases/local-audit-report.json",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/native-manual-runbook.md",
       "docs/test-cases/native-app-launch-prep-report.json",
@@ -3655,24 +3738,26 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-direct-build-attempt-report.json",
       "docs/verification.md",
     ],
-    commands: ["npm run test:local-audit", "npm run test:completion-audit"],
+    commands: ["npm run test:web-run-report", "npm run test:local-audit", "npm run test:completion-audit"],
     status: "covered",
   },
   {
     requirement: "多次测试并保证功能正确性",
     evidence: [
       "docs/test-cases/local-audit-report.json records 23 prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation",
+      "docs/test-cases/web-ui-run-report.json records a fresh 18-test desktop/mobile Playwright Web UI run",
       "docs/test-cases/core-report.json records generated inventory, file, backup, and recognition fixtures",
       "docs/test-cases/ui-artifact-report.json records desktop and mobile saved UI evidence plus checked report items",
       "docs/test-cases/manual-native-plan-report.json records the remaining native/manual cases that still block correctness claims",
     ],
     artifacts: [
       "docs/test-cases/local-audit-report.json",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/core-report.json",
       "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/manual-native-plan-report.json",
     ],
-    commands: ["npm run test:local-audit", "npm run test:manual-plan"],
+    commands: ["npm run test:web-run-report", "npm run test:local-audit", "npm run test:manual-plan"],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered
       ? undefined
@@ -3682,17 +3767,19 @@ const checklist: ChecklistItem[] = [
     requirement: "测试所有功能",
     evidence: [
       "docs/test-cases/core-report.json verifies inventory math, workbook export/import, backup merge, and recognition priority",
+      "docs/test-cases/web-ui-run-report.json records fresh Web UI execution for every Playwright function group",
       "docs/test-cases/ui-artifact-report.json verifies saved Web reports for inventory, direct actions, account management, Excel import, pattern actions, pattern imports, real WebP import, backup import, and layout audit",
       "docs/test-cases/native-contract-report.json statically checks native picker, share-sheet, zoom, and Web/native branch contracts",
       "docs/test-cases/manual-native-plan-report.json enumerates required native picker, document-picker, share-sheet, gesture, responsiveness, and visual-review cases",
     ],
     artifacts: [
       "docs/test-cases/core-report.json",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/native-contract-report.json",
       "docs/test-cases/manual-native-plan-report.json",
     ],
-    commands: ["npm run test:core", "npm run test:ui-artifacts", "npm run test:native-contracts", "npm run test:manual-plan"],
+    commands: ["npm run test:core", "npm run test:web-run-report", "npm run test:ui-artifacts", "npm run test:native-contracts", "npm run test:manual-plan"],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered
       ? undefined
@@ -3701,18 +3788,20 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "测试所有 UI",
     evidence: [
+      "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright Web UI run",
       "docs/test-cases/ui-artifact-report.json validates the desktop/mobile screenshot and report matrix",
       "docs/test-cases/visual-review-report.json verifies saved screenshots are nonblank and visually substantive",
       "docs/test-cases/web-visual-review-report.json records Web visual review status",
       "docs/test-cases/manual-native-plan-report.json keeps native screen review and touch gesture validation explicit",
     ],
     artifacts: [
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/visual-review-report.json",
       "docs/test-cases/web-visual-review-report.json",
       "docs/test-cases/manual-native-plan-report.json",
     ],
-    commands: ["npm run test:ui-artifacts", "npm run test:visual-review", "npm run test:web-visual-review", "npm run test:manual-plan"],
+    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts", "npm run test:visual-review", "npm run test:web-visual-review", "npm run test:manual-plan"],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered
       ? undefined
@@ -3722,17 +3811,19 @@ const checklist: ChecklistItem[] = [
     requirement: "测试用例尽可能覆盖",
     evidence: [
       "docs/test-cases/local-audit-report.json records the locally executable sweep",
+      "docs/test-cases/web-ui-run-report.json records the fresh 18-test Playwright Web UI matrix",
       "docs/test-cases/manual-native-plan.json covers native/manual cases that Web automation cannot prove",
       "docs/test-cases/manual-native-plan-negative-report.json records invalid native/manual result shapes rejected by the verifier",
       "docs/test-cases/completion-audit-report.json maps objective requirements to concrete artifacts, commands, and blocker gaps",
     ],
     artifacts: [
       "docs/test-cases/local-audit-report.json",
+      "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/manual-native-plan-negative-report.json",
       "docs/test-cases/completion-audit-report.json",
     ],
-    commands: ["npm run test:local-audit", "npm run test:manual-plan-negative", "npm run test:completion-audit"],
+    commands: ["npm run test:web-run-report", "npm run test:local-audit", "npm run test:manual-plan-negative", "npm run test:completion-audit"],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered
       ? undefined
@@ -3744,13 +3835,15 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp is a downloaded Pixelbeads fixture",
       "docs/test-cases/patterns/pixelbeads-cute-cat.json stores source page, source image, and expected source summary",
       "tests/web-ui.spec.ts imports the real WebP fixture through the Web UI",
+      "docs/test-cases/web-ui-run-report.json records a fresh real downloaded WebP import Playwright test",
     ],
     artifacts: [
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
       "docs/test-cases/patterns/pixelbeads-cute-cat.json",
       "tests/web-ui.spec.ts",
+      "docs/test-cases/web-ui-run-report.json",
     ],
-    commands: ["npm run test:ui-artifacts"],
+    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts"],
     status: "covered",
   },
 ];
@@ -3781,7 +3874,7 @@ for (const requirement of requiredChecklistRequirements) {
 }
 
 const localAuditStepByCommand = new Map(localAuditReport.steps.map((step) => [step.command, step]));
-const wrapperCommands = new Set(["npm run test:local-audit", "npm run test:completion-audit"]);
+const wrapperCommands = new Set(["npm run test:local-audit", "npm run test:completion-audit", "npm run test:web-run-report"]);
 const npmRunScriptName = (command: string) => {
   const match = /^npm run ([^\s]+)$/.exec(command);
   return match?.[1];
@@ -3918,6 +4011,7 @@ const report = {
     sourceSnapshots: {
       localAudit: localAuditReport.sourceSnapshots,
       core: coreReport.sourceSnapshots,
+      webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       manualPlan: manualPlanReport.sourceSnapshots,
       manualPlanNegative: manualPlanNegativeReport.sourceSnapshots,
@@ -3945,6 +4039,14 @@ const report = {
         confidence: coreReport.recognitionResults.legendPriority.confidence,
         beads: coreReport.recognitionResults.legendPriority.beads,
       },
+    },
+    webUiRun: {
+      command: webUiRunReport.command,
+      appUrl: webUiRunReport.appUrl,
+      projectCount: webUiRunReport.projectCount,
+      titleCount: webUiRunReport.titleCount,
+      testCount: webUiRunReport.testCount,
+      limitation: webUiRunReport.limitation,
     },
     uiScreenshots: uiArtifactReport.screenshots.length,
     uiReports: uiArtifactReport.reports.length,

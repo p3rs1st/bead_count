@@ -34,6 +34,7 @@ npm run typecheck
 npm run test:core
 npm run web -- --port 8082
 npm run test:web
+npm run test:web-run-report
 npm run test:ui-artifacts
 npm run test:visual-review
 npm run test:web-visual-review
@@ -65,6 +66,7 @@ Artifacts written by the verification commands:
 
 - `docs/test-cases/core-report.json`
 - `docs/test-cases/local-audit-report.json`
+- `docs/test-cases/web-ui-run-report.json`
 - `docs/test-cases/patterns/generated-grid-pattern.jpg`
 - `docs/test-cases/patterns/generated-legend-priority-pattern.jpg`
 - `docs/test-cases/patterns/pixelbeads-cute-cat.webp`
@@ -392,8 +394,16 @@ Generated cases in `scripts/verify-core.ts`:
    - Saves `docs/test-cases/local-audit-report.json`.
    - This does not replace Web Playwright reruns, native/manual execution, or the final completion audit.
 
-30. Completion audit:
+30. Web UI run report:
+   - Runs `npx playwright test --reporter=json` through `npm run test:web-run-report` against `APP_URL`, defaulting to `http://localhost:8082`.
+   - Requires an already running Expo Web server, matching `npm run test:web`.
+   - Verifies the expected desktop/mobile project matrix and 9 Playwright UI test titles, for 18 total passed tests.
+   - Saves `docs/test-cases/web-ui-run-report.json`.
+   - This strengthens saved Web execution evidence but still does not execute native picker, share-sheet, gesture, or real-device visual review cases.
+
+31. Completion audit:
    - Maps every objective requirement to concrete code, test, report, screenshot, or fixture evidence.
+   - Verifies the Web UI run report before relying on fresh Playwright Web UI execution.
    - Verifies the local audit report before relying on the locally executable verification sweep.
    - Verifies the current UI artifact manifest and native contract report before relying on them.
    - Verifies the native readiness report before relying on environment capability claims.

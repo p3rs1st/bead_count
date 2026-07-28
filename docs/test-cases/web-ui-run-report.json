@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-07-28T02:46:50.354Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-web-ui-run.ts",
+      "sha256": "afd007a5f745bf835f5f52399ec2915563a86e3ed073702a40136465819268fb"
+    },
+    {
+      "file": "tests/web-ui.spec.ts",
+      "sha256": "e9bf3a2cd75a4de1a66ae9ea5a328184f17a6ae8ade6831ce5c6f261ba4e9267"
+    },
+    {
+      "file": "playwright.config.ts",
+      "sha256": "9ecc893f3e73a0343bd808c48a096896f3f472457f92a76d2920483ed430dc73"
+    },
+    {
+      "file": "package.json",
+      "sha256": "9dd961b8c0f1788dffee645cb265a35fe5c8fbd9912d07e7701f12736ff94375"
+    }
+  ],
+  "command": "npx playwright test --reporter=json",
+  "appUrl": "http://localhost:8082",
+  "passed": true,
+  "projectCount": 2,
+  "titleCount": 9,
+  "testCount": 18,
+  "expectedProjects": [
+    "desktop",
+    "mobile"
+  ],
+  "expectedTitles": [
+    "inventory, query, patterns, data, and accounts render without layout regressions",
+    "single and batch inventory edits plus account creation work from UI controls",
+    "account rename and safe delete work from UI controls",
+    "Excel inventory import merges deltas from the web file picker",
+    "pattern image import recognizes a local file from the web picker",
+    "real downloaded WebP pattern imports through the web picker",
+    "full backup import merges inventory and patterns into the active web account",
+    "key screens pass automated layout quality checks",
+    "pattern deduct, rollback, force deduct, and delete work from UI controls"
+  ],
+  "tests": [
+    {
+      "project": "desktop",
+      "title": "inventory, query, patterns, data, and accounts render without layout regressions",
+      "status": "passed",
+      "durationMs": 1928
+    },
+    {
+      "project": "desktop",
+      "title": "single and batch inventory edits plus account creation work from UI controls",
+      "status": "passed",
+      "durationMs": 2438
+    },
+    {
+      "project": "desktop",
+      "title": "account rename and safe delete work from UI controls",
+      "status": "passed",
+      "durationMs": 841
+    },
+    {
+      "project": "desktop",
+      "title": "Excel inventory import merges deltas from the web file picker",
+      "status": "passed",
+      "durationMs": 957
+    },
+    {
+      "project": "desktop",
+      "title": "pattern image import recognizes a local file from the web picker",
+      "status": "passed",
+      "durationMs": 1122
+    },
+    {
+      "project": "desktop",
+      "title": "real downloaded WebP pattern imports through the web picker",
+      "status": "passed",
+      "durationMs": 5281
+    },
+    {
+      "project": "desktop",
+      "title": "full backup import merges inventory and patterns into the active web account",
+      "status": "passed",
+      "durationMs": 1333
+    },
+    {
+      "project": "desktop",
+      "title": "key screens pass automated layout quality checks",
+      "status": "passed",
+      "durationMs": 1084
+    },
+    {
+      "project": "desktop",
+      "title": "pattern deduct, rollback, force deduct, and delete work from UI controls",
+      "status": "passed",
+      "durationMs": 1922
+    },
+    {
+      "project": "mobile",
+      "title": "inventory, query, patterns, data, and accounts render without layout regressions",
+      "status": "passed",
+      "durationMs": 2003
+    },
+    {
+      "project": "mobile",
+      "title": "single and batch inventory edits plus account creation work from UI controls",
+      "status": "passed",
+      "durationMs": 1855
+    },
+    {
+      "project": "mobile",
+      "title": "account rename and safe delete work from UI controls",
+      "status": "passed",
+      "durationMs": 881
+    },
+    {
+      "project": "mobile",
+      "title": "Excel inventory import merges deltas from the web file picker",
+      "status": "passed",
+      "durationMs": 987
+    },
+    {
+      "project": "mobile",
+      "title": "pattern image import recognizes a local file from the web picker",
+      "status": "passed",
+      "durationMs": 1146
+    },
+    {
+      "project": "mobile",
+      "title": "real downloaded WebP pattern imports through the web picker",
+      "status": "passed",
+      "durationMs": 5230
+    },
+    {
+      "project": "mobile",
+      "title": "full backup import merges inventory and patterns into the active web account",
+      "status": "passed",
+      "durationMs": 1389
+    },
+    {
+      "project": "mobile",
+      "title": "key screens pass automated layout quality checks",
+      "status": "passed",
+      "durationMs": 1082
+    },
+    {
+      "project": "mobile",
+      "title": "pattern deduct, rollback, force deduct, and delete work from UI controls",
+      "status": "passed",
+      "durationMs": 1739
+    }
+  ],
+  "stdoutTail": [
+    "    }",
+    "  ],",
+    "  \"errors\": [],",
+    "  \"stats\": {",
+    "    \"startTime\": \"2026-07-28T02:46:32.486Z\",",
+    "    \"duration\": 17849.238999999998,",
+    "    \"expected\": 18,",
+    "    \"skipped\": 0,",
+    "    \"unexpected\": 0,",
+    "    \"flaky\": 0",
+    "  }",
+    "}"
+  ],
+  "stderrTail": [],
+  "limitation": "This report is a fresh Playwright Web UI execution against APP_URL. It does not execute native picker, share-sheet, gesture, or real-device visual review cases."
+}

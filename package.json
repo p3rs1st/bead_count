@@ -34,6 +34,7 @@
     "typecheck": "tsc --noEmit",
     "test:local-audit": "tsx scripts/verify-local-audit.ts",
     "test:core": "tsx scripts/verify-core.ts",
+    "test:web-run-report": "tsx scripts/verify-web-ui-run.ts",
     "test:ui-artifacts": "tsx scripts/verify-ui-artifacts.ts",
     "test:native-contracts": "tsx scripts/verify-native-contracts.ts",
     "test:native-readiness": "tsx scripts/verify-native-readiness.ts",
