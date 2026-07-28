@@ -158,6 +158,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
 const expectedInteractionFeedbackSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
   "App.tsx",
+  "src/lib/files.ts",
   "tests/web-ui.spec.ts",
 ] as const;
 const expectedDesignSystemSourceSnapshotFiles = [
@@ -418,10 +419,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "backup-export",
     action: "full account backup export",
-    busyLabels: ["导出数据"],
+    busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 7,
+    sourceCheckCount: 14,
   },
   {
     id: "backup-import",

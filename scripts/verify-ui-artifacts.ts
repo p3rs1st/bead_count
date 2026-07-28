@@ -422,12 +422,19 @@ const busyProtectedActionCoverage = [
   {
     id: "backup-export",
     action: "full account backup export",
-    busyLabels: ["导出数据"],
+    busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
     sourceChecks: [
       "if (isActionBusy()) {\n      return;\n    }\n    if (!activeAccount)",
       "'导出数据'",
+      "await buildBackupZip(activeAccount, activeData, async (label) =>",
+      "busyRef.current = label;",
+      "setBusy(label);",
+      "await onProgress?.(\"打包备份\");",
+      "await onProgress?.(\"准备备份文件\");",
+      "await onProgress?.(\"保存备份\");",
+      "await onProgress?.(\"分享备份\");",
       "disabled={isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       "await waitForUiPaint();",
@@ -690,6 +697,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
 const readJson = (filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as Report;
 const appSource = readFileSync(APP_SOURCE_PATH, "utf8");
 const fileSource = readFileSync(path.join(process.cwd(), "src/lib/files.ts"), "utf8");
+const appAndFileSource = `${appSource}\n${fileSource}`;
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = () =>
@@ -967,10 +975,10 @@ for (const item of completionNoticeCoverage) {
 
 for (const item of busyProtectedActionCoverage) {
   for (const sourceCheck of item.sourceChecks) {
-    assert(appSource.includes(sourceCheck), `${item.id} busy-protected source check is missing: ${sourceCheck}`);
+    assert(appAndFileSource.includes(sourceCheck), `${item.id} busy-protected source check is missing: ${sourceCheck}`);
   }
   for (const label of item.busyLabels) {
-    assert(appSource.includes(label), `${item.id} busy label is missing from App.tsx: ${label}`);
+    assert(appAndFileSource.includes(label), `${item.id} busy label is missing from source: ${label}`);
   }
   assert(appSource.includes(item.disabledControl), `${item.id} disabled control label is missing from App.tsx`);
   assert(appSource.includes(item.completionFeedback), `${item.id} completion feedback is missing from App.tsx`);

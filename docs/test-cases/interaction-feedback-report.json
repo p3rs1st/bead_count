@@ -1,14 +1,18 @@
 {
-  "generatedAt": "2026-07-28T10:57:34.741Z",
+  "generatedAt": "2026-07-28T11:06:30.057Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "52f9398bea50733ed1f004c856826171f60786b6ee47c57ef38fd1e5dac59aa7"
+      "sha256": "4e8bfdbbdc88afd93ce44645947628fad045a8ccdaa3bcf0756b59c7453f5cf0"
     },
     {
       "file": "App.tsx",
-      "sha256": "a1827d6b37b9edecb3b4b379de07b097160e47210fe364075382dea710a894d9"
+      "sha256": "853a72a85b59443a65f68bb784d5da617eb5286d2b0fd5eb712103a83c2472bc"
+    },
+    {
+      "file": "src/lib/files.ts",
+      "sha256": "89fedfb53058a787691402206b255d1cd1219362adeac8367337b0a75a397323"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -153,8 +157,8 @@
     },
     {
       "id": "account-backup-feedback",
-      "requirement": "Full-account backup import and export expose selection, parsing, image restore, and save busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 10,
+      "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [

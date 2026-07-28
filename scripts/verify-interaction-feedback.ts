@@ -16,7 +16,7 @@ type FeedbackContract = {
   id: string;
   requirement: string;
   sourceChecks: Array<{
-    file: "App.tsx" | "tests/web-ui.spec.ts";
+    file: "App.tsx" | "src/lib/files.ts" | "tests/web-ui.spec.ts";
     snippet: string;
   }>;
   reportEvidence: ReportEvidence[];
@@ -29,6 +29,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interaction-feedback-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-interaction-feedback.ts",
   "App.tsx",
+  "src/lib/files.ts",
   "tests/web-ui.spec.ts",
 ] as const;
 
@@ -42,9 +43,11 @@ const buildSourceSnapshots = () =>
   }));
 
 const appSource = readText("App.tsx");
+const fileToolsSource = readText("src/lib/files.ts");
 const webTestSource = readText("tests/web-ui.spec.ts");
 const sourceByFile = {
   "App.tsx": appSource,
+  "src/lib/files.ts": fileToolsSource,
   "tests/web-ui.spec.ts": webTestSource,
 };
 
@@ -197,9 +200,16 @@ const contracts: FeedbackContract[] = [
   },
   {
     id: "account-backup-feedback",
-    requirement: "Full-account backup import and export expose selection, parsing, image restore, and save busy phases with visible completion or friendly failure notices.",
+    requirement: "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
     sourceChecks: [
       { file: "App.tsx", snippet: "await runBusy(\n      '导出数据'," },
+      { file: "App.tsx", snippet: "await buildBackupZip(activeAccount, activeData, async (label) =>" },
+      { file: "App.tsx", snippet: "busyRef.current = label;\n          setBusy(label);" },
+      { file: "App.tsx", snippet: "await waitForUiPaint();" },
+      { file: "src/lib/files.ts", snippet: "await onProgress?.(\"打包备份\");" },
+      { file: "src/lib/files.ts", snippet: "await onProgress?.(\"准备备份文件\");" },
+      { file: "src/lib/files.ts", snippet: "await onProgress?.(\"保存备份\");" },
+      { file: "src/lib/files.ts", snippet: "await onProgress?.(\"分享备份\");" },
       { file: "App.tsx", snippet: "title: '导出完整数据备份完成'" },
       { file: "App.tsx", snippet: "await runBusy('选择备份', async () =>" },
       { file: "App.tsx", snippet: "busyRef.current = '解析备份';\n        setBusy('解析备份');" },

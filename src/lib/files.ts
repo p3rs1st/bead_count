@@ -5,6 +5,7 @@ import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./typ
 
 const loadStorage = () => import("./storage");
 const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+type FileProgress = (label: string) => void | Promise<void>;
 
 const mimeTypeForFile = (fileName: string) => {
   const lowerName = fileName.toLowerCase();
@@ -213,16 +214,20 @@ export const createBackupZipBase64 = async (
   return zip.generateAsync({ type: "base64" });
 };
 
-export const buildBackupZip = async (account: Account, data: AccountData) => {
+export const buildBackupZip = async (account: Account, data: AccountData, onProgress?: FileProgress) => {
+  await onProgress?.("打包备份");
   const base64 = await createBackupZipBase64(account, data);
   await waitForFileTaskYield();
+  await onProgress?.("准备备份文件");
   const fileName = `bead_count_backup_${Date.now()}.zip`;
   const browserUri = await downloadBase64InBrowser(fileName, base64);
   if (browserUri) {
     return browserUri;
   }
+  await onProgress?.("保存备份");
   const { writeBase64File } = await loadStorage();
   const uri = await writeBase64File(fileName, base64);
+  await onProgress?.("分享备份");
   await shareFile(uri);
   return uri;
 };

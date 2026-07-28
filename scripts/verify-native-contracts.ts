@@ -102,6 +102,7 @@ const checks = [
       /downloadBase64InBrowser[\s\S]*?index % 65536 === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
       /exportInventoryExcel[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?createInventoryWorkbook/.test(filesSource) &&
       /createBackupZipBase64[\s\S]*?for \(const pattern of data\.patterns\)[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?zip\.generateAsync/.test(filesSource) &&
+      /buildBackupZip[\s\S]*?await onProgress\?\.\("打包备份"\)[\s\S]*?await onProgress\?\.\("准备备份文件"\)[\s\S]*?await onProgress\?\.\("保存备份"\)[\s\S]*?await onProgress\?\.\("分享备份"\)/.test(filesSource) &&
       /parseBackupZipBase64[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?JSZip\.loadAsync/.test(filesSource),
   },
   {

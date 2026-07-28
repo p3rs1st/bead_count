@@ -1167,7 +1167,11 @@ export default function App() {
       '导出数据',
       async () => {
         const { buildBackupZip } = await loadFileTools();
-        await buildBackupZip(activeAccount, activeData);
+        await buildBackupZip(activeAccount, activeData, async (label) => {
+          busyRef.current = label;
+          setBusy(label);
+          await waitForUiPaint();
+        });
       },
       { kind: 'success', title: '导出完整数据备份完成', message: '备份文件已生成。' },
     );
