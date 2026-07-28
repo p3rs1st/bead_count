@@ -724,6 +724,7 @@ export default function App() {
       delta: delta.delta,
     };
   }, [activeData.inventory, singleMard, singleCoco, singleDelta]);
+  const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
   const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
@@ -859,6 +860,15 @@ export default function App() {
     if (saved) {
       setSingleDelta('');
     }
+  };
+
+  const clearSingleEditInput = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setSingleMard('');
+    setSingleCoco('');
+    setSingleDelta('');
   };
 
   const batchPreview = useMemo(() => {
@@ -1765,7 +1775,7 @@ export default function App() {
             </View>
             <View style={styles.row}>
               <TextInput
-                style={[styles.input, isBusy && styles.disabledInput]}
+                style={[styles.input, styles.singleAmountInput, isBusy && styles.disabledInput]}
                 placeholder="数量，负数为删"
                 value={singleDelta}
                 onChangeText={setSingleDelta}
@@ -1781,6 +1791,16 @@ export default function App() {
                 onPress={onSingleApply}
               >
                 <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>应用</Text>
+              </Pressable>
+              <Pressable
+                style={[styles.compactSecondaryButton, (!hasSingleEditInput || isBusy) && styles.disabledButton]}
+                disabled={!hasSingleEditInput || isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="清空单色编辑"
+                accessibilityState={{ disabled: !hasSingleEditInput || isBusy, busy: isBusy }}
+                onPress={clearSingleEditInput}
+              >
+                <Text style={[styles.compactSecondaryButtonText, (!hasSingleEditInput || isBusy) && styles.disabledButtonText]}>清空</Text>
               </Pressable>
             </View>
             {singlePreview ? (
@@ -2968,6 +2988,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     backgroundColor: '#FFFFFF',
     color: '#1C242C',
+  },
+  singleAmountInput: {
+    minWidth: 120,
   },
   disabledInput: {
     borderColor: '#C8D0D9',

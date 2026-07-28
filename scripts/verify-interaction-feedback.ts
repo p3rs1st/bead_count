@@ -141,6 +141,9 @@ const contracts: FeedbackContract[] = [
     sourceChecks: [
       { file: "App.tsx", snippet: "const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));" },
       { file: "App.tsx", snippet: "if (saved) {\n      setSingleDelta('');\n    }" },
+      { file: "App.tsx", snippet: "const clearSingleEditInput = () => {" },
+      { file: "App.tsx", snippet: "setSingleMard('');\n    setSingleCoco('');\n    setSingleDelta('');" },
+      { file: "App.tsx", snippet: "accessibilityLabel=\"清空单色编辑\"" },
       { file: "App.tsx", snippet: "stateRef.current = current;\n      setState(current);\n      throw error;" },
       { file: "App.tsx", snippet: "setSingleCoco(matchedColor?.coco ?? '');" },
       { file: "App.tsx", snippet: "setSingleMard(matchedColor?.mard ?? '');" },
@@ -153,6 +156,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify(title, `已处理 ${deltas.length} 种拼豆。${detail ?? ''}`);" },
       { file: "tests/web-ui.spec.ts", snippet: "visible completion notice after inventory edit" },
       { file: "tests/web-ui.spec.ts", snippet: "single inventory save failure keeps typed amount and restores inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "single inventory edit inputs can be cleared" },
       { file: "tests/web-ui.spec.ts", snippet: "batch inventory save failure keeps rows and restores inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "batch apply notice reports ignored invalid rows" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid single inventory edit shows failure notice and preserves inventory" },
@@ -166,6 +170,7 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "visible completion notice after inventory edit",
           "single inventory save failure keeps typed amount and restores inventory",
+          "single inventory edit inputs can be cleared",
           "batch inventory save failure keeps rows and restores inventory",
           "single inventory unmatched MARD clears stale COCO code",
           "single inventory unmatched COCO clears stale MARD code",
