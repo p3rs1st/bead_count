@@ -273,6 +273,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "invalid-pattern-import",
+    action: "invalid pattern image import",
+    reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
+    checkedItem: "invalid pattern image shows failure notice and clears busy state",
+    reportCount: 2,
+  },
+  {
     id: "downloaded-webp-pattern-import",
     action: "downloaded WebP pattern image import",
     reports: ["desktop-real-pattern-import-report.json", "mobile-real-pattern-import-report.json"],
@@ -619,6 +626,7 @@ const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report
   sourceSnapshots: SourceSnapshot[];
   screenshots: Array<{ file: string; project: string; view: string }>;
   reports: Array<{ file: string; project: string; kind: string }>;
+  fixtures: Array<{ file: string; bytes: number }>;
   interactionEvidence: {
     completionNotices: Array<{
       id: string;
@@ -1781,8 +1789,13 @@ assert(
     uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
     uiArtifactReport.assertions.includes(
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
-    ),
+    ) &&
+    uiArtifactReport.assertions.includes("web invalid pattern fixture exists and is non-empty"),
   "UI artifact report must keep structured interaction assertions",
+);
+assert(
+  uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/invalid-pattern.txt" && fixture.bytes > 0),
+  "UI artifact report must record invalid pattern fixture",
 );
 assert.deepEqual(
   actualVisualReviewScreenshotIds,
@@ -3603,6 +3616,7 @@ const checklist: ChecklistItem[] = [
     requirement: "导入拼豆图纸并自动识别数量",
     evidence: [
       "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
+      "tests/web-ui.spec.ts verifies invalid Web pattern image import shows a failure notice and clears the busy state",
       "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP pattern import Playwright tests",
       "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
       "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",

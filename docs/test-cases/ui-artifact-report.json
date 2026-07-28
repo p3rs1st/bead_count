@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T03:30:58.665Z",
+  "generatedAt": "2026-07-28T03:41:26.751Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "eb151d94e7a5ba919dcedc5865ab7d4ed542e53c6ed73efdf720a3ea14b99f64"
+      "sha256": "5966e42a0688ddff88087af21ecd3686a7b4356c821bb4beef3e9f1f827a41b0"
     },
     {
       "file": "App.tsx",
-      "sha256": "5b2cd249858e2f7bba4ed2ccca61c46d19014d9a859d274330b8c3be69800835"
+      "sha256": "9700fdef480bcce0f6c4ae25481b6538a65ea34979b4cfe355006d46f94a19fc"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1a43c16484029137e799359bf11850351d49e3b57a9a22254f73bee318104b71"
+      "sha256": "d95d6ae0b335d8bbbb60161747877c14ffd8ad1d90b11767513927bf7f2e1d7c"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33580,
+      "bytes": 32860,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 31547,
+      "bytes": 31358,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 23098,
+      "bytes": 16834,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 86316,
+      "bytes": 82446,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 48497,
+      "bytes": 44880,
       "width": 1081,
       "height": 1999
     },
@@ -218,7 +218,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 6,
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -317,7 +317,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 6,
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -376,6 +376,10 @@
     {
       "file": "docs/test-cases/ui/web-import-backup.zip",
       "bytes": 112594
+    },
+    {
+      "file": "docs/test-cases/ui/invalid-pattern.txt",
+      "bytes": 12
     }
   ],
   "interactionEvidence": {
@@ -428,6 +432,16 @@
           "mobile-pattern-import-report.json"
         ],
         "checkedItem": "visible completion notice after pattern image import",
+        "reportCount": 2
+      },
+      {
+        "id": "invalid-pattern-import",
+        "action": "invalid pattern image import",
+        "reports": [
+          "desktop-pattern-import-report.json",
+          "mobile-pattern-import-report.json"
+        ],
+        "checkedItem": "invalid pattern image shows failure notice and clears busy state",
         "reportCount": 2
       },
       {
@@ -720,6 +734,7 @@
     "heavy file import/export work is pinned to cooperative UI-yield source checks",
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
-    "web backup import ZIP fixture exists and is non-empty"
+    "web backup import ZIP fixture exists and is non-empty",
+    "web invalid pattern fixture exists and is non-empty"
   ]
 }

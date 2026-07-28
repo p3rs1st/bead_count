@@ -38,6 +38,7 @@ const REAL_WEBP_PATTERN_METADATA_PATH = path.join(
 );
 const WEB_IMPORT_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-import-deltas.xlsx");
 const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip");
+const WEB_INVALID_PATTERN_PATH = path.join(UI_ARTIFACT_DIR, "invalid-pattern.txt");
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   GENERATED_LEGEND_PATTERN_PATH,
   "base64",
@@ -402,6 +403,7 @@ test.beforeAll(() => {
     "库存增删",
   );
   writeFileSync(WEB_IMPORT_EXCEL_PATH, XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }));
+  writeFileSync(WEB_INVALID_PATTERN_PATH, "not an image");
 });
 
 test.beforeAll(async () => {
@@ -784,11 +786,23 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("12", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("M H7 / C B09")).toBeVisible();
 
+  await page.getByLabel("关闭图纸明细").click();
+  await page.getByPlaceholder("图纸名称").fill("坏图纸");
+  const invalidFileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("选择图片并识别", { exact: true }).click();
+  await (await invalidFileChooserPromise).setFiles(WEB_INVALID_PATTERN_PATH);
+  await expect(operationNotice(page)).toContainText("图纸识别失败");
+  await expect(operationNotice(page)).toContainText("图片加载失败");
+  await expect(page.getByText("图片加载失败")).toHaveCount(2);
+  await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
+  const retryFileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("选择图片并识别", { exact: true }).click();
+  await (await retryFileChooserPromise).setFiles([]);
+
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import.png`),
     fullPage: true,
   });
-  await page.getByLabel("关闭图纸明细").click();
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import-report.json`),
@@ -801,8 +815,10 @@ test("pattern image import recognizes a local file from the web picker", async (
         "legend-usage recognition note is shown after import",
         "recognized bead counts are visible in pattern detail",
         "visible completion notice after pattern image import",
+        "invalid pattern image shows failure notice and clears busy state",
       ],
       dialogMessages,
+      invalidPatternFixture: path.relative(process.cwd(), WEB_INVALID_PATTERN_PATH),
     }, null, 2)}\n`,
   );
 });

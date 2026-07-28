@@ -107,6 +107,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "legend-usage recognition note is shown after import",
     "recognized bead counts are visible in pattern detail",
     "visible completion notice after pattern image import",
+    "invalid pattern image shows failure notice and clears busy state",
   ],
   "real-pattern-import-report": [
     "real downloaded WebP pattern opens from the web file picker",
@@ -184,6 +185,12 @@ const completionNoticeCoverage = [
     action: "generated pattern image import",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
     checkedItem: "visible completion notice after pattern image import",
+  },
+  {
+    id: "invalid-pattern-import",
+    action: "invalid pattern image import",
+    reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
+    checkedItem: "invalid pattern image shows failure notice and clears busy state",
   },
   {
     id: "downloaded-webp-pattern-import",
@@ -548,6 +555,7 @@ const summary = {
     "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
+    "web invalid pattern fixture exists and is non-empty",
   ],
 };
 
@@ -576,6 +584,7 @@ for (const project of projects) {
 
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
+const invalidPatternFixturePath = path.join(UI_DIR, "invalid-pattern.txt");
 const excelFixture = readFileSync(excelFixturePath);
 assert(excelFixture.length > 1024, "web Excel import fixture is unexpectedly small");
 summary.fixtures.push({
@@ -588,6 +597,13 @@ assert(backupFixture.length > 1024, "web backup import ZIP fixture is unexpected
 summary.fixtures.push({
   file: path.relative(process.cwd(), backupFixturePath),
   bytes: backupFixture.length,
+});
+
+const invalidPatternFixture = readFileSync(invalidPatternFixturePath);
+assert(invalidPatternFixture.length > 0, "web invalid pattern fixture is empty");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), invalidPatternFixturePath),
+  bytes: invalidPatternFixture.length,
 });
 
 const reportByFileName = new Map(

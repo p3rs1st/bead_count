@@ -655,6 +655,7 @@ export default function App() {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setPatternError(message);
+      notify('图纸识别失败', message, 'error');
       if (importedPatternId) {
         await updateActiveData((data) => ({
           ...data,

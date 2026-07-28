@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T03:32:22.868Z",
+  "generatedAt": "2026-07-28T03:41:34.726Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -73,6 +73,7 @@
       "requirement": "导入拼豆图纸并自动识别数量",
       "evidence": [
         "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
+        "tests/web-ui.spec.ts verifies invalid Web pattern image import shows a failure notice and clears the busy state",
         "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP pattern import Playwright tests",
         "docs/test-cases/ui/desktop-real-pattern-import-report.json records the real WebP source fixture",
         "docs/test-cases/native-bundle-report.json verifies Android and iOS platform bundles resolve native imports",
@@ -715,7 +716,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "1a43c16484029137e799359bf11850351d49e3b57a9a22254f73bee318104b71"
+          "sha256": "d95d6ae0b335d8bbbb60161747877c14ffd8ad1d90b11767513927bf7f2e1d7c"
         },
         {
           "file": "playwright.config.ts",
@@ -729,15 +730,15 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "eb151d94e7a5ba919dcedc5865ab7d4ed542e53c6ed73efdf720a3ea14b99f64"
+          "sha256": "5966e42a0688ddff88087af21ecd3686a7b4356c821bb4beef3e9f1f827a41b0"
         },
         {
           "file": "App.tsx",
-          "sha256": "5b2cd249858e2f7bba4ed2ccca61c46d19014d9a859d274330b8c3be69800835"
+          "sha256": "9700fdef480bcce0f6c4ae25481b6538a65ea34979b4cfe355006d46f94a19fc"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "1a43c16484029137e799359bf11850351d49e3b57a9a22254f73bee318104b71"
+          "sha256": "d95d6ae0b335d8bbbb60161747877c14ffd8ad1d90b11767513927bf7f2e1d7c"
         },
         {
           "file": "src/lib/files.ts",
@@ -799,27 +800,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "084f9f2beeaca1306bca12c910c4d780260a8f1645f7fa1f2443adad1d6373ba"
+          "sha256": "70c7b8289890b3cc6355ab08e197f7b9d450eba38d2e9ef23d195a643b42a954"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "e83a535a50a2d039946a698c73d2b8bde20efff5499aa83befb0d4077b55aa1b"
+          "sha256": "d091e0e6b7ee2ba13250a30719cee22bcc09c89b423e658afe9af0af884b3577"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "c58ce1369c62f57330dcb00c09317fb578d74b886bf31213fe9dd74ac185cfa9"
+          "sha256": "886e309fb0f3cb331efe9848e3e4961b4974cff7b1493bf3d97b5156c2d39134"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "aebb50d83e0b64823da054a8ded5219a4e5a8b2ab7c15178e0e94b345659ea99"
+          "sha256": "f36a04c891b270b26994e79184c5e103e94d2902ca4c7a9edbab19542cd078c8"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "cbc6bdaa6bdc50982d0aaed15ae8caf9e8462a84d86897862f4c65d0453458c3"
+          "sha256": "f8356f23b68b5cb67572b90388bddabb06a15a917cafb73d34e50b4f4b4b597d"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "b5ab50691f98bd19b6e8badb9c5e5838f0eefa5bb9da11a80bd8f9796c10eab6"
+          "sha256": "b6d12171bcb1d41872fee2fb0c59aacaa0c2eac17cb14e187643703ba5a56cdc"
         }
       ],
       "nativeManualResultDraft": [
@@ -887,7 +888,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "142103ef5edd86d0ec0f8830174d7fb292f3a207495def3e037fc99126ba827a"
+          "sha256": "07d70e817518ed5a0b683adccaf0ce4c3df354086c2b1d5359a8a8b6c6c09c54"
         }
       ],
       "nativeDeviceEvidence": [
@@ -909,7 +910,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "dd6eec6dedd14b01de9704a1e47f717cc4900805bf7693f9a41a9ccefc7ca3be"
+          "sha256": "24409754a45597a5065ba7e90c633b84debc640a01ff2d07dab16be201e9a84a"
         }
       ],
       "nativeCaseEvidenceCapture": [
@@ -1135,7 +1136,8 @@
       "heavy file import/export work is pinned to cooperative UI-yield source checks",
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
       "web Excel import fixture exists and is non-empty",
-      "web backup import ZIP fixture exists and is non-empty"
+      "web backup import ZIP fixture exists and is non-empty",
+      "web invalid pattern fixture exists and is non-empty"
     ],
     "visualReviewScreenshots": 18,
     "visualReviewScreenshotMatrix": [

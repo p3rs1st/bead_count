@@ -215,6 +215,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Verifies the imported pattern reaches `识别成功 · 5 色 · 未扣减`.
    - Opens pattern detail and verifies the `legend-usage` note plus F2 and H7 recognized rows.
    - Verifies the visible completion notification after import.
+   - Imports `docs/test-cases/ui/invalid-pattern.txt` and verifies the failure notification, visible error detail, and cleared busy state.
 
 10. Web UI real-pattern-import test:
    - Starts from an empty default account.
