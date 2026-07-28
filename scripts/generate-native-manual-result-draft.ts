@@ -89,10 +89,15 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-notes.txt`,
   ],
   "native-runtime-responsiveness": [
-    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy.mp4`,
-    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy-ui.xml`,
-    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy-gfxinfo.txt`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-recognition.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-recognition-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-recognition-gfxinfo.txt`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-backup-import.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-backup-import-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-backup-import-gfxinfo.txt`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-backup-export.mp4`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-backup-export-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-backup-export-gfxinfo.txt`,
     `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-notes.txt`,
   ],
   "native-zoom-gesture": [
@@ -147,7 +152,11 @@ const suggestedCaptureCommandsByCase: Record<string, string[]> = {
     captureCommand("native-export-share-sheets", "share-sheet"),
     captureCommand("native-export-share-sheets", "completion"),
   ],
-  "native-runtime-responsiveness": [captureCommand("native-runtime-responsiveness", "busy", true)],
+  "native-runtime-responsiveness": [
+    captureCommand("native-runtime-responsiveness", "recognition"),
+    captureCommand("native-runtime-responsiveness", "backup-import"),
+    captureCommand("native-runtime-responsiveness", "backup-export", true),
+  ],
   "native-zoom-gesture": [captureCommand("native-zoom-gesture", "viewer")],
   "human-visual-review": [captureCommand("human-visual-review", "native-screens", true)],
 };

@@ -671,17 +671,34 @@ const assertCaseUiHierarchyStatusEvidence = (caseId: string, hierarchyPath: stri
   assertUiHierarchyEvidence(caseId, hierarchyPath);
 };
 
-const assertResponsivenessPerformanceEvidence = (result: ManualResult, onlineSerials: string[]) => {
+const RESPONSIVENESS_EVIDENCE_LABELS = ["recognition", "backup-import", "backup-export"] as const;
+
+const assertResponsivenessActionEvidence = (
+  result: ManualResult,
+  nativeMediaEvidence: string[],
+  uiHierarchyEvidence: string[],
+  onlineSerials: string[],
+) => {
   const performanceEvidence = result.evidence.filter(
     (evidencePath) =>
       evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
       evidencePath.includes(result.caseId) &&
       evidencePath.endsWith("-gfxinfo.txt"),
   );
-  assert(
-    performanceEvidence.length > 0,
-    `${result.caseId} passed evidence must include case-specific gfxinfo performance evidence`,
-  );
+  for (const label of RESPONSIVENESS_EVIDENCE_LABELS) {
+    assert(
+      nativeMediaEvidence.some((evidencePath) => evidencePath.includes(`${result.caseId}-${label}`)),
+      `${result.caseId} passed evidence must include ${label} native image or video evidence`,
+    );
+    assert(
+      uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`${result.caseId}-${label}`)),
+      `${result.caseId} passed evidence must include ${label} UI hierarchy evidence`,
+    );
+    assert(
+      performanceEvidence.some((evidencePath) => evidencePath.includes(`${result.caseId}-${label}`)),
+      `${result.caseId} passed evidence must include ${label} gfxinfo performance evidence`,
+    );
+  }
   for (const evidencePath of performanceEvidence) {
     const text = readFileSync(path.join(process.cwd(), evidencePath), "utf8");
     assert(/\bdumpsys\s+gfxinfo\s+com\.anonymous\.bead_count\b/.test(text), `${result.caseId} gfxinfo evidence must include the adb dumpsys command`);
@@ -765,7 +782,7 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, onlineSerials);
   }
   if (result.caseId === "native-runtime-responsiveness") {
-    assertResponsivenessPerformanceEvidence(result, onlineSerials);
+    assertResponsivenessActionEvidence(result, nativeMediaEvidence, uiHierarchyEvidence, onlineSerials);
   }
 };
 

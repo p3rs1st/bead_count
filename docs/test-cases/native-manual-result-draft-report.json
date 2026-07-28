@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T19:43:49.175Z",
+  "generatedAt": "2026-07-28T19:48:55.449Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "1840315424b6e467b26f9896a9eee3cce8a67b4840b9a7f547841d249e31b927"
+      "sha256": "4110b9ec2c58a8fa407729754df83c36e62a43cc8cc52848153c5a85c9f6ab19"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -27,7 +27,7 @@
     "native-excel-import": 17,
     "native-backup-import": 19,
     "native-export-share-sheets": 13,
-    "native-runtime-responsiveness": 14,
+    "native-runtime-responsiveness": 22,
     "native-zoom-gesture": 11,
     "human-visual-review": 13
   },
@@ -58,7 +58,9 @@
       "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
     ],
     "native-runtime-responsiveness": [
-      "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+      "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+      "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
     ],
     "native-zoom-gesture": [
       "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence"

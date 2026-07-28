@@ -420,7 +420,13 @@ const writeNotesTemplate = (manualCase: ManualCase) => {
 const commandExamples = Object.fromEntries(
   manualCaseIds.map((caseId) => [
     caseId,
-    `CASE_ID=${caseId} CAPTURE_LABEL=${caseId === "native-export-share-sheets" ? "share-sheet" : "detail"}${
+    `CASE_ID=${caseId} CAPTURE_LABEL=${
+      caseId === "native-export-share-sheets"
+        ? "share-sheet"
+        : caseId === "native-runtime-responsiveness"
+          ? "backup-export"
+          : "detail"
+    }${
       caseId === "native-runtime-responsiveness" || caseId === "human-visual-review" ? " CAPTURE_VIDEO=1" : ""
     } npm run test:native-case-evidence`,
   ]),

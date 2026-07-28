@@ -423,8 +423,8 @@ const makeTempCaseNotesEvidence = (caseId: string, content = passedNotesByCase[c
   writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, content) : content);
   return path.relative(process.cwd(), notesPath);
 };
-const makeCaseSpecificImageEvidence = (caseId: string) => {
-  const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-detail.png`);
+const makeCaseSpecificImageEvidence = (caseId: string, label = "negative-temp-detail") => {
+  const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-${label}.png`);
   writeSubstantivePng(imagePath);
   createdTemporaryDeviceEvidencePaths.push(imagePath);
   const relativeImagePath = path.relative(process.cwd(), imagePath);
@@ -433,8 +433,8 @@ const makeCaseSpecificImageEvidence = (caseId: string) => {
   createdTemporaryDeviceEvidencePaths.push(statusPath);
   return relativeImagePath;
 };
-const makeCaseSpecificUiHierarchyEvidence = (caseId: string) => {
-  const uiPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-detail-ui.xml`);
+const makeCaseSpecificUiHierarchyEvidence = (caseId: string, label = "negative-temp-detail") => {
+  const uiPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-${label}-ui.xml`);
   writeFileSync(uiPath, uiHierarchyEvidence(caseId));
   createdTemporaryDeviceEvidencePaths.push(uiPath);
   const relativeUiPath = path.relative(process.cwd(), uiPath);
@@ -444,7 +444,7 @@ const makeCaseSpecificUiHierarchyEvidence = (caseId: string) => {
     wrappedUiHierarchyStatusEvidence(
       "emulator-5554",
       relativeUiPath,
-      `/sdcard/Download/bead-count-test-fixtures/${caseId}-negative-temp-detail-ui.xml`,
+      `/sdcard/Download/bead-count-test-fixtures/${caseId}-${label}-ui.xml`,
     ),
   );
   createdTemporaryDeviceEvidencePaths.push(statusPath);
@@ -453,6 +453,10 @@ const makeCaseSpecificUiHierarchyEvidence = (caseId: string) => {
 const makeCaseSpecificVisualEvidence = (caseId: string) => [
   makeCaseSpecificImageEvidence(caseId),
   makeCaseSpecificUiHierarchyEvidence(caseId),
+];
+const makeCaseSpecificLabeledVisualEvidence = (caseId: string, label: string) => [
+  makeCaseSpecificImageEvidence(caseId, label),
+  makeCaseSpecificUiHierarchyEvidence(caseId, label),
 ];
 const makeNativeDeviceImageEvidence = (caseId: string) => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
@@ -493,12 +497,17 @@ const makeValidCaseSpecificMp4Evidence = (caseId: string) => {
   createdTemporaryDeviceEvidencePaths.push(statusPath);
   return relativeVideoPath;
 };
-const makeCaseSpecificGfxinfoEvidence = (caseId: string) => {
-  const gfxinfoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-detail-gfxinfo.txt`);
+const makeCaseSpecificGfxinfoEvidence = (caseId: string, label = "negative-temp-detail") => {
+  const gfxinfoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-${label}-gfxinfo.txt`);
   writeFileSync(gfxinfoPath, wrappedGfxinfoEvidence());
   createdTemporaryDeviceEvidencePaths.push(gfxinfoPath);
   return path.relative(process.cwd(), gfxinfoPath);
 };
+const makeResponsivenessActionEvidence = (caseId: string) =>
+  ["recognition", "backup-import", "backup-export"].flatMap((label) => [
+    ...makeCaseSpecificLabeledVisualEvidence(caseId, label),
+    makeCaseSpecificGfxinfoEvidence(caseId, label),
+  ]);
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
@@ -517,8 +526,9 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
     ...BASE_DEVICE_EVIDENCE,
     ...cleanPassedEvidence,
     notesEvidence,
-    ...makeCaseSpecificVisualEvidence(caseId),
-    ...(caseId === "native-runtime-responsiveness" ? [makeCaseSpecificGfxinfoEvidence(caseId)] : []),
+    ...(caseId === "native-runtime-responsiveness"
+      ? makeResponsivenessActionEvidence(caseId)
+      : makeCaseSpecificVisualEvidence(caseId)),
   ];
 };
 const markSummaryPassed = (results: ManualResults) => {

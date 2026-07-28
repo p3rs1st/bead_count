@@ -115,7 +115,7 @@ Suggested names:
 | `native-excel-import` | `native-excel-import-before.png`, `native-excel-import-after-main.png`, `native-excel-import-filtered-rows.png`, `native-excel-import-empty-failure.png`, `native-excel-import-notes.txt` |
 | `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-after.png`, `native-backup-import-missing-image-warning.png`, `native-backup-import-dirty-sanitized.png`, `native-backup-import-invalid-failures.png`, `native-backup-import-notes.txt` |
 | `native-export-share-sheets` | `native-export-share-sheets-share-sheet.png`, `native-export-share-sheets-completion.png`, `native-export-share-sheets-notes.txt` |
-| `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png`, `native-runtime-responsiveness-busy.mp4` plus `native-runtime-responsiveness-busy-screenrecord-status.txt`, `native-runtime-responsiveness-busy-ui.xml`, `native-runtime-responsiveness-busy-gfxinfo.txt`, `native-runtime-responsiveness-notes.txt` |
+| `native-runtime-responsiveness` | `native-runtime-responsiveness-recognition.png`, `native-runtime-responsiveness-recognition-ui.xml`, `native-runtime-responsiveness-recognition-gfxinfo.txt`, `native-runtime-responsiveness-backup-import.png`, `native-runtime-responsiveness-backup-import-ui.xml`, `native-runtime-responsiveness-backup-import-gfxinfo.txt`, `native-runtime-responsiveness-backup-export.mp4` plus `native-runtime-responsiveness-backup-export-screenrecord-status.txt`, `native-runtime-responsiveness-backup-export-ui.xml`, `native-runtime-responsiveness-backup-export-gfxinfo.txt`, `native-runtime-responsiveness-notes.txt` |
 | `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
 | `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-screens.png`, plus any other native screenshots or videos that show reviewed screens; videos also need matching `-screenrecord-status.txt` |
 
@@ -154,7 +154,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file.
 - Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file.
 - Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file.
-- A `passed` `native-runtime-responsiveness` result must include a case-specific `-gfxinfo.txt` artifact from `adb shell dumpsys gfxinfo com.anonymous.bead_count` on the same online adb device serial, with successful exitCode and Android frame timing output.
+- A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export. Each `-gfxinfo.txt` artifact must come from `adb shell dumpsys gfxinfo com.anonymous.bead_count` on the same online adb device serial, with successful exitCode and Android frame timing output.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename.
 - For `passed` cases, the verifier also checks the case-specific notes or observations for required evidence checklist coverage and required outcome details. Record the literal required-evidence checklist entries with their `E*:` prefixes, and record outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
 
@@ -213,8 +213,8 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 - Run generated-grid recognition, backup import, and backup export.
 - Observe busy labels, disabled conflicting buttons, completion/failure notices, and approximate delay.
-- Suggested capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
-- Capture a busy state or short video, include the matching gfxinfo performance artifact, and write notes for all three long actions.
+- Suggested capture commands: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`, `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`, and `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
+- Capture a busy state or short video for each long action, include the matching gfxinfo performance artifact, and write notes for all three long actions.
 
 `native-zoom-gesture`:
 

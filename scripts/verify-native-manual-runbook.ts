@@ -292,10 +292,12 @@ const requiredLiterals = [
   "Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file",
   "Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file",
-  "A `passed` `native-runtime-responsiveness` result must include a case-specific `-gfxinfo.txt` artifact from `adb shell dumpsys gfxinfo com.anonymous.bead_count` on the same online adb device serial, with successful exitCode and Android frame timing output",
+  "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
-  "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+  "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+  "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+  "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
   "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence",
   "/sdcard/Download/bead-count-test-fixtures/",
   "Do not mark a case as `passed` from collector output alone",
@@ -490,6 +492,35 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     assert(result.evidence.includes(statusPath), `${manualCase.id} UI hierarchy evidence must include ${statusPath}`);
   }
   if (manualCase.id === "native-runtime-responsiveness") {
+    for (const label of ["recognition", "backup-import", "backup-export"]) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-runtime-responsiveness-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-runtime-responsiveness draft evidence must include ${label} native media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-runtime-responsiveness-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-runtime-responsiveness draft evidence must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+            evidencePath.includes(`native-runtime-responsiveness-${label}`) &&
+            evidencePath.endsWith("-gfxinfo.txt"),
+        ),
+        `native-runtime-responsiveness draft evidence must include ${label} gfxinfo performance evidence`,
+      );
+    }
     assert(
       result.evidence.some(
         (evidencePath) => evidencePath.startsWith(DEVICE_EVIDENCE_DIR) && evidencePath.endsWith("-gfxinfo.txt"),

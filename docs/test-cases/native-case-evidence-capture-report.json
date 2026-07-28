@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T19:43:48.896Z",
+  "generatedAt": "2026-07-28T19:48:55.167Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "92b78fc32c3963497870aa704474680086c26b9a0251b7bce7fefe1890cc5821"
+      "sha256": "8a4742aebb60a7da525b3051935017eaad9c412c8ffe07f6d8d34ec419ab727c"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -33,7 +33,7 @@
     "native-excel-import": "CASE_ID=native-excel-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
     "native-backup-import": "CASE_ID=native-backup-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
     "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
-    "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=detail CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+    "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
     "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=detail npm run test:native-case-evidence",
     "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=detail CAPTURE_VIDEO=1 npm run test:native-case-evidence"
   },

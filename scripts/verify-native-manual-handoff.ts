@@ -332,12 +332,35 @@ for (const result of draft.results) {
     assert(result.evidence.includes(statusPath), `${result.caseId} UI hierarchy evidence must include ${statusPath}`);
   }
   if (result.caseId === "native-runtime-responsiveness") {
-    assert(
-      result.evidence.some(
-        (evidencePath) => evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith("-gfxinfo.txt"),
-      ),
-      "native-runtime-responsiveness draft must include gfxinfo performance evidence",
-    );
+    for (const label of ["recognition", "backup-import", "backup-export"]) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-runtime-responsiveness-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-runtime-responsiveness draft must include ${label} native media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-runtime-responsiveness-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-runtime-responsiveness draft must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-runtime-responsiveness-${label}`) &&
+            evidencePath.endsWith("-gfxinfo.txt"),
+        ),
+        `native-runtime-responsiveness draft must include ${label} gfxinfo performance evidence`,
+      );
+    }
   }
 }
 
@@ -436,7 +459,7 @@ const boundaryLiterals = [
   "Every non-visual-review case must also include at least one case-specific image or video evidence path, one case-specific UI hierarchy XML path with its `-ui-hierarchy-status.txt` artifact, and one case-specific notes file",
   "UI hierarchy XML evidence must have an XML declaration, a `<hierarchy>` root, at least one `<node>`, and at least one `text`, `content-desc`, or `resource-id` attribute",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact",
-  "A `passed` `native-runtime-responsiveness` result must include a case-specific `-gfxinfo.txt` artifact",
+  "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
   "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
   "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
   "requiredEvidenceChecklist",
