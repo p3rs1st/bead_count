@@ -788,7 +788,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 8,
+    sourceCheckCount: 11,
     reportCount: 2,
   },
 ];
@@ -823,6 +823,7 @@ const expectedFeatureEntryEvidence = [
       "low stock warning shows total replenishment amount",
       "low stock warning shows per-color replenishment amount",
       "low stock replenishment target can be adjusted",
+      "low stock replenishment target can be reset to default",
       "fractional low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
       "inventory filters show all, empty, low-stock, enough, and empty states",

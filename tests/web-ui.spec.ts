@@ -1022,22 +1022,32 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 3");
 
-  await page.getByLabel("低库存补货目标").fill("12");
+  const lowStockTargetInput = page.getByRole("textbox", { name: "低库存补货目标" });
+  const lowStockTargetResetButton = page.getByLabel("重置补货目标");
+  await lowStockTargetInput.fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
   await expect(lowStockPanel).toContainText("补到 12 个还需 7 个。");
   await expect(lowStockPanel).toContainText("当前 10 · 需补 2");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 5");
-  await page.getByLabel("低库存补货目标").fill("abc");
+  await expect(lowStockTargetResetButton).not.toHaveAttribute("aria-disabled", "true");
+  await lowStockTargetResetButton.click();
+  await expect(lowStockTargetInput).toHaveValue("10");
+  await expect(lowStockTargetResetButton).toHaveAttribute("aria-disabled", "true");
+  await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
+  await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
+  await lowStockTargetInput.fill("12");
+  await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
+  await lowStockTargetInput.fill("abc");
   await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
-  await page.getByLabel("低库存补货目标").fill("0.5");
+  await lowStockTargetInput.fill("0.5");
   await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
-  await page.getByLabel("低库存补货目标").fill("11.5");
+  await lowStockTargetInput.fill("11.5");
   await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
-  await page.getByLabel("低库存补货目标").fill("12");
+  await lowStockTargetInput.fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
   await page.getByText("补到 12 个", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
@@ -1053,7 +1063,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +5");
 
-  await page.getByLabel("低库存补货目标").fill("10");
+  await lowStockTargetInput.fill("10");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 3");
 
@@ -1079,7 +1089,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
   await batchDeltaInput(page).fill("3");
-  await page.getByText("重置", { exact: true }).click();
+  await page.getByRole("button", { name: "重置", exact: true }).click();
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
 
@@ -1329,6 +1339,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning shows total replenishment amount",
         "low stock warning shows per-color replenishment amount",
         "low stock replenishment target can be adjusted",
+        "low stock replenishment target can be reset to default",
         "fractional low stock replenishment target shows default-value hint",
         "low stock warning can generate replenishment batch rows",
         "inventory filters show all, empty, low-stock, enough, and empty states",
@@ -2031,7 +2042,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "重置" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "重置", exact: true })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "筛选缺货库存" })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "筛选缺货库存" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);

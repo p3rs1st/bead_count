@@ -569,6 +569,7 @@ export default function App() {
     !lowStockTargetInputInvalid && hasLowStockTargetInput
       ? integerLowStockTarget
       : defaultLowStockTarget;
+  const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);
   const lowStockItems = useMemo(
     () => activeData.inventory
       .filter((item) => item.count <= lowStockTarget)
@@ -991,6 +992,13 @@ export default function App() {
     }
     setQueryMard('');
     setQueryCoco('');
+  };
+
+  const resetLowStockTargetInput = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setLowStockTargetText(String(defaultLowStockTarget));
   };
 
   const fillLowStockToBatch = () => {
@@ -1994,6 +2002,16 @@ export default function App() {
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     keyboardType={numericKeyboard}
                   />
+                  <Pressable
+                    style={[styles.compactSecondaryButton, (!canResetLowStockTarget || isBusy) && styles.disabledButton]}
+                    disabled={!canResetLowStockTarget || isBusy}
+                    accessibilityRole="button"
+                    accessibilityLabel="重置补货目标"
+                    accessibilityState={{ disabled: !canResetLowStockTarget || isBusy, busy: isBusy }}
+                    onPress={resetLowStockTargetInput}
+                  >
+                    <Text style={[styles.compactSecondaryButtonText, (!canResetLowStockTarget || isBusy) && styles.disabledButtonText]}>重置</Text>
+                  </Pressable>
                 </View>
                 {lowStockTargetInputInvalid ? (
                   <Text style={styles.lowStockTargetHint}>
