@@ -1143,11 +1143,15 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
 
   await page.getByLabel("库存充足图纸 选择").click();
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
   await page.getByText("数量扣减", { exact: true }).click();
   await expect(page.getByText("识别成功 · 2 色 · 已扣减")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 选择")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("已扣减");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();
@@ -1158,6 +1162,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存充足图纸 回退").click();
   await expect(page.getByText("识别成功 · 2 色 · 未扣减")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
@@ -1208,8 +1214,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       project: testInfo.project.name,
       checked: [
         "pattern detail action entry through UI",
+        "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
+        "deducted pattern disables repeat deduct and enables rollback",
         "pattern rollback through UI",
+        "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
         "force pattern deduct clamps missing inventory through UI",
         "pattern workbook download through UI",

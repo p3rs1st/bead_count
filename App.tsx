@@ -62,6 +62,15 @@ const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   return '未识别';
 };
 
+const canInspectPattern = (pattern: Pattern) =>
+  pattern.recognitionStatus === 'success' && pattern.beads.length > 0;
+
+const canDeductPattern = (pattern: Pattern) =>
+  canInspectPattern(pattern) && pattern.status !== 'deducted';
+
+const canRollbackPattern = (pattern: Pattern) =>
+  canInspectPattern(pattern) && pattern.status === 'deducted';
+
 const hexToRgb = (hex?: string) => {
   const normalized = hex?.replace('#', '') ?? '';
   if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) {
@@ -679,6 +688,9 @@ export default function App() {
   };
 
   const deductPattern = async (pattern: Pattern, force: boolean) => {
+    if (!canDeductPattern(pattern)) {
+      return;
+    }
     const shortage = getPatternShortage(activeData.inventory, pattern.beads);
     if (shortage.length && !force) {
       return;
@@ -693,10 +705,16 @@ export default function App() {
   };
 
   const onPatternUsePress = (pattern: Pattern) => {
+    if (!canDeductPattern(pattern)) {
+      return;
+    }
     setPatternActionId(pattern.id);
   };
 
   const rollbackPattern = async (pattern: Pattern) => {
+    if (!canRollbackPattern(pattern)) {
+      return;
+    }
     await updateActiveData((data) => ({
       inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, 1)),
       patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'available' } : item),
@@ -1130,7 +1148,9 @@ export default function App() {
 
             <Text style={styles.sectionTitle}>图纸管理</Text>
             {activeData.patterns.length ? activeData.patterns.map((pattern) => {
-              const canUsePattern = pattern.recognitionStatus === 'success' && pattern.beads.length > 0;
+              const canInspect = canInspectPattern(pattern);
+              const canDeduct = canDeductPattern(pattern);
+              const canRollback = canRollbackPattern(pattern);
               return (
                 <View key={pattern.id} style={styles.patternCard}>
                   {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
@@ -1144,41 +1164,45 @@ export default function App() {
                     ) : null}
                     <View style={styles.patternActions}>
                       <Pressable
-                        style={[styles.smallButton, !canUsePattern && styles.disabledButton]}
-                        disabled={!canUsePattern}
+                        style={[styles.smallButton, !canInspect && styles.disabledButton]}
+                        disabled={!canInspect}
                         accessibilityLabel={`${pattern.name} 明细`}
                         onPress={() => setSelectedPattern(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>明细</Text>
+                        <Text style={[styles.smallButtonText, !canInspect && styles.disabledButtonText]}>明细</Text>
                       </Pressable>
                       <Pressable style={styles.smallButton} accessibilityLabel={`${pattern.name} 放大`} onPress={() => setZoomedPattern(pattern)}>
                         <Text style={styles.smallButtonText}>放大</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, !canUsePattern && styles.disabledButton]}
-                        disabled={!canUsePattern}
+                        style={[styles.smallButton, !canDeduct && styles.disabledButton]}
+                        disabled={!canDeduct}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: !canDeduct }}
                         accessibilityLabel={`${pattern.name} 选择`}
                         onPress={() => onPatternUsePress(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>选择</Text>
+                        <Text style={[styles.smallButtonText, !canDeduct && styles.disabledButtonText]}>选择</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, !canUsePattern && styles.disabledButton]}
-                        disabled={!canUsePattern}
+                        style={[styles.smallButton, !canRollback && styles.disabledButton]}
+                        disabled={!canRollback}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: !canRollback }}
                         accessibilityLabel={`${pattern.name} 回退`}
                         onPress={() => rollbackPattern(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, !canUsePattern && styles.disabledButtonText]}>回退</Text>
+                        <Text style={[styles.smallButtonText, !canRollback && styles.disabledButtonText]}>回退</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, (!canUsePattern || isBusy) && styles.disabledButton]}
-                        disabled={!canUsePattern || isBusy}
+                        style={[styles.smallButton, (!canInspect || isBusy) && styles.disabledButton]}
+                        disabled={!canInspect || isBusy}
                         accessibilityRole="button"
-                        accessibilityState={{ disabled: !canUsePattern || isBusy, busy: isBusy }}
+                        accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
                         accessibilityLabel={`${pattern.name} 导出`}
                         onPress={() => onExportPattern(pattern)}
                       >
-                        <Text style={[styles.smallButtonText, (!canUsePattern || isBusy) && styles.disabledButtonText]}>导出</Text>
+                        <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>导出</Text>
                       </Pressable>
                       <Pressable style={styles.dangerSmallButton} accessibilityLabel={`${pattern.name} 删除`} onPress={() => setDeletePatternId(pattern.id)}>
                         <Text style={styles.dangerSmallButtonText}>删除</Text>

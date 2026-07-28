@@ -91,8 +91,11 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "pattern-actions-report": [
     "pattern detail action entry through UI",
+    "available pattern enables deduct and disables rollback",
     "normal pattern deduct through UI",
+    "deducted pattern disables repeat deduct and enables rollback",
     "pattern rollback through UI",
+    "rolled back pattern re-enables deduct and disables rollback",
     "shortage explanation through UI",
     "force pattern deduct clamps missing inventory through UI",
     "pattern workbook download through UI",
@@ -292,8 +295,8 @@ const busyProtectedActionCoverage = [
     completionFeedback: "导出图纸 Excel 完成",
     sourceChecks: [
       "'导出图纸'",
-      "disabled={!canUsePattern || isBusy}",
-      "accessibilityState={{ disabled: !canUsePattern || isBusy, busy: isBusy }}",
+      "disabled={!canInspect || isBusy}",
+      "accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}",
       "await waitForUiPaint();",
       "导出图纸 Excel 完成",
     ],
@@ -388,7 +391,14 @@ const featureEntryCoverage = [
     requirement: "inspect imported pattern details and zoom image",
     screenshots: ["desktop-pattern-actions.png", "mobile-pattern-actions.png"],
     reports: ["desktop-report.json", "mobile-report.json", "desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
-    checkedItems: ["pattern list and detail modal", "pattern full-screen zoom modal", "pattern detail action entry through UI"],
+    checkedItems: [
+      "pattern list and detail modal",
+      "pattern full-screen zoom modal",
+      "pattern detail action entry through UI",
+      "available pattern enables deduct and disables rollback",
+      "deducted pattern disables repeat deduct and enables rollback",
+      "rolled back pattern re-enables deduct and disables rollback",
+    ],
   },
   {
     id: "data-import-export",
