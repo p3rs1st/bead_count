@@ -1435,6 +1435,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toHaveValue("旅行备用");
   await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toBeEditable();
+  const renameAccountClearButton = page.getByLabel("清空重命名账号名称");
+  await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByLabel("旅行备用 切换")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
@@ -1447,9 +1449,15 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
   });
+  await renameAccountClearButton.click();
+  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toHaveValue("");
+  await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("旅行备用");
+  await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await page.getByText("保存", { exact: true }).click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(page.getByRole("button", { name: "保存" })).toHaveAttribute("aria-disabled", "true");
+  await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
@@ -1531,6 +1539,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "duplicate account rename shows failure notice and preserves account name",
         "renamed account appears in account list and old name is removed",
         "account rename save failure keeps editable name and restores account list",
+        "account rename name input can be cleared after save failure",
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",
         "account delete save failure keeps confirmation open and restores account list",

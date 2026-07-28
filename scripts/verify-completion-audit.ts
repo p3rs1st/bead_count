@@ -443,6 +443,13 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "account-rename-clear-after-failure",
+    action: "account rename input clear after failure",
+    reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+    checkedItem: "account rename name input can be cleared after save failure",
+    reportCount: 2,
+  },
+  {
     id: "account-delete-save-failure",
     action: "account delete save failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
@@ -668,7 +675,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 22,
+    sourceCheckCount: 24,
   },
 ];
 const expectedBusyInteractionReportEvidence = [

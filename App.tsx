@@ -1621,6 +1621,13 @@ export default function App() {
     setEditingAccountName('');
   };
 
+  const clearRenameAccountInput = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setEditingAccountName('');
+  };
+
   const saveRenameAccount = async () => {
     if (isActionBlockedByBusy()) {
       return;
@@ -2352,15 +2359,27 @@ export default function App() {
                 >
                   {isEditing ? (
                     <View style={styles.accountEditArea}>
-                      <TextInput
-                        style={[styles.inputFull, isBusy && styles.disabledInput]}
-                        placeholder="账号名称"
-                        value={editingAccountName}
-                        onChangeText={setEditingAccountName}
-                        editable={!isBusy}
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                        autoFocus
-                      />
+                      <View style={styles.row}>
+                        <TextInput
+                          style={[styles.inputFull, styles.accountRenameInput, isBusy && styles.disabledInput]}
+                          placeholder="账号名称"
+                          value={editingAccountName}
+                          onChangeText={setEditingAccountName}
+                          editable={!isBusy}
+                          accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                          autoFocus
+                        />
+                        <Pressable
+                          style={[styles.compactSecondaryButton, (!editingAccountName.trim() || isBusy) && styles.disabledButton]}
+                          disabled={!editingAccountName.trim() || isBusy}
+                          accessibilityRole="button"
+                          accessibilityLabel="清空重命名账号名称"
+                          accessibilityState={{ disabled: !editingAccountName.trim() || isBusy, busy: isBusy }}
+                          onPress={clearRenameAccountInput}
+                        >
+                          <Text style={[styles.compactSecondaryButtonText, (!editingAccountName.trim() || isBusy) && styles.disabledButtonText]}>清空</Text>
+                        </Pressable>
+                      </View>
                       <View style={styles.accountActions}>
                         <Pressable
                           style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
@@ -3052,6 +3071,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   accountNameInput: {
+    flex: 1,
+  },
+  accountRenameInput: {
     flex: 1,
   },
   singleAmountInput: {

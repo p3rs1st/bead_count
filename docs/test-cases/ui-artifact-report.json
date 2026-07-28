@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T21:25:30.313Z",
+  "generatedAt": "2026-07-28T21:35:54.318Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "cabcadd8db32e17b7e2dc3fa9bcdd1fa9de61569b10e9f40eb09ca6fa64a1339"
+      "sha256": "cf47fc2851cb29bbdb00be6c11aef339273e7fc06919321b6a8484fd0925fb3b"
     },
     {
       "file": "App.tsx",
-      "sha256": "2cb4b5957b385b0a6ac892179dc59fe2b93d11e2b43ec86957e6966a36f40d87"
+      "sha256": "8007bef44f8288030e4965068820dd67fa4b90f853bcb6741bd9b8dcbc760711"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "362277fc6b8cd93cf855a05003b814287cc40259e52164de73db5feb2116fdfd"
+      "sha256": "dd5fa472454ee654d26767e8f379bef760de1b0b58a29afe59bf88b11ed8709b"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31378,
+      "bytes": 31611,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100718,
+      "bytes": 99928,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -191,7 +191,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 18,
+      "checkedCount": 19,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -290,7 +290,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 18,
+      "checkedCount": 19,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -548,6 +548,16 @@
           "mobile-account-management-report.json"
         ],
         "checkedItem": "account rename save failure keeps editable name and restores account list",
+        "reportCount": 2
+      },
+      {
+        "id": "account-rename-clear-after-failure",
+        "action": "account rename input clear after failure",
+        "reports": [
+          "desktop-account-management-report.json",
+          "mobile-account-management-report.json"
+        ],
+        "checkedItem": "account rename name input can be cleared after save failure",
         "reportCount": 2
       },
       {
@@ -891,7 +901,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 22
+        "sourceCheckCount": 24
       }
     ],
     "busyInteractionReports": [
