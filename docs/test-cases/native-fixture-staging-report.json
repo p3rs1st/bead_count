@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T18:37:18.590Z",
+  "generatedAt": "2026-07-28T18:49:52.104Z",
   "sourceSnapshots": [
     {
       "file": "scripts/stage-native-fixtures.ts",
-      "sha256": "ace8a3422f380aae056a055932a5b8d08a8c8925204c16c1deff796f8fb2c672"
+      "sha256": "90359574ec0abbd62a11bf21cf6ec6e460f07b8d3cae80a0db89efb21d30899a"
     }
   ],
   "passed": true,
@@ -36,6 +36,36 @@
       "bytes": 290564,
       "sha256": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
       "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp"
+    },
+    {
+      "id": "web-import-deltas",
+      "localPath": "docs/test-cases/ui/web-import-deltas.xlsx",
+      "deviceFileName": "web-import-deltas.xlsx",
+      "purpose": "Native DocumentPicker Excel delta import fixture.",
+      "present": true,
+      "bytes": 16224,
+      "sha256": "3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx"
+    },
+    {
+      "id": "web-missing-amount-deltas",
+      "localPath": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+      "deviceFileName": "web-missing-amount-deltas.xlsx",
+      "purpose": "Native DocumentPicker Excel import row-filtering fixture.",
+      "present": true,
+      "bytes": 16333,
+      "sha256": "6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx"
+    },
+    {
+      "id": "web-empty-deltas",
+      "localPath": "docs/test-cases/ui/web-empty-deltas.xlsx",
+      "deviceFileName": "web-empty-deltas.xlsx",
+      "purpose": "Native DocumentPicker empty Excel import failure fixture.",
+      "present": true,
+      "bytes": 15909,
+      "sha256": "9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30",
+      "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx"
     },
     {
       "id": "web-import-backup",

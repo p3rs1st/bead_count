@@ -1,57 +1,58 @@
 {
-  "generatedAt": "2026-07-28T18:37:50.776Z",
+  "generatedAt": "2026-07-28T18:50:22.611Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "7ae671216b3f333783e1d52f339c64c0157fa079030d91eb470c6a63afc64343"
+      "sha256": "41385951d2b9787c5376833622b36c8e8fc6d37c3dac18dfabf7a7c889524224"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "6ff5dd6fda563162d99896d82aa5e357ec69ba4ba8b882cecd65ea210b9cfe97"
+      "sha256": "e33d902c740e045070ced883ed8fa3be41047d9acafe40bdff14a575ac09719e"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7476b7b7043d79f4ff07ca104e40bb34bc418be8232a68937c39c66d99e0697c"
+      "sha256": "4fe9ed3ad8377bae813348c03f8a390c1fd2ea3fe6c289d551aa93426979c96b"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "4b688339d76dcedcccd9eb5ef2270b2db7f91401e1101c0b3ca9f139904cb677"
+      "sha256": "0db69c911a29b8519931bd19dfa88c65d15c909afe8bea9e6a3e935701aec189"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "8e1545746b718a77deebc51205cb57c9ac00926838f013f75e0c35db258f4f2e"
+      "sha256": "2e1ea9081b990f0711ae2596a085dd3081f805136b290cb35edbde333e3a15d8"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "49722c36640b7093ff49822dd668fc3c57e91c478b573e879b903c19e97902a5"
+      "sha256": "2bb37c26058b9c92016aad08f815081fb843b9c15adf3006dc995f4403fa22e8"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "90c415fd968289bef2c8d5fb5281a96151688365e764df3192e3ed3c0b8827d8"
+      "sha256": "4149b635531f38e77383d6a0ca315d042c6c4610c407040e14713713dbb8fb2f"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "51b2e35892b24cd9c24144ef7f5cdc15483694caa76365bd0847a2dd1a838225"
+      "sha256": "c3c2156ffcbdc01d27bdf368534563d87cdece65a1f613e708d944f110bd086f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "0fdde0e5efb4f85de23e8b1d6be96007703aa67487c2bc40c83653caaa24fd93"
+      "sha256": "3a525d749f9639d52b70d6620ce14a858264314eca5ff6612c9962e1a8d6780d"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "8e59f332d2eee51c3649fab19afb9d3eb15f5aa89e12f11a12d106e5a5cc1db1"
+      "sha256": "ecb0be72202cb90ab259db8f40f65e8934f4ccc99ea7a02fe9854c00039903a7"
     }
   ],
   "passed": true,
   "runbook": "docs/test-cases/native-manual-runbook.md",
   "plan": "docs/test-cases/manual-native-plan.json",
-  "caseCount": 7,
-  "fixtureCount": 11,
+  "caseCount": 8,
+  "fixtureCount": 14,
   "categories": [
     "manual-visual-review",
     "native-backup",
     "native-export",
     "native-gesture",
+    "native-inventory-import",
     "native-pattern-import",
     "native-responsiveness"
   ],
@@ -69,6 +70,13 @@
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
       "runbookOccurrences": 7
+    },
+    {
+      "id": "native-excel-import",
+      "category": "native-inventory-import",
+      "fixtureCount": 3,
+      "requiredEvidenceCount": 6,
+      "runbookOccurrences": 11
     },
     {
       "id": "native-backup-import",
@@ -127,6 +135,9 @@
     "fixturePaths": [
       "docs/test-cases/patterns/generated-grid-pattern.jpg",
       "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "docs/test-cases/ui/web-import-deltas.xlsx",
+      "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+      "docs/test-cases/ui/web-empty-deltas.xlsx",
       "docs/test-cases/ui/web-import-backup.zip",
       "docs/test-cases/ui/web-incomplete-backup.zip",
       "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
@@ -173,6 +184,7 @@
     "commandExamples": {
       "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=detail npm run test:native-case-evidence",
+      "native-excel-import": "CASE_ID=native-excel-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-backup-import": "CASE_ID=native-backup-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
       "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -182,6 +194,7 @@
     "notesTemplates": {
       "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
       "native-pattern-downloaded-webp": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "native-excel-import": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
       "native-backup-import": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
       "native-export-share-sheets": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
       "native-runtime-responsiveness": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
@@ -195,10 +208,11 @@
   "draft": {
     "file": "docs/test-cases/manual-native-results.device-draft.json",
     "report": "docs/test-cases/native-manual-result-draft-report.json",
-    "pending": 7,
+    "pending": 8,
     "evidenceCounts": {
       "native-pattern-generated-grid": 9,
       "native-pattern-downloaded-webp": 9,
+      "native-excel-import": 13,
       "native-backup-import": 15,
       "native-export-share-sheets": 9,
       "native-runtime-responsiveness": 9,
@@ -217,6 +231,15 @@
         "Record the user-visible success or failure state.",
         "State that no silent hang occurred, or mark the case failed/blocked.",
         "Record responsiveness notes during image normalization or recognition."
+      ],
+      "native-excel-import": [
+        "Record the target inventory before Excel import.",
+        "Record the main Excel import completion notice and the three processed bead colors.",
+        "Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.",
+        "Record that missing, zero, and fractional Excel rows were ignored.",
+        "Confirm the missing-amount workbook applied only the valid B2 +6 row.",
+        "Record the empty Excel import failure notice and unchanged inventory.",
+        "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
       ],
       "native-backup-import": [
         "Record the target account before import.",
@@ -268,6 +291,12 @@
         "evidenceCount": 9,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 5
+      },
+      {
+        "id": "native-excel-import",
+        "evidenceCount": 13,
+        "baseEvidencePresent": true,
+        "caseSpecificEvidenceCount": 9
       },
       {
         "id": "native-backup-import",

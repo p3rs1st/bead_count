@@ -44,6 +44,20 @@ const sha256File = (relativePath: string) =>
 const draftOutcomePromptPatterns: Record<string, RegExp[]> = {
   "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
   "native-pattern-downloaded-webp": [/WebP/, /picker/i, /success or failure/i, /no silent hang/i, /responsiveness/i],
+  "native-excel-import": [
+    /target inventory/i,
+    /completion notice/i,
+    /three processed bead colors/i,
+    /F2 \+11/,
+    /B2 \+4/,
+    /C5 -2/,
+    /missing, zero, and fractional/i,
+    /B2 \+6/,
+    /empty Excel import/i,
+    /DocumentPicker/i,
+    /busy labels/i,
+    /responsiveness/i,
+  ],
   "native-backup-import": [
     /target account/i,
     /completion notice/i,
@@ -517,7 +531,7 @@ assert.equal(
   "/sdcard/Download/bead-count-test-fixtures",
   "native fixture staging device directory changed unexpectedly",
 );
-assert.equal(fixtureStagingReport.localFixtures.length, 10, "native fixture staging must list required picker fixtures");
+assert.equal(fixtureStagingReport.localFixtures.length, 13, "native fixture staging must list required picker fixtures");
 assert(
   fixtureStagingReport.localFixtures.every((fixture) => fixture.present && fixture.bytes > 0),
   "native fixture staging local fixtures must exist",

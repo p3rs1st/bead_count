@@ -1,0 +1,30 @@
+Case: native-excel-import
+Title: Native inventory Excel import through DocumentPicker
+Capture label: snapshot
+
+This is a template for real-device execution notes. Do not list this template as passed evidence.
+After executing the case, copy the completed observations into native-excel-import-notes.txt and replace every TODO.
+
+Tester: TODO
+Executed at: TODO
+Environment: TODO
+
+Required evidence from plan:
+- TODO: Device or simulator platform and OS version
+- TODO: Screenshot before Excel import showing target inventory
+- TODO: Screenshot after main Excel import showing updated inventory
+- TODO: Screenshot or notes showing missing, zero, and fractional rows ignored
+- TODO: Screenshot of empty Excel failure notice and unchanged inventory
+- TODO: Tester notes on DocumentPicker behavior and responsiveness
+
+Required outcome notes:
+- TODO: Target inventory before Excel import
+- TODO: Main Excel import completion notice and three processed bead colors
+- TODO: Whether F2 +11, B2 +4, and C5 -2 were applied to the active account
+- TODO: Whether missing, zero, and fractional Excel rows were ignored
+- TODO: Whether the missing-amount workbook applied only the valid B2 +6 row
+- TODO: Empty Excel import failure notice and unchanged inventory
+- TODO: DocumentPicker behavior, busy labels, and responsiveness during Excel imports
+
+Observations:
+- TODO: replace this line with concrete native/manual observations before marking the case passed.

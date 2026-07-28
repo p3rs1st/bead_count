@@ -22,6 +22,24 @@
       "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
     },
     {
+      "id": "web-import-deltas",
+      "path": "docs/test-cases/ui/web-import-deltas.xlsx",
+      "required": true,
+      "purpose": "Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation."
+    },
+    {
+      "id": "web-missing-amount-deltas",
+      "path": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+      "required": true,
+      "purpose": "Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation."
+    },
+    {
+      "id": "web-empty-deltas",
+      "path": "docs/test-cases/ui/web-empty-deltas.xlsx",
+      "required": true,
+      "purpose": "Generated Excel workbook without importable bead deltas for native empty-import failure validation."
+    },
+    {
       "id": "web-import-backup",
       "path": "docs/test-cases/ui/web-import-backup.zip",
       "required": true,
@@ -135,6 +153,45 @@
         "Screenshot of success or user-visible failure",
         "Notes on picker WebP behavior",
         "Tester notes on responsiveness"
+      ]
+    },
+    {
+      "id": "native-excel-import",
+      "category": "native-inventory-import",
+      "title": "Native inventory Excel import through DocumentPicker",
+      "required": true,
+      "fixtures": ["web-import-deltas", "web-missing-amount-deltas", "web-empty-deltas"],
+      "codePaths": [
+        "App.tsx:onImportExcel",
+        "src/lib/files.ts:parseExcelDeltas",
+        "src/lib/files.ts:parseExcelDeltasFromReader",
+        "expo-document-picker"
+      ],
+      "steps": [
+        "Run the Expo app on a native simulator or real device.",
+        "Seed or create an account with F2, B2, and C5 inventory so import deltas can be checked before and after.",
+        "Open Data and import the main Excel delta fixture through the native document picker.",
+        "Confirm positive and negative deltas are applied and the visible completion notice reports three processed bead colors.",
+        "Import the missing-amount Excel fixture through the native document picker.",
+        "Confirm missing, zero, and fractional quantity rows are ignored while the valid B2 delta is applied.",
+        "Import the empty Excel fixture through the native document picker.",
+        "Confirm the empty-import friendly failure notice appears and inventory remains unchanged."
+      ],
+      "expectedResults": [
+        "A visible busy label appears while selecting or parsing Excel.",
+        "The main Excel import applies F2 +11, B2 +4, and C5 -2 to the active account.",
+        "The missing-amount Excel import only applies the valid B2 +6 row.",
+        "The empty Excel import fails with a visible actionable error.",
+        "Failed or ignored Excel rows do not create no-op inventory records.",
+        "The app clears busy state and remains responsive after each import."
+      ],
+      "requiredEvidence": [
+        "Device or simulator platform and OS version",
+        "Screenshot before Excel import showing target inventory",
+        "Screenshot after main Excel import showing updated inventory",
+        "Screenshot or notes showing missing, zero, and fractional rows ignored",
+        "Screenshot of empty Excel failure notice and unchanged inventory",
+        "Tester notes on DocumentPicker behavior and responsiveness"
       ]
     },
     {

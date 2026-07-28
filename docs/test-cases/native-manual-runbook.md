@@ -76,7 +76,7 @@ This collector records adb, device, package, foreground, screenshot, and logcat 
 npm run test:native-fixture-staging
 ```
 
-When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `web-import-backup.zip`, `web-incomplete-backup.zip`, `web-missing-pattern-image-backup.zip`, `web-dirty-backup.zip`, `web-invalid-backup.zip`, `web-corrupt-manifest-backup.zip`, `web-missing-manifest-backup.zip`, and `web-incompatible-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
+When a target is online, this pushes `generated-grid-pattern.jpg`, `pixelbeads-cute-cat.webp`, `web-import-deltas.xlsx`, `web-missing-amount-deltas.xlsx`, `web-empty-deltas.xlsx`, `web-import-backup.zip`, `web-incomplete-backup.zip`, `web-missing-pattern-image-backup.zip`, `web-dirty-backup.zip`, `web-invalid-backup.zip`, `web-corrupt-manifest-backup.zip`, `web-missing-manifest-backup.zip`, and `web-incompatible-backup.zip` to `/sdcard/Download/bead-count-test-fixtures/`. It only prepares files for picker selection and does not execute the manual cases.
 
 7. Regenerate the pending result-entry draft:
 
@@ -108,6 +108,7 @@ Suggested names:
 | --- | --- |
 | `native-pattern-generated-grid` | `native-pattern-generated-grid-busy.png`, `native-pattern-generated-grid-detail.png`, `native-pattern-generated-grid-notes.txt` |
 | `native-pattern-downloaded-webp` | `native-pattern-downloaded-webp-picker.png`, `native-pattern-downloaded-webp-result.png`, `native-pattern-downloaded-webp-notes.txt` |
+| `native-excel-import` | `native-excel-import-before.png`, `native-excel-import-after-main.png`, `native-excel-import-filtered-rows.png`, `native-excel-import-empty-failure.png`, `native-excel-import-notes.txt` |
 | `native-backup-import` | `native-backup-import-before.png`, `native-backup-import-after.png`, `native-backup-import-missing-image-warning.png`, `native-backup-import-dirty-sanitized.png`, `native-backup-import-invalid-failures.png`, `native-backup-import-notes.txt` |
 | `native-export-share-sheets` | `native-export-share-sheets-share-sheet.png`, `native-export-share-sheets-completion.png`, `native-export-share-sheets-notes.txt` |
 | `native-runtime-responsiveness` | `native-runtime-responsiveness-busy.png` or `native-runtime-responsiveness.mp4` plus `native-runtime-responsiveness-screenrecord-status.txt`, `native-runtime-responsiveness-notes.txt` |
@@ -163,6 +164,17 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Record whether the picker accepts WebP directly or returns a normalized asset.
 - Suggested capture commands: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence` and `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`.
 - Capture success or the user-visible failure state; a silent hang is a failure.
+
+`native-excel-import`:
+
+- Create or use an account with visible F2, B2, and C5 inventory before import.
+- Import `docs/test-cases/ui/web-import-deltas.xlsx` through the native document picker.
+- Import `docs/test-cases/ui/web-missing-amount-deltas.xlsx` through the native document picker.
+- Import `docs/test-cases/ui/web-empty-deltas.xlsx` through the native document picker.
+- Suggested capture commands: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`, `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`, `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`, and `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`.
+- Capture that the main Excel import applies F2 +11, B2 +4, and C5 -2 and shows the three-color completion notice.
+- Capture that missing, zero, and fractional quantity rows are ignored while only the valid B2 +6 row is applied.
+- Capture the empty Excel failure notice and confirm inventory remains unchanged.
 
 `native-backup-import`:
 

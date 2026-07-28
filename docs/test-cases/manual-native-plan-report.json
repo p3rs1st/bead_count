@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-07-28T18:37:52.677Z",
+  "generatedAt": "2026-07-28T18:50:24.490Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "3c7b6b40d2eb664a6f84b6cbfc5eac086eae692907ee50a785686404018bf328"
+      "sha256": "bcf26502bd2d49d9b7ca8294c7a924e44ae400a928172ca237835cbf658ac004"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7476b7b7043d79f4ff07ca104e40bb34bc418be8232a68937c39c66d99e0697c"
+      "sha256": "4fe9ed3ad8377bae813348c03f8a390c1fd2ea3fe6c289d551aa93426979c96b"
     },
     {
       "file": "docs/test-cases/manual-native-results.template.json",
-      "sha256": "fb7346904255eeeabceb4de5ed807cb677fe666bb1a05f962a57b78e38802b8b"
+      "sha256": "83117c9984505af7e6441711b7bec88eaf10b1b3e95efd8081980c56c1c3c64e"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
-      "sha256": "caf8aaacfdcc561c6f9d27d82c5f3ec790c1e8fd5e54bde675fc4cb8001cc3a4"
+      "sha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697"
     }
   ],
   "resultSource": "docs/test-cases/manual-native-results.json",
@@ -23,14 +23,15 @@
   "manualCompletionAchieved": false,
   "plan": {
     "file": "docs/test-cases/manual-native-plan.json",
-    "caseCount": 7,
-    "requiredCaseCount": 7,
-    "fixtureCount": 11,
+    "caseCount": 8,
+    "requiredCaseCount": 8,
+    "fixtureCount": 14,
     "categories": [
       "manual-visual-review",
       "native-backup",
       "native-export",
       "native-gesture",
+      "native-inventory-import",
       "native-pattern-import",
       "native-responsiveness"
     ]
@@ -40,11 +41,12 @@
     "overallStatus": "blocked",
     "passed": 0,
     "pending": 0,
-    "blocked": 7,
+    "blocked": 8,
     "failed": 0,
     "evidenceCounts": {
       "native-pattern-generated-grid": 30,
       "native-pattern-downloaded-webp": 30,
+      "native-excel-import": 32,
       "native-backup-import": 30,
       "native-export-share-sheets": 30,
       "native-runtime-responsiveness": 31,
@@ -62,6 +64,11 @@
       "caseId": "native-pattern-downloaded-webp",
       "status": "blocked",
       "observations": "Cannot execute native ImagePicker and native image-manipulator handling of the downloaded WebP fixture on this machine. The Expo Go route crashed, the debug APK route reached MainActivity but immediately became non-responsive, the release APK route reached ReactNativeJS main but systemui ANR blocked native picker use, the x86_64-only release route stayed behind launcher/SystemUI ANR, direct am start still timed out before usable interaction, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly, but 100% janky frames and a follow-up adb-shell UI smoke hang mean platform picker behavior remains unverified. A recommended-port headless probe on emulator-5582 removed the outside-range port variable, but sys.boot_completed stayed empty and the run stopped before install, activity start, UIAutomator, screenshot, tap-flow, picker, share-sheet, gesture, responsiveness, or native visual review. A quick UI capture probe later reached boot completion, pushed the optimized APK before install timeout, returned Status: ok from direct am start, and captured a valid 720x1280 PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; UIAutomator XML, tap-flow, picker, share-sheet, gesture, responsiveness, and native visual validation remain blocked."
+    },
+    {
+      "caseId": "native-excel-import",
+      "status": "blocked",
+      "observations": "Cannot execute native DocumentPicker Excel import on this machine. The Excel fixtures exist, and native-style file URI helper coverage verifies workbook parsing, but the native picker path remains blocked by the same local runtime failures as the other native/manual cases: Expo Go crashed before app interaction, the debug APK became non-responsive, the release APK was blocked by systemui ANR, the x86_64-only release APK stayed behind launcher/SystemUI ANR, direct am start timed out before picker interaction, and the optimized current-source x86_64 retry later installed and foregrounded MainActivity headlessly but the follow-up UI smoke run hung in adb shell. A recommended-port headless probe on emulator-5582 did not complete boot or reach install/UI evidence. A quick UI capture probe later reached boot completion and captured a PNG, but pixel inspection showed a mostly dark transition/system screen rather than usable bead_count inventory UI; native Excel DocumentPicker interaction, empty-import failure confirmation, busy-state observation, and responsiveness validation remain blocked."
     },
     {
       "caseId": "native-backup-import",

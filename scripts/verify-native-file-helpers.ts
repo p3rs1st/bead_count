@@ -19,6 +19,8 @@ const readNodeFileAsBase64 = async (uri: string) => {
 };
 
 const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
+const missingAmountExcelFixturePath = path.join(UI_DIR, "web-missing-amount-deltas.xlsx");
+const emptyExcelFixturePath = path.join(UI_DIR, "web-empty-deltas.xlsx");
 const backupFixturePath = path.join(UI_DIR, "web-import-backup.zip");
 const incompleteBackupFixturePath = path.join(UI_DIR, "web-incomplete-backup.zip");
 const missingPatternImageBackupFixturePath = path.join(UI_DIR, "web-missing-pattern-image-backup.zip");
@@ -28,6 +30,8 @@ const corruptManifestBackupFixturePath = path.join(UI_DIR, "web-corrupt-manifest
 const missingManifestBackupFixturePath = path.join(UI_DIR, "web-missing-manifest-backup.zip");
 const incompatibleBackupFixturePath = path.join(UI_DIR, "web-incompatible-backup.zip");
 const excelUri = pathToFileURL(excelFixturePath).toString();
+const missingAmountExcelUri = pathToFileURL(missingAmountExcelFixturePath).toString();
+const emptyExcelUri = pathToFileURL(emptyExcelFixturePath).toString();
 const backupUri = pathToFileURL(backupFixturePath).toString();
 const incompleteBackupUri = pathToFileURL(incompleteBackupFixturePath).toString();
 const missingPatternImageBackupUri = pathToFileURL(missingPatternImageBackupFixturePath).toString();
@@ -60,6 +64,14 @@ const main = async () => {
     ],
     "Excel file URI deltas changed unexpectedly",
   );
+  const missingAmountExcelDeltas = await parseExcelDeltasFromReader(missingAmountExcelUri, readNodeFileAsBase64);
+  assert.deepEqual(
+    missingAmountExcelDeltas.map((delta) => [delta.mard, delta.coco, delta.delta]),
+    [["B2", "F08", 6]],
+    "Excel file URI parser should ignore missing, zero, and fractional quantity rows",
+  );
+  const emptyExcelDeltas = await parseExcelDeltasFromReader(emptyExcelUri, readNodeFileAsBase64);
+  assert.equal(emptyExcelDeltas.length, 0, "empty Excel file URI fixture should parse zero deltas");
 
   const { manifest, zip } = await parseBackupZipFromReader(backupUri, readNodeFileAsBase64);
   assert.equal(manifest.schema, "bead-count-backup", "backup file URI schema mismatch");
@@ -128,6 +140,8 @@ const main = async () => {
     passed: true,
     inputs: {
       excelUri,
+      missingAmountExcelUri,
+      emptyExcelUri,
       backupUri,
       incompleteBackupUri,
       missingPatternImageBackupUri,
@@ -140,6 +154,8 @@ const main = async () => {
     checks: [
       "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
       "parsed Excel deltas match the Web picker fixture used by UI tests",
+      "parseExcelDeltasFromReader ignores missing, zero, and fractional rows in the file:// Excel fixture",
+      "parseExcelDeltasFromReader returns zero rows for an empty file:// Excel fixture",
       "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
       "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
       "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
@@ -157,6 +173,12 @@ const main = async () => {
         coco: delta.coco,
         delta: delta.delta,
       })),
+      missingAmountExcelDeltas: missingAmountExcelDeltas.map((delta) => ({
+        mard: delta.mard,
+        coco: delta.coco,
+        delta: delta.delta,
+      })),
+      emptyExcelDeltaCount: emptyExcelDeltas.length,
       backup: {
         schema: manifest.schema,
         version: manifest.version,

@@ -250,6 +250,7 @@ const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
 const expectedNativeDeviceCaseIds = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
+  "native-excel-import",
   "native-backup-import",
   "native-export-share-sheets",
   "native-runtime-responsiveness",
@@ -259,6 +260,21 @@ const expectedNativeDeviceCaseIds = [
 const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDeviceCaseIds)[number], RegExp[]> = {
   "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
   "native-pattern-downloaded-webp": [/WebP/, /picker/i, /success or failure/i, /no silent hang/i, /responsiveness/i],
+  "native-excel-import": [
+    /target inventory/i,
+    /completion notice/i,
+    /F2\s*\+11/,
+    /B2\s*\+4/,
+    /C5\s*-2/,
+    /missing/i,
+    /zero/i,
+    /fractional/i,
+    /B2\s*\+6/,
+    /empty Excel/i,
+    /DocumentPicker/i,
+    /busy/i,
+    /responsiveness/i,
+  ],
   "native-backup-import": [
     /target account/i,
     /completion notice/i,
@@ -1295,6 +1311,8 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
   checks: string[];
   results: {
     excelDeltas: Array<{ mard: string; coco: string; delta: number }>;
+    missingAmountExcelDeltas: Array<{ mard: string; coco: string; delta: number }>;
+    emptyExcelDeltaCount: number;
     backup: {
       schema: string;
       version: number;
@@ -2811,6 +2829,16 @@ assert(
 );
 assert.equal(nativeFileHelperReport.passed, true, "native file helper report must pass");
 assert(nativeFileHelperReport.checks.length >= 4, "native file helper report must include file parsing checks");
+assert(
+  nativeFileHelperReport.checks.includes(
+    "parseExcelDeltasFromReader ignores missing, zero, and fractional rows in the file:// Excel fixture",
+  ),
+  "native file helper report must include missing/zero/fractional Excel row filtering coverage",
+);
+assert(
+  nativeFileHelperReport.checks.includes("parseExcelDeltasFromReader returns zero rows for an empty file:// Excel fixture"),
+  "native file helper report must include empty Excel fixture coverage",
+);
 assert.deepEqual(
   nativeFileHelperReport.results.excelDeltas.map((delta) => [delta.mard, delta.coco, delta.delta]),
   [
@@ -2820,6 +2848,12 @@ assert.deepEqual(
   ],
   "native file helper Excel deltas changed unexpectedly",
 );
+assert.deepEqual(
+  nativeFileHelperReport.results.missingAmountExcelDeltas,
+  [{ mard: "B2", coco: "F08", delta: 6 }],
+  "native file helper missing-amount Excel deltas changed unexpectedly",
+);
+assert.equal(nativeFileHelperReport.results.emptyExcelDeltaCount, 0, "native file helper empty Excel fixture should parse no rows");
 assert.equal(nativeFileHelperReport.results.backup.schema, "bead-count-backup", "native file helper backup schema mismatch");
 assert.equal(nativeFileHelperReport.results.backup.inventoryCount, 2, "native file helper backup inventory mismatch");
 assert.equal(nativeFileHelperReport.results.backup.patternCount, 1, "native file helper backup pattern mismatch");
@@ -3801,6 +3835,9 @@ assert.deepEqual(
   [
     "generated-grid-pattern",
     "pixelbeads-cute-cat-webp",
+    "web-import-deltas",
+    "web-missing-amount-deltas",
+    "web-empty-deltas",
     "web-import-backup",
     "web-incomplete-backup",
     "web-missing-pattern-image-backup",
@@ -4613,6 +4650,7 @@ assert(
 const requiredManualNativeCaseIds = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
+  "native-excel-import",
   "native-backup-import",
   "native-export-share-sheets",
   "native-runtime-responsiveness",
@@ -4715,6 +4753,7 @@ const requiredManualNegativeCases = [
   "passed-human-review-screenshot-status-serial-mismatch",
   "passed-human-review-screenshot-status-stale-sha",
   "passed-missing-semantic-outcome",
+  "passed-missing-excel-import-outcome",
   "passed-missing-backup-missing-image-outcome",
   "passed-missing-backup-dirty-sanitization-outcome",
   "passed-missing-backup-invalid-fixtures-outcome",

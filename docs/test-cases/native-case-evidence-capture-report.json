@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-07-28T18:37:43.437Z",
+  "generatedAt": "2026-07-28T18:50:15.270Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "f07001978bb8400605ad98e2f709996c4006e329b93bfa1260134dc76758980a"
+      "sha256": "c2c6308dbdd53618fb604c53030eae7b9e0590583a350ef7f30799fe7b9b2801"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7476b7b7043d79f4ff07ca104e40bb34bc418be8232a68937c39c66d99e0697c"
+      "sha256": "4fe9ed3ad8377bae813348c03f8a390c1fd2ea3fe6c289d551aa93426979c96b"
     }
   ],
   "passed": true,
   "plan": "docs/test-cases/manual-native-plan.json",
-  "caseCount": 7,
+  "caseCount": 8,
   "selectedCaseId": "native-pattern-generated-grid",
   "captureLabel": "snapshot",
   "adb": {
@@ -30,6 +30,7 @@
   "commandExamples": {
     "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
     "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=detail npm run test:native-case-evidence",
+    "native-excel-import": "CASE_ID=native-excel-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
     "native-backup-import": "CASE_ID=native-backup-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
     "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
     "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=detail npm run test:native-case-evidence",
@@ -39,6 +40,7 @@
   "notesTemplates": {
     "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
     "native-pattern-downloaded-webp": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+    "native-excel-import": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
     "native-backup-import": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
     "native-export-share-sheets": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
     "native-runtime-responsiveness": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",

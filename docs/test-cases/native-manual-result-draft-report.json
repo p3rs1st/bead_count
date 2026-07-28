@@ -1,29 +1,30 @@
 {
-  "generatedAt": "2026-07-28T18:37:43.714Z",
+  "generatedAt": "2026-07-28T18:50:15.550Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "52b002f3b76e2f3e2058d92ac2444d53cfc4061d624c000ca6bb6c8352bb5271"
+      "sha256": "e596033b233ffd78dfa44e93a15ba5349c5855a722391f5d9f21bfe5d881e2e5"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7476b7b7043d79f4ff07ca104e40bb34bc418be8232a68937c39c66d99e0697c"
+      "sha256": "4fe9ed3ad8377bae813348c03f8a390c1fd2ea3fe6c289d551aa93426979c96b"
     }
   ],
   "passed": true,
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
   "plan": "docs/test-cases/manual-native-plan.json",
-  "caseCount": 7,
+  "caseCount": 8,
   "resultStatus": {
     "overallStatus": "pending",
     "passed": 0,
-    "pending": 7,
+    "pending": 8,
     "blocked": 0,
     "failed": 0
   },
   "evidenceCounts": {
     "native-pattern-generated-grid": 9,
     "native-pattern-downloaded-webp": 9,
+    "native-excel-import": 13,
     "native-backup-import": 15,
     "native-export-share-sheets": 9,
     "native-runtime-responsiveness": 9,
@@ -42,6 +43,15 @@
       "Record the user-visible success or failure state.",
       "State that no silent hang occurred, or mark the case failed/blocked.",
       "Record responsiveness notes during image normalization or recognition."
+    ],
+    "native-excel-import": [
+      "Record the target inventory before Excel import.",
+      "Record the main Excel import completion notice and the three processed bead colors.",
+      "Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.",
+      "Record that missing, zero, and fractional Excel rows were ignored.",
+      "Confirm the missing-amount workbook applied only the valid B2 +6 row.",
+      "Record the empty Excel import failure notice and unchanged inventory.",
+      "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
     ],
     "native-backup-import": [
       "Record the target account before import.",

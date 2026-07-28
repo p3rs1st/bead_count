@@ -628,6 +628,15 @@ const passedOutcomeRequirements: Record<string, Array<{ label: string; pattern: 
     { label: "user-visible success or failure", pattern: /success|succeeded|failure|failed|user-visible/i },
     { label: "no silent hang", pattern: /no silent hang|without a silent hang|没有无提示卡住/i },
   ],
+  "native-excel-import": [
+    { label: "Excel target inventory", pattern: /target inventory|before Excel|导入前.*库存/i },
+    { label: "Excel completion notice", pattern: /completion notice|Excel 已导入|完成提示/i },
+    { label: "main Excel deltas", pattern: /F2\s*\+11|B2\s*\+4|C5\s*-2/i },
+    { label: "Excel filtered invalid rows", pattern: /missing|zero|fractional|ignored|缺失|0|小数|忽略/i },
+    { label: "missing-amount valid row", pattern: /B2\s*\+6|valid B2|有效.*B2/i },
+    { label: "empty Excel failure", pattern: /empty Excel|没有可导入的记录|failure notice/i },
+    { label: "Excel responsiveness", pattern: /DocumentPicker|busy|responsiveness|响应|忙态/i },
+  ],
   "native-backup-import": [
     { label: "backup import completion notice", pattern: /completion notice|数据已导入|import complete/i },
     { label: "inventory or pattern merge", pattern: /inventory|pattern|库存|图纸/i },

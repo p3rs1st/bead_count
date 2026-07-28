@@ -103,6 +103,15 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
     "Whether any silent hang occurred",
     "Responsiveness notes during image normalization or recognition",
   ],
+  "native-excel-import": [
+    "Target inventory before Excel import",
+    "Main Excel import completion notice and three processed bead colors",
+    "Whether F2 +11, B2 +4, and C5 -2 were applied to the active account",
+    "Whether missing, zero, and fractional Excel rows were ignored",
+    "Whether the missing-amount workbook applied only the valid B2 +6 row",
+    "Empty Excel import failure notice and unchanged inventory",
+    "DocumentPicker behavior, busy labels, and responsiveness during Excel imports",
+  ],
   "native-backup-import": [
     "Target account before import",
     "Backup import completion notice",

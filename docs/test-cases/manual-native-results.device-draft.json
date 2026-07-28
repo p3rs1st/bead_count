@@ -63,6 +63,38 @@
       "observations": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
+      "caseId": "native-excel-import",
+      "status": "pending",
+      "tester": "TODO: tester name after real-device execution",
+      "executedAt": "TODO: ISO timestamp after real-device execution",
+      "environment": "TODO: Android device or stable simulator model, Android OS/SDK version, app package com.anonymous.bead_count, and app build or source revision",
+      "evidence": [
+        "docs/test-cases/native-device-evidence/adb-devices.txt",
+        "docs/test-cases/native-device-evidence/device-props.txt",
+        "docs/test-cases/native-device-evidence/screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/current-screen.png",
+        "docs/test-cases/native-device-evidence/native-excel-import-before.png",
+        "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
+        "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
+        "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
+        "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-excel-import-notes.txt"
+      ],
+      "requiredOutcomeNotes": [
+        "Record the target inventory before Excel import.",
+        "Record the main Excel import completion notice and the three processed bead colors.",
+        "Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.",
+        "Record that missing, zero, and fractional Excel rows were ignored.",
+        "Confirm the missing-amount workbook applied only the valid B2 +6 row.",
+        "Record the empty Excel import failure notice and unchanged inventory.",
+        "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
+      ],
+      "observations": "TODO: execute 'Native inventory Excel import through DocumentPicker' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+    },
+    {
       "caseId": "native-backup-import",
       "status": "pending",
       "tester": "TODO: tester name after real-device execution",

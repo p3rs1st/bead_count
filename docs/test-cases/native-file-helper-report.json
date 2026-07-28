@@ -1,8 +1,10 @@
 {
-  "generatedAt": "2026-07-28T18:37:00.857Z",
+  "generatedAt": "2026-07-28T18:49:34.235Z",
   "passed": true,
   "inputs": {
     "excelUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-deltas.xlsx",
+    "missingAmountExcelUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+    "emptyExcelUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-empty-deltas.xlsx",
     "backupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-import-backup.zip",
     "incompleteBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-incomplete-backup.zip",
     "missingPatternImageBackupUri": "file:///data00/home/liucaiyu/bead_count/docs/test-cases/ui/web-missing-pattern-image-backup.zip",
@@ -15,6 +17,8 @@
   "checks": [
     "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
     "parsed Excel deltas match the Web picker fixture used by UI tests",
+    "parseExcelDeltasFromReader ignores missing, zero, and fractional rows in the file:// Excel fixture",
+    "parseExcelDeltasFromReader returns zero rows for an empty file:// Excel fixture",
     "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
     "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
     "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
@@ -44,6 +48,14 @@
         "delta": -2
       }
     ],
+    "missingAmountExcelDeltas": [
+      {
+        "mard": "B2",
+        "coco": "F08",
+        "delta": 6
+      }
+    ],
+    "emptyExcelDeltaCount": 0,
     "backup": {
       "schema": "bead-count-backup",
       "version": 1,

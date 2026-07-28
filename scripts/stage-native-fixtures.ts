@@ -40,6 +40,24 @@ const fixtures: Fixture[] = [
     purpose: "Native ImagePicker downloaded Pixelbeads WebP fixture.",
   },
   {
+    id: "web-import-deltas",
+    localPath: "docs/test-cases/ui/web-import-deltas.xlsx",
+    deviceFileName: "web-import-deltas.xlsx",
+    purpose: "Native DocumentPicker Excel delta import fixture.",
+  },
+  {
+    id: "web-missing-amount-deltas",
+    localPath: "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+    deviceFileName: "web-missing-amount-deltas.xlsx",
+    purpose: "Native DocumentPicker Excel import row-filtering fixture.",
+  },
+  {
+    id: "web-empty-deltas",
+    localPath: "docs/test-cases/ui/web-empty-deltas.xlsx",
+    deviceFileName: "web-empty-deltas.xlsx",
+    purpose: "Native DocumentPicker empty Excel import failure fixture.",
+  },
+  {
     id: "web-import-backup",
     localPath: "docs/test-cases/ui/web-import-backup.zip",
     deviceFileName: "web-import-backup.zip",

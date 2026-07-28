@@ -274,6 +274,15 @@ Environment: ${PASSED_ENVIRONMENT}
 Evidence reviewed: base adb/device screenshots plus case-specific native picker/result screenshot evidence.
 WebP picker result was user-visible success. The native picker accepted or normalized the WebP fixture, recognition returned a visible result, and there was no silent hang.
 `,
+  "native-excel-import":
+    `Tester: negative verifier
+Executed at: 2026-07-28T00:31:30Z
+Environment: ${PASSED_ENVIRONMENT}
+Evidence reviewed: base adb/device screenshots plus case-specific native Excel import evidence.
+Target inventory before Excel import was recorded. The main Excel import showed a completion notice and processed three bead colors; F2 +11, B2 +4, and C5 -2 were applied to the active account.
+The missing-amount workbook ignored missing, zero, and fractional rows and applied only the valid B2 +6 row. The empty Excel import showed a failure notice and inventory stayed unchanged.
+DocumentPicker behavior, busy labels, and responsiveness were observed during Excel imports with no silent hang.
+`,
   "native-backup-import":
     `Tester: negative verifier
 Executed at: 2026-07-28T00:32:00Z
@@ -1470,6 +1479,38 @@ const negativeCases: NegativeCase[] = [
             `Environment: ${PASSED_ENVIRONMENT}`,
             "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
             "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.",
+          ].join("\n"),
+        ),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-missing-excel-import-outcome",
+    expectedError: /native-excel-import passed outcome must mention main Excel deltas/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-excel-import");
+      assert(target, "native-excel-import result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:31:30Z",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "Evidence reviewed: base adb/device screenshots plus case-specific native Excel import evidence.",
+            "Target inventory before Excel import was recorded. The main Excel import showed a completion notice and processed three bead colors.",
+            "The missing-amount workbook ignored missing, zero, and fractional rows and applied only the valid B2 +6 row. The empty Excel import showed a failure notice and inventory stayed unchanged.",
+            "DocumentPicker behavior, busy labels, and responsiveness were observed during Excel imports with no silent hang.",
           ].join("\n"),
         ),
         makeCaseSpecificImageEvidence(target.caseId),

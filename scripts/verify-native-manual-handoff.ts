@@ -35,6 +35,7 @@ const BASE_DEVICE_EVIDENCE = [
 const REQUIRED_CASE_IDS = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
+  "native-excel-import",
   "native-backup-import",
   "native-export-share-sheets",
   "native-runtime-responsiveness",

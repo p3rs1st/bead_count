@@ -119,6 +119,8 @@ Artifacts written by the verification commands:
 - `docs/test-cases/ui/mobile-persistence-report.json`
 - `docs/test-cases/ui/mobile-layout-audit-report.json`
 - `docs/test-cases/ui/web-import-deltas.xlsx`
+- `docs/test-cases/ui/web-missing-amount-deltas.xlsx`
+- `docs/test-cases/ui/web-empty-deltas.xlsx`
 - `docs/test-cases/ui/web-import-backup.zip`
 - `docs/test-cases/ui/web-incomplete-backup.zip`
 - `docs/test-cases/ui/web-missing-pattern-image-backup.zip`
@@ -459,7 +461,7 @@ Current native unblocker assessment is saved in `docs/test-cases/native-unblocke
 
 Current native device evidence collection is saved in `docs/test-cases/native-device-evidence-report.json`. With no device connected, it records a blocked no-device result. After connecting a real Android device or stable emulator, run `npm run test:native-device-evidence` to capture device properties, package state, foreground focus, screenshot, and logcat artifacts under `docs/test-cases/native-device-evidence/`; then execute the manual cases and update `docs/test-cases/manual-native-results.json`.
 
-Current native fixture staging is saved in `docs/test-cases/native-fixture-staging-report.json`. With no device connected, it records a blocked no-device result while verifying the local fixture files. After connecting a target, run `npm run test:native-fixture-staging` so the image, valid backup, incomplete-backup, missing-pattern-image backup, dirty-backup, invalid-backup, corrupt-manifest backup, missing-manifest backup, and incompatible-backup fixtures are available under `/sdcard/Download/bead-count-test-fixtures/` for native picker selection.
+Current native fixture staging is saved in `docs/test-cases/native-fixture-staging-report.json`. With no device connected, it records a blocked no-device result while verifying the local fixture files. After connecting a target, run `npm run test:native-fixture-staging` so the image, Excel import, Excel row-filtering, empty Excel, valid backup, incomplete-backup, missing-pattern-image backup, dirty-backup, invalid-backup, corrupt-manifest backup, missing-manifest backup, and incompatible-backup fixtures are available under `/sdcard/Download/bead-count-test-fixtures/` for native picker selection.
 
 Current native app launch preparation is saved in `docs/test-cases/native-app-launch-prep-report.json`. With no device connected, it records a blocked no-device result. After connecting a target, run `npm run test:native-app-launch-prep` to install the current APK, foreground `com.anonymous.bead_count/.MainActivity`, and capture launch artifacts before running the manual cases.
 

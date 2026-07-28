@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-28T18:37:51.767Z",
+  "generatedAt": "2026-07-28T18:50:23.539Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-readiness.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "7476b7b7043d79f4ff07ca104e40bb34bc418be8232a68937c39c66d99e0697c"
+      "sha256": "4fe9ed3ad8377bae813348c03f8a390c1fd2ea3fe6c289d551aa93426979c96b"
     },
     {
       "file": "docs/test-cases/android-emulator-probe-report.json",
@@ -457,6 +457,24 @@
     {
       "id": "pixelbeads-cute-cat-webp",
       "path": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "required": true,
+      "present": true
+    },
+    {
+      "id": "web-import-deltas",
+      "path": "docs/test-cases/ui/web-import-deltas.xlsx",
+      "required": true,
+      "present": true
+    },
+    {
+      "id": "web-missing-amount-deltas",
+      "path": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+      "required": true,
+      "present": true
+    },
+    {
+      "id": "web-empty-deltas",
+      "path": "docs/test-cases/ui/web-empty-deltas.xlsx",
       "required": true,
       "present": true
     },

@@ -61,6 +61,13 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-result.png`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-notes.txt`,
   ],
+  "native-excel-import": [
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-before.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-after-main.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-filtered-rows.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-empty-failure.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-notes.txt`,
+  ],
   "native-backup-import": [
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-before.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-after.png`,
@@ -110,6 +117,15 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
     "Record the user-visible success or failure state.",
     "State that no silent hang occurred, or mark the case failed/blocked.",
     "Record responsiveness notes during image normalization or recognition.",
+  ],
+  "native-excel-import": [
+    "Record the target inventory before Excel import.",
+    "Record the main Excel import completion notice and the three processed bead colors.",
+    "Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.",
+    "Record that missing, zero, and fractional Excel rows were ignored.",
+    "Confirm the missing-amount workbook applied only the valid B2 +6 row.",
+    "Record the empty Excel import failure notice and unchanged inventory.",
+    "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports.",
   ],
   "native-backup-import": [
     "Record the target account before import.",
