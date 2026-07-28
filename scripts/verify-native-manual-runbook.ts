@@ -259,6 +259,7 @@ const requiredLiterals = [
   "summary.executionWindow` must be a start/end ISO-like timestamp range",
   "summary.overallStatus",
   "summary.completionClaim",
+  "A `passed` summary must not retain blocked-runtime language",
   "manual-native-results.device-draft.json",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "rejects `manual-native-results.template.json`, `manual-native-results.device-draft.json`, the live `manual-native-results.json`, report-shaped files, and malformed manual result objects as direct sources",

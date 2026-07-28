@@ -190,6 +190,13 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
   ensureTemporaryBaseDeviceEvidence();
   return [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, notesEvidence, makeCaseSpecificImageEvidence(caseId)];
 };
+const markSummaryPassed = (results: ManualResults) => {
+  results.summary.overallStatus = "passed";
+  results.summary.completionClaim = "All required native/manual cases passed with real-device evidence in this negative verifier fixture.";
+  results.summary.testedBy = "TRAE CLI";
+  results.summary.executionWindow = "2026-07-28T00:00:00Z/2026-07-28T00:01:00Z";
+  results.summary.environments = ["Real Android device fixture for negative verifier"];
+};
 
 const ensureTemplateEvidence = () => {
   const absolutePath = path.join(process.cwd(), TEMPLATE_EVIDENCE);
@@ -288,7 +295,7 @@ const negativeCases: NegativeCase[] = [
     id: "passed-still-blocked",
     expectedError: /passed observations still describe a blocker/,
     mutate: (results) => {
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
@@ -303,12 +310,26 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-summary-still-blocked",
+    expectedError: /manual summary passed state still describes blocked runtime evidence/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      results.summary.completionClaim = "All cases passed, but no real-device evidence was recorded.";
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
     id: "passed-flat-png-evidence",
     expectedError: /PNG evidence is visually too flat/,
     mutate: (results) => {
       const flatPngPath = path.join(TEMP_DIR, "flat-evidence.png");
       writeFlatPng(flatPngPath);
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
@@ -321,7 +342,7 @@ const negativeCases: NegativeCase[] = [
     id: "passed-missing-base-device-evidence",
     expectedError: /passed evidence must include docs\/test-cases\/native-device-evidence\/adb-devices\.txt/,
     mutate: (results) => {
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
@@ -334,7 +355,7 @@ const negativeCases: NegativeCase[] = [
     id: "passed-only-notes-case-specific-evidence",
     expectedError: /passed evidence must include non-notes case-specific native evidence paths/,
     mutate: (results) => {
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
@@ -352,7 +373,7 @@ const negativeCases: NegativeCase[] = [
     id: "passed-human-review-without-native-screen",
     expectedError: /human-visual-review passed evidence must include native screen image or video evidence/,
     mutate: (results) => {
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
@@ -374,7 +395,7 @@ const negativeCases: NegativeCase[] = [
     id: "passed-missing-semantic-outcome",
     expectedError: /passed outcome must mention F2=40 count/,
     mutate: (results) => {
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
@@ -399,7 +420,7 @@ const negativeCases: NegativeCase[] = [
     expectedError: /must not list template files as execution evidence/,
     mutate: (results) => {
       ensureTemplateEvidence();
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
@@ -416,7 +437,7 @@ const negativeCases: NegativeCase[] = [
     expectedError: /must not list template files as execution evidence/,
     mutate: (results) => {
       ensureTemplateEvidence();
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
@@ -437,7 +458,7 @@ const negativeCases: NegativeCase[] = [
     id: "passed-notes-template-warning",
     expectedError: /notes-template placeholder/,
     mutate: (results) => {
-      results.summary.overallStatus = "passed";
+      markSummaryPassed(results);
       for (const result of results.results) {
         result.status = "passed";
         result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";

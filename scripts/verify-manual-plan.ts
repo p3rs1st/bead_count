@@ -581,6 +581,12 @@ const manualCompletionAchieved = blockers.length === 0;
 
 if (results.summary.overallStatus === "passed") {
   assert(manualCompletionAchieved, "manual summary cannot be passed while required cases remain unpassed");
+  assert(
+    !/blocked|pending|cannot execute|could not execute|no real-device evidence|no adb device|FallbackHome|ANR|not usable|仍.*阻塞|无法执行|未完成/i.test(
+      `${results.summary.completionClaim}\n${results.summary.environments.join("\n")}`,
+    ),
+    "manual summary passed state still describes blocked runtime evidence",
+  );
 }
 if (manualCompletionAchieved) {
   assert(
