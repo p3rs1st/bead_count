@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-27T23:59:58.299Z",
+  "generatedAt": "2026-07-28T00:04:42.386Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "1629f072c8e42bed5ab13f3a8373083984481b21c4888eaad4d688d44f3d743f"
+      "sha256": "fe3f5e3fd358eb1a5ce6071ec28a1d213f78d4bae9200da184d374aeae046b86"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -23,13 +23,13 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "9322611042ba3b10aa724c290ec4e858c2b7aa4346c05113ee3db2062d37c6f2"
+      "sha256": "80e3f5734df91b8b0b23f13cab46fadf091364acde69de98b70976d1253e24b5"
     }
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "caf8aaacfdcc561c6f9d27d82c5f3ec790c1e8fd5e54bde675fc4cb8001cc3a4",
-  "caseCount": 9,
+  "caseCount": 10,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -186,6 +186,28 @@
       "passed": true
     },
     {
+      "id": "reject-malformed-result-object",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/malformed-result-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate result native-pattern-generated-grid must include evidence paths",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "rollback-after-postcheck-failure",
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/rollback-candidate.json",
       "exitCode": 1,
@@ -231,5 +253,5 @@
     }
   ],
   "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json",
-  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json."
+  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, malformed-result, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json."
 }

@@ -263,6 +263,7 @@ const requiredLiterals = [
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "rejects `manual-native-results.template.json`, `manual-native-results.device-draft.json`, the live `manual-native-results.json`, report-shaped files, and malformed manual result objects as direct sources",
   "report-shaped",
+  "malformed-result",
   "verifies post-apply verification failures roll back",
   "manualCompletionAchieved",
   "completionAchieved",
@@ -425,7 +426,7 @@ assert(
   "native manual result apply report limitation must keep the result write boundary explicit",
 );
 assert.equal(applyNegativeReport.passed, true, "native manual result apply negative report must pass");
-assert(applyNegativeReport.caseCount >= 9, "native manual result apply negative report must cover invalid candidates and rollback");
+assert(applyNegativeReport.caseCount >= 10, "native manual result apply negative report must cover invalid candidates and rollback");
 assert.deepEqual(
   applyNegativeReport.cases.filter((caseResult) => !caseResult.passed),
   [],
@@ -437,7 +438,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, and missing candidates/.test(applyNegativeReport.limitation) &&
+  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, malformed-result, and missing candidates/.test(applyNegativeReport.limitation) &&
     /rolls back post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",

@@ -47,6 +47,7 @@ const copiedDraftPath = path.join(TEMP_DIR, "copied-device-draft.json");
 const copiedTemplatePath = path.join(TEMP_DIR, "copied-template.json");
 const invalidJsonCandidatePath = path.join(TEMP_DIR, "invalid-candidate.json");
 const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.json");
+const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 
@@ -96,6 +97,38 @@ const negativeCases: NegativeCase[] = [
     expectedError: /candidate must have schemaVersion 1/,
     prepare: () => {
       writeFileSync(reportShapeCandidatePath, readFileSync(path.join(ARTIFACT_DIR, "manual-native-plan-report.json")));
+    },
+  },
+  {
+    id: "reject-malformed-result-object",
+    candidatePath: malformedResultCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include evidence paths/,
+    prepare: () => {
+      writeFileSync(
+        malformedResultCandidatePath,
+        `${JSON.stringify(
+          {
+            schemaVersion: 1,
+            updatedAt: "2026-07-28",
+            summary: {
+              overallStatus: "blocked",
+              completionClaim: "Malformed candidate for apply negative verification.",
+              testedBy: "TRAE CLI",
+              executionWindow: "2026-07-28T00:00:00Z/2026-07-28T00:01:00Z",
+              environments: ["Malformed candidate fixture"],
+            },
+            results: [
+              {
+                caseId: "native-pattern-generated-grid",
+                status: "blocked",
+                observations: "Blocked malformed candidate fixture.",
+              },
+            ],
+          },
+          null,
+          2,
+        )}\n`,
+      );
     },
   },
   {
@@ -202,7 +235,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, report-shaped, malformed-result, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
