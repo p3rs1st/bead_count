@@ -248,8 +248,10 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
   ],
   "native-export-share-sheets": [
     "List inventory export, backup export, and pattern export outcomes.",
-    "Confirm a native share sheet opened.",
-    "Record the app completion notice after returning.",
+    "Confirm the inventory export native share sheet opened and returned to the app.",
+    "Confirm the backup export native share sheet opened and returned to the app.",
+    "Confirm the pattern export native share sheet opened and returned to the app.",
+    "Record the app completion notice after returning from export.",
   ],
   "native-runtime-responsiveness": [
     "Record recognition, backup import, and backup export responsiveness.",

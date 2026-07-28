@@ -216,6 +216,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - On an account with inventory and at least one recognized pattern, export inventory Excel, full backup ZIP, and a pattern workbook.
 - Capture the inventory export native share sheet, backup export native share sheet, pattern export native share sheet, and app completion notice after returning.
 - Suggested capture commands: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`, `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`, `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`, and `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`.
+- Keep the screenshot, matching screenshot status, UI hierarchy XML, and matching UI hierarchy status for each share sheet and completion state.
 - Notes must list all three export actions and whether each share sheet opened and returned cleanly.
 
 `native-runtime-responsiveness`:

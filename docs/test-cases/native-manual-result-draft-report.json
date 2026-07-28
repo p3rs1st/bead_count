@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T20:36:26.099Z",
+  "generatedAt": "2026-07-28T20:40:56.896Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "a6eafca17478aea9a37c1fbf9768305e7860e33d602022ff8c968911afec33e1"
+      "sha256": "bd8da7a3ef2e38ab6820fc2cac55b57d4360e1816c114918b7b0292663b04937"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "f658bc8f12f0da5357e2412f7c7d61eb1cc883e2415e70b064a776011a287b3c"
+      "sha256": "8cbbb5045e986155284f065cc92c4eeb4989c784348983414e775634ef4416bd"
     }
   ],
   "passed": true,
@@ -114,9 +114,11 @@
     ],
     "native-export-share-sheets": [
       "E1: Device or simulator platform and OS version",
-      "E2: Screenshot of at least one native share sheet",
-      "E3: Screenshot of app completion notice after export",
-      "E4: Notes listing all three export actions"
+      "E2: Screenshot and UI hierarchy of inventory export native share sheet",
+      "E3: Screenshot and UI hierarchy of backup export native share sheet",
+      "E4: Screenshot and UI hierarchy of pattern export native share sheet",
+      "E5: Screenshot and UI hierarchy of app completion notice after export",
+      "E6: Notes listing all three export actions and return behavior"
     ],
     "native-runtime-responsiveness": [
       "E1: Device or simulator platform and OS version",
@@ -176,8 +178,10 @@
     ],
     "native-export-share-sheets": [
       "List inventory export, backup export, and pattern export outcomes.",
-      "Confirm a native share sheet opened.",
-      "Record the app completion notice after returning."
+      "Confirm the inventory export native share sheet opened and returned to the app.",
+      "Confirm the backup export native share sheet opened and returned to the app.",
+      "Confirm the pattern export native share sheet opened and returned to the app.",
+      "Record the app completion notice after returning from export."
     ],
     "native-runtime-responsiveness": [
       "Record recognition, backup import, and backup export responsiveness.",

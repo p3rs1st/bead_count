@@ -280,14 +280,18 @@
       ],
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of at least one native share sheet",
-        "E3: Screenshot of app completion notice after export",
-        "E4: Notes listing all three export actions"
+        "E2: Screenshot and UI hierarchy of inventory export native share sheet",
+        "E3: Screenshot and UI hierarchy of backup export native share sheet",
+        "E4: Screenshot and UI hierarchy of pattern export native share sheet",
+        "E5: Screenshot and UI hierarchy of app completion notice after export",
+        "E6: Notes listing all three export actions and return behavior"
       ],
       "requiredOutcomeNotes": [
         "List inventory export, backup export, and pattern export outcomes.",
-        "Confirm a native share sheet opened.",
-        "Record the app completion notice after returning."
+        "Confirm the inventory export native share sheet opened and returned to the app.",
+        "Confirm the backup export native share sheet opened and returned to the app.",
+        "Confirm the pattern export native share sheet opened and returned to the app.",
+        "Record the app completion notice after returning from export."
       ],
       "observations": "TODO: execute 'Native inventory, backup, and pattern export share sheets' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },

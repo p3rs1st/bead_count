@@ -950,7 +950,9 @@ const passedOutcomeRequirements: Record<string, Array<{ label: string; pattern: 
     { label: "inventory export", pattern: /inventory export|库存.*导出/i },
     { label: "backup export", pattern: /backup export|备份.*导出/i },
     { label: "pattern export", pattern: /pattern export|图纸.*导出/i },
-    { label: "native share sheet", pattern: /share sheet|分享面板/i },
+    { label: "inventory native share sheet", pattern: /inventory export.*share sheet|share sheet.*inventory export|库存.*分享面板|分享面板.*库存/i },
+    { label: "backup native share sheet", pattern: /backup export.*share sheet|share sheet.*backup export|备份.*分享面板|分享面板.*备份/i },
+    { label: "pattern native share sheet", pattern: /pattern export.*share sheet|share sheet.*pattern export|图纸.*分享面板|分享面板.*图纸/i },
     { label: "completion notice", pattern: /completion notice|完成提示/i },
   ],
   "native-runtime-responsiveness": [

@@ -1,45 +1,45 @@
 {
-  "generatedAt": "2026-07-28T20:36:33.190Z",
+  "generatedAt": "2026-07-28T20:41:04.033Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "a4a80015ceb3e1e110fbacfbbe89fa2196ac05d2561f9a0253293d8005f5ed17"
+      "sha256": "c2fd85158f6acb30744ab6cd15c70be2818fd23707b7f8d5b8986da9d1715ffd"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "d577aa640d0f34099d0e856f3c1c4812da66b9d5313a42557564f67b73d079b9"
+      "sha256": "960987490fcf4709676a94e3b8dd42690343dc27bf095a65ec75b36f15bceacf"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
-      "sha256": "f658bc8f12f0da5357e2412f7c7d61eb1cc883e2415e70b064a776011a287b3c"
+      "sha256": "8cbbb5045e986155284f065cc92c4eeb4989c784348983414e775634ef4416bd"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "09592747de0966a157650e0c1a6617121a5bfa7e7c739f917bf2bc251f8efdc0"
+      "sha256": "666a16f0a00fea181a1d7ac9c364c71f77139a5c8291d1616e4d4c3901e0c388"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "3cd72f0d79afafdef0af72c19f9a5a96eb7e5b596612b50d3c03a49c442c27a1"
+      "sha256": "eca84ff427ef1d0fbaeefcb0f54a8b9b6b06e7231e9b008b49dc7f79660f209a"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "351d06c5b7d47afaab4f4c53122891d62c158ef3d34393430bb19960450864f6"
+      "sha256": "938d528ab5cf671312e9bae3984d3204dd334456cb49be002babe30fe64606e9"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "340733b44b35e9ced5ba6daeadb1fd1d26932d8202bf93f397ee114e08183feb"
+      "sha256": "1af3c197293c70fdc58cef9a64cabc614048405066de999362ce7beb83ce04d8"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "581295c98312ca2a0e12a45c4a10b2be8cf9229c4113bda86b9167f90f6eca21"
+      "sha256": "3567884438688def68e5ebaf7e6c40e7074fb4cb4acddbf37ebd9993dbfa08c2"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "7becd402cb4e1a27c14e2f94c8aff9e351b7e165d887453523a6c9e00ee143a5"
+      "sha256": "45193abffc18bb32208ae9c74127fbe2b2597924fa965b39a896472fa9be6f70"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "d6d4c11f5cf3cd89cfb2a76aa8e78fe2f5341d543c49c1e37a88bbe1202c0a6d"
+      "sha256": "3ab7b7334616606f94afd64f5a7550e25628e42d73a7f628c5d43abda2facbcd"
     }
   ],
   "passed": true,
@@ -89,7 +89,7 @@
       "id": "native-export-share-sheets",
       "category": "native-export",
       "fixtureCount": 0,
-      "requiredEvidenceCount": 4,
+      "requiredEvidenceCount": 6,
       "runbookOccurrences": 16
     },
     {
@@ -302,9 +302,11 @@
       ],
       "native-export-share-sheets": [
         "E1: Device or simulator platform and OS version",
-        "E2: Screenshot of at least one native share sheet",
-        "E3: Screenshot of app completion notice after export",
-        "E4: Notes listing all three export actions"
+        "E2: Screenshot and UI hierarchy of inventory export native share sheet",
+        "E3: Screenshot and UI hierarchy of backup export native share sheet",
+        "E4: Screenshot and UI hierarchy of pattern export native share sheet",
+        "E5: Screenshot and UI hierarchy of app completion notice after export",
+        "E6: Notes listing all three export actions and return behavior"
       ],
       "native-runtime-responsiveness": [
         "E1: Device or simulator platform and OS version",
@@ -364,8 +366,10 @@
       ],
       "native-export-share-sheets": [
         "List inventory export, backup export, and pattern export outcomes.",
-        "Confirm a native share sheet opened.",
-        "Record the app completion notice after returning."
+        "Confirm the inventory export native share sheet opened and returned to the app.",
+        "Confirm the backup export native share sheet opened and returned to the app.",
+        "Confirm the pattern export native share sheet opened and returned to the app.",
+        "Record the app completion notice after returning from export."
       ],
       "native-runtime-responsiveness": [
         "Record recognition, backup import, and backup export responsiveness.",
