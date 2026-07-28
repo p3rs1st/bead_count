@@ -516,9 +516,10 @@ export default function App() {
       ? '未找到该色号'
       : '请选择或输入 MARD/COCO 色号';
   const queryResultCount = queryColor ? String(queryInventoryItem?.count ?? 0) : '-';
+  const queryReplenishAmount = queryColor ? Math.max(0, lowStockThreshold - (queryInventoryItem?.count ?? 0)) : 0;
   const queryResultStatus = queryColor
     ? (queryInventoryItem?.count ?? 0) <= lowStockThreshold
-      ? `低库存 · 建议补到 ${lowStockThreshold} 个`
+      ? `低库存 · 建议补到 ${lowStockThreshold} 个 · 需补 ${queryReplenishAmount}`
       : '库存充足'
     : hasQueryInput
       ? '无法判断库存状态'
@@ -701,6 +702,15 @@ export default function App() {
       return;
     }
     selectInventoryItemForEdit(queryColor.mard, queryColor.coco);
+  };
+
+  const fillQueryColorToBatch = () => {
+    if (!queryColor || queryReplenishAmount <= 0 || isActionBusy()) {
+      return;
+    }
+    setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);
+    setBatchDelta('');
+    notify('已填入查询颜色', `${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。`, 'info');
   };
 
   const fillLowStockToBatch = () => {
@@ -1331,6 +1341,16 @@ export default function App() {
                 onPress={selectQueryColorForEdit}
               >
                 <Text style={[styles.compactSecondaryButtonText, (!queryColor || isBusy) && styles.disabledButtonText]}>编辑</Text>
+              </Pressable>
+              <Pressable
+                style={[styles.compactSecondaryButton, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButton]}
+                disabled={!queryColor || queryReplenishAmount <= 0 || isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="补齐查询颜色"
+                accessibilityState={{ disabled: !queryColor || queryReplenishAmount <= 0 || isBusy, busy: isBusy }}
+                onPress={fillQueryColorToBatch}
+              >
+                <Text style={[styles.compactSecondaryButtonText, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButtonText]}>补齐</Text>
               </Pressable>
             </View>
 

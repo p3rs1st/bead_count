@@ -743,11 +743,23 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("低库存 · 建议补到 10 个")).toBeVisible();
+  await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 0")).toBeVisible();
+  await expect(page.getByLabel("补齐查询颜色")).toHaveAttribute("aria-disabled", "true");
   await page.getByLabel("编辑查询颜色").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("B2");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("F08");
+
+  await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 3")).toBeVisible();
+  await page.getByLabel("补齐查询颜色").click();
+  await expect(operationNotice(page)).toContainText("已填入查询颜色");
+  await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 3 个。");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByPlaceholder("新账号名称").fill("新账号");
@@ -787,6 +799,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "invalid batch inventory edit shows failure notice and preserves inventory",
         "COCO query through UI",
         "query result shows low-stock status",
+        "query result shows exact replenishment amount",
+        "query result can fill replenishment batch row",
         "query result fills single-edit inputs",
         "unknown color query shows an explicit empty state",
         "unknown color query shows no stock status",
