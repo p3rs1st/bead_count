@@ -668,7 +668,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 20,
+    sourceCheckCount: 22,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -832,6 +832,7 @@ const expectedFeatureEntryEvidence = [
       "invalid batch inventory edit preserves editable input without entering save busy state",
       "reselecting the active account preserves transient inventory inputs",
       "account creation save failure keeps typed name and active account",
+      "new account name input can be cleared after save failure",
       "account switch save failure keeps active account and transient inputs",
     ],
     screenshotCount: 2,

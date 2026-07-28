@@ -1564,6 +1564,13 @@ export default function App() {
     });
   };
 
+  const clearAccountNameInput = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setAccountName('');
+  };
+
   const switchAccount = async (accountId: string) => {
     if (isActionBlockedByBusy()) {
       return;
@@ -2408,14 +2415,26 @@ export default function App() {
                 </View>
               );
             })}
-            <TextInput
-              style={[styles.inputFull, isBusy && styles.disabledInput]}
-              placeholder="新账号名称"
-              value={accountName}
-              onChangeText={setAccountName}
-              editable={!isBusy}
-              accessibilityState={{ disabled: isBusy, busy: isBusy }}
-            />
+            <View style={styles.row}>
+              <TextInput
+                style={[styles.inputFull, styles.accountNameInput, isBusy && styles.disabledInput]}
+                placeholder="新账号名称"
+                value={accountName}
+                onChangeText={setAccountName}
+                editable={!isBusy}
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              />
+              <Pressable
+                style={[styles.compactSecondaryButton, (!accountName.trim() || isBusy) && styles.disabledButton]}
+                disabled={!accountName.trim() || isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="清空新账号名称"
+                accessibilityState={{ disabled: !accountName.trim() || isBusy, busy: isBusy }}
+                onPress={clearAccountNameInput}
+              >
+                <Text style={[styles.compactSecondaryButtonText, (!accountName.trim() || isBusy) && styles.disabledButtonText]}>清空</Text>
+              </Pressable>
+            </View>
             <Pressable
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}
@@ -3012,6 +3031,9 @@ const styles = StyleSheet.create({
     color: '#1C242C',
   },
   patternNameInput: {
+    flex: 1,
+  },
+  accountNameInput: {
     flex: 1,
   },
   singleAmountInput: {

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T21:07:24.409Z",
+  "generatedAt": "2026-07-28T21:14:28.262Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "64405f40d444ea02bec5f5e1a42723c4196710cfe43143250f0238c2d602f74d"
+      "sha256": "0f403b2df2fa78ab49212ad2701dc5e2a1a744b48baf91303a500dd0a5e1e147"
     },
     {
       "file": "App.tsx",
-      "sha256": "1fdc23ba39e3ded53d88c9fb1e304300ae1c669c9efb2140f7cdc8db4e78ecad"
+      "sha256": "968823ae9a262e18f1fd69a06e957df87191743113a0da29a337931060cc7a3d"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5a83b3b2824bd5b680a692b1739077558a24c7c783fac8fe25ea4d388c8d074b"
+      "sha256": "fb1cea08ed4bf3655460c3a68adf035e257a1457f7caac9a9eb7044e648e32e7"
     }
   ],
   "contracts": [
@@ -235,7 +235,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 45,
+      "sourceCheckCount": 48,
       "reportEvidence": [
         {
           "reports": [

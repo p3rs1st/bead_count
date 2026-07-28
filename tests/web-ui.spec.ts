@@ -1203,14 +1203,18 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("H07");
 
   await page.getByText("账号", { exact: true }).click();
-  await page.getByPlaceholder("新账号名称").fill("失败账号");
+  const newAccountNameInput = page.getByPlaceholder("新账号名称");
+  const newAccountNameClearButton = page.getByLabel("清空新账号名称");
+  await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await newAccountNameInput.fill("失败账号");
+  await expect(newAccountNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await failNextStateSave(page, "模拟账号创建保存失败");
   await page.getByText("创建并切换", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("保存账号");
   await expect(operationNotice(page)).toContainText("模拟账号创建保存失败");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
-  await expect(page.getByPlaceholder("新账号名称")).toHaveValue("失败账号");
-  await expect(page.getByPlaceholder("新账号名称")).toBeEditable();
+  await expect(newAccountNameInput).toHaveValue("失败账号");
+  await expect(newAccountNameInput).toBeEditable();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(page.getByLabel("失败账号 切换")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
@@ -1224,7 +1228,10 @@ test("single and batch inventory edits plus account creation work from UI contro
     };
   }, STORAGE_KEY)).resolves.toEqual({ activeAccountId: "acct_default", accountNames: ["默认账号"] });
   await restoreStateSave(page);
-  await page.getByPlaceholder("新账号名称").fill("新账号");
+  await newAccountNameClearButton.click();
+  await expect(newAccountNameInput).toHaveValue("");
+  await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await newAccountNameInput.fill("新账号");
   await page.getByText("创建并切换", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已创建");
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
@@ -1333,6 +1340,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "invalid single inventory edit preserves editable input without entering save busy state",
         "invalid batch inventory edit shows actionable failure notice and preserves inventory",
         "invalid batch inventory edit preserves editable input without entering save busy state",
+        "new account name input can be cleared after save failure",
         "COCO query through UI",
         "query result shows low-stock status",
         "query result shows exact replenishment amount",
