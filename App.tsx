@@ -2085,6 +2085,7 @@ export default function App() {
                         style={[styles.secondaryButton, isBusy && styles.disabledButton]}
                         disabled={isBusy}
                         accessibilityRole="button"
+                        accessibilityLabel="填入低库存补货到批量输入"
                         accessibilityState={{ disabled: isBusy, busy: isBusy }}
                         onPress={fillLowStockToBatch}
                       >

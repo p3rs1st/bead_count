@@ -1059,7 +1059,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await lowStockTargetInput.fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
-  await page.getByText("补到 12 个", { exact: true }).click();
+  const fillLowStockToBatchButton = page.getByRole("button", { name: "填入低库存补货到批量输入" });
+  await fillLowStockToBatchButton.click();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nB2 F08 2");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +7");
@@ -1077,7 +1078,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 3");
 
-  await page.getByText("补到 10 个", { exact: true }).click();
+  await fillLowStockToBatchButton.click();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -1359,6 +1360,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock replenishment target can be reset to default",
         "fractional low stock replenishment target shows default-value hint",
         "low stock warning can generate replenishment batch rows",
+        "low stock replenishment action exposes an explicit batch-fill label",
         "inventory filters show all, empty, low-stock, enough, and empty states",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch palette shortcut clears stale shared amount",

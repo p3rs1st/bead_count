@@ -800,7 +800,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 11,
+    sourceCheckCount: 12,
     reportCount: 2,
   },
   {
@@ -855,6 +855,7 @@ const expectedFeatureEntryEvidence = [
       "low stock replenishment target can be reset to default",
       "fractional low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
+      "low stock replenishment action exposes an explicit batch-fill label",
       "inventory filters show all, empty, low-stock, enough, and empty states",
       "batch palette shortcut clears stale shared amount",
       "batch reset is disabled until batch rows or amount are entered",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T23:36:48.570Z",
+  "generatedAt": "2026-07-28T23:42:51.841Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7066bac4c95360cd8d77562d1f075f647ba28473666fef8e834c5dc2abb77d76"
+      "sha256": "58566cd9cc79d799a17bf9bab9cd2360f17e8f4fbdaef4cce22fef6b8c64dc91"
     },
     {
       "file": "App.tsx",
-      "sha256": "946321062313a212e51d223d76384f34c1b61549bdcb6eb26ed50325f9a97a18"
+      "sha256": "8779e09ea4fddd9c70d9e51539d29f2d6fe9487ca1f8f3982d05556b5628ad3c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ca48f5a3571a4bb4d2457df0a9ef8c4216401380b30753e6afe968ed7a59f42b"
+      "sha256": "bce67158a9e843af0efd5a67b3cc0ffe405f81b78c4a6421f5e9457b8325c877"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31589,
+      "bytes": 31361,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24660,
+      "bytes": 23271,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 469134,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 60,
+      "checkedCount": 61,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 60,
+      "checkedCount": 61,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1038,7 +1038,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "fractional low stock replenishment target shows default-value hint",
-        "sourceCheckCount": 11,
+        "sourceCheckCount": 12,
         "reportCount": 2
       },
       {
@@ -1107,6 +1107,7 @@
           "low stock replenishment target can be reset to default",
           "fractional low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
+          "low stock replenishment action exposes an explicit batch-fill label",
           "inventory filters show all, empty, low-stock, enough, and empty states",
           "batch palette shortcut clears stale shared amount",
           "batch reset is disabled until batch rows or amount are entered",
