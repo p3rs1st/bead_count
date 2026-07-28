@@ -191,6 +191,8 @@ const wrappedScreenshotStatusEvidence = (
     "stderr:",
     "",
   ].join("\n");
+const screenshotStatusPathFor = (relativeImagePath: string) =>
+  path.join(process.cwd(), `${relativeImagePath.slice(0, -path.extname(relativeImagePath).length)}-screenshot-status.txt`);
 const ensureTemporaryBaseDeviceEvidence = () => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices);
@@ -253,14 +255,22 @@ const makeCaseSpecificImageEvidence = (caseId: string) => {
   const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-detail.png`);
   writeSubstantivePng(imagePath);
   createdTemporaryDeviceEvidencePaths.push(imagePath);
-  return path.relative(process.cwd(), imagePath);
+  const relativeImagePath = path.relative(process.cwd(), imagePath);
+  const statusPath = screenshotStatusPathFor(relativeImagePath);
+  writeFileSync(statusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
+  createdTemporaryDeviceEvidencePaths.push(statusPath);
+  return relativeImagePath;
 };
 const makeNativeDeviceImageEvidence = (caseId: string) => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp.png`);
   writeSubstantivePng(imagePath);
   createdTemporaryDeviceEvidencePaths.push(imagePath);
-  return path.relative(process.cwd(), imagePath);
+  const relativeImagePath = path.relative(process.cwd(), imagePath);
+  const statusPath = screenshotStatusPathFor(relativeImagePath);
+  writeFileSync(statusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
+  createdTemporaryDeviceEvidencePaths.push(statusPath);
+  return relativeImagePath;
 };
 const makeCaseSpecificTextEvidence = (caseId: string) => {
   const textPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-log.txt`);
@@ -725,6 +735,60 @@ const negativeCases: NegativeCase[] = [
           ];
         }
       }
+    },
+  },
+  {
+    id: "passed-case-screenshot-status-missing",
+    expectedError: /passed native screenshot evidence must include docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-negative-temp-detail-screenshot-status\.txt/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-negative-temp-detail.png`));
+      assert(mediaPath, "case-specific PNG evidence must exist in fixture");
+      rmSync(screenshotStatusPathFor(mediaPath), { force: true });
+    },
+  },
+  {
+    id: "passed-case-screenshot-status-wrong-output",
+    expectedError: /passed native screenshot evidence must write adb screencap to docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-negative-temp-detail\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-negative-temp-detail.png`));
+      assert(mediaPath, "case-specific PNG evidence must exist in fixture");
+      writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-case-screen.png`));
+    },
+  },
+  {
+    id: "passed-case-screenshot-status-serial-mismatch",
+    expectedError: /passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-negative-temp-detail\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-negative-temp-detail.png`));
+      assert(mediaPath, "case-specific PNG evidence must exist in fixture");
+      writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
     },
   },
   {

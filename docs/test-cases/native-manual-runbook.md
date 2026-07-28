@@ -97,7 +97,7 @@ When `CASE_ID` is provided, the helper also refreshes case-specific notes templa
 
 ## Evidence Naming
 
-Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit.
+Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit. For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`.
 
 For every case, including `human-visual-review`, the generated draft must include the base device evidence paths `adb-devices.txt`, `device-props.txt`, `screenshot-status.txt`, and `current-screen.png`. Every non-visual-review case must also include at least one case-specific evidence path and one case-specific notes file.
 
@@ -122,7 +122,9 @@ Every `passed` result must include at least as many evidence entries as the `req
   "docs/test-cases/native-device-evidence/screenshot-status.txt",
   "docs/test-cases/native-device-evidence/current-screen.png",
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
 ]
 ```
@@ -137,6 +139,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning.
 - `.mp4` evidence must be at least 1024 bytes and start with an MP4 `ftyp` box. Other binary evidence must be at least 1024 bytes.
 - Every `passed` result must list base device evidence with the saved `adb devices -l` command output, a successful adb exit code, an online adb device row, saved `getprop` command output from the same online adb device serial with non-placeholder populated device properties, a successful `adb exec-out screencap -p` status from the same online adb device serial writing to `current-screen.png`, and the current native screen capture. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file under `docs/test-cases/native-device-evidence/`.
+- Every case-specific `.png` evidence file in a non-visual-review `passed` result must have a matching `-screenshot-status.txt` artifact showing a successful `adb exec-out screencap -p` command from the same online adb device serial writing to that `.png`.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename.
 - For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details. Record the literal outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
 

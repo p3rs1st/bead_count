@@ -137,8 +137,16 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
   ],
 };
 
+const screenshotStatusFor = (evidencePath: string) =>
+  `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenshot-status.txt`;
+const expandSuggestedEvidence = (evidencePaths: string[]) =>
+  evidencePaths.flatMap((evidencePath) =>
+    evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".png")
+      ? [evidencePath, screenshotStatusFor(evidencePath)]
+      : [evidencePath],
+  );
 const buildEvidence = (manualCase: ManualCase) =>
-  unique([...baseDeviceEvidence, ...suggestedEvidenceByCase[manualCase.id]]);
+  unique([...baseDeviceEvidence, ...expandSuggestedEvidence(suggestedEvidenceByCase[manualCase.id])]);
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);

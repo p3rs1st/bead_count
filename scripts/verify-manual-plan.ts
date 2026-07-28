@@ -404,7 +404,7 @@ const screenshotCommandSerial = (value: string) => {
   return commandLine?.match(/\badb\s+-s\s+(\S+)\s+exec-out\s+screencap\s+-p\b/)?.[1] ?? null;
 };
 
-const screenshotCommandWritesCurrentScreen = (value: string) =>
+const screenshotCommandWritesPath = (value: string, evidencePath: string) =>
   value
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -413,7 +413,7 @@ const screenshotCommandWritesCurrentScreen = (value: string) =>
         return false;
       }
       const outputPath = line.match(/>\s+(.+)$/)?.[1]?.trim();
-      return outputPath === `${DEVICE_EVIDENCE_DIR}/current-screen.png` || outputPath === path.join(process.cwd(), DEVICE_EVIDENCE_DIR, "current-screen.png");
+      return outputPath === evidencePath || outputPath === path.join(process.cwd(), evidencePath);
     });
 
 const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
@@ -445,7 +445,7 @@ const assertScreenshotStatusEvidence = (caseId: string, onlineSerials: string[])
   assert(/exec-out\s+screencap\s+-p/.test(screenshotStatusText), `${caseId} passed base screen evidence must include adb screencap command`);
   assert(/exitCode=0/.test(screenshotStatusText), `${caseId} passed base screen evidence must include successful adb screencap exitCode`);
   assert(
-    screenshotCommandWritesCurrentScreen(screenshotStatusText),
+    screenshotCommandWritesPath(screenshotStatusText, `${DEVICE_EVIDENCE_DIR}/current-screen.png`),
     `${caseId} passed base screen evidence must write adb screencap to current-screen.png`,
   );
   const serial = screenshotCommandSerial(screenshotStatusText);
@@ -462,6 +462,31 @@ const assertPassedBaseDeviceEvidence = (caseId: string) => {
   const onlineSerials = assertAdbDevicesEvidence(caseId, adbDevicesText);
   assertDevicePropsEvidence(caseId, onlineSerials);
   assertScreenshotStatusEvidence(caseId, onlineSerials);
+  return onlineSerials;
+};
+
+const caseScreenshotStatusPath = (evidencePath: string) =>
+  `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenshot-status.txt`;
+
+const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
+  if (!mediaPath.endsWith(".png")) {
+    return;
+  }
+  const statusPath = caseScreenshotStatusPath(mediaPath);
+  assert(existsInRepo(statusPath), `${caseId} passed native screenshot evidence must include ${statusPath}`);
+  const statusText = readFileSync(path.join(process.cwd(), statusPath), "utf8");
+  assert(/exec-out\s+screencap\s+-p/.test(statusText), `${caseId} passed native screenshot evidence must include adb screencap command for ${mediaPath}`);
+  assert(/exitCode=0/.test(statusText), `${caseId} passed native screenshot evidence must include successful adb screencap exitCode for ${mediaPath}`);
+  assert(
+    screenshotCommandWritesPath(statusText, mediaPath),
+    `${caseId} passed native screenshot evidence must write adb screencap to ${mediaPath}`,
+  );
+  const serial = screenshotCommandSerial(statusText);
+  assert(serial, `${caseId} passed native screenshot evidence must include adb screencap serial for ${mediaPath}`);
+  assert(
+    onlineSerials.includes(serial),
+    `${caseId} passed native screenshot evidence must use the same online adb device serial for ${mediaPath}`,
+  );
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
@@ -469,7 +494,7 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     result.evidence.some((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath)),
     `${result.caseId} passed evidence must include case-specific notes under native-device-evidence`,
   );
-  assertPassedBaseDeviceEvidence(result.caseId);
+  const onlineSerials = assertPassedBaseDeviceEvidence(result.caseId);
   for (const evidencePath of BASE_DEVICE_EVIDENCE) {
     assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
   }
@@ -486,10 +511,14 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
     return;
   }
 
+  const nativeMediaEvidence = result.evidence.filter((evidencePath) => isCaseNativeMediaEvidencePath(result.caseId, evidencePath));
   assert(
-    result.evidence.some((evidencePath) => isCaseNativeMediaEvidencePath(result.caseId, evidencePath)),
+    nativeMediaEvidence.length > 0,
     `${result.caseId} passed evidence must include case-specific native image or video evidence`,
   );
+  for (const mediaPath of nativeMediaEvidence) {
+    assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, onlineSerials);
+  }
 };
 
 const passedOutcomeRequirements: Record<string, Array<{ label: string; pattern: RegExp }>> = {

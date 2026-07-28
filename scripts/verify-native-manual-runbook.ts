@@ -235,8 +235,10 @@ const requiredLiterals = [
   "Do not list a `.template.txt` file as `passed` evidence",
   "copy the completed observations into the canonical notes file",
   "replace every TODO line with the real tester, timestamp, environment, required evidence notes, outcome notes, and observations",
+  "For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`",
   "Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning",
   "Every `passed` result must list base device evidence with the saved `adb devices -l` command output, a successful adb exit code, an online adb device row, saved `getprop` command output from the same online adb device serial with non-placeholder populated device properties, a successful `adb exec-out screencap -p` status from the same online adb device serial writing to `current-screen.png`, and the current native screen capture. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file under `docs/test-cases/native-device-evidence/`",
+  "Every case-specific `.png` evidence file in a non-visual-review `passed` result must have a matching `-screenshot-status.txt` artifact showing a successful `adb exec-out screencap -p` command from the same online adb device serial writing to that `.png`",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
   "/sdcard/Download/bead-count-test-fixtures/",
@@ -373,6 +375,16 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
       result.evidence.some((evidencePath) => evidencePath.includes(manualCase.id)),
       `${manualCase.id} draft evidence must include a case-specific path`,
     );
+    const casePngEvidence = result.evidence.filter(
+      (evidencePath) =>
+        evidencePath.startsWith("docs/test-cases/native-device-evidence/") &&
+        evidencePath.includes(manualCase.id) &&
+        evidencePath.endsWith(".png"),
+    );
+    for (const evidencePath of casePngEvidence) {
+      const statusPath = `${evidencePath.slice(0, -".png".length)}-screenshot-status.txt`;
+      assert(result.evidence.includes(statusPath), `${manualCase.id} draft PNG evidence must include ${statusPath}`);
+    }
   }
   return {
     id: manualCase.id,
