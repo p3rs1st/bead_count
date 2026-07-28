@@ -179,7 +179,7 @@ const parseBatchLine = (line: string, sharedAmount: number | null) => {
     return null;
   }
   if (sharedAmount !== null) {
-    return looksLikeAmount(second)
+    return !second || looksLikeAmount(second)
       ? buildSingleCodeDelta(first, sharedAmount)
       : buildBeadDelta(first, second, sharedAmount);
   }
