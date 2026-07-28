@@ -109,8 +109,12 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     "docs/test-cases/visual-review-report.json",
     "docs/test-cases/web-visual-review-report.json",
     `${DEVICE_EVIDENCE_DIR}/human-visual-review-notes.txt`,
-    `${DEVICE_EVIDENCE_DIR}/native-visual-review-screens.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-visual-review-screens-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-inventory.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-inventory-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-pattern-detail.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-pattern-detail-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-account-export.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-account-export-ui.xml`,
   ],
 };
 
@@ -158,7 +162,11 @@ const suggestedCaptureCommandsByCase: Record<string, string[]> = {
     captureCommand("native-runtime-responsiveness", "backup-export", true),
   ],
   "native-zoom-gesture": [captureCommand("native-zoom-gesture", "viewer")],
-  "human-visual-review": [captureCommand("human-visual-review", "native-screens", true)],
+  "human-visual-review": [
+    captureCommand("human-visual-review", "native-visual-review-inventory"),
+    captureCommand("human-visual-review", "native-visual-review-pattern-detail"),
+    captureCommand("human-visual-review", "native-visual-review-account-export", true),
+  ],
 };
 
 const requiredOutcomeNotesByCase: Record<string, string[]> = {
@@ -217,7 +225,7 @@ const requiredOutcomeNotesByCase: Record<string, string[]> = {
   ],
   "human-visual-review": [
     "Record reviewer identity and review date.",
-    "List saved Web screenshots and native screens reviewed.",
+    "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
     "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity.",
   ],
 };

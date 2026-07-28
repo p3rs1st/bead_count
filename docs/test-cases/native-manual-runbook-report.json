@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T19:49:02.584Z",
+  "generatedAt": "2026-07-28T20:01:00.648Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "8016ac840b3804a90c6ada204a2de3c1c35543bdb9ef8902f4d06cdbc06e20c2"
+      "sha256": "9d96fbd1f3ad91a8a43617457667826555e0ff3d77c7751d5d5f5ceac298ce7e"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "b658cf9889a1dbe30f20ce3495815e68d18f78b2e63a6efea58bbc4acc07609f"
+      "sha256": "37ee633c6acfd04c1cead4c1b04010e9789b31eef911f5518c088006cacd8b91"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "675c92b2859545261e8374a0be00255299013246dc5401074d8660c7cb8d4483"
+      "sha256": "4085c871fb0dc7a5c110bbd0683f65fb9aa3529a5eedc4448ea588d4dff0007e"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "5b4297ce55f0227f816279a828c0439986d58937f036d8be46c77c12cd19b13c"
+      "sha256": "20068d55880a28386f3746cf71cffb33dcce55bd602e6dddfe0f3dce097b3b15"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "e594ded277e908828dbca9b58d29df02636ccbe9707952b9920436f43cd66c6d"
+      "sha256": "a21adaa351552e58017afa107870388a36801a55ce1bc4ea8704c9fee6b1e3a4"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "1875141d5c37dcd0d76e3631e68636255f0eefc6028725bb2caab03e2a0e57f5"
+      "sha256": "1553cd07dead460f6d992cf6cfbadcd67d700924ac5b8a5da6e8476debd40e07"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "e765d394eb4270778b89d8476c5d6a295a78c26b07968ff85c5642a05d32dd36"
+      "sha256": "4a15ce2b4f6734c53fe95a8f0d8ca20410fff3705356cb98b34aef1038b8f53a"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "bf073d233ebdd63c4a4148576dc1c25abd2607dfa06a066968665f0f1cc01934"
+      "sha256": "3c935b99ae41e9a4a0581203846d2df7e469828db53c2fd4e4bf9c08c7f3540d"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "88f6e7786a255f5cae3870518c722c10fcb862f51e9c590643b10af282805b38"
+      "sha256": "74996c1cfa6c5f0694dcc9a47a07d9a106c3c5f2be1f89889d5cd9effcde60b9"
     }
   ],
   "passed": true,
@@ -111,7 +111,7 @@
       "category": "manual-visual-review",
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
-      "runbookOccurrences": 8
+      "runbookOccurrences": 9
     }
   ],
   "verifiedReferences": {
@@ -189,7 +189,7 @@
       "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
       "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
       "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=detail npm run test:native-case-evidence",
-      "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=detail CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
     },
     "notesTemplates": {
       "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
@@ -217,7 +217,7 @@
       "native-export-share-sheets": 13,
       "native-runtime-responsiveness": 22,
       "native-zoom-gesture": 11,
-      "human-visual-review": 13
+      "human-visual-review": 21
     },
     "captureCommands": {
       "native-pattern-generated-grid": [
@@ -254,7 +254,9 @@
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence"
       ],
       "human-visual-review": [
-        "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
       ]
     },
     "requiredEvidenceChecklist": {
@@ -368,7 +370,7 @@
       ],
       "human-visual-review": [
         "Record reviewer identity and review date.",
-        "List saved Web screenshots and native screens reviewed.",
+        "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
         "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ]
     },
@@ -417,7 +419,7 @@
       },
       {
         "id": "human-visual-review",
-        "evidenceCount": 13,
+        "evidenceCount": 21,
         "baseEvidencePresent": true,
         "caseSpecificEvidenceCount": 1
       }

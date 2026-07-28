@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T19:48:55.167Z",
+  "generatedAt": "2026-07-28T20:00:53.237Z",
   "sourceSnapshots": [
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "8a4742aebb60a7da525b3051935017eaad9c412c8ffe07f6d8d34ec419ab727c"
+      "sha256": "756fd237830a8098a13b3843b6f18d57b872e203dcf5eb9c5258429776dc4540"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -35,7 +35,7 @@
     "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
     "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
     "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=detail npm run test:native-case-evidence",
-    "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=detail CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+    "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
   },
   "notesTemplates": {
     "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",

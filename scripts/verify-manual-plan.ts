@@ -364,6 +364,8 @@ const isVisualReviewNativeMediaEvidencePath = (evidencePath: string) =>
   (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")) &&
   !BASE_DEVICE_EVIDENCE.includes(evidencePath);
 
+const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
+
 const commandStdoutLines = (value: string) => {
   const lines = value.split(/\r?\n/);
   const stdoutIndex = lines.findIndex((line) => line.trim() === "stdout:");
@@ -753,6 +755,16 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       visualHierarchyEvidence.length > 0,
       "human-visual-review passed evidence must include visual-review UI hierarchy XML evidence",
     );
+    for (const label of VISUAL_REVIEW_SCREEN_LABELS) {
+      assert(
+        visualMediaEvidence.some((evidencePath) => evidencePath.includes(`native-visual-review-${label}`)),
+        `human-visual-review passed evidence must include native visual-review ${label} media evidence`,
+      );
+      assert(
+        visualHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-visual-review-${label}`)),
+        `human-visual-review passed evidence must include native visual-review ${label} UI hierarchy evidence`,
+      );
+    }
     for (const hierarchyPath of visualHierarchyEvidence) {
       assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, onlineSerials);
     }

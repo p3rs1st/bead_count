@@ -32,6 +32,7 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
 ] as const;
+const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
 const REQUIRED_CASE_IDS = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
@@ -362,6 +363,32 @@ for (const result of draft.results) {
       );
     }
   }
+  if (result.caseId === "human-visual-review") {
+    for (const label of VISUAL_REVIEW_SCREEN_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-visual-review-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `human-visual-review draft must include native-visual-review-${label} media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-visual-review-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `human-visual-review draft must include native-visual-review-${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=native-visual-review-${label}`)),
+        `human-visual-review draft must include native-visual-review-${label} capture command`,
+      );
+    }
+  }
 }
 
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
@@ -383,6 +410,12 @@ for (const caseId of REQUIRED_CASE_IDS) {
   assert(existsInRepo(caseEvidenceCaptureReport.notesTemplates[caseId]), `${caseId} notes template must exist`);
   assert(runbook.includes(`${caseId}-notes.txt`), `${caseId} runbook must name the passed notes evidence file`);
 }
+assert(
+  caseEvidenceCaptureReport.commandExamples["human-visual-review"]?.includes(
+    "CAPTURE_LABEL=native-visual-review-account-export",
+  ),
+  "human-visual-review command example must target the account/export visual-review screen",
+);
 
 assert.equal(appLaunchPrepReport.passed, true, "native app launch prep report must pass");
 assert.equal(appLaunchPrepReport.app.packageName, "com.anonymous.bead_count", "native app package changed");
@@ -460,6 +493,7 @@ const boundaryLiterals = [
   "UI hierarchy XML evidence must have an XML declaration, a `<hierarchy>` root, at least one `<node>`, and at least one `text`, `content-desc`, or `resource-id` attribute",
   "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact",
   "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
+  "A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens",
   "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
   "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
   "requiredEvidenceChecklist",

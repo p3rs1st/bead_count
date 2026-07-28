@@ -425,6 +425,8 @@ const commandExamples = Object.fromEntries(
         ? "share-sheet"
         : caseId === "native-runtime-responsiveness"
           ? "backup-export"
+          : caseId === "human-visual-review"
+            ? "native-visual-review-account-export"
           : "detail"
     }${
       caseId === "native-runtime-responsiveness" || caseId === "human-visual-review" ? " CAPTURE_VIDEO=1" : ""

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T19:48:55.449Z",
+  "generatedAt": "2026-07-28T20:00:53.517Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "4110b9ec2c58a8fa407729754df83c36e62a43cc8cc52848153c5a85c9f6ab19"
+      "sha256": "8f3527417bf5d1b1d05577cf00cb942fdd57f054dd70ca95fc77bf2a98e3ea6e"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -29,7 +29,7 @@
     "native-export-share-sheets": 13,
     "native-runtime-responsiveness": 22,
     "native-zoom-gesture": 11,
-    "human-visual-review": 13
+    "human-visual-review": 21
   },
   "captureCommands": {
     "native-pattern-generated-grid": [
@@ -66,7 +66,9 @@
       "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence"
     ],
     "human-visual-review": [
-      "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
     ]
   },
   "requiredEvidenceChecklist": {
@@ -180,7 +182,7 @@
     ],
     "human-visual-review": [
       "Record reviewer identity and review date.",
-      "List saved Web screenshots and native screens reviewed.",
+      "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
       "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
     ]
   },

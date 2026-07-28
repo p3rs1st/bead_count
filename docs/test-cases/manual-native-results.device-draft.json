@@ -339,13 +339,23 @@
         "docs/test-cases/visual-review-report.json",
         "docs/test-cases/web-visual-review-report.json",
         "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
-        "docs/test-cases/native-device-evidence/native-visual-review-screens.png",
-        "docs/test-cases/native-device-evidence/native-visual-review-screens-screenshot-status.txt",
-        "docs/test-cases/native-device-evidence/native-visual-review-screens-ui.xml",
-        "docs/test-cases/native-device-evidence/native-visual-review-screens-ui-hierarchy-status.txt"
+        "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
+        "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
+        "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt",
+        "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
+        "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
+        "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt",
+        "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
+        "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+        "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
+        "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt"
       ],
       "captureCommands": [
-        "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
       ],
       "requiredEvidenceChecklist": [
         "E1: Reviewer name",
@@ -355,7 +365,7 @@
       ],
       "requiredOutcomeNotes": [
         "Record reviewer identity and review date.",
-        "List saved Web screenshots and native screens reviewed.",
+        "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
         "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ],
       "observations": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."

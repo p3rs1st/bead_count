@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T19:49:27.783Z",
+  "generatedAt": "2026-07-28T20:01:25.897Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "7b4047d3dc80ac174b9868713f311a14733cb5683099c411ca4e117551b02b73"
+      "sha256": "9c079c4b97ec4de5771d930e64dd674b8f892afa38491422478fe0a790f1772f"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "64d8fa7ac20994d0bb28dd2d8076760b8bc75a74338221cb29eff5c77f617325"
+      "sha256": "2288e5758b14653c43f4a231510eb03e41704c2cc0d1b7f26a025b5a93135e3c"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1169:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1181:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -1233,7 +1233,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed native screenshot evidence must include docs\\/test-cases\\/native-device-evidence\\/human-visual-review-negative-temp-screenshot-status\\.txt",
+      "expectedError": "human-visual-review passed native screenshot evidence must include docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory-screenshot-status\\.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1255,7 +1255,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed native screenshot evidence must write adb screencap to docs\\/test-cases\\/native-device-evidence\\/human-visual-review-negative-temp\\.png",
+      "expectedError": "human-visual-review passed native screenshot evidence must write adb screencap to docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1277,7 +1277,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed native screenshot evidence must use the same online adb device serial for docs\\/test-cases\\/native-device-evidence\\/human-visual-review-negative-temp\\.png",
+      "expectedError": "human-visual-review passed native screenshot evidence must use the same online adb device serial for docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1299,7 +1299,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed native screenshot evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/human-visual-review-negative-temp\\.png",
+      "expectedError": "human-visual-review passed native screenshot evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory\\.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

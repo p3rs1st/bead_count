@@ -296,8 +296,9 @@ const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDev
   "native-export-share-sheets": [/inventory export/i, /backup export/i, /pattern export/i, /native share sheet/i, /completion notice/i],
   "native-runtime-responsiveness": [/recognition/i, /backup import/i, /backup export/i, /busy state/i, /disabled/i, /delay|duration/i],
   "native-zoom-gesture": [/pinch zoom/i, /drag/i, /close control/i, /clipping or overlap/i],
-  "human-visual-review": [/reviewer identity/i, /review date/i, /saved Web screenshots/i, /native screens/i, /clipping/i, /long-action state clarity/i],
+  "human-visual-review": [/reviewer identity/i, /review date/i, /saved Web screenshots/i, /native inventory/i, /pattern detail/i, /account\/export/i, /clipping/i, /long-action state clarity/i],
 };
+const expectedVisualReviewScreenLabels = ["inventory", "pattern-detail", "account-export"] as const;
 const expectedNativeReadinessSourceSnapshotFiles = [
   "scripts/verify-native-readiness.ts",
   "package.json",
@@ -4287,6 +4288,14 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       commands.some((command) => command.includes("CAPTURE_VIDEO=1")),
       `${caseId} native manual result draft capture command must include optional video capture`,
     );
+  }
+  if (caseId === "human-visual-review") {
+    for (const label of expectedVisualReviewScreenLabels) {
+      assert(
+        commands.some((command) => command.includes(`CAPTURE_LABEL=native-visual-review-${label}`)),
+        `human-visual-review native manual result draft capture command must include native-visual-review-${label}`,
+      );
+    }
   }
   const requiredEvidenceChecklist = nativeManualDraftReport.requiredEvidenceChecklist[caseId];
   assert(

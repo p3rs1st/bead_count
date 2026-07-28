@@ -117,7 +117,7 @@ Suggested names:
 | `native-export-share-sheets` | `native-export-share-sheets-share-sheet.png`, `native-export-share-sheets-completion.png`, `native-export-share-sheets-notes.txt` |
 | `native-runtime-responsiveness` | `native-runtime-responsiveness-recognition.png`, `native-runtime-responsiveness-recognition-ui.xml`, `native-runtime-responsiveness-recognition-gfxinfo.txt`, `native-runtime-responsiveness-backup-import.png`, `native-runtime-responsiveness-backup-import-ui.xml`, `native-runtime-responsiveness-backup-import-gfxinfo.txt`, `native-runtime-responsiveness-backup-export.mp4` plus `native-runtime-responsiveness-backup-export-screenrecord-status.txt`, `native-runtime-responsiveness-backup-export-ui.xml`, `native-runtime-responsiveness-backup-export-gfxinfo.txt`, `native-runtime-responsiveness-notes.txt` |
 | `native-zoom-gesture` | `native-zoom-gesture-viewer.png`, `native-zoom-gesture-notes.txt` |
-| `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-screens.png`, plus any other native screenshots or videos that show reviewed screens; videos also need matching `-screenrecord-status.txt` |
+| `human-visual-review` | `human-visual-review-notes.txt`, `native-visual-review-inventory.png`, `native-visual-review-inventory-ui.xml`, `native-visual-review-pattern-detail.png`, `native-visual-review-pattern-detail-ui.xml`, `native-visual-review-account-export.png`, `native-visual-review-account-export-ui.xml`; videos also need matching `-screenrecord-status.txt` |
 
 Every `passed` result must include at least as many evidence entries as the `requiredEvidence` list for that case in `manual-native-plan.json`. Evidence paths must be supported repo-relative paths under `docs/`, `src/`, or `scripts/`, or the root `App.tsx`; absolute paths and ad-hoc relative paths are rejected. For example:
 
@@ -155,7 +155,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file.
 - Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file.
 - A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export. Each `-gfxinfo.txt` artifact must come from `adb shell dumpsys gfxinfo com.anonymous.bead_count` on the same online adb device serial, with successful exitCode and Android frame timing output.
-- A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename.
+- A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens under `docs/test-cases/native-device-evidence/`, using the `native-visual-review-inventory`, `native-visual-review-pattern-detail`, and `native-visual-review-account-export` evidence groups.
 - For `passed` cases, the verifier also checks the case-specific notes or observations for required evidence checklist coverage and required outcome details. Record the literal required-evidence checklist entries with their `E*:` prefixes, and record outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
 
 ## Case Execution Checklist
@@ -226,9 +226,9 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 `human-visual-review`:
 
 - Review the saved Web screenshot matrix in `docs/test-cases/ui/`.
-- Review the native screens exercised above on the tested device or simulator.
-- Suggested capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
-- Record reviewer, date, reviewed screenshot groups, and any visual issues. If it passes, state why there is no material clipping, overlap, hidden control, or confusing long-action state.
+- Review the native inventory, pattern detail, and account/export screens exercised above on the tested device or simulator.
+- Suggested capture commands: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`, `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`, and `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
+- Record reviewer, date, reviewed Web screenshot groups, reviewed native inventory, pattern detail, and account/export screen groups, and any visual issues. If it passes, state why there is no material clipping, overlap, hidden control, or confusing long-action state.
 
 ## Filling `manual-native-results.json`
 

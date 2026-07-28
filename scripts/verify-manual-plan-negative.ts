@@ -57,6 +57,7 @@ const BASE_DEVICE_EVIDENCE = [
 ];
 const TEMPLATE_EVIDENCE =
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt";
+const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -469,6 +470,33 @@ const makeNativeDeviceImageEvidence = (caseId: string) => {
   createdTemporaryDeviceEvidencePaths.push(statusPath);
   return relativeImagePath;
 };
+const makeVisualReviewScreenEvidence = () =>
+  VISUAL_REVIEW_SCREEN_LABELS.flatMap((label) => {
+    const imagePath = path.join(DEVICE_EVIDENCE_DIR, `native-visual-review-${label}.png`);
+    writeSubstantivePng(imagePath);
+    createdTemporaryDeviceEvidencePaths.push(imagePath);
+    const relativeImagePath = path.relative(process.cwd(), imagePath);
+    const screenshotStatusPath = screenshotStatusPathFor(relativeImagePath);
+    writeFileSync(screenshotStatusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
+    createdTemporaryDeviceEvidencePaths.push(screenshotStatusPath);
+
+    const uiPath = path.join(DEVICE_EVIDENCE_DIR, `native-visual-review-${label}-ui.xml`);
+    writeFileSync(uiPath, uiHierarchyEvidence(`native-visual-review-${label}`));
+    createdTemporaryDeviceEvidencePaths.push(uiPath);
+    const relativeUiPath = path.relative(process.cwd(), uiPath);
+    const uiStatusPath = uiHierarchyStatusPathFor(relativeUiPath);
+    writeFileSync(
+      uiStatusPath,
+      wrappedUiHierarchyStatusEvidence(
+        "emulator-5554",
+        relativeUiPath,
+        `/sdcard/Download/bead-count-test-fixtures/native-visual-review-${label}-ui.xml`,
+      ),
+    );
+    createdTemporaryDeviceEvidencePaths.push(uiStatusPath);
+
+    return [relativeImagePath, path.relative(process.cwd(), screenshotStatusPath), relativeUiPath, path.relative(process.cwd(), uiStatusPath)];
+  });
 const makeCaseSpecificTextEvidence = (caseId: string) => {
   const textPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-log.txt`);
   writeFileSync(textPath, `Text-only case evidence for ${caseId}; this must not replace native image or video evidence.\n`);
@@ -511,14 +539,14 @@ const makeResponsivenessActionEvidence = (caseId: string) =>
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
+    ensureTemporaryBaseDeviceEvidence();
     return [
       ...BASE_DEVICE_EVIDENCE,
       ...cleanPassedEvidence,
       "docs/test-cases/visual-review-report.json",
       "docs/test-cases/web-visual-review-report.json",
       notesEvidence,
-      makeNativeDeviceImageEvidence(caseId),
-      makeCaseSpecificUiHierarchyEvidence(caseId),
+      ...makeVisualReviewScreenEvidence(),
     ];
   }
   ensureTemporaryBaseDeviceEvidence();
@@ -1506,7 +1534,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-human-review-screenshot-status-missing",
-    expectedError: /human-visual-review passed native screenshot evidence must include docs\/test-cases\/native-device-evidence\/human-visual-review-negative-temp-screenshot-status\.txt/,
+    expectedError: /human-visual-review passed native screenshot evidence must include docs\/test-cases\/native-device-evidence\/native-visual-review-inventory-screenshot-status\.txt/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1517,14 +1545,16 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "human-visual-review");
       assert(target, "human-visual-review result must exist");
-      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-visual-review-inventory.png"));
       assert(mediaPath, "visual-review PNG evidence must exist in fixture");
+      const statusPath = path.relative(process.cwd(), screenshotStatusPathFor(mediaPath));
+      target.evidence = target.evidence.filter((evidencePath) => evidencePath !== statusPath);
       rmSync(screenshotStatusPathFor(mediaPath), { force: true });
     },
   },
   {
     id: "passed-human-review-screenshot-status-wrong-output",
-    expectedError: /human-visual-review passed native screenshot evidence must write adb screencap to docs\/test-cases\/native-device-evidence\/human-visual-review-negative-temp\.png/,
+    expectedError: /human-visual-review passed native screenshot evidence must write adb screencap to docs\/test-cases\/native-device-evidence\/native-visual-review-inventory\.png/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1535,14 +1565,14 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "human-visual-review");
       assert(target, "human-visual-review result must exist");
-      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-visual-review-inventory.png"));
       assert(mediaPath, "visual-review PNG evidence must exist in fixture");
       writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-visual-screen.png`));
     },
   },
   {
     id: "passed-human-review-screenshot-status-serial-mismatch",
-    expectedError: /human-visual-review passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/human-visual-review-negative-temp\.png/,
+    expectedError: /human-visual-review passed native screenshot evidence must use the same online adb device serial for docs\/test-cases\/native-device-evidence\/native-visual-review-inventory\.png/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1553,14 +1583,14 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "human-visual-review");
       assert(target, "human-visual-review result must exist");
-      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-visual-review-inventory.png"));
       assert(mediaPath, "visual-review PNG evidence must exist in fixture");
       writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
     },
   },
   {
     id: "passed-human-review-screenshot-status-stale-sha",
-    expectedError: /human-visual-review passed native screenshot evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/human-visual-review-negative-temp\.png/,
+    expectedError: /human-visual-review passed native screenshot evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-visual-review-inventory\.png/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1571,7 +1601,7 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "human-visual-review");
       assert(target, "human-visual-review result must exist");
-      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-visual-review-inventory.png"));
       assert(mediaPath, "visual-review PNG evidence must exist in fixture");
       writeFileSync(
         screenshotStatusPathFor(mediaPath),
