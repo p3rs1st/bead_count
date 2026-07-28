@@ -27,6 +27,7 @@ type ManualResult = {
   environment: string;
   evidence: string[];
   captureCommands: string[];
+  requiredEvidenceChecklist: string[];
   requiredOutcomeNotes: string[];
   observations: string;
 };
@@ -217,6 +218,8 @@ const expandSuggestedEvidence = (evidencePaths: string[]) =>
   });
 const buildEvidence = (manualCase: ManualCase) =>
   unique([...baseDeviceEvidence, ...expandSuggestedEvidence(suggestedEvidenceByCase[manualCase.id])]);
+const buildRequiredEvidenceChecklist = (manualCase: ManualCase) =>
+  manualCase.requiredEvidence.map((requiredEvidence, index) => `E${index + 1}: ${requiredEvidence}`);
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
@@ -253,8 +256,9 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
       "TODO: Android device or stable simulator model, Android OS/SDK version, app package com.anonymous.bead_count, and app build or source revision",
     evidence,
     captureCommands: suggestedCaptureCommandsByCase[manualCase.id],
+    requiredEvidenceChecklist: buildRequiredEvidenceChecklist(manualCase),
     requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
-    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist.`,
+    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.`,
   };
 });
 
@@ -307,9 +311,12 @@ const report = {
   },
   evidenceCounts: Object.fromEntries(draft.results.map((result) => [result.caseId, result.evidence.length])),
   captureCommands: Object.fromEntries(draft.results.map((result) => [result.caseId, result.captureCommands])),
+  requiredEvidenceChecklist: Object.fromEntries(
+    draft.results.map((result) => [result.caseId, result.requiredEvidenceChecklist]),
+  ),
   requiredOutcomeNotes: Object.fromEntries(draft.results.map((result) => [result.caseId, result.requiredOutcomeNotes])),
   limitation:
-    "This generated draft is a result-entry aid only. Its requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
+    "This generated draft is a result-entry aid only. Its requiredEvidenceChecklist and requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

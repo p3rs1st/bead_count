@@ -1890,6 +1890,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     fixtureCount: number;
     requiredEvidenceCount: number;
     draftEvidenceCount: number;
+    requiredEvidenceChecklistCount: number;
     captureCommand: string;
     draftCaptureCommands: string[];
     notesTemplate: string;
@@ -2035,6 +2036,7 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
   };
   evidenceCounts: Record<string, number>;
   captureCommands: Record<string, string[]>;
+  requiredEvidenceChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 };
@@ -4286,6 +4288,17 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       `${caseId} native manual result draft capture command must include optional video capture`,
     );
   }
+  const requiredEvidenceChecklist = nativeManualDraftReport.requiredEvidenceChecklist[caseId];
+  assert(
+    requiredEvidenceChecklist?.length >= 3,
+    `${caseId} native manual result draft must expose required evidence checklist prompts`,
+  );
+  for (const [index, item] of requiredEvidenceChecklist.entries()) {
+    assert(
+      item.startsWith(`E${index + 1}: `),
+      `${caseId} native manual result draft required evidence checklist must keep stable E-number prefixes`,
+    );
+  }
   const prompts = nativeManualDraftReport.requiredOutcomeNotes[caseId];
   assert(prompts?.length >= 2, `${caseId} native manual result draft must expose required outcome prompts`);
   const promptText = prompts.join("\n");
@@ -4294,7 +4307,8 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   }
 }
 assert(
-  /must not be treated as completion evidence/.test(nativeManualDraftReport.limitation),
+  /requiredEvidenceChecklist/.test(nativeManualDraftReport.limitation) &&
+    /must not be treated as completion evidence/.test(nativeManualDraftReport.limitation),
   "native manual result draft limitation must keep completion boundary explicit",
 );
 assertSourceSnapshotsCurrent(
@@ -4533,6 +4547,11 @@ for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
   );
   assert(caseHandoff.requiredEvidenceCount >= 3, `${caseHandoff.id} handoff must keep concrete evidence requirements`);
   assert(caseHandoff.draftEvidenceCount >= 4, `${caseHandoff.id} handoff must expose suggested draft evidence`);
+  assert.equal(
+    caseHandoff.requiredEvidenceChecklistCount,
+    caseHandoff.requiredEvidenceCount,
+    `${caseHandoff.id} handoff required evidence checklist count must match plan evidence requirements`,
+  );
   assert(caseHandoff.captureCommand.includes(`CASE_ID=${caseHandoff.id}`), `${caseHandoff.id} handoff capture command mismatch`);
   assert(
     caseHandoff.draftCaptureCommands.length > 0,
@@ -4821,6 +4840,7 @@ const requiredManualNegativeCases = [
   "passed-human-review-screenshot-status-serial-mismatch",
   "passed-human-review-screenshot-status-stale-sha",
   "passed-missing-semantic-outcome",
+  "passed-missing-required-evidence-checklist-item",
   "passed-missing-excel-import-outcome",
   "passed-missing-backup-missing-image-outcome",
   "passed-missing-backup-dirty-sanitization-outcome",

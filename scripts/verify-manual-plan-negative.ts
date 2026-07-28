@@ -28,6 +28,13 @@ type ManualResults = {
   results: ManualResult[];
 };
 
+type ManualPlan = {
+  cases: Array<{
+    id: string;
+    requiredEvidence: string[];
+  }>;
+};
+
 type NegativeCase = {
   id: string;
   expectedError: RegExp;
@@ -35,6 +42,7 @@ type NegativeCase = {
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-negative-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-manual-negative");
@@ -63,7 +71,21 @@ const buildSourceSnapshots = () =>
   }));
 
 const baseResults = readJson<ManualResults>(LIVE_RESULTS_PATH);
+const manualPlan = readJson<ManualPlan>(PLAN_PATH);
 assert(baseResults.results[0], "manual native results must include at least one result");
+const requiredEvidenceChecklistByCase = new Map(
+  manualPlan.cases.map((manualCase) => [
+    manualCase.id,
+    manualCase.requiredEvidence.map((requiredEvidence, index) => `E${index + 1}: ${requiredEvidence}`),
+  ]),
+);
+const requiredEvidenceChecklistText = (caseId: string) => {
+  const checklist = requiredEvidenceChecklistByCase.get(caseId);
+  assert(checklist, `${caseId} is missing required evidence checklist`);
+  return checklist.join("\n");
+};
+const appendRequiredEvidenceChecklist = (caseId: string, content: string) =>
+  `${content.trimEnd()}\n${requiredEvidenceChecklistText(caseId)}\n`;
 const cleanPassedEvidence = [
   "docs/test-cases/native-readiness-report.json",
   "docs/test-cases/native-unblocker-report.json",
@@ -327,17 +349,17 @@ Saved Web screenshots and native screens were reviewed. Visual pass criteria met
 `,
 };
 
-const makeCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId]) => {
+const makeCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId], includeChecklist = true) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
-  writeFileSync(notesPath, content);
+  writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, content) : content);
   createdTemporaryDeviceEvidencePaths.push(notesPath);
   return path.relative(process.cwd(), notesPath);
 };
-const makeTempCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId]) => {
+const makeTempCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId], includeChecklist = true) => {
   const notesPath = path.join(TEMP_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
-  writeFileSync(notesPath, content);
+  writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, content) : content);
   return path.relative(process.cwd(), notesPath);
 };
 const makeCaseSpecificImageEvidence = (caseId: string) => {
@@ -1486,6 +1508,27 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-missing-required-evidence-checklist-item",
+    expectedError: /passed observations or notes must explicitly answer required evidence item E1:/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(target.caseId, passedNotesByCase[target.caseId], false),
+        makeCaseSpecificImageEvidence(target.caseId),
+      ];
+    },
+  },
+  {
     id: "passed-missing-excel-import-outcome",
     expectedError: /native-excel-import passed outcome must mention main Excel deltas/,
     mutate: (results) => {
@@ -1541,6 +1584,11 @@ const negativeCases: NegativeCase[] = [
             `Environment: ${PASSED_ENVIRONMENT}`,
             "Evidence reviewed: base adb/device screenshots plus case-specific before/after backup import evidence.",
             "Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.",
+            "The dirty backup sanitization filtered fractional, negative, unknown, invalid, and empty rows, while the valid dirty backup pattern 脏备份图纸 remained available.",
+            "The invalid non-ZIP backup showed the unreadable failure notice and left inventory, patterns, and active account unchanged.",
+            "The corrupt-manifest backup showed the manifest parse failure notice and left inventory, patterns, and active account unchanged.",
+            "The missing-manifest backup showed the missing bead-count-backup.json failure notice and left inventory, patterns, and active account unchanged.",
+            "The incompatible-version backup showed the incompatible format failure notice and left inventory, patterns, and active account unchanged.",
             "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
           ].join("\n"),
         ),
@@ -1573,6 +1621,10 @@ const negativeCases: NegativeCase[] = [
             "Evidence reviewed: base adb/device screenshots plus case-specific before/after backup import evidence.",
             "Backup import complete with a completion notice. Inventory and pattern data merged into the target account, and account isolation was confirmed because other accounts remained isolated.",
             "The missing pattern image backup showed a visible image was not restored warning, the retained pattern detail remained available, and the missing image zoom entry was disabled.",
+            "The invalid non-ZIP backup showed the unreadable failure notice and left inventory, patterns, and active account unchanged.",
+            "The corrupt-manifest backup showed the manifest parse failure notice and left inventory, patterns, and active account unchanged.",
+            "The missing-manifest backup showed the missing bead-count-backup.json failure notice and left inventory, patterns, and active account unchanged.",
+            "The incompatible-version backup showed the incompatible format failure notice and left inventory, patterns, and active account unchanged.",
             "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
           ].join("\n"),
         ),

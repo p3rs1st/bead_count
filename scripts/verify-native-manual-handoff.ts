@@ -136,6 +136,7 @@ const draft = readJson<{
     status: string;
     evidence: string[];
     captureCommands: string[];
+    requiredEvidenceChecklist: string[];
     requiredOutcomeNotes: string[];
     observations: string;
   }>;
@@ -148,6 +149,7 @@ const draftReport = readJson<{
   resultStatus: { overallStatus: string; passed: number; pending: number; blocked: number; failed: number };
   evidenceCounts: Record<string, number>;
   captureCommands: Record<string, string[]>;
+  requiredEvidenceChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>("docs/test-cases/native-manual-result-draft-report.json");
@@ -262,6 +264,20 @@ for (const result of draft.results) {
   assert(
     result.evidence.some((evidencePath) => evidencePath.endsWith(`${result.caseId}-notes.txt`)),
     `${result.caseId} draft must include the passed notes evidence path`,
+  );
+  assert(
+    result.requiredEvidenceChecklist.length >= 3 &&
+      draftReport.requiredEvidenceChecklist[result.caseId]?.length === result.requiredEvidenceChecklist.length,
+    `${result.caseId} required evidence checklist must be mirrored in the draft report`,
+  );
+  assert.deepEqual(
+    draftReport.requiredEvidenceChecklist[result.caseId],
+    result.requiredEvidenceChecklist,
+    `${result.caseId} draft report must mirror required evidence checklist`,
+  );
+  assert(
+    result.requiredEvidenceChecklist.every((item, index) => item.startsWith(`E${index + 1}: `)),
+    `${result.caseId} required evidence checklist items must keep stable E-number prefixes`,
   );
   assert(
     result.requiredOutcomeNotes.length >= 2 &&
@@ -396,6 +412,9 @@ const boundaryLiterals = [
   "never updates `manual-native-results.json` or marks a case as passed",
   "Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/`",
   "Every non-visual-review case must also include at least one case-specific evidence path and one case-specific notes file",
+  "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
+  "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
+  "requiredEvidenceChecklist",
 ] as const;
 for (const literal of boundaryLiterals) {
   assert(runbook.includes(literal), `runbook must keep boundary text: ${literal}`);
@@ -417,6 +436,7 @@ const planCases = plan.cases.map((manualCase) => ({
   fixtureCount: manualCase.fixtures.length,
   requiredEvidenceCount: manualCase.requiredEvidence.length,
   draftEvidenceCount: draftReport.evidenceCounts[manualCase.id],
+  requiredEvidenceChecklistCount: draftReport.requiredEvidenceChecklist[manualCase.id]?.length ?? 0,
   captureCommand: caseEvidenceCaptureReport.commandExamples[manualCase.id],
   draftCaptureCommands: draftReport.captureCommands[manualCase.id],
   notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],

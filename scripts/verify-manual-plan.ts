@@ -707,7 +707,10 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
   const requirements = passedOutcomeRequirements[result.caseId];
   assert(requirements, `${result.caseId} passed case is missing semantic outcome requirements`);
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
-  const searchableText = `${result.observations}\n${notesText}`;
+  const searchableText = `${result.observations}\n${notesText}`
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*E\d+:\s/.test(line))
+    .join("\n");
   for (const requirement of requirements) {
     assert(
       requirement.pattern.test(searchableText),
@@ -716,9 +719,25 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
   }
 };
 
+const requiredEvidenceCheckId = (requiredEvidence: string, index: number) => `E${index + 1}: ${requiredEvidence}`;
+const assertPassedRequiredEvidenceChecklistCoverage = (result: ManualResult, plannedCase: ManualCase) => {
+  const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
+  const searchableText = `${result.observations}\n${notesText}`;
+  for (const [index, requiredEvidence] of plannedCase.requiredEvidence.entries()) {
+    const evidenceCheckId = requiredEvidenceCheckId(requiredEvidence, index);
+    assert(
+      searchableText.includes(evidenceCheckId),
+      `${result.caseId} passed observations or notes must explicitly answer required evidence item ${evidenceCheckId}`,
+    );
+  }
+};
+
 const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
-  assert(/tester|reviewer|测试人|执行人|评审/i.test(notesText), `${result.caseId} passed notes must record tester or reviewer identity`);
+  assert(
+    /(^|\n)\s*(Tester|Reviewer|测试人|执行人|评审)\s*[:：]/i.test(notesText),
+    `${result.caseId} passed notes must record tester or reviewer identity`,
+  );
   assert(/executed at|review date|执行时间|日期/i.test(notesText), `${result.caseId} passed notes must record execution or review time`);
   assert(/\d{4}-\d{2}-\d{2}T/.test(notesText), `${result.caseId} passed notes must include an ISO-like execution timestamp`);
   assert(/environment|Android|device|simulator|emulator|环境/i.test(notesText), `${result.caseId} passed notes must record native environment`);
@@ -871,6 +890,7 @@ for (const result of results.results) {
       );
       assertPassedEnvironmentCoverage(result);
       assertPassedCaseNotesProvenance(result);
+      assertPassedRequiredEvidenceChecklistCoverage(result, plannedCase);
       assertPassedCaseOutcomeCoverage(result);
     }
   } else {
@@ -958,6 +978,12 @@ const report = {
     blocked: statusCounts.blocked,
     failed: statusCounts.failed,
     evidenceCounts: Object.fromEntries(requiredResults.map((result) => [result.caseId, result.evidence.length])),
+    requiredEvidenceChecklistIds: Object.fromEntries(
+      plan.cases.map((manualCase) => [
+        manualCase.id,
+        manualCase.requiredEvidence.map((requiredEvidence, index) => requiredEvidenceCheckId(requiredEvidence, index)),
+      ]),
+    ),
   },
   blockers,
   limitation: manualCompletionAchieved

@@ -98,6 +98,8 @@ For responsiveness or visual-review evidence that is clearer as motion, set `CAP
 
 When `CASE_ID` is provided, the helper also refreshes case-specific notes templates such as `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`. Do not list a `.template.txt` file as `passed` evidence. After executing the native/manual workflow, copy the completed observations into the canonical notes file such as `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`, replace every TODO line with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations, then use that canonical notes file in a `passed` result.
 
+The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`, for example `E1: Device or simulator platform and OS version`. A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case.
+
 ## Evidence Naming
 
 Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit. For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`. For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256.
@@ -147,7 +149,7 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file.
 - Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename.
-- For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details. Record the literal outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
+- For `passed` cases, the verifier also checks the case-specific notes or observations for required evidence checklist coverage and required outcome details. Record the literal required-evidence checklist entries with their `E*:` prefixes, and record outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
 
 ## Case Execution Checklist
 
@@ -227,7 +229,7 @@ Use `docs/test-cases/manual-native-results.template.json` for shape reference, b
 
 `docs/test-cases/manual-native-results.device-draft.json` can be used as a safer starting point after device execution because it already includes the required case ids and suggested evidence paths. Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations.
 
-The draft also includes `requiredOutcomeNotes` for each case. These are prompts for what the real notes or observations must say; they are not execution evidence by themselves.
+The draft also includes `requiredEvidenceChecklist` and `requiredOutcomeNotes` for each case. These are prompts for what the real notes or observations must say; they are not execution evidence by themselves.
 
 For a safer write path, save the completed candidate result JSON outside the live file first, then run:
 
@@ -254,6 +256,7 @@ For every executed case:
 - Use an ISO-like timestamp for `executedAt`, for example `2026-07-28T09:30:00+08:00`.
 - Add repo-relative evidence paths.
 - Write concrete observations. For `passed`, do not leave blocked-runtime language such as no-device, FallbackHome, ANR, pending, or cannot execute.
+- Keep and answer every `requiredEvidenceChecklist` item with the exact `E*:` prefix in the case notes or observations.
 
 When every required case has passed, update:
 

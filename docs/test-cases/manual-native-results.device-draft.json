@@ -33,13 +33,19 @@
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
       ],
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot of busy/import state or note explaining why it was too fast to capture",
+        "E3: Screenshot of pattern detail counts",
+        "E4: Tester notes on responsiveness"
+      ],
       "requiredOutcomeNotes": [
         "Record the observed recognition method, including grid-color-count if the case passed.",
         "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
         "Record the busy state, or explain why recognition completed too quickly to capture it.",
         "Record responsiveness notes during recognition."
       ],
-      "observations": "TODO: execute 'Native import of generated grid JPEG' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+      "observations": "TODO: execute 'Native import of generated grid JPEG' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
       "caseId": "native-pattern-downloaded-webp",
@@ -62,13 +68,19 @@
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
       ],
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot of success or user-visible failure",
+        "E3: Notes on picker WebP behavior",
+        "E4: Tester notes on responsiveness"
+      ],
       "requiredOutcomeNotes": [
         "Describe the native picker WebP behavior.",
         "Record the user-visible success or failure state.",
         "State that no silent hang occurred, or mark the case failed/blocked.",
         "Record responsiveness notes during image normalization or recognition."
       ],
-      "observations": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+      "observations": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
       "caseId": "native-excel-import",
@@ -97,6 +109,14 @@
         "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
         "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
       ],
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot before Excel import showing target inventory",
+        "E3: Screenshot after main Excel import showing updated inventory",
+        "E4: Screenshot or notes showing missing, zero, and fractional rows ignored",
+        "E5: Screenshot of empty Excel failure notice and unchanged inventory",
+        "E6: Tester notes on DocumentPicker behavior and responsiveness"
+      ],
       "requiredOutcomeNotes": [
         "Record the target inventory before Excel import.",
         "Record the main Excel import completion notice and the three processed bead colors.",
@@ -106,7 +126,7 @@
         "Record the empty Excel import failure notice and unchanged inventory.",
         "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
       ],
-      "observations": "TODO: execute 'Native inventory Excel import through DocumentPicker' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+      "observations": "TODO: execute 'Native inventory Excel import through DocumentPicker' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
       "caseId": "native-backup-import",
@@ -138,6 +158,16 @@
         "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
         "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-failures npm run test:native-case-evidence"
       ],
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot before import showing target account",
+        "E3: Screenshot after import showing inventory or pattern merge",
+        "E4: Screenshot of missing-pattern-image warning and retained pattern detail",
+        "E5: Screenshot or notes showing dirty backup sanitization results",
+        "E6: Screenshot or notes showing invalid, corrupt-manifest, missing-manifest, and incompatible-version backup failure results",
+        "E7: Screenshot of incomplete-backup failure notice",
+        "E8: Tester notes on picker and responsiveness"
+      ],
       "requiredOutcomeNotes": [
         "Record the target account before import.",
         "Record the backup import completion notice.",
@@ -154,7 +184,7 @@
         "Record the incomplete backup failure notice.",
         "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
       ],
-      "observations": "TODO: execute 'Native backup ZIP import into another account' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+      "observations": "TODO: execute 'Native backup ZIP import into another account' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
       "caseId": "native-export-share-sheets",
@@ -177,12 +207,18 @@
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
       ],
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot of at least one native share sheet",
+        "E3: Screenshot of app completion notice after export",
+        "E4: Notes listing all three export actions"
+      ],
       "requiredOutcomeNotes": [
         "List inventory export, backup export, and pattern export outcomes.",
         "Confirm a native share sheet opened.",
         "Record the app completion notice after returning."
       ],
-      "observations": "TODO: execute 'Native inventory, backup, and pattern export share sheets' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+      "observations": "TODO: execute 'Native inventory, backup, and pattern export share sheets' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
       "caseId": "native-runtime-responsiveness",
@@ -204,12 +240,18 @@
       "captureCommands": [
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence"
       ],
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Notes for recognition, import, and export responsiveness",
+        "E3: Screenshot or short video of a busy state",
+        "E4: Any observed delay duration"
+      ],
       "requiredOutcomeNotes": [
         "Record recognition, backup import, and backup export responsiveness.",
         "Mention visible busy state and disabled conflicting buttons.",
         "Record completion or failure feedback and observed delay or duration."
       ],
-      "observations": "TODO: execute 'Native long-action responsiveness' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+      "observations": "TODO: execute 'Native long-action responsiveness' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
       "caseId": "native-zoom-gesture",
@@ -229,13 +271,18 @@
       "captureCommands": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence"
       ],
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot of full-screen viewer",
+        "E3: Tester notes confirming pinch and drag behavior"
+      ],
       "requiredOutcomeNotes": [
         "Confirm pinch zoom changed image scale.",
         "Confirm drag worked while zoomed.",
         "Confirm the close control remained usable.",
         "Record any native viewer clipping or overlap."
       ],
-      "observations": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+      "observations": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     {
       "caseId": "human-visual-review",
@@ -257,12 +304,18 @@
       "captureCommands": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence"
       ],
+      "requiredEvidenceChecklist": [
+        "E1: Reviewer name",
+        "E2: Review date",
+        "E3: List of screenshot groups reviewed",
+        "E4: Notes for pass or each visual issue"
+      ],
       "requiredOutcomeNotes": [
         "Record reviewer identity and review date.",
         "List saved Web screenshots and native screens reviewed.",
         "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ],
-      "observations": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, replace this note with observed results, then change status only after the evidence files exist."
+      "observations": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     }
   ]
 }

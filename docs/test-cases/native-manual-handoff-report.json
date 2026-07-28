@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T19:10:33.535Z",
+  "generatedAt": "2026-07-28T19:24:31.107Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "523fe3011aed12b59b5f19f49f474cddd2b9d9dd3657b0fc678466f045e70f1b"
+      "sha256": "ea0b57789e3b78c1d3c80bfad6ce1533fe95609db176bc531f5f91161a01ab2a"
     },
     {
       "file": "package.json",
@@ -15,11 +15,11 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "695f8aa18c8f160efdad2039cf11a5c60ff14a434ab84cc18c6c562860ff3446"
+      "sha256": "57202e1231c8e5839ee3233ca3c0774ce0ed7c76143d9f55140da26922b4ee2e"
     },
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "8e66eed03e52446c7e7c05927697b885887cb156ca329f9ef378b78097c9f4d5"
+      "sha256": "97db4969a750f061384949e64515460f8e197f280f4affb5ca39d2661e318039"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -31,39 +31,39 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "7f04e992efd7417a4136040fd6f38a8dc2c90ef170758cb784fc3a6f605cbde5"
+      "sha256": "a6279bac1044028de51b7840a67bbe27b7e12278e6de632c7f3bac27044d988f"
     },
     {
       "file": "docs/test-cases/native-manual-runbook-report.json",
-      "sha256": "6e0aa7c82a13e5ed6ea3f9e1f31be6a635cb60842497a0d3b4bb7889eb3e754b"
+      "sha256": "297def3c19caf2d03c715479295e1fbef71457145b863533abde05f4d188e697"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "59f8a1464c8580350c41ef46091a79fbb2a1adaa816dee190d7f508dbfea26c6"
+      "sha256": "3d6ae9ff950504d1ab1d91045b2950c99d66c11a7ffd066e8cf2a87f4afac062"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "bee9d372bf3a1951134d845957bb0654a438d8e74cd44536beb8ba218809e9a5"
+      "sha256": "244d7d8fde0adc9c1b5b19df8a57589efa903609b7624539abc04bb185d634c9"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "97a11c9edbf97700fb2e555a55bca9c1afb07ef32d81de68b66c84f598c65599"
+      "sha256": "2a6b1866df7a02015ee0b8f339405bd1d3bc50fa6e0ba840aefa5eafd3d5840e"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "dbaec79e2cac4030efca0c0ad3fce8f32eee464db91df1d548c84ccd7a1b5210"
+      "sha256": "b1403a3732168a1c23bd6334b2cec14fe80349dc51fddb45916f30393e453d81"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "b06f4a67d551b162a5b45a0a16855a22f727719da092914766f4be0a28a3bce2"
+      "sha256": "b184635e02ca4ca6b09765f72982b7ee8d4c85f52a1093a3d2b07788428ece39"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "762f6a038e94fd39134aef2fbe334cf270d1ce7555774364c4567a4870142196"
+      "sha256": "65339b8e8483f5e8bf001a4be01524c343c2836a5bd957e0295f3ecb620cede8"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "ee7c130c67cb6abe71f80e842ffd4581f84dd2f9a6349c9b5b3fcc15b3b5f5bf"
+      "sha256": "d98ad4009780b2fb56ede89efbe3af1c602bfe33c5577bfb0c7134550dde4883"
     }
   ],
   "passed": true,
@@ -202,6 +202,7 @@
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
       "draftEvidenceCount": 9,
+      "requiredEvidenceChecklistCount": 4,
       "captureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "draftCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -215,6 +216,7 @@
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
       "draftEvidenceCount": 9,
+      "requiredEvidenceChecklistCount": 4,
       "captureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "draftCaptureCommands": [
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -228,6 +230,7 @@
       "fixtureCount": 3,
       "requiredEvidenceCount": 6,
       "draftEvidenceCount": 13,
+      "requiredEvidenceChecklistCount": 6,
       "captureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "draftCaptureCommands": [
         "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -243,6 +246,7 @@
       "fixtureCount": 8,
       "requiredEvidenceCount": 8,
       "draftEvidenceCount": 15,
+      "requiredEvidenceChecklistCount": 8,
       "captureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "draftCaptureCommands": [
         "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -259,6 +263,7 @@
       "fixtureCount": 0,
       "requiredEvidenceCount": 4,
       "draftEvidenceCount": 9,
+      "requiredEvidenceChecklistCount": 4,
       "captureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
       "draftCaptureCommands": [
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
@@ -272,6 +277,7 @@
       "fixtureCount": 2,
       "requiredEvidenceCount": 4,
       "draftEvidenceCount": 9,
+      "requiredEvidenceChecklistCount": 4,
       "captureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=detail CAPTURE_VIDEO=1 npm run test:native-case-evidence",
       "draftCaptureCommands": [
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence"
@@ -284,6 +290,7 @@
       "fixtureCount": 1,
       "requiredEvidenceCount": 3,
       "draftEvidenceCount": 7,
+      "requiredEvidenceChecklistCount": 3,
       "captureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "draftCaptureCommands": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence"
@@ -296,6 +303,7 @@
       "fixtureCount": 1,
       "requiredEvidenceCount": 4,
       "draftEvidenceCount": 9,
+      "requiredEvidenceChecklistCount": 4,
       "captureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=detail CAPTURE_VIDEO=1 npm run test:native-case-evidence",
       "draftCaptureCommands": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence"

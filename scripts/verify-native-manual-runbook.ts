@@ -121,6 +121,7 @@ const draft = readJson<{
     status: string;
     evidence: string[];
     captureCommands: string[];
+    requiredEvidenceChecklist: string[];
     requiredOutcomeNotes: string[];
     observations: string;
   }>;
@@ -136,6 +137,7 @@ const draftReport = readJson<{
   };
   evidenceCounts: Record<string, number>;
   captureCommands: Record<string, string[]>;
+  requiredEvidenceChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>(DRAFT_REPORT_PATH);
@@ -277,6 +279,8 @@ const requiredLiterals = [
   "Do not list a `.template.txt` file as `passed` evidence",
   "copy the completed observations into the canonical notes file",
   "replace every TODO line with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations",
+  "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
+  "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
   "Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations",
   "For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`",
   "For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256",
@@ -301,7 +305,8 @@ const requiredLiterals = [
   "nonblank text",
   "at least 1024 bytes",
   "start with an MP4 `ftyp` box",
-  "For `passed` cases, the verifier also checks the case-specific notes or observations for required outcome details",
+  "For `passed` cases, the verifier also checks the case-specific notes or observations for required evidence checklist coverage and required outcome details",
+  "Record the literal required-evidence checklist entries with their `E*:` prefixes",
   "grid-color-count",
   "F2=40",
   "native share sheet",
@@ -316,6 +321,7 @@ const requiredLiterals = [
   "summary.overallStatus",
   "summary.completionClaim",
   "A `passed` summary must not retain blocked-runtime language",
+  "requiredEvidenceChecklist",
   "manual-native-results.device-draft.json",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "rejects symlink candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, the live `manual-native-results.json`, report-shaped files, and malformed manual result objects as direct sources",
@@ -407,6 +413,15 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     );
   }
   assert(
+    result.requiredEvidenceChecklist.length === manualCase.requiredEvidence.length,
+    `${manualCase.id} draft must include one required evidence checklist item per plan evidence item`,
+  );
+  assert.deepEqual(
+    result.requiredEvidenceChecklist,
+    manualCase.requiredEvidence.map((requiredEvidence, index) => `E${index + 1}: ${requiredEvidence}`),
+    `${manualCase.id} draft required evidence checklist must mirror the plan`,
+  );
+  assert(
     result.requiredOutcomeNotes.length >= 2,
     `${manualCase.id} draft must include required outcome note prompts`,
   );
@@ -482,6 +497,11 @@ assert.equal(
   "native manual result draft report must keep all cases pending",
 );
 for (const manualCase of plan.cases) {
+  assert.deepEqual(
+    draftReport.requiredEvidenceChecklist[manualCase.id],
+    draftResultByCase.get(manualCase.id)?.requiredEvidenceChecklist,
+    `${manualCase.id} draft report must expose the same required evidence checklist as the draft`,
+  );
   assert(
     draftReport.requiredOutcomeNotes[manualCase.id]?.length >= 2,
     `${manualCase.id} draft report must expose required outcome note prompts`,
@@ -498,6 +518,7 @@ for (const manualCase of plan.cases) {
 }
 assert(
   /requiredOutcomeNotes are prompts for the human tester, not execution evidence/.test(draftReport.limitation) &&
+    /requiredEvidenceChecklist/.test(draftReport.limitation) &&
     /must not be treated as completion evidence/.test(draftReport.limitation),
   "native manual result draft report limitation must keep completion boundary explicit",
 );
@@ -692,6 +713,7 @@ const report = {
     pending: draft.results.length,
     evidenceCounts: draftReport.evidenceCounts,
     captureCommands: draftReport.captureCommands,
+    requiredEvidenceChecklist: draftReport.requiredEvidenceChecklist,
     requiredOutcomeNotes: draftReport.requiredOutcomeNotes,
     evidenceCoverage: draftEvidenceCoverage,
   },

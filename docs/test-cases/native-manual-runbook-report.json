@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T19:10:33.251Z",
+  "generatedAt": "2026-07-28T19:24:30.822Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "2198f268ef2574d36a45ef1ca911bffc7fe08628439659ccf2e0e99985ec178a"
+      "sha256": "7c42f02f5f418ac4271208f289c819521dc17ff2df52fd1175dea502f2ee34b9"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "7f04e992efd7417a4136040fd6f38a8dc2c90ef170758cb784fc3a6f605cbde5"
+      "sha256": "a6279bac1044028de51b7840a67bbe27b7e12278e6de632c7f3bac27044d988f"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "59f8a1464c8580350c41ef46091a79fbb2a1adaa816dee190d7f508dbfea26c6"
+      "sha256": "3d6ae9ff950504d1ab1d91045b2950c99d66c11a7ffd066e8cf2a87f4afac062"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "bee9d372bf3a1951134d845957bb0654a438d8e74cd44536beb8ba218809e9a5"
+      "sha256": "244d7d8fde0adc9c1b5b19df8a57589efa903609b7624539abc04bb185d634c9"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "97a11c9edbf97700fb2e555a55bca9c1afb07ef32d81de68b66c84f598c65599"
+      "sha256": "2a6b1866df7a02015ee0b8f339405bd1d3bc50fa6e0ba840aefa5eafd3d5840e"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "dbaec79e2cac4030efca0c0ad3fce8f32eee464db91df1d548c84ccd7a1b5210"
+      "sha256": "b1403a3732168a1c23bd6334b2cec14fe80349dc51fddb45916f30393e453d81"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "b06f4a67d551b162a5b45a0a16855a22f727719da092914766f4be0a28a3bce2"
+      "sha256": "b184635e02ca4ca6b09765f72982b7ee8d4c85f52a1093a3d2b07788428ece39"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "762f6a038e94fd39134aef2fbe334cf270d1ce7555774364c4567a4870142196"
+      "sha256": "65339b8e8483f5e8bf001a4be01524c343c2836a5bd957e0295f3ecb620cede8"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "ee7c130c67cb6abe71f80e842ffd4581f84dd2f9a6349c9b5b3fcc15b3b5f5bf"
+      "sha256": "d98ad4009780b2fb56ede89efbe3af1c602bfe33c5577bfb0c7134550dde4883"
     }
   ],
   "passed": true,
@@ -253,6 +253,61 @@
       ],
       "human-visual-review": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      ]
+    },
+    "requiredEvidenceChecklist": {
+      "native-pattern-generated-grid": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot of busy/import state or note explaining why it was too fast to capture",
+        "E3: Screenshot of pattern detail counts",
+        "E4: Tester notes on responsiveness"
+      ],
+      "native-pattern-downloaded-webp": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot of success or user-visible failure",
+        "E3: Notes on picker WebP behavior",
+        "E4: Tester notes on responsiveness"
+      ],
+      "native-excel-import": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot before Excel import showing target inventory",
+        "E3: Screenshot after main Excel import showing updated inventory",
+        "E4: Screenshot or notes showing missing, zero, and fractional rows ignored",
+        "E5: Screenshot of empty Excel failure notice and unchanged inventory",
+        "E6: Tester notes on DocumentPicker behavior and responsiveness"
+      ],
+      "native-backup-import": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot before import showing target account",
+        "E3: Screenshot after import showing inventory or pattern merge",
+        "E4: Screenshot of missing-pattern-image warning and retained pattern detail",
+        "E5: Screenshot or notes showing dirty backup sanitization results",
+        "E6: Screenshot or notes showing invalid, corrupt-manifest, missing-manifest, and incompatible-version backup failure results",
+        "E7: Screenshot of incomplete-backup failure notice",
+        "E8: Tester notes on picker and responsiveness"
+      ],
+      "native-export-share-sheets": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot of at least one native share sheet",
+        "E3: Screenshot of app completion notice after export",
+        "E4: Notes listing all three export actions"
+      ],
+      "native-runtime-responsiveness": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Notes for recognition, import, and export responsiveness",
+        "E3: Screenshot or short video of a busy state",
+        "E4: Any observed delay duration"
+      ],
+      "native-zoom-gesture": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot of full-screen viewer",
+        "E3: Tester notes confirming pinch and drag behavior"
+      ],
+      "human-visual-review": [
+        "E1: Reviewer name",
+        "E2: Review date",
+        "E3: List of screenshot groups reviewed",
+        "E4: Notes for pass or each visual issue"
       ]
     },
     "requiredOutcomeNotes": {

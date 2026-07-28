@@ -201,7 +201,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string) =>
     "Environment: TODO",
     "",
     "Required evidence from plan:",
-    ...manualCase.requiredEvidence.map((item) => `- TODO: ${item}`),
+    ...manualCase.requiredEvidence.map((item, index) => `- TODO: E${index + 1}: ${item}`),
     "",
     "Required outcome notes:",
     ...(requiredOutcomePrompts[manualCase.id] ?? []).map((item) => `- TODO: ${item}`),
