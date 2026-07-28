@@ -416,6 +416,20 @@ const screenshotCommandWritesPath = (value: string, evidencePath: string) =>
       return outputPath === evidencePath || outputPath === path.join(process.cwd(), evidencePath);
     });
 
+const assertScreenshotOutputFingerprint = (caseId: string, value: string, evidencePath: string, label: string) => {
+  const absolutePath = path.join(process.cwd(), evidencePath);
+  const bytes = statSync(absolutePath).size;
+  const sha256 = sha256Path(absolutePath);
+  assert(
+    new RegExp(`^outputBytes=${bytes}$`, "m").test(value),
+    `${caseId} ${label} must record outputBytes for ${evidencePath}`,
+  );
+  assert(
+    new RegExp(`^outputSha256=${sha256}$`, "m").test(value),
+    `${caseId} ${label} must record outputSha256 for ${evidencePath}`,
+  );
+};
+
 const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
   const devicePropsPath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
   const devicePropsText = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8");
@@ -454,6 +468,12 @@ const assertScreenshotStatusEvidence = (caseId: string, onlineSerials: string[])
     onlineSerials.includes(serial),
     `${caseId} passed base screen evidence must use the same online adb device serial for screencap`,
   );
+  assertScreenshotOutputFingerprint(
+    caseId,
+    screenshotStatusText,
+    `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+    "passed base screen evidence",
+  );
 };
 
 const assertPassedBaseDeviceEvidence = (caseId: string) => {
@@ -487,6 +507,7 @@ const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: str
     onlineSerials.includes(serial),
     `${caseId} passed native screenshot evidence must use the same online adb device serial for ${mediaPath}`,
   );
+  assertScreenshotOutputFingerprint(caseId, statusText, mediaPath, "passed native screenshot evidence");
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {

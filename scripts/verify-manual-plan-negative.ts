@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { deflateSync } from "node:zlib";
@@ -180,17 +180,25 @@ const wrappedDevicePropsEvidence = (props: string[], serial = "emulator-5554") =
 const wrappedScreenshotStatusEvidence = (
   serial = "emulator-5554",
   outputPath = `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
-) =>
-  [
+) => {
+  const absoluteOutputPath = path.isAbsolute(outputPath) ? outputPath : path.join(process.cwd(), outputPath);
+  const outputBytes = existsSync(absoluteOutputPath) ? statSync(absoluteOutputPath).size : 0;
+  const outputSha256 = existsSync(absoluteOutputPath)
+    ? createHash("sha256").update(readFileSync(absoluteOutputPath)).digest("hex")
+    : "missing";
+  return [
     `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} exec-out screencap -p > ${outputPath}`,
     "exitCode=0",
     "signal=null",
+    `outputBytes=${outputBytes}`,
+    `outputSha256=${outputSha256}`,
     "",
     "stdout:",
     "",
     "stderr:",
     "",
   ].join("\n");
+};
 const screenshotStatusPathFor = (relativeImagePath: string) =>
   path.join(process.cwd(), `${relativeImagePath.slice(0, -path.extname(relativeImagePath).length)}-screenshot-status.txt`);
 const ensureTemporaryBaseDeviceEvidence = () => {
@@ -218,8 +226,8 @@ const ensureTemporaryBaseDeviceEvidence = () => {
     BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps,
     wrappedDevicePropsEvidence(["Google", "Pixel 6", "15", "35", "x86_64"]),
   );
-  writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus, wrappedScreenshotStatusEvidence());
   writeSubstantivePng(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
+  writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus, wrappedScreenshotStatusEvidence());
 };
 const passedNotesByCase: Record<string, string> = {
   "native-pattern-generated-grid":
@@ -620,6 +628,60 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-base-screenshot-status-missing-fingerprint",
+    expectedError: /passed base screen evidence must record outputBytes for docs\/test-cases\/native-device-evidence\/current-screen\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus,
+        [
+          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5554 exec-out screencap -p > docs/test-cases/native-device-evidence/current-screen.png",
+          "exitCode=0",
+          "signal=null",
+          "",
+          "stdout:",
+          "",
+          "stderr:",
+          "",
+        ].join("\n"),
+      );
+    },
+  },
+  {
+    id: "passed-base-screenshot-status-stale-sha",
+    expectedError: /passed base screen evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/current-screen\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      writeFileSync(
+        BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus,
+        [
+          "$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s emulator-5554 exec-out screencap -p > docs/test-cases/native-device-evidence/current-screen.png",
+          `exitCode=0`,
+          `signal=null`,
+          `outputBytes=${statSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen).size}`,
+          "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
+          "",
+          "stdout:",
+          "",
+          "stderr:",
+          "",
+        ].join("\n"),
+      );
+    },
+  },
+  {
     id: "passed-base-device-props-too-thin",
     expectedError: /passed base device evidence must include manufacturer, model, OS, SDK, and ABI/,
     mutate: (results) => {
@@ -792,6 +854,30 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-case-screenshot-status-stale-sha",
+    expectedError: /passed native screenshot evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-negative-temp-detail\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith(`${target.caseId}-negative-temp-detail.png`));
+      assert(mediaPath, "case-specific PNG evidence must exist in fixture");
+      writeFileSync(
+        screenshotStatusPathFor(mediaPath),
+        wrappedScreenshotStatusEvidence("emulator-5554", mediaPath).replace(
+          /^outputSha256=[a-f0-9]+$/m,
+          "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
+        ),
+      );
+    },
+  },
+  {
     id: "passed-fake-mp4-evidence",
     expectedError: /MP4 evidence has invalid first box size|MP4 evidence is missing ftyp signature/,
     mutate: (results) => {
@@ -913,6 +999,30 @@ const negativeCases: NegativeCase[] = [
       const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
       assert(mediaPath, "visual-review PNG evidence must exist in fixture");
       writeFileSync(screenshotStatusPathFor(mediaPath), wrappedScreenshotStatusEvidence("emulator-5580", mediaPath));
+    },
+  },
+  {
+    id: "passed-human-review-screenshot-status-stale-sha",
+    expectedError: /human-visual-review passed native screenshot evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/human-visual-review-negative-temp\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "human-visual-review");
+      assert(target, "human-visual-review result must exist");
+      const mediaPath = target.evidence.find((evidencePath) => evidencePath.endsWith("human-visual-review-negative-temp.png"));
+      assert(mediaPath, "visual-review PNG evidence must exist in fixture");
+      writeFileSync(
+        screenshotStatusPathFor(mediaPath),
+        wrappedScreenshotStatusEvidence("emulator-5554", mediaPath).replace(
+          /^outputSha256=[a-f0-9]+$/m,
+          "outputSha256=0000000000000000000000000000000000000000000000000000000000000000",
+        ),
+      );
     },
   },
   {

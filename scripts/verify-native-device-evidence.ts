@@ -172,7 +172,15 @@ const runCommand = (command: string, args: string[], timeout = 15000): RunResult
   };
 };
 
-const writeCommand = (fileName: string, result: RunResult) => {
+const fileFingerprintLines = (relativePath: string) => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  if (!existsSync(absolutePath)) {
+    return ["outputBytes=0", "outputSha256=missing"];
+  }
+  return [`outputBytes=${statSync(absolutePath).size}`, `outputSha256=${sha256File(relativePath)}`];
+};
+
+const writeCommand = (fileName: string, result: RunResult, extraLines: string[] = []) => {
   const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
   writeFileSync(
     filePath,
@@ -180,6 +188,7 @@ const writeCommand = (fileName: string, result: RunResult) => {
       `$ ${result.command}`,
       `exitCode=${result.exitCode ?? "null"}`,
       `signal=${result.signal ?? "null"}`,
+      ...extraLines,
       "",
       "stdout:",
       result.stdout.trim(),
@@ -345,7 +354,7 @@ if (selectedSerial) {
     topActivity: writeCommand("activity-top.txt", topActivity),
     pidofApp: writeCommand("pidof-app.txt", pidofApp),
     logcat: writeCommand("logcat-app-tail.txt", logcat),
-    screenshotStatus: writeCommand("screenshot-status.txt", screenshot),
+    screenshotStatus: writeCommand("screenshot-status.txt", screenshot, fileFingerprintLines(screenshotRelativePath)),
     screenshot: screenshotRelativePath,
   };
 

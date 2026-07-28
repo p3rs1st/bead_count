@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T01:52:53.155Z",
+  "generatedAt": "2026-07-28T01:59:46.333Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "02a2c0b7115f76ab1a0021b4bb0cbdfe96c07a706fca9e21300e0cf499271b0f"
+      "sha256": "ccda5001966b1d162c0e49dc7efebe2fb6776042def253afdfaf935c7761f0a1"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "71021a126f7ac5acbc985173e8c14429575b783fc1a77b04c782094b6cf2553f"
+      "sha256": "a05ae35ea4e112b594b2a868c3c08395ad41ffda2baf8e33b9f1f3a73866aa61"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 44,
+  "caseCount": 48,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:825:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:846:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -547,6 +547,50 @@
       "passed": true
     },
     {
+      "id": "passed-base-screenshot-status-missing-fingerprint",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed base screen evidence must record outputBytes for docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-base-screenshot-status-stale-sha",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed base screen evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/current-screen\\.png",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "passed-base-device-props-too-thin",
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
@@ -767,6 +811,28 @@
       "passed": true
     },
     {
+      "id": "passed-case-screenshot-status-stale-sha",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed native screenshot evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-negative-temp-detail\\.png",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "passed-fake-mp4-evidence",
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
@@ -888,6 +954,28 @@
       ],
       "stderrTail": [
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-human-review-screenshot-status-stale-sha",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "human-visual-review passed native screenshot evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/human-visual-review-negative-temp\\.png",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",

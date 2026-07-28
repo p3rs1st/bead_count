@@ -210,7 +210,15 @@ const run = (command: string, timeout = 15000): RunResult => {
   };
 };
 
-const writeCommand = (fileName: string, result: RunResult) => {
+const fileFingerprintLines = (relativePath: string) => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  if (!existsSync(absolutePath)) {
+    return ["outputBytes=0", "outputSha256=missing"];
+  }
+  return [`outputBytes=${statSync(absolutePath).size}`, `outputSha256=${sha256File(relativePath)}`];
+};
+
+const writeCommand = (fileName: string, result: RunResult, extraLines: string[] = []) => {
   const filePath = path.join(DEVICE_EVIDENCE_DIR, fileName);
   writeFileSync(
     filePath,
@@ -218,6 +226,7 @@ const writeCommand = (fileName: string, result: RunResult) => {
       `$ ${result.command}`,
       `exitCode=${result.exitCode ?? "null"}`,
       `signal=${result.signal ?? "null"}`,
+      ...extraLines,
       "",
       "stdout:",
       result.stdout.trim(),
@@ -382,7 +391,11 @@ if (!selectedCaseId) {
     currentFocus: writeCommand(`${selectedCaseId}-${captureLabel}-focus.txt`, currentFocus),
     topActivity: writeCommand(`${selectedCaseId}-${captureLabel}-activity-top.txt`, topActivity),
     logcat: writeCommand(`${selectedCaseId}-${captureLabel}-logcat.txt`, logcat),
-    screenshotStatus: writeCommand(`${selectedCaseId}-${captureLabel}-screenshot-status.txt`, screenshotResult),
+    screenshotStatus: writeCommand(
+      `${selectedCaseId}-${captureLabel}-screenshot-status.txt`,
+      screenshotResult,
+      fileFingerprintLines(screenshotRelativePath),
+    ),
     screenshot: screenshotRelativePath,
   };
 
