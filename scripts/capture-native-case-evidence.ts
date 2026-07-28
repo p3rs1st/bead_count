@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
@@ -41,6 +41,13 @@ type PngArtifact = {
   height?: number;
 };
 
+type VideoArtifact = {
+  path: string;
+  present: boolean;
+  bytes: number;
+  validMp4: boolean;
+};
+
 type NativeCaseEvidenceCaptureReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
@@ -66,6 +73,7 @@ type NativeCaseEvidenceCaptureReport = {
   notesTemplates: Record<string, string>;
   capturedArtifacts: Record<string, string>;
   screenshot?: PngArtifact;
+  video?: VideoArtifact;
   assessment: {
     captureReady: boolean;
     result:
@@ -207,6 +215,14 @@ const parseCaseId = () => {
   const cliArg = process.argv.slice(2).find((arg) => arg.startsWith("--case-id="));
   return (process.env.CASE_ID || cliArg?.slice("--case-id=".length) || "").trim();
 };
+const parseCaptureVideo = () => /^(1|true|yes)$/i.test(process.env.CAPTURE_VIDEO ?? "");
+const parseCaptureVideoSeconds = () => {
+  const seconds = Number(process.env.CAPTURE_VIDEO_SECONDS ?? "8");
+  if (!Number.isFinite(seconds)) {
+    return 8;
+  }
+  return Math.min(Math.max(Math.trunc(seconds), 1), 30);
+};
 
 const run = (command: string, timeout = 15000): RunResult => {
   const result = spawnSync("bash", ["-lc", command], {
@@ -303,6 +319,23 @@ const pngArtifact = (relativePath: string): PngArtifact => {
 const pngIsSubstantive = (artifact?: PngArtifact) =>
   Boolean(artifact?.present && artifact.validPng && artifact.bytes > 1024 && (artifact.width ?? 0) > 0 && (artifact.height ?? 0) > 0);
 
+const videoArtifact = (relativePath: string): VideoArtifact => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  if (!existsSync(absolutePath)) {
+    return { path: relativePath, present: false, bytes: 0, validMp4: false };
+  }
+
+  const bytes = readFileSync(absolutePath);
+  return {
+    path: relativePath,
+    present: true,
+    bytes: statSync(absolutePath).size,
+    validMp4: bytes.length >= 12 && bytes.subarray(4, 8).toString("ascii") === "ftyp",
+  };
+};
+
+const videoIsSubstantive = (artifact?: VideoArtifact) => Boolean(artifact?.present && artifact.validMp4 && artifact.bytes > 1024);
+
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
@@ -319,6 +352,8 @@ if (selectedCaseId) {
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
 const captureLabel = sanitizeLabel(process.env.CAPTURE_LABEL || "snapshot");
+const captureVideo = parseCaptureVideo();
+const captureVideoSeconds = parseCaptureVideoSeconds();
 const writeNotesTemplate = (manualCase: ManualCase) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-notes.template.txt`);
   writeFileSync(notesPath, buildNotesTemplate(manualCase, captureLabel));
@@ -327,7 +362,9 @@ const writeNotesTemplate = (manualCase: ManualCase) => {
 const commandExamples = Object.fromEntries(
   manualCaseIds.map((caseId) => [
     caseId,
-    `CASE_ID=${caseId} CAPTURE_LABEL=${caseId === "native-export-share-sheets" ? "share-sheet" : "detail"} npm run test:native-case-evidence`,
+    `CASE_ID=${caseId} CAPTURE_LABEL=${caseId === "native-export-share-sheets" ? "share-sheet" : "detail"}${
+      caseId === "native-runtime-responsiveness" || caseId === "human-visual-review" ? " CAPTURE_VIDEO=1" : ""
+    } npm run test:native-case-evidence`,
   ]),
 );
 const notesTemplates = Object.fromEntries(plan.cases.map((manualCase) => [manualCase.id, writeNotesTemplate(manualCase)]));
@@ -403,8 +440,53 @@ if (!selectedCaseId) {
   const screenshotResult = run(`${adbPrefix} exec-out screencap -p > ${shellQuote(screenshotPath)}`, 20000);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
   const screenshot = pngArtifact(screenshotRelativePath);
+  let video: VideoArtifact | undefined;
+  let videoStatusArtifact: string | undefined;
+  let videoArtifactPath: string | undefined;
+  if (captureVideo) {
+    const deviceVideoPath = `/sdcard/Download/bead-count-test-fixtures/${selectedCaseId}-${captureLabel}.mp4`;
+    const videoPath = path.join(DEVICE_EVIDENCE_DIR, `${selectedCaseId}-${captureLabel}.mp4`);
+    const videoRelativePath = path.relative(process.cwd(), videoPath);
+    try {
+      unlinkSync(videoPath);
+    } catch {
+      // The target file usually does not exist before capture.
+    }
+    shell(`rm -f ${shellQuote(deviceVideoPath)}`, 5000);
+    const screenrecordResult = run(`${adbPrefix} shell screenrecord --time-limit ${captureVideoSeconds} ${deviceVideoPath}`, (captureVideoSeconds + 10) * 1000);
+    const pullResult =
+      screenrecordResult.exitCode === 0
+        ? run(`${adbPrefix} pull ${deviceVideoPath} ${videoRelativePath}`, 30000)
+        : {
+            command: `${adbPrefix} pull ${deviceVideoPath} ${videoRelativePath}`,
+            exitCode: null,
+            signal: null,
+            stdout: "",
+            stderr: "Skipped because screenrecord did not exit successfully.",
+            stdoutTail: [],
+            stderrTail: ["Skipped because screenrecord did not exit successfully."],
+          };
+    video = videoArtifact(videoRelativePath);
+    videoArtifactPath = videoRelativePath;
+    videoStatusArtifact = writeCommand(
+      `${selectedCaseId}-${captureLabel}-screenrecord-status.txt`,
+      screenrecordResult,
+      [
+        `$ ${pullResult.command}`,
+        `pullExitCode=${pullResult.exitCode ?? "null"}`,
+        `pullSignal=${pullResult.signal ?? "null"}`,
+        ...fileFingerprintLines(videoRelativePath),
+        "",
+        "pull stdout:",
+        pullResult.stdout.trim(),
+        "",
+        "pull stderr:",
+        pullResult.stderr.trim(),
+      ],
+    );
+  }
   const packageInstalled = /^package:/m.test(packagePath.stdout);
-  const captureReady = packageInstalled && pngIsSubstantive(screenshot);
+  const captureReady = packageInstalled && pngIsSubstantive(screenshot) && (!captureVideo || videoIsSubstantive(video));
   const caseArtifacts = {
     adbDevices: adbDevicesArtifact,
     notesTemplate: notesTemplates[selectedCaseId],
@@ -418,6 +500,8 @@ if (!selectedCaseId) {
       fileFingerprintLines(screenshotRelativePath),
     ),
     screenshot: screenshotRelativePath,
+    ...(videoArtifactPath ? { video: videoArtifactPath } : {}),
+    ...(videoStatusArtifact ? { videoStatus: videoStatusArtifact } : {}),
   };
 
   report = {
@@ -430,6 +514,7 @@ if (!selectedCaseId) {
     },
     capturedArtifacts: caseArtifacts,
     screenshot,
+    video,
     assessment: {
       captureReady,
       result: captureReady
@@ -441,7 +526,9 @@ if (!selectedCaseId) {
         ? `Captured current-device evidence for ${selectedCaseId}. The tester must still execute the manual steps, write observations, and update manual-native-results.json.`
         : !packageInstalled
           ? `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed.`
-          : `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenshot is not a valid substantive PNG.`,
+          : captureVideo && !videoIsSubstantive(video)
+            ? `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenrecord is not a valid substantive MP4.`
+            : `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenshot is not a valid substantive PNG.`,
     },
   };
 }
@@ -478,6 +565,10 @@ if (report.status === "captured") {
   assert.equal(report.app.packageInstalled, true, "captured native case evidence must have app package installed");
   assert(report.capturedArtifacts.notesTemplate, "captured native case evidence must include a notes template artifact");
   assert(pngIsSubstantive(report.screenshot), "captured native case evidence must save a substantive screenshot");
+  if (captureVideo) {
+    assert(videoIsSubstantive(report.video), "captured native case video evidence must save a substantive MP4");
+    assert(report.capturedArtifacts.videoStatus, "captured native case video evidence must include a screenrecord status artifact");
+  }
 } else if (report.selectedCaseId) {
   assert(report.notesTemplates[report.selectedCaseId], "blocked selected native case must still produce a notes template");
 } else {

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T18:50:22.611Z",
+  "generatedAt": "2026-07-28T18:56:43.306Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "41385951d2b9787c5376833622b36c8e8fc6d37c3dac18dfabf7a7c889524224"
+      "sha256": "725f0672e3ab7f88a6f1ff2007101a24649855a6cd8dc44d217e4f6a4ab21c24"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "e33d902c740e045070ced883ed8fa3be41047d9acafe40bdff14a575ac09719e"
+      "sha256": "7f04e992efd7417a4136040fd6f38a8dc2c90ef170758cb784fc3a6f605cbde5"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,27 +19,27 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "2e1ea9081b990f0711ae2596a085dd3081f805136b290cb35edbde333e3a15d8"
+      "sha256": "4c9460b5865f7c74228cd3e53907c3d4cf109bc0e8ab6d9b78aca6d3d4079554"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "2bb37c26058b9c92016aad08f815081fb843b9c15adf3006dc995f4403fa22e8"
+      "sha256": "58016353048d60f51d3c80c2f70e3df0d239b0f33de05ce9b74f471f95442497"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "4149b635531f38e77383d6a0ca315d042c6c4610c407040e14713713dbb8fb2f"
+      "sha256": "7d5ca6e553fc2634aeebfa03923bcd38d06fa8a932d150bb1b79a336eb8ab6e5"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "c3c2156ffcbdc01d27bdf368534563d87cdece65a1f613e708d944f110bd086f"
+      "sha256": "20c3dc03674ef54c63e01499fdc3f6c65bd1760b40bee59b666c2a9e463fdbf6"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "3a525d749f9639d52b70d6620ce14a858264314eca5ff6612c9962e1a8d6780d"
+      "sha256": "a6e1be4622f5d917536ddf993c5ecd544d361052659a2efbeaf5d73dd5583361"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "ecb0be72202cb90ab259db8f40f65e8934f4ccc99ea7a02fe9854c00039903a7"
+      "sha256": "a1851dbeddf68aa3f385b8ef9cb1e11b6491a25e44bf8b9069b5b73685f55684"
     }
   ],
   "passed": true,
@@ -187,9 +187,9 @@
       "native-excel-import": "CASE_ID=native-excel-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-backup-import": "CASE_ID=native-backup-import CAPTURE_LABEL=detail npm run test:native-case-evidence",
       "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=share-sheet npm run test:native-case-evidence",
-      "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=detail npm run test:native-case-evidence",
+      "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=detail CAPTURE_VIDEO=1 npm run test:native-case-evidence",
       "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=detail npm run test:native-case-evidence",
-      "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=detail npm run test:native-case-evidence"
+      "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=detail CAPTURE_VIDEO=1 npm run test:native-case-evidence"
     },
     "notesTemplates": {
       "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",

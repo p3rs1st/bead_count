@@ -2003,6 +2003,11 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
     width?: number;
     height?: number;
   };
+  video?: {
+    present: boolean;
+    bytes: number;
+    validMp4?: boolean;
+  };
   assessment: {
     captureReady: boolean;
     result: string;
@@ -3965,6 +3970,15 @@ assert(
     /never marks manual-native-results\.json cases as passed/.test(nativeCaseEvidenceCaptureReport.limitation),
   "native case evidence capture limitation must keep manual execution gap explicit",
 );
+const nativeCaseEvidenceCaptureSource = readText("scripts/capture-native-case-evidence.ts");
+assert(
+  nativeCaseEvidenceCaptureSource.includes("CAPTURE_VIDEO") &&
+    nativeCaseEvidenceCaptureSource.includes("CAPTURE_VIDEO_SECONDS") &&
+    nativeCaseEvidenceCaptureSource.includes("screenrecord --time-limit") &&
+    nativeCaseEvidenceCaptureSource.includes("pullExitCode") &&
+    nativeCaseEvidenceCaptureSource.includes("videoIsSubstantive"),
+  "native case evidence capture helper must support optional adb screenrecord evidence with pull status and MP4 validation",
+);
 for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
     nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes(`CASE_ID=${caseId}`),
@@ -3974,6 +3988,12 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes("npm run test:native-case-evidence"),
     `${caseId} native case capture command must use the npm script`,
   );
+  if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
+    assert(
+      nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes("CAPTURE_VIDEO=1"),
+      `${caseId} native case capture command must include optional video capture example`,
+    );
+  }
   assert(
     nativeCaseEvidenceCaptureReport.notesTemplates[caseId]?.includes(`${caseId}`),
     `${caseId} native case capture report must expose a notes template path`,
@@ -4019,6 +4039,15 @@ if (nativeCaseEvidenceCaptureReport.status === "captured") {
     nativeCaseEvidenceCaptureReport.capturedArtifacts.notesTemplate,
     "captured native case evidence must include notes template artifact",
   );
+  if (nativeCaseEvidenceCaptureReport.video) {
+    assert(nativeCaseEvidenceCaptureReport.video.present, "captured native case video evidence must save an MP4");
+    assert.equal(nativeCaseEvidenceCaptureReport.video.validMp4, true, "captured native case video must be a valid MP4");
+    assert(nativeCaseEvidenceCaptureReport.video.bytes > 1024, "captured native case video must be substantive");
+    assert(
+      nativeCaseEvidenceCaptureReport.capturedArtifacts.videoStatus,
+      "captured native case video evidence must include screenrecord status artifact",
+    );
+  }
 } else {
   assert.equal(
     nativeCaseEvidenceCaptureReport.assessment.captureReady,
@@ -4183,6 +4212,12 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]?.endsWith(`${caseId}-notes.template.txt`),
     `${caseId} runbook report notes template must stay separate from passed notes evidence`,
   );
+  if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
+    assert(
+      nativeManualRunbookReport.caseEvidenceCapture.commandExamples[caseId]?.includes("CAPTURE_VIDEO=1"),
+      `${caseId} runbook report must expose optional video capture command`,
+    );
+  }
 }
 assert(
   /does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases/.test(

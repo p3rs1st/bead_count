@@ -94,6 +94,8 @@ CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-c
 
 Use the case id from `manual-native-plan.json` and a short `CAPTURE_LABEL`, for example `busy`, `detail`, `share-sheet`, `after-import`, or `viewer`. This helper writes a current screenshot, focus/activity output, and logcat tail under `docs/test-cases/native-device-evidence/`, then refreshes `docs/test-cases/native-case-evidence-capture-report.json`. It still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never updates `manual-native-results.json` or marks a case as passed.
 
+For responsiveness or visual-review evidence that is clearer as motion, set `CAPTURE_VIDEO=1`. The helper records a short adb `screenrecord`, pulls the MP4 into `docs/test-cases/native-device-evidence/`, and writes the matching `-screenrecord-status.txt` artifact with the adb `screenrecord` command, adb `pull` command, output byte count, and output sha256 required by `npm run test:manual-plan`. The default video length is 8 seconds; set `CAPTURE_VIDEO_SECONDS=1..30` to adjust it.
+
 When `CASE_ID` is provided, the helper also refreshes case-specific notes templates such as `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`. Do not list a `.template.txt` file as `passed` evidence. After executing the native/manual workflow, copy the completed observations into the canonical notes file such as `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`, replace every TODO line with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations, then use that canonical notes file in a `passed` result.
 
 ## Evidence Naming
@@ -202,7 +204,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 - Run generated-grid recognition, backup import, and backup export.
 - Observe busy labels, disabled conflicting buttons, completion/failure notices, and approximate delay.
-- Suggested capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy npm run test:native-case-evidence`.
+- Suggested capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
 - Capture a busy state or short video and write notes for all three long actions.
 
 `native-zoom-gesture`:
@@ -216,7 +218,7 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 
 - Review the saved Web screenshot matrix in `docs/test-cases/ui/`.
 - Review the native screens exercised above on the tested device or simulator.
-- Suggested capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-screens npm run test:native-case-evidence`.
+- Suggested capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-screens CAPTURE_VIDEO=1 npm run test:native-case-evidence`.
 - Record reviewer, date, reviewed screenshot groups, and any visual issues. If it passes, state why there is no material clipping, overlap, hidden control, or confusing long-action state.
 
 ## Filling `manual-native-results.json`
