@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T05:07:00.632Z",
+  "generatedAt": "2026-07-28T05:10:55.848Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3db4ef4f84a40e4f9cc229af65991f9ca18490c9f718dafc24e63541112b384f"
+      "sha256": "924a037ce7d305bd73905561100db835d23883d0063ebb22a6b81269f96686d3"
     },
     {
       "file": "App.tsx",
-      "sha256": "3144b64583df3d2f35c17eb7cac78cb271bfa423a75c1b11ab69687eaac591fc"
+      "sha256": "f88bda6f46dec20ea59c7d2bdc3a8f6d5b4b22599d94501eaec4538d487f31cd"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a10a12313dcc2c1933e21b6c282890db32913f2836d595bad10d4e82bf4d92a6"
+      "sha256": "6a225359870b80ffa088faed0c8c72dee06bb5ee90d82b4d8439aa1781f4d551"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 27315,
+      "bytes": 27506,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 18705,
+      "bytes": 18290,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125475,
+      "bytes": 130175,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 451546,
+      "bytes": 465907,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 15,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 15,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -821,6 +821,7 @@
           "pattern list shows recognition method labels",
           "pattern list shows stock readiness before opening the action dialog",
           "pattern list shows first missing color and amount before opening the action dialog",
+          "pattern detail rows show current stock and shortage",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",
           "rolled back pattern re-enables deduct and disables rollback"

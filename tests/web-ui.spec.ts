@@ -1293,6 +1293,13 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
 
+  await page.getByLabel("库存充足图纸 明细").click();
+  await expect(page.getByText("库存 40 · 充足", { exact: true })).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+  await page.getByLabel("库存不足图纸 明细").click();
+  await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+
   await page.getByLabel("库存充足图纸 选择").click();
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
   await page.getByText("数量扣减", { exact: true }).click();
@@ -1364,6 +1371,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list shows recognition method labels",
         "pattern list shows stock readiness before opening the action dialog",
         "pattern list shows first missing color and amount before opening the action dialog",
+        "pattern detail rows show current stock and shortage",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "deducted pattern disables repeat deduct and enables rollback",

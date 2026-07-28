@@ -1543,15 +1543,27 @@ export default function App() {
                 </Pressable>
               </View>
             ) : null}
-            {selectedPattern?.beads.map((bead) => (
-              <View key={`${bead.key}_${bead.count}`} style={styles.listItem}>
-                <View style={styles.colorName}>
-                  <View style={[styles.swatch, { backgroundColor: bead.colorHex }]} />
-                  <Text style={styles.itemTitle}>{displayCode(bead.mard, bead.coco)}</Text>
+            {selectedPattern?.beads.map((bead) => {
+              const inventoryCount = activeData.inventory.find((item) =>
+                normalizeMardCode(item.mard) === normalizeMardCode(bead.mard) ||
+                normalizeCocoCode(item.coco) === normalizeCocoCode(bead.coco),
+              )?.count ?? 0;
+              const missing = Math.max(0, bead.count - inventoryCount);
+              return (
+                <View key={`${bead.key}_${bead.count}`} style={styles.listItem}>
+                  <View style={styles.colorName}>
+                    <View style={[styles.swatch, { backgroundColor: bead.colorHex }]} />
+                    <View>
+                      <Text style={styles.itemTitle}>{displayCode(bead.mard, bead.coco)}</Text>
+                      <Text style={missing ? styles.detailStockWarningText : styles.detailStockText}>
+                        库存 {inventoryCount} · {missing ? `缺 ${missing}` : '充足'}
+                      </Text>
+                    </View>
+                  </View>
+                  <Text style={styles.count}>{bead.count}</Text>
                 </View>
-                <Text style={styles.count}>{bead.count}</Text>
-              </View>
-            ))}
+              );
+            })}
             {selectedPattern && !selectedPattern.beads.length ? (
               <Text style={styles.emptyText}>还没有识别到图纸用量。</Text>
             ) : null}
@@ -2111,6 +2123,19 @@ const styles = StyleSheet.create({
   },
   patternStockWarningText: {
     marginTop: 4,
+    color: '#8A4B00',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
+  },
+  detailStockText: {
+    marginTop: 2,
+    color: '#52616F',
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  detailStockWarningText: {
+    marginTop: 2,
     color: '#8A4B00',
     fontSize: 12,
     fontWeight: '700',
