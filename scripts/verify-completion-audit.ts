@@ -403,10 +403,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "pattern-mutating-actions",
     action: "pattern deduct, rollback, and delete",
-    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    busyLabels: ["保存图纸", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "account-mutating-actions",

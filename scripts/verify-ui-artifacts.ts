@@ -138,8 +138,10 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern detail rows can fill inventory edit inputs",
     "available pattern enables deduct and disables rollback",
     "normal pattern deduct through UI",
+    "pattern deduct shows busy state while local persistence is pending",
     "deducted pattern disables repeat deduct and enables rollback",
     "pattern rollback through UI",
+    "pattern rollback shows busy state while local persistence is pending",
     "rolled back pattern re-enables deduct and disables rollback",
     "shortage explanation through UI",
     "pattern action dialog previews deduction totals",
@@ -149,6 +151,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern workbook download through UI",
     "pattern workbook downloaded content matches selected pattern beads",
     "pattern delete confirmation through UI",
+    "pattern delete shows busy state while local persistence is pending",
     "visible completion notices after pattern actions",
   ],
   "pattern-import-report": [
@@ -436,7 +439,7 @@ const busyProtectedActionCoverage = [
   {
     id: "pattern-mutating-actions",
     action: "pattern deduct, rollback, and delete",
-    busyLabels: ["导入 Excel", "导入数据", "选择图纸", "识别图纸"],
+    busyLabels: ["保存图纸", "导入 Excel", "导入数据", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
     sourceChecks: [
@@ -445,6 +448,7 @@ const busyProtectedActionCoverage = [
       "style={[styles.dangerSmallButton, isBusy && styles.disabledButton]}",
       "if (isActionBusy()) {\n      return;\n    }\n    if (!canDeductPattern(pattern))",
       "if (isActionBusy()) {\n      return;\n    }\n    if (!canRollbackPattern(pattern))",
+      "await runBusy('保存图纸'",
     ],
   },
   {

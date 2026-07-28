@@ -1055,13 +1055,15 @@ export default function App() {
     if (shortage.length && !force) {
       return;
     }
-    await updateActiveData((data) => ({
-      inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, -1)),
-      patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'deducted' } : item),
-    }));
-    setSelectedPattern(null);
-    setPatternActionId(null);
-    notify(force ? '已强制扣减' : '已扣减', '库存已经更新。');
+    await runBusy('保存图纸', async () => {
+      await updateActiveData((data) => ({
+        inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, -1)),
+        patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'deducted' } : item),
+      }));
+      setSelectedPattern(null);
+      setPatternActionId(null);
+      notify(force ? '已强制扣减' : '已扣减', '库存已经更新。');
+    });
   };
 
   const onPatternUsePress = (pattern: Pattern) => {
@@ -1081,12 +1083,14 @@ export default function App() {
     if (!canRollbackPattern(pattern)) {
       return;
     }
-    await updateActiveData((data) => ({
-      inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, 1)),
-      patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'available' } : item),
-    }));
-    setPatternActionId(null);
-    notify('已回退图纸', '图纸用量已经加回库存。');
+    await runBusy('保存图纸', async () => {
+      await updateActiveData((data) => ({
+        inventory: applyDeltas(data.inventory, patternToDeltas(pattern.beads, 1)),
+        patterns: data.patterns.map((item) => item.id === pattern.id ? { ...item, status: 'available' } : item),
+      }));
+      setPatternActionId(null);
+      notify('已回退图纸', '图纸用量已经加回库存。');
+    });
   };
 
   const fillShortageToBatch = (pattern: Pattern) => {
@@ -1109,15 +1113,17 @@ export default function App() {
     if (isActionBusy()) {
       return;
     }
-    await updateActiveData((data) => ({
-      ...data,
-      patterns: data.patterns.filter((item) => item.id !== pattern.id),
-    }));
-    setDeletePatternId(null);
-    setPatternActionId((current) => current === pattern.id ? null : current);
-    setSelectedPattern((current) => current?.id === pattern.id ? null : current);
-    setZoomedPattern((current) => current?.id === pattern.id ? null : current);
-    notify('图纸已删除', pattern.name);
+    await runBusy('保存图纸', async () => {
+      await updateActiveData((data) => ({
+        ...data,
+        patterns: data.patterns.filter((item) => item.id !== pattern.id),
+      }));
+      setDeletePatternId(null);
+      setPatternActionId((current) => current === pattern.id ? null : current);
+      setSelectedPattern((current) => current?.id === pattern.id ? null : current);
+      setZoomedPattern((current) => current?.id === pattern.id ? null : current);
+      notify('图纸已删除', pattern.name);
+    });
   };
 
   const onExportBackup = async () => {

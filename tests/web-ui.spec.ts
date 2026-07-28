@@ -1538,8 +1538,13 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M F2 / C C02 当前 40 · 需 12 · 扣后 28");
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
-  await page.getByText("数量扣减", { exact: true }).click();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
+  const deductButton = page.getByRole("button", { name: "数量扣减" });
+  await deductButton.click();
+  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(deductButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
+  await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 选择")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "筛选已扣减图纸" })).toContainText("已扣减 1");
@@ -1556,7 +1561,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存充足图纸 回退").click();
+  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 选择")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("已回退图纸");
@@ -1578,8 +1586,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 选择").click();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
   await page.getByText("数量强制扣减", { exact: true }).click();
+  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已强制扣减");
+  await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 70 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("");
@@ -1604,9 +1614,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
-  await page.getByText("删除", { exact: true }).last().click();
+  const deletePatternButton = page.getByRole("button", { name: "删除" }).last();
+  await deletePatternButton.click();
+  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(deletePatternButton).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("图纸已删除");
+  await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 删除")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-actions.png`),
@@ -1629,8 +1644,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows can fill inventory edit inputs",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
+        "pattern deduct shows busy state while local persistence is pending",
         "deducted pattern disables repeat deduct and enables rollback",
         "pattern rollback through UI",
+        "pattern rollback shows busy state while local persistence is pending",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
         "pattern action dialog previews deduction totals",
@@ -1640,6 +1657,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
         "pattern delete confirmation through UI",
+        "pattern delete shows busy state while local persistence is pending",
         "visible completion notices after pattern actions",
       ],
       dialogMessages,
