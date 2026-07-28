@@ -1087,9 +1087,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · F2 C02");
 
+  await batchDeltaInput(page).fill("99");
   await page.getByRole("button", { name: "MARD/COCO 221色" }).click();
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
+  await expect(batchDeltaInput(page)).toHaveValue("");
   await batchDeltaInput(page).fill("3");
   await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
   await batchResetButton.click();
@@ -1348,6 +1350,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning can generate replenishment batch rows",
         "inventory filters show all, empty, low-stock, enough, and empty states",
         "batch palette shortcut fills all MARD/COCO rows",
+        "batch palette shortcut clears stale shared amount",
         "batch reset clears palette rows and amount",
         "batch reset is disabled until batch rows or amount are entered",
         "inventory swatch fills single-edit inputs",

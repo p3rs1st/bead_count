@@ -942,6 +942,7 @@ export default function App() {
       return;
     }
     setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\n'));
+    setBatchDelta('');
   };
 
   const selectInventoryItemForEdit = (mard: string, coco: string) => {
