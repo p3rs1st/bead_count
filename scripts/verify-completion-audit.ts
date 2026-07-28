@@ -3221,6 +3221,7 @@ const requiredManualNegativeCases = [
   "passed-base-device-props-too-thin",
   "passed-notes-outside-device-evidence",
   "passed-only-notes-case-specific-evidence",
+  "passed-text-only-case-specific-evidence",
   "passed-human-review-without-native-screen",
   "passed-missing-semantic-outcome",
   "passed-template-evidence",

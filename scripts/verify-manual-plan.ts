@@ -326,6 +326,11 @@ const assertSubstantiveRepoEvidence = (caseId: string, evidencePath: string) => 
 
 const isCaseNotesEvidencePath = (caseId: string, evidencePath: string) =>
   evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(`${caseId}-notes.txt`);
+const isCaseNativeMediaEvidencePath = (caseId: string, evidencePath: string) =>
+  evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+  evidencePath.includes(caseId) &&
+  (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")) &&
+  !BASE_DEVICE_EVIDENCE.includes(evidencePath);
 
 const adbDevicesHasOnlineDevice = (value: string) =>
   value
@@ -384,13 +389,8 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   }
 
   assert(
-    result.evidence.some(
-      (evidencePath) =>
-        evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
-        evidencePath.includes(result.caseId) &&
-        !evidencePath.endsWith("-notes.txt"),
-    ),
-    `${result.caseId} passed evidence must include non-notes case-specific native device evidence paths`,
+    result.evidence.some((evidencePath) => isCaseNativeMediaEvidencePath(result.caseId, evidencePath)),
+    `${result.caseId} passed evidence must include case-specific native image or video evidence`,
   );
 };
 

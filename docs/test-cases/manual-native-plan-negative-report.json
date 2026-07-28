@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T00:54:34.086Z",
+  "generatedAt": "2026-07-28T00:57:57.336Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "ee042fbf40d0ecf6629da6cb575a317ece7c76af6776450985ca569d5fa0e404"
+      "sha256": "8d23cdf4ddd63ba6a9c93d501ffdef4a0a888503ea5b19d77765a3484d16dc42"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "8a9adf670a97d2536bf2ad5a93ac9f62ba79f0543758226f5422f382face0d9e"
+      "sha256": "7bc238c3e18d1bd003cdee120a3c507aef2d66807514de66530743b88eb2d779"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 28,
+  "caseCount": 29,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -507,7 +507,29 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed evidence must include non-notes case-specific native device evidence paths",
+      "expectedError": "passed evidence must include case-specific native image or video evidence",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-text-only-case-specific-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed evidence must include case-specific native image or video evidence",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

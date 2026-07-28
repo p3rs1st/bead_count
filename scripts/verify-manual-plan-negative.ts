@@ -230,6 +230,12 @@ const makeNativeDeviceImageEvidence = (caseId: string) => {
   createdTemporaryDeviceEvidencePaths.push(imagePath);
   return path.relative(process.cwd(), imagePath);
 };
+const makeCaseSpecificTextEvidence = (caseId: string) => {
+  const textPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-log.txt`);
+  writeFileSync(textPath, `Text-only case evidence for ${caseId}; this must not replace native image or video evidence.\n`);
+  createdTemporaryDeviceEvidencePaths.push(textPath);
+  return path.relative(process.cwd(), textPath);
+};
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
@@ -535,7 +541,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-only-notes-case-specific-evidence",
-    expectedError: /passed evidence must include non-notes case-specific native device evidence paths/,
+    expectedError: /passed evidence must include case-specific native image or video evidence/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -547,6 +553,29 @@ const negativeCases: NegativeCase[] = [
         } else {
           ensureTemporaryBaseDeviceEvidence();
           result.evidence = [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, makeCaseNotesEvidence(result.caseId)];
+        }
+      }
+    },
+  },
+  {
+    id: "passed-text-only-case-specific-evidence",
+    expectedError: /passed evidence must include case-specific native image or video evidence/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = "Real Android device, app com.anonymous.bead_count foregrounded, valid native screenshots captured.";
+        result.observations = "Passed with real-device evidence.";
+        if (result.caseId === "human-visual-review") {
+          result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+        } else {
+          ensureTemporaryBaseDeviceEvidence();
+          result.evidence = [
+            ...BASE_DEVICE_EVIDENCE,
+            ...cleanPassedEvidence,
+            makeCaseNotesEvidence(result.caseId),
+            makeCaseSpecificTextEvidence(result.caseId),
+          ];
         }
       }
     },
