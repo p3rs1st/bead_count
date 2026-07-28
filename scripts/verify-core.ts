@@ -32,6 +32,17 @@ const sourceSnapshotPaths = [
   "src/lib/types.ts",
 ] as const;
 const GLYPH_TEMPLATES: Record<string, string[]> = {
+  B: [
+    "######.",
+    "#######",
+    "##...##",
+    "######.",
+    "#######",
+    "##...##",
+    "##...##",
+    "#######",
+    "######.",
+  ],
   F: [
     "#######",
     "#######",
@@ -330,6 +341,37 @@ const buildSingleColorGridPattern = () => {
     }
     return black;
   });
+};
+
+const buildTwoColorLegendPattern = () => {
+  const width = 720;
+  const height = 720;
+  const frame = Buffer.alloc(width * height * 4);
+  const paper = { r: 255, g: 255, b: 255 };
+  const label = { r: 218, g: 224, b: 232 };
+  const ink = { r: 18, g: 24, b: 31 };
+  for (let index = 0; index < width * height; index += 1) {
+    const offset = index * 4;
+    frame[offset] = paper.r;
+    frame[offset + 1] = paper.g;
+    frame[offset + 2] = paper.b;
+    frame[offset + 3] = 255;
+  }
+
+  [
+    ["F2", 7],
+    ["B2", 3],
+  ].forEach(([mard, count], index) => {
+    const left = 52;
+    const top = 52 + index * 44;
+    const labelWidth = 126;
+    const labelHeight = 32;
+    drawRect(frame, width, left, top, labelWidth, labelHeight, label);
+    drawText(frame, width, left + 8, top + 7, String(mard), 2, ink);
+    drawText(frame, width, left + 62, top + 7, String(count), 2, ink);
+  });
+
+  return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
 };
 
 const buildLegendPriorityPattern = () => {
@@ -657,6 +699,14 @@ const runRecognitionChecks = async () => {
   assert.equal(singleColorCounts.get("H7"), 64, `single-color grid counts all cells: ${JSON.stringify(singleColorGridResult.beads)}`);
   assert.equal(singleColorGridResult.beads.length, 1, `single-color grid keeps exactly one color: ${JSON.stringify(singleColorGridResult.beads)}`);
 
+  const twoColorLegendPatternBase64 = buildTwoColorLegendPattern();
+  const twoColorLegendResult = await recognizePatternImageBase64(twoColorLegendPatternBase64, gridPatternBase64);
+  assert.equal(twoColorLegendResult.method, "legend-usage", "two-color legend usage must take priority over grid color counting");
+  assert.equal(twoColorLegendResult.confidence, "high", "two-color legend usage returns high confidence");
+  const twoColorLegendCounts = new Map(twoColorLegendResult.beads.map((item) => [item.mard, item.count]));
+  assert.equal(twoColorLegendCounts.get("F2"), 7, `two-color legend keeps F2 legend count: ${JSON.stringify(twoColorLegendResult.beads)}`);
+  assert.equal(twoColorLegendCounts.get("B2"), 3, `two-color legend keeps B2 legend count: ${JSON.stringify(twoColorLegendResult.beads)}`);
+
   const legendPatternBase64 = buildLegendPriorityPattern();
   const legendResult = await recognizePatternImageBase64(legendPatternBase64, gridPatternBase64);
   assert.equal(legendResult.method, "legend-usage", "complete legend usage must take priority over grid color counting");
@@ -675,6 +725,8 @@ const runRecognitionChecks = async () => {
     variableCellGridResult,
     singleColorGridPatternBase64,
     singleColorGridResult,
+    twoColorLegendPatternBase64,
+    twoColorLegendResult,
     legendPatternBase64,
     legendResult,
   };
@@ -690,10 +742,12 @@ const saveArtifacts = (
   const gridImagePath = path.join(PATTERN_DIR, "generated-grid-pattern.jpg");
   const variableCellGridImagePath = path.join(PATTERN_DIR, "generated-variable-cell-grid-pattern.jpg");
   const singleColorGridImagePath = path.join(PATTERN_DIR, "generated-single-color-grid-pattern.jpg");
+  const twoColorLegendImagePath = path.join(PATTERN_DIR, "generated-two-color-legend-pattern.jpg");
   const legendImagePath = path.join(PATTERN_DIR, "generated-legend-priority-pattern.jpg");
   writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
   writeFileSync(variableCellGridImagePath, Buffer.from(recognition.variableCellGridPatternBase64, "base64"));
   writeFileSync(singleColorGridImagePath, Buffer.from(recognition.singleColorGridPatternBase64, "base64"));
+  writeFileSync(twoColorLegendImagePath, Buffer.from(recognition.twoColorLegendPatternBase64, "base64"));
   writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
   writeFileSync(
     path.join(ARTIFACT_DIR, "core-report.json"),
@@ -730,6 +784,8 @@ const saveArtifacts = (
           "variable grid counts F2=36, B2=24, C5=12, H7=1",
           "one-cell rare colors are kept in grid recognition",
           "single-color grid counts H7=64",
+          "generated two-color legend usage labels",
+          "two-color legend counts F2=7, B2=3",
           "generated complete legend usage labels",
           "legend-usage priority over conflicting grid counts",
           "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
@@ -739,6 +795,7 @@ const saveArtifacts = (
         generatedGridPattern: "docs/test-cases/patterns/generated-grid-pattern.jpg",
         generatedVariableCellGridPattern: "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
         generatedSingleColorGridPattern: "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
+        generatedTwoColorLegendPattern: "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
         generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
       },
       inventoryResults: inventory,
@@ -747,6 +804,7 @@ const saveArtifacts = (
         grid: recognition.gridResult,
         variableCellGrid: recognition.variableCellGridResult,
         singleColorGrid: recognition.singleColorGridResult,
+        twoColorLegend: recognition.twoColorLegendResult,
         legendPriority: recognition.legendResult,
       },
     }, null, 2)}\n`,

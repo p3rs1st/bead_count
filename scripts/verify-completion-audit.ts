@@ -805,6 +805,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     generatedGridPattern: string;
     generatedVariableCellGridPattern: string;
     generatedSingleColorGridPattern: string;
+    generatedTwoColorLegendPattern: string;
     generatedLegendPriorityPattern: string;
   };
   inventoryResults: {
@@ -862,6 +863,12 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       note: string;
     };
     singleColorGrid: {
+      beads: Array<{ mard: string; coco: string; count: number; colorHex: string }>;
+      method: string;
+      confidence: string;
+      note: string;
+    };
+    twoColorLegend: {
       beads: Array<{ mard: string; coco: string; count: number; colorHex: string }>;
       method: string;
       confidence: string;
@@ -2005,6 +2012,8 @@ assert.deepEqual(
     "variable grid counts F2=36, B2=24, C5=12, H7=1",
     "one-cell rare colors are kept in grid recognition",
     "single-color grid counts H7=64",
+    "generated two-color legend usage labels",
+    "two-color legend counts F2=7, B2=3",
     "generated complete legend usage labels",
     "legend-usage priority over conflicting grid counts",
     "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
@@ -2027,6 +2036,11 @@ assert.equal(
   "core generated single-color grid artifact path changed unexpectedly",
 );
 assert.equal(
+  coreReport.artifacts.generatedTwoColorLegendPattern,
+  "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
+  "core generated two-color legend artifact path changed unexpectedly",
+);
+assert.equal(
   coreReport.artifacts.generatedLegendPriorityPattern,
   "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
   "core generated legend artifact path changed unexpectedly",
@@ -2034,6 +2048,7 @@ assert.equal(
 assert(fileExists(coreReport.artifacts.generatedGridPattern), "core generated grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedVariableCellGridPattern), "core generated variable-cell grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedSingleColorGridPattern), "core generated single-color grid artifact is missing");
+assert(fileExists(coreReport.artifacts.generatedTwoColorLegendPattern), "core generated two-color legend artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core generated legend artifact is missing");
 assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory accepted delta count changed unexpectedly");
 assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
@@ -2143,6 +2158,24 @@ assert.deepEqual(
   coreReport.recognitionResults.singleColorGrid.beads.map((bead) => [bead.mard, bead.coco, bead.count, bead.colorHex]),
   [["H7", "B09", 64, "#010101"]],
   "core single-color grid recognition counts changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.twoColorLegend.method,
+  "legend-usage",
+  "core two-color legend recognition method changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.twoColorLegend.confidence,
+  "high",
+  "core two-color legend recognition confidence changed unexpectedly",
+);
+assert.deepEqual(
+  coreReport.recognitionResults.twoColorLegend.beads.map((bead) => [bead.mard, bead.coco, bead.count, bead.colorHex]),
+  [
+    ["F2", "C02", 7, "#F73D48"],
+    ["B2", "F08", 3, "#64F343"],
+  ],
+  "core two-color legend recognition counts changed unexpectedly",
 );
 assert.equal(
   coreReport.recognitionResults.legendPriority.method,
@@ -4438,6 +4471,7 @@ const checklist: ChecklistItem[] = [
     requirement: "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
     evidence: [
       "scripts/verify-core.ts verifies legend-usage wins over a conflicting grid fixture",
+      "scripts/verify-core.ts verifies two-color legend usage wins over a conflicting grid fixture and reads B-series labels",
       "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
       "scripts/verify-core.ts verifies grid-color-count on a non-29px rectangular grid fixture using detected grid lines",
       "scripts/verify-core.ts verifies grid-color-count keeps a one-cell rare color and a single-color grid",
@@ -4972,6 +5006,11 @@ const report = {
         method: coreReport.recognitionResults.singleColorGrid.method,
         confidence: coreReport.recognitionResults.singleColorGrid.confidence,
         beads: coreReport.recognitionResults.singleColorGrid.beads,
+      },
+      twoColorLegendRecognition: {
+        method: coreReport.recognitionResults.twoColorLegend.method,
+        confidence: coreReport.recognitionResults.twoColorLegend.confidence,
+        beads: coreReport.recognitionResults.twoColorLegend.beads,
       },
       legendPriorityRecognition: {
         method: coreReport.recognitionResults.legendPriority.method,

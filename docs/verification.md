@@ -11,7 +11,7 @@ Updated: 2026-07-28
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and imports an Excel delta workbook, then verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
 | Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG plus a downloaded Pixelbeads WebP fixture and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
-| Recognize marked legend before grid colors | `scripts/verify-core.ts` generates a complete legend fixture and a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins with F2=12, F3=8, F4=6, G1=4, H7=2. | Covered by core test |
+| Recognize marked legend before grid colors | `scripts/verify-core.ts` generates two-color and five-color legend fixtures plus a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins for F/B/G/H-series labels. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid, a non-29px rectangular-cell grid, and a single-color grid; it verifies `grid-color-count` returns all detected cell counts, including one-cell rare colors. | Covered by core test |
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
@@ -73,6 +73,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/patterns/generated-grid-pattern.jpg`
 - `docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg`
 - `docs/test-cases/patterns/generated-single-color-grid-pattern.jpg`
+- `docs/test-cases/patterns/generated-two-color-legend-pattern.jpg`
 - `docs/test-cases/patterns/generated-legend-priority-pattern.jpg`
 - `docs/test-cases/patterns/pixelbeads-cute-cat.webp`
 - `docs/test-cases/patterns/pixelbeads-cute-cat.json`
@@ -171,6 +172,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Expected variable-cell grid counts: F2 = 36, B2 = 24, C5 = 12, H7 = 1.
    - Generates a single-color H7 grid and verifies all 64 cells are counted as one recognized color.
    - Expected method: `grid-color-count`.
+   - Generates a two-color labeled legend image with F2 = 7 and B2 = 3, then verifies that a complete two-label legend still wins over conflicting grid counts.
    - Generates a complete labeled legend image with F2 = 12, F3 = 8, F4 = 6, G1 = 4, H7 = 2.
    - Passes a conflicting grid image as fallback input and verifies the legend wins.
    - Expected priority method: `legend-usage`.

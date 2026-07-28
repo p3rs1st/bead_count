@@ -347,6 +347,17 @@ const medianColor = (pixels: Pixel[]) => {
 const isGoldWatermark = (pixel: Pixel) => pixel.r > 145 && pixel.g > 105 && pixel.b < 95;
 
 const GLYPH_TEMPLATES: Record<string, string[][]> = {
+  B: [[
+    "######.",
+    "#######",
+    "##...##",
+    "######.",
+    "#######",
+    "##...##",
+    "##...##",
+    "#######",
+    "######.",
+  ]],
   F: [[
     "#######",
     "#######",
@@ -885,7 +896,7 @@ const parseMardCodeFromLabel = async (image: ReturnType<typeof decodeJpegPixels>
       image,
       component,
       mode.isInk,
-      index === 0 ? ["F", "G", "H"] : ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      index === 0 ? ["B", "F", "G", "H"] : ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
     ));
     if (chars.some((item) => !item || item.score < 0.72 || item.margin < 0.015)) {
       continue;
@@ -1113,7 +1124,7 @@ export const recognizePatternImageBase64 = async (
   await yieldToUI();
   const legendMatches = await recognizeLegendUsage(legendImage);
   if (
-    legendMatches.labelCount >= 5 &&
+    legendMatches.labelCount >= 2 &&
     legendMatches.beads.length === legendMatches.labelCount &&
     legendMatches.parsedCount === legendMatches.labelCount
   ) {

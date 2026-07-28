@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T13:01:08.203Z",
+  "generatedAt": "2026-07-28T13:10:23.376Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "0246549024f8c8e03d85880904f5aa84c7ca977309161b1e84287dbe7c95f615"
+      "sha256": "79dcfff0571a7d23f0042c746249eeecac2b1f59bd6f2f359c2ba0307a310f5f"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "5755c0f2b25119fe3b5b159602cdbd2ed5cc617259258b57529f9d8ed53de368"
+      "sha256": "f8117667a4ea150a37e8e33ab76934b105a695b95f6b07f62e22a2555f03bc96"
     },
     {
       "file": "src/lib/palette.ts",
@@ -59,6 +59,8 @@
       "variable grid counts F2=36, B2=24, C5=12, H7=1",
       "one-cell rare colors are kept in grid recognition",
       "single-color grid counts H7=64",
+      "generated two-color legend usage labels",
+      "two-color legend counts F2=7, B2=3",
       "generated complete legend usage labels",
       "legend-usage priority over conflicting grid counts",
       "legend counts F2=12, F3=8, F4=6, G1=4, H7=2"
@@ -68,6 +70,7 @@
     "generatedGridPattern": "docs/test-cases/patterns/generated-grid-pattern.jpg",
     "generatedVariableCellGridPattern": "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
     "generatedSingleColorGridPattern": "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
+    "generatedTwoColorLegendPattern": "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
     "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg"
   },
   "inventoryResults": {
@@ -231,6 +234,27 @@
       "method": "grid-color-count",
       "confidence": "medium",
       "note": "未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。"
+    },
+    "twoColorLegend": {
+      "beads": [
+        {
+          "key": "F2::C02",
+          "mard": "F2",
+          "coco": "C02",
+          "count": 7,
+          "colorHex": "#F73D48"
+        },
+        {
+          "key": "B2::F08",
+          "mard": "B2",
+          "coco": "F08",
+          "count": 3,
+          "colorHex": "#64F343"
+        }
+      ],
+      "method": "legend-usage",
+      "confidence": "high",
+      "note": "已优先读取图纸色号用量栏；未使用豆子颜色估算。"
     },
     "legendPriority": {
       "beads": [
