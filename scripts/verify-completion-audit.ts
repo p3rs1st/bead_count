@@ -3820,7 +3820,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "支持切换账号、重命名和安全删除账号",
     evidence: [
-      "tests/web-ui.spec.ts verifies account switching, account creation, account-list inventory totals, transient input reset after switching, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
+      "tests/web-ui.spec.ts verifies account switching, account creation, account-list inventory and pattern bead totals, transient input reset after switching, inline rename, non-active delete, active delete fallback, and last-account delete disabling",
       "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
     ],

@@ -91,6 +91,9 @@ const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
 const totalPatternBeads = (pattern: Pattern) =>
   pattern.beads.reduce((sum, bead) => sum + bead.count, 0);
 
+const totalPatternsBeads = (patterns: Pattern[]) =>
+  patterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0);
+
 const hexToRgb = (hex?: string) => {
   const normalized = hex?.replace('#', '') ?? '';
   if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) {
@@ -1579,6 +1582,7 @@ export default function App() {
               const isOnlyAccount = state.accounts.length <= 1;
               const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
               const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);
+              const accountPatternBeads = totalPatternsBeads(accountData.patterns);
               return (
                 <View
                   key={account.id}
@@ -1632,6 +1636,7 @@ export default function App() {
                         </View>
                         <Text style={styles.itemMeta}>
                           {accountData.inventory.length} 色 · {accountTotalBeads} 个 · {accountData.patterns.length} 张图纸
+                          {accountData.patterns.length ? ` · 图纸用量 ${accountPatternBeads} 个` : ''}
                         </Text>
                       </Pressable>
                       <View style={styles.accountActions}>

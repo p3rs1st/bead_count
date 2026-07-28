@@ -128,7 +128,24 @@ const accountManagementState = {
         { id: "F2", mard: "F2", coco: "C02", count: 100, updatedAt: "2026-07-27T00:00:00.000Z" },
         { id: "B2", mard: "B2", coco: "F08", count: 80, updatedAt: "2026-07-27T00:00:00.000Z" },
       ],
-      patterns: [],
+      patterns: [
+        {
+          id: "pattern_account",
+          name: "账号图纸",
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [
+            { key: "F2::C02", mard: "F2", coco: "C02", count: 12, colorHex: "#F73D48" },
+            { key: "B2::F08", mard: "B2", coco: "F08", count: 8, colorHex: "#64F343" },
+          ],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "legend-usage",
+            confidence: "high",
+            note: "账号列表测试图纸。",
+          },
+        },
+      ],
     },
     acct_b: {
       inventory: [
@@ -559,7 +576,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByText("账号", { exact: true }).click();
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
-  await expect(page.getByText("3 色 · 195 个 · 1 张图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("3 色 · 195 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
   await expect(page.getByText("1 色 · 7 个 · 0 张图纸", { exact: true })).toBeVisible();
   await page.getByText("备用账号", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已切换");
@@ -591,6 +608,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "full backup download through UI",
         "full backup downloaded content contains account, inventory, pattern, and image",
         "account list shows inventory totals before switching",
+        "account list shows pattern bead totals before switching",
         "account switching",
       ],
       consoleErrors,
@@ -786,7 +804,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
-  await expect(page.getByText("2 色 · 180 个 · 0 张图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("2 色 · 180 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
 
   await page.getByLabel("备用账号 重命名").click();
@@ -827,6 +845,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
       checked: [
         "account rename opens inline edit controls",
         "account list shows inventory totals before account management",
+        "account list shows pattern bead totals before account management",
         "renamed account appears in account list and old name is removed",
         "non-active account delete uses in-app confirmation",
         "active account delete switches to a remaining account",
