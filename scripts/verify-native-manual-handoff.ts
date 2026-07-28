@@ -317,6 +317,20 @@ for (const result of draft.results) {
     const statusPath = `${evidencePath.slice(0, -".mp4".length)}-screenrecord-status.txt`;
     assert(result.evidence.includes(statusPath), `${result.caseId} MP4 evidence must include matching status artifact ${statusPath}`);
   }
+  const nativeUiHierarchyEvidence = result.evidence.filter(
+    (evidencePath) =>
+      evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+      evidencePath !== `${DEVICE_EVIDENCE_DIR}/current-ui.xml` &&
+      evidencePath.endsWith("-ui.xml"),
+  );
+  assert(
+    nativeUiHierarchyEvidence.length > 0,
+    `${result.caseId} draft must include native UI hierarchy XML evidence`,
+  );
+  for (const evidencePath of nativeUiHierarchyEvidence) {
+    const statusPath = `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`;
+    assert(result.evidence.includes(statusPath), `${result.caseId} UI hierarchy evidence must include ${statusPath}`);
+  }
 }
 
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
@@ -411,7 +425,9 @@ const boundaryLiterals = [
   "does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows",
   "never updates `manual-native-results.json` or marks a case as passed",
   "Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/`",
-  "Every non-visual-review case must also include at least one case-specific evidence path and one case-specific notes file",
+  "Every non-visual-review case must also include at least one case-specific image or video evidence path, one case-specific UI hierarchy XML path with its `-ui-hierarchy-status.txt` artifact, and one case-specific notes file",
+  "UI hierarchy XML evidence must have an XML declaration, a `<hierarchy>` root, at least one `<node>`, and at least one `text`, `content-desc`, or `resource-id` attribute",
+  "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact",
   "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
   "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
   "requiredEvidenceChecklist",

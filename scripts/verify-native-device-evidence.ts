@@ -25,8 +25,11 @@ type ArtifactInfo = {
   present: boolean;
   bytes: number;
   validPng?: boolean;
+  validXml?: boolean;
   width?: number;
   height?: number;
+  nodeCount?: number;
+  textLikeAttributeCount?: number;
 };
 
 type NativeDeviceEvidenceReport = {
@@ -57,6 +60,7 @@ type NativeDeviceEvidenceReport = {
   evidenceArtifacts: Record<string, string>;
   caseNoteTemplates: Record<string, string>;
   screenshot?: ArtifactInfo;
+  uiHierarchy?: ArtifactInfo;
   assessment: {
     deviceEvidenceReady: boolean;
     result:
@@ -329,6 +333,25 @@ const pngArtifact = (relativePath: string): ArtifactInfo => {
 const pngIsSubstantive = (info?: ArtifactInfo) =>
   Boolean(info?.present && info.bytes > 1024 && info.validPng && (info.width ?? 0) > 0 && (info.height ?? 0) > 0);
 
+const uiHierarchyArtifact = (relativePath: string): ArtifactInfo => {
+  const info = artifact(relativePath);
+  if (!info.present || info.bytes === 0) {
+    return { ...info, validXml: false };
+  }
+  const text = readFileSync(path.join(process.cwd(), relativePath), "utf8");
+  const nodeCount = (text.match(/<node\b/g) ?? []).length;
+  const textLikeAttributeCount = (text.match(/\b(?:text|content-desc|resource-id)="[^"]+"/g) ?? []).length;
+  return {
+    ...info,
+    validXml: /^\s*<\?xml\b/.test(text) && /<hierarchy\b/.test(text) && nodeCount > 0,
+    nodeCount,
+    textLikeAttributeCount,
+  };
+};
+
+const uiHierarchyIsSubstantive = (info?: ArtifactInfo) =>
+  Boolean(info?.present && info.bytes > 256 && info.validXml && (info.nodeCount ?? 0) > 0);
+
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
 const adbExists = existsSync(ADB);
@@ -390,7 +413,26 @@ if (selectedSerial) {
   const mainActivityForeground = currentFocus.stdout.includes(PACKAGE_NAME) || topActivity.stdout.includes(PACKAGE_NAME);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
   const screenshotArtifact = pngArtifact(screenshotRelativePath);
-  const deviceEvidenceReady = packageInstalled && mainActivityForeground && pngIsSubstantive(screenshotArtifact);
+  const deviceUiHierarchyPath = "/sdcard/Download/bead-count-test-fixtures/current-ui.xml";
+  const uiHierarchyPath = path.join(DEVICE_EVIDENCE_DIR, "current-ui.xml");
+  const uiHierarchyRelativePath = path.relative(process.cwd(), uiHierarchyPath);
+  shell(`rm -f ${deviceUiHierarchyPath}`, 5000);
+  const uiDump = run(`${adbPrefix} shell uiautomator dump ${deviceUiHierarchyPath}`, 15000);
+  const uiPull =
+    uiDump.exitCode === 0
+      ? run(`${adbPrefix} pull ${deviceUiHierarchyPath} ${uiHierarchyRelativePath}`, 15000)
+      : {
+          command: `${adbPrefix} pull ${deviceUiHierarchyPath} ${uiHierarchyRelativePath}`,
+          exitCode: null,
+          signal: null,
+          stdout: "",
+          stderr: "Skipped because uiautomator dump did not exit successfully.",
+          stdoutTail: [],
+          stderrTail: ["Skipped because uiautomator dump did not exit successfully."],
+        };
+  const uiHierarchy = uiHierarchyArtifact(uiHierarchyRelativePath);
+  const deviceEvidenceReady =
+    packageInstalled && mainActivityForeground && pngIsSubstantive(screenshotArtifact) && uiHierarchyIsSubstantive(uiHierarchy);
   const blockedResult = !packageInstalled
     ? "adb_device_online_but_app_package_not_installed"
     : !mainActivityForeground
@@ -410,6 +452,23 @@ if (selectedSerial) {
     logcat: writeCommand("logcat-app-tail.txt", logcat),
     screenshotStatus: writeCommand("screenshot-status.txt", screenshot, fileFingerprintLines(screenshotRelativePath)),
     screenshot: screenshotRelativePath,
+    uiHierarchyStatus: writeCommand(
+      "ui-hierarchy-status.txt",
+      uiDump,
+      [
+        `$ ${uiPull.command}`,
+        `pullExitCode=${uiPull.exitCode ?? "null"}`,
+        `pullSignal=${uiPull.signal ?? "null"}`,
+        ...fileFingerprintLines(uiHierarchyRelativePath),
+        "",
+        "pull stdout:",
+        uiPull.stdout.trim(),
+        "",
+        "pull stderr:",
+        uiPull.stderr.trim(),
+      ],
+    ),
+    uiHierarchy: uiHierarchyRelativePath,
   };
 
   report = {
@@ -440,6 +499,7 @@ if (selectedSerial) {
     evidenceArtifacts: richArtifacts,
     caseNoteTemplates,
     screenshot: screenshotArtifact,
+    uiHierarchy,
     assessment: {
       deviceEvidenceReady,
       result: deviceEvidenceReady ? "native_device_evidence_collected_manual_cases_still_required" : blockedResult,
@@ -449,7 +509,9 @@ if (selectedSerial) {
           ? `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed, so app-specific manual evidence cannot start yet.`
           : !mainActivityForeground
             ? `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed, but the app is not foregrounded, so app-specific manual evidence cannot start yet.`
-            : `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed and foregrounded, but the collected screenshot is not a valid substantive PNG.`,
+            : !uiHierarchyIsSubstantive(uiHierarchy)
+              ? `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed and foregrounded, but the collected UI hierarchy XML is not valid or substantive.`
+              : `A native target is online (${selectedSerial}) and ${PACKAGE_NAME} is installed and foregrounded, but the collected screenshot is not a valid substantive PNG.`,
     },
     manualCasesStillRequired: true,
     limitation:
@@ -488,6 +550,8 @@ if (report.status === "evidence_collected") {
   assert.equal(collectedScreenshot.validPng, true, "collected device screenshot must be a valid PNG");
   assert((collectedScreenshot.width ?? 0) > 0, "collected device screenshot must have a positive width");
   assert((collectedScreenshot.height ?? 0) > 0, "collected device screenshot must have a positive height");
+  assert(uiHierarchyIsSubstantive(report.uiHierarchy), "collected device evidence must save a substantive UI hierarchy XML");
+  assert(report.evidenceArtifacts.uiHierarchyStatus, "collected device evidence must include a UI hierarchy status artifact");
 } else {
   assert(
     report.assessment.result === "no_adb_device_online_for_native_device_evidence" ||

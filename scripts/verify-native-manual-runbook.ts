@@ -285,10 +285,12 @@ const requiredLiterals = [
   "For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`",
   "For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256",
   "Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning",
-  "Every `passed` result must list base device evidence with the saved `adb devices -l` command output, a successful adb exit code, an online adb device row, saved `getprop` command output from the same online adb device serial with non-placeholder populated device properties, a successful `adb exec-out screencap -p` status from the same online adb device serial writing to `current-screen.png`, `outputBytes`, `outputSha256`, and the current native screen capture. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file under `docs/test-cases/native-device-evidence/`",
+  "UI hierarchy XML evidence must have an XML declaration, a `<hierarchy>` root, at least one `<node>`, and at least one `text`, `content-desc`, or `resource-id` attribute",
+  "Every `passed` result must list base device evidence with the saved `adb devices -l` command output, a successful adb exit code, an online adb device row, saved `getprop` command output from the same online adb device serial with non-placeholder populated device properties, a successful `adb exec-out screencap -p` status from the same online adb device serial writing to `current-screen.png`, a successful `uiautomator dump` plus `adb pull` status from the same online adb device serial writing to `current-ui.xml`, `outputBytes`, `outputSha256`, the current native screen capture, and the current UI hierarchy XML. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file and at least one case-specific UI hierarchy XML evidence file under `docs/test-cases/native-device-evidence/`",
   "Every case-specific `.png` evidence file in a non-visual-review `passed` result must have a matching `-screenshot-status.txt` artifact showing a successful `adb exec-out screencap -p` command from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file",
   "Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file",
   "Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file",
+  "Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename",
   "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
   "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy CAPTURE_VIDEO=1 npm run test:native-case-evidence",
@@ -296,7 +298,7 @@ const requiredLiterals = [
   "/sdcard/Download/bead-count-test-fixtures/",
   "Do not mark a case as `passed` from collector output alone",
   "the generated draft must include the base device evidence paths",
-  "Every non-visual-review case must also include at least one case-specific evidence path and one case-specific notes file",
+  "Every non-visual-review case must also include at least one case-specific image or video evidence path, one case-specific UI hierarchy XML path with its `-ui-hierarchy-status.txt` artifact, and one case-specific notes file",
   "Evidence paths must be supported repo-relative paths under `docs/`, `src/`, or `scripts/`, or the root `App.tsx`",
   "absolute paths and ad-hoc relative paths are rejected",
   "valid PNG signature and positive width and height",
@@ -470,6 +472,20 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
   for (const evidencePath of nativeMp4Evidence) {
     const statusPath = `${evidencePath.slice(0, -".mp4".length)}-screenrecord-status.txt`;
     assert(result.evidence.includes(statusPath), `${manualCase.id} draft MP4 evidence must include ${statusPath}`);
+  }
+  const nativeUiHierarchyEvidence = result.evidence.filter(
+    (evidencePath) =>
+      evidencePath.startsWith(DEVICE_EVIDENCE_DIR) &&
+      evidencePath !== `${DEVICE_EVIDENCE_DIR}/current-ui.xml` &&
+      evidencePath.endsWith("-ui.xml"),
+  );
+  assert(
+    nativeUiHierarchyEvidence.length > 0,
+    `${manualCase.id} draft evidence must include native UI hierarchy XML evidence`,
+  );
+  for (const evidencePath of nativeUiHierarchyEvidence) {
+    const statusPath = `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`;
+    assert(result.evidence.includes(statusPath), `${manualCase.id} UI hierarchy evidence must include ${statusPath}`);
   }
   return {
     id: manualCase.id,

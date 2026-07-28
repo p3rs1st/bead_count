@@ -48,6 +48,15 @@ type VideoArtifact = {
   validMp4: boolean;
 };
 
+type UiHierarchyArtifact = {
+  path: string;
+  present: boolean;
+  bytes: number;
+  validXml: boolean;
+  nodeCount?: number;
+  textLikeAttributeCount?: number;
+};
+
 type NativeCaseEvidenceCaptureReport = {
   generatedAt: string;
   sourceSnapshots: Array<{ file: string; sha256: string }>;
@@ -74,6 +83,7 @@ type NativeCaseEvidenceCaptureReport = {
   capturedArtifacts: Record<string, string>;
   screenshot?: PngArtifact;
   video?: VideoArtifact;
+  uiHierarchy?: UiHierarchyArtifact;
   assessment: {
     captureReady: boolean;
     result:
@@ -336,6 +346,28 @@ const videoArtifact = (relativePath: string): VideoArtifact => {
 
 const videoIsSubstantive = (artifact?: VideoArtifact) => Boolean(artifact?.present && artifact.validMp4 && artifact.bytes > 1024);
 
+const uiHierarchyArtifact = (relativePath: string): UiHierarchyArtifact => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  if (!existsSync(absolutePath)) {
+    return { path: relativePath, present: false, bytes: 0, validXml: false };
+  }
+
+  const text = readFileSync(absolutePath, "utf8");
+  const nodeCount = (text.match(/<node\b/g) ?? []).length;
+  const textLikeAttributeCount = (text.match(/\b(?:text|content-desc|resource-id)="[^"]+"/g) ?? []).length;
+  return {
+    path: relativePath,
+    present: true,
+    bytes: statSync(absolutePath).size,
+    validXml: /^\s*<\?xml\b/.test(text) && /<hierarchy\b/.test(text) && nodeCount > 0,
+    nodeCount,
+    textLikeAttributeCount,
+  };
+};
+
+const uiHierarchyIsSubstantive = (artifact?: UiHierarchyArtifact) =>
+  Boolean(artifact?.present && artifact.validXml && artifact.bytes > 256 && (artifact.nodeCount ?? 0) > 0);
+
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
@@ -440,6 +472,24 @@ if (!selectedCaseId) {
   const screenshotResult = run(`${adbPrefix} exec-out screencap -p > ${shellQuote(screenshotPath)}`, 20000);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
   const screenshot = pngArtifact(screenshotRelativePath);
+  const deviceUiHierarchyPath = `/sdcard/Download/bead-count-test-fixtures/${selectedCaseId}-${captureLabel}-ui.xml`;
+  const uiHierarchyPath = path.join(DEVICE_EVIDENCE_DIR, `${selectedCaseId}-${captureLabel}-ui.xml`);
+  const uiHierarchyRelativePath = path.relative(process.cwd(), uiHierarchyPath);
+  shell(`rm -f ${shellQuote(deviceUiHierarchyPath)}`, 5000);
+  const uiDumpResult = run(`${adbPrefix} shell uiautomator dump ${deviceUiHierarchyPath}`, 15000);
+  const uiPullResult =
+    uiDumpResult.exitCode === 0
+      ? run(`${adbPrefix} pull ${deviceUiHierarchyPath} ${uiHierarchyRelativePath}`, 15000)
+      : {
+          command: `${adbPrefix} pull ${deviceUiHierarchyPath} ${uiHierarchyRelativePath}`,
+          exitCode: null,
+          signal: null,
+          stdout: "",
+          stderr: "Skipped because uiautomator dump did not exit successfully.",
+          stdoutTail: [],
+          stderrTail: ["Skipped because uiautomator dump did not exit successfully."],
+        };
+  const uiHierarchy = uiHierarchyArtifact(uiHierarchyRelativePath);
   let video: VideoArtifact | undefined;
   let videoStatusArtifact: string | undefined;
   let videoArtifactPath: string | undefined;
@@ -486,7 +536,11 @@ if (!selectedCaseId) {
     );
   }
   const packageInstalled = /^package:/m.test(packagePath.stdout);
-  const captureReady = packageInstalled && pngIsSubstantive(screenshot) && (!captureVideo || videoIsSubstantive(video));
+  const captureReady =
+    packageInstalled &&
+    pngIsSubstantive(screenshot) &&
+    uiHierarchyIsSubstantive(uiHierarchy) &&
+    (!captureVideo || videoIsSubstantive(video));
   const caseArtifacts = {
     adbDevices: adbDevicesArtifact,
     notesTemplate: notesTemplates[selectedCaseId],
@@ -500,6 +554,23 @@ if (!selectedCaseId) {
       fileFingerprintLines(screenshotRelativePath),
     ),
     screenshot: screenshotRelativePath,
+    uiHierarchyStatus: writeCommand(
+      `${selectedCaseId}-${captureLabel}-ui-hierarchy-status.txt`,
+      uiDumpResult,
+      [
+        `$ ${uiPullResult.command}`,
+        `pullExitCode=${uiPullResult.exitCode ?? "null"}`,
+        `pullSignal=${uiPullResult.signal ?? "null"}`,
+        ...fileFingerprintLines(uiHierarchyRelativePath),
+        "",
+        "pull stdout:",
+        uiPullResult.stdout.trim(),
+        "",
+        "pull stderr:",
+        uiPullResult.stderr.trim(),
+      ],
+    ),
+    uiHierarchy: uiHierarchyRelativePath,
     ...(videoArtifactPath ? { video: videoArtifactPath } : {}),
     ...(videoStatusArtifact ? { videoStatus: videoStatusArtifact } : {}),
   };
@@ -514,6 +585,7 @@ if (!selectedCaseId) {
     },
     capturedArtifacts: caseArtifacts,
     screenshot,
+    uiHierarchy,
     video,
     assessment: {
       captureReady,
@@ -528,7 +600,9 @@ if (!selectedCaseId) {
           ? `A native target is online (${selectedSerial}), but ${PACKAGE_NAME} is not installed.`
           : captureVideo && !videoIsSubstantive(video)
             ? `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenrecord is not a valid substantive MP4.`
-            : `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenshot is not a valid substantive PNG.`,
+            : !uiHierarchyIsSubstantive(uiHierarchy)
+              ? `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} UI hierarchy XML is not valid or substantive.`
+              : `A native target is online (${selectedSerial}), but the collected ${selectedCaseId} screenshot is not a valid substantive PNG.`,
     },
   };
 }
@@ -565,6 +639,8 @@ if (report.status === "captured") {
   assert.equal(report.app.packageInstalled, true, "captured native case evidence must have app package installed");
   assert(report.capturedArtifacts.notesTemplate, "captured native case evidence must include a notes template artifact");
   assert(pngIsSubstantive(report.screenshot), "captured native case evidence must save a substantive screenshot");
+  assert(uiHierarchyIsSubstantive(report.uiHierarchy), "captured native case evidence must save a substantive UI hierarchy XML");
+  assert(report.capturedArtifacts.uiHierarchyStatus, "captured native case evidence must include a UI hierarchy status artifact");
   if (captureVideo) {
     assert(videoIsSubstantive(report.video), "captured native case video evidence must save a substantive MP4");
     assert(report.capturedArtifacts.videoStatus, "captured native case video evidence must include a screenrecord status artifact");

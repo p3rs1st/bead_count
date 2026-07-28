@@ -68,7 +68,7 @@ When an adb target is online, this installs the APK, starts `com.anonymous.bead_
 npm run test:native-device-evidence
 ```
 
-This collector records adb, device, package, foreground, screenshot, and logcat artifacts when a device is online. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself.
+This collector records adb, device, package, foreground, screenshot, UI hierarchy XML, and logcat artifacts when a device is online. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases by itself.
 
 6. Stage the required fixture files into the Android Download directory:
 
@@ -92,7 +92,7 @@ The draft pre-fills case ids, suggested evidence paths, and TODO fields in `manu
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
 ```
 
-Use the case id from `manual-native-plan.json` and a short `CAPTURE_LABEL`, for example `busy`, `detail`, `share-sheet`, `after-import`, or `viewer`. This helper writes a current screenshot, focus/activity output, and logcat tail under `docs/test-cases/native-device-evidence/`, then refreshes `docs/test-cases/native-case-evidence-capture-report.json`. It still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never updates `manual-native-results.json` or marks a case as passed.
+Use the case id from `manual-native-plan.json` and a short `CAPTURE_LABEL`, for example `busy`, `detail`, `share-sheet`, `after-import`, or `viewer`. This helper writes a current screenshot, UI hierarchy XML, focus/activity output, and logcat tail under `docs/test-cases/native-device-evidence/`, then refreshes `docs/test-cases/native-case-evidence-capture-report.json`. It still does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it never updates `manual-native-results.json` or marks a case as passed.
 
 For responsiveness or visual-review evidence that is clearer as motion, set `CAPTURE_VIDEO=1`. The helper records a short adb `screenrecord`, pulls the MP4 into `docs/test-cases/native-device-evidence/`, and writes the matching `-screenrecord-status.txt` artifact with the adb `screenrecord` command, adb `pull` command, output byte count, and output sha256 required by `npm run test:manual-plan`. The default video length is 8 seconds; set `CAPTURE_VIDEO_SECONDS=1..30` to adjust it.
 
@@ -104,7 +104,7 @@ The required evidence notes must keep the exact numbered checklist prefixes gene
 
 Save case-specific screenshots, videos, and notes under `docs/test-cases/native-device-evidence/`. Use names that include the case id so the result file is easy to audit. For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`. For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256.
 
-For every case, including `human-visual-review`, the generated draft must include the base device evidence paths `adb-devices.txt`, `device-props.txt`, `screenshot-status.txt`, and `current-screen.png`. Every non-visual-review case must also include at least one case-specific evidence path and one case-specific notes file.
+For every case, including `human-visual-review`, the generated draft must include the base device evidence paths `adb-devices.txt`, `device-props.txt`, `screenshot-status.txt`, `current-screen.png`, `ui-hierarchy-status.txt`, and `current-ui.xml`. Every non-visual-review case must also include at least one case-specific image or video evidence path, one case-specific UI hierarchy XML path with its `-ui-hierarchy-status.txt` artifact, and one case-specific notes file.
 
 Suggested names:
 
@@ -127,10 +127,14 @@ Every `passed` result must include at least as many evidence entries as the `req
   "docs/test-cases/native-device-evidence/device-props.txt",
   "docs/test-cases/native-device-evidence/screenshot-status.txt",
   "docs/test-cases/native-device-evidence/current-screen.png",
+  "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+  "docs/test-cases/native-device-evidence/current-ui.xml",
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
+  "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt",
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt"
 ]
 ```
@@ -144,10 +148,12 @@ For `passed` cases, `npm run test:manual-plan` validates evidence substance, not
 - `.txt`, `.md`, `.csv`, `.log`, `.xml`, `.ts`, and `.tsx` evidence must contain nonblank text.
 - Case-specific notes evidence must live under `docs/test-cases/native-device-evidence/` and must not contain TODO placeholders or the generated notes-template warning.
 - `.mp4` evidence must be at least 1024 bytes and start with an MP4 `ftyp` box. Other binary evidence must be at least 1024 bytes.
-- Every `passed` result must list base device evidence with the saved `adb devices -l` command output, a successful adb exit code, an online adb device row, saved `getprop` command output from the same online adb device serial with non-placeholder populated device properties, a successful `adb exec-out screencap -p` status from the same online adb device serial writing to `current-screen.png`, `outputBytes`, `outputSha256`, and the current native screen capture. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file under `docs/test-cases/native-device-evidence/`.
+- UI hierarchy XML evidence must have an XML declaration, a `<hierarchy>` root, at least one `<node>`, and at least one `text`, `content-desc`, or `resource-id` attribute.
+- Every `passed` result must list base device evidence with the saved `adb devices -l` command output, a successful adb exit code, an online adb device row, saved `getprop` command output from the same online adb device serial with non-placeholder populated device properties, a successful `adb exec-out screencap -p` status from the same online adb device serial writing to `current-screen.png`, a successful `uiautomator dump` plus `adb pull` status from the same online adb device serial writing to `current-ui.xml`, `outputBytes`, `outputSha256`, the current native screen capture, and the current UI hierarchy XML. Every non-visual-review `passed` result must also include at least one case-specific native image or video evidence file and at least one case-specific UI hierarchy XML evidence file under `docs/test-cases/native-device-evidence/`.
 - Every case-specific `.png` evidence file in a non-visual-review `passed` result must have a matching `-screenshot-status.txt` artifact showing a successful `adb exec-out screencap -p` command from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file.
 - Every visual-review `.png` evidence file in a `human-visual-review` `passed` result must also have a matching `-screenshot-status.txt` artifact from the same online adb device serial writing to that `.png`, with `outputBytes` and `outputSha256` matching the saved PNG file.
 - Every `.mp4` evidence file in a `passed` result must have a matching `-screenrecord-status.txt` artifact showing successful adb `screenrecord` and `pull` commands from the same online adb device serial, pulling to that `.mp4`, with `outputBytes` and `outputSha256` matching the saved MP4 file.
+- Every case-specific `-ui.xml` evidence file in a `passed` result must have a matching `-ui-hierarchy-status.txt` artifact showing successful adb `uiautomator dump` and `pull` commands from the same online adb device serial, pulling to that XML file, with `outputBytes` and `outputSha256` matching the saved XML file.
 - A `passed` `human-visual-review` result must include the saved Web visual review reports and at least one visual-review native screen image or video under `docs/test-cases/native-device-evidence/`, with `human-visual-review` or `visual-review` in the evidence filename.
 - For `passed` cases, the verifier also checks the case-specific notes or observations for required evidence checklist coverage and required outcome details. Record the literal required-evidence checklist entries with their `E*:` prefixes, and record outcome words that matter for each case, such as `grid-color-count`, `F2=40`, `native share sheet`, `busy state`, `pinch zoom`, and `native screens`.
 

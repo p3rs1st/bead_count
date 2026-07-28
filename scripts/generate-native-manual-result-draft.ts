@@ -56,11 +56,13 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
   "native-pattern-generated-grid": [
     `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-busy.png`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-detail.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-detail-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-generated-grid-notes.txt`,
   ],
   "native-pattern-downloaded-webp": [
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-picker.png`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-result.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-result-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-pattern-downloaded-webp-notes.txt`,
   ],
   "native-excel-import": [
@@ -68,6 +70,7 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-excel-import-after-main.png`,
     `${DEVICE_EVIDENCE_DIR}/native-excel-import-filtered-rows.png`,
     `${DEVICE_EVIDENCE_DIR}/native-excel-import-empty-failure.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-excel-import-after-main-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-excel-import-notes.txt`,
   ],
   "native-backup-import": [
@@ -76,20 +79,24 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-missing-image-warning.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-dirty-sanitized.png`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-invalid-failures.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-backup-import-after-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-backup-import-notes.txt`,
   ],
   "native-export-share-sheets": [
     `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-share-sheet.png`,
     `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-completion.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-share-sheet-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-export-share-sheets-notes.txt`,
   ],
   "native-runtime-responsiveness": [
     `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy.png`,
     `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness.mp4`,
+    `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-busy-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-notes.txt`,
   ],
   "native-zoom-gesture": [
     `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-notes.txt`,
   ],
   "human-visual-review": [
@@ -97,6 +104,7 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     "docs/test-cases/web-visual-review-report.json",
     `${DEVICE_EVIDENCE_DIR}/human-visual-review-notes.txt`,
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-screens.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-screens-ui.xml`,
   ],
 };
 
@@ -105,6 +113,8 @@ const baseDeviceEvidence = [
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
   `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+  `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-ui.xml`,
 ];
 
 const captureCommand = (caseId: string, label: string, captureVideo = false) =>
@@ -213,6 +223,9 @@ const expandSuggestedEvidence = (evidencePaths: string[]) =>
     }
     if (evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith(".mp4")) {
       return [evidencePath, screenrecordStatusFor(evidencePath)];
+    }
+    if (evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && evidencePath.endsWith("-ui.xml")) {
+      return [evidencePath, `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`];
     }
     return [evidencePath];
   });

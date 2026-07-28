@@ -66,6 +66,8 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
   `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+  `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-ui.xml`,
 ];
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
@@ -425,6 +427,22 @@ const screenrecordPullCommandSerial = (value: string) => {
   return commandLine?.match(/\badb\s+-s\s+(\S+)\s+pull\b/)?.[1] ?? null;
 };
 
+const uiDumpCommandSerial = (value: string) => {
+  const commandLine = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("$") && /\bshell\s+uiautomator\s+dump\b/.test(line));
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+shell\s+uiautomator\s+dump\b/)?.[1] ?? null;
+};
+
+const uiDumpPullCommandSerial = (value: string) => {
+  const commandLine = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("$") && /\bpull\b/.test(line));
+  return commandLine?.match(/\badb\s+-s\s+(\S+)\s+pull\b/)?.[1] ?? null;
+};
+
 const screenshotCommandWritesPath = (value: string, evidencePath: string) =>
   value
     .split(/\r?\n/)
@@ -464,6 +482,19 @@ const assertOutputFingerprint = (caseId: string, value: string, evidencePath: st
   );
 };
 
+const assertUiHierarchyEvidence = (caseId: string, evidencePath: string) => {
+  const text = readFileSync(path.join(process.cwd(), evidencePath), "utf8");
+  const nodeCount = (text.match(/<node\b/g) ?? []).length;
+  const textLikeAttributeCount = (text.match(/\b(?:text|content-desc|resource-id)="[^"]+"/g) ?? []).length;
+  assert(/^\s*<\?xml\b/.test(text), `${caseId} UI hierarchy evidence must start with XML declaration: ${evidencePath}`);
+  assert(/<hierarchy\b/.test(text), `${caseId} UI hierarchy evidence must include a hierarchy root: ${evidencePath}`);
+  assert(nodeCount > 0, `${caseId} UI hierarchy evidence must include native UI nodes: ${evidencePath}`);
+  assert(
+    textLikeAttributeCount > 0,
+    `${caseId} UI hierarchy evidence must include text, content-desc, or resource-id attributes: ${evidencePath}`,
+  );
+};
+
 const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
   const devicePropsPath = `${DEVICE_EVIDENCE_DIR}/device-props.txt`;
   const devicePropsText = readFileSync(path.join(process.cwd(), devicePropsPath), "utf8");
@@ -489,6 +520,7 @@ const assertDevicePropsEvidence = (caseId: string, onlineSerials: string[]) => {
 
 const assertScreenshotStatusEvidence = (caseId: string, onlineSerials: string[]) => {
   const screenshotStatusPath = `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`;
+  assert(existsInRepo(screenshotStatusPath), `${caseId} passed base screen evidence must include ${screenshotStatusPath}`);
   const screenshotStatusText = readFileSync(path.join(process.cwd(), screenshotStatusPath), "utf8");
   assert(/exec-out\s+screencap\s+-p/.test(screenshotStatusText), `${caseId} passed base screen evidence must include adb screencap command`);
   assert(/exitCode=0/.test(screenshotStatusText), `${caseId} passed base screen evidence must include successful adb screencap exitCode`);
@@ -510,12 +542,42 @@ const assertScreenshotStatusEvidence = (caseId: string, onlineSerials: string[])
   );
 };
 
+const assertUiHierarchyStatusEvidence = (caseId: string, onlineSerials: string[]) => {
+  const uiStatusPath = `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`;
+  assert(existsInRepo(uiStatusPath), `${caseId} passed base UI hierarchy evidence must include ${uiStatusPath}`);
+  const uiStatusText = readFileSync(path.join(process.cwd(), uiStatusPath), "utf8");
+  assert(/\bshell\s+uiautomator\s+dump\b/.test(uiStatusText), `${caseId} passed base UI hierarchy evidence must include uiautomator dump command`);
+  assert(/\bpull\b/.test(uiStatusText), `${caseId} passed base UI hierarchy evidence must include adb pull command`);
+  assert(/exitCode=0/.test(uiStatusText), `${caseId} passed base UI hierarchy evidence must include successful uiautomator dump exitCode`);
+  assert(/pullExitCode=0/.test(uiStatusText), `${caseId} passed base UI hierarchy evidence must include successful UI hierarchy pullExitCode`);
+  assert(
+    pullCommandWritesPath(uiStatusText, `${DEVICE_EVIDENCE_DIR}/current-ui.xml`),
+    `${caseId} passed base UI hierarchy evidence must pull to current-ui.xml`,
+  );
+  const dumpSerial = uiDumpCommandSerial(uiStatusText);
+  assert(dumpSerial, `${caseId} passed base UI hierarchy evidence must include uiautomator dump serial`);
+  assert(
+    onlineSerials.includes(dumpSerial),
+    `${caseId} passed base UI hierarchy evidence must use the same online adb device serial for uiautomator dump`,
+  );
+  const pullSerial = uiDumpPullCommandSerial(uiStatusText);
+  assert(pullSerial, `${caseId} passed base UI hierarchy evidence must include adb pull serial`);
+  assert.equal(
+    pullSerial,
+    dumpSerial,
+    `${caseId} passed base UI hierarchy evidence must use the same adb serial for uiautomator dump and pull`,
+  );
+  assertOutputFingerprint(caseId, uiStatusText, `${DEVICE_EVIDENCE_DIR}/current-ui.xml`, "passed base UI hierarchy evidence");
+  assertUiHierarchyEvidence(caseId, `${DEVICE_EVIDENCE_DIR}/current-ui.xml`);
+};
+
 const assertPassedBaseDeviceEvidence = (caseId: string) => {
   const adbDevicesPath = `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`;
   const adbDevicesText = readFileSync(path.join(process.cwd(), adbDevicesPath), "utf8");
   const onlineSerials = assertAdbDevicesEvidence(caseId, adbDevicesText);
   assertDevicePropsEvidence(caseId, onlineSerials);
   assertScreenshotStatusEvidence(caseId, onlineSerials);
+  assertUiHierarchyStatusEvidence(caseId, onlineSerials);
   return onlineSerials;
 };
 
@@ -523,6 +585,8 @@ const caseScreenshotStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenshot-status.txt`;
 const caseVideoStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenrecord-status.txt`;
+const caseUiHierarchyStatusPath = (evidencePath: string) =>
+  `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`;
 
 const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
   if (!mediaPath.endsWith(".png")) {
@@ -577,6 +641,36 @@ const assertCaseNativeVideoStatusEvidence = (caseId: string, mediaPath: string, 
   assertOutputFingerprint(caseId, statusText, mediaPath, "passed native video evidence");
 };
 
+const assertCaseUiHierarchyStatusEvidence = (caseId: string, hierarchyPath: string, onlineSerials: string[]) => {
+  assert(hierarchyPath.endsWith("-ui.xml"), `${caseId} UI hierarchy evidence must use a -ui.xml filename: ${hierarchyPath}`);
+  const statusPath = caseUiHierarchyStatusPath(hierarchyPath);
+  assert(existsInRepo(statusPath), `${caseId} passed UI hierarchy evidence must include ${statusPath}`);
+  const statusText = readFileSync(path.join(process.cwd(), statusPath), "utf8");
+  assert(/\bshell\s+uiautomator\s+dump\b/.test(statusText), `${caseId} passed UI hierarchy evidence must include uiautomator dump command for ${hierarchyPath}`);
+  assert(/\bpull\b/.test(statusText), `${caseId} passed UI hierarchy evidence must include adb pull command for ${hierarchyPath}`);
+  assert(/exitCode=0/.test(statusText), `${caseId} passed UI hierarchy evidence must include successful uiautomator dump exitCode for ${hierarchyPath}`);
+  assert(/pullExitCode=0/.test(statusText), `${caseId} passed UI hierarchy evidence must include successful adb pullExitCode for ${hierarchyPath}`);
+  assert(
+    pullCommandWritesPath(statusText, hierarchyPath),
+    `${caseId} passed UI hierarchy evidence must pull to ${hierarchyPath}`,
+  );
+  const dumpSerial = uiDumpCommandSerial(statusText);
+  assert(dumpSerial, `${caseId} passed UI hierarchy evidence must include uiautomator dump serial for ${hierarchyPath}`);
+  assert(
+    onlineSerials.includes(dumpSerial),
+    `${caseId} passed UI hierarchy evidence must use the same online adb device serial for ${hierarchyPath}`,
+  );
+  const pullSerial = uiDumpPullCommandSerial(statusText);
+  assert(pullSerial, `${caseId} passed UI hierarchy evidence must include adb pull serial for ${hierarchyPath}`);
+  assert.equal(
+    pullSerial,
+    dumpSerial,
+    `${caseId} passed UI hierarchy evidence must use the same adb serial for dump and pull ${hierarchyPath}`,
+  );
+  assertOutputFingerprint(caseId, statusText, hierarchyPath, "passed UI hierarchy evidence");
+  assertUiHierarchyEvidence(caseId, hierarchyPath);
+};
+
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   assert(
     result.evidence.some((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath)),
@@ -601,6 +695,18 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, onlineSerials);
       assertCaseNativeVideoStatusEvidence(result.caseId, mediaPath, onlineSerials);
     }
+    const visualHierarchyEvidence = result.evidence.filter((evidencePath) =>
+      evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+      (evidencePath.includes("human-visual-review") || evidencePath.includes("visual-review")) &&
+      evidencePath.endsWith("-ui.xml"),
+    );
+    assert(
+      visualHierarchyEvidence.length > 0,
+      "human-visual-review passed evidence must include visual-review UI hierarchy XML evidence",
+    );
+    for (const hierarchyPath of visualHierarchyEvidence) {
+      assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, onlineSerials);
+    }
     return;
   }
 
@@ -612,6 +718,19 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   for (const mediaPath of nativeMediaEvidence) {
     assertCaseNativeScreenshotStatusEvidence(result.caseId, mediaPath, onlineSerials);
     assertCaseNativeVideoStatusEvidence(result.caseId, mediaPath, onlineSerials);
+  }
+  const uiHierarchyEvidence = result.evidence.filter(
+    (evidencePath) =>
+      evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+      evidencePath.includes(result.caseId) &&
+      evidencePath.endsWith("-ui.xml"),
+  );
+  assert(
+    uiHierarchyEvidence.length > 0,
+    `${result.caseId} passed evidence must include case-specific UI hierarchy XML evidence`,
+  );
+  for (const hierarchyPath of uiHierarchyEvidence) {
+    assertCaseUiHierarchyStatusEvidence(result.caseId, hierarchyPath, onlineSerials);
   }
 };
 

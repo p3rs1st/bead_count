@@ -52,6 +52,8 @@ const BASE_DEVICE_EVIDENCE = [
   "docs/test-cases/native-device-evidence/device-props.txt",
   "docs/test-cases/native-device-evidence/screenshot-status.txt",
   "docs/test-cases/native-device-evidence/current-screen.png",
+  "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+  "docs/test-cases/native-device-evidence/current-ui.xml",
 ];
 const TEMPLATE_EVIDENCE =
   "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt";
@@ -155,6 +157,8 @@ const BASE_DEVICE_EVIDENCE_ABSOLUTE = {
   deviceProps: path.join(DEVICE_EVIDENCE_DIR, "device-props.txt"),
   screenshotStatus: path.join(DEVICE_EVIDENCE_DIR, "screenshot-status.txt"),
   currentScreen: path.join(DEVICE_EVIDENCE_DIR, "current-screen.png"),
+  uiHierarchyStatus: path.join(DEVICE_EVIDENCE_DIR, "ui-hierarchy-status.txt"),
+  currentUi: path.join(DEVICE_EVIDENCE_DIR, "current-ui.xml"),
 };
 const originalBaseDeviceEvidence = new Map<string, Buffer | null>();
 const rememberBaseDeviceEvidence = (filePath: string) => {
@@ -221,10 +225,46 @@ const wrappedScreenshotStatusEvidence = (
     "",
   ].join("\n");
 };
+const wrappedUiHierarchyStatusEvidence = (
+  serial = "emulator-5554",
+  outputPath = `${DEVICE_EVIDENCE_DIR}/current-ui.xml`,
+  devicePath = "/sdcard/Download/bead-count-test-fixtures/current-ui.xml",
+) => {
+  const absoluteOutputPath = path.isAbsolute(outputPath) ? outputPath : path.join(process.cwd(), outputPath);
+  const outputBytes = existsSync(absoluteOutputPath) ? statSync(absoluteOutputPath).size : 0;
+  const outputSha256 = existsSync(absoluteOutputPath)
+    ? createHash("sha256").update(readFileSync(absoluteOutputPath)).digest("hex")
+    : "missing";
+  return [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell uiautomator dump ${devicePath}`,
+    "exitCode=0",
+    "signal=null",
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} pull ${devicePath} ${outputPath}`,
+    "pullExitCode=0",
+    "pullSignal=null",
+    `outputBytes=${outputBytes}`,
+    `outputSha256=${outputSha256}`,
+    "",
+    "stdout:",
+    "",
+    "stderr:",
+    "",
+  ].join("\n");
+};
 const screenshotStatusPathFor = (relativeImagePath: string) =>
   path.join(process.cwd(), `${relativeImagePath.slice(0, -path.extname(relativeImagePath).length)}-screenshot-status.txt`);
 const screenrecordStatusPathFor = (relativeVideoPath: string) =>
   path.join(process.cwd(), `${relativeVideoPath.slice(0, -path.extname(relativeVideoPath).length)}-screenrecord-status.txt`);
+const uiHierarchyStatusPathFor = (relativeUiPath: string) =>
+  path.join(process.cwd(), `${relativeUiPath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`);
+const uiHierarchyEvidence = (label: string) =>
+  [
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>',
+    `<hierarchy rotation="0">`,
+    `  <node index="0" text="${label}" resource-id="com.anonymous.bead_count:id/${label}" content-desc="${label}" />`,
+    `</hierarchy>`,
+    "",
+  ].join("\n");
 const wrappedScreenrecordStatusEvidence = (
   serial = "emulator-5554",
   outputPath = `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-negative-temp.mp4`,
@@ -257,6 +297,8 @@ const ensureTemporaryBaseDeviceEvidence = () => {
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.deviceProps);
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus);
   rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
+  rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.uiHierarchyStatus);
+  rememberBaseDeviceEvidence(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentUi);
   writeFileSync(
     BASE_DEVICE_EVIDENCE_ABSOLUTE.adbDevices,
     [
@@ -278,6 +320,8 @@ const ensureTemporaryBaseDeviceEvidence = () => {
   );
   writeSubstantivePng(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentScreen);
   writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.screenshotStatus, wrappedScreenshotStatusEvidence());
+  writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.currentUi, uiHierarchyEvidence("current-ui"));
+  writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.uiHierarchyStatus, wrappedUiHierarchyStatusEvidence());
 };
 const PASSED_ENVIRONMENT =
   "Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture";
@@ -372,6 +416,27 @@ const makeCaseSpecificImageEvidence = (caseId: string) => {
   createdTemporaryDeviceEvidencePaths.push(statusPath);
   return relativeImagePath;
 };
+const makeCaseSpecificUiHierarchyEvidence = (caseId: string) => {
+  const uiPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-detail-ui.xml`);
+  writeFileSync(uiPath, uiHierarchyEvidence(caseId));
+  createdTemporaryDeviceEvidencePaths.push(uiPath);
+  const relativeUiPath = path.relative(process.cwd(), uiPath);
+  const statusPath = uiHierarchyStatusPathFor(relativeUiPath);
+  writeFileSync(
+    statusPath,
+    wrappedUiHierarchyStatusEvidence(
+      "emulator-5554",
+      relativeUiPath,
+      `/sdcard/Download/bead-count-test-fixtures/${caseId}-negative-temp-detail-ui.xml`,
+    ),
+  );
+  createdTemporaryDeviceEvidencePaths.push(statusPath);
+  return relativeUiPath;
+};
+const makeCaseSpecificVisualEvidence = (caseId: string) => [
+  makeCaseSpecificImageEvidence(caseId),
+  makeCaseSpecificUiHierarchyEvidence(caseId),
+];
 const makeNativeDeviceImageEvidence = (caseId: string) => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp.png`);
@@ -421,10 +486,16 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
       "docs/test-cases/web-visual-review-report.json",
       notesEvidence,
       makeNativeDeviceImageEvidence(caseId),
+      makeCaseSpecificUiHierarchyEvidence(caseId),
     ];
   }
   ensureTemporaryBaseDeviceEvidence();
-  return [...BASE_DEVICE_EVIDENCE, ...cleanPassedEvidence, notesEvidence, makeCaseSpecificImageEvidence(caseId)];
+  return [
+    ...BASE_DEVICE_EVIDENCE,
+    ...cleanPassedEvidence,
+    notesEvidence,
+    ...makeCaseSpecificVisualEvidence(caseId),
+  ];
 };
 const markSummaryPassed = (results: ManualResults) => {
   results.summary.overallStatus = "passed";
@@ -987,7 +1058,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1017,7 +1088,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1047,7 +1118,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1076,7 +1147,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1503,7 +1574,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1524,7 +1595,7 @@ const negativeCases: NegativeCase[] = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
         makeCaseNotesEvidence(target.caseId, passedNotesByCase[target.caseId], false),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1556,7 +1627,7 @@ const negativeCases: NegativeCase[] = [
             "DocumentPicker behavior, busy labels, and responsiveness were observed during Excel imports with no silent hang.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1592,7 +1663,7 @@ const negativeCases: NegativeCase[] = [
             "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1628,7 +1699,7 @@ const negativeCases: NegativeCase[] = [
             "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1661,7 +1732,7 @@ const negativeCases: NegativeCase[] = [
             "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1700,7 +1771,7 @@ const negativeCases: NegativeCase[] = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
         TEMPLATE_EVIDENCE,
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
@@ -1727,7 +1798,7 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15.",
           ].join("\n"),
         ),
-        makeCaseSpecificImageEvidence(target.caseId),
+        ...makeCaseSpecificVisualEvidence(target.caseId),
       ];
     },
   },
