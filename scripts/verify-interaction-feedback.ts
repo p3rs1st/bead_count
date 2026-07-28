@@ -333,13 +333,16 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-report.json", "mobile-report.json"],
         checkedItems: [
           "inventory workbook download through UI",
+          "inventory export download failure shows error notice and clears busy state",
           "full backup download through UI",
+          "full backup export download failure shows error notice and clears busy state",
         ],
       },
       {
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern workbook download through UI",
+          "pattern export download failure shows error notice and clears busy state",
           "pattern deduct save failure keeps action dialog and restores inventory",
           "pattern rollback save failure keeps deducted state and inventory",
           "pattern delete save failure keeps confirmation open and restores pattern list",

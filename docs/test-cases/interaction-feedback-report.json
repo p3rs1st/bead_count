@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-28T17:22:44.020Z",
+  "generatedAt": "2026-07-28T17:37:53.486Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "130a04bf8fd991bdedd52fe4c8e5dd0ff303cc088a3f0fc39a0d391fea51b720"
+      "sha256": "23c37d85f611d9009857892d5eee26faaab5f7835d16c97cb49e3d1a0980c381"
     },
     {
       "file": "App.tsx",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9ebbb80138663184d23ab52d20a7b1ffd58de9e23ac3e4c86677ddbb1981f2ae"
+      "sha256": "2208754482620251e053f5f8a170d048fa899361af4b551a91affdcb2a8b8f6e"
     }
   ],
   "contracts": [
@@ -215,7 +215,9 @@
           ],
           "checkedItems": [
             "inventory workbook download through UI",
-            "full backup download through UI"
+            "inventory export download failure shows error notice and clears busy state",
+            "full backup download through UI",
+            "full backup export download failure shows error notice and clears busy state"
           ],
           "reportCount": 2
         },
@@ -226,6 +228,7 @@
           ],
           "checkedItems": [
             "pattern workbook download through UI",
+            "pattern export download failure shows error notice and clears busy state",
             "pattern deduct save failure keeps action dialog and restores inventory",
             "pattern rollback save failure keeps deducted state and inventory",
             "pattern delete save failure keeps confirmation open and restores pattern list",

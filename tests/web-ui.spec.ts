@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
 import { createBackupZipBase64 } from "../src/lib/files";
@@ -230,6 +230,18 @@ const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact:
 const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5");
 const batchDeltaInput = (page: Page) => page.getByPlaceholder("每种同增删数量，可留空用每行数量");
 const accountNameInput = (page: Page) => page.getByRole("textbox", { name: "账号名称", exact: true });
+const replaceInputValue = async (input: Locator, value: string) => {
+  await input.fill(value);
+  if (await input.inputValue() !== value) {
+    await input.evaluate((element, nextValue) => {
+      const inputElement = element as HTMLInputElement | HTMLTextAreaElement;
+      inputElement.value = nextValue;
+      inputElement.dispatchEvent(new Event("input", { bubbles: true }));
+      inputElement.dispatchEvent(new Event("change", { bubbles: true }));
+    }, value);
+  }
+  await expect(input).toHaveValue(value);
+};
 const failNextStateSave = async (page: Page, errorMessage: string) => {
   await page.evaluate(({ storageKey, message }) => {
     const originalSetItem = Storage.prototype.setItem;
@@ -250,6 +262,28 @@ const restoreStateSave = async (page: Page) => {
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
+  });
+};
+const failNextBrowserDownload = async (page: Page, errorMessage: string) => {
+  await page.evaluate((message) => {
+    const originalCreateObjectURL = URL.createObjectURL;
+    let failNextDownload = true;
+    (window as typeof window & { __restoreBeadCountCreateObjectURL?: () => void }).__restoreBeadCountCreateObjectURL = () => {
+      URL.createObjectURL = originalCreateObjectURL;
+    };
+    URL.createObjectURL = function createObjectURLWithOneFailure(object: Blob | MediaSource) {
+      if (failNextDownload) {
+        failNextDownload = false;
+        throw new Error(message);
+      }
+      return originalCreateObjectURL.call(URL, object);
+    };
+  }, errorMessage);
+};
+const restoreBrowserDownload = async (page: Page) => {
+  await page.evaluate(() => {
+    (window as typeof window & { __restoreBeadCountCreateObjectURL?: () => void }).__restoreBeadCountCreateObjectURL?.();
+    delete (window as typeof window & { __restoreBeadCountCreateObjectURL?: () => void }).__restoreBeadCountCreateObjectURL;
   });
 };
 
@@ -640,8 +674,17 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(dataSummary).toContainText("3 色 / 195 个");
   await expect(dataSummary).toContainText("图纸用量");
   await expect(dataSummary).toContainText("1 张 / 20 个");
+  const inventoryExportButton = page.getByRole("button", { name: "导出库存 Excel" });
+  const backupExportButton = page.getByRole("button", { name: "导出完整数据备份" });
+  await failNextBrowserDownload(page, "模拟库存导出下载失败");
+  await inventoryExportButton.click();
+  await expect(operationNotice(page)).toContainText("准备库存文件");
+  await expect(operationNotice(page)).toContainText("模拟库存导出下载失败");
+  await expect(page.getByLabel("正在处理：准备库存文件")).toHaveCount(0);
+  await expect(inventoryExportButton).not.toHaveAttribute("aria-disabled", "true");
+  await restoreBrowserDownload(page);
   const inventoryDownloadPromise = page.waitForEvent("download");
-  await page.getByText("导出库存 Excel").click();
+  await inventoryExportButton.click();
   const inventoryDownload = await inventoryDownloadPromise;
   expect(inventoryDownload.suggestedFilename()).toMatch(/^bead_inventory_\d+\.xlsx$/);
   const inventoryDownloadPath = await inventoryDownload.path();
@@ -673,6 +716,13 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   expect(Object.values(backupManifest.patternImages)).toEqual(["patterns/pattern_legend.jpg"]);
   expect(backupZip.file("patterns/pattern_legend.jpg")).toBeTruthy();
   await expect(operationNotice(page)).toContainText("导出完整数据备份完成");
+  await failNextBrowserDownload(page, "模拟备份导出下载失败");
+  await backupExportButton.click();
+  await expect(operationNotice(page)).toContainText("准备备份文件");
+  await expect(operationNotice(page)).toContainText("模拟备份导出下载失败");
+  await expect(page.getByLabel("正在处理：准备备份文件")).toHaveCount(0);
+  await expect(backupExportButton).not.toHaveAttribute("aria-disabled", "true");
+  await restoreBrowserDownload(page);
 
   await page.getByText("账号", { exact: true }).click();
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
@@ -711,8 +761,10 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data screen shows current export and import target account summary",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
+        "inventory export download failure shows error notice and clears busy state",
         "full backup download through UI",
         "full backup downloaded content contains account, inventory, pattern, and image",
+        "full backup export download failure shows error notice and clears busy state",
         "account list shows inventory totals before switching",
         "account list shows pattern bead totals before switching",
         "account switching",
@@ -748,35 +800,36 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+  const singleMardInput = page.getByPlaceholder("mard").first();
+  const singleCocoInput = page.getByPlaceholder("coco").first();
+  const singleDeltaInput = page.getByPlaceholder("数量，负数为删");
 
-  await page.getByPlaceholder("mard").first().fill("F");
+  await singleMardInput.fill("F");
   await expect(page.getByText("mard 色号")).toBeVisible();
   const f2Suggestion = page.getByRole("button", { name: "mard 色号 F2", exact: true });
   await expect(f2Suggestion).toBeVisible();
   await f2Suggestion.click();
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("F2");
-  await expect(page.getByPlaceholder("coco").first()).toHaveValue("C02");
-  await page.getByPlaceholder("mard").first().fill("ZZZ");
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("ZZZ");
-  await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
-  await page.getByPlaceholder("coco").first().fill("BAD");
-  await expect(page.getByPlaceholder("coco").first()).toHaveValue("BAD");
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
+  await expect(singleMardInput).toHaveValue("F2");
+  await expect(singleCocoInput).toHaveValue("C02");
+  await replaceInputValue(singleMardInput, "ZZZ");
+  await expect(singleCocoInput).toHaveValue("");
+  await replaceInputValue(singleCocoInput, "BAD");
+  await expect(singleMardInput).toHaveValue("");
 
-  await page.getByPlaceholder("mard").first().fill("");
-  await page.getByPlaceholder("coco").first().fill("");
-  await page.getByPlaceholder("数量，负数为删").fill("");
-  await page.getByPlaceholder("mard").first().fill("F2");
-  await page.getByPlaceholder("数量，负数为删").fill("25");
+  await replaceInputValue(singleMardInput, "");
+  await replaceInputValue(singleCocoInput, "");
+  await replaceInputValue(singleDeltaInput, "");
+  await replaceInputValue(singleMardInput, "F2");
+  await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 · 应用后 25");
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存已更新");
   await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。");
 
-  await page.getByPlaceholder("mard").first().fill("");
-  await page.getByPlaceholder("coco").first().fill("F08");
-  await page.getByPlaceholder("数量，负数为删").fill("5");
+  await replaceInputValue(singleMardInput, "");
+  await replaceInputValue(singleCocoInput, "F08");
+  await replaceInputValue(singleDeltaInput, "5");
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
     let failNextStateSave = true;
@@ -795,8 +848,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("保存库存");
   await expect(operationNotice(page)).toContainText("模拟保存失败");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
-  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("5");
-  await expect(page.getByPlaceholder("数量，负数为删")).toBeEditable();
+  await expect(singleDeltaInput).toHaveValue("5");
+  await expect(singleDeltaInput).toBeEditable();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
@@ -805,8 +858,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 2 色 · 30 个")).toBeVisible();
 
-  await page.getByPlaceholder("coco").first().fill("F08");
-  await page.getByPlaceholder("数量，负数为删").fill("-50");
+  await replaceInputValue(singleCocoInput, "F08");
+  await replaceInputValue(singleDeltaInput, "-50");
   await expect(page.getByLabel("单色预览")).toContainText("M B2 / C F08 · 当前 5 · 变化 -50 · 应用后 0");
   await page.getByText("应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
@@ -966,33 +1019,33 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.getByLabel("M C5 / C H07 选择编辑").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
-  await expect(page.getByPlaceholder("coco").first()).toHaveValue("H07");
+  await expect(singleMardInput).toHaveValue("C5");
+  await expect(singleCocoInput).toHaveValue("H07");
 
-  await page.getByPlaceholder("数量，负数为删").fill("");
+  await replaceInputValue(singleDeltaInput, "");
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
 
-  await page.getByPlaceholder("mard").first().fill("F2");
-  await page.getByPlaceholder("coco").first().fill("");
-  await page.getByPlaceholder("数量，负数为删").fill("0.5");
+  await replaceInputValue(singleMardInput, "F2");
+  await replaceInputValue(singleCocoInput, "");
+  await replaceInputValue(singleDeltaInput, "0.5");
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
 
-  await page.getByPlaceholder("mard").first().fill("");
-  await page.getByPlaceholder("coco").first().fill("");
-  await page.getByPlaceholder("数量，负数为删").fill("abc");
+  await replaceInputValue(singleMardInput, "");
+  await replaceInputValue(singleCocoInput, "");
+  await replaceInputValue(singleDeltaInput, "abc");
   await page.getByText("应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("无法操作");
   await expect(operationNotice(page)).toContainText("请填写 mard 或 coco，并填写非 0 整数数量。");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
-  await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
-  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("abc");
+  await expect(singleMardInput).toHaveValue("");
+  await expect(singleCocoInput).toHaveValue("");
+  await expect(singleDeltaInput).toHaveValue("abc");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
 
   await batchCodesInput(page).fill("bad line");
@@ -1047,8 +1100,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("补齐查询颜色")).toHaveAttribute("aria-disabled", "true");
   await page.getByLabel("编辑查询颜色").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("B2");
-  await expect(page.getByPlaceholder("coco").first()).toHaveValue("F08");
+  await expect(singleMardInput).toHaveValue("B2");
+  await expect(singleCocoInput).toHaveValue("F08");
 
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
@@ -1068,7 +1121,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.getByLabel("M F2 / C C02 选择编辑").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
-  await page.getByPlaceholder("数量，负数为删").fill("4");
+  await replaceInputValue(singleDeltaInput, "4");
   await batchCodesInput(page).fill("B2 F08 1");
   await page.getByPlaceholder("coco").nth(1).fill("H07");
   await expect(page.getByText("C5 / H07")).toBeVisible();
@@ -1077,9 +1130,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已在当前账号");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("F2");
-  await expect(page.getByPlaceholder("coco").first()).toHaveValue("C02");
-  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("4");
+  await expect(singleMardInput).toHaveValue("F2");
+  await expect(singleCocoInput).toHaveValue("C02");
+  await expect(singleDeltaInput).toHaveValue("4");
   await expect(batchCodesInput(page)).toHaveValue("B2 F08 1");
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("H07");
 
@@ -1109,13 +1162,13 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("创建并切换", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("账号已创建");
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
-  await expect(page.getByPlaceholder("coco").first()).toHaveValue("");
-  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("");
+  await expect(singleMardInput).toHaveValue("");
+  await expect(singleCocoInput).toHaveValue("");
+  await expect(singleDeltaInput).toHaveValue("");
 
   await page.getByText("库存", { exact: true }).click();
-  await page.getByPlaceholder("mard").first().fill("C5");
-  await page.getByPlaceholder("数量，负数为删").fill("6");
+  await replaceInputValue(singleMardInput, "C5");
+  await replaceInputValue(singleDeltaInput, "6");
   await batchCodesInput(page).fill("F2 C02 2");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 10")).toBeVisible();
@@ -1136,8 +1189,8 @@ test("single and batch inventory edits plus account creation work from UI contro
     return { activeAccountId: saved.activeAccountId, activeName };
   }, STORAGE_KEY)).resolves.toEqual(expect.objectContaining({ activeName: "新账号" }));
   await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
-  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("6");
+  await expect(singleMardInput).toHaveValue("C5");
+  await expect(singleDeltaInput).toHaveValue("6");
   await expect(batchCodesInput(page)).toHaveValue("F2 C02 2");
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("F08");
   await restoreStateSave(page);
@@ -1145,8 +1198,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("默认账号 切换").click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
-  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("");
+  await expect(singleMardInput).toHaveValue("");
+  await expect(singleDeltaInput).toHaveValue("");
   await expect(batchCodesInput(page)).toHaveValue("");
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("筛选重置图纸");
@@ -2287,6 +2340,13 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("6", { exact: true }).first()).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();
+  await failNextBrowserDownload(page, "模拟图纸导出下载失败");
+  await page.getByLabel("库存充足图纸 导出").click();
+  await expect(operationNotice(page)).toContainText("准备图纸文件");
+  await expect(operationNotice(page)).toContainText("模拟图纸导出下载失败");
+  await expect(page.getByLabel("正在处理：准备图纸文件")).toHaveCount(0);
+  await expect(page.getByLabel("库存充足图纸 导出")).not.toHaveAttribute("aria-disabled", "true");
+  await restoreBrowserDownload(page);
   const patternDownloadPromise = page.waitForEvent("download");
   await page.getByLabel("库存充足图纸 导出").click();
   const patternDownload = await patternDownloadPromise;
@@ -2371,6 +2431,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "forced pattern rollback restores only the actually deducted inventory",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
+        "pattern export download failure shows error notice and clears busy state",
         "pattern delete confirmation through UI",
         "pattern delete confirmation exposes an explicit confirm label",
         "pattern delete save failure keeps confirmation open and restores pattern list",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T17:22:42.392Z",
+  "generatedAt": "2026-07-28T17:37:51.914Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1811efed7ab0d93b55317c8b55395a7e17c2c178ffb68376ee6ccd94490e78b2"
+      "sha256": "275bcdd4c6d2995f426f6dbfb8eca71c7a1f53ddcc843a7776df65fdebb1434d"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9ebbb80138663184d23ab52d20a7b1ffd58de9e23ac3e4c86677ddbb1981f2ae"
+      "sha256": "2208754482620251e053f5f8a170d048fa899361af4b551a91affdcb2a8b8f6e"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 39206,
+      "bytes": 39417,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 23091,
+      "bytes": 22674,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 92553,
+      "bytes": 92617,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72351,
+      "bytes": 71926,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 100984,
+      "bytes": 100714,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 472736,
       "width": 1081,
       "height": 1999
     },
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 15,
+      "checkedCount": 17,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 37,
+      "checkedCount": 38,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -272,7 +272,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 15,
+      "checkedCount": 17,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 37,
+      "checkedCount": 38,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -627,6 +627,16 @@
         "reportCount": 2
       },
       {
+        "id": "pattern-export-download-failure",
+        "action": "pattern workbook export download failure",
+        "reports": [
+          "desktop-pattern-actions-report.json",
+          "mobile-pattern-actions-report.json"
+        ],
+        "checkedItem": "pattern export download failure shows error notice and clears busy state",
+        "reportCount": 2
+      },
+      {
         "id": "generated-pattern-import",
         "action": "generated pattern image import",
         "reports": [
@@ -674,6 +684,26 @@
           "mobile-backup-import-report.json"
         ],
         "checkedItem": "visible completion notice after backup import",
+        "reportCount": 2
+      },
+      {
+        "id": "inventory-export-download-failure",
+        "action": "inventory Excel export download failure",
+        "reports": [
+          "desktop-report.json",
+          "mobile-report.json"
+        ],
+        "checkedItem": "inventory export download failure shows error notice and clears busy state",
+        "reportCount": 2
+      },
+      {
+        "id": "backup-export-download-failure",
+        "action": "full backup export download failure",
+        "reports": [
+          "desktop-report.json",
+          "mobile-report.json"
+        ],
+        "checkedItem": "full backup export download failure shows error notice and clears busy state",
         "reportCount": 2
       },
       {
@@ -1129,9 +1159,12 @@
           "data screen shows current export and import target account summary",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
+          "inventory export download failure shows error notice and clears busy state",
           "full backup download through UI",
           "full backup downloaded content contains account, inventory, pattern, and image",
+          "full backup export download failure shows error notice and clears busy state",
           "pattern workbook downloaded content matches selected pattern beads",
+          "pattern export download failure shows error notice and clears busy state",
           "web file picker opens from the Excel import button",
           "Excel import save failure restores inventory and clears busy state",
           "Excel rows missing zero or fractional quantities are ignored without creating no-op records",

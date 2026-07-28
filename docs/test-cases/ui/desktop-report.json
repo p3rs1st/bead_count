@@ -14,8 +14,10 @@
     "data screen shows current export and import target account summary",
     "inventory workbook download through UI",
     "inventory workbook downloaded content matches active account",
+    "inventory export download failure shows error notice and clears busy state",
     "full backup download through UI",
     "full backup downloaded content contains account, inventory, pattern, and image",
+    "full backup export download failure shows error notice and clears busy state",
     "account list shows inventory totals before switching",
     "account list shows pattern bead totals before switching",
     "account switching",
@@ -24,7 +26,7 @@
   "consoleErrors": [],
   "downloadContent": {
     "inventoryWorkbook": {
-      "fileName": "bead_inventory_1785259278105.xlsx",
+      "fileName": "bead_inventory_1785260187578.xlsx",
       "rows": [
         {
           "mard": "B2",
@@ -44,7 +46,7 @@
       ]
     },
     "backupZip": {
-      "fileName": "bead_count_backup_1785259278207.zip",
+      "fileName": "bead_count_backup_1785260187653.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,
