@@ -50,6 +50,12 @@ const EXPORT_SHARE_SHEET_EVIDENCE_LABELS = [
   "pattern-share-sheet",
   "completion",
 ] as const;
+const ZOOM_GESTURE_EVIDENCE_LABELS = [
+  "viewer-open",
+  "pinch-zoomed",
+  "dragged-zoomed",
+  "viewer-closed",
+] as const;
 const REQUIRED_CASE_IDS = [
   "native-pattern-generated-grid",
   "native-pattern-downloaded-webp",
@@ -458,6 +464,32 @@ for (const result of draft.results) {
       );
     }
   }
+  if (result.caseId === "native-zoom-gesture") {
+    for (const label of ZOOM_GESTURE_EVIDENCE_LABELS) {
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-zoom-gesture-${label}`) &&
+            (evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+        ),
+        `native-zoom-gesture draft must include ${label} media evidence`,
+      );
+      assert(
+        result.evidence.some(
+          (evidencePath) =>
+            evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+            evidencePath.includes(`native-zoom-gesture-${label}`) &&
+            evidencePath.endsWith("-ui.xml"),
+        ),
+        `native-zoom-gesture draft must include ${label} UI hierarchy evidence`,
+      );
+      assert(
+        result.captureCommands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-zoom-gesture draft must include ${label} capture command`,
+      );
+    }
+  }
 }
 
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
@@ -564,6 +596,7 @@ const boundaryLiterals = [
   "A `passed` `native-backup-import` result must include native media and UI hierarchy XML evidence for before, after, missing-image-warning, dirty-sanitized, invalid-nonzip, corrupt-manifest, missing-manifest, incompatible-version, and incomplete-failure states",
   "A `passed` `native-export-share-sheets` result must include native media and UI hierarchy XML evidence for inventory-share-sheet, backup-share-sheet, pattern-share-sheet, and completion states",
   "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
+  "A `passed` `native-zoom-gesture` result must include native media and UI hierarchy XML evidence for viewer-open, pinch-zoomed, dragged-zoomed, and viewer-closed states",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens",
   "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
   "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",

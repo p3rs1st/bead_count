@@ -316,6 +316,12 @@ const expectedExportShareSheetEvidenceLabels = [
   "pattern-share-sheet",
   "completion",
 ] as const;
+const expectedZoomGestureEvidenceLabels = [
+  "viewer-open",
+  "pinch-zoomed",
+  "dragged-zoomed",
+  "viewer-closed",
+] as const;
 const expectedNativeReadinessSourceSnapshotFiles = [
   "scripts/verify-native-readiness.ts",
   "package.json",
@@ -4327,6 +4333,14 @@ for (const caseId of expectedNativeDeviceCaseIds) {
       assert(
         commands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
         `native-export-share-sheets native manual result draft capture command must include ${label}`,
+      );
+    }
+  }
+  if (caseId === "native-zoom-gesture") {
+    for (const label of expectedZoomGestureEvidenceLabels) {
+      assert(
+        commands.some((command) => command.includes(`CAPTURE_LABEL=${label}`)),
+        `native-zoom-gesture native manual result draft capture command must include ${label}`,
       );
     }
   }

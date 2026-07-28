@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T20:15:01.396Z",
+  "generatedAt": "2026-07-28T20:20:33.886Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "ce5ed82344b197c47e0472c7b0d5e2cc0261dcf3f2ec992113beb53575d4d389"
+      "sha256": "d04fe997d5438ca567055d76e3f3655cd7a3ad12aa018c780cc272daf14880bb"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "fe6ca4c9bf7e840a3d52b9fd42bb36ed0cfec4dfeda73f1e0719c0582407061a"
+      "sha256": "19521799a870d33c28f6151736ded20bb903236da7d47b85b8160b4efd71c9a9"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "2a78505019a15459e817cf397da8787ee6707feb48fe80eb15f05bced39439fa"
+      "sha256": "2616c89611a27197484259261a7072390a85064835c258cfd92c53e7b2c38e41"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "c62c1e39e84520c0fa3d476d7e99774dc3912786ae93a39edb98f7be3fb85e7a"
+      "sha256": "344c147f9c61865619aebf885a4728b91a857d0d906f714ed9017dc5504838d4"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "c8dee100bd34bb5946934236108067e55ee43bda9d63fe64752595b21691ea33"
+      "sha256": "5179828087e441d4a985fd51e1d7187c97aad22396f3c15f84e0a10274a195c4"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "5181b844a82c8210a12a7fe0e389efa61c2e367208fcaf44bc2b08bea3ee3531"
+      "sha256": "15491295fe37cf0f82bf35722922a5458d6a6247b607272effd1078ec03c4bdb"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "196d8fb6bb8ee0d0d38cc7f2103618b23aa9749191019ab81aa2ebdfa34f51ed"
+      "sha256": "cce277398920b136214c8a825e597fb11cc4f0a2c52a1bdda17c6345fa202e1f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "8bec52b8ecb5e313f808a808e6e7811345d0d89b6199ee6323755313310c974f"
+      "sha256": "bb51c7510c6b97ef5c8b279fa4e89327e54333b0fcb596d1687eef71d4a64c93"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "5c654a9da06e5d4011812dcb070bdd1cb7e944e153d66b4e455417e0c85ae425"
+      "sha256": "fb70b2bad4581e48a16736ce6d33c9c7cae332771455b7f769a3d490ce164ca6"
     }
   ],
   "passed": true,
@@ -104,7 +104,7 @@
       "category": "native-gesture",
       "fixtureCount": 1,
       "requiredEvidenceCount": 3,
-      "runbookOccurrences": 5
+      "runbookOccurrences": 16
     },
     {
       "id": "human-visual-review",
@@ -188,7 +188,7 @@
       "native-backup-import": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
       "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
       "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
-      "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=detail npm run test:native-case-evidence",
+      "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
       "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
     },
     "notesTemplates": {
@@ -216,7 +216,7 @@
       "native-backup-import": 43,
       "native-export-share-sheets": 23,
       "native-runtime-responsiveness": 22,
-      "native-zoom-gesture": 11,
+      "native-zoom-gesture": 23,
       "human-visual-review": 21
     },
     "captureCommands": {
@@ -257,7 +257,10 @@
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
       ],
       "native-zoom-gesture": [
-        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer npm run test:native-case-evidence"
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence"
       ],
       "human-visual-review": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
@@ -419,9 +422,9 @@
       },
       {
         "id": "native-zoom-gesture",
-        "evidenceCount": 11,
+        "evidenceCount": 23,
         "baseEvidencePresent": true,
-        "caseSpecificEvidenceCount": 5
+        "caseSpecificEvidenceCount": 17
       },
       {
         "id": "human-visual-review",

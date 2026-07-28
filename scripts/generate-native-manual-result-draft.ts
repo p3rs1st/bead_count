@@ -118,8 +118,14 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-runtime-responsiveness-notes.txt`,
   ],
   "native-zoom-gesture": [
-    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer.png`,
-    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer-open.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer-open-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-pinch-zoomed.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-pinch-zoomed-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-dragged-zoomed.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-dragged-zoomed-ui.xml`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer-closed.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-viewer-closed-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-zoom-gesture-notes.txt`,
   ],
   "human-visual-review": [
@@ -184,7 +190,12 @@ const suggestedCaptureCommandsByCase: Record<string, string[]> = {
     captureCommand("native-runtime-responsiveness", "backup-import"),
     captureCommand("native-runtime-responsiveness", "backup-export", true),
   ],
-  "native-zoom-gesture": [captureCommand("native-zoom-gesture", "viewer")],
+  "native-zoom-gesture": [
+    captureCommand("native-zoom-gesture", "viewer-open"),
+    captureCommand("native-zoom-gesture", "pinch-zoomed"),
+    captureCommand("native-zoom-gesture", "dragged-zoomed"),
+    captureCommand("native-zoom-gesture", "viewer-closed"),
+  ],
   "human-visual-review": [
     captureCommand("human-visual-review", "native-visual-review-inventory"),
     captureCommand("human-visual-review", "native-visual-review-pattern-detail"),

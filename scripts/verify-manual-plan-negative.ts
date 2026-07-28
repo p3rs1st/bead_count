@@ -75,6 +75,12 @@ const EXPORT_SHARE_SHEET_EVIDENCE_LABELS = [
   "pattern-share-sheet",
   "completion",
 ] as const;
+const ZOOM_GESTURE_EVIDENCE_LABELS = [
+  "viewer-open",
+  "pinch-zoomed",
+  "dragged-zoomed",
+  "viewer-closed",
+] as const;
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -557,6 +563,8 @@ const makeBackupImportEvidence = (caseId: string) =>
   BACKUP_IMPORT_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
 const makeExportShareSheetEvidence = (caseId: string) =>
   EXPORT_SHARE_SHEET_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
+const makeZoomGestureEvidence = (caseId: string) =>
+  ZOOM_GESTURE_EVIDENCE_LABELS.flatMap((label) => makeCaseSpecificLabeledVisualEvidence(caseId, label));
 const makeCleanPassedEvidenceFor = (caseId: string) => {
   const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
@@ -581,6 +589,8 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
         ? makeBackupImportEvidence(caseId)
       : caseId === "native-export-share-sheets"
         ? makeExportShareSheetEvidence(caseId)
+      : caseId === "native-zoom-gesture"
+        ? makeZoomGestureEvidence(caseId)
       : makeCaseSpecificVisualEvidence(caseId)),
   ];
 };

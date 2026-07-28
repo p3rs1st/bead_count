@@ -382,6 +382,12 @@ const EXPORT_SHARE_SHEET_EVIDENCE_LABELS = [
   "pattern-share-sheet",
   "completion",
 ] as const;
+const ZOOM_GESTURE_EVIDENCE_LABELS = [
+  "viewer-open",
+  "pinch-zoomed",
+  "dragged-zoomed",
+  "viewer-closed",
+] as const;
 
 const commandStdoutLines = (value: string) => {
   const lines = value.split(/\r?\n/);
@@ -834,6 +840,18 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
       assert(
         uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-export-share-sheets-${label}`)),
         `native-export-share-sheets passed evidence must include ${label} UI hierarchy evidence`,
+      );
+    }
+  }
+  if (result.caseId === "native-zoom-gesture") {
+    for (const label of ZOOM_GESTURE_EVIDENCE_LABELS) {
+      assert(
+        nativeMediaEvidence.some((evidencePath) => evidencePath.includes(`native-zoom-gesture-${label}`)),
+        `native-zoom-gesture passed evidence must include ${label} native media evidence`,
+      );
+      assert(
+        uiHierarchyEvidence.some((evidencePath) => evidencePath.includes(`native-zoom-gesture-${label}`)),
+        `native-zoom-gesture passed evidence must include ${label} UI hierarchy evidence`,
       );
     }
   }
