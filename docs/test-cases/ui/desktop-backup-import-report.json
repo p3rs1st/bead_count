@@ -8,10 +8,14 @@
     "source account remains isolated after importing into the backup account",
     "visible completion notice after backup import",
     "invalid backup import shows friendly failure notice and preserves account data",
-    "corrupt backup manifest shows friendly failure notice and preserves account data"
+    "corrupt backup manifest shows friendly failure notice and preserves account data",
+    "missing backup manifest shows failure notice and preserves account data",
+    "incompatible backup manifest shows failure notice and preserves account data"
   ],
   "dialogMessages": [],
   "backupFixture": "docs/test-cases/ui/web-import-backup.zip",
   "invalidBackupFixture": "docs/test-cases/ui/web-invalid-backup.zip",
-  "corruptManifestBackupFixture": "docs/test-cases/ui/web-corrupt-manifest-backup.zip"
+  "corruptManifestBackupFixture": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+  "missingManifestBackupFixture": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+  "incompatibleBackupFixture": "docs/test-cases/ui/web-incompatible-backup.zip"
 }

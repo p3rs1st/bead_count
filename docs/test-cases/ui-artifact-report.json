@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-28T04:22:53.107Z",
+  "generatedAt": "2026-07-28T04:26:42.541Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2b585233952130c6c1247ff4f98f3e20d3623a7e53445c1a7e2d1322475e3568"
+      "sha256": "41b8af55a879422b0bbb15483f9bbe7e9634fa2053ef183e422e5968fdde163d"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2a8bb6a19a9d1ccd82b7fad40f7cfad2ea57f5a500fdc980fe7d8f0a7989977a"
+      "sha256": "8ebf70b89d64df13dcd4dbaf5d45318820ef2fe32fd6d1da8e459a0a52236cd1"
     },
     {
       "file": "src/lib/files.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 30576,
+      "bytes": 30452,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 17287,
+      "bytes": 17266,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 77189,
+      "bytes": 77939,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 39070,
+      "bytes": 45432,
       "width": 1081,
       "height": 1999
     },
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 8,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 8,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -388,6 +388,14 @@
     {
       "file": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
       "bytes": 157
+    },
+    {
+      "file": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+      "bytes": 141
+    },
+    {
+      "file": "docs/test-cases/ui/web-incompatible-backup.zip",
+      "bytes": 236
     },
     {
       "file": "docs/test-cases/ui/invalid-pattern.txt",
@@ -504,6 +512,26 @@
           "mobile-backup-import-report.json"
         ],
         "checkedItem": "corrupt backup manifest shows friendly failure notice and preserves account data",
+        "reportCount": 2
+      },
+      {
+        "id": "missing-backup-manifest-import",
+        "action": "backup import with missing manifest",
+        "reports": [
+          "desktop-backup-import-report.json",
+          "mobile-backup-import-report.json"
+        ],
+        "checkedItem": "missing backup manifest shows failure notice and preserves account data",
+        "reportCount": 2
+      },
+      {
+        "id": "incompatible-backup-import",
+        "action": "backup import with incompatible manifest",
+        "reports": [
+          "desktop-backup-import-report.json",
+          "mobile-backup-import-report.json"
+        ],
+        "checkedItem": "incompatible backup manifest shows failure notice and preserves account data",
         "reportCount": 2
       }
     ],
@@ -823,6 +851,8 @@
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
     "web corrupt manifest backup fixture exists and is non-empty",
+    "web missing manifest backup fixture exists and is non-empty",
+    "web incompatible backup fixture exists and is non-empty",
     "web invalid pattern fixture exists and is non-empty"
   ]
 }

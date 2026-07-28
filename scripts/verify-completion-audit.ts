@@ -314,6 +314,20 @@ const expectedCompletionNoticeEvidence = [
     checkedItem: "corrupt backup manifest shows friendly failure notice and preserves account data",
     reportCount: 2,
   },
+  {
+    id: "missing-backup-manifest-import",
+    action: "backup import with missing manifest",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "missing backup manifest shows failure notice and preserves account data",
+    reportCount: 2,
+  },
+  {
+    id: "incompatible-backup-import",
+    action: "backup import with incompatible manifest",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "incompatible backup manifest shows failure notice and preserves account data",
+    reportCount: 2,
+  },
 ];
 const expectedBusyProtectedActionEvidence = [
   {
@@ -1846,6 +1860,8 @@ assert(
       "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
     ) &&
     uiArtifactReport.assertions.includes("web corrupt manifest backup fixture exists and is non-empty") &&
+    uiArtifactReport.assertions.includes("web missing manifest backup fixture exists and is non-empty") &&
+    uiArtifactReport.assertions.includes("web incompatible backup fixture exists and is non-empty") &&
     uiArtifactReport.assertions.includes("web invalid pattern fixture exists and is non-empty"),
   "UI artifact report must keep structured interaction assertions",
 );
@@ -1866,6 +1882,18 @@ assert(
     (fixture) => fixture.file === "docs/test-cases/ui/web-corrupt-manifest-backup.zip" && fixture.bytes > 0,
   ),
   "UI artifact report must record corrupt manifest backup fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some(
+    (fixture) => fixture.file === "docs/test-cases/ui/web-missing-manifest-backup.zip" && fixture.bytes > 0,
+  ),
+  "UI artifact report must record missing manifest backup fixture",
+);
+assert(
+  uiArtifactReport.fixtures.some(
+    (fixture) => fixture.file === "docs/test-cases/ui/web-incompatible-backup.zip" && fixture.bytes > 0,
+  ),
+  "UI artifact report must record incompatible backup fixture",
 );
 assert.deepEqual(
   actualVisualReviewScreenshotIds,

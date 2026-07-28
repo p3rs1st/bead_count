@@ -130,6 +130,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "visible completion notice after backup import",
     "invalid backup import shows friendly failure notice and preserves account data",
     "corrupt backup manifest shows friendly failure notice and preserves account data",
+    "missing backup manifest shows failure notice and preserves account data",
+    "incompatible backup manifest shows failure notice and preserves account data",
   ],
   "busy-interactions-report": [
     "Excel import shows busy live region before file selection completes",
@@ -230,6 +232,18 @@ const completionNoticeCoverage = [
     action: "backup import with corrupt manifest JSON",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
     checkedItem: "corrupt backup manifest shows friendly failure notice and preserves account data",
+  },
+  {
+    id: "missing-backup-manifest-import",
+    action: "backup import with missing manifest",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "missing backup manifest shows failure notice and preserves account data",
+  },
+  {
+    id: "incompatible-backup-import",
+    action: "backup import with incompatible manifest",
+    reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+    checkedItem: "incompatible backup manifest shows failure notice and preserves account data",
   },
 ] as const;
 
@@ -646,6 +660,8 @@ const summary = {
     "web Excel import fixture exists and is non-empty",
     "web backup import ZIP fixture exists and is non-empty",
     "web corrupt manifest backup fixture exists and is non-empty",
+    "web missing manifest backup fixture exists and is non-empty",
+    "web incompatible backup fixture exists and is non-empty",
     "web invalid pattern fixture exists and is non-empty",
   ],
 };
@@ -678,6 +694,8 @@ const excelFixturePath = path.join(UI_DIR, "web-import-deltas.xlsx");
 const emptyExcelFixturePath = path.join(UI_DIR, "web-empty-deltas.xlsx");
 const invalidBackupFixturePath = path.join(UI_DIR, "web-invalid-backup.zip");
 const corruptManifestBackupFixturePath = path.join(UI_DIR, "web-corrupt-manifest-backup.zip");
+const missingManifestBackupFixturePath = path.join(UI_DIR, "web-missing-manifest-backup.zip");
+const incompatibleBackupFixturePath = path.join(UI_DIR, "web-incompatible-backup.zip");
 const invalidPatternFixturePath = path.join(UI_DIR, "invalid-pattern.txt");
 const excelFixture = readFileSync(excelFixturePath);
 assert(excelFixture.length > 1024, "web Excel import fixture is unexpectedly small");
@@ -712,6 +730,20 @@ assert(corruptManifestBackupFixture.length > 0, "web corrupt manifest backup fix
 summary.fixtures.push({
   file: path.relative(process.cwd(), corruptManifestBackupFixturePath),
   bytes: corruptManifestBackupFixture.length,
+});
+
+const missingManifestBackupFixture = readFileSync(missingManifestBackupFixturePath);
+assert(missingManifestBackupFixture.length > 0, "web missing manifest backup fixture is empty");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), missingManifestBackupFixturePath),
+  bytes: missingManifestBackupFixture.length,
+});
+
+const incompatibleBackupFixture = readFileSync(incompatibleBackupFixturePath);
+assert(incompatibleBackupFixture.length > 0, "web incompatible backup fixture is empty");
+summary.fixtures.push({
+  file: path.relative(process.cwd(), incompatibleBackupFixturePath),
+  bytes: incompatibleBackupFixture.length,
 });
 
 const invalidPatternFixture = readFileSync(invalidPatternFixturePath);

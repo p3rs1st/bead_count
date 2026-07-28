@@ -41,6 +41,8 @@ const WEB_IMPORT_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-import-backup.zip
 const WEB_EMPTY_EXCEL_PATH = path.join(UI_ARTIFACT_DIR, "web-empty-deltas.xlsx");
 const WEB_INVALID_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-invalid-backup.zip");
 const WEB_CORRUPT_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-corrupt-manifest-backup.zip");
+const WEB_MISSING_MANIFEST_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-missing-manifest-backup.zip");
+const WEB_INCOMPATIBLE_BACKUP_PATH = path.join(UI_ARTIFACT_DIR, "web-incompatible-backup.zip");
 const WEB_INVALID_PATTERN_PATH = path.join(UI_ARTIFACT_DIR, "invalid-pattern.txt");
 const TEST_PATTERN_IMAGE_URI = `data:image/jpeg;base64,${readFileSync(
   GENERATED_LEGEND_PATTERN_PATH,
@@ -205,6 +207,18 @@ const seedPageState = async (page: Page, state: unknown) => {
 };
 
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
+
+const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
+  await page.getByText("数据", { exact: true }).click();
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
+  await (await fileChooserPromise).setFiles(filePath);
+  await expect(operationNotice(page)).toContainText("导入数据");
+  await expect(operationNotice(page)).toContainText(expectedMessage);
+  await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+};
 
 type LayoutAuditIssue = {
   kind: "text-overflow" | "small-touch-target" | "interactive-overlap" | "low-contrast-text";
@@ -447,6 +461,17 @@ test.beforeAll(async () => {
   corruptManifestZip.file("bead-count-backup.json", "{not valid json");
   const corruptManifestBase64 = await corruptManifestZip.generateAsync({ type: "base64" });
   writeFileSync(WEB_CORRUPT_MANIFEST_BACKUP_PATH, Buffer.from(corruptManifestBase64, "base64"));
+  const missingManifestZip = new JSZip();
+  missingManifestZip.file("readme.txt", "missing backup manifest");
+  const missingManifestBase64 = await missingManifestZip.generateAsync({ type: "base64" });
+  writeFileSync(WEB_MISSING_MANIFEST_BACKUP_PATH, Buffer.from(missingManifestBase64, "base64"));
+  const incompatibleBackupZip = new JSZip();
+  incompatibleBackupZip.file(
+    "bead-count-backup.json",
+    JSON.stringify({ schema: "bead-count-backup", version: 99, account: {}, data: { inventory: [], patterns: [] } }),
+  );
+  const incompatibleBackupBase64 = await incompatibleBackupZip.generateAsync({ type: "base64" });
+  writeFileSync(WEB_INCOMPATIBLE_BACKUP_PATH, Buffer.from(incompatibleBackupBase64, "base64"));
 });
 
 test("inventory, query, patterns, data, and accounts render without layout regressions", async ({ page }, testInfo) => {
@@ -939,25 +964,22 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByText("主账号", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
 
-  await page.getByText("数据", { exact: true }).click();
-  const invalidFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
-  await (await invalidFileChooserPromise).setFiles(WEB_INVALID_BACKUP_PATH);
-  await expect(operationNotice(page)).toContainText("导入数据");
-  await expect(operationNotice(page)).toContainText("备份文件无法读取，请选择由本应用导出的完整备份 ZIP。");
-  await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
-  await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
-
-  await page.getByText("数据", { exact: true }).click();
-  const corruptManifestFileChooserPromise = page.waitForEvent("filechooser");
-  await page.getByText("导入完整数据到当前账号", { exact: true }).click();
-  await (await corruptManifestFileChooserPromise).setFiles(WEB_CORRUPT_MANIFEST_BACKUP_PATH);
-  await expect(operationNotice(page)).toContainText("导入数据");
-  await expect(operationNotice(page)).toContainText("备份文件清单无法解析，请重新导出完整备份后再导入。");
-  await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
-  await page.getByText("库存", { exact: true }).click();
-  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+  await importInvalidBackupAndExpectUnchangedInventory(
+    page,
+    WEB_INVALID_BACKUP_PATH,
+    "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
+  );
+  await importInvalidBackupAndExpectUnchangedInventory(
+    page,
+    WEB_CORRUPT_MANIFEST_BACKUP_PATH,
+    "备份文件清单无法解析，请重新导出完整备份后再导入。",
+  );
+  await importInvalidBackupAndExpectUnchangedInventory(
+    page,
+    WEB_MISSING_MANIFEST_BACKUP_PATH,
+    "备份文件缺少 bead-count-backup.json",
+  );
+  await importInvalidBackupAndExpectUnchangedInventory(page, WEB_INCOMPATIBLE_BACKUP_PATH, "备份文件格式不兼容");
 
   writeFileSync(
     path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-backup-import-report.json`),
@@ -972,11 +994,15 @@ test("full backup import merges inventory and patterns into the active web accou
         "visible completion notice after backup import",
         "invalid backup import shows friendly failure notice and preserves account data",
         "corrupt backup manifest shows friendly failure notice and preserves account data",
+        "missing backup manifest shows failure notice and preserves account data",
+        "incompatible backup manifest shows failure notice and preserves account data",
       ],
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
       invalidBackupFixture: path.relative(process.cwd(), WEB_INVALID_BACKUP_PATH),
       corruptManifestBackupFixture: path.relative(process.cwd(), WEB_CORRUPT_MANIFEST_BACKUP_PATH),
+      missingManifestBackupFixture: path.relative(process.cwd(), WEB_MISSING_MANIFEST_BACKUP_PATH),
+      incompatibleBackupFixture: path.relative(process.cwd(), WEB_INCOMPATIBLE_BACKUP_PATH),
     }, null, 2)}\n`,
   );
 });
