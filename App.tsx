@@ -1927,6 +1927,7 @@ export default function App() {
                   style={[styles.collectionChip, isBusy && styles.disabledButton]}
                   disabled={isBusy}
                   accessibilityRole="button"
+                  accessibilityLabel={`填入${collection.label}到批量输入`}
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   onPress={() => fillCollectionToBatch(collection.id)}
                 >

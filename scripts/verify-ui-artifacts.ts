@@ -622,6 +622,7 @@ const busyProtectedActionCoverage = [
       "已忽略 ${preview.ignored} 行",
       "setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\\n'));",
       "setBatchDelta('');",
+      "accessibilityLabel={`填入${collection.label}到批量输入`}",
       "const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());",
       'accessibilityLabel="重置批量输入"',
       "disabled={!hasBatchInput || isBusy}",

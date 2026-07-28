@@ -1096,7 +1096,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · F2 C02");
 
   await batchDeltaInput(page).fill("99");
-  await page.getByRole("button", { name: "MARD/COCO 221色" }).click();
+  await page.getByLabel("填入MARD/COCO 221色到批量输入").click();
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -2080,7 +2080,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "MARD/COCO 221色" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("填入MARD/COCO 221色到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "筛选缺货库存" })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "筛选缺货库存" }).click({ force: true });
