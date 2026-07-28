@@ -131,6 +131,7 @@ const expectedCoreSourceSnapshotFiles = [
   "scripts/verify-core.ts",
   "src/lib/inventory.ts",
   "src/lib/files.ts",
+  "src/lib/storage.ts",
   "src/lib/patternRecognition.ts",
   "src/lib/palette.ts",
   "src/lib/types.ts",
@@ -2183,8 +2184,23 @@ assert.deepEqual(
     inventoryCount: 2,
     patternCount: 1,
     sanitizedInventory: [{ mard: "F2", coco: "C02", count: 5 }],
-    sanitizedPatternCount: 1,
-    sanitizedPatternBeads: [{ mard: "F2", coco: "C02", count: 2 }],
+    sanitizedPatternCount: 2,
+    sanitizedPatternBeads: [
+      {
+        id: "pattern_dirty",
+        status: "deducted",
+        recognitionStatus: "success",
+        deductedDeltas: [{ mard: "F2", coco: "C02", delta: -1 }],
+        beads: [{ mard: "F2", coco: "C02", count: 2 }],
+      },
+      {
+        id: "pattern_invalid_status",
+        status: "available",
+        recognitionStatus: "success",
+        deductedDeltas: [],
+        beads: [{ mard: "B2", coco: "F08", count: 4 }],
+      },
+    ],
   },
   "core import merge result changed unexpectedly",
 );

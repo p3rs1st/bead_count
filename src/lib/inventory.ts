@@ -60,6 +60,9 @@ export const compareInventoryByMard = (a: Pick<BeadItem, "mard" | "coco">, b: Pi
 export const sortPatternBeadsByMard = <T extends Pick<PatternBead, "mard" | "coco">>(beads: T[]) =>
   [...beads].sort(compareInventoryByMard);
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  Boolean(value) && typeof value === "object";
+
 export const buildBeadDelta = (
   mard: unknown,
   coco: unknown,
@@ -84,6 +87,68 @@ export const buildBeadDelta = (
     coco: normalizeCocoCode(cocoText),
     delta: numericDelta,
   };
+};
+
+export const sanitizePatternBeads = (beads: unknown): PatternBead[] => {
+  if (!Array.isArray(beads)) {
+    return [];
+  }
+  return beads
+    .map((bead) => {
+      if (!isRecord(bead)) {
+        return null;
+      }
+      const delta = buildBeadDelta(bead.mard, bead.coco, bead.count);
+      if (!delta || delta.delta <= 0) {
+        return null;
+      }
+      return {
+        ...bead,
+        key: beadKey(delta.mard, delta.coco),
+        mard: delta.mard,
+        coco: delta.coco,
+        count: delta.delta,
+        colorHex: typeof bead.colorHex === "string" && bead.colorHex.trim() ? bead.colorHex : "#D8DDE6",
+      };
+    })
+    .filter((bead): bead is PatternBead => Boolean(bead));
+};
+
+export const sanitizeDeductedDeltas = (
+  deltas: unknown,
+  allowedBeads?: Pick<PatternBead, "mard" | "coco">[],
+): BeadDelta[] => {
+  if (!Array.isArray(deltas)) {
+    return [];
+  }
+  const allowedCounts = allowedBeads
+    ? allowedBeads.reduce<Map<string, number>>((map, bead) => {
+      const key = beadKey(bead.mard, bead.coco);
+      const count = "count" in bead && typeof bead.count === "number" ? bead.count : Number.POSITIVE_INFINITY;
+      map.set(key, (map.get(key) ?? 0) + count);
+      return map;
+    }, new Map())
+    : null;
+  return deltas
+    .map((item) => {
+      if (!isRecord(item)) {
+        return null;
+      }
+      const delta = buildBeadDelta(item.mard, item.coco, item.delta);
+      if (!delta || delta.delta >= 0) {
+        return null;
+      }
+      const key = beadKey(delta.mard, delta.coco);
+      const allowedCount = allowedCounts?.get(key);
+      if (allowedCounts && (!allowedCount || Math.abs(delta.delta) > allowedCount)) {
+        return null;
+      }
+      if (allowedCounts) {
+        allowedCounts.set(key, (allowedCount ?? 0) - Math.abs(delta.delta));
+      }
+      return delta;
+    })
+    .filter((delta): delta is BeadDelta => Boolean(delta));
 };
 
 export const sanitizeInventory = (inventory: BeadItem[]) => {
@@ -172,10 +237,12 @@ export const buildPatternDeductDeltas = (
     })
     .filter((delta) => delta.delta !== 0);
 
-export const patternRollbackDeltas = (pattern: Pattern) =>
-  pattern.deductedDeltas?.length
-    ? pattern.deductedDeltas.map((delta) => ({ ...delta, delta: -delta.delta }))
-    : patternToDeltas(pattern.beads, 1);
+export const patternRollbackDeltas = (pattern: Pattern) => {
+  const deductedDeltas = sanitizeDeductedDeltas(pattern.deductedDeltas, pattern.beads);
+  return deductedDeltas.length
+    ? deductedDeltas.map((delta) => ({ ...delta, delta: -delta.delta }))
+    : patternToDeltas(sanitizePatternBeads(pattern.beads), 1);
+};
 
 export const getInventoryCount = (
   inventory: BeadItem[],

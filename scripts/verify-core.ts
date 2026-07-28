@@ -27,6 +27,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-core.ts",
   "src/lib/inventory.ts",
   "src/lib/files.ts",
+  "src/lib/storage.ts",
   "src/lib/patternRecognition.ts",
   "src/lib/palette.ts",
   "src/lib/types.ts",
@@ -883,6 +884,15 @@ const runFileChecks = async () => {
         ...pattern,
         id: "pattern_dirty",
         name: "脏备份图纸",
+        status: "deducted",
+        recognitionStatus: "not-a-real-status" as Pattern["recognitionStatus"],
+        deductedDeltas: [
+          { mard: "F2", coco: "C02", delta: -1 },
+          { mard: "B2", coco: "F08", delta: -1 },
+          { mard: "F2", coco: "C02", delta: -3 },
+          { mard: "F2", coco: "C02", delta: 1 },
+          { mard: "UNKNOWN", coco: "", delta: -1 },
+        ],
         beads: [
           { key: "F2::C02", mard: "F2", coco: "C02", count: 2, colorHex: "#F73D48" },
           { key: "A5::D03", mard: "A5", coco: "D03", count: 0.5, colorHex: "#FFE44B" },
@@ -899,6 +909,14 @@ const runFileChecks = async () => {
           { key: "unknown", mard: "UNKNOWN", coco: "", count: 9, colorHex: "#000000" },
         ],
       },
+      {
+        ...pattern,
+        id: "pattern_invalid_status",
+        name: "非法状态图纸",
+        status: "legacy-deducted" as Pattern["status"],
+        deductedDeltas: [{ mard: "B2", coco: "F08", delta: -2 }],
+        beads: [{ key: "B2::F08", mard: "B2", coco: "F08", count: 4, colorHex: "#64F343" }],
+      },
     ],
   });
   assert.deepEqual(
@@ -906,11 +924,35 @@ const runFileChecks = async () => {
     [["F2", "C02", 5]],
     "backup import sanitizes invalid inventory rows",
   );
-  assert.equal(sanitizedImport.patterns.length, 1, "backup import drops patterns with no valid beads");
+  assert.equal(sanitizedImport.patterns.length, 2, "backup import drops patterns with no valid beads");
   assert.deepEqual(
     sanitizedImport.patterns[0].beads.map((bead) => [bead.mard, bead.coco, bead.count]),
     [["F2", "C02", 2]],
     "backup import sanitizes invalid pattern beads",
+  );
+  assert.deepEqual(
+    sanitizedImport.patterns[0].deductedDeltas,
+    [{ mard: "F2", coco: "C02", delta: -1 }],
+    "backup import keeps only safe deducted deltas for sanitized pattern beads",
+  );
+  assert.equal(sanitizedImport.patterns[0].status, "deducted", "backup import preserves valid deducted status");
+  assert.equal(sanitizedImport.patterns[0].recognitionStatus, "success", "backup import resets invalid recognition status");
+  assert.deepEqual(
+    patternRollbackDeltas(sanitizedImport.patterns[0]),
+    [{ mard: "F2", coco: "C02", delta: 1 }],
+    "backup import rollback restores only the sanitized actual deduction",
+  );
+  assert.equal(sanitizedImport.patterns[1].status, "available", "backup import resets invalid pattern status");
+  assert.equal(sanitizedImport.patterns[1].deductedDeltas, undefined, "backup import clears deltas when imported status is invalid");
+  assert.deepEqual(
+    patternRollbackDeltas({
+      ...pattern,
+      status: "deducted",
+      deductedDeltas: [{ mard: "F2", coco: "C02", delta: -3 }],
+      beads: [{ key: "F2::C02", mard: "F2", coco: "C02", count: 2, colorHex: "#F73D48" }],
+    }),
+    [{ mard: "F2", coco: "C02", delta: 2 }],
+    "unsafe deducted deltas fall back to full sanitized pattern rollback",
   );
 
   return {
@@ -949,11 +991,17 @@ const runFileChecks = async () => {
       patternCount: merged.patterns.length,
       sanitizedInventory: sanitizedImport.inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })),
       sanitizedPatternCount: sanitizedImport.patterns.length,
-      sanitizedPatternBeads: sanitizedImport.patterns[0]?.beads.map((bead) => ({
-        mard: bead.mard,
-        coco: bead.coco,
-        count: bead.count,
-      })) ?? [],
+      sanitizedPatternBeads: sanitizedImport.patterns.map((item) => ({
+        id: item.id,
+        status: item.status,
+        recognitionStatus: item.recognitionStatus,
+        deductedDeltas: item.deductedDeltas ?? [],
+        beads: item.beads.map((bead) => ({
+          mard: bead.mard,
+          coco: bead.coco,
+          count: bead.count,
+        })),
+      })),
     },
   };
 };

@@ -1,17 +1,21 @@
 {
-  "generatedAt": "2026-07-28T15:49:14.074Z",
+  "generatedAt": "2026-07-28T16:01:00.899Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "b759ba22a28a6230f9380ef9529492e0c1b4dd3899ec8bbbe3681e7f2660bcbb"
+      "sha256": "fdb972818bdf01c57635f7d8484f507c45908bab5080f90984a7d5ab1125f9b7"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "8758e0e0c1bcb016a811e495ec2ae8eb440c65293958c118d00ba7a689172734"
+      "sha256": "bfc9fd93cd73760a6b43a000f3e37fca9c8edaff4b807138625b213f8ac4ad2f"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "9b0a2fb235612a4c0e8653800db2c344c898e819f0c7b72d5f7b203b22042fcf"
+      "sha256": "ae50322deeeb802683980fa1935786b4d08ce5cc150d302dc9961ffa48aa20ab"
+    },
+    {
+      "file": "src/lib/storage.ts",
+      "sha256": "3a6913ad646b78347491bf34248dde685f66dd451c30edae4e1d95b2df84aeda"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -182,12 +186,39 @@
           "count": 5
         }
       ],
-      "sanitizedPatternCount": 1,
+      "sanitizedPatternCount": 2,
       "sanitizedPatternBeads": [
         {
-          "mard": "F2",
-          "coco": "C02",
-          "count": 2
+          "id": "pattern_dirty",
+          "status": "deducted",
+          "recognitionStatus": "success",
+          "deductedDeltas": [
+            {
+              "mard": "F2",
+              "coco": "C02",
+              "delta": -1
+            }
+          ],
+          "beads": [
+            {
+              "mard": "F2",
+              "coco": "C02",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": "pattern_invalid_status",
+          "status": "available",
+          "recognitionStatus": "success",
+          "deductedDeltas": [],
+          "beads": [
+            {
+              "mard": "B2",
+              "coco": "F08",
+              "count": 4
+            }
+          ]
         }
       ]
     }

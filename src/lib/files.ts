@@ -1,11 +1,20 @@
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, buildBeadDelta, beadKey, sortPatternBeadsByMard } from "./inventory";
-import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./types";
+import {
+  applyDeltas,
+  buildBeadDelta,
+  sanitizeDeductedDeltas,
+  sanitizePatternBeads,
+  sortPatternBeadsByMard,
+} from "./inventory";
+import type { Account, AccountData, BackupFile, BeadDelta, Pattern, PatternRecognitionStatus } from "./types";
 
 const loadStorage = () => import("./storage");
 const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 type FileProgress = (label: string) => void | Promise<void>;
+
+const patternStatuses = new Set<Pattern["status"]>(["available", "deducted"]);
+const recognitionStatuses = new Set<PatternRecognitionStatus>(["unrecognized", "recognizing", "success", "failed"]);
 
 const mimeTypeForFile = (fileName: string) => {
   const lowerName = fileName.toLowerCase();
@@ -295,24 +304,24 @@ export const sanitizeImportedData = (imported: AccountData): AccountData => {
   return {
     inventory: applyDeltas([], inventoryDeltas),
     patterns: importedPatterns
-      .map((pattern) => ({
-        ...pattern,
-        beads: (Array.isArray(pattern.beads) ? pattern.beads : [])
-          .map((bead) => {
-            const delta = buildBeadDelta(bead.mard, bead.coco, bead.count);
-            if (!delta || delta.delta <= 0) {
-              return null;
-            }
-            return {
-              ...bead,
-              key: beadKey(delta.mard, delta.coco),
-              mard: delta.mard,
-              coco: delta.coco,
-              count: delta.delta,
-            };
-          })
-          .filter((bead): bead is Pattern["beads"][number] => Boolean(bead)),
-      }))
+      .map((pattern) => {
+        const beads = sanitizePatternBeads(pattern.beads);
+        const status = patternStatuses.has(pattern.status) ? pattern.status : "available";
+        const deductedDeltas = status === "deducted"
+          ? sanitizeDeductedDeltas(pattern.deductedDeltas, beads)
+          : [];
+        return {
+          ...pattern,
+          beads,
+          status,
+          deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
+          recognitionStatus: recognitionStatuses.has(pattern.recognitionStatus)
+            ? pattern.recognitionStatus
+            : beads.length
+              ? "success"
+              : "unrecognized",
+        };
+      })
       .filter((pattern) => pattern.beads.length > 0),
   };
 };
