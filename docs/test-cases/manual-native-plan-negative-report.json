@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-28T00:17:55.857Z",
+  "generatedAt": "2026-07-28T00:21:56.235Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "f1f03b6530cb89e79ea9217e68cb0a3748420c0a5a4b9f7d83aa687a838d46d4"
+      "sha256": "6cfbc75c43e8f05be9d3dfddd20acd1fbcc9072626708e9d3874ae44fce1b4a0"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "9fc45f4d20e652edf8faea7fa7e0d3df92f1ae7d9aacbaab2a57bec5e610fb30"
+      "sha256": "8732d39fdd58d5b786b0cd67920fb60117888a8e896e306eab066413f195c9f6"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 22,
+  "caseCount": 23,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:644:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:656:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -266,6 +266,28 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "WebP evidence has invalid signature",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "symlink-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "evidence must be a regular repo file, not a symlink",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

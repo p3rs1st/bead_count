@@ -3210,6 +3210,7 @@ const requiredManualNegativeCases = [
   "blocked-invalid-json-evidence",
   "blocked-invalid-png-evidence",
   "blocked-invalid-webp-evidence",
+  "symlink-evidence",
   "passed-still-blocked",
   "passed-summary-still-blocked",
   "passed-flat-png-evidence",

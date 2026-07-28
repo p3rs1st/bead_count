@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { inflateSync } from "node:zlib";
 
@@ -81,6 +81,15 @@ const isRepoEvidencePath = (value: string) =>
   value === "App.tsx" || value.startsWith("docs/") || value.startsWith("src/") || value.startsWith("scripts/");
 const isSupportedRepoEvidencePath = (value: string) =>
   value.trim() === value && !path.isAbsolute(value) && !value.split(/[\\/]+/).includes("..") && isRepoEvidencePath(value);
+const assertEvidencePathStaysInRepo = (caseId: string, evidencePath: string, absolutePath: string) => {
+  const repoRoot = realpathSync(process.cwd());
+  const realEvidencePath = realpathSync(absolutePath);
+  const relativeRealPath = path.relative(repoRoot, realEvidencePath);
+  assert(
+    relativeRealPath && !relativeRealPath.startsWith("..") && !path.isAbsolute(relativeRealPath),
+    `${caseId} evidence must resolve inside the repo: ${evidencePath}`,
+  );
+};
 const TEXT_EVIDENCE_EXTENSIONS = new Set([".csv", ".log", ".md", ".txt", ".ts", ".tsx", ".xml"]);
 const MIN_BINARY_EVIDENCE_BYTES = 1024;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -259,6 +268,9 @@ const assertPngEvidence = (caseId: string, evidencePath: string, bytes: Buffer) 
 
 const assertStructurallyValidRepoEvidence = (caseId: string, evidencePath: string) => {
   const absolutePath = path.join(process.cwd(), evidencePath);
+  const linkStats = lstatSync(absolutePath);
+  assert(!linkStats.isSymbolicLink(), `${caseId} evidence must be a regular repo file, not a symlink: ${evidencePath}`);
+  assertEvidencePathStaysInRepo(caseId, evidencePath, absolutePath);
   const stats = statSync(absolutePath);
   assert(stats.isFile(), `${caseId} evidence must be a file: ${evidencePath}`);
   assert(stats.size > 0, `${caseId} evidence file is empty: ${evidencePath}`);

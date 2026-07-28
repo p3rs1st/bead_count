@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { deflateSync } from "node:zlib";
@@ -126,6 +126,15 @@ const makeRepoRelativeTempEvidence = (fileName: string, content: string | Buffer
 
 const createdBaseEvidencePaths: string[] = [];
 const createdTemporaryDeviceEvidencePaths: string[] = [];
+const createdTemporaryOutsideEvidencePaths: string[] = [];
+const makeRepoRelativeSymlinkEvidence = (fileName: string) => {
+  const outsideTarget = path.join(process.cwd(), "..", `.bead-count-${process.pid}-${fileName}.outside-target`);
+  writeFileSync(outsideTarget, "Temporary outside-target evidence for negative verifier.\n");
+  createdTemporaryOutsideEvidencePaths.push(outsideTarget);
+  const evidencePath = path.join(TEMP_DIR, fileName);
+  symlinkSync(outsideTarget, evidencePath);
+  return path.relative(process.cwd(), evidencePath);
+};
 const writeIfMissing = (filePath: string, write: () => void) => {
   if (!existsSync(filePath)) {
     write();
@@ -303,6 +312,13 @@ const negativeCases: NegativeCase[] = [
     expectedError: /WebP evidence has invalid signature/,
     mutate: (results) => {
       results.results[0].evidence = [makeRepoRelativeTempEvidence("invalid-blocked-evidence.webp", "not a webp")];
+    },
+  },
+  {
+    id: "symlink-evidence",
+    expectedError: /evidence must be a regular repo file, not a symlink/,
+    mutate: (results) => {
+      results.results[0].evidence = [makeRepoRelativeSymlinkEvidence("symlink-blocked-evidence.txt")];
     },
   },
   {
@@ -548,6 +564,9 @@ try {
     rmSync(createdPath, { force: true });
   }
   for (const createdPath of createdTemporaryDeviceEvidencePaths) {
+    rmSync(createdPath, { force: true });
+  }
+  for (const createdPath of createdTemporaryOutsideEvidencePaths) {
     rmSync(createdPath, { force: true });
   }
 }
