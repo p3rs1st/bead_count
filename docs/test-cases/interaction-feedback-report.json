@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-28T15:20:14.692Z",
+  "generatedAt": "2026-07-28T15:30:02.008Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "77460a14b0efa48dcdedc8532ac1aa6c611035fbc3d754d7e940e0fac1596772"
+      "sha256": "6c3e3842a7e0d138b62e34f945da133b9ef2053033aa9d85949ee745665199c8"
     },
     {
       "file": "App.tsx",
-      "sha256": "1e63f3831754e7178e0e756602f3113bb278ffe8bf67f5591232857b1b111933"
+      "sha256": "77bdc27f1362628f33b60049ef23d2df4c4b34b99c8e09f57c0768ab76983187"
     },
     {
       "file": "src/lib/files.ts",
@@ -16,7 +16,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "83da9a335710ccd5f329de12a81f88dbf58a0ea3de105ad9eae37b5359395e06"
+      "sha256": "0ca04973e78818d18165c134064723b0ecf6d665a4b3589cc712da2d6b3747d7"
     }
   ],
   "contracts": [
@@ -201,7 +201,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 38,
+      "sourceCheckCount": 39,
       "reportEvidence": [
         {
           "reports": [
@@ -226,6 +226,16 @@
             "pattern rollback shows busy state while local persistence is pending",
             "pattern delete shows busy state while local persistence is pending",
             "visible completion notices after pattern actions"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "reselecting the active account preserves transient inventory inputs"
           ],
           "reportCount": 2
         },

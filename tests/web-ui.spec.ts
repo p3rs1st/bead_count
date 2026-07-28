@@ -741,6 +741,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("BAD");
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("");
 
+  await page.getByPlaceholder("mard").first().fill("");
+  await page.getByPlaceholder("coco").first().fill("");
+  await page.getByPlaceholder("数量，负数为删").fill("");
   await page.getByPlaceholder("mard").first().fill("F2");
   await page.getByPlaceholder("数量，负数为删").fill("25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 · 应用后 25");
@@ -987,6 +990,23 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
 
+  await page.getByLabel("M F2 / C C02 选择编辑").click();
+  await expect(operationNotice(page)).toContainText("已选择颜色");
+  await page.getByPlaceholder("数量，负数为删").fill("4");
+  await batchCodesInput(page).fill("B2 F08 1");
+  await page.getByPlaceholder("coco").nth(1).fill("H07");
+  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByLabel("默认账号 切换").click();
+  await expect(operationNotice(page)).toContainText("已在当前账号");
+  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await expect(page.getByPlaceholder("mard").first()).toHaveValue("F2");
+  await expect(page.getByPlaceholder("coco").first()).toHaveValue("C02");
+  await expect(page.getByPlaceholder("数量，负数为删")).toHaveValue("4");
+  await expect(batchCodesInput(page)).toHaveValue("B2 F08 1");
+  await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("H07");
+
   await page.getByText("账号", { exact: true }).click();
   await page.getByPlaceholder("新账号名称").fill("新账号");
   await page.getByText("创建并切换", { exact: true }).click();
@@ -1070,6 +1090,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query inputs can be cleared from the result card",
         "unknown color query shows an explicit empty state",
         "unknown color query shows no stock status",
+        "reselecting the active account preserves transient inventory inputs",
         "account creation and switch through UI",
         "transient inventory inputs reset after account switch",
         "account switch resets inventory filter to all",

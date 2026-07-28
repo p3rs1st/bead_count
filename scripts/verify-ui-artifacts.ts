@@ -118,6 +118,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "query inputs can be cleared from the result card",
     "unknown color query shows an explicit empty state",
     "unknown color query shows no stock status",
+    "reselecting the active account preserves transient inventory inputs",
     "account creation and switch through UI",
     "transient inventory inputs reset after account switch",
     "account switch resets inventory filter to all",
@@ -738,6 +739,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "missing single inventory amount shows failure notice and preserves inventory",
       "invalid single inventory edit preserves editable input without entering save busy state",
       "invalid batch inventory edit preserves editable input without entering save busy state",
+      "reselecting the active account preserves transient inventory inputs",
     ],
   },
   {
@@ -1160,6 +1162,7 @@ summary.interactionEvidence.persistenceReports.push({
 
 const transientResetReportNames = ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"];
 const transientResetCheckedItems = [
+  "reselecting the active account preserves transient inventory inputs",
   "transient inventory inputs reset after account switch",
   "account switch resets inventory filter to all",
   "account switch resets pattern filter to all",

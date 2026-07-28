@@ -299,6 +299,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('无法导出备份', '当前没有可用账号，请先创建或切换账号。', 'error');" },
       { file: "App.tsx", snippet: "await runBusy('保存账号', async () =>" },
       { file: "App.tsx", snippet: "notify('账号已创建', account.name);" },
+      { file: "App.tsx", snippet: "if (current.activeAccountId === accountId) {\n      const currentAccount = current.accounts.find((item) => item.id === accountId);\n      notify('已在当前账号', currentAccount?.name ?? '当前账号', 'info');\n      return;\n    }" },
       { file: "App.tsx", snippet: "notify('账号已切换', account.name);" },
       { file: "App.tsx", snippet: "notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
       { file: "App.tsx", snippet: "notify('账号已重命名', nextName);" },
@@ -325,6 +326,12 @@ const contracts: FeedbackContract[] = [
           "pattern rollback shows busy state while local persistence is pending",
           "pattern delete shows busy state while local persistence is pending",
           "visible completion notices after pattern actions",
+        ],
+      },
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "reselecting the active account preserves transient inventory inputs",
         ],
       },
       {

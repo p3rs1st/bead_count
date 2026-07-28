@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T15:20:13.145Z",
+  "generatedAt": "2026-07-28T15:30:00.476Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e3c9969dcd979c3f086a91f627a77cb7b856b16d11498ac09f63f9b01009b84c"
+      "sha256": "c950f1c4b188c44777b755487793d6b78aa0a8025fa7a996817b5c5608ab979c"
     },
     {
       "file": "App.tsx",
-      "sha256": "1e63f3831754e7178e0e756602f3113bb278ffe8bf67f5591232857b1b111933"
+      "sha256": "77bdc27f1362628f33b60049ef23d2df4c4b34b99c8e09f57c0768ab76983187"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "83da9a335710ccd5f329de12a81f88dbf58a0ea3de105ad9eae37b5359395e06"
+      "sha256": "0ca04973e78818d18165c134064723b0ecf6d665a4b3589cc712da2d6b3747d7"
     },
     {
       "file": "src/lib/files.ts",
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125007,
+      "bytes": 129954,
       "width": 1280,
       "height": 900
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 45666,
+      "bytes": 43507,
       "width": 1081,
       "height": 1999
     }
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 48,
+      "checkedCount": 49,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 48,
+      "checkedCount": 49,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -802,6 +802,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItems": [
+          "reselecting the active account preserves transient inventory inputs",
           "transient inventory inputs reset after account switch",
           "account switch resets inventory filter to all",
           "account switch resets pattern filter to all"
@@ -908,7 +909,8 @@
           "inventory swatch fills single-edit inputs",
           "missing single inventory amount shows failure notice and preserves inventory",
           "invalid single inventory edit preserves editable input without entering save busy state",
-          "invalid batch inventory edit preserves editable input without entering save busy state"
+          "invalid batch inventory edit preserves editable input without entering save busy state",
+          "reselecting the active account preserves transient inventory inputs"
         ],
         "screenshotCount": 2,
         "reportCount": 4

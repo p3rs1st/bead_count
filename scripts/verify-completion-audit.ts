@@ -538,6 +538,7 @@ const expectedTransientResetReportEvidence = [
     action: "Account switching clears edit inputs and resets inventory and pattern filters before editing the next account",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
+      "reselecting the active account preserves transient inventory inputs",
       "transient inventory inputs reset after account switch",
       "account switch resets inventory filter to all",
       "account switch resets pattern filter to all",
@@ -634,6 +635,7 @@ const expectedFeatureEntryEvidence = [
       "missing single inventory amount shows failure notice and preserves inventory",
       "invalid single inventory edit preserves editable input without entering save busy state",
       "invalid batch inventory edit preserves editable input without entering save busy state",
+      "reselecting the active account preserves transient inventory inputs",
     ],
     screenshotCount: 2,
     reportCount: 4,

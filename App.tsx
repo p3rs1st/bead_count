@@ -1483,6 +1483,11 @@ export default function App() {
       notify('无法切换账号', '账号数据尚未加载完成，请稍后再试。', 'error');
       return;
     }
+    if (current.activeAccountId === accountId) {
+      const currentAccount = current.accounts.find((item) => item.id === accountId);
+      notify('已在当前账号', currentAccount?.name ?? '当前账号', 'info');
+      return;
+    }
     const account = current.accounts.find((item) => item.id === accountId);
     if (!account) {
       notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
