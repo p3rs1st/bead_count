@@ -70,6 +70,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "negative inventory edit clamps through UI",
     "batch inventory add through UI",
     "COCO query through UI",
+    "unknown color query shows an explicit empty state",
     "account creation and switch through UI",
     "transient inventory inputs reset after account switch",
   ],
@@ -478,7 +479,7 @@ const featureEntryCoverage = [
     requirement: "query a specific color by MARD or COCO",
     screenshots: ["desktop-inventory.png", "mobile-inventory.png", "desktop-direct-actions.png", "mobile-direct-actions.png"],
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItems: ["query by MARD", "COCO query through UI"],
+    checkedItems: ["query by MARD", "COCO query through UI", "unknown color query shows an explicit empty state"],
   },
   {
     id: "pattern-detail-and-zoom",

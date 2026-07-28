@@ -416,6 +416,13 @@ export default function App() {
       normalizeMardCode(item.mard) === queryColor.mard || normalizeCocoCode(item.coco) === queryColor.coco,
     )
     : null;
+  const hasQueryInput = Boolean(queryMard.trim() || queryCoco.trim());
+  const queryResultLabel = queryColor
+    ? `${queryColor.mard} / ${queryColor.coco}`
+    : hasQueryInput
+      ? '未找到该色号'
+      : '请选择或输入 MARD/COCO 色号';
+  const queryResultCount = queryColor ? String(queryInventoryItem?.count ?? 0) : '-';
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
   const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
@@ -1118,10 +1125,8 @@ export default function App() {
               />
             </View>
             <View style={styles.queryResultCard}>
-              <Text style={styles.queryResultLabel}>
-                {queryColor ? `${queryColor.mard} / ${queryColor.coco}` : '请选择或输入 MARD/COCO 色号'}
-              </Text>
-              <Text style={styles.queryResultCount}>{queryColor ? (queryInventoryItem?.count ?? 0) : '-'}</Text>
+              <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
+              <Text style={styles.queryResultCount}>{queryResultCount}</Text>
             </View>
 
             <Text style={styles.sectionTitle}>批量增删</Text>

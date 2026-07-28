@@ -506,7 +506,7 @@ const expectedFeatureEntryEvidence = [
     requirement: "query a specific color by MARD or COCO",
     screenshots: ["desktop-inventory.png", "mobile-inventory.png", "desktop-direct-actions.png", "mobile-direct-actions.png"],
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItems: ["query by MARD", "COCO query through UI"],
+    checkedItems: ["query by MARD", "COCO query through UI", "unknown color query shows an explicit empty state"],
     screenshotCount: 4,
     reportCount: 4,
   },
@@ -3703,7 +3703,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "查询指定颜色库存数量",
     evidence: [
-      "tests/web-ui.spec.ts verifies MARD query in the smoke flow and COCO query in the direct-actions flow",
+      "tests/web-ui.spec.ts verifies MARD query in the smoke flow, COCO query in the direct-actions flow, and explicit empty-state feedback for an unknown color code",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
     ],
     artifacts: ["tests/web-ui.spec.ts", "docs/test-cases/web-ui-run-report.json", "docs/test-cases/ui/desktop-direct-actions-report.json"],
