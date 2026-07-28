@@ -644,6 +644,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("B2 F08\nC5 H07");
   await batchDeltaInput(page).fill("10");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +20");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   const lowStockPanel = page.getByLabel("低库存预警");
@@ -657,6 +658,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("F2 C02 2\nC5 H07 -3");
   await batchDeltaInput(page).fill("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 -1");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(page.getByText("默认账号 · 3 色 · 44 个")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("");
@@ -672,6 +674,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
 
   await page.getByRole("button", { name: "MARD/COCO 221色" }).click();
   await expect(batchCodesInput(page)).toContainText("F2 C02");
@@ -696,6 +699,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("bad line");
   await batchDeltaInput(page).fill("abc");
+  await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
   await page.getByText("批量应用", { exact: true }).click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请确认 mard 和 coco 至少有一列不为空。");
@@ -740,6 +744,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
+        "batch preview summarizes valid rows before applying",
         "batch inventory supports per-row quantities",
         "low stock warning highlights colors at or below threshold",
         "low stock warning can generate replenishment batch rows",

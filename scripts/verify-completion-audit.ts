@@ -518,6 +518,7 @@ const expectedFeatureEntryEvidence = [
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "inventory summary and swatches",
+      "batch preview summarizes valid rows before applying",
       "batch inventory supports per-row quantities",
       "low stock warning highlights colors at or below threshold",
       "low stock warning can generate replenishment batch rows",

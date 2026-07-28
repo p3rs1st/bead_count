@@ -545,6 +545,13 @@ export default function App() {
       })
       .filter((item): item is BeadDelta => Boolean(item));
   };
+  const batchPreview = useMemo(() => {
+    const deltas = parseBatchDeltas();
+    return {
+      count: deltas.length,
+      totalDelta: deltas.reduce((sum, item) => sum + item.delta, 0),
+    };
+  }, [batchCodes, batchDelta]);
 
   const onBatchApply = async () => {
     if (isActionBusy()) {
@@ -1251,6 +1258,16 @@ export default function App() {
               multiline
               scrollEnabled
             />
+            {batchCodes.trim() || batchDelta.trim() ? (
+              <View style={styles.batchPreviewCard} accessibilityLabel="批量预览">
+                <Text style={styles.batchPreviewLabel}>批量预览</Text>
+                <Text style={styles.batchPreviewText}>
+                  {batchPreview.count
+                    ? `将处理 ${batchPreview.count} 种，合计 ${batchPreview.totalDelta >= 0 ? '+' : ''}${batchPreview.totalDelta}`
+                    : '没有可处理的有效颜色或数量'}
+                </Text>
+              </View>
+            ) : null}
             <View style={styles.row}>
               <TextInput
                 style={[styles.input, isBusy && styles.disabledInput]}
@@ -2157,6 +2174,27 @@ const styles = StyleSheet.create({
     color: '#263238',
     fontSize: 14,
     fontWeight: '700',
+  },
+  batchPreviewCard: {
+    minHeight: 50,
+    gap: 3,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#D9E0E8',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+  },
+  batchPreviewLabel: {
+    color: '#52616F',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  batchPreviewText: {
+    color: '#1C242C',
+    fontSize: 14,
+    fontWeight: '700',
+    lineHeight: 20,
   },
   inventoryGrid: {
     flexDirection: 'row',
