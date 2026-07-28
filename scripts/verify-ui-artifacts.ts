@@ -627,6 +627,7 @@ const busyProtectedActionCoverage = [
       'accessibilityLabel="重置批量输入"',
       "disabled={!hasBatchInput || isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
+      'accessibilityLabel="应用批量库存"',
       "应用",
       "批量应用",
     ],
@@ -779,6 +780,24 @@ const accessibilityStateCoverage = [
       'accessibilityRole="button"',
       'accessibilityLabel="关闭操作通知"',
     ],
+  },
+  {
+    id: "color-suggestion-menu",
+    requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
+    sourceChecks: [
+      "{focused && !disabled ? (",
+      "<View style={styles.dropdownPanel}>",
+      "placeholder={`输入或搜索 ${label}`}",
+      "keyboardShouldPersistTaps=\"handled\"",
+      "const closeColorFieldIfFocused = (field: ColorField) =>",
+      "const closeColorSuggestionMenu = () => setFocusedColorField(null);",
+      "closeColorFieldIfFocused('mard');",
+      "closeColorFieldIfFocused('coco');",
+      "closeColorFieldIfFocused('queryMard');",
+      "closeColorFieldIfFocused('queryCoco');",
+      "onFocus={closeColorSuggestionMenu}",
+    ],
+    absentSourceChecks: ["<Modal visible={focused && !disabled}"],
   },
 ] as const;
 
@@ -1399,6 +1418,9 @@ summary.interactionEvidence.transientResetReports.push({
 for (const item of accessibilityStateCoverage) {
   for (const sourceCheck of item.sourceChecks) {
     assert(appSource.includes(sourceCheck), `${item.id} accessibility source check is missing: ${sourceCheck}`);
+  }
+  for (const absentSourceCheck of "absentSourceChecks" in item ? item.absentSourceChecks : []) {
+    assert(!appSource.includes(absentSourceCheck), `${item.id} accessibility source check should be absent: ${absentSourceCheck}`);
   }
   summary.interactionEvidence.accessibilityStates.push({
     id: item.id,

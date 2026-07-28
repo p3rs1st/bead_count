@@ -24,6 +24,7 @@ import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPale
 type Tab = 'inventory' | 'patterns' | 'data' | 'accounts';
 type InventoryFilter = 'all' | 'empty' | 'low' | 'enough';
 type PatternFilter = 'all' | 'ready' | 'shortage' | 'deducted' | 'attention';
+type ColorField = 'mard' | 'coco' | 'queryMard' | 'queryCoco';
 type Notice = {
   kind: 'success' | 'error' | 'info';
   title: string;
@@ -410,44 +411,41 @@ function ColorCodeInput({ label, value, options, focused, disabled = false, onCh
         autoCorrect={false}
         autoCapitalize="characters"
       />
-      <Modal visible={focused && !disabled} transparent animationType="fade" onRequestClose={onBlur}>
-        <Pressable style={styles.dropdownBackdrop} onPress={onBlur}>
-          <Pressable style={styles.dropdownPanel}>
-            <Text style={styles.dropdownTitle}>{label} 色号</Text>
-            <TextInput
-              style={[styles.dropdownInput, disabled && styles.disabledInput]}
-              placeholder={`输入或搜索 ${label}`}
-              value={value}
-              onChangeText={onChangeText}
-              editable={!disabled}
-              accessibilityState={{ disabled }}
-              autoFocus
-              autoCorrect={false}
-              autoCapitalize="characters"
-            />
-            <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
-              {suggestions.length ? suggestions.map((option) => (
-                <Pressable
-                  key={option}
-                  style={styles.suggestionItem}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${label} 色号 ${option}`}
-                  onPress={() => {
-                    onChangeText(option);
-                    onBlur();
-                  }}
-                >
-                  <Text style={styles.suggestionText}>{option}</Text>
-                </Pressable>
-              )) : (
-                <View style={styles.suggestionItem}>
-                  <Text style={styles.suggestionMutedText}>无匹配色号，可继续手动输入</Text>
-                </View>
-              )}
-            </ScrollView>
-          </Pressable>
-        </Pressable>
-      </Modal>
+      {focused && !disabled ? (
+        <View style={styles.dropdownPanel}>
+          <Text style={styles.dropdownTitle}>{label} 色号</Text>
+          <TextInput
+            style={[styles.dropdownInput, disabled && styles.disabledInput]}
+            placeholder={`输入或搜索 ${label}`}
+            value={value}
+            onChangeText={onChangeText}
+            editable={!disabled}
+            accessibilityState={{ disabled }}
+            autoCorrect={false}
+            autoCapitalize="characters"
+          />
+          <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
+            {suggestions.length ? suggestions.map((option) => (
+              <Pressable
+                key={option}
+                style={styles.suggestionItem}
+                accessibilityRole="button"
+                accessibilityLabel={`${label} 色号 ${option}`}
+                onPress={() => {
+                  onChangeText(option);
+                  onBlur();
+                }}
+              >
+                <Text style={styles.suggestionText}>{option}</Text>
+              </Pressable>
+            )) : (
+              <View style={styles.suggestionItem}>
+                <Text style={styles.suggestionMutedText}>无匹配色号，可继续手动输入</Text>
+              </View>
+            )}
+          </ScrollView>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -492,7 +490,7 @@ export default function App() {
   const [notice, setNotice] = useState<Notice>(null);
   const [singleMard, setSingleMard] = useState('');
   const [singleCoco, setSingleCoco] = useState('');
-  const [focusedColorField, setFocusedColorField] = useState<'mard' | 'coco' | 'queryMard' | 'queryCoco' | null>(null);
+  const [focusedColorField, setFocusedColorField] = useState<ColorField | null>(null);
   const [singleDelta, setSingleDelta] = useState('');
   const [queryMard, setQueryMard] = useState('');
   const [queryCoco, setQueryCoco] = useState('');
@@ -644,6 +642,11 @@ export default function App() {
     [],
   );
 
+  const closeColorFieldIfFocused = (field: ColorField) => {
+    setFocusedColorField((current) => current === field ? null : current);
+  };
+  const closeColorSuggestionMenu = () => setFocusedColorField(null);
+
   const onSingleMardChange = (value: string) => {
     if (!value.trim()) {
       setSingleMard('');
@@ -653,6 +656,9 @@ export default function App() {
     const matchedColor = findPaletteColorByMard(value);
     setSingleMard(matchedColor?.mard ?? value);
     setSingleCoco(matchedColor?.coco ?? '');
+    if (matchedColor) {
+      closeColorFieldIfFocused('mard');
+    }
   };
 
   const onSingleCocoChange = (value: string) => {
@@ -664,6 +670,9 @@ export default function App() {
     const matchedColor = findPaletteColorByCoco(value);
     setSingleCoco(matchedColor?.coco ?? value);
     setSingleMard(matchedColor?.mard ?? '');
+    if (matchedColor) {
+      closeColorFieldIfFocused('coco');
+    }
   };
 
   const onQueryMardChange = (value: string) => {
@@ -675,6 +684,9 @@ export default function App() {
     const matchedColor = findPaletteColorByMard(value);
     setQueryMard(matchedColor?.mard ?? value);
     setQueryCoco(matchedColor?.coco ?? '');
+    if (matchedColor) {
+      closeColorFieldIfFocused('queryMard');
+    }
   };
 
   const onQueryCocoChange = (value: string) => {
@@ -686,6 +698,9 @@ export default function App() {
     const matchedColor = findPaletteColorByCoco(value);
     setQueryCoco(matchedColor?.coco ?? value);
     setQueryMard(matchedColor?.mard ?? '');
+    if (matchedColor) {
+      closeColorFieldIfFocused('queryCoco');
+    }
   };
 
   const queryColor = findPaletteColorByMard(queryMard) ?? findPaletteColorByCoco(queryCoco);
@@ -1821,6 +1836,7 @@ export default function App() {
                 value={singleDelta}
                 onChangeText={setSingleDelta}
                 editable={!isBusy}
+                onFocus={closeColorSuggestionMenu}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
               />
@@ -1941,6 +1957,7 @@ export default function App() {
               value={batchCodes}
               onChangeText={setBatchCodes}
               editable={!isBusy}
+              onFocus={closeColorSuggestionMenu}
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               multiline
               scrollEnabled
@@ -1969,6 +1986,7 @@ export default function App() {
                 value={batchDelta}
                 onChangeText={setBatchDelta}
                 editable={!isBusy}
+                onFocus={closeColorSuggestionMenu}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
               />
@@ -1976,6 +1994,7 @@ export default function App() {
                 style={[styles.primaryButton, isBusy && styles.disabledButton]}
                 disabled={isBusy}
                 accessibilityRole="button"
+                accessibilityLabel="应用批量库存"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={onBatchApply}
               >
@@ -2017,6 +2036,7 @@ export default function App() {
                     value={lowStockTargetText}
                     onChangeText={setLowStockTargetText}
                     editable={!isBusy}
+                    onFocus={closeColorSuggestionMenu}
                     accessibilityLabel="低库存补货目标"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     keyboardType={numericKeyboard}
@@ -2148,6 +2168,7 @@ export default function App() {
                 value={patternName}
                 onChangeText={updatePatternNameInput}
                 editable={!isBusy}
+                onFocus={closeColorSuggestionMenu}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
               />
               <Pressable
@@ -2386,6 +2407,7 @@ export default function App() {
                           value={editingAccountName}
                           onChangeText={setEditingAccountName}
                           editable={!isBusy}
+                          onFocus={closeColorSuggestionMenu}
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           autoFocus
                         />
@@ -2481,6 +2503,7 @@ export default function App() {
                 value={accountName}
                 onChangeText={setAccountName}
                 editable={!isBusy}
+                onFocus={closeColorSuggestionMenu}
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
               />
               <Pressable
@@ -2893,18 +2916,11 @@ const styles = StyleSheet.create({
   },
   comboBox: {
     flex: 1,
-  },
-  dropdownBackdrop: {
-    flex: 1,
-    justifyContent: 'flex-start',
-    backgroundColor: 'rgba(12, 18, 24, 0.18)',
-    paddingHorizontal: 18,
-    paddingTop: 126,
     zIndex: 40,
-    elevation: 40,
   },
   dropdownPanel: {
     maxHeight: 420,
+    marginTop: 6,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#B9C2CC',

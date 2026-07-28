@@ -959,7 +959,7 @@ test("single and batch inventory edits plus account creation work from UI contro
       return originalSetItem.call(this, key, value);
     };
   }, STORAGE_KEY);
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("保存库存");
   await expect(operationNotice(page)).toContainText("模拟批量保存失败");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
@@ -971,7 +971,7 @@ test("single and batch inventory edits plus account creation work from UI contro
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
   });
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -1007,7 +1007,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2 2\nC02 -1\nC5 H07 -3");
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 3 种，合计 -2");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -1015,7 +1015,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2\nC02");
   await batchDeltaInput(page).fill("1");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +2");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -1086,7 +1086,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2 C02 0\n无效行");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行 · F2 C02 0");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
@@ -1142,7 +1142,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchDeltaInput(page).fill("abc");
   await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · bad line");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
   await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
@@ -1154,12 +1154,12 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2\nC02");
   await batchDeltaInput(page).fill("0.5");
   await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await batchDeltaInput(page).fill("0");
   await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("共享数量需填写非 0 整数。");
   await expect(batchCodesInput(page)).toHaveValue("F2\nC02");
   await expect(batchDeltaInput(page)).toHaveValue("0");
@@ -1169,7 +1169,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行 · F2 C02 0.5");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0.5。");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
@@ -1597,7 +1597,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
   await batchCodesInput(page).fill("F2 C02\nB2 F08\nC5 H07");
   await batchDeltaInput(page).fill("10");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("默认账号 · 3 色 · 30 个")).toBeVisible();
 
   await failNextStateSave(page, "模拟 Excel 导入保存失败");
@@ -2078,7 +2078,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(batchCodesInput(page)).not.toBeEditable();
   await expect(batchDeltaInput(page)).not.toBeEditable();
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "批量应用" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用批量库存")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("填入MARD/COCO 221色到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
@@ -2239,7 +2239,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await page.getByText("库存", { exact: true }).click();
   await batchCodesInput(page).fill("B2 F08");
   await batchDeltaInput(page).fill("9");
-  await page.getByText("批量应用", { exact: true }).click();
+  await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("隔离账号 · 1 色 · 9 个")).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();

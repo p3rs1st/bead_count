@@ -635,7 +635,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 28,
+    sourceCheckCount: 29,
   },
   {
     id: "backup-export",
@@ -755,6 +755,11 @@ const expectedAccessibilityStateEvidence = [
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
     sourceCheckCount: 5,
+  },
+  {
+    id: "color-suggestion-menu",
+    requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
+    sourceCheckCount: 11,
   },
 ];
 const expectedFileTaskResponsivenessEvidence = [
