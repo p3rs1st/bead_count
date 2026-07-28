@@ -734,7 +734,7 @@ export default function App() {
         notify(success.title, success.message, success.kind);
       }
     } catch (error) {
-      notify(label, error instanceof Error ? error.message : String(error), 'error');
+      notify(busyRef.current || label, error instanceof Error ? error.message : String(error), 'error');
     } finally {
       busyRef.current = '';
       setBusy('');
@@ -1205,35 +1205,47 @@ export default function App() {
     if (isActionBusy()) {
       return;
     }
-    await runBusy('导入数据', async () => {
+    await runBusy('选择备份', async () => {
       const { parseBackupZip, parseBackupZipBase64 } = await loadFileTools();
-      const backupFile = isWeb
-        ? await pickBrowserFileAsBase64('.zip,application/zip,application/x-zip-compressed')
-        : null;
-      if (isWeb && !backupFile) {
-        notifyFileSelectionCanceled('完整备份导入');
-        return;
-      }
-      const parsedBackup = backupFile
-        ? await parseBackupZipBase64(backupFile.base64)
-        : await (async () => {
+      let parsedBackup: Awaited<ReturnType<typeof parseBackupZipBase64>> | null = null;
+      if (isWeb) {
+        const backupFile = await pickBrowserFileAsBase64('.zip,application/zip,application/x-zip-compressed');
+        if (!backupFile) {
+          notifyFileSelectionCanceled('完整备份导入');
+          return;
+        }
+        busyRef.current = '解析备份';
+        setBusy('解析备份');
+        await waitForUiPaint();
+        parsedBackup = await parseBackupZipBase64(backupFile.base64);
+      } else {
+        const file = await (async () => {
           const DocumentPicker = await loadDocumentPicker();
-          const file = await DocumentPicker.getDocumentAsync({
+          return DocumentPicker.getDocumentAsync({
             type: ['application/zip', 'application/x-zip-compressed', '*/*'],
             copyToCacheDirectory: true,
           });
-          if (file.canceled) {
-            notifyFileSelectionCanceled('完整备份导入');
-            return null;
-          }
-          return parseBackupZip(file.assets[0].uri);
         })();
+        if (file.canceled) {
+          notifyFileSelectionCanceled('完整备份导入');
+          return;
+        }
+        busyRef.current = '解析备份';
+        setBusy('解析备份');
+        await waitForUiPaint();
+        parsedBackup = await parseBackupZip(file.assets[0].uri);
+      }
       if (!parsedBackup) {
         return;
       }
       const { manifest, zip } = parsedBackup;
       const imported = manifest.data;
       const restoredPatterns: Pattern[] = [];
+      if (imported.patterns.length) {
+        busyRef.current = '还原图纸';
+        setBusy('还原图纸');
+        await waitForUiPaint();
+      }
       for (const pattern of imported.patterns) {
         await waitForUiPaint();
         const zipPath = manifest.patternImages?.[pattern.id];
@@ -1255,6 +1267,9 @@ export default function App() {
           })();
         restoredPatterns.push({ ...pattern, id: createEntityId('pattern'), imageUri });
       }
+      busyRef.current = '保存数据';
+      setBusy('保存数据');
+      await waitForUiPaint();
       await updateActiveData((data) => ({
         inventory: applyDeltas(
           data.inventory,

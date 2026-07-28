@@ -235,9 +235,9 @@ const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePa
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.getByText("导入完整数据到当前账号", { exact: true }).click();
   await (await fileChooserPromise).setFiles(filePath);
-  await expect(operationNotice(page)).toContainText("导入数据");
+  await expect(operationNotice(page)).toContainText("解析备份");
   await expect(operationNotice(page)).toContainText(expectedMessage);
-  await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
+  await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
 };
@@ -1407,7 +1407,7 @@ test("busy states disable long-action controls before file selection completes",
   const inventoryExportButton = page.getByRole("button", { name: "导出库存 Excel" });
   const backupChooserPromise = page.waitForEvent("filechooser");
   await backupImportButton.click();
-  await expect(page.getByLabel("正在处理：导入数据")).toBeVisible();
+  await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "图纸", exact: true })).toHaveAttribute("aria-disabled", "true");
@@ -1421,10 +1421,10 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByText("数据", { exact: true }).click();
   const backupCancelChooserPromise = page.waitForEvent("filechooser");
   await backupImportButton.click();
-  await expect(page.getByLabel("正在处理：导入数据")).toBeVisible();
+  await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
   await (await backupCancelChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("完整备份导入未执行，数据未改变。");
-  await expect(page.getByLabel("正在处理：导入数据")).toHaveCount(0);
+  await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
   await expect(page.getByText("主账号 · 4 色 · 232 个")).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T10:51:15.338Z",
+  "generatedAt": "2026-07-28T10:57:33.145Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1798ddcde642650b7603ae2424cef15826b76b49b6b437ec2ee5a700c16dad81"
+      "sha256": "fedff7d8c81c40e99bb830eff1cd7de0aa2a2cb0c5e74bbfefb54600704db58e"
     },
     {
       "file": "App.tsx",
-      "sha256": "71134e67203a243812c1cd8d1cb4dd91f17ed2273f59511c29729d01a80250d6"
+      "sha256": "a1827d6b37b9edecb3b4b379de07b097160e47210fe364075382dea710a894d9"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "128f051a00efb4412f02e93ae76a81195ebf52c137a8d0b2139e74a263b27736"
+      "sha256": "7e87bc0c30bc20c6357ebce1ce787553911bae010d78abcfec77e71982b64b8d"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35228,
+      "bytes": 35361,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 29457,
+      "bytes": 30019,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 28702,
+      "bytes": 28715,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24179,
+      "bytes": 22794,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 91671,
+      "bytes": 91612,
       "width": 1081,
       "height": 1999
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 66814,
+      "bytes": 63401,
       "width": 1081,
       "height": 1999
     },
@@ -612,7 +612,7 @@
         "busyLabels": [
           "保存库存",
           "导入 Excel",
-          "导入数据",
+          "选择备份",
           "选择图纸",
           "识别图纸"
         ],
@@ -634,11 +634,14 @@
         "id": "backup-import",
         "action": "full account backup import",
         "busyLabels": [
-          "导入数据"
+          "选择备份",
+          "解析备份",
+          "还原图纸",
+          "保存数据"
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 7
+        "sourceCheckCount": 10
       },
       {
         "id": "pattern-export",
@@ -656,7 +659,7 @@
         "busyLabels": [
           "保存图纸",
           "导入 Excel",
-          "导入数据",
+          "选择备份",
           "选择图纸",
           "识别图纸"
         ],
@@ -670,7 +673,7 @@
         "busyLabels": [
           "保存账号",
           "导入 Excel",
-          "导入数据",
+          "选择备份",
           "选择图纸",
           "识别图纸"
         ],

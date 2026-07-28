@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-07-28T10:51:16.883Z",
+  "generatedAt": "2026-07-28T10:57:34.741Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "226ee6d83d8f724208257fbb6400a2c2578cfd62bd5775118c3b83e1568b8341"
+      "sha256": "52f9398bea50733ed1f004c856826171f60786b6ee47c57ef38fd1e5dac59aa7"
     },
     {
       "file": "App.tsx",
-      "sha256": "71134e67203a243812c1cd8d1cb4dd91f17ed2273f59511c29729d01a80250d6"
+      "sha256": "a1827d6b37b9edecb3b4b379de07b097160e47210fe364075382dea710a894d9"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "128f051a00efb4412f02e93ae76a81195ebf52c137a8d0b2139e74a263b27736"
+      "sha256": "7e87bc0c30bc20c6357ebce1ce787553911bae010d78abcfec77e71982b64b8d"
     }
   ],
   "contracts": [
@@ -153,8 +153,8 @@
     },
     {
       "id": "account-backup-feedback",
-      "requirement": "Full-account backup import and export use busy state, native/Web file paths, and visible completion or friendly failure notices.",
-      "sourceCheckCount": 7,
+      "requirement": "Full-account backup import and export expose selection, parsing, image restore, and save busy phases with visible completion or friendly failure notices.",
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [
