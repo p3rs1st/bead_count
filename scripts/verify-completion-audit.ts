@@ -151,6 +151,12 @@ const expectedWebUiRunSourceSnapshotFiles = [
 const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "package.json",
+  "scripts/verify-interaction-feedback.ts",
+] as const;
+const expectedInteractionFeedbackSourceSnapshotFiles = [
+  "scripts/verify-interaction-feedback.ts",
+  "App.tsx",
+  "tests/web-ui.spec.ts",
 ] as const;
 const expectedManualPlanSourceSnapshotFiles = [
   "scripts/verify-manual-plan.ts",
@@ -630,6 +636,15 @@ const expectedFeatureEntryEvidence = [
     reportCount: 8,
   },
 ];
+const expectedInteractionFeedbackContractIds = [
+  "busy-runner-contract",
+  "file-picker-cancel-feedback",
+  "inventory-feedback",
+  "excel-import-feedback",
+  "pattern-import-feedback",
+  "account-backup-feedback",
+  "export-and-pattern-action-feedback",
+] as const;
 
 const requiredFiles = [
   "App.tsx",
@@ -641,6 +656,7 @@ const requiredFiles = [
   "scripts/verify-web-ui-run.ts",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-visual-review.ts",
+  "scripts/verify-interaction-feedback.ts",
   "scripts/verify-native-contracts.ts",
   "scripts/verify-native-readiness.ts",
   "scripts/verify-native-file-helpers.ts",
@@ -667,6 +683,7 @@ const requiredFiles = [
   "docs/test-cases/visual-review-report.json",
   "docs/test-cases/web-visual-review.json",
   "docs/test-cases/web-visual-review-report.json",
+  "docs/test-cases/interaction-feedback-report.json",
   "docs/test-cases/native-contract-report.json",
   "docs/test-cases/native-readiness-report.json",
   "docs/test-cases/native-file-helper-report.json",
@@ -877,6 +894,21 @@ const webVisualReviewReport = JSON.parse(readText("docs/test-cases/web-visual-re
     desktopLayoutIssues: number;
     mobileLayoutIssues: number;
   };
+  limitation: string;
+};
+const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interaction-feedback-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  contracts: Array<{
+    id: string;
+    requirement: string;
+    sourceCheckCount: number;
+    reportEvidence: Array<{
+      reports: string[];
+      checkedItems: string[];
+      reportCount: number;
+    }>;
+  }>;
   limitation: string;
 };
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
@@ -1727,6 +1759,10 @@ assert.equal(localManualNegativeStep.passed, true, "local audit manual negative 
 const localNativeResultApplyNegativeStep = localAuditReport.steps.find((step) => step.id === "native-result-apply-negative");
 assert(localNativeResultApplyNegativeStep, "local audit must include native result apply negative verification");
 assert.equal(localNativeResultApplyNegativeStep.passed, true, "local audit native result apply negative verification must pass");
+const localInteractionFeedbackStep = localAuditReport.steps.find((step) => step.id === "interaction-feedback");
+assert(localInteractionFeedbackStep, "local audit must include interaction feedback verification");
+assert.equal(localInteractionFeedbackStep.command, "npm run test:interaction-feedback", "interaction feedback command changed unexpectedly");
+assert.equal(localInteractionFeedbackStep.passed, true, "local audit interaction feedback verification must pass");
 const localNativeCaseEvidenceStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence");
 assert(localNativeCaseEvidenceStep, "local audit must include native case evidence capture");
 assert.deepEqual(
@@ -1918,6 +1954,36 @@ assert(webUiRunReport.tests.every((test) => test.durationMs > 0), "Web UI run re
 assert(
   /does not execute native picker, share-sheet, gesture, or real-device visual review cases/.test(webUiRunReport.limitation),
   "Web UI run limitation must keep native/manual gap explicit",
+);
+assert.equal(interactionFeedbackReport.passed, true, "interaction feedback report must pass");
+assertSourceSnapshotsCurrent(
+  "interaction feedback report",
+  interactionFeedbackReport.sourceSnapshots,
+  expectedInteractionFeedbackSourceSnapshotFiles,
+);
+assert.deepEqual(
+  interactionFeedbackReport.contracts.map((contract) => contract.id),
+  [...expectedInteractionFeedbackContractIds],
+  "interaction feedback contract list changed unexpectedly",
+);
+for (const contract of interactionFeedbackReport.contracts) {
+  assert(contract.requirement.length > 0, `${contract.id} must describe its feedback requirement`);
+  assert(contract.sourceCheckCount > 0, `${contract.id} must include source checks`);
+  assert(contract.reportEvidence.length > 0, `${contract.id} must include saved UI report evidence`);
+  for (const evidence of contract.reportEvidence) {
+    assert.equal(evidence.reportCount, evidence.reports.length, `${contract.id} report evidence count changed unexpectedly`);
+    assert(evidence.reports.length > 0, `${contract.id} must reference saved UI reports`);
+    assert(evidence.checkedItems.length > 0, `${contract.id} must reference checked report items`);
+    for (const report of evidence.reports) {
+      assert(fileExists(path.join("docs/test-cases/ui", report)), `${contract.id} saved UI report is missing: ${report}`);
+    }
+  }
+}
+assert(
+  /does not execute native picker, share-sheet, gesture, or real-device responsiveness cases/.test(
+    interactionFeedbackReport.limitation,
+  ),
+  "interaction feedback limitation must keep native/manual gap explicit",
 );
 assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
 const actualUiScreenshotIds = uiArtifactReport.screenshots.map((screenshot) => `${screenshot.project}-${screenshot.view}`).sort();
@@ -3990,6 +4056,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts verifies completion notices for inventory, pattern, backup, account, and export actions",
       "tests/web-ui.spec.ts verifies busy live regions and disabled file-action controls before Web file selection completes",
       "docs/test-cases/web-ui-run-report.json records fresh completion-notice Playwright tests",
+      "docs/test-cases/interaction-feedback-report.json verifies source and saved-Web-report contracts for busy states, cancellation notices, completion notices, and disabled controls",
       "docs/test-cases/ui-artifact-report.json records saved Web busy-interaction reports for Excel, backup, and pattern imports",
       "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
       "src/lib/patternRecognition.ts yields during long recognition loops",
@@ -4016,12 +4083,19 @@ const checklist: ChecklistItem[] = [
       "src/lib/patternRecognition.ts",
       "src/lib/files.ts",
       "docs/test-cases/web-ui-run-report.json",
+      "docs/test-cases/interaction-feedback-report.json",
       "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/native-contract-report.json",
       "docs/test-cases/native-launch-attempt-report.json",
       "docs/test-cases/manual-native-plan-report.json",
     ],
-    commands: ["npm run test:web-run-report", "npm run test:native-contracts", "npm run test:native-launch-attempt", "npm run test:manual-plan"],
+    commands: [
+      "npm run test:web-run-report",
+      "npm run test:interaction-feedback",
+      "npm run test:native-contracts",
+      "npm run test:native-launch-attempt",
+      "npm run test:manual-plan",
+    ],
     status: manualNativeCovered ? "covered" : "partial",
     gap: manualNativeCovered ? undefined : "Native runtime responsiveness still needs device or simulator observation.",
   },
@@ -4380,6 +4454,7 @@ const report = {
       core: coreReport.sourceSnapshots,
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
+      interactionFeedback: interactionFeedbackReport.sourceSnapshots,
       manualPlan: manualPlanReport.sourceSnapshots,
       manualPlanNegative: manualPlanNegativeReport.sourceSnapshots,
       nativeManualRunbook: nativeManualRunbookReport.sourceSnapshots,
@@ -4426,6 +4501,8 @@ const report = {
     visualReviewLimitation: visualReviewReport.limitation,
     webVisualReviewScreenshots: webVisualReviewReport.review.screenshotCount,
     webVisualReviewLimitation: webVisualReviewReport.limitation,
+    interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
+    interactionFeedbackLimitation: interactionFeedbackReport.limitation,
     nativeContractChecks: nativeContractReport.checkedCount,
     nativeContractLimitation: nativeContractReport.limitation,
     nativeReadinessLimitation: nativeReadinessReport.limitation,

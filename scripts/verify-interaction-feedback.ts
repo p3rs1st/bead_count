@@ -1,0 +1,317 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SavedUiReport = {
+  checked?: string[];
+};
+
+type ReportEvidence = {
+  reports: string[];
+  checkedItems: string[];
+};
+
+type FeedbackContract = {
+  id: string;
+  requirement: string;
+  sourceChecks: Array<{
+    file: "App.tsx" | "tests/web-ui.spec.ts";
+    snippet: string;
+  }>;
+  reportEvidence: ReportEvidence[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const UI_DIR = path.join(ARTIFACT_DIR, "ui");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interaction-feedback-report.json");
+
+const sourceSnapshotPaths = [
+  "scripts/verify-interaction-feedback.ts",
+  "App.tsx",
+  "tests/web-ui.spec.ts",
+] as const;
+
+const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+const appSource = readText("App.tsx");
+const webTestSource = readText("tests/web-ui.spec.ts");
+const sourceByFile = {
+  "App.tsx": appSource,
+  "tests/web-ui.spec.ts": webTestSource,
+};
+
+const readSavedUiReport = (reportFile: string) =>
+  JSON.parse(readFileSync(path.join(UI_DIR, reportFile), "utf8")) as SavedUiReport;
+
+const contracts: FeedbackContract[] = [
+  {
+    id: "busy-runner-contract",
+    requirement: "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: "const busyRef = useRef('');" },
+      { file: "App.tsx", snippet: "const isActionBusy = () => Boolean(busyRef.current || busy);" },
+      { file: "App.tsx", snippet: "const runBusy = async (label: string, action: () => Promise<void>, success?: Notice) =>" },
+      { file: "App.tsx", snippet: "if (busyRef.current) {\n      return;\n    }" },
+      { file: "App.tsx", snippet: "setNotice(null);" },
+      { file: "App.tsx", snippet: "busyRef.current = label;" },
+      { file: "App.tsx", snippet: "setBusy(label);" },
+      { file: "App.tsx", snippet: "await waitForUiPaint();" },
+      { file: "App.tsx", snippet: "notify(label, error instanceof Error ? error.message : String(error), 'error');" },
+      { file: "App.tsx", snippet: "busyRef.current = '';" },
+      { file: "App.tsx", snippet: "setBusy('');" },
+      { file: "App.tsx", snippet: "accessibilityLabel={`正在处理：${busy}`}" },
+      { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "single inventory save shows busy live region before local persistence completes",
+          "bottom tabs are disabled while a long action is pending",
+          "busy bottom tabs do not switch the active screen",
+        ],
+      },
+    ],
+  },
+  {
+    id: "file-picker-cancel-feedback",
+    requirement: "File-picker cancellation produces a visible non-mutating notice and clears the busy state.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: "const notifyFileSelectionCanceled = (target: string) =>" },
+      { file: "App.tsx", snippet: "notify('已取消选择文件', `${target}未执行，数据未改变。`, 'info');" },
+      { file: "App.tsx", snippet: "notifyFileSelectionCanceled('Excel 导入');" },
+      { file: "App.tsx", snippet: "notifyFileSelectionCanceled('图纸导入');" },
+      { file: "App.tsx", snippet: "notifyFileSelectionCanceled('完整备份导入');" },
+      { file: "tests/web-ui.spec.ts", snippet: "file picker cancellation shows a completion notice and clears busy state" },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: ["file picker cancellation shows a completion notice and clears busy state"],
+      },
+    ],
+  },
+  {
+    id: "inventory-feedback",
+    requirement: "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: "await runBusy('保存库存', () => applyInventoryDeltas([delta]));" },
+      { file: "App.tsx", snippet: "await runBusy('保存库存', () => applyInventoryDeltas(parseBatchDeltas(), '批量库存已更新'));" },
+      { file: "App.tsx", snippet: "notify('无法操作', '请填写 mard 或 coco，并填写有效数量。', 'error');" },
+      { file: "App.tsx", snippet: "notify('没有可导入的记录', '请确认 mard 和 coco 至少有一列不为空。', 'error');" },
+      { file: "App.tsx", snippet: "notify(title, `已处理 ${deltas.length} 种拼豆。`);" },
+      { file: "tests/web-ui.spec.ts", snippet: "visible completion notice after inventory edit" },
+      { file: "tests/web-ui.spec.ts", snippet: "invalid single inventory edit shows failure notice and preserves inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "invalid batch inventory edit shows failure notice and preserves inventory" },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "visible completion notice after inventory edit",
+          "invalid single inventory edit shows failure notice and preserves inventory",
+          "invalid batch inventory edit shows failure notice and preserves inventory",
+        ],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "single inventory save disables edit controls while local persistence is pending",
+          "inventory mutating controls are disabled while a file action is pending",
+        ],
+      },
+    ],
+  },
+  {
+    id: "excel-import-feedback",
+    requirement: "Excel import shows busy feedback before file selection, yields before parsing, and reports success, cancellation, or parse failure.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: "await runBusy('导入 Excel', async () =>" },
+      { file: "App.tsx", snippet: "parseExcelDeltasBase64Responsive(browserFile.base64)" },
+      { file: "App.tsx", snippet: "parseExcelDeltas(file.assets[0].uri)" },
+      { file: "App.tsx", snippet: "await applyInventoryDeltas(deltas, 'Excel 已导入');" },
+      { file: "tests/web-ui.spec.ts", snippet: "Excel import shows busy live region before file selection completes" },
+      { file: "tests/web-ui.spec.ts", snippet: "empty Excel import shows failure notice and preserves inventory" },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
+        checkedItems: [
+          "visible completion notice after Excel import",
+          "empty Excel import shows failure notice and preserves inventory",
+        ],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "Excel import shows busy live region before file selection completes",
+          "Excel import button is disabled while the file picker is pending",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pattern-import-feedback",
+    requirement: "Pattern import exposes selection, preparation, and recognition busy phases with success and failure notices.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: "busyRef.current = '选择图纸';" },
+      { file: "App.tsx", snippet: "setBusy('选择图纸');" },
+      { file: "App.tsx", snippet: "busyRef.current = '准备图纸';" },
+      { file: "App.tsx", snippet: "setBusy('准备图纸');" },
+      { file: "App.tsx", snippet: "busyRef.current = '识别图纸';" },
+      { file: "App.tsx", snippet: "setBusy('识别图纸');" },
+      { file: "App.tsx", snippet: "notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);" },
+      { file: "App.tsx", snippet: "notify('图纸识别失败', message, 'error');" },
+      { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image shows failure notice and clears busy state" },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
+        checkedItems: [
+          "visible completion notice after pattern image import",
+          "invalid pattern image shows failure notice and clears busy state",
+        ],
+      },
+      {
+        reports: ["desktop-real-pattern-import-report.json", "mobile-real-pattern-import-report.json"],
+        checkedItems: ["visible completion notice after real WebP pattern import"],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "pattern import shows busy live region before image selection completes",
+          "pattern name input is read-only while image selection is pending",
+          "pattern import button is disabled while the file picker is pending",
+        ],
+      },
+    ],
+  },
+  {
+    id: "account-backup-feedback",
+    requirement: "Full-account backup import and export use busy state, native/Web file paths, and visible completion or friendly failure notices.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: "await runBusy(\n      '导出数据'," },
+      { file: "App.tsx", snippet: "title: '导出完整数据备份完成'" },
+      { file: "App.tsx", snippet: "await runBusy('导入数据', async () =>" },
+      { file: "App.tsx", snippet: "parseBackupZipBase64(backupFile.base64)" },
+      { file: "App.tsx", snippet: "parseBackupZip(file.assets[0].uri)" },
+      { file: "App.tsx", snippet: "notify('数据已导入', '库存已合并到当前账号，图纸已加入图纸管理。');" },
+      { file: "tests/web-ui.spec.ts", snippet: "incomplete backup manifest shows failure notice and preserves account data" },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+        checkedItems: [
+          "visible completion notice after backup import",
+          "invalid backup import shows friendly failure notice and preserves account data",
+          "corrupt backup manifest shows friendly failure notice and preserves account data",
+          "missing backup manifest shows failure notice and preserves account data",
+          "incompatible backup manifest shows failure notice and preserves account data",
+          "incomplete backup manifest shows failure notice and preserves account data",
+        ],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "backup import shows busy live region before file selection completes",
+          "backup import disables data action buttons while the file picker is pending",
+        ],
+      },
+    ],
+  },
+  {
+    id: "export-and-pattern-action-feedback",
+    requirement: "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: "await runBusy(\n      '导出库存'," },
+      { file: "App.tsx", snippet: "title: '导出库存 Excel 完成'" },
+      { file: "App.tsx", snippet: "await runBusy(\n      '导出图纸'," },
+      { file: "App.tsx", snippet: "title: '导出图纸 Excel 完成'" },
+      { file: "App.tsx", snippet: "await runBusy('保存图纸', async () =>" },
+      { file: "App.tsx", snippet: "notify(force ? '已强制扣减' : '已扣减', '库存已经更新。');" },
+      { file: "App.tsx", snippet: "notify('已回退图纸', '图纸用量已经加回库存。');" },
+      { file: "App.tsx", snippet: "notify('图纸已删除', pattern.name);" },
+      { file: "App.tsx", snippet: "await runBusy('保存账号', async () =>" },
+      { file: "App.tsx", snippet: "notify('账号已创建', account.name);" },
+      { file: "App.tsx", snippet: "notify('账号已切换', account.name);" },
+      { file: "App.tsx", snippet: "notify('账号已重命名', nextName);" },
+      { file: "App.tsx", snippet: "notify('账号已删除', account.name);" },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-report.json", "mobile-report.json"],
+        checkedItems: [
+          "inventory workbook download through UI",
+          "full backup download through UI",
+        ],
+      },
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "pattern workbook download through UI",
+          "pattern deduct shows busy state while local persistence is pending",
+          "pattern rollback shows busy state while local persistence is pending",
+          "pattern delete shows busy state while local persistence is pending",
+          "visible completion notices after pattern actions",
+        ],
+      },
+      {
+        reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+        checkedItems: [
+          "account rename shows busy state while local persistence is pending",
+          "account delete shows busy state while local persistence is pending",
+          "visible completion notices after account rename and delete",
+        ],
+      },
+    ],
+  },
+];
+
+const verifiedContracts = contracts.map((contract) => {
+  const missingSourceChecks = contract.sourceChecks.filter(({ file, snippet }) => !sourceByFile[file].includes(snippet));
+  assert.deepEqual(
+    missingSourceChecks,
+    [],
+    `${contract.id} is missing source checks`,
+  );
+
+  const verifiedReportEvidence = contract.reportEvidence.map((evidence) => {
+    for (const reportFile of evidence.reports) {
+      const checked = readSavedUiReport(reportFile).checked ?? [];
+      const missingItems = evidence.checkedItems.filter((item) => !checked.includes(item));
+      assert.deepEqual(missingItems, [], `${contract.id} missing checked items in ${reportFile}`);
+    }
+    return {
+      ...evidence,
+      reportCount: evidence.reports.length,
+    };
+  });
+
+  return {
+    id: contract.id,
+    requirement: contract.requirement,
+    sourceCheckCount: contract.sourceChecks.length,
+    reportEvidence: verifiedReportEvidence,
+  };
+});
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+const report = {
+  generatedAt: new Date().toISOString(),
+  passed: true,
+  sourceSnapshots: buildSourceSnapshots(),
+  contracts: verifiedContracts,
+  limitation:
+    "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases.",
+};
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Interaction feedback verification passed: ${verifiedContracts.length} contracts.`);

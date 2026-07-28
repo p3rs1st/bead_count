@@ -19,6 +19,7 @@ const OUTPUT_PATH = path.join(ARTIFACT_DIR, "local-audit-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-local-audit.ts",
   "package.json",
+  "scripts/verify-interaction-feedback.ts",
 ] as const;
 
 const sha256File = (relativePath: string) =>
@@ -67,6 +68,12 @@ const steps: Step[] = [
       "docs/test-cases/web-visual-review.json",
       "docs/test-cases/web-visual-review-report.json",
     ],
+  },
+  {
+    id: "interaction-feedback",
+    command: "npm run test:interaction-feedback",
+    purpose: "Verify source and saved-Web-report contracts for busy states, completion notices, cancellation notices, and disabled controls.",
+    requiredArtifacts: ["docs/test-cases/interaction-feedback-report.json"],
   },
   {
     id: "native-contracts",

@@ -1,0 +1,233 @@
+{
+  "generatedAt": "2026-07-28T10:13:32.327Z",
+  "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-interaction-feedback.ts",
+      "sha256": "dff45ebc3c8719655a21225266b6f76e3014dbd9aa65e864474a5035f0966096"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "8e75cddebe3e1f28259879213f392c8c00d782fbb3ce3c3bd299e77197fd45ce"
+    },
+    {
+      "file": "tests/web-ui.spec.ts",
+      "sha256": "128f051a00efb4412f02e93ae76a81195ebf52c137a8d0b2139e74a263b27736"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "busy-runner-contract",
+      "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
+      "sourceCheckCount": 13,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "single inventory save shows busy live region before local persistence completes",
+            "bottom tabs are disabled while a long action is pending",
+            "busy bottom tabs do not switch the active screen"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "file-picker-cancel-feedback",
+      "requirement": "File-picker cancellation produces a visible non-mutating notice and clears the busy state.",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "file picker cancellation shows a completion notice and clears busy state"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "inventory-feedback",
+      "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices.",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after inventory edit",
+            "invalid single inventory edit shows failure notice and preserves inventory",
+            "invalid batch inventory edit shows failure notice and preserves inventory"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "single inventory save disables edit controls while local persistence is pending",
+            "inventory mutating controls are disabled while a file action is pending"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "excel-import-feedback",
+      "requirement": "Excel import shows busy feedback before file selection, yields before parsing, and reports success, cancellation, or parse failure.",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-excel-import-report.json",
+            "mobile-excel-import-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after Excel import",
+            "empty Excel import shows failure notice and preserves inventory"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "Excel import shows busy live region before file selection completes",
+            "Excel import button is disabled while the file picker is pending"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-import-feedback",
+      "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success and failure notices.",
+      "sourceCheckCount": 9,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-import-report.json",
+            "mobile-pattern-import-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after pattern image import",
+            "invalid pattern image shows failure notice and clears busy state"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-real-pattern-import-report.json",
+            "mobile-real-pattern-import-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after real WebP pattern import"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "pattern import shows busy live region before image selection completes",
+            "pattern name input is read-only while image selection is pending",
+            "pattern import button is disabled while the file picker is pending"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "account-backup-feedback",
+      "requirement": "Full-account backup import and export use busy state, native/Web file paths, and visible completion or friendly failure notices.",
+      "sourceCheckCount": 7,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-backup-import-report.json",
+            "mobile-backup-import-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after backup import",
+            "invalid backup import shows friendly failure notice and preserves account data",
+            "corrupt backup manifest shows friendly failure notice and preserves account data",
+            "missing backup manifest shows failure notice and preserves account data",
+            "incompatible backup manifest shows failure notice and preserves account data",
+            "incomplete backup manifest shows failure notice and preserves account data"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "backup import shows busy live region before file selection completes",
+            "backup import disables data action buttons while the file picker is pending"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "export-and-pattern-action-feedback",
+      "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
+      "sourceCheckCount": 13,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-report.json",
+            "mobile-report.json"
+          ],
+          "checkedItems": [
+            "inventory workbook download through UI",
+            "full backup download through UI"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "pattern workbook download through UI",
+            "pattern deduct shows busy state while local persistence is pending",
+            "pattern rollback shows busy state while local persistence is pending",
+            "pattern delete shows busy state while local persistence is pending",
+            "visible completion notices after pattern actions"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-account-management-report.json",
+            "mobile-account-management-report.json"
+          ],
+          "checkedItems": [
+            "account rename shows busy state while local persistence is pending",
+            "account delete shows busy state while local persistence is pending",
+            "visible completion notices after account rename and delete"
+          ],
+          "reportCount": 2
+        }
+      ]
+    }
+  ],
+  "limitation": "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases."
+}
