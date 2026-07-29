@@ -26,6 +26,7 @@ Updated: 2026-07-29
 | Test all functions | Core, Web UI, native-contract, and manual-plan reports cover all function groups, but native picker, document picker, share sheet, gesture, and runtime responsiveness still need execution. | Partial until native/manual pass |
 | Test all UI | Desktop/mobile Web screenshots, layout audits, visual review, and Web visual review are saved; native screens and touch gesture review still need device evidence. | Partial until native/manual pass |
 | Maximize test coverage | Generated fixtures, downloaded pattern fixture, local audit, manual/native plan, negative-result validation, and completion audit are saved; coverage remains incomplete while native/manual cases are blocked. | Broad local coverage; native/manual coverage pending |
+| Use downloaded pattern test cases | `docs/test-cases/patterns/pixelbeads-cute-cat.webp` is a downloaded Pixelbeads WebP fixture; `pixelbeads-cute-cat.json` stores the source page, source image, expected source summary, and expected counts; `tests/web-ui.spec.ts` imports it through the Web picker. | Covered by saved fixture + web UI test; native picker device test pending |
 
 ## Automated Core Test
 
