@@ -2928,6 +2928,9 @@ export default function App() {
               </Pressable>
             </View>
             <Text style={styles.note}>可留空，导入后默认使用图片文件名。</Text>
+            <Text style={styles.note} accessibilityLabel="图纸导入流程说明">
+              选择图片后会先加入图纸列表并显示识别中，识别在后台继续；完成或失败都会提示。
+            </Text>
             <Pressable
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}

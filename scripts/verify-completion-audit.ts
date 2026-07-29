@@ -747,7 +747,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 17,
+    sourceCheckCount: 19,
   },
   {
     id: "inventory-export",
@@ -1147,6 +1147,7 @@ const expectedFeatureEntryEvidence = [
     ],
     checkedItems: [
       "pattern list and detail modal",
+      "pattern import flow hint explains background recognition and completion feedback",
       "pattern full-screen zoom modal",
       "pattern full-screen zoom header keeps recognition method and usage context visible",
       "pattern detail and full-screen modals expose stable labels",

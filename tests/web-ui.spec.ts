@@ -887,6 +887,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
 
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("选择图片并识别")).toBeVisible();
+  const patternImportFlowHint = page.getByLabel("图纸导入流程说明");
+  await expect(patternImportFlowHint).toContainText("选择图片后会先加入图纸列表并显示识别中");
+  await expect(patternImportFlowHint).toContainText("识别在后台继续；完成或失败都会提示");
   await expect(page.getByText("优先级测试图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await page.getByText("明细", { exact: true }).click();
@@ -1023,6 +1026,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "query by MARD",
         "query result shows related pattern demand",
         "pattern list and detail modal",
+        "pattern import flow hint explains background recognition and completion feedback",
         "pattern full-screen zoom modal",
         "pattern full-screen zoom header keeps recognition method and usage context visible",
         "pattern detail and full-screen modals expose stable labels",
@@ -2215,6 +2219,9 @@ test("pattern image import recognizes a local file from the web picker", async (
   const patternNameInput = page.getByPlaceholder("图纸名称");
   const patternNameClearButton = page.getByLabel("清空图纸名称");
   await expect(page.getByText("可留空，导入后默认使用图片文件名。")).toBeVisible();
+  const patternImportFlowHint = page.getByLabel("图纸导入流程说明");
+  await expect(patternImportFlowHint).toContainText("选择图片后会先加入图纸列表并显示识别中");
+  await expect(patternImportFlowHint).toContainText("识别在后台继续；完成或失败都会提示");
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await patternNameInput.fill("临时图纸名称");
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
@@ -2300,6 +2307,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "web file picker opens from the pattern import button",
         "pattern import button exposes an explicit image-recognition action label",
         "pattern name hint explains blank names use the image file name",
+        "pattern import flow hint explains background recognition and completion feedback",
         "pattern name input can be cleared before import",
         "pattern name clear notice confirms cleared pending name",
         "generated JPEG pattern imports into pattern management",

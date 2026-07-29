@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T14:17:19.252Z",
+  "generatedAt": "2026-07-29T14:25:36.123Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "65a1c67b83f6e0d794769b5d203c6b4c204c0f03c50222a438dca4696934e4ce"
+      "sha256": "792f802e1ae9e25ae59defcbb2940946b64ac9152f5ac9f9de9153d359d68439"
     },
     {
       "file": "App.tsx",
-      "sha256": "857128bbc8b31a53e484df433f0007257d400077850e5d8609854579215c8bfc"
+      "sha256": "2dcc1c4bbfe934b0afa4a02479bf18382a87e7f0b05898faed02a3af6d994f08"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "54a0fa032c2677c05d9a92629789d64e21d260564eb665344358c603e5c0f894"
+      "sha256": "32dcefaa477e52d47630a71608537f9209538a46c35c0e90a2129a9dfa14dd1b"
     },
     {
       "file": "src/lib/files.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 32430,
+      "bytes": 30469,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 31149,
+      "bytes": 29741,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 31100,
+      "bytes": 34918,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126089,
+      "bytes": 125527,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24117,
+      "bytes": 26472,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79424,
+      "bytes": 78861,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 76265,
+      "bytes": 76146,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 59787,
+      "bytes": 51632,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 72575,
+      "bytes": 72696,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468224,
+      "bytes": 466482,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 58416,
+      "bytes": 58623,
       "width": 1081,
       "height": 1999
     }
@@ -189,7 +189,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 36,
+      "checkedCount": 37,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -234,7 +234,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 17,
+      "checkedCount": 18,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -297,7 +297,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 36,
+      "checkedCount": 37,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -342,7 +342,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 17,
+      "checkedCount": 18,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -923,7 +923,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 17
+        "sourceCheckCount": 19
       },
       {
         "id": "inventory-export",
@@ -1417,6 +1417,7 @@
         ],
         "checkedItems": [
           "pattern list and detail modal",
+          "pattern import flow hint explains background recognition and completion feedback",
           "pattern full-screen zoom modal",
           "pattern full-screen zoom header keeps recognition method and usage context visible",
           "pattern detail and full-screen modals expose stable labels",
