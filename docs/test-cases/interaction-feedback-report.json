@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T17:01:55.766Z",
+  "generatedAt": "2026-07-29T17:10:23.084Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "2db3a7d0fe9706d5ea6f81b631cdf0aa3271d986fce09281ad6ff4856f4a246e"
+      "sha256": "3fb6540db66e38dc8ba142f0e955ef16200799813be04fb1d3878308a5dc2d7a"
     },
     {
       "file": "App.tsx",
-      "sha256": "21e87ac629ab3906a126d6b134e693d1d66b1fcd993fac7b14d58980ef08ff87"
+      "sha256": "c4ba67179a86d7865299900a28343575efef071d651c90b3f0c2d8b7d06a5ec9"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "555ca78b80267b163e025d64b31c50ca3b4147aec1677d1943f866076420f929"
+      "sha256": "e40bf9dad35fbfb0d8b7af27ef2322e9348ffd13a554ff10a27b5c77072d97d0"
     }
   ],
   "contracts": [
@@ -46,7 +46,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 66,
+      "sourceCheckCount": 68,
       "reportEvidence": [
         {
           "reports": [
@@ -55,6 +55,8 @@
           ],
           "checkedItems": [
             "single inventory save shows busy live region before local persistence completes",
+            "busy live region is exposed as a progressbar",
+            "busy live region includes a visible progress indicator",
             "bottom tabs are disabled while a long action is pending",
             "busy bottom tabs do not switch the active screen"
           ],

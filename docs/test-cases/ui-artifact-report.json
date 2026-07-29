@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T17:01:54.092Z",
+  "generatedAt": "2026-07-29T17:10:21.415Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4b32e7876b47e4ba46ab9a840b192944ded08bf2f00bb00273fd51aa51222b9c"
+      "sha256": "61a0cd92feee7f3544f0f541d51afd50372768262c10568881e6a2ef0fa50e06"
     },
     {
       "file": "App.tsx",
-      "sha256": "21e87ac629ab3906a126d6b134e693d1d66b1fcd993fac7b14d58980ef08ff87"
+      "sha256": "c4ba67179a86d7865299900a28343575efef071d651c90b3f0c2d8b7d06a5ec9"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "555ca78b80267b163e025d64b31c50ca3b4147aec1677d1943f866076420f929"
+      "sha256": "e40bf9dad35fbfb0d8b7af27ef2322e9348ffd13a554ff10a27b5c77072d97d0"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34098,
+      "bytes": 33255,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35236,
+      "bytes": 35235,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31191,
+      "bytes": 31667,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29743,
+      "bytes": 29740,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127527,
+      "bytes": 125527,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76443,
+      "bytes": 71607,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78861,
+      "bytes": 79751,
       "width": 1081,
       "height": 1999
     },
@@ -270,7 +270,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 38,
+      "checkedCount": 40,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -378,7 +378,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 38,
+      "checkedCount": 40,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1034,6 +1034,8 @@
         "checkedItems": [
           "Excel import shows busy live region before file selection completes",
           "single inventory save shows busy live region before local persistence completes",
+          "busy live region is exposed as a progressbar",
+          "busy live region includes a visible progress indicator",
           "single inventory save disables edit controls while local persistence is pending",
           "Excel import button is disabled while the file picker is pending",
           "Excel import busy state is checked through the explicit inventory-delta action label",
@@ -1127,8 +1129,8 @@
       },
       {
         "id": "busy-live-region",
-        "requirement": "busy state is announced while long actions are running",
-        "sourceCheckCount": 3
+        "requirement": "busy state is announced with visible progress feedback while long actions are running",
+        "sourceCheckCount": 6
       },
       {
         "id": "notice-live-region",

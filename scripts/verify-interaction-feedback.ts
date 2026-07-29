@@ -500,6 +500,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "setBusy('');" },
       { file: "App.tsx", snippet: "accessibilityLabel={`正在处理：${busy}`}" },
       { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
+      { file: "App.tsx", snippet: 'accessibilityRole="progressbar"' },
+      { file: "App.tsx", snippet: '<ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />' },
       ...longActionEntryPoints.flatMap((entry) => entry.handlerSnippets.map((snippet) => ({ file: "App.tsx" as const, snippet }))),
     ],
     reportEvidence: [
@@ -507,6 +509,8 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
         checkedItems: [
           "single inventory save shows busy live region before local persistence completes",
+          "busy live region is exposed as a progressbar",
+          "busy live region includes a visible progress indicator",
           "bottom tabs are disabled while a long action is pending",
           "busy bottom tabs do not switch the active screen",
         ],

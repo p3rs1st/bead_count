@@ -432,6 +432,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   "busy-interactions-report": [
     "Excel import shows busy live region before file selection completes",
     "single inventory save shows busy live region before local persistence completes",
+    "busy live region is exposed as a progressbar",
+    "busy live region includes a visible progress indicator",
     "single inventory save disables edit controls while local persistence is pending",
     "Excel import button is disabled while the file picker is pending",
     "Excel import busy state is checked through the explicit inventory-delta action label",
@@ -1146,8 +1148,15 @@ const accessibilityStateCoverage = [
   },
   {
     id: "busy-live-region",
-    requirement: "busy state is announced while long actions are running",
-    sourceChecks: ["accessibilityLabel={`正在处理：${busy}`}", 'accessibilityLiveRegion="polite"', "style={styles.busy}"],
+    requirement: "busy state is announced with visible progress feedback while long actions are running",
+    sourceChecks: [
+      "accessibilityLabel={`正在处理：${busy}`}",
+      'accessibilityLiveRegion="polite"',
+      'accessibilityRole="progressbar"',
+      '<ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />',
+      "style={styles.busyPill}",
+      "style={styles.busy}",
+    ],
   },
   {
     id: "notice-live-region",

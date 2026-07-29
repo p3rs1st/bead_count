@@ -1,5 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import {
+  ActivityIndicator,
   Image,
   Modal,
   Platform,
@@ -2490,9 +2491,17 @@ export default function App() {
           <Text style={styles.subtitleDetail}>{headerSummaryDetail}</Text>
         </View>
         {busy ? (
-          <Text accessibilityLabel={`正在处理：${busy}`} accessibilityLiveRegion="polite" style={styles.busy}>
-            {busy}
-          </Text>
+          <View
+            accessibilityLabel={`正在处理：${busy}`}
+            accessibilityLiveRegion="polite"
+            accessibilityRole="progressbar"
+            style={styles.busyPill}
+          >
+            <ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />
+            <Text style={styles.busy}>
+              {busy}
+            </Text>
+          </View>
         ) : null}
       </View>
       {notice ? (
@@ -3958,9 +3967,21 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     lineHeight: 17,
   },
+  busyPill: {
+    minHeight: 34,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#B7DFC8',
+    backgroundColor: '#ECF8F0',
+    paddingHorizontal: 10,
+  },
   busy: {
     color: '#0F766E',
     fontSize: 13,
+    fontWeight: '700',
   },
   noticeBar: {
     minHeight: 58,

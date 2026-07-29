@@ -827,6 +827,8 @@ const expectedBusyInteractionReportEvidence = [
     checkedItems: [
       "Excel import shows busy live region before file selection completes",
       "single inventory save shows busy live region before local persistence completes",
+      "busy live region is exposed as a progressbar",
+      "busy live region includes a visible progress indicator",
       "single inventory save disables edit controls while local persistence is pending",
       "Excel import button is disabled while the file picker is pending",
       "Excel import busy state is checked through the explicit inventory-delta action label",
@@ -914,8 +916,8 @@ const expectedAccessibilityStateEvidence = [
   },
   {
     id: "busy-live-region",
-    requirement: "busy state is announced while long actions are running",
-    sourceCheckCount: 3,
+    requirement: "busy state is announced with visible progress feedback while long actions are running",
+    sourceCheckCount: 6,
   },
   {
     id: "notice-live-region",
