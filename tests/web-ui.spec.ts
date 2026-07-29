@@ -1512,7 +1512,15 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("主账号");
   await page.getByRole("button", { name: "取消重命名账号" }).click();
+  await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
   await expect(page.getByLabel("临时账号 切换账号")).toBeVisible();
+  await expect(page.getByLabel("主账号 切换账号")).toHaveCount(0);
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      accounts?: Array<{ name?: string }>;
+    };
+    return saved.accounts?.map((account) => account.name) ?? [];
+  }, STORAGE_KEY)).resolves.toEqual(["主账号", "备用账号", "临时账号", "达标账号"]);
 
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
@@ -1670,6 +1678,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename name input can be cleared after save failure",
         "account rename clear notice confirms cleared pending name",
         "account rename inline controls expose explicit cancel and save labels",
+        "account rename cancel closes inline editor without renaming the account",
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",
         "account delete confirmation summarizes inventory and pattern impact",

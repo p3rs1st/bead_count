@@ -178,6 +178,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account rename name input can be cleared after save failure",
     "account rename clear notice confirms cleared pending name",
     "account rename inline controls expose explicit cancel and save labels",
+    "account rename cancel closes inline editor without renaming the account",
     "account rename shows busy state while local persistence is pending",
     "non-active account delete uses in-app confirmation",
     "account delete confirmation summarizes inventory and pattern impact",
