@@ -1812,6 +1812,10 @@ export default function App() {
     const nextActiveAccountId = current.activeAccountId === account.id
       ? remainingAccounts[0].id
       : current.activeAccountId;
+    const nextActiveAccount = remainingAccounts.find((item) => item.id === nextActiveAccountId);
+    const deleteCompletionText = current.activeAccountId === account.id && nextActiveAccount
+      ? `${deleteAccountImpactText} 已切换到 ${nextActiveAccount.name}。`
+      : deleteAccountImpactText;
     await runBusy('保存账号', async () => {
       await updateState((current) => {
         const nextDataByAccount = { ...current.dataByAccount };
@@ -1831,7 +1835,7 @@ export default function App() {
         resetTransientInputs();
       }
       setDeleteAccountId(null);
-      notify('账号已删除', `${account.name} · ${deleteAccountImpactText}`);
+      notify('账号已删除', `${account.name} · ${deleteCompletionText}`);
     });
   };
 

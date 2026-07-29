@@ -1631,6 +1631,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByLabel("确认删除账号").click();
   await expect(operationNotice(page)).toContainText("账号已删除");
   await expect(operationNotice(page)).toContainText("主账号 · 将删除 2 色库存、180 个拼豆、1 张图纸和 20 个图纸用量。");
+  await expect(operationNotice(page)).toContainText("已切换到 临时账号。");
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
   await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveCount(0);
 
@@ -1672,6 +1673,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account delete shows busy state while local persistence is pending",
         "account delete cancel is disabled while local persistence is pending",
         "active account delete switches to a remaining account",
+        "active account delete notice names the next active account",
         "deleted account inventory is no longer visible",
         "last remaining account delete button is disabled",
         "account rename completion summarizes old and new names",
