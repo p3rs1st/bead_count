@@ -228,6 +228,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern export download failure shows error notice and clears busy state",
     "pattern delete confirmation through UI",
     "pattern delete confirmation exposes an explicit confirm label",
+    "pattern delete confirmation explains inventory will not be changed",
     "pattern delete save failure keeps confirmation open and restores pattern list",
     "pattern delete shows busy state while local persistence is pending",
     "pattern delete cancel is disabled while local persistence is pending",
@@ -1126,6 +1127,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "pattern deduct dialog explains confirmation will update inventory and mark deducted",
       "shortage can be copied into batch inventory input",
       "forced pattern rollback restores only the actually deducted inventory",
+      "pattern delete confirmation explains inventory will not be changed",
     ],
   },
   {

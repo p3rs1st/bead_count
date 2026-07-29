@@ -2806,6 +2806,7 @@ export default function App() {
           <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框">
             <Text style={styles.dialogTitle}>删除图纸</Text>
             <Text style={styles.dialogBody}>确认删除「{deletePatternTarget?.name}」？</Text>
+            <Text style={styles.note}>只会删除图纸记录，不会自动扣减或回退库存。</Text>
             <View style={styles.dialogActions}>
               <Pressable
                 style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}

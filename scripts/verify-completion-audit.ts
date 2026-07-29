@@ -962,6 +962,7 @@ const expectedFeatureEntryEvidence = [
       "pattern deduct dialog explains confirmation will update inventory and mark deducted",
       "shortage can be copied into batch inventory input",
       "forced pattern rollback restores only the actually deducted inventory",
+      "pattern delete confirmation explains inventory will not be changed",
     ],
     screenshotCount: 2,
     reportCount: 4,

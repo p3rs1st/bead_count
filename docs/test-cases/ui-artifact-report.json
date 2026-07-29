@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T02:06:04.671Z",
+  "generatedAt": "2026-07-29T02:10:07.798Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "66b42d38431bbbe8fbe21d8acdd0a7a5b9e528d9753ff08ac1d42442bbdb7dd4"
+      "sha256": "3caee09f086bab87bd7ca9cf8e14c7e09a4a8857c5a2ae57586fa36c03d18009"
     },
     {
       "file": "App.tsx",
-      "sha256": "ce34bd4df97a61f2ede7f320faeaf2272a192db959ca8bd6fc6130d4b6d14405"
+      "sha256": "e43d0647963fc45e0e0efd093bbf4a3e2baaa3a92d8da32d4ea16e522f037422"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "70e180d9a38ef9f548a5c37859e6ed38ca6bd7c5ea551bf361b6b1a85c2641f6"
+      "sha256": "16c0ffaa9f7b6aec0573d2d1264abead50fe57500a0e025cc7a4fd20be1bad68"
     },
     {
       "file": "src/lib/files.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 20161,
+      "bytes": 21264,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 53876,
+      "bytes": 57491,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 45,
+      "checkedCount": 46,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 45,
+      "checkedCount": 46,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1231,7 +1231,8 @@
           "pattern action dialog previews deduction totals",
           "pattern deduct dialog explains confirmation will update inventory and mark deducted",
           "shortage can be copied into batch inventory input",
-          "forced pattern rollback restores only the actually deducted inventory"
+          "forced pattern rollback restores only the actually deducted inventory",
+          "pattern delete confirmation explains inventory will not be changed"
         ],
         "screenshotCount": 2,
         "reportCount": 4
