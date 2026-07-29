@@ -1231,6 +1231,8 @@ const blockers = requiredResults
   .map((result) => ({
     caseId: result.caseId,
     status: result.status,
+    evidenceCount: result.evidence.length,
+    evidence: result.evidence,
     observations: result.observations,
   }));
 const manualCompletionAchieved = blockers.length === 0;

@@ -2368,7 +2368,7 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
     failed: number;
     evidenceCounts: Record<string, number>;
   };
-  blockers: Array<{ caseId: string; status: string; observations: string }>;
+  blockers: Array<{ caseId: string; status: string; evidenceCount: number; evidence: string[]; observations: string }>;
   limitation: string;
 };
 const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-native-plan-negative-report.json")) as {
@@ -5062,7 +5062,8 @@ for (const caseId of requiredManualNativeCaseIds) {
   assert(manualDraftCoverageCaseIds.has(caseId), `native manual draft coverage is missing required case: ${caseId}`);
 }
 if (!manualPlanReport.manualCompletionAchieved) {
-  const manualBlockerCaseIds = new Set(manualPlanReport.blockers.map((blocker) => blocker.caseId));
+  const manualBlockerByCaseId = new Map(manualPlanReport.blockers.map((blocker) => [blocker.caseId, blocker]));
+  const manualBlockerCaseIds = new Set(manualBlockerByCaseId.keys());
   assert.equal(
     manualBlockerCaseIds.size,
     requiredManualNativeCaseIds.length,
@@ -5070,6 +5071,18 @@ if (!manualPlanReport.manualCompletionAchieved) {
   );
   for (const caseId of requiredManualNativeCaseIds) {
     assert(manualBlockerCaseIds.has(caseId), `unfinished manual/native results are missing blocker case: ${caseId}`);
+    const blocker = manualBlockerByCaseId.get(caseId) as { evidenceCount: number; evidence: string[] };
+    assert.equal(
+      blocker.evidenceCount,
+      manualPlanReport.results.evidenceCounts[caseId],
+      `${caseId} manual/native blocker evidence count must match result evidence count`,
+    );
+    assert.equal(blocker.evidence.length, blocker.evidenceCount, `${caseId} manual/native blocker evidence list is stale`);
+    assert(blocker.evidenceCount >= 3, `${caseId} manual/native blocker must retain saved evidence paths`);
+    for (const evidencePath of blocker.evidence) {
+      assert(isRepoRelativePath(evidencePath), `${caseId} manual/native blocker evidence path must be repo-relative`);
+      assert(fileExists(evidencePath), `${caseId} manual/native blocker evidence is missing: ${evidencePath}`);
+    }
   }
 }
 assert.equal(
