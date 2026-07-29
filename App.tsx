@@ -3403,6 +3403,7 @@ export default function App() {
               <View style={styles.accountList} accessibilityLabel="当前账号列表">
                 {filteredAccounts.map((account) => {
               const isEditing = editingAccountId === account.id;
+              const isRenameSaveDisabled = !editingAccountName.trim() || isBusy;
               const isOnlyAccount = state.accounts.length <= 1;
               const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
               const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);
@@ -3465,14 +3466,14 @@ export default function App() {
                           <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
                         </Pressable>
                         <Pressable
-                          style={[styles.primaryButton, isBusy && styles.disabledButton]}
-                          disabled={isBusy}
+                          style={[styles.primaryButton, isRenameSaveDisabled && styles.disabledButton]}
+                          disabled={isRenameSaveDisabled}
                           accessibilityRole="button"
                           accessibilityLabel="保存重命名账号"
-                          accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                          accessibilityState={{ disabled: isRenameSaveDisabled, busy: isBusy }}
                           onPress={saveRenameAccount}
                         >
-                          <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>保存</Text>
+                          <Text style={[styles.primaryButtonText, isRenameSaveDisabled && styles.disabledButtonText]}>保存</Text>
                         </Pressable>
                       </View>
                     </View>

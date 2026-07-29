@@ -235,6 +235,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account rename save failure keeps editable name and restores account list",
     "account rename save failure preserves active account data snapshot",
     "account rename name input can be cleared after save failure",
+    "blank account rename keeps save action disabled",
     "account rename clear notice confirms cleared pending name",
     "account rename inline controls expose explicit cancel and save labels",
     "account rename cancel closes inline editor without renaming the account",
@@ -594,7 +595,10 @@ const completionNoticeCoverage = [
     id: "account-rename-clear-after-failure",
     action: "account rename input clear after failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
-    checkedItem: "account rename name input can be cleared after save failure",
+    checkedItems: [
+      "account rename name input can be cleared after save failure",
+      "blank account rename keeps save action disabled",
+    ],
   },
   {
     id: "account-delete-save-failure",
@@ -1102,6 +1106,8 @@ const busyProtectedActionCoverage = [
       "const clearRenameAccountInput = () => {",
       "accessibilityLabel=\"清空重命名账号名称\"",
       "notify('重命名账号名称已清空', '已清空待重命名账号名称。', 'info');",
+      "const isRenameSaveDisabled = !editingAccountName.trim() || isBusy;",
+      "disabled={isRenameSaveDisabled}",
       'accessibilityLabel="取消重命名账号"',
       'accessibilityLabel="保存重命名账号"',
       "notify('无法创建账号', '账号名称不能为空。', 'error');",

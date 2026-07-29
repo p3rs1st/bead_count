@@ -2060,8 +2060,10 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("已清空待重命名账号名称。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(saveRenameAccountButton).not.toHaveAttribute("aria-disabled", "true");
   await saveRenameAccountButton.click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
@@ -2185,6 +2187,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename save failure keeps editable name and restores account list",
         "account rename save failure preserves active account data snapshot",
         "account rename name input can be cleared after save failure",
+        "blank account rename keeps save action disabled",
         "account rename clear notice confirms cleared pending name",
         "account rename inline controls expose explicit cancel and save labels",
         "account rename cancel closes inline editor without renaming the account",

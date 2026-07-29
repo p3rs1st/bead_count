@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T17:17:24.533Z",
+  "generatedAt": "2026-07-29T17:24:47.116Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1d6d3e2061e0923d8217d03192deaa15b680d8a02a74f1e7d08941f8e96100e6"
+      "sha256": "6371007220c8169a3ac55dcb8825c77bff2d60f99039607b2d1e2957b233da7f"
     },
     {
       "file": "App.tsx",
-      "sha256": "04c4e79932d6005129043243c9c63d0375a09eb33dba36967a319dedb9ec0a9f"
+      "sha256": "0da9accd2e50a3485b4e09bfdbd549bd0e4a2cc761a040f95214d1161f7c7b04"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a6608cc0aaf4174cc33a08046fb97f4545455001af895f9b752e95ff2b24bf47"
+      "sha256": "abcf596b940632d033e7013760473689590b59b69025f9599575abc75d51ce55"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34830,
+      "bytes": 34098,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35067,
+      "bytes": 35355,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31185,
+      "bytes": 31191,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68577,
+      "bytes": 71607,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 81085,
+      "bytes": 81045,
       "width": 1081,
       "height": 1999
     },
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 42,
+      "checkedCount": 43,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -315,7 +315,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 42,
+      "checkedCount": 43,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -607,7 +607,10 @@
           "mobile-account-management-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "account rename name input can be cleared after save failure"
+        "checkedItems": [
+          "account rename name input can be cleared after save failure",
+          "blank account rename keeps save action disabled"
+        ]
       },
       {
         "id": "account-delete-save-failure",
@@ -1020,7 +1023,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 48
+        "sourceCheckCount": 50
       }
     ],
     "busyInteractionReports": [
