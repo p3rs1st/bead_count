@@ -1113,7 +1113,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
 
-  await page.getByLabel("M C5 / C H07 选择编辑").click();
+  await page.getByLabel(/^M C5 \/ C H07 当前库存 \d+，选择编辑$/).click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await expect(singleMardInput).toHaveValue("C5");
   await expect(singleCocoInput).toHaveValue("H07");
@@ -1215,7 +1215,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
 
-  await page.getByLabel("M F2 / C C02 选择编辑").click();
+  await page.getByLabel(/^M F2 \/ C C02 当前库存 \d+，选择编辑$/).click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await replaceInputValue(singleDeltaInput, "4");
   await batchCodesInput(page).fill("B2 F08 1");
@@ -1374,6 +1374,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch reset clears palette rows and amount",
         "batch reset is disabled until batch rows or amount are entered",
         "inventory swatch fills single-edit inputs",
+        "inventory swatch labels include current counts",
         "missing single inventory amount shows failure notice and preserves inventory",
         "invalid single inventory edit shows failure notice and preserves inventory",
         "invalid single inventory edit preserves editable input without entering save busy state",

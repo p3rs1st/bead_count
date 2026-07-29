@@ -635,7 +635,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 29,
+    sourceCheckCount: 30,
   },
   {
     id: "backup-export",
@@ -893,6 +893,7 @@ const expectedFeatureEntryEvidence = [
       "batch palette shortcut clears stale shared amount",
       "batch reset is disabled until batch rows or amount are entered",
       "inventory swatch fills single-edit inputs",
+      "inventory swatch labels include current counts",
       "missing single inventory amount shows failure notice and preserves inventory",
       "invalid single inventory edit preserves editable input without entering save busy state",
       "invalid batch inventory edit preserves editable input without entering save busy state",

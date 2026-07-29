@@ -2155,7 +2155,7 @@ export default function App() {
                       style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
                       disabled={isBusy}
                       accessibilityRole="button"
-                      accessibilityLabel={`${displayCode(item.mard, item.coco)} 选择编辑`}
+                      accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}，选择编辑`}
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
                       onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
                     >

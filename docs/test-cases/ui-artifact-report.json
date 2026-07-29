@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T01:11:01.053Z",
+  "generatedAt": "2026-07-29T01:18:37.453Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ced948c1568eb52c1dffea247d4649530ce06d9d9a59bd443718deb22cb4c37a"
+      "sha256": "194a1aeab27ffbd8609cdf2402dbcba9d4a95fd729c6e214a7785a8b447956a4"
     },
     {
       "file": "App.tsx",
-      "sha256": "97d6c1520c5367c301d1bd53461ef3d4acbeec315a3c9122b3786e662ca50086"
+      "sha256": "e8bee002182ad367e4468ba7db2217ac3c7ee78244a892106a420ede7ff6cd6f"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "06ddfe320040b91c946638f8db58d8fca0265f0df500c45947ecc60f122cbf55"
+      "sha256": "f05e393331c74f89307762e69836d9e70e049c0aa6c52c2dbe81bddcc2e2a1d0"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31589,
+      "bytes": 31361,
       "width": 1280,
       "height": 900
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 64,
+      "checkedCount": 65,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 64,
+      "checkedCount": 65,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -832,7 +832,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 29
+        "sourceCheckCount": 30
       },
       {
         "id": "backup-export",
@@ -1145,6 +1145,7 @@
           "batch palette shortcut clears stale shared amount",
           "batch reset is disabled until batch rows or amount are entered",
           "inventory swatch fills single-edit inputs",
+          "inventory swatch labels include current counts",
           "missing single inventory amount shows failure notice and preserves inventory",
           "invalid single inventory edit preserves editable input without entering save busy state",
           "invalid batch inventory edit preserves editable input without entering save busy state",
