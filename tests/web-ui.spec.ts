@@ -930,6 +930,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   const exportUsageHint = page.getByLabel("导出文件用途说明");
   await expect(exportUsageHint).toContainText("库存 Excel 适合补货核对");
   await expect(exportUsageHint).toContainText("完整备份用于换机或迁移，并包含图纸记录和图片");
+  const backupImportFileHint = page.getByLabel("完整备份导入文件说明");
+  await expect(backupImportFileHint).toContainText("请选择由本应用导出的完整备份 ZIP");
+  await expect(backupImportFileHint).toContainText("库存 Excel 增删记录请从库存页导入");
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
   const beforeInventoryExportFailure = await snapshotActiveAccountData(page);
@@ -1039,6 +1042,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data screen shows current account low-stock summary",
         "data screen explains backup import target and merge behavior",
         "data screen explains inventory Excel versus full backup export use cases",
+        "data screen explains full backup ZIP versus inventory Excel import files",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
         "inventory export completion summarizes exported colors and bead totals",
@@ -2474,6 +2478,9 @@ test("full backup import merges inventory and patterns into the active web accou
   const backupExportUsageHint = page.getByLabel("导出文件用途说明");
   await expect(backupExportUsageHint).toContainText("库存 Excel 适合补货核对");
   await expect(backupExportUsageHint).toContainText("完整备份用于换机或迁移，并包含图纸记录和图片");
+  const backupImportFileHint = page.getByLabel("完整备份导入文件说明");
+  await expect(backupImportFileHint).toContainText("请选择由本应用导出的完整备份 ZIP");
+  await expect(backupImportFileHint).toContainText("库存 Excel 增删记录请从库存页导入");
   const beforeBackupImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟备份导入保存失败");
   const failedBackupChooserPromise = page.waitForEvent("filechooser");
@@ -2620,6 +2627,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "data screen explains the active backup import target before file selection",
         "data screen explains backup import merge behavior before file selection",
         "data screen explains export file use cases before backup import",
+        "data screen explains full backup ZIP versus inventory Excel import files",
         "backup zip fixture imports into the active account",
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",

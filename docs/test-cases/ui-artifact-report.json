@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T14:25:36.123Z",
+  "generatedAt": "2026-07-29T14:30:17.555Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "792f802e1ae9e25ae59defcbb2940946b64ac9152f5ac9f9de9153d359d68439"
+      "sha256": "3a08dfb0dc9fab5f0e14bb1dc36b40aef1da93d342f8fa267f0c0b5ee739a2ff"
     },
     {
       "file": "App.tsx",
-      "sha256": "2dcc1c4bbfe934b0afa4a02479bf18382a87e7f0b05898faed02a3af6d994f08"
+      "sha256": "cfbfb0fb1c99a5f3dccf6f2f9a19b30b2c83ed88a1594269f46a49b3b800c322"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "32dcefaa477e52d47630a71608537f9209538a46c35c0e90a2129a9dfa14dd1b"
+      "sha256": "850328157e08a16110d8f45a2d2373d4ace48ceabc581babb68291aa1ceb3b8c"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35067,
+      "bytes": 35355,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30469,
+      "bytes": 31191,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 26472,
+      "bytes": 26470,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78861,
+      "bytes": 79787,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 51632,
+      "bytes": 59831,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 58623,
+      "bytes": 58922,
       "width": 1081,
       "height": 1999
     }
@@ -189,7 +189,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 37,
+      "checkedCount": 38,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -261,7 +261,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 24,
+      "checkedCount": 25,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -297,7 +297,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 37,
+      "checkedCount": 38,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -369,7 +369,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 24,
+      "checkedCount": 25,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1513,6 +1513,7 @@
           "data screen shows current account low-stock summary",
           "data screen explains backup import target and merge behavior",
           "data screen explains inventory Excel versus full backup export use cases",
+          "data screen explains full backup ZIP versus inventory Excel import files",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
           "inventory export completion summarizes exported colors and bead totals",
@@ -1534,6 +1535,7 @@
           "data screen explains the active backup import target before file selection",
           "data screen explains backup import merge behavior before file selection",
           "data screen explains export file use cases before backup import",
+          "data screen explains full backup ZIP versus inventory Excel import files",
           "backup import completion summarizes imported inventory and pattern totals",
           "backup import save failure restores account data and clears busy state",
           "backup import with missing pattern image keeps pattern and reports image recovery warning",

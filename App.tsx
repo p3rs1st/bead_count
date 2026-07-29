@@ -3211,6 +3211,12 @@ export default function App() {
                   库存 Excel 适合补货核对；完整备份用于换机或迁移，并包含图纸记录和图片。
                 </Text>
               </View>
+              <View style={styles.dataTransferHint} accessibilityLabel="完整备份导入文件说明">
+                <Text style={styles.dataTransferHintTitle}>导入文件</Text>
+                <Text style={styles.dataTransferHintText}>
+                  请选择由本应用导出的完整备份 ZIP；库存 Excel 增删记录请从库存页导入。
+                </Text>
+              </View>
             </View>
             <Pressable
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
