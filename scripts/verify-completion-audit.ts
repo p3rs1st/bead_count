@@ -6529,6 +6529,13 @@ assert(/Convenient common workflows/.test(verificationDoc), "verification doc mu
 assert(/query-to-edit handoff/.test(verificationDoc), "verification doc must describe query-to-edit workflow evidence");
 assert(/Check whether inventory is sufficient for a pattern/.test(verificationDoc), "verification doc must include pattern sufficiency coverage");
 assert(/total missing bead count/.test(verificationDoc), "verification doc must describe pattern missing-count evidence");
+assert(
+  /npm run test:disabled-state-consistency/.test(verificationDoc) &&
+    /disabled-state consistency/.test(verificationDoc) &&
+    /disabled-state-consistency-report\.json/.test(verificationDoc),
+  "verification doc must include disabled-state consistency coverage",
+);
+assert(/24 total passed tests/.test(verificationDoc), "verification doc must describe the current Web UI run matrix size");
 assert(/Use downloaded pattern test cases/.test(verificationDoc), "verification doc must include downloaded pattern fixture coverage");
 assert(/pixelbeads-cute-cat\.webp/.test(verificationDoc), "verification doc must name the downloaded Pixelbeads fixture");
 assert(

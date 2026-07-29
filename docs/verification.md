@@ -20,7 +20,7 @@ Updated: 2026-07-29
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account and verifies transient inventory inputs reset before editing the new account. | Covered by web UI test |
 | Rename and delete accounts | `tests/web-ui.spec.ts` renames an account inline, deletes a non-active account, deletes the active account with automatic fallback to another account, and verifies the last remaining account cannot be deleted. | Covered by web UI test |
 | Import/export account content | Core test verifies workbook export, backup zip manifest, pattern image inclusion, and import merge; `tests/web-ui.spec.ts` downloads inventory Excel/full backup and imports a backup ZIP into another Web account. | Covered by core + web UI test |
-| No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; long-action buttons are disabled while busy; completion/errors and account actions are mirrored into an in-app notification bar; `scripts/verify-interaction-feedback.ts` pins those source contracts against saved Web UI evidence; recognition loops yield with `setTimeout(0)`. | Covered by source verifier + web UI notice tests; native runtime performance still pending |
+| No silent freeze on long actions | `App.tsx` uses `busy` labels for Excel import, inventory export, pattern selection/recognition, pattern export, backup import/export; long-action buttons are disabled while busy; completion/errors and account actions are mirrored into an in-app notification bar; `scripts/verify-interaction-feedback.ts` pins those source contracts against saved Web UI evidence; `scripts/verify-disabled-state-consistency.ts` pins complex disabled controls so visual, text, and accessibility disabled states stay aligned; recognition loops yield with `setTimeout(0)`. | Covered by source verifier + web UI notice tests; native runtime performance still pending |
 | Modern UI | Web UI screenshots are saved for desktop and mobile in `docs/test-cases/ui/`; tests verify no console errors, layout issues, screenshot substance, Web visual review status, and `scripts/verify-design-system.ts` pins source guardrails for radius, typography, palette variety, stable dimensions, touch targets, and readable inventory swatches. | Web visual/design review covered; native screen review still pending |
 | Run repeated tests to prove correctness | `docs/test-cases/local-audit-report.json` records the locally executable verification sweep, but native/manual cases still need real-device or stable-simulator execution before all behavior is repeatedly verified. | Local sweep covered; native/manual repetition pending |
 | Test all functions | Core, Web UI, native-contract, and manual-plan reports cover all function groups, but native picker, document picker, share sheet, gesture, and runtime responsiveness still need execution. | Partial until native/manual pass |
@@ -43,6 +43,7 @@ npm run test:ui-artifacts
 npm run test:visual-review
 npm run test:web-visual-review
 npm run test:interaction-feedback
+npm run test:disabled-state-consistency
 npm run test:design-system
 npm run test:native-contracts
 npm run test:native-file-helpers
@@ -139,6 +140,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/web-visual-review.json`
 - `docs/test-cases/web-visual-review-report.json`
 - `docs/test-cases/interaction-feedback-report.json`
+- `docs/test-cases/disabled-state-consistency-report.json`
 - `docs/test-cases/design-system-report.json`
 - `docs/test-cases/native-contract-report.json`
 - `docs/test-cases/native-file-helper-report.json`
@@ -425,7 +427,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Blocked or pending results intentionally keep final completion blocked until real device or simulator evidence is filled in.
 
 29. Local audit:
-   - Runs TypeScript checking plus core, UI artifact, visual review, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native result apply no-op verification, native result apply negative verification, native manual runbook, native manual handoff, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
+   - Runs TypeScript checking plus core, UI artifact, visual review, interaction feedback, disabled-state consistency, design system, native contract, native file helper, native bundle, native launch attempt, native unblocker, native device evidence, native fixture staging, native app launch prep, native case evidence capture, native result draft generation, native result apply no-op verification, native result apply negative verification, native manual runbook, native manual handoff, native direct build attempt, native readiness, manual plan, and manual-plan-negative verifiers.
    - Reuses the existing `docs/test-cases/android-emulator-probe-report.json` instead of repeating the known no-KVM headless emulator launch.
    - Verifies expected artifacts exist after each locally executable step.
    - Explicitly excludes fresh Playwright Web execution because it requires a running Expo Web server.
@@ -436,7 +438,7 @@ Generated cases in `scripts/verify-core.ts`:
 30. Web UI run report:
    - Runs `npx playwright test --reporter=json` through `npm run test:web-run-report` against `APP_URL`, defaulting to `http://localhost:8082`.
    - Requires an already running Expo Web server, matching `npm run test:web`.
-   - Verifies the expected desktop/mobile project matrix and 10 Playwright UI test titles, for 20 total passed tests.
+   - Verifies the expected desktop/mobile project matrix and 12 Playwright UI test titles, for 24 total passed tests.
    - Saves `docs/test-cases/web-ui-run-report.json`.
    - This strengthens saved Web execution evidence but still does not execute native picker, share-sheet, gesture, or real-device visual review cases.
 
