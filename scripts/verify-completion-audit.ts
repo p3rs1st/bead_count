@@ -675,7 +675,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 38,
+    sourceCheckCount: 39,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -889,6 +889,7 @@ const expectedFeatureEntryEvidence = [
       "low stock replenishment target can be reset to default",
       "fractional low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
+      "low stock replenishment notice summarizes target and total amount",
       "low stock replenishment action exposes an explicit batch-fill label",
       "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
       "inventory filter summary shows filtered color and bead totals",
@@ -902,6 +903,7 @@ const expectedFeatureEntryEvidence = [
       "reselecting the active account preserves transient inventory inputs",
       "account creation save failure keeps typed name and active account",
       "account creation exposes an explicit create-and-switch label",
+      "account creation completion summarizes empty account totals",
       "new account name input can be cleared after save failure",
       "account switch save failure keeps active account and transient inputs",
       "account switch controls expose current-account selected state",

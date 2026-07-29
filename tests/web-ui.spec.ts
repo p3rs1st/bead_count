@@ -1090,6 +1090,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   const fillLowStockToBatchButton = page.getByRole("button", { name: "填入低库存补货到批量输入" });
   await fillLowStockToBatchButton.click();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
+  await expect(operationNotice(page)).toContainText("已填入 2 种低库存颜色，补到 12 个共需 7 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nB2 F08 2");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +7");
 
@@ -1108,6 +1109,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await fillLowStockToBatchButton.click();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
+  await expect(operationNotice(page)).toContainText("已填入 1 种低库存颜色，补到 10 个共需 3 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
@@ -1290,6 +1292,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await newAccountNameInput.fill("新账号");
   await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(operationNotice(page)).toContainText("账号已创建");
+  await expect(operationNotice(page)).toContainText("新账号 · 0 色、0 个拼豆、0 张图纸、0 个图纸用量");
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
   await expect(singleMardInput).toHaveValue("");
   await expect(singleCocoInput).toHaveValue("");
@@ -1393,6 +1396,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock replenishment target can be reset to default",
         "fractional low stock replenishment target shows default-value hint",
         "low stock warning can generate replenishment batch rows",
+        "low stock replenishment notice summarizes target and total amount",
         "low stock replenishment action exposes an explicit batch-fill label",
         "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
         "inventory filter summary shows filtered color and bead totals",
@@ -1422,6 +1426,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation save failure keeps typed name and active account",
         "account creation and switch through UI",
         "account creation exposes an explicit create-and-switch label",
+        "account creation completion summarizes empty account totals",
         "account switch save failure keeps active account and transient inputs",
         "account switch controls expose current-account selected state",
         "account switch completion summarizes inventory and pattern totals",

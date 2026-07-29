@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T02:50:24.830Z",
+  "generatedAt": "2026-07-29T02:59:18.276Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "22926b5787c49935d9715459c3226da6632e07b940bfd67c92e45311e42ad33d"
+      "sha256": "7da88706af197e12e17a55263e31cbba9dd3754d5cf2178138782b068ac83c34"
     },
     {
       "file": "App.tsx",
-      "sha256": "da57a681359ff2eb76849b39309c5be954c1b3ad40dc1f7034ff1e6c73b63dfb"
+      "sha256": "db70c2c32c164b82632ee06a328f951577c8e81947d9b5571a963a6e009a624d"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cb9c1816ab79c075dff5a5fb2f021da8ef51733cd7c4f059f1fbe1001354c821"
+      "sha256": "cbe1b7bb22065fb4c5a5ef609b31dad5afc84e1811df28dbb2c2098b0597cee6"
     }
   ],
   "contracts": [
@@ -293,6 +293,7 @@
           "checkedItems": [
             "reselecting the active account preserves transient inventory inputs",
             "account creation save failure keeps typed name and active account",
+            "account creation completion summarizes empty account totals",
             "account switch save failure keeps active account and transient inputs",
             "account switch completion summarizes inventory and pattern totals"
           ],

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T02:50:23.221Z",
+  "generatedAt": "2026-07-29T02:59:16.693Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "30116f8930fc2f3bc5d1acd368fd4cece3793bffc376d6a3b8d8f047df81fa53"
+      "sha256": "dbddb5ae19f9a10a31aa424680e315cced08790afbc46058a439eb92348b08eb"
     },
     {
       "file": "App.tsx",
-      "sha256": "da57a681359ff2eb76849b39309c5be954c1b3ad40dc1f7034ff1e6c73b63dfb"
+      "sha256": "db70c2c32c164b82632ee06a328f951577c8e81947d9b5571a963a6e009a624d"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cb9c1816ab79c075dff5a5fb2f021da8ef51733cd7c4f059f1fbe1001354c821"
+      "sha256": "cbe1b7bb22065fb4c5a5ef609b31dad5afc84e1811df28dbb2c2098b0597cee6"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31589,
+      "bytes": 31361,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 67,
+      "checkedCount": 69,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 67,
+      "checkedCount": 69,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -901,7 +901,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 38
+        "sourceCheckCount": 39
       }
     ],
     "busyInteractionReports": [
@@ -1141,6 +1141,7 @@
           "low stock replenishment target can be reset to default",
           "fractional low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
+          "low stock replenishment notice summarizes target and total amount",
           "low stock replenishment action exposes an explicit batch-fill label",
           "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
           "inventory filter summary shows filtered color and bead totals",
@@ -1154,6 +1155,7 @@
           "reselecting the active account preserves transient inventory inputs",
           "account creation save failure keeps typed name and active account",
           "account creation exposes an explicit create-and-switch label",
+          "account creation completion summarizes empty account totals",
           "new account name input can be cleared after save failure",
           "account switch save failure keeps active account and transient inputs",
           "account switch controls expose current-account selected state",

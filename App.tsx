@@ -1070,17 +1070,17 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    const rows = activeData.inventory
+    const lowStockRows = activeData.inventory
       .filter((item) => item.count < lowStockTarget)
-      .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right))
-      .map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`);
-    if (!rows.length) {
+      .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right));
+    if (!lowStockRows.length) {
       notify('库存已充足', `没有低于 ${lowStockTarget} 个的颜色。`, 'info');
       return;
     }
-    setBatchCodes(rows.join('\n'));
+    const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);
+    setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\n'));
     setBatchDelta('');
-    notify('已生成补库存记录', `已填入 ${rows.length} 种低库存颜色。`, 'info');
+    notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${totalReplenish} 个。`, 'info');
   };
 
   const onImportExcel = async () => {
@@ -1654,7 +1654,7 @@ export default function App() {
       setAccountName('');
       resetTransientInputs();
       setTab('inventory');
-      notify('账号已创建', account.name);
+      notify('账号已创建', `${account.name} · ${describeAccountData(emptyAccountData())}`);
     });
   };
 
