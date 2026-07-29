@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T06:36:56.065Z",
+  "generatedAt": "2026-07-29T06:43:00.149Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "7d684cdd2deedaf76be826372a83f8902c6fc6eb15552f2357b3ab012e68479d"
+      "sha256": "ec55384a9b0c56864bb208ebae53fb9100e47188c170b1d2ff3d87ad342b3d97"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "50581c42c3f7bff5f0733d8f34a984a1a73ec2f3c60fa5ed1238638921de6980"
+      "sha256": "30df8f4b8b8e3355edd9362d7324eb77b2a39f1a65a50b774b839b5377508cfb"
     }
   ],
   "contracts": [
@@ -140,7 +140,7 @@
     {
       "id": "excel-import-feedback",
       "requirement": "Excel import exposes selection, parsing, and save busy phases with success, cancellation, or parse failure feedback.",
-      "sourceCheckCount": 13,
+      "sourceCheckCount": 15,
       "reportEvidence": [
         {
           "reports": [
@@ -150,7 +150,9 @@
           "checkedItems": [
             "visible completion notice after Excel import",
             "Excel import save failure restores inventory and clears busy state",
-            "empty Excel import shows actionable failure notice and preserves inventory"
+            "Excel import save failure preserves active account data snapshot",
+            "empty Excel import shows actionable failure notice and preserves inventory",
+            "empty Excel import preserves active account data snapshot"
           ],
           "reportCount": 2
         },

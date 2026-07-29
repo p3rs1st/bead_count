@@ -238,7 +238,9 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "Excel import shows busy live region before file selection completes" },
       { file: "tests/web-ui.spec.ts", snippet: "Excel import shows parsing and save busy phases after fixture selection" },
       { file: "tests/web-ui.spec.ts", snippet: "Excel import save failure restores inventory and clears busy state" },
+      { file: "tests/web-ui.spec.ts", snippet: "Excel import save failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "empty Excel import shows actionable failure notice and preserves inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "empty Excel import preserves active account data snapshot" },
     ],
     reportEvidence: [
       {
@@ -246,7 +248,9 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "visible completion notice after Excel import",
           "Excel import save failure restores inventory and clears busy state",
+          "Excel import save failure preserves active account data snapshot",
           "empty Excel import shows actionable failure notice and preserves inventory",
+          "empty Excel import preserves active account data snapshot",
         ],
       },
       {

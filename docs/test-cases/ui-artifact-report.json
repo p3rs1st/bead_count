@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T06:36:54.496Z",
+  "generatedAt": "2026-07-29T06:42:58.522Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4ef0f91de37aaf19ef458af06a952dc2297e6734c2ee382d0a01de9ef9df144e"
+      "sha256": "f3452c652dad300b9f6d5f26c76f0f7e0806a437fb4aa1dbe522389e71d3a9ae"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "50581c42c3f7bff5f0733d8f34a984a1a73ec2f3c60fa5ed1238638921de6980"
+      "sha256": "30df8f4b8b8e3355edd9362d7324eb77b2a39f1a65a50b774b839b5377508cfb"
     },
     {
       "file": "src/lib/files.ts",
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125425,
+      "bytes": 126954,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 73041,
+      "bytes": 72080,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 50455,
+      "bytes": 49876,
       "width": 1081,
       "height": 1999
     }
@@ -200,7 +200,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import-report.json",
       "project": "desktop",
       "kind": "excel-import-report",
-      "checkedCount": 11,
+      "checkedCount": 13,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -299,7 +299,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import-report.json",
       "project": "mobile",
       "kind": "excel-import-report",
-      "checkedCount": 11,
+      "checkedCount": 13,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -606,7 +606,11 @@
           "mobile-excel-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "Excel import save failure restores inventory and clears busy state"
+        "checkedItems": [
+          "Excel import save failure restores inventory and clears busy state",
+          "Excel import save failure preserves active account inventory snapshot",
+          "Excel import save failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "empty-excel-import",
@@ -616,7 +620,11 @@
           "mobile-excel-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "empty Excel import shows actionable failure notice and preserves inventory"
+        "checkedItems": [
+          "empty Excel import shows actionable failure notice and preserves inventory",
+          "empty Excel import preserves active account inventory snapshot",
+          "empty Excel import preserves active account data snapshot"
+        ]
       },
       {
         "id": "pattern-actions",

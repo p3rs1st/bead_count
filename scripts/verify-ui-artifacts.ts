@@ -214,8 +214,10 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "visible completion notice after Excel import",
     "Excel import save failure restores inventory and clears busy state",
     "Excel import save failure preserves active account inventory snapshot",
+    "Excel import save failure preserves active account data snapshot",
     "empty Excel import shows actionable failure notice and preserves inventory",
     "empty Excel import preserves active account inventory snapshot",
+    "empty Excel import preserves active account data snapshot",
   ],
   "pattern-actions-report": [
     "pattern detail action entry through UI",
@@ -507,13 +509,21 @@ const completionNoticeCoverage = [
     id: "excel-import-save-failure",
     action: "Excel inventory import save failure",
     reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
-    checkedItem: "Excel import save failure restores inventory and clears busy state",
+    checkedItems: [
+      "Excel import save failure restores inventory and clears busy state",
+      "Excel import save failure preserves active account inventory snapshot",
+      "Excel import save failure preserves active account data snapshot",
+    ],
   },
   {
     id: "empty-excel-import",
     action: "empty Excel inventory import",
     reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
-    checkedItem: "empty Excel import shows actionable failure notice and preserves inventory",
+    checkedItems: [
+      "empty Excel import shows actionable failure notice and preserves inventory",
+      "empty Excel import preserves active account inventory snapshot",
+      "empty Excel import preserves active account data snapshot",
+    ],
   },
   {
     id: "pattern-actions",

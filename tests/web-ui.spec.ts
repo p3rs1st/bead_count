@@ -1777,6 +1777,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("默认账号 · 3 色 · 30 个")).toBeVisible();
 
+  const beforeExcelImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟 Excel 导入保存失败");
   const failedImportChooserPromise = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
@@ -1807,6 +1808,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
     { mard: "C5", count: 10 },
     { mard: "F2", count: 10 },
   ]);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeExcelImportFailure);
   await restoreStateSave(page);
 
   const fileChooserPromise = page.waitForEvent("filechooser");
@@ -1840,30 +1842,14 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await expect(page.getByText("B2 / F08")).toBeVisible();
   await expect(page.getByText("20", { exact: true }).first()).toBeVisible();
 
-  const inventorySnapshotBeforeEmptyImport = await page.evaluate((storageKey: string) => {
-    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
-      activeAccountId?: string;
-      dataByAccount?: Record<string, { inventory?: Array<{ mard?: string; coco?: string; count?: number }> }>;
-    };
-    return (saved.dataByAccount?.[saved.activeAccountId as string]?.inventory ?? [])
-      .map((item) => ({ mard: item.mard, coco: item.coco, count: item.count }))
-      .sort((left, right) => String(left.mard).localeCompare(String(right.mard)));
-  }, STORAGE_KEY);
+  const beforeEmptyExcelImport = await snapshotActiveAccountData(page);
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_EMPTY_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("请填写 MARD 或 COCO，并填写非 0 整数数量。");
   await expect(page.getByText("默认账号 · 3 色 · 49 个")).toBeVisible();
-  await expect(page.evaluate((storageKey: string) => {
-    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
-      activeAccountId?: string;
-      dataByAccount?: Record<string, { inventory?: Array<{ mard?: string; coco?: string; count?: number }> }>;
-    };
-    return (saved.dataByAccount?.[saved.activeAccountId as string]?.inventory ?? [])
-      .map((item) => ({ mard: item.mard, coco: item.coco, count: item.count }))
-      .sort((left, right) => String(left.mard).localeCompare(String(right.mard)));
-  }, STORAGE_KEY)).resolves.toEqual(inventorySnapshotBeforeEmptyImport);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeEmptyExcelImport);
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-excel-import.png`),
@@ -1884,8 +1870,10 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
         "visible completion notice after Excel import",
         "Excel import save failure restores inventory and clears busy state",
         "Excel import save failure preserves active account inventory snapshot",
+        "Excel import save failure preserves active account data snapshot",
         "empty Excel import shows actionable failure notice and preserves inventory",
         "empty Excel import preserves active account inventory snapshot",
+        "empty Excel import preserves active account data snapshot",
       ],
       dialogMessages,
       excelFixture: path.relative(process.cwd(), WEB_IMPORT_EXCEL_PATH),

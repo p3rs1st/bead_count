@@ -10,8 +10,10 @@
     "visible completion notice after Excel import",
     "Excel import save failure restores inventory and clears busy state",
     "Excel import save failure preserves active account inventory snapshot",
+    "Excel import save failure preserves active account data snapshot",
     "empty Excel import shows actionable failure notice and preserves inventory",
-    "empty Excel import preserves active account inventory snapshot"
+    "empty Excel import preserves active account inventory snapshot",
+    "empty Excel import preserves active account data snapshot"
   ],
   "dialogMessages": [],
   "excelFixture": "docs/test-cases/ui/web-import-deltas.xlsx",
