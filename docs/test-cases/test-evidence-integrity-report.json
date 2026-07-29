@@ -1,0 +1,2588 @@
+{
+  "generatedAt": "2026-07-29T18:58:46.747Z",
+  "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-test-evidence-integrity.ts",
+      "sha256": "925e4bd6340072b307bf11bff20626875077a94e931d1e30ab639f1167a93296"
+    }
+  ],
+  "fileCount": 317,
+  "countsByExtension": {
+    ".json": 64,
+    ".txt": 180,
+    ".md": 1,
+    ".png": 28,
+    ".err": 10,
+    ".log": 8,
+    ".pid": 8,
+    ".jpg": 6,
+    ".webp": 1,
+    ".zip": 8,
+    ".xlsx": 3
+  },
+  "totalBytes": 7025291,
+  "allowedEmptyFiles": [
+    "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-start-server.txt",
+    "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-adb-start-server.txt",
+    "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-screencap-initial.err",
+    "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-adb-start-server.txt",
+    "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial.err",
+    "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-uiautomator-status.txt",
+    "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-adb-start-server.txt",
+    "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-adb-start-server.txt",
+    "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-err-tail.txt",
+    "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe-err-tail.txt",
+    "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe.err",
+    "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator.err"
+  ],
+  "allowedInvalidSignatureFiles": [
+    "docs/test-cases/ui/web-invalid-backup.zip"
+  ],
+  "files": [
+    {
+      "file": "docs/test-cases/android-emulator-probe-report.json",
+      "extension": ".json",
+      "bytes": 14203,
+      "sha256": "08f2b326d1d41a590e188461949cebdfc5721670b20c2c38f107370aea70e7c0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/completion-audit-report.json",
+      "extension": ".json",
+      "bytes": 136992,
+      "sha256": "8ee1b6f0b6514d0edceae0d63d843e88145b951cbcf2510ecf1a9e0ffb5ea19b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/core-report.json",
+      "extension": ".json",
+      "bytes": 12313,
+      "sha256": "d4ebb53892c6d43ebdd87a6daeab26f533bface360cfafc8701fea7b32f6740b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/design-system-report.json",
+      "extension": ".json",
+      "bytes": 1956,
+      "sha256": "9094193ee8a28a68d95fa575e9a99dd5521e2d5848afdeb7110cd226638cf8b0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/disabled-state-consistency-report.json",
+      "extension": ".json",
+      "bytes": 5073,
+      "sha256": "a0ae8cb300baaee60c121f8b3d54813c292b17bcbcae620853f883b3123b3f75",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/interaction-feedback-report.json",
+      "extension": ".json",
+      "bytes": 28755,
+      "sha256": "5eab7db78526dddd81cfc3f3792e3f5282b762b6623bbb1265e180614131e621",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/interactive-accessibility-report.json",
+      "extension": ".json",
+      "bytes": 8714,
+      "sha256": "f44c994da1e37a7ffdd45e306479c364634d4c2bff894bac0ccca989f7e8f0ba",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/local-audit-report.json",
+      "extension": ".json",
+      "bytes": 27775,
+      "sha256": "1fc24ab911d34c59687d1190d6b67fa53c39342443d53676c947679e7c4daf2b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan-negative-report.json",
+      "extension": ".json",
+      "bytes": 51177,
+      "sha256": "dd3e22513f2e29ce3c8baf725ab25d3a0c9bb2eb7aeec49b2564bac6dc38ca38",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan-report.json",
+      "extension": ".json",
+      "bytes": 42764,
+      "sha256": "d05df07976a95eaaa639d86ae47ac6a3ed66ea7c3240a83efe54b2f3e8d1ea5f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "extension": ".json",
+      "bytes": 19349,
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.device-draft.json",
+      "extension": ".json",
+      "bytes": 35858,
+      "sha256": "0aad965d9642aa1af89e7e2fe9c56351340ca2b8aa307ee26457f6a5111b9afb",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.json",
+      "extension": ".json",
+      "bytes": 49302,
+      "sha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.template.json",
+      "extension": ".json",
+      "bytes": 2397,
+      "sha256": "83117c9984505af7e6441711b7bec88eaf10b1b3e95efd8081980c56c1c3c64e",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-app-launch-prep-report.json",
+      "extension": ".json",
+      "bytes": 1689,
+      "sha256": "63f9ed9cffe69deb5f8d03f6552efca6bca0788e59e9a98c01847caa05cc85c8",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-bundle-report.json",
+      "extension": ".json",
+      "bytes": 2849,
+      "sha256": "fdc044ca3c92ac37ac203bf6185ca1377f70d1543b9e4606cfa0d71e37698015",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-case-evidence-capture-report.json",
+      "extension": ".json",
+      "bytes": 3621,
+      "sha256": "ef9e05b86e4d2b5872f3656d49e4147dde59f199c7836fba16701f57d03575fa",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-contract-report.json",
+      "extension": ".json",
+      "bytes": 3374,
+      "sha256": "6dc96238b754a7e860cb3205af32211628604c82b64d2a53590d145381aa4b48",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence-report.json",
+      "extension": ".json",
+      "bytes": 2430,
+      "sha256": "cae6c801952423ded25e3dc1ec6cfb819597331e346cb786ff46df532cdf26a4",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/adb-devices.txt",
+      "extension": ".txt",
+      "bytes": 133,
+      "sha256": "b28f5a4381ec5acc555e34a1d247cc61e10f2b162006c727c047628d4f687373",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "extension": ".txt",
+      "bytes": 1449,
+      "sha256": "f7bea8cb5c204deeaab6fbf1d4a8f64c7f8da1f290a4a18f36372adc8249a60e",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "extension": ".txt",
+      "bytes": 2613,
+      "sha256": "3378d8e34e0532d11f6401fc54c4f536464359244b8a6531ce898e7a07c2650c",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "extension": ".txt",
+      "bytes": 1704,
+      "sha256": "78a301fe259b060c89bd895fc6c77af0dbac15911c7063cd38dfc6b32f60c5f4",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "extension": ".txt",
+      "bytes": 1342,
+      "sha256": "a700a748968a47633b9638fc58e7cbf61a7f4fa1ebf3c57eb8345b530b539977",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "extension": ".txt",
+      "bytes": 1205,
+      "sha256": "a8b1b25dc7ca33686608ba7e843d6f361f15fbe9f623ca18f4899f9bd2ed58e4",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "extension": ".txt",
+      "bytes": 1231,
+      "sha256": "9f72eb4a2dc3d85afd9ac82ffa26690beaee2df1964905ce82176bf147b21155",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "extension": ".txt",
+      "bytes": 1653,
+      "sha256": "03a462d041f30426e7bcf462be56457816c4c813525abf9918745924d4e0034d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "extension": ".txt",
+      "bytes": 1307,
+      "sha256": "a11ced1d70eb1f409f6722670e19e14d991ad33c483c2ce4df3522a94713f981",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-direct-build-attempt-report.json",
+      "extension": ".json",
+      "bytes": 14527,
+      "sha256": "59f5f079244dde6f38759342832f94f8a505b2285fcfe2116b124b60ed23352b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-file-helper-report.json",
+      "extension": ".json",
+      "bytes": 6056,
+      "sha256": "8de9370da5cb19de88911103f7f9902047e8b10ea7b429cd37590f66f1b9e0e2",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-fixture-staging-report.json",
+      "extension": ".json",
+      "bytes": 7064,
+      "sha256": "3be2f474def805c5e94a7d5ded70d5419496051637135d9f0fd998c1d84a4431",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-launch-attempt-report.json",
+      "extension": ".json",
+      "bytes": 77937,
+      "sha256": "661957c64333fcfec5b9c358972d1c66eca4211b56d4b106d22f34b3eea217f1",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "extension": ".json",
+      "bytes": 48919,
+      "sha256": "61cdbb55355dfca25445acebaed309b5c8f73dce922ef3c3e550e1e21ca61eec",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-manual-handoff-report.json",
+      "extension": ".json",
+      "bytes": 19534,
+      "sha256": "35357314319641b4deb00093ba1d8cea42ce5eaaf5c0553d063445e0d6e31dde",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
+      "extension": ".json",
+      "bytes": 14597,
+      "sha256": "a01054a9c51532e3423e38a917fcd1549a314d646b0f5dd2570491e8d64b04af",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-apply-report.json",
+      "extension": ".json",
+      "bytes": 2002,
+      "sha256": "d80bfd9340fd4266e8595136493b81d24f8c01dcfe03fc4b20c8113f530d4a7d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-draft-report.json",
+      "extension": ".json",
+      "bytes": 16147,
+      "sha256": "922baba3be82b2134a6f0bd4b5b2ddbb37c061b1d673181eebf45c6f7ee2d2d5",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-manual-runbook-report.json",
+      "extension": ".json",
+      "bytes": 28533,
+      "sha256": "8c072f33b768057c4b11eaa1044f0f60f400e103122cd2a92f5d9dff0fe2b6cc",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-manual-runbook.md",
+      "extension": ".md",
+      "bytes": 33769,
+      "sha256": "4a450f7e8141c0f26aafd040b19f903a28fed40a1daf1c17235bcd701c0064b2",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-readiness-report.json",
+      "extension": ".json",
+      "bytes": 18045,
+      "sha256": "88cb9f09d1c7098a760507193f04b318e6041c23317a4dd1550b9ecbd5dbdfec",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-attempt-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 26,
+      "sha256": "99264037bc7ccc02ab3503c79aca7e74cb3f3e58a03da8430bf0979cb9672281",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-bootanim.txt",
+      "extension": ".txt",
+      "bytes": 20,
+      "sha256": "a7d0391f2b9ecc7dc302d6ca042251f413b26e1f1ee29d396e7db3df0701640f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-install-attempt.txt",
+      "extension": ".txt",
+      "bytes": 1412,
+      "sha256": "160e91a345268d09f144751d03a2ab812a87d2ca55a95d8ec558134c0ae3660d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-logcat-tail.txt",
+      "extension": ".txt",
+      "bytes": 23,
+      "sha256": "3ac98e1b3dca881f7dd64bfe98388694b4c4af23988443a9d3ac9dc7ab771f22",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-pm-app-after-install.txt",
+      "extension": ".txt",
+      "bytes": 20,
+      "sha256": "a7d0391f2b9ecc7dc302d6ca042251f413b26e1f1ee29d396e7db3df0701640f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-pm-settings-after-install.txt",
+      "extension": ".txt",
+      "bytes": 20,
+      "sha256": "a7d0391f2b9ecc7dc302d6ca042251f413b26e1f1ee29d396e7db3df0701640f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-sys-boot-completed.txt",
+      "extension": ".txt",
+      "bytes": 20,
+      "sha256": "a7d0391f2b9ecc7dc302d6ca042251f413b26e1f1ee29d396e7db3df0701640f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-system-server-pid.txt",
+      "extension": ".txt",
+      "bytes": 20,
+      "sha256": "a7d0391f2b9ecc7dc302d6ca042251f413b26e1f1ee29d396e7db3df0701640f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-api30-release/android-api30-release-version.txt",
+      "extension": ".txt",
+      "bytes": 14,
+      "sha256": "8f0acf19b9cbb9670c5e483a0fd471ca6603474e6fc4558565f14ba5cefe4c57",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-after-45s.png",
+      "extension": ".png",
+      "bytes": 6358,
+      "sha256": "2a5df6816793815669d72be08b3ada68c9805d21e9bf9e4d41d487ec61006aa7",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-am-start.txt",
+      "extension": ".txt",
+      "bytes": 287,
+      "sha256": "937c1876d5e74084fdd06dcd413327cae48adf5f81fbfa6b18d600fbb443ce64",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-activity-top.txt",
+      "extension": ".txt",
+      "bytes": 42,
+      "sha256": "a0ebb353685509e1d7a0cf16890736d862e7cf95ccf4b44ea53695cf9ee25206",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-activity.txt",
+      "extension": ".txt",
+      "bytes": 21988,
+      "sha256": "f9fea37e4caa00e7ce8215aafb6a76f7f2e8095f0a2251d72f4b4da328f86fd3",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-processes.txt",
+      "extension": ".txt",
+      "bytes": 133,
+      "sha256": "27b072c6d568e696aec69a55dad6ec03b1a682c9f89b7211da94d61301c361d2",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-dumpsys-window.txt",
+      "extension": ".txt",
+      "bytes": 30889,
+      "sha256": "f4c1b18092667651a2783c05ac2ecbcbe7f26c40f87428f7fcc342f50c7e914c",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-gfxinfo.txt",
+      "extension": ".txt",
+      "bytes": 131,
+      "sha256": "0e3fdc4d288c53e65e054a6b85dc92b1201976297b307907115cbbe2ddd71d01",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-install-attempt.txt",
+      "extension": ".txt",
+      "bytes": 226,
+      "sha256": "ddbe70986b5f39f79619de40c8b4324df45933be9382b4a397927ba533640422",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-logcat-app-related.txt",
+      "extension": ".txt",
+      "bytes": 95656,
+      "sha256": "bc7ad43012a1f71ff0b6141fd54a4759348892399dfc22ad14468f0a46b91a4d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-logcat-tail.txt",
+      "extension": ".txt",
+      "bytes": 158339,
+      "sha256": "acba268aaa202131654e8c0eb215940fad105d419db6b0e1a99bc232edf4f64b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 25,
+      "sha256": "0dd9d82ca9d9210fe1d35f2d6495fbaa8c2b15a1ac501d6292f9fb89006b00d0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-package.txt",
+      "extension": ".txt",
+      "bytes": 9196,
+      "sha256": "25770f70cfc15975d3e2a0f93770dcd5756007c8231d64685bb95069d1c931c6",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-pidof-app.txt",
+      "extension": ".txt",
+      "bytes": 13,
+      "sha256": "0e3b3ec3bfa367fcd830e36d89e86850e2e8ab531f7131cd7474741e87786a16",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-pm-app-after-install.txt",
+      "extension": ".txt",
+      "bytes": 117,
+      "sha256": "010ef2ce176984ac2a7632a48092d43e4803cd545702d5b3cc01bb11977f261d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-preflight.txt",
+      "extension": ".txt",
+      "bytes": 275,
+      "sha256": "4bb25fecd8f09a7efe5370d81690e37bb98edaec088977af341790822625239f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-resolve-activity.txt",
+      "extension": ".txt",
+      "bytes": 123,
+      "sha256": "500259a18722341f0c218906430d10051bf18465cf62a0872b6c1c7d2032ed63",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-screencap-after-45s-status.txt",
+      "extension": ".txt",
+      "bytes": 23,
+      "sha256": "920e6f8509236c8d242d3af944d632a82680f6e0f084669cf2359241a7133aa7",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-direct-start/android-api35-direct-start-sys-boot-completed-after-install.txt",
+      "extension": ".txt",
+      "bytes": 15,
+      "sha256": "826d91ec55c66632623aa54f91a839262709f13b5213e8395e2e425762622112",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-start-server.txt",
+      "extension": ".txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-wait.txt",
+      "extension": ".txt",
+      "bytes": 1706,
+      "sha256": "f076cdcb11cc8d44b090c289ebc5476097d116be269b44f989672aefbdb5dd10",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-am-start.txt",
+      "extension": ".txt",
+      "bytes": 196,
+      "sha256": "b04a6b4420eb4023aa5431578013572b91fc0d36266333c92f5d73e19302a308",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-boot-wait.txt",
+      "extension": ".txt",
+      "bytes": 3103,
+      "sha256": "d2aad558ac0d561f3c7ace989dc528a0be9c72b7823c0c75f3dce55a5db8ca5b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-cleanup.txt",
+      "extension": ".txt",
+      "bytes": 35,
+      "sha256": "c8688fc34ee1d36f2e975dad0607555ba84d8951ccb39e69b7ab7a5d159ec81f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-dumpsys-activity.txt",
+      "extension": ".txt",
+      "bytes": 26485,
+      "sha256": "9ad91fc1e575ceb3ae2fe8a97086f40fd36670a413afaf35ab99ec2038927d2d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-dumpsys-window.txt",
+      "extension": ".txt",
+      "bytes": 41219,
+      "sha256": "b4c9c3b44cc7e9b6d7385bd5409cafa3c3c19e7451f078db38802dd2084127b0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-emulator-err-tail.txt",
+      "extension": ".txt",
+      "bytes": 224,
+      "sha256": "d1af212f116f7ec83a335e3288615236c6f72e23168828cbc72b4f86f30ff4ef",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-emulator-log-tail.txt",
+      "extension": ".txt",
+      "bytes": 7913,
+      "sha256": "4e37cfe8d5652085fe9689ad9c1f1caa106f9f89fbd8207f1c353a3183710648",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-emulator.err",
+      "extension": ".err",
+      "bytes": 224,
+      "sha256": "d1af212f116f7ec83a335e3288615236c6f72e23168828cbc72b4f86f30ff4ef",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-emulator.log",
+      "extension": ".log",
+      "bytes": 106405,
+      "sha256": "7c250a42efaefdb0843c34da8cd20b36597cb31d87e094dc34b227af2586b386",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-emulator.pid",
+      "extension": ".pid",
+      "bytes": 8,
+      "sha256": "c7ebd3eac9f2ea5db48b1240556a94f0e4b90d71c5cf5f6ab25a3bad3927338e",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-final-status.txt",
+      "extension": ".txt",
+      "bytes": 372,
+      "sha256": "b5bea847a54a44dc6ea482a5fde9ae07c13b177cc6629fd2c15c729246935d87",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-gfxinfo.txt",
+      "extension": ".txt",
+      "bytes": 3732,
+      "sha256": "338e1cde0f793ef36bc93b55a751b869b0934f980f15b812e27b409506c1ffb3",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-install.txt",
+      "extension": ".txt",
+      "bytes": 172,
+      "sha256": "74a5ae5d674a1cb3545a0096a46b1f76b0419860e5634c20210e17b187c225ed",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-local-libs-path.txt",
+      "extension": ".txt",
+      "bytes": 1066,
+      "sha256": "e17f85ae4c63610d13a45e8b7673d896078f7d10197df0cfe595461a28823d61",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-logcat-tail.txt",
+      "extension": ".txt",
+      "bytes": 74223,
+      "sha256": "b20323dbd0689552943cb368ba6ff20f448093ca72794188f751fa30af7de777",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 26,
+      "sha256": "7adbea75c067128f4c87f18761eb3788885feac7ad721e590626ae440cf36925",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-pidof-app.txt",
+      "extension": ".txt",
+      "bytes": 17,
+      "sha256": "ada3f712994c7e1d936a4d12870d55b71f92b6421587bd0d946d14c31d7afe5c",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-postinstall.txt",
+      "extension": ".txt",
+      "bytes": 4655,
+      "sha256": "d8103700a9824145cefb4ff1ae0b44f63953d6141580029890825a52ff449849",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-preflight.txt",
+      "extension": ".txt",
+      "bytes": 87,
+      "sha256": "e450bda592c45c35358626b41b46e452a3d5fd863d7d406a44ae3c2355d0732b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-prekill.txt",
+      "extension": ".txt",
+      "bytes": 62,
+      "sha256": "4bf7de3d2456fc259ba62c7df8b78e764b1f9c7ba09fb65b2aaba32e84289797",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-service-preinstall.txt",
+      "extension": ".txt",
+      "bytes": 419,
+      "sha256": "cd19a78ac26ef6e2c4783c193bb83b2cadab82064b1b71a969600411af9350c2",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-adb-start-server.txt",
+      "extension": ".txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-adb-wait.txt",
+      "extension": ".txt",
+      "bytes": 17,
+      "sha256": "72ca8fab68e4041a9bc6c209d91f993bfe42150cd87fd8fe59be0e1b341275f5",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-am-start.txt",
+      "extension": ".txt",
+      "bytes": 192,
+      "sha256": "fdacd2d662ee78b0f7a1e664be94add4adf7a6a314c2fecc5d0bc6c4b14130b0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-boot-wait.txt",
+      "extension": ".txt",
+      "bytes": 1970,
+      "sha256": "2c59362790ce8663fe0755e4d52beec88a6cc547769dafa5a03b9f170ef3f0c2",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-activity.txt",
+      "extension": ".txt",
+      "bytes": 32798,
+      "sha256": "96cfdf93de6cdd048cb398d2ebef5a213813716f21ded82293a927da2a5056d6",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-dumpsys-window.txt",
+      "extension": ".txt",
+      "bytes": 17914,
+      "sha256": "0db9ca026d9d94f4ce39fb89ad43282678ac5ab8982c6ef9540db2f52e930bde",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-emulator.err",
+      "extension": ".err",
+      "bytes": 224,
+      "sha256": "ab670fad64644f69fb02202439ecbd44e1afac957e6d7f7f6b1664e0d91767c5",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-emulator.log",
+      "extension": ".log",
+      "bytes": 99028,
+      "sha256": "f09f3ed460fc033f5080a3f4d48cdb5625683baecbce5eafb962329dd19766b0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-emulator.pid",
+      "extension": ".pid",
+      "bytes": 8,
+      "sha256": "8855c72fd7f7bea204edc23013aaff3a4103c9007e9cf4250d9139635b87221a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-final-status.txt",
+      "extension": ".txt",
+      "bytes": 517,
+      "sha256": "f360b7cf85f759ae05b3c3d3fc93777b36df9a00707e9dc0771fd85d19c05d2a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-gfxinfo.txt",
+      "extension": ".txt",
+      "bytes": 130,
+      "sha256": "1102eeb41a4ad78069f3e620de47039a29d81fd1e9d21542ec2774dbbd03798f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-initial.png",
+      "extension": ".png",
+      "bytes": 6358,
+      "sha256": "2a5df6816793815669d72be08b3ada68c9805d21e9bf9e4d41d487ec61006aa7",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-install.txt",
+      "extension": ".txt",
+      "bytes": 40,
+      "sha256": "3d34109803833f072a0604d1dc5268f296aa2e9cbe6c204b6e8b6a21dce852b8",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-local-libs-path.txt",
+      "extension": ".txt",
+      "bytes": 1066,
+      "sha256": "e17f85ae4c63610d13a45e8b7673d896078f7d10197df0cfe595461a28823d61",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-logcat-tail.txt",
+      "extension": ".txt",
+      "bytes": 33048,
+      "sha256": "6bcdabce11131f6ca71a4d6a1da61dbc457de083bc7ea78287bfb7a1f31b010c",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 26,
+      "sha256": "d369209bbb10f8b150bb8954794da25cc2e89b066d150c99bb67432000069a5b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-pidof-app.txt",
+      "extension": ".txt",
+      "bytes": 12,
+      "sha256": "85acfd2e79dd47df07d214334642196301332f72d792b52068cdfd8898755409",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-pm-path-after-install.txt",
+      "extension": ".txt",
+      "bytes": 116,
+      "sha256": "90ca5e4fbf629446288953958e36a7466c77f6bf727030a3cc913495f9e1b530",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-pm-path-before-install.txt",
+      "extension": ".txt",
+      "bytes": 116,
+      "sha256": "90ca5e4fbf629446288953958e36a7466c77f6bf727030a3cc913495f9e1b530",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-preflight.txt",
+      "extension": ".txt",
+      "bytes": 1206,
+      "sha256": "546a544322e117c8a109e8cb911b74174005c03cf8eec9424a8a80986c92380f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-prekill.txt",
+      "extension": ".txt",
+      "bytes": 62,
+      "sha256": "618b28674fee83b5a10380221a48c91efc2e4476ddb732c80067867acec82a86",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-screencap-initial-status.txt",
+      "extension": ".txt",
+      "bytes": 12,
+      "sha256": "bde294368bfed77c2cddf8cec271d398aee9cdbab3b26e1059281bd33adb0120",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-screencap-initial.err",
+      "extension": ".err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-uiautomator-initial-pull.txt",
+      "extension": ".txt",
+      "bytes": 14,
+      "sha256": "9928ea3971cd4135914ba71a26461fe3ea9ff7b1f421136761ef2d7903411836",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-uiautomator-initial-status.txt",
+      "extension": ".txt",
+      "bytes": 14,
+      "sha256": "40666671490e72036bc79bf9d0fe5b14d4f076df41087fd592e989f6769eec35",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-adb-start-server.txt",
+      "extension": ".txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-adb-wait.txt",
+      "extension": ".txt",
+      "bytes": 1610,
+      "sha256": "9ccdddca1e2c4fd080346bd7f3ceffee1a82ebf58feb6ae70743b8e2e80997ae",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-am-start.txt",
+      "extension": ".txt",
+      "bytes": 185,
+      "sha256": "3eb008933cf42bc76c70d0d867b97b70ee5c134e3e4c5f217ff8a85e641e6e08",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-boot-wait.txt",
+      "extension": ".txt",
+      "bytes": 2875,
+      "sha256": "4ce82db7de6594a0ada4b6a08e110aab1611c24a4359526dacfdf3c17e804e4d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-cleanup.txt",
+      "extension": ".txt",
+      "bytes": 62,
+      "sha256": "4bf7de3d2456fc259ba62c7df8b78e764b1f9c7ba09fb65b2aaba32e84289797",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-emulator-err-tail.txt",
+      "extension": ".txt",
+      "bytes": 224,
+      "sha256": "af162abdac4a6e9acc2622009a7a980a395ec8e5a46a437ab4a9f596126d9b69",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-emulator-log-tail.txt",
+      "extension": ".txt",
+      "bytes": 9868,
+      "sha256": "b12a3359e6885af4aba3950dac90d4b31c20e2059711284a46e51f7bb962ab6e",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-emulator.err",
+      "extension": ".err",
+      "bytes": 224,
+      "sha256": "af162abdac4a6e9acc2622009a7a980a395ec8e5a46a437ab4a9f596126d9b69",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-emulator.log",
+      "extension": ".log",
+      "bytes": 104358,
+      "sha256": "793f7d4a55635f45a6bfef44d11a90df8b3a2e25156da4faa2093dc5a5b6ff3a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-emulator.pid",
+      "extension": ".pid",
+      "bytes": 8,
+      "sha256": "a84de58ea6e741d7549ebac430b010e495f334f7df957603e3b6c109ebcb9043",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-final-status.txt",
+      "extension": ".txt",
+      "bytes": 940,
+      "sha256": "6186c586c63aaa3e217689752430e039f87f82d594acd59813823fdae5f06570",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-initial.png",
+      "extension": ".png",
+      "bytes": 42157,
+      "sha256": "6611166b66b4703816c7370e4a6dc8a902834ca4e28db46204470c2ccb6b9e28",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-install.txt",
+      "extension": ".txt",
+      "bytes": 142,
+      "sha256": "51358421e5eef7868233d2782c64e64fe771c59bb2e7fea5ccf76920233ebd15",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-local-libs-path.txt",
+      "extension": ".txt",
+      "bytes": 1066,
+      "sha256": "e17f85ae4c63610d13a45e8b7673d896078f7d10197df0cfe595461a28823d61",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 26,
+      "sha256": "631517755911cf9e2ce06e93945d38bbfb9bdf0fe6aa6ca91b933dd56007ff76",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-preflight.txt",
+      "extension": ".txt",
+      "bytes": 183,
+      "sha256": "02064a57072a1f942ddf1e111a36ce035045d646de69c2458ff038e7327acfbb",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-prekill.txt",
+      "extension": ".txt",
+      "bytes": 62,
+      "sha256": "4bf7de3d2456fc259ba62c7df8b78e764b1f9c7ba09fb65b2aaba32e84289797",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial-status.txt",
+      "extension": ".txt",
+      "bytes": 24,
+      "sha256": "f0660d0d71993b3205a54adfd87d4887d957faa193ece36592c027e5ba16f18a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial.err",
+      "extension": ".err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-uiautomator-status.txt",
+      "extension": ".txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-adb-start-server.txt",
+      "extension": ".txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-adb-wait.txt",
+      "extension": ".txt",
+      "bytes": 17,
+      "sha256": "72ca8fab68e4041a9bc6c209d91f993bfe42150cd87fd8fe59be0e1b341275f5",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-boot-wait.txt",
+      "extension": ".txt",
+      "bytes": 518,
+      "sha256": "fc721440fcef8979209e2be5749fc0b358636695bb5f5c2254229f5c3487fb32",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.err",
+      "extension": ".err",
+      "bytes": 224,
+      "sha256": "5d8f0642f91be9517038e60d2a4ff32619787090dbbb375c25572c3753fcff95",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.log",
+      "extension": ".log",
+      "bytes": 97232,
+      "sha256": "605cce72380c1db98c1df3cee57e4384f183b015af34f60323c8e3e0fbaedfe9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-emulator.pid",
+      "extension": ".pid",
+      "bytes": 8,
+      "sha256": "e133c35b490bd7db67679de7e9e95356bd8bd3a655ff8aae77098847ca074e5f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-final-status.txt",
+      "extension": ".txt",
+      "bytes": 498,
+      "sha256": "99dbe4c17b00a3314f0df199d1817c84db218381da8aa9264ea8f2f8b73415fa",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-local-libs-path.txt",
+      "extension": ".txt",
+      "bytes": 1066,
+      "sha256": "e17f85ae4c63610d13a45e8b7673d896078f7d10197df0cfe595461a28823d61",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 26,
+      "sha256": "d2c893cfc6dac9e446966b63ec079f111e87461876ff1494469447d6c16bc548",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-preflight.txt",
+      "extension": ".txt",
+      "bytes": 1206,
+      "sha256": "9a447905474b6eba1ed083150fa34a67438db8dba24652b3a63832a25db691ce",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-prekill.txt",
+      "extension": ".txt",
+      "bytes": 62,
+      "sha256": "f1acfe6b50460f110f2d6d2ce5d4de79bcca89e078896c9786916f86dc779494",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-adb-start-server.txt",
+      "extension": ".txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-adb-wait.txt",
+      "extension": ".txt",
+      "bytes": 1658,
+      "sha256": "eb1d9ed6bbcb19ef098069e8e7662f14039afc0125edbd38373f56e1eac08661",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-am-start.txt",
+      "extension": ".txt",
+      "bytes": 50,
+      "sha256": "a542b0fe9724cb8abf8ecc5f774c14c74ab0d9b8265187856f97b807fdce2a18",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-boot-wait.txt",
+      "extension": ".txt",
+      "bytes": 3103,
+      "sha256": "2ca756323bf8a12f129a62ecb85dbaf10ccf97c50a9660b2b7e7f6358c303beb",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-cleanup.txt",
+      "extension": ".txt",
+      "bytes": 33,
+      "sha256": "e2d4238ce853e3f4c1ba7b36adf25ff824d93c36a0b94db50cb96dc047aac6d3",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-dumpsys-activity.txt",
+      "extension": ".txt",
+      "bytes": 38,
+      "sha256": "ebf214f65ee907eccbf45500296410a19b5e646f5707ef9196c6620612a77776",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-dumpsys-window.txt",
+      "extension": ".txt",
+      "bytes": 38,
+      "sha256": "ebf214f65ee907eccbf45500296410a19b5e646f5707ef9196c6620612a77776",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-emulator.err",
+      "extension": ".err",
+      "bytes": 224,
+      "sha256": "e3b906caf8d6aa28a7fda79c1b06717f537e5306e46bf9fe21a5b0a7da298019",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-emulator.log",
+      "extension": ".log",
+      "bytes": 100464,
+      "sha256": "14acde2f08586d52eb19b9076387b85f4c5cc89b76f285c7f16067ee4fc7180e",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-emulator.pid",
+      "extension": ".pid",
+      "bytes": 8,
+      "sha256": "d95e7f6f1d9ae973ddeb29433105c5650566944222e0d260e5d65a69ce8e0f52",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-final-status.txt",
+      "extension": ".txt",
+      "bytes": 622,
+      "sha256": "b775f0a83498434a5635a96874d3dc2deb4b4d34ba2ea1aa92c0ff8c707f71ba",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-gfxinfo.txt",
+      "extension": ".txt",
+      "bytes": 38,
+      "sha256": "ebf214f65ee907eccbf45500296410a19b5e646f5707ef9196c6620612a77776",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-input-actions.txt",
+      "extension": ".txt",
+      "bytes": 464,
+      "sha256": "5e4026cc9cbb60cc0162544543e3844f96f90d459c37cc262683bb70a284f0a9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-install.txt",
+      "extension": ".txt",
+      "bytes": 165,
+      "sha256": "9fcf9b60a3c8ea7fa4516abb8bf148f99bced317d053701242d7bb1e346decf9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-local-libs-path.txt",
+      "extension": ".txt",
+      "bytes": 1066,
+      "sha256": "e17f85ae4c63610d13a45e8b7673d896078f7d10197df0cfe595461a28823d61",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-logcat-tail.txt",
+      "extension": ".txt",
+      "bytes": 23,
+      "sha256": "3ac98e1b3dca881f7dd64bfe98388694b4c4af23988443a9d3ac9dc7ab771f22",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 26,
+      "sha256": "ec5f64b42afe89881a830464766ca4ede69ee0955fbf949c02bf1dc1135605cd",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-pidof-app.txt",
+      "extension": ".txt",
+      "bytes": 50,
+      "sha256": "a542b0fe9724cb8abf8ecc5f774c14c74ab0d9b8265187856f97b807fdce2a18",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-preflight.txt",
+      "extension": ".txt",
+      "bytes": 87,
+      "sha256": "e450bda592c45c35358626b41b46e452a3d5fd863d7d406a44ae3c2355d0732b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-prekill.txt",
+      "extension": ".txt",
+      "bytes": 62,
+      "sha256": "edf5f05bce93eb4d0038adddbb8815e830f9e884b138d00e311459d354e3577b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-screencap-after-actions-pull.txt",
+      "extension": ".txt",
+      "bytes": 72,
+      "sha256": "6abef9b35ad2c2c4575d084f33ac480e4ce1884ce618fa29e71623c7eca2c5de",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-screencap-after-actions-status.txt",
+      "extension": ".txt",
+      "bytes": 38,
+      "sha256": "ebf214f65ee907eccbf45500296410a19b5e646f5707ef9196c6620612a77776",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-screencap-initial-pull.txt",
+      "extension": ".txt",
+      "bytes": 72,
+      "sha256": "6abef9b35ad2c2c4575d084f33ac480e4ce1884ce618fa29e71623c7eca2c5de",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-screencap-initial-status.txt",
+      "extension": ".txt",
+      "bytes": 38,
+      "sha256": "ebf214f65ee907eccbf45500296410a19b5e646f5707ef9196c6620612a77776",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-uiautomator-after-actions-pull.txt",
+      "extension": ".txt",
+      "bytes": 72,
+      "sha256": "6abef9b35ad2c2c4575d084f33ac480e4ce1884ce618fa29e71623c7eca2c5de",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-uiautomator-after-actions-status.txt",
+      "extension": ".txt",
+      "bytes": 38,
+      "sha256": "ebf214f65ee907eccbf45500296410a19b5e646f5707ef9196c6620612a77776",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-uiautomator-initial-pull.txt",
+      "extension": ".txt",
+      "bytes": 72,
+      "sha256": "6abef9b35ad2c2c4575d084f33ac480e4ce1884ce618fa29e71623c7eca2c5de",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-uiautomator-initial-status.txt",
+      "extension": ".txt",
+      "bytes": 38,
+      "sha256": "ebf214f65ee907eccbf45500296410a19b5e646f5707ef9196c6620612a77776",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-adb-wait-local-libs.txt",
+      "extension": ".txt",
+      "bytes": 2138,
+      "sha256": "0b0c5d8f0878f7990dc7d7aed6d894ad911bad8f8e8e1883d936d984e9b0b177",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-adb-wait-wipe.txt",
+      "extension": ".txt",
+      "bytes": 122,
+      "sha256": "54bf6aa35d4c19e6ac15e80ff41f68abb5d4fdb2a8465da6d2476a40bc213418",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-adb-wait.txt",
+      "extension": ".txt",
+      "bytes": 1566,
+      "sha256": "420e7e9a58ab48371488a02a9044aea7bce2affa36ac758dd45df4dff4bddc6a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-boot-wait-local-libs.txt",
+      "extension": ".txt",
+      "bytes": 3680,
+      "sha256": "29713200287d6f508e12aa994b46b6759f48b3b76fab9cd7a4adecb09edbd508",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-err-tail.txt",
+      "extension": ".txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-exit-status.txt",
+      "extension": ".txt",
+      "bytes": 89,
+      "sha256": "8eb167b14615bc87fb887495672b475591969f7f0f6d3a3ccc786d777be6445f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-local-libs-final-err-tail.txt",
+      "extension": ".txt",
+      "bytes": 224,
+      "sha256": "def28537119f1f658178a4c0abc21d2c6972f5fc4801464ebfcb9b050252db35",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-local-libs-final-log-tail.txt",
+      "extension": ".txt",
+      "bytes": 8389,
+      "sha256": "716269a90f325eaef182611e67ab99fd8e6671d4934ba78038c0395bb4b602cd",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-local-libs.err",
+      "extension": ".err",
+      "bytes": 224,
+      "sha256": "def28537119f1f658178a4c0abc21d2c6972f5fc4801464ebfcb9b050252db35",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-local-libs.log",
+      "extension": ".log",
+      "bytes": 8389,
+      "sha256": "716269a90f325eaef182611e67ab99fd8e6671d4934ba78038c0395bb4b602cd",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-local-libs.pid",
+      "extension": ".pid",
+      "bytes": 8,
+      "sha256": "bb6f32af2cfe4bc5e9a3f15493522c957b6f85c5bcd3f2be4dbb48ca2c5f4d36",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-log-tail.txt",
+      "extension": ".txt",
+      "bytes": 2028,
+      "sha256": "03982d3460c468c27aabfe6636be0187a4ce0aa34b7437f82150bfd092bc52dc",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe-err-tail.txt",
+      "extension": ".txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe-log-tail.txt",
+      "extension": ".txt",
+      "bytes": 2640,
+      "sha256": "be94d5aa3a5be9364f21d41acdc84fd33deeba7c78cd3ea298889ee1ef64c597",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe-status.txt",
+      "extension": ".txt",
+      "bytes": 89,
+      "sha256": "e0bc93f6d629e9a4032ff501ed67d830805d90cfb4f7e0077b18201fbd178a48",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe.err",
+      "extension": ".err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe.log",
+      "extension": ".log",
+      "bytes": 2640,
+      "sha256": "be94d5aa3a5be9364f21d41acdc84fd33deeba7c78cd3ea298889ee1ef64c597",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe.pid",
+      "extension": ".pid",
+      "bytes": 8,
+      "sha256": "fd96af7262e98a39f7c8c2f6c20b04e073d8c9162b25adcfb375e34a8348e814",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator.err",
+      "extension": ".err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allowedEmpty": true,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator.log",
+      "extension": ".log",
+      "bytes": 2028,
+      "sha256": "03982d3460c468c27aabfe6636be0187a4ce0aa34b7437f82150bfd092bc52dc",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator.pid",
+      "extension": ".pid",
+      "bytes": 8,
+      "sha256": "5529dc33d36bb1ddc59d072ef4b68d7b03c6aa5dd494118489f12029ebe42bc0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-final-status.txt",
+      "extension": ".txt",
+      "bytes": 99,
+      "sha256": "42b639229af563fbbad99e3bdc3d300136161d8d173768447ba612042789d971",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-install.txt",
+      "extension": ".txt",
+      "bytes": 110,
+      "sha256": "ea455e197380f8362179dfdd48e33c0cd087c7a9eca334414aea6e04f0265fab",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-local-libs-path.txt",
+      "extension": ".txt",
+      "bytes": 1066,
+      "sha256": "e17f85ae4c63610d13a45e8b7673d896078f7d10197df0cfe595461a28823d61",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 26,
+      "sha256": "1af8a90f0395e6f4647b40cdd5521537510fdd402bf8224e82a9e0b3be408c53",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-postinstall.txt",
+      "extension": ".txt",
+      "bytes": 114,
+      "sha256": "19a544f14c475b8ebd0374ddd389340b772e19a50f4d5be4236e45c9e7970ba7",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-preflight.txt",
+      "extension": ".txt",
+      "bytes": 566,
+      "sha256": "4f48b05041d9fc347e730949468466d3fe36d63a9afc5d9025e191c3c05ed236",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-service-preinstall.txt",
+      "extension": ".txt",
+      "bytes": 308,
+      "sha256": "c0144e64ae5fcf7c09339b6e7a2602bbf47e6949ba1c8486a6c56d29733a5b28",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-after-wait.png",
+      "extension": ".png",
+      "bytes": 87773,
+      "sha256": "1a2195a124b1fb22e221362d32535e7525c9163bd8385b9102e2dad1244b5e6f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-activity.txt",
+      "extension": ".txt",
+      "bytes": 29239,
+      "sha256": "501b570e7ee68496b5b21294dfe6157d3364044329828e4efc0e642332f0f95b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-processes.txt",
+      "extension": ".txt",
+      "bytes": 235599,
+      "sha256": "e96bb3b8e5dec3f4867428ab081152ab187488763e292e76f2917e7ead91caef",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-dumpsys-window.txt",
+      "extension": ".txt",
+      "bytes": 37298,
+      "sha256": "87c015a16840cc3b077bb3138ba5dd9f3978caa77ef9c67c25240640202fb85b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-gfxinfo.txt",
+      "extension": ".txt",
+      "bytes": 3733,
+      "sha256": "44530a4981ff157c9049a5890d2ca437660e882d1bf67b4f231a2a36559b460a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-launch-after-45s.png",
+      "extension": ".png",
+      "bytes": 93465,
+      "sha256": "139c6d9f575b3fbedc2ca50a4f1218b4ccb4a608ce3571ba9a31d8f60ccd8578",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-logcat-app-startup.txt",
+      "extension": ".txt",
+      "bytes": 458,
+      "sha256": "99f98866c1b36596683cc47328dff094d02ed4757a236cbf4791f67d542c4e1f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-logcat-tail.txt",
+      "extension": ".txt",
+      "bytes": 334703,
+      "sha256": "84f159c9dbf90dcc5d68b8d525ae841d60cab7cbaf45e45e6486b1f52099e7f1",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-package.txt",
+      "extension": ".txt",
+      "bytes": 9676,
+      "sha256": "cfb53f85021c9a69681d622a0841cc6e2f6362fb37a388b68da4e083c5c06e1a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-release/android-api35-release-pm-path.txt",
+      "extension": ".txt",
+      "bytes": 104,
+      "sha256": "d2f5fb3074f724df651c976151c59f55ee9e896dd17ed9ee0b5c2d8784a346cc",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-adb-state-after-install.txt",
+      "extension": ".txt",
+      "bytes": 20,
+      "sha256": "cc93f6ed63117c80b8fb6ff5b5c71c90f401ae7ce479b9784fbbe7dd35f76e62",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-attempt-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 25,
+      "sha256": "ddae1e57d02a0518173170612e8fa4e2e846ef94faf8203d4d6ac17d09bc74f5",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-data-df-after-install.txt",
+      "extension": ".txt",
+      "bytes": 113,
+      "sha256": "c0d94619f84f704c381e03502aabe1ecb9a42e909b9db23944184f5df4f40cbb",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-activity.txt",
+      "extension": ".txt",
+      "bytes": 24628,
+      "sha256": "f8ed4881662ec196d8a0460af944cc6c5af396f61e5ced540df66ab86de8db32",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-processes.txt",
+      "extension": ".txt",
+      "bytes": 144691,
+      "sha256": "018c64ad8cdeb13fe6e30847a71c1d5ef9742841786f4ecd8f8f64fd17f8da66",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-dumpsys-window.txt",
+      "extension": ".txt",
+      "bytes": 51417,
+      "sha256": "429577054d0caf45ff770a21871490c865f062c6a17cf237e6003820f4556eeb",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-gfxinfo.txt",
+      "extension": ".txt",
+      "bytes": 60,
+      "sha256": "36331649403db914c28e8e827cd82ff7274fbdb8adee089c08344aed3509fa09",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-install-attempt.txt",
+      "extension": ".txt",
+      "bytes": 275,
+      "sha256": "b72128c08e1eb9257fd0cd551378bd5ef3600f0631204f9881d7bca6acf19f2b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-launch-after-45s.png",
+      "extension": ".png",
+      "bytes": 697365,
+      "sha256": "617f6684c2022514fde987d47514926f425e10c99d0e6638d43c5a8db96d6c2f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-logcat-app-related.txt",
+      "extension": ".txt",
+      "bytes": 2137,
+      "sha256": "b088b04b556c547fbbe3731fe67d4b9678347162ec41be769312f84fbd8c0fc9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-logcat-tail-after-install.txt",
+      "extension": ".txt",
+      "bytes": 58028,
+      "sha256": "6f06d4707948477a52ff3819613362d6581248d9bdc7ce9f7884cdeac640b706",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-logcat-tail.txt",
+      "extension": ".txt",
+      "bytes": 76930,
+      "sha256": "2cc32d990e2114a10e1a8c00a65bc114ddc7c46e9e5bd99d8fea4de5ddeb2c55",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-monkey-launch.txt",
+      "extension": ".txt",
+      "bytes": 655,
+      "sha256": "7e743a44b79b111c52cb39df1d46a8ab095dd3215515f3d47e952e241538d8a9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-package.txt",
+      "extension": ".txt",
+      "bytes": 9291,
+      "sha256": "fe25e7d7fcdfdeca71c9b3ae1b0a0d56e4c80a15d9f22c91807fc881a4ae65b2",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-pm-app-after-install.txt",
+      "extension": ".txt",
+      "bytes": 117,
+      "sha256": "010ef2ce176984ac2a7632a48092d43e4803cd545702d5b3cc01bb11977f261d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-pm-settings-after-install.txt",
+      "extension": ".txt",
+      "bytes": 76,
+      "sha256": "8be8bc0cf68056aed6472aa39949592159abf0748fdeb482d6a86c8189f235af",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-screencap-after-45s-status.txt",
+      "extension": ".txt",
+      "bytes": 23,
+      "sha256": "920e6f8509236c8d242d3af944d632a82680f6e0f084669cf2359241a7133aa7",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-api35-x86-release-sys-boot-completed-after-install.txt",
+      "extension": ".txt",
+      "bytes": 15,
+      "sha256": "826d91ec55c66632623aa54f91a839262709f13b5213e8395e2e425762622112",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-x86-release-apk-path.txt",
+      "extension": ".txt",
+      "bytes": 44,
+      "sha256": "2c1d2069ced133b798f1f072a0fd196fe964664c7f46bb4b509ba3a8e3195594",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-x86-release-apk-size.txt",
+      "extension": ".txt",
+      "bytes": 92,
+      "sha256": "2eab70e1d208711b389637682800f0195d45f95ffc4d468f3feb2ba746e9dba9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-x86-release-attempt-observed-at.txt",
+      "extension": ".txt",
+      "bytes": 26,
+      "sha256": "8799e538b45bd89515768a1ecab8d4cb848e3ceb229a60e4d920a0995be18866",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-x86-release-build-log-evidence.txt",
+      "extension": ".txt",
+      "bytes": 19876,
+      "sha256": "d13ae90f8800aa36b0a505f94a85dc0d6c46a6a38da15bedf7b4e99cb800e04a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-x86-release-build-log-path.txt",
+      "extension": ".txt",
+      "bytes": 55,
+      "sha256": "42b242301fae5bbd30601f50eb70226ea88163521fcc2471e0aa0af306010a7a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime-x86-release/android-x86-release-output-metadata.json",
+      "extension": ".json",
+      "bytes": 714,
+      "sha256": "7275b203d070d3bf9aae9623068a68bb971fa82633a8a08f429677e1047815b8",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-dumpsys-activity.txt",
+      "extension": ".txt",
+      "bytes": 24892,
+      "sha256": "4941962106d5d0b00d05989377d03bcefe9bbabf039959d3f9a0091ad6301239",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-dumpsys-processes.txt",
+      "extension": ".txt",
+      "bytes": 226552,
+      "sha256": "7eed243d87adff2a3b61703b0fce720e54f8eab5b9307c4ca87f377e32b23e96",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-dumpsys-window.txt",
+      "extension": ".txt",
+      "bytes": 38309,
+      "sha256": "fb3ea2e259c6718e66605bbef69d4284a0ceee990810b4b12fc3bf6b3ce02447",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-gfxinfo.txt",
+      "extension": ".txt",
+      "bytes": 4344,
+      "sha256": "d730d61bddf1e75d9bee3b205c2a5f36e97fa96b7814b91d8d4ed2183f94e8e1",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-launch-after-60s.png",
+      "extension": ".png",
+      "bytes": 35373,
+      "sha256": "7db813af1ccb0e7823d70528dc8f3fcd28f63d7488c2646fda65356b1e51e849",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-launch.png",
+      "extension": ".png",
+      "bytes": 36250,
+      "sha256": "385e886434b0c858c4fba767b263f880dcddd9eb1b3258a0c5b9762fe706cbde",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-logcat-tail.txt",
+      "extension": ".txt",
+      "bytes": 230239,
+      "sha256": "93c46ee67d9e725dfd8d95afb62cef325809b5f35a098081d1d738fcc9fcc8a7",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-package.txt",
+      "extension": ".txt",
+      "bytes": 9606,
+      "sha256": "3e5ff8f5bbfcaf4fba43ae3811f7e5a6b7b0fdcb26dc7f2b7c86db3ab4d518ad",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-runtime/android-api35-pm-path.txt",
+      "extension": ".txt",
+      "bytes": 104,
+      "sha256": "1417f58b8b7a96be138ab17dd47805db8d07152b7938c3b726abce36ce050bbf",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/native-unblocker-report.json",
+      "extension": ".json",
+      "bytes": 3809,
+      "sha256": "0c6d565e162e2f217ccbfa2a2fa11f5ccb6f4838997bc085269579fde67f92c5",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
+      "extension": ".jpg",
+      "bytes": 29566,
+      "sha256": "5740e2e6f9ffcfb4e8d4cd5a4f319670044f290f01a3844799117e04c8488125",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+      "extension": ".jpg",
+      "bytes": 47482,
+      "sha256": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
+      "extension": ".jpg",
+      "bytes": 28601,
+      "sha256": "ff68511c8dba88128fc6d5292a4900ac124cec763d260bfc0d3fb0a70757f05e",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
+      "extension": ".jpg",
+      "bytes": 12310,
+      "sha256": "8a78da4c79dba9632f4acc6c30981cc7dfff998149758c9650a0b62a4f1b7bee",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
+      "extension": ".jpg",
+      "bytes": 20157,
+      "sha256": "4a14109d8f7730dddd81788a927895412cec6de955b15756476653c08a228f32",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/patterns/generated-variable-cell-grid-pattern.jpg",
+      "extension": ".jpg",
+      "bytes": 42468,
+      "sha256": "ac18ef051230f7c45bfc41ca9dd99f81b6b895fe24bd8ba852e1a5abb2726698",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+      "extension": ".json",
+      "bytes": 1718,
+      "sha256": "22505d65bf36109fc38a49a776e9b7920d142aa2e5d6713b86790eb0c08c2bef",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+      "extension": ".webp",
+      "bytes": 290564,
+      "sha256": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/recognition-responsiveness-report.json",
+      "extension": ".json",
+      "bytes": 2284,
+      "sha256": "206260c400581264adb2f8f4ebf367fce1a1dfddbf27d97740d105083b995e11",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/text-input-disabled-consistency-report.json",
+      "extension": ".json",
+      "bytes": 2200,
+      "sha256": "80bf000c5e85ede4cf10221c25cce31c7386e8c720f188016102d17c4e00b666",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui-artifact-report.json",
+      "extension": ".json",
+      "bytes": 65037,
+      "sha256": "dc014b0b87d9dc19fd7e945ab0adb8aa4d274faddce80b864e3831d578c82227",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-account-management-report.json",
+      "extension": ".json",
+      "bytes": 3023,
+      "sha256": "85d3906e3e9964d39803f816afb1fd89566e222e746d5e120f15946403c7c8f0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-account-management.png",
+      "extension": ".png",
+      "bytes": 35042,
+      "sha256": "f8aba43df6305e6e6c22bf560644505da61f323545ae1685df2e9d990801b5be",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-accounts.png",
+      "extension": ".png",
+      "bytes": 31579,
+      "sha256": "b17a248f8c8235a274c75365c0dd00a0a32cf80518b5b4b8ddfd1ab9a56b6094",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-backup-import-report.json",
+      "extension": ".json",
+      "bytes": 2659,
+      "sha256": "7600b20a13755ff09efafe19ddd316c7692055bf73f2f48288a0df5adf63f4ea",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-backup-import.png",
+      "extension": ".png",
+      "bytes": 26980,
+      "sha256": "2c3fe832eb45b76aca03e1a4b3f02e04b1ba8030a2a3a82cffe8f3f8375eb628",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
+      "extension": ".json",
+      "bytes": 3055,
+      "sha256": "2a6b0090e97a2fa29aea1deed815ec9568c5e896b224fb3dbb825e813da92df6",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
+      "extension": ".json",
+      "bytes": 7552,
+      "sha256": "bc4dfc52847a68b2b7e6a76ef20a915b89efa0d4d040142cccd45a0ff37d8961",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-direct-actions.png",
+      "extension": ".png",
+      "bytes": 32741,
+      "sha256": "d4d982a0bbf7fe879fdf4f1fa612eccfe8f3828c251b576943833a5e472618e5",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-excel-import-report.json",
+      "extension": ".json",
+      "bytes": 1263,
+      "sha256": "68d4ac7f8f66043f6b1987ddfa6a2d4a68901714b4462c0e903114c0ebe17aab",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-excel-import.png",
+      "extension": ".png",
+      "bytes": 35091,
+      "sha256": "216059dde19b2f30c5a6c7ae8361325a7bfe8de6448d5aeb4e5392ba1fe7f774",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-inventory.png",
+      "extension": ".png",
+      "bytes": 33112,
+      "sha256": "5be6c522bad3893dc565ef2f8287c762b85441d6c65f5d7a7d9e5587761aa531",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
+      "extension": ".json",
+      "bytes": 482,
+      "sha256": "424fa4233cf06a91afd009a34cff41696d6d9196101b03dfda0356b78ee9d2a1",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
+      "extension": ".json",
+      "bytes": 6715,
+      "sha256": "c0c62e56bdf7e7eba499d124d456b6876d04a9061b54b90d85ac59d2d59cb3c0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-actions.png",
+      "extension": ".png",
+      "bytes": 31093,
+      "sha256": "f3c97b9683fcbb8ba1c6429abe79f39e71a3ac267da513daca881c765495b2af",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
+      "extension": ".json",
+      "bytes": 1344,
+      "sha256": "bd04fa0cd4985117a53e60d09227a80c71340aa96feff49f34d95606268b1c2b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-import.png",
+      "extension": ".png",
+      "bytes": 29740,
+      "sha256": "83d66d67c44cd538c59ce84d41486c90f38441261a61054d8818781b38746467",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-rerun-report.json",
+      "extension": ".json",
+      "bytes": 607,
+      "sha256": "864109dd57f181ee34bc587d5e19e639661bb94d8049018358280bdc33c020e9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
+      "extension": ".png",
+      "bytes": 34918,
+      "sha256": "13bd8bd33cda5c0af5f43380a06c593328d96bde285208fc4d65e4ac36ef2c64",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-persistence-report.json",
+      "extension": ".json",
+      "bytes": 670,
+      "sha256": "111fd41de477dd76c9196e814d1d4d6ed090824654dcacc604412ad37fedcb37",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-real-pattern-import-report.json",
+      "extension": ".json",
+      "bytes": 1164,
+      "sha256": "01cdc112e9de16943999c790d1c2722993ec3cc0d3f07adbef148d997af3c8ed",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
+      "extension": ".png",
+      "bytes": 125527,
+      "sha256": "9bbb02a5480a62b69d20e7cfe706be48d8275a12bdbc066e1b3bacb34d3c6fcc",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-report.json",
+      "extension": ".json",
+      "bytes": 3273,
+      "sha256": "d894b9591bb30fa8214399b04ea86bfa6df470fc4b1e99b662ad59b317c224d0",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/invalid-pattern.txt",
+      "extension": ".txt",
+      "bytes": 12,
+      "sha256": "5464533c9647b67eb320c40ccc5959537c09102ae75388f6a7675b433e745c9d",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-account-management-report.json",
+      "extension": ".json",
+      "bytes": 3022,
+      "sha256": "0f65ace9401e647c96eed285fee79be03a8cb2b0ea0faa731ef7c1e14392c9d5",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-account-management.png",
+      "extension": ".png",
+      "bytes": 79121,
+      "sha256": "3daa5907bc54cde2dae739746294648e682e9187db1c558040e0506362a4b8d9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-accounts.png",
+      "extension": ".png",
+      "bytes": 77613,
+      "sha256": "66610f0ab9fee2e59ee347bb6f3dc3dcf81179d030822546cbd0164d41a19b33",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-backup-import-report.json",
+      "extension": ".json",
+      "bytes": 2658,
+      "sha256": "35323b211c5449975f28b9693f69f2359e4940741de6eb6fad6c03ba6ba20cfb",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-backup-import.png",
+      "extension": ".png",
+      "bytes": 60959,
+      "sha256": "0dcec40ba7b395a48f9bdc7526b078774f79b3dc70afe1122873897238c95572",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
+      "extension": ".json",
+      "bytes": 3054,
+      "sha256": "bae8ef1b3b04840b2aa871784d7af6e33855fa0bacec24720acec0ad814d655a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
+      "extension": ".json",
+      "bytes": 7551,
+      "sha256": "3121c19ba447812ddb3a5538374d15ec6461e367972381502324bc7dcd197b02",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-direct-actions.png",
+      "extension": ".png",
+      "bytes": 68645,
+      "sha256": "d988843f14e80a7c2e40ba7e96ac0099025d3ac52dcf11d32845123e7c6be01e",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-excel-import-report.json",
+      "extension": ".json",
+      "bytes": 1262,
+      "sha256": "74664ad3cad767a5f112ee4ee6dc4c160d6630f1a53e147a3277fd902e1e1d37",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-excel-import.png",
+      "extension": ".png",
+      "bytes": 85329,
+      "sha256": "bb33383997c8ea9a1633106790abff16cc8f82f4e3ce1a1b3330a635b385ea39",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-inventory.png",
+      "extension": ".png",
+      "bytes": 68114,
+      "sha256": "9e72cbcf26808645315e0a16c4b5c2f72d6495f8369959fbca26dde65ec757bd",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-layout-audit-report.json",
+      "extension": ".json",
+      "bytes": 481,
+      "sha256": "80d1f33dabd17e5f8e6d92c60cbb95cfd7b02ae0610f673b8f5326cb46e7ae7a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
+      "extension": ".json",
+      "bytes": 6714,
+      "sha256": "9c1b2086c9442f719e572dfd6a5029a7e077ed27386c666ae93ec42115c7d77f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-actions.png",
+      "extension": ".png",
+      "bytes": 77448,
+      "sha256": "af8110d77e7ff4d5510308876b61cd48a6201cd3b7bd44b4eb3c8853378f86cf",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
+      "extension": ".json",
+      "bytes": 1343,
+      "sha256": "40f2001a4dc38c529dd8e017102b167eec98d4274536d0d0878ffd30a916077f",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-import.png",
+      "extension": ".png",
+      "bytes": 59831,
+      "sha256": "69543be2564e14908e195ee0e8e643f2bb022cc78494cca33dc521ec73c9bbae",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-rerun-report.json",
+      "extension": ".json",
+      "bytes": 606,
+      "sha256": "116fcaf9e19b7c4dfe6b3d71386ef57b130cfe40b46bd5c250e676e50a869688",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
+      "extension": ".png",
+      "bytes": 72696,
+      "sha256": "b79dd0c98bb818338f254145ff7fbb4465910445002246ca6589f9ddc5874d1c",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-persistence-report.json",
+      "extension": ".json",
+      "bytes": 669,
+      "sha256": "e634eaea9cf3e8b7b01d524f1d6238f2cc37d2ee7c3bf9210b901e64d68263cc",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-real-pattern-import-report.json",
+      "extension": ".json",
+      "bytes": 1163,
+      "sha256": "3312cdeebb0ffb273a2d029b6850923c1e5d509b569afa4a010445d8b24b87a8",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
+      "extension": ".png",
+      "bytes": 466482,
+      "sha256": "df9cce1fedffe950c70bbf81efa2dc8f69e93c23cfb07d800fc71806621f0348",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-report.json",
+      "extension": ".json",
+      "bytes": 3271,
+      "sha256": "539dae1103b326baa2b0c86aab0b627df3346dde8a4894bb51a0d3a1b47065fd",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+      "extension": ".zip",
+      "bytes": 157,
+      "sha256": "e240b6eda5e24f4131284b7fedc5483397f286278b913aa35dedc2d0c7958339",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-dirty-backup.zip",
+      "extension": ".zip",
+      "bytes": 225035,
+      "sha256": "fa6aea72723e84a8d9197f53cc2abf6a5c257b9d3f275e10e282d5446784e796",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-empty-deltas.xlsx",
+      "extension": ".xlsx",
+      "bytes": 15909,
+      "sha256": "9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-import-backup.zip",
+      "extension": ".zip",
+      "bytes": 112594,
+      "sha256": "90242aa990543464cfe03e9e3bfecfb689ebb8183cd0884cbb2727d6f2c2c0bd",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-import-deltas.xlsx",
+      "extension": ".xlsx",
+      "bytes": 16224,
+      "sha256": "3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-incompatible-backup.zip",
+      "extension": ".zip",
+      "bytes": 236,
+      "sha256": "c28396721b49bc6014b3b79ddd7cbc64ff024cd66cd28d9c7b3569b8961fb7c9",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-incomplete-backup.zip",
+      "extension": ".zip",
+      "bytes": 239,
+      "sha256": "ac5b2cc664ff4d09685fe32f12a7ecc23f16462aee35f72f19739feae595b81b",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-invalid-backup.zip",
+      "extension": ".zip",
+      "bytes": 16,
+      "sha256": "30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": true
+    },
+    {
+      "file": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+      "extension": ".xlsx",
+      "bytes": 16333,
+      "sha256": "6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+      "extension": ".zip",
+      "bytes": 141,
+      "sha256": "d0df61d339b37099e8ca9f5a8f7f8a643389f7313670c1de68d11f85f54fd3d2",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+      "extension": ".zip",
+      "bytes": 1298,
+      "sha256": "b36d5c9372733fb3021b797556fdef56ad3d0976fe8dba3e53713142713b04eb",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/visual-review-report.json",
+      "extension": ".json",
+      "bytes": 8028,
+      "sha256": "cf06008cfe9c901e89bc13364bb49d0bd13fd8f0b940c8b125a9ee8776cb08e4",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/web-ui-run-report.json",
+      "extension": ".json",
+      "bytes": 6494,
+      "sha256": "ec1e3595c30db7b19dadd1d60e60a26df5a9b0d7d7fa8808f6872f1751cf1da6",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/web-visual-review-report.json",
+      "extension": ".json",
+      "bytes": 669,
+      "sha256": "6f0c5eabc45c5a2bd937965f2180eb3c141ab9750077af2e1b78d51f48d0c99a",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    },
+    {
+      "file": "docs/test-cases/web-visual-review.json",
+      "extension": ".json",
+      "bytes": 2563,
+      "sha256": "658bf61906d3b1c4d6d11065b475d43bba1f3ead6dc153f26ddfc5e004119a31",
+      "allowedEmpty": false,
+      "allowedInvalidSignature": false
+    }
+  ],
+  "assertions": [
+    "all saved test evidence files are non-empty except known zero-output native command captures",
+    "all JSON evidence files parse successfully",
+    "all text evidence files are valid UTF-8",
+    "all image and archive evidence files have expected signatures except named negative fixtures",
+    "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, and verifier reports"
+  ],
+  "limitation": "This verifier checks saved evidence integrity and signatures. It does not execute native/manual workflows or judge whether blocked native evidence is complete."
+}

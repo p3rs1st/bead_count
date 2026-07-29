@@ -26,6 +26,7 @@ const sourceSnapshotPaths = [
   "package.json",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
+  "scripts/verify-test-evidence-integrity.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
@@ -113,6 +114,12 @@ const steps: Step[] = [
     command: "npm run test:interactive-accessibility",
     purpose: "Verify interactive controls expose stable labels, roles, and progress semantics.",
     requiredArtifacts: ["docs/test-cases/interactive-accessibility-report.json"],
+  },
+  {
+    id: "test-evidence-integrity",
+    command: "npm run test:test-evidence-integrity",
+    purpose: "Verify saved test evidence files are non-empty, parseable, and have expected signatures.",
+    requiredArtifacts: ["docs/test-cases/test-evidence-integrity-report.json"],
   },
   {
     id: "disabled-state-consistency",

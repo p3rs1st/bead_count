@@ -44,6 +44,7 @@ npm run test:visual-review
 npm run test:web-visual-review
 npm run test:interaction-feedback
 npm run test:interactive-accessibility
+npm run test:test-evidence-integrity
 npm run test:disabled-state-consistency
 npm run test:text-input-disabled-consistency
 npm run test:design-system
@@ -143,6 +144,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/web-visual-review-report.json`
 - `docs/test-cases/interaction-feedback-report.json`
 - `docs/test-cases/interactive-accessibility-report.json`
+- `docs/test-cases/test-evidence-integrity-report.json`
 - `docs/test-cases/disabled-state-consistency-report.json`
 - `docs/test-cases/text-input-disabled-consistency-report.json`
 - `docs/test-cases/design-system-report.json`

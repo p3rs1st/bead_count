@@ -164,6 +164,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "package.json",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
+  "scripts/verify-test-evidence-integrity.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
@@ -179,6 +180,7 @@ const expectedLocalAuditSteps = [
   { id: "web-visual-review", command: "npm run test:web-visual-review" },
   { id: "interaction-feedback", command: "npm run test:interaction-feedback" },
   { id: "interactive-accessibility", command: "npm run test:interactive-accessibility" },
+  { id: "test-evidence-integrity", command: "npm run test:test-evidence-integrity" },
   { id: "disabled-state-consistency", command: "npm run test:disabled-state-consistency" },
   { id: "text-input-disabled-consistency", command: "npm run test:text-input-disabled-consistency" },
   { id: "design-system", command: "npm run test:design-system" },
@@ -214,6 +216,9 @@ const expectedInteractionFeedbackSourceSnapshotFiles = [
 const expectedInteractiveAccessibilitySourceSnapshotFiles = [
   "scripts/verify-interactive-accessibility.ts",
   "App.tsx",
+] as const;
+const expectedTestEvidenceIntegritySourceSnapshotFiles = [
+  "scripts/verify-test-evidence-integrity.ts",
 ] as const;
 const expectedDisabledStateConsistencySourceSnapshotFiles = [
   "scripts/verify-disabled-state-consistency.ts",
@@ -255,6 +260,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
   "scripts/verify-interactive-accessibility.ts",
+  "scripts/verify-test-evidence-integrity.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-manual-plan.ts",
@@ -1379,6 +1385,7 @@ const requiredFiles = [
   "scripts/verify-web-visual-review.ts",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
+  "scripts/verify-test-evidence-integrity.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
@@ -1413,6 +1420,7 @@ const requiredFiles = [
   "docs/test-cases/web-visual-review-report.json",
   "docs/test-cases/interaction-feedback-report.json",
   "docs/test-cases/interactive-accessibility-report.json",
+  "docs/test-cases/test-evidence-integrity-report.json",
   "docs/test-cases/disabled-state-consistency-report.json",
   "docs/test-cases/text-input-disabled-consistency-report.json",
   "docs/test-cases/design-system-report.json",
@@ -1745,6 +1753,25 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
     line: number;
     kind: string;
     label: string;
+  }>;
+  assertions: string[];
+  limitation: string;
+};
+const testEvidenceIntegrityReport = JSON.parse(readText("docs/test-cases/test-evidence-integrity-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  fileCount: number;
+  countsByExtension: Record<string, number>;
+  totalBytes: number;
+  allowedEmptyFiles: string[];
+  allowedInvalidSignatureFiles: string[];
+  files: Array<{
+    file: string;
+    extension: string;
+    bytes: number;
+    sha256: string;
+    allowedEmpty: boolean;
+    allowedInvalidSignature: boolean;
   }>;
   assertions: string[];
   limitation: string;
@@ -2844,6 +2871,9 @@ assert.equal(localInteractionFeedbackStep.passed, true, "local audit interaction
 const localInteractiveAccessibilityStep = localAuditReport.steps.find((step) => step.id === "interactive-accessibility");
 assert(localInteractiveAccessibilityStep, "local audit must include interactive accessibility verification");
 assert.equal(localInteractiveAccessibilityStep.passed, true, "local audit interactive accessibility verification must pass");
+const localTestEvidenceIntegrityStep = localAuditReport.steps.find((step) => step.id === "test-evidence-integrity");
+assert(localTestEvidenceIntegrityStep, "local audit must include test evidence integrity verification");
+assert.equal(localTestEvidenceIntegrityStep.passed, true, "local audit test evidence integrity verification must pass");
 const localDisabledStateConsistencyStep = localAuditReport.steps.find((step) => step.id === "disabled-state-consistency");
 assert(localDisabledStateConsistencyStep, "local audit must include disabled-state consistency verification");
 assert.equal(
@@ -3370,6 +3400,71 @@ assert(
 assert(
   /does not replace native screen-reader or device accessibility testing/.test(interactiveAccessibilityReport.limitation),
   "interactive accessibility limitation must keep native/accessibility gap explicit",
+);
+assert.equal(testEvidenceIntegrityReport.passed, true, "test evidence integrity report must pass");
+assertSourceSnapshotsCurrent(
+  "test evidence integrity report",
+  testEvidenceIntegrityReport.sourceSnapshots,
+  expectedTestEvidenceIntegritySourceSnapshotFiles,
+);
+assert(testEvidenceIntegrityReport.fileCount >= 300, "test evidence integrity report must cover broad saved evidence");
+assert.equal(
+  testEvidenceIntegrityReport.fileCount,
+  testEvidenceIntegrityReport.files.length,
+  "test evidence integrity report file count must match listed files",
+);
+assert(testEvidenceIntegrityReport.totalBytes > 0, "test evidence integrity report must include total bytes");
+assert((testEvidenceIntegrityReport.countsByExtension[".json"] ?? 0) >= 60, "test evidence integrity report must cover JSON reports");
+assert((testEvidenceIntegrityReport.countsByExtension[".png"] ?? 0) >= 20, "test evidence integrity report must cover screenshots");
+assert((testEvidenceIntegrityReport.countsByExtension[".zip"] ?? 0) >= 8, "test evidence integrity report must cover backup ZIP fixtures");
+assert((testEvidenceIntegrityReport.countsByExtension[".xlsx"] ?? 0) >= 3, "test evidence integrity report must cover Excel fixtures");
+assert((testEvidenceIntegrityReport.countsByExtension[".jpg"] ?? 0) >= 6, "test evidence integrity report must cover generated JPG pattern fixtures");
+assert((testEvidenceIntegrityReport.countsByExtension[".webp"] ?? 0) >= 1, "test evidence integrity report must cover downloaded WebP fixture");
+const actualAllowedEmptyEvidenceFiles = testEvidenceIntegrityReport.files
+  .filter((file) => file.allowedEmpty)
+  .map((file) => file.file)
+  .sort();
+assert.deepEqual(
+  testEvidenceIntegrityReport.allowedEmptyFiles,
+  actualAllowedEmptyEvidenceFiles,
+  "test evidence integrity report allowed empty files must match listed file metadata",
+);
+assert(
+  testEvidenceIntegrityReport.allowedEmptyFiles.length >= 10,
+  "test evidence integrity report must record known zero-output native command captures",
+);
+assert(
+  testEvidenceIntegrityReport.files.every((file) => file.bytes > 0 || file.allowedEmpty),
+  "test evidence integrity report must only allow empty files when explicitly marked",
+);
+const actualAllowedInvalidSignatureEvidenceFiles = testEvidenceIntegrityReport.files
+  .filter((file) => file.allowedInvalidSignature)
+  .map((file) => file.file)
+  .sort();
+assert.deepEqual(
+  testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
+  actualAllowedInvalidSignatureEvidenceFiles,
+  "test evidence integrity report allowed invalid signature files must match listed file metadata",
+);
+assert.deepEqual(
+  testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
+  ["docs/test-cases/ui/web-invalid-backup.zip"],
+  "test evidence integrity report must only allow the intentional invalid backup negative fixture to skip ZIP signature validation",
+);
+assert(
+  testEvidenceIntegrityReport.assertions.includes(
+    "all saved test evidence files are non-empty except known zero-output native command captures",
+  ) &&
+    testEvidenceIntegrityReport.assertions.includes("all JSON evidence files parse successfully") &&
+    testEvidenceIntegrityReport.assertions.includes("all text evidence files are valid UTF-8") &&
+    testEvidenceIntegrityReport.assertions.includes(
+      "all image and archive evidence files have expected signatures except named negative fixtures",
+    ),
+  "test evidence integrity report must keep non-empty, parseability, UTF-8, and signature assertions",
+);
+assert(
+  /does not execute native\/manual workflows/.test(testEvidenceIntegrityReport.limitation),
+  "test evidence integrity limitation must keep native/manual gap explicit",
 );
 assert.equal(disabledStateConsistencyReport.passed, true, "disabled-state consistency report must pass");
 assertSourceSnapshotsCurrent(
@@ -6388,11 +6483,13 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-manual-evidence-gaps-report.json lists present and missing native/manual evidence before result entry",
       "docs/test-cases/native-manual-handoff-report.json verifies native/manual handoff consistency across the plan, runbook, draft, apply helpers, and audits",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
+      "docs/test-cases/test-evidence-integrity-report.json verifies saved evidence files are non-empty except known zero-output native command captures, parseable, UTF-8 text, and have expected signatures except named negative fixtures",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
     ],
     artifacts: [
       "docs/test-cases/local-audit-report.json",
       "docs/test-cases/web-ui-run-report.json",
+      "docs/test-cases/test-evidence-integrity-report.json",
       "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/native-manual-runbook.md",
       "docs/test-cases/native-manual-evidence-gaps-report.json",
@@ -6406,6 +6503,7 @@ const checklist: ChecklistItem[] = [
       "npm run test:web-run-report",
       "npm run test:native-manual-evidence-gaps",
       "npm run test:native-manual-handoff",
+      "npm run test:test-evidence-integrity",
       "npm run test:local-audit",
       "npm run test:completion-audit",
     ],
@@ -6486,6 +6584,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-manual-evidence-gaps-report.json lists which native/manual evidence files still need real-device capture",
       "docs/test-cases/native-manual-handoff-report.json verifies native/manual evidence naming, fixture staging, draft, safe apply, and audit integration before device results are applied",
       "docs/test-cases/manual-native-plan-negative-report.json records invalid native/manual result shapes rejected by the verifier",
+      "docs/test-cases/test-evidence-integrity-report.json verifies broad saved evidence integrity across reports, screenshots, pattern fixtures, Excel fixtures, ZIP fixtures, and native logs",
       "docs/test-cases/completion-audit-report.json maps objective requirements to concrete artifacts, commands, and blocker gaps",
     ],
     artifacts: [
@@ -6495,12 +6594,14 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-manual-evidence-gaps-report.json",
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/manual-native-plan-negative-report.json",
+      "docs/test-cases/test-evidence-integrity-report.json",
       "docs/test-cases/completion-audit-report.json",
     ],
     commands: [
       "npm run test:web-run-report",
       "npm run test:native-manual-evidence-gaps",
       "npm run test:native-manual-handoff",
+      "npm run test:test-evidence-integrity",
       "npm run test:local-audit",
       "npm run test:manual-plan-negative",
       "npm run test:completion-audit",
@@ -6661,6 +6762,11 @@ assert(
     /interactive-accessibility-report\.json/.test(verificationDoc),
   "verification doc must include interactive accessibility coverage",
 );
+assert(
+  /npm run test:test-evidence-integrity/.test(verificationDoc) &&
+    /test-evidence-integrity-report\.json/.test(verificationDoc),
+  "verification doc must include test evidence integrity coverage",
+);
 assert(/Check whether inventory is sufficient for a pattern/.test(verificationDoc), "verification doc must include pattern sufficiency coverage");
 assert(/total missing bead count/.test(verificationDoc), "verification doc must describe pattern missing-count evidence");
 assert(
@@ -6775,6 +6881,7 @@ const report = {
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
       interactiveAccessibility: interactiveAccessibilityReport.sourceSnapshots,
+      testEvidenceIntegrity: testEvidenceIntegrityReport.sourceSnapshots,
       disabledStateConsistency: disabledStateConsistencyReport.sourceSnapshots,
       textInputDisabledConsistency: textInputDisabledConsistencyReport.sourceSnapshots,
       designSystem: designSystemReport.sourceSnapshots,
@@ -6858,6 +6965,15 @@ const report = {
       counts: interactiveAccessibilityReport.counts,
       assertions: interactiveAccessibilityReport.assertions,
       limitation: interactiveAccessibilityReport.limitation,
+    },
+    testEvidenceIntegrity: {
+      fileCount: testEvidenceIntegrityReport.fileCount,
+      countsByExtension: testEvidenceIntegrityReport.countsByExtension,
+      totalBytes: testEvidenceIntegrityReport.totalBytes,
+      allowedEmptyFileCount: testEvidenceIntegrityReport.allowedEmptyFiles.length,
+      allowedInvalidSignatureFiles: testEvidenceIntegrityReport.allowedInvalidSignatureFiles,
+      assertions: testEvidenceIntegrityReport.assertions,
+      limitation: testEvidenceIntegrityReport.limitation,
     },
     disabledStateConsistency: {
       checkedControlCount: disabledStateConsistencyReport.checkedControlCount,

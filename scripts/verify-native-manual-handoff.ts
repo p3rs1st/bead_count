@@ -102,6 +102,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
   "scripts/verify-interactive-accessibility.ts",
+  "scripts/verify-test-evidence-integrity.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-manual-plan.ts",
