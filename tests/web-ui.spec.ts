@@ -1160,7 +1160,9 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("F2 2\nC02 -1\nC5 H07 -3");
   await batchDeltaInput(page).fill("");
-  await expect(page.getByLabel("批量预览")).toContainText("将处理 3 种，合计 -2");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 -2");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 10 · -3 → 7");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M F2 / C C02 当前 25 · +1 → 26");
   await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
@@ -1168,7 +1170,8 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("F2\nC02");
   await batchDeltaInput(page).fill("1");
-  await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +2");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +2");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M F2 / C C02 当前 26 · +2 → 28");
   await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
@@ -1223,6 +1226,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已填入 2 种低库存颜色，补到 12 个共需 7 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nB2 F08 2");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +7");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M B2 / C F08 当前 10 · +2 → 12");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · +5 → 12");
 
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
@@ -1233,6 +1238,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 5 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +5");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · +5 → 12");
 
   await lowStockTargetInput.fill("10");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
@@ -1248,6 +1254,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2 C02 0\n无效行");
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 2 行 · F2 C02 0");
+  await expect(page.getByLabel("批量库存影响明细")).toHaveCount(0);
   await page.getByLabel("应用批量库存").click();
   await expect(operationNotice(page)).toContainText("没有可导入的记录");
   await expect(operationNotice(page)).toContainText("已忽略 2 行，首行：F2 C02 0。");
@@ -1573,6 +1580,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch reset clears palette rows and amount",
         "batch reset notice confirms cleared rows and amount",
         "batch reset is disabled until batch rows or amount are entered",
+        "batch preview shows merged per-color current delta and next counts",
+        "batch preview hides impact rows when there are no valid deltas",
         "inventory swatch fills single-edit inputs",
         "inventory swatch selection notice includes current stock",
         "inventory swatch labels include current counts",

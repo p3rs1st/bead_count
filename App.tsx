@@ -1168,12 +1168,34 @@ export default function App() {
 
   const batchPreview = useMemo(() => {
     const preview = buildBatchPreview(batchCodes, batchDelta);
+    const impactRows = Array.from(
+      preview.deltas.reduce<Map<string, BeadDelta>>((rows, delta) => {
+        const key = `${delta.mard}::${delta.coco}`;
+        const existing = rows.get(key);
+        rows.set(key, {
+          ...delta,
+          delta: (existing?.delta ?? 0) + delta.delta,
+        });
+        return rows;
+      }, new Map()).values(),
+    )
+      .filter((delta) => delta.delta !== 0)
+      .sort(compareInventoryByMard)
+      .map((delta) => {
+        const current = getInventoryCount(activeData.inventory, delta);
+        return {
+          ...delta,
+          current,
+          next: Math.max(0, current + delta.delta),
+        };
+      });
     return {
       ...preview,
-      count: preview.deltas.length,
+      impactRows,
+      count: impactRows.length,
       totalDelta: preview.deltas.reduce((sum, item) => sum + item.delta, 0),
     };
-  }, [batchCodes, batchDelta]);
+  }, [activeData.inventory, batchCodes, batchDelta]);
   const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());
 
   const onBatchApply = async () => {
@@ -2516,6 +2538,18 @@ export default function App() {
                   <Text style={styles.itemMeta}>
                     已忽略 {batchPreview.ignored} 行{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
                   </Text>
+                ) : null}
+                {batchPreview.impactRows.length ? (
+                  <View style={styles.batchPreviewImpactList} accessibilityLabel="批量库存影响明细">
+                    {batchPreview.impactRows.slice(0, 3).map((item) => (
+                      <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText}>
+                        {displayCode(item.mard, item.coco)} 当前 {item.current} · {formatSignedCount(item.delta)} → {item.next}
+                      </Text>
+                    ))}
+                    {batchPreview.impactRows.length > 3 ? (
+                      <Text style={styles.batchPreviewImpactMore}>还有 {batchPreview.impactRows.length - 3} 种将在应用后更新</Text>
+                    ) : null}
+                  </View>
                 ) : null}
               </View>
             ) : null}
@@ -3973,6 +4007,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 20,
+  },
+  batchPreviewImpactList: {
+    gap: 2,
+    paddingTop: 2,
+  },
+  batchPreviewImpactText: {
+    color: '#52616F',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
+  },
+  batchPreviewImpactMore: {
+    color: '#6F5D00',
+    fontSize: 12,
+    fontWeight: '800',
+    lineHeight: 17,
   },
   dataSummaryPanel: {
     gap: 10,
