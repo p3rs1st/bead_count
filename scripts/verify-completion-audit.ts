@@ -5893,6 +5893,10 @@ assert(
   /These items still need a device, simulator, or direct manual run before final completion/.test(verificationDoc),
   "verification doc must keep explicit unfinished native/manual plan",
 );
+assert(/Convenient common workflows/.test(verificationDoc), "verification doc must include convenient workflow coverage");
+assert(/query-to-edit handoff/.test(verificationDoc), "verification doc must describe query-to-edit workflow evidence");
+assert(/Check whether inventory is sufficient for a pattern/.test(verificationDoc), "verification doc must include pattern sufficiency coverage");
+assert(/total missing bead count/.test(verificationDoc), "verification doc must describe pattern missing-count evidence");
 assert(/native picker device test pending/.test(verificationDoc), "native picker pending status is missing");
 assert(/native screen review is still pending/.test(verificationDoc), "native screen review status is missing");
 assert(/docs\/test-cases\/ui\/web-incomplete-backup\.zip/.test(verificationDoc), "verification doc must list incomplete backup fixture");

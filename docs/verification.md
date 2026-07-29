@@ -1,6 +1,6 @@
 # Bead Count Verification
 
-Updated: 2026-07-28
+Updated: 2026-07-29
 
 ## Objective Checklist
 
@@ -10,10 +10,12 @@ Updated: 2026-07-28
 | Single-color add/delete inventory | Core test checks add/decrement/lower bound and natural MARD sorting for inventory, suggestions, low-stock replenishment rows, and pattern shortages; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, negative single-color edits, and Excel-imported positive/negative deltas. | Covered by core + web UI test |
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and imports an Excel delta workbook, then verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
+| Convenient common workflows | `tests/web-ui.spec.ts` verifies query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill/reset, account summaries, inline account rename labels, delete impact summaries, and visible busy/completion feedback. | Covered by web UI + interaction feedback tests |
 | Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG plus a downloaded Pixelbeads WebP fixture and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates two-color, extended-prefix, and five-color legend fixtures plus a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins for supported single-letter MARD prefixes plus the palette-backed ZG series. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid, a non-29px rectangular-cell grid, and a single-color grid; it verifies `grid-color-count` returns all detected cell counts, including one-cell rare colors. | Covered by core test |
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
+| Check whether inventory is sufficient for a pattern | `scripts/verify-core.ts` verifies per-color pattern shortage calculation and natural shortage sorting; `tests/web-ui.spec.ts` verifies pattern readiness filters, list-level stock readiness, first missing color, total missing bead count, detail current-stock/shortage rows, shortage copy to batch input, forced deduct clamping, and rollback of actual deducted inventory. | Covered by core + web UI test |
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account and verifies transient inventory inputs reset before editing the new account. | Covered by web UI test |
 | Rename and delete accounts | `tests/web-ui.spec.ts` renames an account inline, deletes a non-active account, deletes the active account with automatic fallback to another account, and verifies the last remaining account cannot be deleted. | Covered by web UI test |
