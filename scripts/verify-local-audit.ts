@@ -14,6 +14,10 @@ type Step = {
   reuseExistingArtifacts?: boolean;
 };
 
+type PackageJson = {
+  scripts: Record<string, string>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "local-audit-report.json");
 const sourceSnapshotPaths = [
@@ -38,6 +42,18 @@ const buildSourceSnapshots = () =>
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
+};
+const packageJson = JSON.parse(readFileSync(path.join(process.cwd(), "package.json"), "utf8")) as PackageJson;
+const npmRunScriptName = (command: string) => {
+  const match = /^npm run ([^\s]+)$/.exec(command);
+  return match?.[1];
+};
+const assertRunnableStepCommands = (auditSteps: readonly Step[]) => {
+  for (const step of auditSteps) {
+    const scriptName = npmRunScriptName(step.command);
+    assert(scriptName, `${step.id} command must be an npm run script: ${step.command}`);
+    assert(packageJson.scripts[scriptName], `${step.id} command is missing from package.json scripts: ${step.command}`);
+  }
 };
 
 const steps: Step[] = [
@@ -249,6 +265,7 @@ assertUnique("local audit step commands", steps.map((step) => step.command));
 for (const step of steps) {
   assertUnique(`${step.id} required artifacts`, step.requiredArtifacts);
 }
+assertRunnableStepCommands(steps);
 
 const runStep = (step: Step) => {
   const startedAt = new Date().toISOString();
