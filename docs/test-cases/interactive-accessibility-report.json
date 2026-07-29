@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-29T20:42:26.656Z",
+  "generatedAt": "2026-07-29T20:55:56.696Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,12 +8,12 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "c3c0c917bd88c2f6837908f8faceff773066897b095f79b55add09f42602cc65"
+      "sha256": "86f0062cf010104990137f84ea997c0a4743697778bc82d929d33a568bb85ab2"
     }
   ],
-  "checkedElementCount": 74,
+  "checkedElementCount": 75,
   "counts": {
-    "Pressable": 58,
+    "Pressable": 59,
     "TextInput": 12,
     "ActivityIndicator": 2,
     "progressbar": 2
@@ -210,102 +210,107 @@
       "label": "`${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`"
     },
     {
-      "line": 3549,
+      "line": 3550,
+      "kind": "Pressable",
+      "label": "`${account.name} 从账号卡片填入低库存补货到批量输入`"
+    },
+    {
+      "line": 3561,
       "kind": "Pressable",
       "label": "`${account.name} 重命名`"
     },
     {
-      "line": 3559,
+      "line": 3571,
       "kind": "Pressable",
       "label": "`${account.name} 删除`"
     },
     {
-      "line": 3590,
+      "line": 3602,
       "kind": "Pressable",
       "label": "清空新账号名称"
     },
     {
-      "line": 3601,
+      "line": 3613,
       "kind": "Pressable",
       "label": "创建账号并切换"
     },
     {
-      "line": 3617,
+      "line": 3629,
       "kind": "Pressable",
       "label": "`切换到${item.label}页，${tabSummaries[item.key].accessibilityLabel}`"
     },
     {
-      "line": 3640,
+      "line": 3652,
       "kind": "Pressable",
       "label": "关闭图纸明细"
     },
     {
-      "line": 3677,
+      "line": 3689,
       "kind": "Pressable",
       "label": "`${selectedPattern.name} 从明细填入缺口到批量输入`"
     },
     {
-      "line": 3700,
+      "line": 3712,
       "kind": "Pressable",
       "label": "`${selectedPattern.name} 打开全屏`"
     },
     {
-      "line": 3731,
+      "line": 3743,
       "kind": "Pressable",
       "label": "`${displayCode(bead.mard, bead.coco)} 编辑库存`"
     },
     {
-      "line": 3797,
+      "line": 3809,
       "kind": "Pressable",
       "label": "取消图纸扣减"
     },
     {
-      "line": 3808,
+      "line": 3820,
       "kind": "Pressable",
       "label": "填入图纸缺口到批量输入"
     },
     {
-      "line": 3819,
+      "line": 3831,
       "kind": "Pressable",
       "label": "确认扣减图纸库存"
     },
     {
-      "line": 3830,
+      "line": 3842,
       "kind": "Pressable",
       "label": "强制扣减图纸库存到零"
     },
     {
-      "line": 3853,
+      "line": 3865,
       "kind": "Pressable",
       "label": "取消回退图纸"
     },
     {
-      "line": 3863,
+      "line": 3875,
       "kind": "Pressable",
       "label": "确认回退图纸库存"
     },
     {
-      "line": 3885,
+      "line": 3897,
       "kind": "Pressable",
       "label": "取消删除图纸"
     },
     {
-      "line": 3895,
+      "line": 3907,
       "kind": "Pressable",
       "label": "确认删除图纸"
     },
     {
-      "line": 3917,
+      "line": 3929,
       "kind": "Pressable",
       "label": "取消删除账号"
     },
     {
-      "line": 3927,
+      "line": 3939,
       "kind": "Pressable",
       "label": "确认删除账号"
     },
     {
-      "line": 3955,
+      "line": 3967,
       "kind": "Pressable",
       "label": "关闭全屏图纸"
     },
@@ -365,7 +370,7 @@
       "label": "重命名账号名称"
     },
     {
-      "line": 3580,
+      "line": 3592,
       "kind": "TextInput",
       "label": "新账号名称"
     },

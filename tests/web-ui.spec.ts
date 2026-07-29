@@ -1970,6 +1970,22 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("低库存 1 色 · 补到 10 个还需 3 个", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 2 色 · 补到 10 个还需 9 个", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 1 色 · 均已达到补货目标", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("主账号 从账号卡片填入低库存补货到批量输入")).toHaveCount(0);
+  await expect(page.getByLabel("备用账号 从账号卡片填入低库存补货到批量输入")).toHaveCount(0);
+  await page.getByLabel("临时账号 切换账号").click();
+  await expect(operationNotice(page)).toContainText("账号已切换");
+  await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
+  await page.getByLabel("临时账号 从账号卡片填入低库存补货到批量输入").click();
+  await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+  await expect(operationNotice(page)).toContainText("已生成补库存记录");
+  await expect(operationNotice(page)).toContainText("已填入 2 种低库存颜色，补到 10 个共需 9 个。");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nF3 C03 4");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +9");
+  await page.getByText("账号", { exact: true }).click();
+  await page.getByLabel("主账号 切换账号").click();
+  await expect(operationNotice(page)).toContainText("账号已切换");
+  await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await accountSearchInput.fill("备用");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：备用 · 1 / 4 个账号");
   await expect(currentAccountList.getByText("备用账号", { exact: true })).toBeVisible();
@@ -2199,6 +2215,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account management controls expose inventory and pattern summaries to assistive technology",
         "account list shows low-stock replenishment needs before account management",
         "account list shows target-reached low-stock accounts without zero replenishment copy",
+        "active account card low-stock fill returns to inventory batch input",
         "account search narrows list by account name",
         "account search narrows list by inventory color",
         "account search narrows list by pattern name",

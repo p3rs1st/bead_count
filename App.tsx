@@ -3546,6 +3546,18 @@ export default function App() {
                         ) : null}
                       </Pressable>
                       <View style={styles.accountActions}>
+                        {isActiveAccount && accountLowStock.replenish > 0 ? (
+                          <Pressable
+                            style={[styles.smallButton, isBusy && styles.disabledButton]}
+                            accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}
+                            disabled={isBusy}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                            onPress={fillLowStockToBatch}
+                          >
+                            <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>补货</Text>
+                          </Pressable>
+                        ) : null}
                         <Pressable
                           style={[styles.smallButton, isBusy && styles.disabledButton]}
                           accessibilityLabel={`${account.name} 重命名`}

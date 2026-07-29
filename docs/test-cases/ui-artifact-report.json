@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T20:42:24.675Z",
+  "generatedAt": "2026-07-29T20:55:54.716Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0e21666f98af84fa135711133d8e79a33dc8ac21102282182ff57cb1be0668f8"
+      "sha256": "3e14ea8e24c0beb16aa2ea477f801c509a52a3b2092198b55cc452bce6e432c7"
     },
     {
       "file": "App.tsx",
-      "sha256": "c3c0c917bd88c2f6837908f8faceff773066897b095f79b55add09f42602cc65"
+      "sha256": "86f0062cf010104990137f84ea997c0a4743697778bc82d929d33a568bb85ab2"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7ae6074fc36ffbea9ed1b70cb79e39c8012a2c7b02061b5ff68876e5b7f9a1d2"
+      "sha256": "bbc7bdaeb5ee5f821137274d63ce9ddfef7227d3870c58a73ac3162599074f80"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34789,
+      "bytes": 35042,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31100,
+      "bytes": 31569,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79121,
+      "bytes": 79120,
       "width": 1081,
       "height": 1999
     },
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 43,
+      "checkedCount": 44,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -315,7 +315,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 43,
+      "checkedCount": 44,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1230,7 +1230,7 @@
           "mobile-account-management-report.json"
         ],
         "checkedItem": "account list shows target-reached low-stock accounts without zero replenishment copy",
-        "sourceCheckCount": 2,
+        "sourceCheckCount": 4,
         "reportCount": 2
       },
       {
@@ -1386,6 +1386,69 @@
           "query result shows when no active pattern needs the color"
         ],
         "screenshotCount": 2,
+        "reportCount": 4
+      },
+      {
+        "id": "account-management",
+        "requirement": "switch accounts and manage account summaries, names, deletion, and low-stock replenishment shortcuts",
+        "screenshots": [
+          "desktop-accounts.png",
+          "mobile-accounts.png",
+          "desktop-account-management.png",
+          "mobile-account-management.png"
+        ],
+        "reports": [
+          "desktop-report.json",
+          "mobile-report.json",
+          "desktop-account-management-report.json",
+          "mobile-account-management-report.json"
+        ],
+        "checkedItems": [
+          "account list shows inventory totals before switching",
+          "account list shows pattern bead totals before switching",
+          "account list shows pattern readiness totals before switching",
+          "account list shows deducted pattern totals before switching",
+          "account switch controls expose inventory and pattern summaries to assistive technology",
+          "account switching",
+          "account switch resets inventory filter to all",
+          "account rename opens inline edit controls",
+          "account list shows inventory totals before account management",
+          "account list shows pattern bead totals before account management",
+          "account list shows pattern readiness totals before account management",
+          "account list shows deducted pattern totals before account management",
+          "account management controls expose inventory and pattern summaries to assistive technology",
+          "account list shows low-stock replenishment needs before account management",
+          "account list shows target-reached low-stock accounts without zero replenishment copy",
+          "active account card low-stock fill returns to inventory batch input",
+          "account search narrows list by account name",
+          "account search narrows list by inventory color",
+          "account search narrows list by pattern name",
+          "account search result cards show the matched account, inventory, or pattern source",
+          "account search empty state is explicit",
+          "account search can be cleared",
+          "blank account creation keeps create action disabled",
+          "duplicate account creation shows failure notice and preserves account list",
+          "duplicate account rename shows failure notice and preserves account name",
+          "unchanged account rename exits edit mode without saving",
+          "renamed account appears in account list and old name is removed",
+          "account rename save failure keeps editable name and restores account list",
+          "account rename save failure preserves active account data snapshot",
+          "account rename name input can be cleared after save failure",
+          "blank account rename keeps save action disabled",
+          "account rename clear notice confirms cleared pending name",
+          "account rename inline controls expose explicit cancel and save labels",
+          "account rename cancel closes inline editor without renaming the account",
+          "account rename shows busy state while local persistence is pending",
+          "non-active account delete uses in-app confirmation",
+          "account delete confirmation summarizes inventory and pattern impact",
+          "account delete save failure keeps confirmation open and restores account list",
+          "account delete save failure preserves active account data snapshot",
+          "active account delete switches to a remaining account",
+          "last remaining account delete explains why it is disabled",
+          "account delete shows busy state while local persistence is pending",
+          "visible completion notices after account rename and delete"
+        ],
+        "screenshotCount": 4,
         "reportCount": 4
       },
       {
