@@ -1117,6 +1117,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleMardInput, "");
   await replaceInputValue(singleCocoInput, "");
   await replaceInputValue(singleDeltaInput, "");
+  await singleDeltaInput.click();
+  await singleMardInput.click();
+  await singleMardInput.fill("F");
+  await expect(page.getByText("mard 色号")).toBeVisible();
   await replaceInputValue(singleMardInput, "F2");
   await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 → 25");
@@ -1128,6 +1132,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleCocoInput).toHaveValue("");
   await expect(singleDeltaInput).toHaveValue("");
   await expect(page.getByLabel("单色预览")).toHaveCount(0);
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
   await page.getByLabel("关闭操作通知").click();
   await expect(operationNotice(page)).toHaveCount(0);
@@ -1523,11 +1528,24 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
+  await page.waitForTimeout(150);
+  const queryMardInput = page.getByRole("textbox", { name: "查询 MARD 色号", exact: true });
+  await queryMardInput.click();
+  await queryMardInput.fill("C");
+  await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByLabel("清空查询颜色").click();
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
   await expect(operationNotice(page)).toContainText("已清空查询 MARD 和 COCO。");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
 
   await page.getByLabel(/^M F2 \/ C C02 当前库存 \d+，选择编辑$/).click();
@@ -1713,6 +1731,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory preview shows actual clamped impact when a deduction exceeds stock",
         "single inventory edit inputs can be cleared",
         "single inventory clear notice confirms cleared fields",
+        "single inventory clear closes pending color suggestions",
         "operation notice can be dismissed after feedback is read",
         "visible completion notice after inventory edit",
         "single inventory save failure keeps typed amount and restores inventory",
@@ -1789,6 +1808,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result fills single-edit inputs",
         "query inputs can be cleared from the result card",
         "query clear notice confirms cleared query fields",
+        "query clear closes pending color suggestions",
         "unknown color query shows an explicit empty state",
         "unknown color query echoes the unmatched user input",
         "unknown color query shows no stock status",

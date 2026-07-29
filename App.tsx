@@ -1277,6 +1277,7 @@ export default function App() {
     }
     setSingleMard('');
     setSingleCoco('');
+    closeColorSuggestionMenu();
     setSingleDelta('');
     notify('单色编辑已清空', '已清空 MARD、COCO 和数量。', 'info');
   };
@@ -1485,6 +1486,7 @@ export default function App() {
     }
     setQueryMard('');
     setQueryCoco('');
+    closeColorSuggestionMenu();
     notify('查询颜色已清空', '已清空查询 MARD 和 COCO。', 'info');
   };
 

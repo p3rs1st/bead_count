@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T15:20:21.735Z",
+  "generatedAt": "2026-07-29T15:36:06.460Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "09bb5a0e2388a6798ae1ba13c1088b97aa3536625c1ebf5953cda141172b8698"
+      "sha256": "acf302e7e29a863ba9f82b620f1c68cef2bf8bb506021be973df253a3a1aad19"
     },
     {
       "file": "App.tsx",
-      "sha256": "c79fa88363bfe3749cb0408d7a29dd6ab6433f566dd33cbcd279e346f4e8bb71"
+      "sha256": "af1f94a91162c71fabba4238d05541960f2589647dbfc7438cec5e268303dcc8"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ed78a239d6ff602443217c60f94fadc87f386786008e0913cfa1228410d74f09"
+      "sha256": "77419d6466b30a6a3634369027bf3524a520c5738adccf9bb6dded2d25c79ad2"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34098,
+      "bytes": 33255,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35067,
+      "bytes": 34789,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30469,
+      "bytes": 30472,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 30992,
+      "bytes": 29741,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76787,
+      "bytes": 68577,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78861,
+      "bytes": 79424,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 103,
+      "checkedCount": 105,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 103,
+      "checkedCount": 105,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1294,6 +1294,7 @@
           "single inventory preview shows actual clamped impact when a deduction exceeds stock",
           "single inventory edit inputs can be cleared",
           "single inventory clear notice confirms cleared fields",
+          "single inventory clear closes pending color suggestions",
           "operation notice can be dismissed after feedback is read",
           "single inventory save failure keeps typed amount and restores inventory",
           "single inventory unmatched MARD clears stale COCO code",
@@ -1397,6 +1398,7 @@
           "query result caps long pattern demand lists and summarizes hidden related patterns",
           "query result fills single-edit inputs",
           "query clear notice confirms cleared query fields",
+          "query clear closes pending color suggestions",
           "unknown color query shows an explicit empty state",
           "unknown color query echoes the unmatched user input",
           "unknown color query shows no stock status"

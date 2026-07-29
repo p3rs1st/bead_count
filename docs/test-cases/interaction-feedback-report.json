@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T15:20:23.389Z",
+  "generatedAt": "2026-07-29T15:36:08.077Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "724071009a730f1e169708663551a12580155fc8d0408f0c567940b855f6fea2"
+      "sha256": "646a05979481a48c6a03fbcfcdf52231f2cd32d74923d4905e13001eba7a9118"
     },
     {
       "file": "App.tsx",
-      "sha256": "c79fa88363bfe3749cb0408d7a29dd6ab6433f566dd33cbcd279e346f4e8bb71"
+      "sha256": "af1f94a91162c71fabba4238d05541960f2589647dbfc7438cec5e268303dcc8"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ed78a239d6ff602443217c60f94fadc87f386786008e0913cfa1228410d74f09"
+      "sha256": "77419d6466b30a6a3634369027bf3524a520c5738adccf9bb6dded2d25c79ad2"
     }
   ],
   "contracts": [
@@ -102,7 +102,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 33,
+      "sourceCheckCount": 34,
       "reportEvidence": [
         {
           "reports": [
@@ -114,6 +114,7 @@
             "single inventory save failure keeps typed amount and restores inventory",
             "single inventory save failure preserves active account data snapshot",
             "single inventory edit inputs can be cleared",
+            "single inventory clear closes pending color suggestions",
             "batch inventory save failure keeps rows and restores inventory",
             "batch inventory save failure preserves active account data snapshot",
             "single inventory unmatched MARD clears stale COCO code",
@@ -125,7 +126,8 @@
             "fractional and zero batch row amounts are ignored without changing inventory",
             "invalid shared batch quantity shows a specific preview and notice",
             "fractional and zero shared batch quantities preserve inventory",
-            "invalid batch inventory edit shows actionable failure notice and preserves inventory"
+            "invalid batch inventory edit shows actionable failure notice and preserves inventory",
+            "query clear closes pending color suggestions"
           ],
           "reportCount": 2
         },
