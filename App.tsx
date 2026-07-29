@@ -1750,7 +1750,7 @@ export default function App() {
       }));
       setEditingAccountId(null);
       setEditingAccountName('');
-      notify('账号已重命名', nextName);
+      notify('账号已重命名', `${account.name} → ${nextName}`);
     });
   };
 
@@ -1809,7 +1809,7 @@ export default function App() {
         resetTransientInputs();
       }
       setDeleteAccountId(null);
-      notify('账号已删除', account.name);
+      notify('账号已删除', `${account.name} · ${deleteAccountImpactText}`);
     });
   };
 

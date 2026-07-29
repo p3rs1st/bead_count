@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T03:06:19.413Z",
+  "generatedAt": "2026-07-29T03:12:17.460Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "7da88706af197e12e17a55263e31cbba9dd3754d5cf2178138782b068ac83c34"
+      "sha256": "17e39c0237e80158279b7d3642f3dd208b2b0655ae06b2991c643e4ccd4562e4"
     },
     {
       "file": "App.tsx",
-      "sha256": "1e0d4546e29496ce93147fdefe1ee5143cc06ea6d69d45ecea540407efd9fa7d"
+      "sha256": "719bee4e46b8c0cc7e0c8ac9d279e4dfe3e0ebf1b7b9ebe3ec4d55ab87ddb4f2"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a5a7070fc34825f048a58728b1608058ce0f88527eaabe0d0c37da150d79604f"
+      "sha256": "c8494b31d967307cdc52373ecd055724330110ca9ddbc6b7b8a727469dc4e3bb"
     }
   ],
   "contracts": [
@@ -309,6 +309,8 @@
             "account rename save failure keeps editable name and restores account list",
             "account delete save failure keeps confirmation open and restores account list",
             "account delete shows busy state while local persistence is pending",
+            "account rename completion summarizes old and new names",
+            "account delete completion summarizes removed account impact",
             "visible completion notices after account rename and delete"
           ],
           "reportCount": 2

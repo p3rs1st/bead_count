@@ -179,6 +179,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "active account delete switches to a remaining account",
     "deleted account inventory is no longer visible",
     "last remaining account delete button is disabled",
+    "account rename completion summarizes old and new names",
+    "account delete completion summarizes removed account impact",
     "visible completion notices after account rename and delete",
   ],
   "excel-import-report": [
@@ -845,6 +847,8 @@ const busyProtectedActionCoverage = [
       "const describeAccountData = (data: AccountData) =>",
       "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${describeAccountData(currentData)}`, 'info');",
       "notify('账号已切换', `${account.name} · ${describeAccountData(targetData)}`);",
+      "notify('账号已重命名', `${account.name} → ${nextName}`);",
+      "notify('账号已删除', `${account.name} · ${deleteAccountImpactText}`);",
     ],
   },
 ] as const;
