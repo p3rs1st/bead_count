@@ -611,7 +611,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 20,
+    sourceCheckCount: 21,
   },
   {
     id: "pattern-import",
@@ -696,6 +696,7 @@ const expectedBusyInteractionReportEvidence = [
       "inventory filters are disabled while a file action is pending",
       "busy inventory filters do not change the active inventory list",
       "bottom tabs are disabled while a long action is pending",
+      "bottom tabs expose explicit destination labels",
       "busy bottom tabs do not switch the active screen",
       "backup import shows busy live region before file selection completes",
       "backup import disables data action buttons while the file picker is pending",

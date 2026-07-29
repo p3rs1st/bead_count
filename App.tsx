@@ -2546,6 +2546,7 @@ export default function App() {
             style={[styles.tab, tab === item.key && styles.tabActive, isBusy && styles.disabledButton]}
             disabled={isBusy}
             accessibilityRole="button"
+            accessibilityLabel={`切换到${item.label}页`}
             accessibilityState={{ selected: tab === item.key, disabled: isBusy, busy: isBusy }}
             onPress={() => setTab(item.key)}
           >

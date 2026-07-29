@@ -2096,8 +2096,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: "筛选缺货库存" })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "筛选缺货库存" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "图纸", exact: true })).toHaveAttribute("aria-disabled", "true");
-  await page.getByRole("button", { name: "图纸", exact: true }).click({ force: true });
+  await expect(page.getByRole("button", { name: "切换到图纸页" })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "切换到图纸页" }).click({ force: true });
   await expect(page.getByText("单色增删")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
@@ -2127,9 +2127,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "图纸", exact: true })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "账号", exact: true })).toHaveAttribute("aria-disabled", "true");
-  await page.getByRole("button", { name: "图纸", exact: true }).click({ force: true });
+  await expect(page.getByRole("button", { name: "切换到图纸页" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "切换到账号页" })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "切换到图纸页" }).click({ force: true });
   await expect(page.getByText("导入导出")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
@@ -2192,6 +2192,7 @@ test("busy states disable long-action controls before file selection completes",
         "inventory filters are disabled while a file action is pending",
         "busy inventory filters do not change the active inventory list",
         "bottom tabs are disabled while a long action is pending",
+        "bottom tabs expose explicit destination labels",
         "busy bottom tabs do not switch the active screen",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
