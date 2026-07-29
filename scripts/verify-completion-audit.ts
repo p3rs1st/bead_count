@@ -5899,6 +5899,10 @@ assert(/Check whether inventory is sufficient for a pattern/.test(verificationDo
 assert(/total missing bead count/.test(verificationDoc), "verification doc must describe pattern missing-count evidence");
 assert(/Use downloaded pattern test cases/.test(verificationDoc), "verification doc must include downloaded pattern fixture coverage");
 assert(/pixelbeads-cute-cat\.webp/.test(verificationDoc), "verification doc must name the downloaded Pixelbeads fixture");
+assert(
+  /npm run test:local-audit\s+npm run test:completion-audit/.test(verificationDoc),
+  "verification doc must run local audit before the final completion audit",
+);
 assert(/native picker device test pending/.test(verificationDoc), "native picker pending status is missing");
 assert(/native screen review is still pending/.test(verificationDoc), "native screen review status is missing");
 assert(/docs\/test-cases\/ui\/web-incomplete-backup\.zip/.test(verificationDoc), "verification doc must list incomplete backup fixture");

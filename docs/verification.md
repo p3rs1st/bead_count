@@ -60,8 +60,8 @@ npm run test:native-manual-runbook
 npm run test:native-manual-handoff
 npm run test:manual-plan
 npm run test:manual-plan-negative
-npm run test:completion-audit
 npm run test:local-audit
+npm run test:completion-audit
 ```
 
 `npm run test:web` uses `APP_URL` when provided and otherwise targets `http://localhost:8082`, so keep the Expo Web server running before starting the UI test.
