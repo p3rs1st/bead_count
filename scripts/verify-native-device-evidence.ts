@@ -260,6 +260,7 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     "Tester: TODO",
     "Executed at: TODO",
     "Environment: TODO",
+    "Evidence reviewed: TODO",
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",

@@ -4458,6 +4458,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   );
   assert(fileExists(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]), `${caseId} runbook report notes template must exist`);
   assert(
+    readText(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]).includes("Evidence reviewed:"),
+    `${caseId} runbook report notes template must include evidence reviewed summary`,
+  );
+  assert(
     readText(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]).includes("Reviewed evidence files:"),
     `${caseId} runbook report notes template must include reviewed evidence section`,
   );
