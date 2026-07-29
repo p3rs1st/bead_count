@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T22:05:51.146Z",
+  "generatedAt": "2026-07-29T22:16:13.418Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "130ebce120a873cf5b4349ccba09569c600bf6c9705d41458707e3d855a26303"
+      "sha256": "44e24fe76a21e23f3cad10eae28895b0457759ff9097f97ae9c4ef0fb7db6b7e"
     },
     {
       "file": "App.tsx",
-      "sha256": "cd4c95ce8e07c05ebc0928262bfbd053351be8ddb16f4dff28f81e128d431532"
+      "sha256": "5238c70d3017aca6846338c0bd6927d4d8e7a19011937511aa06e1d1cda1f8c2"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "533f7adb1b343ccc195ad143eb38e3aefce01a9450c3aa49986246c2e2406ad1"
+      "sha256": "0fdcdea52c8cc4c087706f9cd5cb6357e8cca63bfb1bb2f9dcc65cc132c066c8"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35042,
+      "bytes": 34789,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31569,
+      "bytes": 31100,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 31296,
+      "bytes": 31295,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126328,
+      "bytes": 126691,
       "width": 1280,
       "height": 900
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464044,
+      "bytes": 468328,
       "width": 1081,
       "height": 1999
     },
@@ -234,7 +234,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 18,
+      "checkedCount": 19,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -243,7 +243,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun-report.json",
       "project": "desktop",
       "kind": "pattern-rerun-report",
-      "checkedCount": 7,
+      "checkedCount": 8,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -252,7 +252,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import-report.json",
       "project": "desktop",
       "kind": "real-pattern-import-report",
-      "checkedCount": 9,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -342,7 +342,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 18,
+      "checkedCount": 19,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -351,7 +351,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun-report.json",
       "project": "mobile",
       "kind": "pattern-rerun-report",
-      "checkedCount": 7,
+      "checkedCount": 8,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -360,7 +360,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import-report.json",
       "project": "mobile",
       "kind": "real-pattern-import-report",
-      "checkedCount": 9,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -738,6 +738,7 @@
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
           "pattern re-recognition completion notice summarizes recognized color count",
+          "pattern re-recognition completion notice summarizes recognized bead total",
           "pattern re-recognition updates the method label, bead count, and detail note",
           "deducted pattern disables re-recognition until rollback"
         ]
@@ -750,7 +751,10 @@
           "mobile-pattern-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "visible completion notice after pattern image import"
+        "checkedItems": [
+          "visible completion notice after pattern image import",
+          "pattern import completion notice summarizes recognized color and bead totals"
+        ]
       },
       {
         "id": "pattern-import-save-failure",
@@ -786,7 +790,10 @@
           "mobile-real-pattern-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "visible completion notice after real WebP pattern import"
+        "checkedItems": [
+          "visible completion notice after real WebP pattern import",
+          "real WebP import completion notice summarizes recognized color and bead totals"
+        ]
       },
       {
         "id": "backup-import",
@@ -926,7 +933,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 19
+        "sourceCheckCount": 23
       },
       {
         "id": "inventory-export",
@@ -1585,6 +1592,7 @@
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
           "pattern re-recognition completion notice summarizes recognized color count",
+          "pattern re-recognition completion notice summarizes recognized bead total",
           "pattern re-recognition updates the method label, bead count, and detail note",
           "deducted pattern disables re-recognition until rollback"
         ],

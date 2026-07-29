@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T22:04:25.489Z",
+  "generatedAt": "2026-07-29T22:16:15.068Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "b027b10c101f9c1ba1d91618d92a02bfaa37a141ed0878c9aa0364599e985375"
+      "sha256": "94281d265344788228ac9b69dff0fe7e414f1534624168f89f892bf198b67ded"
     },
     {
       "file": "App.tsx",
-      "sha256": "cd4c95ce8e07c05ebc0928262bfbd053351be8ddb16f4dff28f81e128d431532"
+      "sha256": "5238c70d3017aca6846338c0bd6927d4d8e7a19011937511aa06e1d1cda1f8c2"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "533f7adb1b343ccc195ad143eb38e3aefce01a9450c3aa49986246c2e2406ad1"
+      "sha256": "0fdcdea52c8cc4c087706f9cd5cb6357e8cca63bfb1bb2f9dcc65cc132c066c8"
     }
   ],
   "contracts": [
@@ -211,6 +211,7 @@
           ],
           "checkedItems": [
             "visible completion notice after pattern image import",
+            "pattern import completion notice summarizes recognized color and bead totals",
             "pattern name input can be cleared before import",
             "pattern name clear also clears stale failure panel",
             "pattern import save failure preserves name and leaves no pattern record",
@@ -226,7 +227,8 @@
             "mobile-real-pattern-import-report.json"
           ],
           "checkedItems": [
-            "visible completion notice after real WebP pattern import"
+            "visible completion notice after real WebP pattern import",
+            "real WebP import completion notice summarizes recognized color and bead totals"
           ],
           "reportCount": 2
         },

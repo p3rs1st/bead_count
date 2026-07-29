@@ -117,8 +117,11 @@ const patternUnavailableReason = (pattern: Pattern) =>
 const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
   shortage.reduce((sum, item) => sum + item.missing, 0);
 
+const totalPatternBeadRows = (beads: Pattern['beads']) =>
+  beads.reduce((sum, bead) => sum + bead.count, 0);
+
 const totalPatternBeads = (pattern: Pattern) =>
-  pattern.beads.reduce((sum, bead) => sum + bead.count, 0);
+  totalPatternBeadRows(pattern.beads);
 
 const totalPatternsBeads = (patterns: Pattern[]) =>
   patterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0);
@@ -1715,6 +1718,7 @@ export default function App() {
       const recognition = recognitionBase64
         ? await recognizePatternImageBase64(recognitionBase64)
         : await recognizePatternImage(imageUri);
+      const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
       await updateState((current) => {
         const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
         return {
@@ -1741,7 +1745,7 @@ export default function App() {
           },
         };
       });
-      notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);
+      notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setPatternError(message);
@@ -1983,6 +1987,7 @@ export default function App() {
       await waitForUiPaint();
       await waitForFileStageDelayForTesting();
       const recognition = await recognizeStoredPatternImage(pattern.imageUri);
+      const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
       await updateState((current) => {
         const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
         return {
@@ -2009,7 +2014,7 @@ export default function App() {
           },
         };
       });
-      notify(`${pattern.name} 重新识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);
+      notify(`${pattern.name} 重新识别成功`, `识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setPatternError(message);

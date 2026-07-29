@@ -2455,6 +2455,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("Web 导入图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Web 导入图纸 识别成功");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
   await page.getByLabel("Web 导入图纸 明细").click();
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02", { exact: true })).toBeVisible();
@@ -2508,6 +2509,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "legend-usage recognition note is shown after import",
         "recognized bead counts are visible in pattern detail",
         "visible completion notice after pattern image import",
+        "pattern import completion notice summarizes recognized color and bead totals",
         "pattern import save failure preserves name and leaves no pattern record",
         "pattern import save failure preserves active account data snapshot",
         "invalid pattern image shows failure notice and clears busy state",
@@ -2546,7 +2548,6 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   expect(recognizedColorCount).toBeGreaterThan(0);
   expect(recognizedColorCount).toBeLessThanOrEqual(realWebpPatternMetadata.expectedSummaryFromSourcePage.colorCount);
   await expect(operationNotice(page)).toContainText("真实猫咪图纸 识别成功");
-  await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色。`);
   await page.getByLabel("真实猫咪图纸 明细").click();
   await expect(page.getByLabel("图纸明细内容").getByText("识别成功 · 按格取色 · 未扣减")).toBeVisible();
   const realPatternDetailSummaryText = (await page.getByLabel("图纸明细用量摘要").textContent()) ?? "";
@@ -2556,6 +2557,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
     (pattern) => pattern.name === "真实猫咪图纸",
   );
   expect(importedPatternSnapshot?.beadTotal).toBe(recognizedBeadTotal);
+  await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
   await expect(page.getByText("真实猫咪图纸 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。")).toBeVisible();
   await expect(page.getByText("M H7 / C B09")).toBeVisible();
 
@@ -2579,6 +2581,7 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
         "recognition method note is shown after importing the real pattern",
         "recognized H7 black bead row is visible in pattern detail",
         "visible completion notice after real WebP pattern import",
+        "real WebP import completion notice summarizes recognized color and bead totals",
       ],
       recognizedColorCount,
       recognizedBeadTotal,
@@ -2613,7 +2616,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
   await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存充足图纸 重新识别成功");
-  await expect(operationNotice(page)).toContainText("识别到 5 种颜色。");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await page.getByLabel("库存充足图纸 明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
@@ -2647,6 +2650,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
         "pattern re-recognition reuses the saved image without opening the file picker",
         "pattern re-recognition shows busy progress and an in-list recognition progress row",
         "pattern re-recognition completion notice summarizes recognized color count",
+        "pattern re-recognition completion notice summarizes recognized bead total",
         "pattern re-recognition updates the method label, bead count, and detail note",
         "pattern re-recognition keeps the pattern available for normal deduct",
         "deducted pattern disables re-recognition until rollback",

@@ -727,7 +727,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const clearPatternNameInput = () => {" },
       { file: "App.tsx", snippet: "accessibilityLabel=\"清空图纸名称\"" },
       { file: "App.tsx", snippet: "notify('图纸名称已清空', '已清空待导入图纸名称。', 'info');" },
-      { file: "App.tsx", snippet: "notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);" },
+      { file: "App.tsx", snippet: "notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);" },
       { file: "App.tsx", snippet: "notify('图纸识别失败', message, 'error');" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern name input can be cleared before import" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern name clear also clears stale failure panel" },
@@ -743,6 +743,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
         checkedItems: [
           "visible completion notice after pattern image import",
+          "pattern import completion notice summarizes recognized color and bead totals",
           "pattern name input can be cleared before import",
           "pattern name clear also clears stale failure panel",
           "pattern import save failure preserves name and leaves no pattern record",
@@ -753,7 +754,10 @@ const contracts: FeedbackContract[] = [
       },
       {
         reports: ["desktop-real-pattern-import-report.json", "mobile-real-pattern-import-report.json"],
-        checkedItems: ["visible completion notice after real WebP pattern import"],
+        checkedItems: [
+          "visible completion notice after real WebP pattern import",
+          "real WebP import completion notice summarizes recognized color and bead totals",
+        ],
       },
       {
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],

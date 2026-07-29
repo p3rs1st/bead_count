@@ -82,7 +82,7 @@ const checks: ResponsivenessCheck[] = [
       "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
       "recognitionStatus: 'recognizing'",
       "note: '图纸已加入管理，正在识别色号用量。'",
-      "notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);",
+      "notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);",
       "notify('图纸识别失败', message, 'error');",
     ],
   },
