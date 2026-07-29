@@ -1431,11 +1431,24 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
 
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
+  await page.waitForTimeout(150);
+  const queryMardForSwatchSelect = page.getByRole("textbox", { name: "查询 MARD 色号", exact: true });
+  await queryMardForSwatchSelect.click();
+  await queryMardForSwatchSelect.fill("C");
+  await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByLabel(/^M C5 \/ C H07 当前库存 \d+，选择编辑$/).click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 7 个");
   await expect(singleMardInput).toHaveValue("C5");
   await expect(singleCocoInput).toHaveValue("H07");
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
 
   await replaceInputValue(singleDeltaInput, "");
   await page.getByLabel("应用单色库存").click();
@@ -1800,6 +1813,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
         "batch preview hides impact rows when there are no valid deltas",
         "inventory swatch fills single-edit inputs",
+        "inventory swatch selection closes pending color suggestions",
         "inventory swatch selection notice includes current stock",
         "inventory swatch labels include current counts",
         "missing single inventory amount shows failure notice and preserves inventory",

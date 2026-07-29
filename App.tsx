@@ -1423,6 +1423,7 @@ export default function App() {
     }
     const normalizedMard = normalizeMardCode(mard);
     const normalizedCoco = normalizeCocoCode(coco);
+    closeColorSuggestionMenu();
     setSingleMard(normalizedMard);
     setSingleCoco(normalizedCoco);
     setQueryMard(normalizedMard);

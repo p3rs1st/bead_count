@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T15:42:02.496Z",
+  "generatedAt": "2026-07-29T15:52:11.608Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3ef4837d44468a918498e3c050aaf87bc2818903dc0bb0a76101f89940c2c950"
+      "sha256": "bc42ee0bb79822d7bb1107a1cc1b73e53758d4b3f254d7e16bcb259a87179b80"
     },
     {
       "file": "App.tsx",
-      "sha256": "0dc0faa42f18a4a628422a88ab0743985cd34a0c613c92d57df59d2f3ab13cd7"
+      "sha256": "f3d34c3255ca55763de56049a74e00594db684145f51d610cd9353893379dca1"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ed250d1cfe1633fa899751ba205992dd5b55b1ebaf93fa09e6d08170ccd02571"
+      "sha256": "079c26991a3a5ba55fd9369f755b70d342b820fbb929399ca4fdef1219751ded"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35355,
+      "bytes": 35067,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78861,
+      "bytes": 79787,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468224,
+      "bytes": 466482,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 107,
+      "checkedCount": 108,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 107,
+      "checkedCount": 108,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -951,7 +951,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 45
+        "sourceCheckCount": 46
       },
       {
         "id": "backup-export",
@@ -1345,6 +1345,7 @@
           "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
           "batch preview hides impact rows when there are no valid deltas",
           "inventory swatch fills single-edit inputs",
+          "inventory swatch selection closes pending color suggestions",
           "inventory swatch selection notice includes current stock",
           "inventory swatch labels include current counts",
           "missing single inventory amount shows failure notice and preserves inventory",
