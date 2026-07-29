@@ -595,14 +595,20 @@ const expectedCompletionNoticeEvidence = [
     id: "inventory-export-download-failure",
     action: "inventory Excel export download failure",
     reports: ["desktop-report.json", "mobile-report.json"],
-    checkedItem: "inventory export download failure shows error notice and clears busy state",
+    checkedItems: [
+      "inventory export download failure shows error notice and clears busy state",
+      "inventory export download failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "backup-export-download-failure",
     action: "full backup export download failure",
     reports: ["desktop-report.json", "mobile-report.json"],
-    checkedItem: "full backup export download failure shows error notice and clears busy state",
+    checkedItems: [
+      "full backup export download failure shows error notice and clears busy state",
+      "full backup export download failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {

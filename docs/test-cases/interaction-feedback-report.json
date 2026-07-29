@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T06:50:30.062Z",
+  "generatedAt": "2026-07-29T06:56:19.243Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "bfba6136d341f2b5ece1260b04791d9b5288feef4941ab53b3fa73c36fef712d"
+      "sha256": "985790ef6cde3044ba76552f0100cb5af378a180953e393c0777da3981de4b5d"
     },
     {
       "file": "App.tsx",
@@ -278,9 +278,11 @@
             "inventory workbook download through UI",
             "inventory export completion summarizes exported colors and bead totals",
             "inventory export download failure shows error notice and clears busy state",
+            "inventory export download failure preserves active account data snapshot",
             "full backup download through UI",
             "full backup export completion summarizes inventory and pattern totals",
-            "full backup export download failure shows error notice and clears busy state"
+            "full backup export download failure shows error notice and clears busy state",
+            "full backup export download failure preserves active account data snapshot"
           ],
           "reportCount": 2
         },

@@ -448,9 +448,11 @@ const contracts: FeedbackContract[] = [
           "inventory workbook download through UI",
           "inventory export completion summarizes exported colors and bead totals",
           "inventory export download failure shows error notice and clears busy state",
+          "inventory export download failure preserves active account data snapshot",
           "full backup download through UI",
           "full backup export completion summarizes inventory and pattern totals",
           "full backup export download failure shows error notice and clears busy state",
+          "full backup export download failure preserves active account data snapshot",
         ],
       },
       {

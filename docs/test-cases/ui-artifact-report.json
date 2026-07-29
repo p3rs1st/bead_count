@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T06:50:28.462Z",
+  "generatedAt": "2026-07-29T06:56:17.664Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "39b131e1e2c0ffb34dc5d60ae881a1d442c22ae42293562d8f1a751202f01212"
+      "sha256": "66d645972827c912761ff24579efbd43f54660d5a23bc26592eb0c36786f0603"
     },
     {
       "file": "App.tsx",
@@ -752,7 +752,10 @@
           "mobile-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "inventory export download failure shows error notice and clears busy state"
+        "checkedItems": [
+          "inventory export download failure shows error notice and clears busy state",
+          "inventory export download failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "backup-export-download-failure",
@@ -762,7 +765,10 @@
           "mobile-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "full backup export download failure shows error notice and clears busy state"
+        "checkedItems": [
+          "full backup export download failure shows error notice and clears busy state",
+          "full backup export download failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "backup-import-save-failure",
