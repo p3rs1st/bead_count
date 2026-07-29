@@ -2026,6 +2026,7 @@ const negativeCases: NegativeCase[] = [
           "Executed at: 2026-07-28T00:30:00Z",
           `Environment: ${PASSED_ENVIRONMENT}`,
           "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+          "The narrative mentions docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png but does not list it in the reviewed-files section.",
           "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           "Reviewed evidence files:",
           ...BASE_DEVICE_EVIDENCE,

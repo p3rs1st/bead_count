@@ -1044,8 +1044,25 @@ const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   );
 };
 
+const reviewedEvidenceFilesSection = (notesText: string) => {
+  const lines = notesText.split(/\r?\n/);
+  const startIndex = lines.findIndex((line) => /^\s*Reviewed evidence files\s*:/i.test(line));
+  if (startIndex === -1) {
+    return "";
+  }
+  const sectionLines: string[] = [];
+  for (const line of lines.slice(startIndex + 1)) {
+    if (/^\s*[A-Z][A-Za-z /-]*\s*:\s*/.test(line) && !/^\s*docs\/test-cases\//.test(line)) {
+      break;
+    }
+    sectionLines.push(line);
+  }
+  return sectionLines.join("\n");
+};
+
 const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
+  const reviewedFilesText = reviewedEvidenceFilesSection(notesText);
   const nativeEvidencePaths = result.evidence.filter(
     (evidencePath) =>
       evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
@@ -1054,7 +1071,7 @@ const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
   );
   for (const evidencePath of nativeEvidencePaths) {
     assert(
-      notesText.includes(evidencePath),
+      reviewedFilesText.includes(evidencePath),
       `${result.caseId} passed notes Reviewed evidence files must list ${evidencePath}`,
     );
   }
