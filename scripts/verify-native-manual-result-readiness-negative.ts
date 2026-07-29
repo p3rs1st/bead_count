@@ -41,6 +41,12 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const buildLiveQueueEnv = () => {
+  const env = { ...process.env };
+  delete env.MANUAL_NATIVE_RESULTS_PATH;
+  delete env.MANUAL_NATIVE_RESULTS_ALLOW_OVERRIDE_COMPLETION;
+  return env;
+};
 
 assert(existsSync(LIVE_RESULTS_PATH), "manual-native-results.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
@@ -48,6 +54,28 @@ assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missi
 assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
 assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 assert(existsSync(READINESS_REPORT_PATH), "native-manual-result-readiness-report.json is missing");
+
+const queueReportReset = spawnSync("npm", ["run", "test:native-manual-execution-queue"], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  env: buildLiveQueueEnv(),
+  timeout: 120000,
+});
+assert.equal(queueReportReset.status, 0, `failed to reset native manual execution queue report: ${queueReportReset.stderr}`);
+const queueReportTextBefore = readFileSync(QUEUE_REPORT_PATH, "utf8");
+const queueReportBefore = JSON.parse(queueReportTextBefore) as {
+  status: string;
+  totals: { missingEvidence: number };
+  caseQueue: Array<{ missingEvidenceCount: number; readyForResultEntry: string }>;
+};
+assert.equal(queueReportBefore.status, "missing_native_manual_evidence", "readiness negative queue fixture must start missing evidence");
+assert(queueReportBefore.totals.missingEvidence > 0, "readiness negative queue fixture must expose missing evidence");
+assert(
+  queueReportBefore.caseQueue.some(
+    (queueCase) => queueCase.missingEvidenceCount > 0 || queueCase.readyForResultEntry === "missing_evidence_files",
+  ),
+  "readiness negative queue fixture must expose blocked cases",
+);
 
 mkdirSync(TEMP_DIR, { recursive: true });
 const copiedDraftPath = path.join(TEMP_DIR, "copied-device-draft.json");
@@ -230,6 +258,7 @@ let caseResults: Array<{
 
 try {
   caseResults = negativeCases.map((negativeCase) => {
+    writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
     negativeCase.prepare?.();
     const result = spawnSync("npm", ["run", "test:native-result-readiness"], {
       cwd: process.cwd(),
@@ -281,6 +310,7 @@ try {
     };
   });
 } finally {
+  writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
   rmSync(TEMP_DIR, { recursive: true, force: true });
 }
 

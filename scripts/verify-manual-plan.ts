@@ -1065,9 +1065,7 @@ const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
   const reviewedFilesText = reviewedEvidenceFilesSection(notesText);
   const nativeEvidencePaths = result.evidence.filter(
     (evidencePath) =>
-      evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
-      evidencePath.includes(result.caseId) &&
-      !isCaseNotesEvidencePath(result.caseId, evidencePath),
+      evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && !isCaseNotesEvidencePath(result.caseId, evidencePath),
   );
   for (const evidencePath of nativeEvidencePaths) {
     assert(

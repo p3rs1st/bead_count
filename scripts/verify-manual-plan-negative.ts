@@ -2044,6 +2044,46 @@ const negativeCases: NegativeCase[] = [
       ];
     },
   },
+  {
+    id: "passed-notes-missing-reviewed-base-device-evidence-path",
+    expectedError: /passed notes Reviewed evidence files must list docs\/test-cases\/native-device-evidence\/adb-devices\.txt/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      const notesEvidence = makeCaseNotesEvidence(
+        target.caseId,
+        [
+          "Tester: negative verifier",
+          "Executed at: 2026-07-28T00:30:00Z",
+          `Environment: ${PASSED_ENVIRONMENT}`,
+          "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+          "The narrative mentions docs/test-cases/native-device-evidence/adb-devices.txt but does not list it in the reviewed-files section.",
+          "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          "Reviewed evidence files:",
+          ...BASE_DEVICE_EVIDENCE.filter((evidencePath) => evidencePath !== "docs/test-cases/native-device-evidence/adb-devices.txt"),
+          ...cleanPassedEvidence,
+          `docs/test-cases/native-device-evidence/${target.caseId}-notes.txt`,
+          ...caseSpecificEvidence,
+        ].join("\n"),
+        true,
+        false,
+      );
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        notesEvidence,
+        ...caseSpecificEvidence,
+      ];
+    },
+  },
 ];
 
 mkdirSync(TEMP_DIR, { recursive: true });
