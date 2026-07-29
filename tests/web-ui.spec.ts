@@ -2298,6 +2298,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("Excel 已导入");
 
   const excelCancelChooserPromise = page.waitForEvent("filechooser");
+  const beforeExcelCancel = await snapshotActiveAccountData(page);
   await excelImportButton.click();
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await (await excelCancelChooserPromise).setFiles([]);
@@ -2305,6 +2306,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("Excel 导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
   await expect(page.getByText("主账号 · 4 色 · 212 个")).toBeVisible();
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeExcelCancel);
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("备用账号 重命名").click();
@@ -2332,12 +2334,14 @@ test("busy states disable long-action controls before file selection completes",
 
   await page.getByText("数据", { exact: true }).click();
   const backupCancelChooserPromise = page.waitForEvent("filechooser");
+  const beforeBackupCancel = await snapshotActiveAccountData(page);
   await backupImportButton.click();
   await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
   await (await backupCancelChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("完整备份导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
   await expect(page.getByText("主账号 · 4 色 · 232 个")).toBeVisible();
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBackupCancel);
 
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByRole("textbox", { name: "图纸名称" })).toBeVisible();
@@ -2359,12 +2363,14 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await page.getByRole("textbox", { name: "图纸名称" }).fill("取消图纸");
   const patternCancelChooserPromise = page.waitForEvent("filechooser");
+  const beforePatternCancel = await snapshotActiveAccountData(page);
   await patternImportButton.click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await (await patternCancelChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("图纸导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(page.getByText("取消图纸")).toHaveCount(0);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternCancel);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
 
   writeFileSync(
@@ -2399,6 +2405,9 @@ test("busy states disable long-action controls before file selection completes",
         "pattern filters are disabled while image selection is pending",
         "busy pattern filters do not change the active pattern list",
         "file picker cancellation shows a completion notice and clears busy state",
+        "Excel picker cancellation preserves active account data snapshot",
+        "backup picker cancellation preserves active account data snapshot",
+        "pattern picker cancellation preserves active account data snapshot",
         "long file-based actions still show completion notices after fixture selection",
         "Excel import shows parsing and save busy phases after fixture selection",
         "backup import shows parsing restore and save busy phases after fixture selection",
