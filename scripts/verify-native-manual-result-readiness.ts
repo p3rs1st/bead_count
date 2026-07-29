@@ -41,6 +41,7 @@ const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.js
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
 const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const validationCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan";
@@ -195,6 +196,7 @@ const writeReport = (
       hasExecutedResult: null,
       queueEvidenceComplete,
       manualPlanValidationPassed: null,
+      manualCompletionAchieved: null,
     },
     commands: {
       readinessCommand,
@@ -246,6 +248,7 @@ const candidateChecks: Record<string, boolean | null> = {
   hasExecutedResult: false,
   queueEvidenceComplete,
   manualPlanValidationPassed: null,
+  manualCompletionAchieved: null,
 };
 
 const disallowedReason = disallowedSources.get(candidatePath);
@@ -328,6 +331,21 @@ if (validation.status !== 0) {
     candidateChecks,
   });
   throw new Error(`manual native result candidate failed verification: ${candidate}`);
+}
+const manualPlanReport = readJson<{ manualCompletionAchieved: boolean }>(MANUAL_PLAN_REPORT_PATH);
+candidateChecks.manualCompletionAchieved = manualPlanReport.manualCompletionAchieved === true;
+if (!manualPlanReport.manualCompletionAchieved) {
+  writeReport("candidate_rejected", {
+    passed: false,
+    candidate,
+    candidateSha256,
+    rejectionReason: "candidate must pass every required manual/native case before it can be applied",
+    validationExitCode: validation.status,
+    validationStdout: validation.stdout,
+    validationStderr: validation.stderr,
+    candidateChecks,
+  });
+  throw new Error("candidate must pass every required manual/native case before it can be applied");
 }
 
 writeReport("ready_for_apply", {

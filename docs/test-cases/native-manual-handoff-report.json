@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T23:29:32.861Z",
+  "generatedAt": "2026-07-29T23:55:09.458Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "92d3af300fe8a85a1f517c201cb0707fd2ec75c227a7042336e1c59627887b1b"
+      "sha256": "1de04d33f6f2f67546c9ba2838d496e2cb9b18cc7fb6b114c9967fc5f5398abb"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "c41fd9dd628e204ce4be133d87b059a74db78b72eafcd88684d6858fd6e410d1"
+      "sha256": "720dc4edc84ea8b5cd88516c78c59a960284d174aacf02987515a014945863ce"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -51,15 +51,15 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "a4eaec22d8128fbaea0b73e5ef53899ed6db2d3265892422422fffdd18e1a01f"
+      "sha256": "af8edd82c4fe813f6f436bb510150e9b3b7541f95644ef1ff0f4bc6495c9e10e"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "35dac16c340a3a981dd1999a63368954c7f46234a2efc2dfd62ce57f9c8feb80"
+      "sha256": "45e6d3bda3bbb5febb4fbf1beec2f6f60c7aad01a373c4165c829ef466ec74d2"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "0dab874680f9d2ae901dad05a512fa85fb30186a0b899c4ff679d310fe1d5a2e"
+      "sha256": "fe057c8e63298a8e32581a7f5ebf1d4ae9424b9aadca358d85323953a4dbec89"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -67,7 +67,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "78b40b9766115b44233e2f06acd08e30f5570f6d5ed0357e47d07ff374637e27"
+      "sha256": "819e67ea240554f32f4520aa32bfe64e5d0f2b8f59b41335f3caef47c4d284df"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -75,7 +75,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook-report.json",
-      "sha256": "361277396aae5b3f53942175b039c68ffa2e04583c60c1943e742a37648ab918"
+      "sha256": "6d23d67c7c749aa8a8d96a59da01261ace2116ee64d8ac42d46a497c4628d5c6"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -83,31 +83,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "c9d038058942e5f369b5a1e9547e2173621c0bb6ddda59bfd6bf8fa8b2000d7d"
+      "sha256": "5539e7c7850998c1bb9a6543811aec1d2ddc35c7494a88bfbf57ea19ab0e87ca"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "ac2f6cc7187fa658294bb04e4f208f68f9fdf38dcdc668dca7807b298577f1ca"
+      "sha256": "8e0cdb5f3dcd2dcd433b8eb5e50fe2c7a152442a3f8f70b1579ff393e23a9f68"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "171184df53b4bb98fee7090062daf4f6d6fcd36d39865027ffdee1c072445d8d"
+      "sha256": "8b549cce78c7738b19c7e1fb98f401bf812aba2ee107b6561d5695e7c87de776"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "b02308719fed202ab68eca5dd3e516d297335436f1d8d83543f6d1692c18069a"
+      "sha256": "9065b397aafbbeaed96004af6f5d22c76038b8fd4c357d7298a27fe43f1f8b82"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "5990a5fb11e909689323f2f1e2a45e427509e0f7cf767d68fa76eb0490a9b380"
+      "sha256": "880403ff9adcf021cf327af24606bceb83193c38fc382832139dc6849371f8a8"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "3a5e3010bc82f3fbddae68fc87d2d36029c1287a9fd4e6a0390045235ac0154e"
+      "sha256": "220147233044dd0f2876aa700db119609e336fc6597dadfe225007357c4cc8dd"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "92ceb70a3a28a557c19fc0724f6d9cc9e492b90bc5b6c40ba91a92b0deb577fa"
+      "sha256": "255a19404b920f1d66a5dd2280f8806a85f1c326b7c55abdda961d95e3676c67"
     }
   ],
   "passed": true,
@@ -259,6 +259,7 @@
       "reject-malformed-result-object",
       "reject-pending-only-candidate",
       "block-valid-shaped-candidate-while-queue-has-missing-evidence",
+      "rollback-incomplete-candidate-with-complete-queue",
       "rollback-after-postcheck-failure",
       "reject-missing-candidate"
     ]

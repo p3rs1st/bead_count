@@ -55,6 +55,7 @@ assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is
 assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 assert(existsSync(READINESS_REPORT_PATH), "native-manual-result-readiness-report.json is missing");
 
+const manualPlanReportTextBefore = readFileSync(MANUAL_PLAN_REPORT_PATH, "utf8");
 const queueReportReset = spawnSync("npm", ["run", "test:native-manual-execution-queue"], {
   cwd: process.cwd(),
   encoding: "utf8",
@@ -85,8 +86,30 @@ const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.jso
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
 const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candidate.json");
+const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete-with-complete-queue-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
+const writeQueueCompleteFixture = () => {
+  const queueReport = JSON.parse(queueReportTextBefore) as {
+    status: string;
+    totals: { missingEvidence: number };
+    nextActions: unknown[];
+    caseQueue: Array<{
+      missingEvidenceCount: number;
+      missingRequiredEvidenceCount: number;
+      readyForResultEntry: string;
+    }>;
+  };
+  queueReport.status = "ready_for_result_entry";
+  queueReport.totals.missingEvidence = 0;
+  queueReport.nextActions = [];
+  for (const queueCase of queueReport.caseQueue) {
+    queueCase.missingEvidenceCount = 0;
+    queueCase.missingRequiredEvidenceCount = 0;
+    queueCase.readyForResultEntry = "ready";
+  }
+  writeFileSync(QUEUE_REPORT_PATH, `${JSON.stringify(queueReport, null, 2)}\n`);
+};
 
 const negativeCases: NegativeCase[] = [
   {
@@ -237,6 +260,15 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-incomplete-candidate-with-complete-queue",
+    candidatePath: incompleteWithCompleteQueueCandidatePath,
+    expectedError: /candidate must pass every required manual\/native case before it can be applied/,
+    prepare: () => {
+      writeQueueCompleteFixture();
+      writeFileSync(incompleteWithCompleteQueueCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+    },
+  },
+  {
     id: "reject-missing-candidate",
     candidatePath: missingCandidatePath,
     expectedError: /manual native result candidate is missing/,
@@ -340,6 +372,12 @@ assert.equal(
   undefined,
   "readiness report must not snapshot manual-native-plan-report.json and create a report dependency cycle",
 );
+writeFileSync(MANUAL_PLAN_REPORT_PATH, manualPlanReportTextBefore);
+assert.equal(
+  sha256Path(MANUAL_PLAN_REPORT_PATH),
+  createHash("sha256").update(manualPlanReportTextBefore).digest("hex"),
+  "readiness negative verification must restore the incoming manual plan report",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -351,7 +389,7 @@ const report = {
   cases: caseResults,
   finalReadinessReport: repoRelative(READINESS_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, report-shaped, copied-placeholder, invalid-JSON, symlink, malformed-result, pending-only, missing, and queue-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, report-shaped, copied-placeholder, invalid-JSON, symlink, malformed-result, pending-only, incomplete, missing, and queue-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

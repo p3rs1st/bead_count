@@ -5869,7 +5869,7 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualResultReadinessNegativeSourceSnapshotFiles,
 );
 assert.equal(nativeManualResultReadinessNegativeReport.passed, true, "native manual result readiness negative report must pass");
-assert(nativeManualResultReadinessNegativeReport.caseCount >= 14, "native manual result readiness negative report must cover invalid and queue-incomplete candidates");
+assert(nativeManualResultReadinessNegativeReport.caseCount >= 16, "native manual result readiness negative report must cover invalid, incomplete, and queue-incomplete candidates");
 assert.deepEqual(
   nativeManualResultReadinessNegativeReport.cases.filter((caseResult) => !caseResult.passed),
   [],
@@ -5890,6 +5890,7 @@ const requiredReadinessNegativeCases = [
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
+  "reject-incomplete-candidate-with-complete-queue",
   "reject-missing-candidate",
 ];
 const actualReadinessNegativeCases = new Set(nativeManualResultReadinessNegativeReport.cases.map((caseResult) => caseResult.id));
@@ -5913,7 +5914,8 @@ assert.equal(
   "native manual result readiness negative report must reset readiness report",
 );
 assert(
-  /queue-incomplete candidates/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+  /incomplete/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /queue-incomplete candidates/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /resets the readiness report to no-op/.test(nativeManualResultReadinessNegativeReport.limitation),
   "native manual result readiness negative limitation must keep invalid-candidate boundary explicit",
@@ -6133,6 +6135,7 @@ const requiredApplyNegativeCases = [
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
+  "rollback-incomplete-candidate-with-complete-queue",
   "rollback-after-postcheck-failure",
   "reject-missing-candidate",
 ];
@@ -6149,10 +6152,10 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, and missing candidates/.test(
+  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
-    /rolls back post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&
+    /rolls back incomplete candidates plus post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(nativeManualResultApplyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",
 );

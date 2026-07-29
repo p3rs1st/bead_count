@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-29T23:29:38.183Z",
+  "generatedAt": "2026-07-29T23:55:16.891Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "35dac16c340a3a981dd1999a63368954c7f46234a2efc2dfd62ce57f9c8feb80"
+      "sha256": "45e6d3bda3bbb5febb4fbf1beec2f6f60c7aad01a373c4165c829ef466ec74d2"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "a4eaec22d8128fbaea0b73e5ef53899ed6db2d3265892422422fffdd18e1a01f"
+      "sha256": "af8edd82c4fe813f6f436bb510150e9b3b7541f95644ef1ff0f4bc6495c9e10e"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -27,17 +27,17 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "d859d0b4f38ebe7829fe1016136083c824f1082f46b8e264421a6722d34e3bb4"
+      "sha256": "7e97dff16f2eb57a063688e9b4874cc39d71a36a178e59ffde6db5469ee23af5"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "171184df53b4bb98fee7090062daf4f6d6fcd36d39865027ffdee1c072445d8d"
+      "sha256": "8b549cce78c7738b19c7e1fb98f401bf812aba2ee107b6561d5695e7c87de776"
     }
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 15,
+  "caseCount": 16,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -362,6 +362,29 @@
       "passed": true
     },
     {
+      "id": "reject-incomplete-candidate-with-complete-queue",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/incomplete-with-complete-queue-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate must pass every required manual\\/native case before it can be applied",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "reject-missing-candidate",
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/missing-candidate.json",
       "exitCode": 1,
@@ -386,5 +409,5 @@
     }
   ],
   "finalReadinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
-  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, report-shaped, copied-placeholder, invalid-JSON, symlink, malformed-result, pending-only, missing, and queue-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
+  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, report-shaped, copied-placeholder, invalid-JSON, symlink, malformed-result, pending-only, incomplete, missing, and queue-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
 }

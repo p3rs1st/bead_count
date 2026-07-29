@@ -29,6 +29,7 @@ const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const FORCE_POSTCHECK_FAILURE = process.env.MANUAL_NATIVE_RESULT_APPLY_FORCE_POSTCHECK_FAILURE === "1";
@@ -293,6 +294,23 @@ if (postApply.status !== 0 || FORCE_POSTCHECK_FAILURE) {
     postApplyStderr,
   });
   throw new Error(`applied manual native results failed verification and were rolled back: ${candidate}`);
+}
+const postApplyReport = readJson<{ manualCompletionAchieved: boolean }>(MANUAL_PLAN_REPORT_PATH);
+if (!postApplyReport.manualCompletionAchieved) {
+  writeFileSync(RESULTS_PATH, previousResultsText);
+  writeReport("rejected", {
+    passed: false,
+    candidate,
+    rejectionReason: "applied manual native results did not complete every required case and were rolled back",
+    rolledBack: true,
+    validationExitCode: validation.status,
+    validationStdout: validation.stdout,
+    validationStderr: validation.stderr,
+    postApplyExitCode: postApply.status,
+    postApplyStdout: postApply.stdout,
+    postApplyStderr: postApply.stderr,
+  });
+  throw new Error("applied manual native results did not complete every required case and were rolled back");
 }
 
 writeReport("applied", {

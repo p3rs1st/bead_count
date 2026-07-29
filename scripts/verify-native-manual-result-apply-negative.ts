@@ -59,6 +59,7 @@ const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.jso
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
 const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candidate.json");
+const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete-with-complete-queue-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
@@ -219,6 +220,16 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "rollback-incomplete-candidate-with-complete-queue",
+    candidatePath: incompleteWithCompleteQueueCandidatePath,
+    expectedError: /applied manual native results did not complete every required case and were rolled back/,
+    expectRolledBackReport: true,
+    prepare: () => {
+      writeFileSync(incompleteWithCompleteQueueCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+      writeQueueCompleteFixture();
+    },
+  },
+  {
     id: "rollback-after-postcheck-failure",
     candidatePath: rollbackCandidatePath,
     expectedError: /applied manual native results failed verification and were rolled back/,
@@ -366,7 +377,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
