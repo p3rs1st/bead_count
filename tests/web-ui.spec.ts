@@ -412,8 +412,11 @@ const runLayoutAudit = async (page: Page, label: string) =>
       const topElements = document.elementsFromPoint(point.x, point.y);
       return topElements.some((topElement) => element === topElement || element.contains(topElement));
     };
-    const isBottomTab = (item: { text: string; rect: DOMRect }) =>
-      ["库存", "图纸", "数据", "账号"].includes(item.text) && item.rect.bottom > window.innerHeight - 90;
+    const isBottomTab = (item: { element: Element; text: string; rect: DOMRect }) =>
+      (
+        /^切换到(库存|图纸|数据|账号)页/.test(item.element.getAttribute("aria-label") ?? "") ||
+        /^(库存|图纸|数据|账号)/.test(item.text)
+      ) && item.rect.bottom > window.innerHeight - 90;
     const issues: Array<LayoutAuditIssue & { label: string }> = [];
     const parseRgb = (value: string) => {
       const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
@@ -758,6 +761,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(headerOverview).toContainText("3 色 · 195 个");
   await expect(headerOverview).toContainText("图纸 1 张 / 20 个");
   await expect(headerOverview).toContainText("可开工 0 张 / 需补货 1 张");
+  await expect(page.getByRole("button", { name: /切换到库存页.*3 色库存，195 个拼豆/ })).toContainText("3 色");
+  await expect(page.getByRole("button", { name: /切换到图纸页.*1 张图纸，可开工 0 张，需补货 1 张/ })).toContainText("缺 1");
+  await expect(page.getByRole("button", { name: /切换到账号页.*2 个账号/ })).toContainText("2 个");
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
   await expect(page.getByText("100", { exact: true }).first()).toBeVisible();
 
@@ -899,6 +905,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
       checked: [
         "inventory summary and swatches",
         "header overview shows current account inventory and pattern readiness",
+        "bottom tabs show inventory, pattern, and account summaries before switching",
         "query by MARD",
         "pattern list and detail modal",
         "pattern full-screen zoom modal",
@@ -2475,8 +2482,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "显示缺货颜色" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "切换到图纸页" })).toHaveAttribute("aria-disabled", "true");
-  await page.getByRole("button", { name: "切换到图纸页" }).click({ force: true });
+  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
   await expect(page.getByText("单色增删")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
@@ -2508,9 +2515,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "切换到图纸页" })).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "切换到账号页" })).toHaveAttribute("aria-disabled", "true");
-  await page.getByRole("button", { name: "切换到图纸页" }).click({ force: true });
+  await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: /切换到账号页/ })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
   await expect(page.getByText("导入导出")).toBeVisible();
   await expect(page.getByText("选择图片并识别")).toHaveCount(0);
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
@@ -2583,6 +2590,7 @@ test("busy states disable long-action controls before file selection completes",
         "busy inventory filters do not change the active inventory list",
         "bottom tabs are disabled while a long action is pending",
         "bottom tabs expose explicit destination labels",
+        "bottom tabs expose inventory, pattern, data, and account summary labels",
         "busy bottom tabs do not switch the active screen",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",

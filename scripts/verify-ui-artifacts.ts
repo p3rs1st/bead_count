@@ -61,6 +61,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   report: [
     "inventory summary and swatches",
     "header overview shows current account inventory and pattern readiness",
+    "bottom tabs show inventory, pattern, and account summaries before switching",
     "query by MARD",
     "pattern list and detail modal",
     "pattern full-screen zoom modal",
@@ -378,6 +379,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "busy inventory filters do not change the active inventory list",
     "bottom tabs are disabled while a long action is pending",
     "bottom tabs expose explicit destination labels",
+    "bottom tabs expose inventory, pattern, data, and account summary labels",
     "busy bottom tabs do not switch the active screen",
     "backup import shows busy live region before file selection completes",
     "backup import disables data action buttons while the file picker is pending",
@@ -747,7 +749,7 @@ const busyProtectedActionCoverage = [
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       'accessibilityLabel="导入 Excel 库存增删记录"',
       "accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}",
-      "accessibilityLabel={`切换到${item.label}页`}",
+      "accessibilityLabel={`切换到${item.label}页，${tabSummaries[item.key].accessibilityLabel}`}",
       "accessibilityState={{ selected: tab === item.key, disabled: isBusy, busy: isBusy }}",
       "await waitForUiPaint();",
       "从 Excel 导入增删记录",
@@ -1236,6 +1238,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     checkedItems: [
       "inventory summary and swatches",
       "header overview shows current account inventory and pattern readiness",
+      "bottom tabs show inventory, pattern, and account summaries before switching",
       "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
       "single inventory edit inputs can be cleared",

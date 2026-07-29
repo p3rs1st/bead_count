@@ -827,6 +827,7 @@ const expectedBusyInteractionReportEvidence = [
       "busy inventory filters do not change the active inventory list",
       "bottom tabs are disabled while a long action is pending",
       "bottom tabs expose explicit destination labels",
+      "bottom tabs expose inventory, pattern, data, and account summary labels",
       "busy bottom tabs do not switch the active screen",
       "backup import shows busy live region before file selection completes",
       "backup import disables data action buttons while the file picker is pending",
@@ -996,6 +997,7 @@ const expectedFeatureEntryEvidence = [
     checkedItems: [
       "inventory summary and swatches",
       "header overview shows current account inventory and pattern readiness",
+      "bottom tabs show inventory, pattern, and account summaries before switching",
       "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
       "single inventory edit inputs can be cleared",

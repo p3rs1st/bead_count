@@ -66,7 +66,7 @@ const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLab
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
 const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.currentHeight ?? 0 : 0;
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
-const bottomTabsHeight = 66 + bottomSafeInset;
+const bottomTabsHeight = 72 + bottomSafeInset;
 const defaultLowStockTarget = 10;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
@@ -591,6 +591,24 @@ export default function App() {
   );
   const headerSummaryPrimary = `${activeAccount?.name ?? '未选择账号'} · ${activeData.inventory.length} 色 · ${totalBeads} 个`;
   const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;
+  const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
+    inventory: {
+      label: `${activeData.inventory.length} 色`,
+      accessibilityLabel: `${activeData.inventory.length} 色库存，${totalBeads} 个拼豆`,
+    },
+    patterns: {
+      label: activeShortagePatternCount ? `缺 ${activeShortagePatternCount}` : `图 ${activeData.patterns.length}`,
+      accessibilityLabel: `${activeData.patterns.length} 张图纸，可开工 ${activeReadyPatternCount} 张，需补货 ${activeShortagePatternCount} 张`,
+    },
+    data: {
+      label: '备份',
+      accessibilityLabel: `可导出或导入 ${activeAccount?.name ?? '当前账号'} 的完整备份`,
+    },
+    accounts: {
+      label: `${state?.accounts.length ?? 0} 个`,
+      accessibilityLabel: `${state?.accounts.length ?? 0} 个账号`,
+    },
+  };
   const parsedLowStockTarget = Number(lowStockTargetText);
   const integerLowStockTarget = Math.trunc(parsedLowStockTarget);
   const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
@@ -3045,12 +3063,15 @@ export default function App() {
             style={[styles.tab, tab === item.key && styles.tabActive, isBusy && styles.disabledButton]}
             disabled={isBusy}
             accessibilityRole="button"
-            accessibilityLabel={`切换到${item.label}页`}
+            accessibilityLabel={`切换到${item.label}页，${tabSummaries[item.key].accessibilityLabel}`}
             accessibilityState={{ selected: tab === item.key, disabled: isBusy, busy: isBusy }}
             onPress={() => setTab(item.key)}
           >
             <Text style={[styles.tabText, tab === item.key && styles.tabTextActive, isBusy && styles.disabledButtonText]}>
               {item.label}
+            </Text>
+            <Text style={[styles.tabMetaText, tab === item.key && styles.tabMetaTextActive, isBusy && styles.disabledButtonText]}>
+              {tabSummaries[item.key].label}
             </Text>
           </Pressable>
         ))}
@@ -4235,11 +4256,12 @@ const styles = StyleSheet.create({
   },
   tab: {
     flex: 1,
-    minHeight: 42,
+    minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
     backgroundColor: '#EEF2F5',
+    paddingVertical: 5,
   },
   tabActive: {
     backgroundColor: '#1565C0',
@@ -4251,6 +4273,16 @@ const styles = StyleSheet.create({
   },
   tabTextActive: {
     color: '#FFFFFF',
+  },
+  tabMetaText: {
+    marginTop: 2,
+    color: '#62707D',
+    fontSize: 11,
+    fontWeight: '700',
+    lineHeight: 14,
+  },
+  tabMetaTextActive: {
+    color: '#EAF2FF',
   },
   modal: {
     flex: 1,
