@@ -359,6 +359,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         checkedItems: [
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
+          "account switch clears pending new-account name",
           "transient inventory inputs reset after account switch",
         ],
       },
@@ -865,6 +866,7 @@ const contracts: FeedbackContract[] = [
           "account switch save failure preserves active account data snapshot",
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
+          "account switch clears pending new-account name",
         ],
       },
       {

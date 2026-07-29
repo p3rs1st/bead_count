@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T15:08:46.633Z",
+  "generatedAt": "2026-07-29T15:14:52.758Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "338ea8c90e85b3d7435231aa0f6bc075421d7ea261ca2d5b9df8128146c3d38a"
+      "sha256": "bc03f53b670c2c0b3389363c6f9e4093db230f7d17f936eb5af89be19ce66e56"
     },
     {
       "file": "App.tsx",
-      "sha256": "d26bfc5207f5d448e38929dc3a372b63fbdd8b30eaa0d183b7c90969ac5e8f51"
+      "sha256": "3b6842467263ad59dc9f9e54c6165b7bff27fd11f6607b5348c0ef4b379d9b69"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ec53d503009f7d0f854f0ece8a16ede88138ffd70fc3394730084e657113222f"
+      "sha256": "5c574be9ffa34487c655eb8f92e0ac5b538b292035b4ab3c7580764e4e140dc7"
     }
   ],
   "contracts": [
@@ -336,7 +336,8 @@
             "account switch save failure keeps active account and transient inputs",
             "account switch save failure preserves active account data snapshot",
             "account switch completion summarizes inventory and pattern totals",
-            "account switch clears pending account rename editor"
+            "account switch clears pending account rename editor",
+            "account switch clears pending new-account name"
           ],
           "reportCount": 2
         },
@@ -635,6 +636,7 @@
           "checkedItems": [
             "account switch completion summarizes inventory and pattern totals",
             "account switch clears pending account rename editor",
+            "account switch clears pending new-account name",
             "transient inventory inputs reset after account switch"
           ],
           "reportCount": 2

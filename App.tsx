@@ -1387,6 +1387,7 @@ export default function App() {
     setPatternFilter('all');
     setPatternSearch('');
     setPatternError('');
+    setAccountName('');
     setAccountSearch('');
     setSelectedPattern(null);
     setZoomedPattern(null);

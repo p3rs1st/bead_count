@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T15:08:44.970Z",
+  "generatedAt": "2026-07-29T15:14:51.096Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "b23071a98192aa30509435f87462d86aa6327943ebee98e13bb3aa08a9b9aa0e"
+      "sha256": "ee4ac010cd0413d9f0a5145368dac328d1828dec1c2ee32aaf7c9b122399df35"
     },
     {
       "file": "App.tsx",
-      "sha256": "d26bfc5207f5d448e38929dc3a372b63fbdd8b30eaa0d183b7c90969ac5e8f51"
+      "sha256": "3b6842467263ad59dc9f9e54c6165b7bff27fd11f6607b5348c0ef4b379d9b69"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ec53d503009f7d0f854f0ece8a16ede88138ffd70fc3394730084e657113222f"
+      "sha256": "5c574be9ffa34487c655eb8f92e0ac5b538b292035b4ab3c7580764e4e140dc7"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34098,
+      "bytes": 35352,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31829,
+      "bytes": 33866,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 33802,
+      "bytes": 32958,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34789,
+      "bytes": 35355,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30472,
+      "bytes": 31191,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29741,
+      "bytes": 30992,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71607,
+      "bytes": 73760,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 77874,
+      "bytes": 81085,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 72253,
+      "bytes": 69096,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 88745,
+      "bytes": 85623,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 76146,
+      "bytes": 77814,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 62888,
+      "bytes": 51632,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468224,
+      "bytes": 466482,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 101,
+      "checkedCount": 102,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 101,
+      "checkedCount": 102,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1107,6 +1107,7 @@
           "account switch controls expose current-account selected state",
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
+          "account switch clears pending new-account name",
           "transient inventory inputs reset after account switch",
           "account switch resets inventory filter to all",
           "account switch resets pattern search",
@@ -1355,6 +1356,7 @@
           "account switch controls expose current-account selected state",
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
+          "account switch clears pending new-account name",
           "account switch resets inventory search",
           "account switch resets pattern search",
           "query result updates in a named live region",
