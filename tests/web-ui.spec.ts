@@ -2237,6 +2237,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "incompatible backup manifest shows failure notice and preserves account data",
         "incomplete backup manifest shows failure notice and preserves account data",
         "invalid backup imports preserve active account inventory and patterns",
+        "invalid backup imports preserve active account data snapshot",
       ],
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),

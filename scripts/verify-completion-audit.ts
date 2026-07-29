@@ -619,35 +619,50 @@ const expectedCompletionNoticeEvidence = [
     id: "invalid-backup-import",
     action: "invalid full backup import",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "invalid backup import shows friendly failure notice and preserves account data",
+    checkedItems: [
+      "invalid backup import shows friendly failure notice and preserves account data",
+      "invalid backup imports preserve active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "corrupt-backup-manifest-import",
     action: "backup import with corrupt manifest JSON",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "corrupt backup manifest shows friendly failure notice and preserves account data",
+    checkedItems: [
+      "corrupt backup manifest shows friendly failure notice and preserves account data",
+      "invalid backup imports preserve active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "missing-backup-manifest-import",
     action: "backup import with missing manifest",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "missing backup manifest shows failure notice and preserves account data",
+    checkedItems: [
+      "missing backup manifest shows failure notice and preserves account data",
+      "invalid backup imports preserve active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "incompatible-backup-import",
     action: "backup import with incompatible manifest",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "incompatible backup manifest shows failure notice and preserves account data",
+    checkedItems: [
+      "incompatible backup manifest shows failure notice and preserves account data",
+      "invalid backup imports preserve active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "incomplete-backup-import",
     action: "backup import with incomplete manifest data",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "incomplete backup manifest shows failure notice and preserves account data",
+    checkedItems: [
+      "incomplete backup manifest shows failure notice and preserves account data",
+      "invalid backup imports preserve active account data snapshot",
+    ],
     reportCount: 2,
   },
 ];

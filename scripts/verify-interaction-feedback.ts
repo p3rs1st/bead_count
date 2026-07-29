@@ -355,6 +355,7 @@ const contracts: FeedbackContract[] = [
           "missing backup manifest shows failure notice and preserves account data",
           "incompatible backup manifest shows failure notice and preserves account data",
           "incomplete backup manifest shows failure notice and preserves account data",
+          "invalid backup imports preserve active account data snapshot",
           "backup import with missing pattern image keeps pattern and reports image recovery warning",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
           "dirty backup import filters invalid pattern beads and empty patterns",

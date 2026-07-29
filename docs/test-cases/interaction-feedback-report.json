@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T06:43:00.149Z",
+  "generatedAt": "2026-07-29T06:50:30.062Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ec55384a9b0c56864bb208ebae53fb9100e47188c170b1d2ff3d87ad342b3d97"
+      "sha256": "bfba6136d341f2b5ece1260b04791d9b5288feef4941ab53b3fa73c36fef712d"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "30df8f4b8b8e3355edd9362d7324eb77b2a39f1a65a50b774b839b5377508cfb"
+      "sha256": "65140b0362e46d1d4e4af0520117817486ae2589d587459d86d7239fc5c28b38"
     }
   ],
   "contracts": [
@@ -233,6 +233,7 @@
             "missing backup manifest shows failure notice and preserves account data",
             "incompatible backup manifest shows failure notice and preserves account data",
             "incomplete backup manifest shows failure notice and preserves account data",
+            "invalid backup imports preserve active account data snapshot",
             "backup import with missing pattern image keeps pattern and reports image recovery warning",
             "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
             "dirty backup import filters invalid pattern beads and empty patterns"

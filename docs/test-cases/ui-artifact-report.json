@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T06:42:58.522Z",
+  "generatedAt": "2026-07-29T06:50:28.462Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f3452c652dad300b9f6d5f26c76f0f7e0806a437fb4aa1dbe522389e71d3a9ae"
+      "sha256": "39b131e1e2c0ffb34dc5d60ae881a1d442c22ae42293562d8f1a751202f01212"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "30df8f4b8b8e3355edd9362d7324eb77b2a39f1a65a50b774b839b5377508cfb"
+      "sha256": "65140b0362e46d1d4e4af0520117817486ae2589d587459d86d7239fc5c28b38"
     },
     {
       "file": "src/lib/files.ts",
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126954,
+      "bytes": 129954,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72080,
+      "bytes": 72819,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 469134,
       "width": 1081,
       "height": 1999
     },
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 20,
+      "checkedCount": 21,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 20,
+      "checkedCount": 21,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -785,7 +785,10 @@
           "mobile-backup-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "invalid backup import shows friendly failure notice and preserves account data"
+        "checkedItems": [
+          "invalid backup import shows friendly failure notice and preserves account data",
+          "invalid backup imports preserve active account data snapshot"
+        ]
       },
       {
         "id": "corrupt-backup-manifest-import",
@@ -795,7 +798,10 @@
           "mobile-backup-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "corrupt backup manifest shows friendly failure notice and preserves account data"
+        "checkedItems": [
+          "corrupt backup manifest shows friendly failure notice and preserves account data",
+          "invalid backup imports preserve active account data snapshot"
+        ]
       },
       {
         "id": "missing-backup-manifest-import",
@@ -805,7 +811,10 @@
           "mobile-backup-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "missing backup manifest shows failure notice and preserves account data"
+        "checkedItems": [
+          "missing backup manifest shows failure notice and preserves account data",
+          "invalid backup imports preserve active account data snapshot"
+        ]
       },
       {
         "id": "incompatible-backup-import",
@@ -815,7 +824,10 @@
           "mobile-backup-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "incompatible backup manifest shows failure notice and preserves account data"
+        "checkedItems": [
+          "incompatible backup manifest shows failure notice and preserves account data",
+          "invalid backup imports preserve active account data snapshot"
+        ]
       },
       {
         "id": "incomplete-backup-import",
@@ -825,7 +837,10 @@
           "mobile-backup-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "incomplete backup manifest shows failure notice and preserves account data"
+        "checkedItems": [
+          "incomplete backup manifest shows failure notice and preserves account data",
+          "invalid backup imports preserve active account data snapshot"
+        ]
       }
     ],
     "busyProtectedActions": [
