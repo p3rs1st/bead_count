@@ -1628,6 +1628,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("F08");
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeAccountSwitchFailure);
   await restoreStateSave(page);
+  await singleMardInput.fill("F");
+  await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
   await newAccountNameInput.fill("切换残留新账号");
   await page.getByLabel("新账号 重命名").click();
@@ -1643,6 +1645,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("库存", { exact: true }).click();
   await expect(singleMardInput).toHaveValue("");
   await expect(singleDeltaInput).toHaveValue("");
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("");
   const resetInventorySearchInput = page.getByRole("textbox", { name: "搜索库存色号" });
   await expect(resetInventorySearchInput).toHaveValue("");
@@ -1801,6 +1804,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account switch completion summarizes inventory and pattern totals",
         "account switch clears pending account rename editor",
         "account switch clears pending new-account name",
+        "account switch closes pending color suggestions",
         "transient inventory inputs reset after account switch",
         "account switch resets inventory search",
         "account switch resets inventory filter to all",

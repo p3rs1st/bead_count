@@ -360,6 +360,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
           "account switch clears pending new-account name",
+          "account switch closes pending color suggestions",
           "transient inventory inputs reset after account switch",
         ],
       },
@@ -867,6 +868,7 @@ const contracts: FeedbackContract[] = [
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
           "account switch clears pending new-account name",
+          "account switch closes pending color suggestions",
         ],
       },
       {

@@ -1376,6 +1376,7 @@ export default function App() {
   const resetTransientInputs = () => {
     setSingleMard('');
     setSingleCoco('');
+    setFocusedColorField(null);
     setSingleDelta('');
     setQueryMard('');
     setQueryCoco('');

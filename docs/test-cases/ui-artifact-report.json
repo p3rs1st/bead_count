@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T15:14:51.096Z",
+  "generatedAt": "2026-07-29T15:20:21.735Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ee4ac010cd0413d9f0a5145368dac328d1828dec1c2ee32aaf7c9b122399df35"
+      "sha256": "09bb5a0e2388a6798ae1ba13c1088b97aa3536625c1ebf5953cda141172b8698"
     },
     {
       "file": "App.tsx",
-      "sha256": "3b6842467263ad59dc9f9e54c6165b7bff27fd11f6607b5348c0ef4b379d9b69"
+      "sha256": "c79fa88363bfe3749cb0408d7a29dd6ab6433f566dd33cbcd279e346f4e8bb71"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5c574be9ffa34487c655eb8f92e0ac5b538b292035b4ab3c7580764e4e140dc7"
+      "sha256": "ed78a239d6ff602443217c60f94fadc87f386786008e0913cfa1228410d74f09"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35352,
+      "bytes": 34098,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 33866,
+      "bytes": 31829,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35355,
+      "bytes": 35067,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31191,
+      "bytes": 30469,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127527,
+      "bytes": 125527,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 73760,
+      "bytes": 76787,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 81085,
+      "bytes": 77874,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 51632,
+      "bytes": 59831,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 102,
+      "checkedCount": 103,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 102,
+      "checkedCount": 103,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1108,6 +1108,7 @@
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
           "account switch clears pending new-account name",
+          "account switch closes pending color suggestions",
           "transient inventory inputs reset after account switch",
           "account switch resets inventory filter to all",
           "account switch resets pattern search",
@@ -1357,6 +1358,7 @@
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
           "account switch clears pending new-account name",
+          "account switch closes pending color suggestions",
           "account switch resets inventory search",
           "account switch resets pattern search",
           "query result updates in a named live region",
