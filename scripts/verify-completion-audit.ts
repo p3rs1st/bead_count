@@ -2690,6 +2690,12 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     nextActionCount: number;
   };
   preparationCommands: string[];
+  executionChecklist: {
+    file: string;
+    lineCount: number;
+    caseCount: number;
+    captureCommandCount: number;
+  };
   caseQueue: Array<{
     id: string;
     title: string;
@@ -2712,6 +2718,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   manualCasesStillRequired: boolean;
   limitation: string;
 };
+const nativeManualExecutionQueueChecklist = readText("docs/test-cases/native-manual-execution-queue.md");
 const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/native-manual-result-apply-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -5562,6 +5569,35 @@ assert(
     nativeManualExecutionQueueReport.preparationCommands.includes("npm run test:native-manual-evidence-gaps"),
   "native manual execution queue must expose preparation commands",
 );
+assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.file,
+  "docs/test-cases/native-manual-execution-queue.md",
+  "native manual execution queue checklist path changed unexpectedly",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.caseCount,
+  nativeManualExecutionQueueReport.caseQueue.length,
+  "native manual execution queue checklist case count must match case queue",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.captureCommandCount,
+  nativeManualExecutionQueueReport.totals.captureCommandCount,
+  "native manual execution queue checklist capture command count must match queue total",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.lineCount,
+  nativeManualExecutionQueueChecklist.trimEnd().split(/\r?\n/).length,
+  "native manual execution queue checklist line count is stale",
+);
+assert(
+  nativeManualExecutionQueueChecklist.includes("# Native Manual Execution Queue") &&
+    nativeManualExecutionQueueChecklist.includes("## Preparation") &&
+    nativeManualExecutionQueueChecklist.includes("## Cases") &&
+    nativeManualExecutionQueueChecklist.includes("## Finalization") &&
+    nativeManualExecutionQueueChecklist.includes("must not be treated as completion evidence") &&
+    nativeManualExecutionQueueChecklist.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"),
+  "native manual execution queue checklist must preserve preparation, case, finalization, and boundary sections",
+);
 assert(
   nativeManualExecutionQueueReport.finalizationCommands.includes(
     "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
@@ -5596,6 +5632,15 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   assert.equal(queueCase.nextCaptureCommand, caseGap.nextCaptureCommand, `${queueCase.id} execution queue next command mismatch`);
   assert.equal(queueCase.notesTemplate, caseGap.notesTemplate, `${queueCase.id} execution queue notes template mismatch`);
   assert.equal(queueCase.readyForResultEntry, caseGap.readyForResultEntry, `${queueCase.id} execution queue readiness mismatch`);
+  assert(
+    nativeManualExecutionQueueChecklist.includes(`### ${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
+      nativeManualExecutionQueueChecklist.includes(`First capture command: \`${queueCase.nextCaptureCommand}\``) &&
+      nativeManualExecutionQueueChecklist.includes(`Notes template: \`${queueCase.notesTemplate}\``),
+    `${queueCase.id} execution queue checklist entry is missing or stale`,
+  );
+  for (const command of queueCase.allCaptureCommands) {
+    assert(nativeManualExecutionQueueChecklist.includes(command), `${queueCase.id} execution queue checklist is missing capture command`);
+  }
 }
 assert(
   /does not execute native picker/.test(nativeManualExecutionQueueReport.limitation) &&

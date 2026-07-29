@@ -23,6 +23,7 @@ type ManualPlan = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const CHECKLIST_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -225,6 +226,52 @@ assert.equal(
   "execution queue missing evidence total must match gap report",
 );
 
+const buildCommandBlock = (commands: readonly string[]) => ["```bash", ...commands, "```"];
+const checklistLines = [
+  "# Native Manual Execution Queue",
+  "",
+  "This short queue is generated from `manual-native-plan.json`, the pending native result draft, the evidence gap report, and the handoff report. It is a device-execution checklist only: it does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit `manual-native-results.json`; and it must not be treated as completion evidence.",
+  "",
+  `Status: ${evidenceGapsReport.status}`,
+  `Required cases: ${caseQueue.length}`,
+  `Missing evidence files: ${evidenceGapsReport.totals.missingEvidence}`,
+  `Capture commands: ${allCaptureCommands.length}`,
+  "",
+  "## Preparation",
+  "",
+  ...buildCommandBlock(preparationCommands),
+  "",
+  "## Cases",
+  "",
+  ...caseQueue.flatMap((manualCase, index) => [
+    `### ${index + 1}. ${manualCase.id}`,
+    "",
+    `Title: ${manualCase.title}`,
+    `Category: ${manualCase.category}`,
+    `Fixtures: ${manualCase.fixtures.length ? manualCase.fixtures.join(", ") : "none"}`,
+    `Missing evidence: ${manualCase.missingEvidenceCount}`,
+    `First capture command: \`${manualCase.nextCaptureCommand}\``,
+    `Notes template: \`${manualCase.notesTemplate}\``,
+    "",
+    "Required evidence checklist:",
+    ...manualCase.requiredEvidenceChecklist.map((item) => `- ${item}`),
+    "",
+    "Required outcome notes:",
+    ...manualCase.requiredOutcomeNotes.map((item) => `- ${item}`),
+    "",
+    "Capture commands:",
+    ...buildCommandBlock(manualCase.allCaptureCommands),
+    "",
+  ]),
+  "## Finalization",
+  "",
+  ...buildCommandBlock(finalizationCommands),
+  "",
+  "Completion stays blocked until every required native/manual case is executed on a real device or stable simulator, recorded in `manual-native-results.json`, accepted by the readiness/apply helpers, and confirmed by `npm run test:completion-audit`.",
+  "",
+];
+const checklistText = `${checklistLines.join("\n")}\n`;
+
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
@@ -243,6 +290,12 @@ const report = {
     nextActionCount: caseQueue.length,
   },
   preparationCommands,
+  executionChecklist: {
+    file: path.relative(process.cwd(), CHECKLIST_OUTPUT_PATH),
+    lineCount: checklistText.trimEnd().split(/\r?\n/).length,
+    caseCount: caseQueue.length,
+    captureCommandCount: allCaptureCommands.length,
+  },
   caseQueue,
   finalizationCommands,
   manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
@@ -252,4 +305,7 @@ const report = {
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log(`Native manual execution queue generated: ${caseQueue.length} cases, ${allCaptureCommands.length} capture commands.`);
+writeFileSync(CHECKLIST_OUTPUT_PATH, checklistText);
+console.log(
+  `Native manual execution queue generated: ${caseQueue.length} cases, ${allCaptureCommands.length} capture commands, checklist ${path.relative(process.cwd(), CHECKLIST_OUTPUT_PATH)}.`,
+);

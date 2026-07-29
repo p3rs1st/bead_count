@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T20:57:15.202Z",
+  "generatedAt": "2026-07-29T21:02:36.740Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "d36ff1e376007e1f862975b2c9cb1cf8de44bb832108e963afcf0764dc1e6a95"
+      "sha256": "c59de44fedefc7524fb3cec1e95337d8eff0c43b55b216c0d689c21b44209b3b"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,15 +11,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "cd0bd838e233da33d005114b0a04c4bcf1e99aabbb7112bfdff349f8d125aa43"
+      "sha256": "1c8ff7811144b757634f05c47cbf58fffe33bc31a99d6458feeb29ff1df2f153"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "e53dd6f16b177af0d643db6930c6700052f17e613dc917afc84ab578af95c254"
+      "sha256": "e77f05313521b8a92effb824ce848b10b44d13f2f53df16bb655be17f69e042b"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "505131e97273b71adb95ff7e78c4cd53c07c8ec5d9ce4f3c1dd11272654f0ff2"
+      "sha256": "01ec306fb8bd8ee4e7e74335061644ef9cacee0666c12fb3d4666d0e248d9319"
     }
   ],
   "passed": true,
@@ -52,6 +52,12 @@
     "npm run test:native-result-draft",
     "npm run test:native-manual-evidence-gaps"
   ],
+  "executionChecklist": {
+    "file": "docs/test-cases/native-manual-execution-queue.md",
+    "lineCount": 300,
+    "caseCount": 8,
+    "captureCommandCount": 31
+  },
   "caseQueue": [
     {
       "id": "native-pattern-generated-grid",
