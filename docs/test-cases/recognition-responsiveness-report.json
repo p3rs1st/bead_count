@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-07-29T09:44:32.122Z",
+  "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-recognition-responsiveness.ts",
+      "sha256": "24c324befad911f12f5d7d2a4bc724c1cceb84c520b866ef56ed456b09bdc3da"
+    },
+    {
+      "file": "src/lib/patternRecognition.ts",
+      "sha256": "861c0c190c2706431e9aac4bd010c400efbc47e49122dece62b047f20d3c2cd0"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "4f5b41e1c54b6586a29a4737f757acce47c66c9a8878f65e1969eecc34140b5e"
+    },
+    {
+      "file": "docs/test-cases/core-report.json",
+      "sha256": "b0817f74fb7b0a1fc1ec864cefd1b5149fb678c134da3ffac21580f5a1c0e8ee"
+    }
+  ],
+  "checks": [
+    {
+      "id": "shared-yield-primitive",
+      "requirement": "Recognition work has a shared cooperative yield primitive so long JS loops can give React Native a paint opportunity.",
+      "snippetCount": 1
+    },
+    {
+      "id": "palette-loop-yields",
+      "requirement": "Palette matching and clustering loops yield while scanning many sampled pixels.",
+      "snippetCount": 3
+    },
+    {
+      "id": "legend-component-yields",
+      "requirement": "Legend OCR component discovery yields during row scanning and large connected-component flood fills.",
+      "snippetCount": 3
+    },
+    {
+      "id": "grid-cell-yields",
+      "requirement": "Grid-cell recognition yields while sampling rows in large bead grids.",
+      "snippetCount": 2
+    },
+    {
+      "id": "body-scan-yields",
+      "requirement": "Fallback body-pixel scanning yields while traversing high-resolution image bodies.",
+      "snippetCount": 2
+    },
+    {
+      "id": "app-recognition-phase-feedback",
+      "requirement": "The app exposes a visible recognition phase while async image recognition is running.",
+      "snippetCount": 5
+    }
+  ],
+  "recognitionMethods": {
+    "grid": "grid-color-count",
+    "variableCellGrid": "grid-color-count",
+    "singleColorGrid": "grid-color-count",
+    "twoColorLegend": "legend-usage",
+    "extendedPrefixLegend": "legend-usage",
+    "legendPriority": "legend-usage"
+  },
+  "limitation": "This verifier pins cooperative-yield and visible-phase source contracts for local recognition work. It does not measure native frame timing or replace real-device responsiveness observation."
+}

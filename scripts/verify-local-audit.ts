@@ -52,6 +52,12 @@ const steps: Step[] = [
     ],
   },
   {
+    id: "recognition-responsiveness",
+    command: "npm run test:recognition-responsiveness",
+    purpose: "Verify cooperative-yield and visible-phase contracts for local pattern recognition work.",
+    requiredArtifacts: ["docs/test-cases/recognition-responsiveness-report.json"],
+  },
+  {
     id: "ui-artifacts",
     command: "npm run test:ui-artifacts",
     purpose: "Verify saved Web UI screenshots, reports, and generated Web import fixtures.",

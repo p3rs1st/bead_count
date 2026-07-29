@@ -136,6 +136,12 @@ const expectedCoreSourceSnapshotFiles = [
   "src/lib/palette.ts",
   "src/lib/types.ts",
 ] as const;
+const expectedRecognitionResponsivenessSourceSnapshotFiles = [
+  "scripts/verify-recognition-responsiveness.ts",
+  "src/lib/patternRecognition.ts",
+  "App.tsx",
+  "docs/test-cases/core-report.json",
+] as const;
 const expectedUiArtifactSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
   "App.tsx",
@@ -160,6 +166,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
 const expectedLocalAuditSteps = [
   { id: "typecheck", command: "npm run typecheck" },
   { id: "core", command: "npm run test:core" },
+  { id: "recognition-responsiveness", command: "npm run test:recognition-responsiveness" },
   { id: "ui-artifacts", command: "npm run test:ui-artifacts" },
   { id: "visual-review", command: "npm run test:visual-review" },
   { id: "web-visual-review", command: "npm run test:web-visual-review" },
@@ -1172,6 +1179,7 @@ const requiredFiles = [
   "src/lib/files.ts",
   "tests/web-ui.spec.ts",
   "scripts/verify-core.ts",
+  "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-local-audit.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/verify-ui-artifacts.ts",
@@ -1199,6 +1207,7 @@ const requiredFiles = [
   "scripts/verify-manual-plan-negative.ts",
   "docs/verification.md",
   "docs/test-cases/core-report.json",
+  "docs/test-cases/recognition-responsiveness-report.json",
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/ui-artifact-report.json",
@@ -1382,6 +1391,17 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       note: string;
     };
   };
+};
+const recognitionResponsivenessReport = JSON.parse(readText("docs/test-cases/recognition-responsiveness-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  checks: Array<{
+    id: string;
+    requirement: string;
+    snippetCount: number;
+  }>;
+  recognitionMethods: Record<string, string>;
+  limitation: string;
 };
 const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
@@ -2850,6 +2870,46 @@ assert.deepEqual(
     ["H7", "B09", 2, "#010101"],
   ],
   "core legend recognition counts changed unexpectedly",
+);
+assert.equal(recognitionResponsivenessReport.passed, true, "recognition responsiveness report must pass");
+assertSourceSnapshotsCurrent(
+  "recognition responsiveness report",
+  recognitionResponsivenessReport.sourceSnapshots,
+  expectedRecognitionResponsivenessSourceSnapshotFiles,
+);
+assert.deepEqual(
+  recognitionResponsivenessReport.checks.map((check) => check.id),
+  [
+    "shared-yield-primitive",
+    "palette-loop-yields",
+    "legend-component-yields",
+    "grid-cell-yields",
+    "body-scan-yields",
+    "app-recognition-phase-feedback",
+  ],
+  "recognition responsiveness check list changed unexpectedly",
+);
+assert(
+  recognitionResponsivenessReport.checks.every((check) => check.requirement.length > 0 && check.snippetCount > 0),
+  "recognition responsiveness checks must include requirement text and source snippets",
+);
+assert.deepEqual(
+  recognitionResponsivenessReport.recognitionMethods,
+  {
+    grid: "grid-color-count",
+    variableCellGrid: "grid-color-count",
+    singleColorGrid: "grid-color-count",
+    twoColorLegend: "legend-usage",
+    extendedPrefixLegend: "legend-usage",
+    legendPriority: "legend-usage",
+  },
+  "recognition responsiveness method matrix changed unexpectedly",
+);
+assert(
+  /does not measure native frame timing or replace real-device responsiveness observation/.test(
+    recognitionResponsivenessReport.limitation,
+  ),
+  "recognition responsiveness limitation must keep native runtime gap explicit",
 );
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
@@ -6076,6 +6136,7 @@ const report = {
     sourceSnapshots: {
       localAudit: localAuditReport.sourceSnapshots,
       core: coreReport.sourceSnapshots,
+      recognitionResponsiveness: recognitionResponsivenessReport.sourceSnapshots,
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
@@ -6127,6 +6188,11 @@ const report = {
         confidence: coreReport.recognitionResults.legendPriority.confidence,
         beads: coreReport.recognitionResults.legendPriority.beads,
       },
+    },
+    recognitionResponsiveness: {
+      checks: recognitionResponsivenessReport.checks,
+      recognitionMethods: recognitionResponsivenessReport.recognitionMethods,
+      limitation: recognitionResponsivenessReport.limitation,
     },
     webUiRun: {
       command: webUiRunReport.command,

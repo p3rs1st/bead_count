@@ -35,6 +35,7 @@ Command:
 ```bash
 npm run typecheck
 npm run test:core
+npm run test:recognition-responsiveness
 npm run web -- --port 8082
 npm run test:web
 npm run test:web-run-report
@@ -71,6 +72,7 @@ npm run test:completion-audit
 Artifacts written by the verification commands:
 
 - `docs/test-cases/core-report.json`
+- `docs/test-cases/recognition-responsiveness-report.json`
 - `docs/test-cases/local-audit-report.json`
 - `docs/test-cases/web-ui-run-report.json`
 - `docs/test-cases/patterns/generated-grid-pattern.jpg`
