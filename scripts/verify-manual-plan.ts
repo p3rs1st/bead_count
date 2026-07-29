@@ -1044,32 +1044,35 @@ const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   );
 };
 
-const reviewedEvidenceFilesSection = (notesText: string) => {
+const reviewedEvidenceFileEntries = (notesText: string) => {
   const lines = notesText.split(/\r?\n/);
   const startIndex = lines.findIndex((line) => /^\s*Reviewed evidence files\s*:/i.test(line));
   if (startIndex === -1) {
-    return "";
+    return new Set<string>();
   }
-  const sectionLines: string[] = [];
+  const entries = new Set<string>();
   for (const line of lines.slice(startIndex + 1)) {
     if (/^\s*[A-Z][A-Za-z /-]*\s*:\s*/.test(line) && !/^\s*docs\/test-cases\//.test(line)) {
       break;
     }
-    sectionLines.push(line);
+    const match = line.trim().match(/^(?:[-*]\s*)?(docs\/test-cases\/\S+)$/);
+    if (match?.[1]) {
+      entries.add(match[1]);
+    }
   }
-  return sectionLines.join("\n");
+  return entries;
 };
 
 const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
-  const reviewedFilesText = reviewedEvidenceFilesSection(notesText);
+  const reviewedFiles = reviewedEvidenceFileEntries(notesText);
   const nativeEvidencePaths = result.evidence.filter(
     (evidencePath) =>
       evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && !isCaseNotesEvidencePath(result.caseId, evidencePath),
   );
   for (const evidencePath of nativeEvidencePaths) {
     assert(
-      reviewedFilesText.includes(evidencePath),
+      reviewedFiles.has(evidencePath),
       `${result.caseId} passed notes Reviewed evidence files must list ${evidencePath}`,
     );
   }
