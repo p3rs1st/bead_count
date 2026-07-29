@@ -5340,6 +5340,30 @@ const checklist: ChecklistItem[] = [
     status: "covered",
   },
   {
+    requirement: "方便使用：常用流程可快捷完成且状态清晰",
+    evidence: [
+      "tests/web-ui.spec.ts verifies ergonomic shortcuts including query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill, and batch reset",
+      "docs/test-cases/ui/desktop-direct-actions-report.json and mobile counterpart preserve direct-action usability checks for suggestions, clears, previews, shortcuts, and notices",
+      "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls",
+      "docs/test-cases/interaction-feedback-report.json verifies long-action labels, disabled conflicting controls, non-mutating cancellation, and completion or failure notices across common workflows",
+      "docs/test-cases/web-ui-run-report.json records the desktop/mobile Playwright run covering inventory, query, account, backup, pattern, busy, and persistence flows",
+    ],
+    artifacts: [
+      "tests/web-ui.spec.ts",
+      "docs/test-cases/web-ui-run-report.json",
+      "docs/test-cases/ui-artifact-report.json",
+      "docs/test-cases/interaction-feedback-report.json",
+      "docs/test-cases/ui/desktop-direct-actions-report.json",
+      "docs/test-cases/ui/mobile-direct-actions-report.json",
+      "docs/test-cases/ui/desktop-account-management-report.json",
+      "docs/test-cases/ui/mobile-account-management-report.json",
+      "docs/test-cases/ui/desktop-busy-interactions-report.json",
+      "docs/test-cases/ui/mobile-busy-interactions-report.json",
+    ],
+    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts", "npm run test:interaction-feedback"],
+    status: "covered",
+  },
+  {
     requirement: "导入拼豆图纸并自动识别数量",
     evidence: [
       "tests/web-ui.spec.ts imports generated JPEG and downloaded Pixelbeads WebP fixtures through the Web picker",
@@ -5729,6 +5753,7 @@ const requiredChecklistRequirements = [
   "查看库存数量",
   "单色/批量增删库存数量",
   "查询指定颜色库存数量",
+  "方便使用：常用流程可快捷完成且状态清晰",
   "导入拼豆图纸并自动识别数量",
   "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
   "显示识别方式",
