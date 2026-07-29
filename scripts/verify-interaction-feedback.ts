@@ -147,6 +147,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "if (saved) {\n      setSingleDelta('');\n    }" },
       { file: "App.tsx", snippet: "const clearSingleEditInput = () => {" },
       { file: "App.tsx", snippet: "setSingleMard('');\n    setSingleCoco('');\n    setSingleDelta('');" },
+      { file: "App.tsx", snippet: "notify('单色编辑已清空', '已清空 MARD、COCO 和数量。', 'info');" },
       { file: "App.tsx", snippet: "accessibilityLabel=\"清空单色编辑\"" },
       { file: "App.tsx", snippet: "stateRef.current = current;\n      setState(current);\n      throw error;" },
       { file: "App.tsx", snippet: "setSingleCoco(matchedColor?.coco ?? '');" },

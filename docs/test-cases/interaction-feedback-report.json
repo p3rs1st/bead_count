@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T03:40:50.177Z",
+  "generatedAt": "2026-07-29T03:47:54.211Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "62540db49ab80caf3eb2267dffcc5357bb17eff6c7cb94580c1e9cb1c08c7104"
+      "sha256": "d7fc1e965e1db0bed557a27cf89c1be012a6f7c3af905ea27e4e8ff7c4322c98"
     },
     {
       "file": "App.tsx",
-      "sha256": "9e135918712edc6a15bec93515b5a3f1c4324bd718186006358655ea2eb20459"
+      "sha256": "85ef545d77631243712262da65c30de0bd0c5a45f6566cd86c6db7792b064375"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "805659a36972c5599a7ab34541d6dc8815abce26eabac81b9a18affcfee4cb05"
+      "sha256": "495f37f80beda8f1c1336efa75f64415f2d6832497cd8d256c78221de7bb4833"
     }
   ],
   "contracts": [
@@ -82,7 +82,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices.",
-      "sourceCheckCount": 29,
+      "sourceCheckCount": 30,
       "reportEvidence": [
         {
           "reports": [

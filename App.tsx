@@ -943,6 +943,7 @@ export default function App() {
     setSingleMard('');
     setSingleCoco('');
     setSingleDelta('');
+    notify('单色编辑已清空', '已清空 MARD、COCO 和数量。', 'info');
   };
 
   const batchPreview = useMemo(() => {
