@@ -121,6 +121,20 @@ const totalPatternsBeads = (patterns: Pattern[]) =>
 const describeDeltaImpact = (deltas: BeadDelta[]) =>
   `${deltas.length} 色、${deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0)} 个拼豆`;
 
+const describeDeductedDeltas = (deltas: BeadDelta[] = []) => {
+  if (!deltas.length) {
+    return '没有记录扣减明细';
+  }
+  const total = deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0);
+  const topRows = deltas
+    .slice()
+    .sort(compareInventoryByMard)
+    .slice(0, 2)
+    .map((delta) => `${displayCode(delta.mard, delta.coco)} 扣 ${Math.abs(delta.delta)}`);
+  const more = deltas.length > topRows.length ? ` 等 ${deltas.length} 色` : '';
+  return `已扣 ${total} 个 · ${topRows.join('、')}${more}`;
+};
+
 const describeAccountData = (data: AccountData) =>
   `${data.inventory.length} 色、${data.inventory.reduce((sum, item) => sum + item.count, 0)} 个拼豆、${data.patterns.length} 张图纸、${totalPatternsBeads(data.patterns)} 个图纸用量`;
 
@@ -589,8 +603,12 @@ export default function App() {
     () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage', activeData.inventory)).length,
     [activeData.inventory, activeData.patterns],
   );
+  const activeDeductedPatternCount = useMemo(
+    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted', activeData.inventory)).length,
+    [activeData.inventory, activeData.patterns],
+  );
   const headerSummaryPrimary = `${activeAccount?.name ?? '未选择账号'} · ${activeData.inventory.length} 色 · ${totalBeads} 个`;
-  const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;
+  const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张 / 已扣减 ${activeDeductedPatternCount} 张`;
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
     inventory: {
       label: `${activeData.inventory.length} 色`,
@@ -598,7 +616,7 @@ export default function App() {
     },
     patterns: {
       label: activeShortagePatternCount ? `缺 ${activeShortagePatternCount}` : `图 ${activeData.patterns.length}`,
-      accessibilityLabel: `${activeData.patterns.length} 张图纸，可开工 ${activeReadyPatternCount} 张，需补货 ${activeShortagePatternCount} 张`,
+      accessibilityLabel: `${activeData.patterns.length} 张图纸，可开工 ${activeReadyPatternCount} 张，需补货 ${activeShortagePatternCount} 张，已扣减 ${activeDeductedPatternCount} 张`,
     },
     data: {
       label: '备份',
@@ -2686,6 +2704,11 @@ export default function App() {
                           : '库存充足'}
                       </Text>
                     ) : null}
+                    {canRollback ? (
+                      <Text style={styles.patternDeductedSummaryText} accessibilityLabel={`${pattern.name} 已扣影响摘要`}>
+                        {describeDeductedDeltas(pattern.deductedDeltas)}
+                      </Text>
+                    ) : null}
                     {pattern.recognitionStatus === 'recognizing' ? (
                       <Text
                         style={styles.patternProgressText}
@@ -2900,8 +2923,9 @@ export default function App() {
               const accountPatternBeads = totalPatternsBeads(accountData.patterns);
               const accountReadyPatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready', accountData.inventory)).length;
               const accountShortagePatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage', accountData.inventory)).length;
+              const accountDeductedPatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted', accountData.inventory)).length;
               const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);
-              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternBeads} 个，可开工 ${accountReadyPatternCount} 张，需补货 ${accountShortagePatternCount} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
+              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternBeads} 个，可开工 ${accountReadyPatternCount} 张，需补货 ${accountShortagePatternCount} 张，已扣减 ${accountDeductedPatternCount} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
               const isActiveAccount = account.id === state.activeAccountId;
               return (
                 <View
@@ -2978,7 +3002,7 @@ export default function App() {
                         </Text>
                         {accountData.patterns.length ? (
                           <Text style={styles.itemMeta}>
-                            可开工 {accountReadyPatternCount} 张 · 需补货 {accountShortagePatternCount} 张
+                            可开工 {accountReadyPatternCount} 张 · 需补货 {accountShortagePatternCount} 张 · 已扣减 {accountDeductedPatternCount} 张
                           </Text>
                         ) : null}
                         {accountLowStock.count ? (
@@ -4025,6 +4049,13 @@ const styles = StyleSheet.create({
   patternStockWarningText: {
     marginTop: 4,
     color: '#8A4B00',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
+  },
+  patternDeductedSummaryText: {
+    marginTop: 4,
+    color: '#38546B',
     fontSize: 12,
     fontWeight: '700',
     lineHeight: 17,

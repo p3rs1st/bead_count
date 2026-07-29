@@ -761,6 +761,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(headerOverview).toContainText("3 色 · 195 个");
   await expect(headerOverview).toContainText("图纸 1 张 / 20 个");
   await expect(headerOverview).toContainText("可开工 0 张 / 需补货 1 张");
+  await expect(headerOverview).toContainText("已扣减 0 张");
   await expect(page.getByRole("button", { name: /切换到库存页.*3 色库存，195 个拼豆/ })).toContainText("3 色");
   await expect(page.getByRole("button", { name: /切换到图纸页.*1 张图纸，可开工 0 张，需补货 1 张/ })).toContainText("缺 1");
   await expect(page.getByRole("button", { name: /切换到账号页.*2 个账号/ })).toContainText("2 个");
@@ -874,10 +875,10 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("3 色 · 195 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
-  await expect(page.getByText("可开工 0 张 · 需补货 1 张", { exact: true })).toBeVisible();
+  await expect(page.getByText("可开工 0 张 · 需补货 1 张 · 已扣减 0 张", { exact: true })).toBeVisible();
   await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveAttribute(
     "aria-label",
-    /3 色，195 个库存，1 张图纸，图纸用量 20 个，可开工 0 张，需补货 1 张/,
+    /3 色，195 个库存，1 张图纸，图纸用量 20 个，可开工 0 张，需补货 1 张，已扣减 0 张/,
   );
   await expect(page.getByText("1 色 · 7 个 · 0 张图纸", { exact: true })).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
@@ -905,6 +906,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
       checked: [
         "inventory summary and swatches",
         "header overview shows current account inventory and pattern readiness",
+        "header overview shows deducted pattern count",
         "bottom tabs show inventory, pattern, and account summaries before switching",
         "query by MARD",
         "pattern list and detail modal",
@@ -931,6 +933,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "account list shows inventory totals before switching",
         "account list shows pattern bead totals before switching",
         "account list shows pattern readiness totals before switching",
+        "account list shows deducted pattern totals before switching",
         "account switch controls expose inventory and pattern summaries to assistive technology",
         "account switching",
         "account switch resets inventory filter to all",
@@ -1620,10 +1623,10 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
   await expect(page.getByText("达标账号", { exact: true })).toBeVisible();
   await expect(page.getByText("2 色 · 180 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
-  await expect(page.getByText("可开工 1 张 · 需补货 0 张", { exact: true })).toBeVisible();
+  await expect(page.getByText("可开工 1 张 · 需补货 0 张 · 已扣减 0 张", { exact: true })).toBeVisible();
   await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveAttribute(
     "aria-label",
-    /2 色，180 个库存，1 张图纸，图纸用量 20 个，可开工 1 张，需补货 0 张/,
+    /2 色，180 个库存，1 张图纸，图纸用量 20 个，可开工 1 张，需补货 0 张，已扣减 0 张/,
   );
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("1 色 · 10 个 · 0 张图纸", { exact: true })).toBeVisible();
@@ -1833,6 +1836,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account list shows inventory totals before account management",
         "account list shows pattern bead totals before account management",
         "account list shows pattern readiness totals before account management",
+        "account list shows deducted pattern totals before account management",
         "account management controls expose inventory and pattern summaries to assistive technology",
         "account list shows low-stock replenishment needs before account management",
         "account list shows target-reached low-stock accounts without zero replenishment copy",
@@ -2922,6 +2926,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 放大")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toContainText("已扣 20 个 · M B2 / C F08 扣 8、M F2 / C C02 扣 12");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 扣减")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
@@ -2932,6 +2937,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(operationNotice(page)).toContainText("已扣减");
   await expect(operationNotice(page)).toContainText("已扣减 2 色、20 个拼豆。");
+  await page.getByText("账号", { exact: true }).click();
+  await expect(page.getByText("可开工 0 张 · 需补货 1 张 · 已扣减 1 张", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("图纸账号 当前账号，重新选择")).toHaveAttribute(
+    "aria-label",
+    /3 色，56 个库存，2 张图纸，图纸用量 30 个，可开工 0 张，需补货 1 张，已扣减 1 张/,
+  );
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
@@ -2968,6 +2979,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await expect(operationNotice(page)).toContainText("已回退 2 色、20 个拼豆。");
   await page.getByText("库存", { exact: true }).click();
@@ -2993,6 +3005,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByRole("button", { name: "强制扣减图纸库存到零" }).click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
+  await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toContainText("已扣 6 个 · M C5 / C H07 扣 6");
   await expect(operationNotice(page)).toContainText("已强制扣减");
   await expect(operationNotice(page)).toContainText("已扣减 1 色、6 个拼豆。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
@@ -3008,6 +3021,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 回退").click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 未扣减")).toBeVisible();
+  await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await expect(operationNotice(page)).toContainText("已回退 1 色、6 个拼豆。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
@@ -3119,6 +3133,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "pattern deduct completion summarizes affected colors and bead totals",
+        "pattern list shows deducted impact summary after normal deduct",
+        "account list shows deducted pattern totals after pattern deduct",
         "pattern action cancel closes dialog without deducting inventory",
         "pattern deduct save failure keeps action dialog and restores inventory",
         "pattern deduct save failure preserves active account data snapshot",
@@ -3128,6 +3144,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "deducted pattern disables repeat deduct and enables rollback",
         "pattern rollback through UI",
         "pattern rollback completion summarizes restored colors and bead totals",
+        "pattern deducted summary clears after rollback",
         "pattern rollback save failure keeps deducted state and inventory",
         "pattern rollback save failure preserves active account data snapshot",
         "pattern rollback shows busy state while local persistence is pending",
@@ -3142,6 +3159,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "shortage copy closes dialog and returns to inventory batch input",
         "shortage copy notice summarizes pattern name and total missing bead count",
         "force pattern deduct clamps missing inventory through UI",
+        "pattern list shows forced deduct impact summary",
         "forced pattern rollback restores only the actually deducted inventory",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
