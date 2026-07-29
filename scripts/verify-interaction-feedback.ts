@@ -242,6 +242,25 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     ],
   },
   {
+    id: "pattern-delete-entry",
+    label: "图纸删除入口",
+    anchorSnippet: "accessibilityLabel={`${pattern.name} 删除`}",
+    onPressSnippet: "onPress={() => requestDeletePattern(pattern)}",
+    handlerSnippets: [
+      "const requestDeletePattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "setDeletePatternId(pattern.id);",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "pattern delete confirmation through UI",
+          "pattern action and delete confirmation dialogs expose stable labels",
+        ],
+      },
+    ],
+  },
+  {
     id: "pattern-delete-confirm",
     label: "确认删除图纸",
     anchorSnippet: 'accessibilityLabel="确认删除图纸"',

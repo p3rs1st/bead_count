@@ -795,7 +795,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 55,
+    sourceCheckCount: 57,
   },
   {
     id: "account-mutating-actions",
@@ -1309,6 +1309,7 @@ const expectedLongActionEntryPointIds = [
   "pattern-deduct-entry",
   "pattern-rollback",
   "pattern-export",
+  "pattern-delete-entry",
   "pattern-delete-confirm",
   "inventory-export",
   "backup-export",

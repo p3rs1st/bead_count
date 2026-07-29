@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T16:17:50.064Z",
+  "generatedAt": "2026-07-29T16:25:40.579Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "550b53884eb82fadff6125004879c2ebf7d615a9749ab9da56539ee277540050"
+      "sha256": "a31b74c8c199bbabe2ff072f2b8cd32faaba15a3aecac81aa73f12a9cfd657b9"
     },
     {
       "file": "App.tsx",
-      "sha256": "8c138c8f890062e2c2838199bf6f9a0d916d7a9a8ec9f9d3b81928bef51f3a5a"
+      "sha256": "922d57c175ff04577f82bb331f5de3bae3d3dfe5519bdcc951c1ed3e0cbd607f"
     },
     {
       "file": "src/lib/files.ts",
@@ -46,7 +46,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 60,
+      "sourceCheckCount": 62,
       "reportEvidence": [
         {
           "reports": [
@@ -528,6 +528,24 @@
           "checkedItems": [
             "pattern workbook download through UI",
             "pattern export completion summarizes exported colors and bead totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-delete-entry",
+      "label": "图纸删除入口",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "pattern delete confirmation through UI",
+            "pattern action and delete confirmation dialogs expose stable labels"
           ],
           "reportCount": 2
         }

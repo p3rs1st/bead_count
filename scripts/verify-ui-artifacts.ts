@@ -1044,6 +1044,8 @@ const busyProtectedActionCoverage = [
       "onRequestClose={closePatternActionDialog}",
       "onRequestClose={closeRollbackPatternDialog}",
       "onRequestClose={closeDeletePatternDialog}",
+      "const requestDeletePattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "onPress={() => requestDeletePattern(pattern)}",
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    if (!canDeductPattern(pattern))",
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    if (!canRollbackPattern(pattern))",
       "notify(\n        '无法扣减图纸'",

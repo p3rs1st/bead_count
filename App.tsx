@@ -2042,6 +2042,13 @@ export default function App() {
     });
   };
 
+  const requestDeletePattern = (pattern: Pattern) => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setDeletePatternId(pattern.id);
+  };
+
   const closeDeletePatternDialog = () => {
     if (isActionBlockedByBusy()) {
       return;
@@ -3214,7 +3221,7 @@ export default function App() {
                         accessibilityRole="button"
                         accessibilityState={{ disabled: isBusy, busy: isBusy }}
                         accessibilityLabel={`${pattern.name} 删除`}
-                        onPress={() => setDeletePatternId(pattern.id)}
+                        onPress={() => requestDeletePattern(pattern)}
                       >
                         <Text style={[styles.dangerSmallButtonText, isBusy && styles.disabledButtonText]}>删除</Text>
                       </Pressable>
