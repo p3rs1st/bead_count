@@ -1398,9 +1398,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · F2 C02");
 
   await batchDeltaInput(page).fill("99");
+  await singleDeltaInput.click();
+  await singleMardInput.click();
+  await singleMardInput.fill("F");
+  await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByLabel("填入MARD/COCO 221色到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入色卡");
   await expect(operationNotice(page)).toContainText("MARD/COCO 221色 · 221 种颜色已加入批量输入，共享数量已清空。");
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toContainText("F2 C02");
   await expect(batchCodesInput(page)).toContainText("H7 B09");
   await expect(batchDeltaInput(page)).toHaveValue("");
@@ -1414,11 +1419,16 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · -3 · 实际 +0 → 0");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 -654 · 实际 -9");
   await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
+  await singleDeltaInput.click();
+  await singleMardInput.click();
+  await singleMardInput.fill("F");
+  await expect(page.getByText("mard 色号")).toBeVisible();
   await batchResetButton.click();
   await expect(operationNotice(page)).toContainText("批量输入已重置");
   await expect(operationNotice(page)).toContainText("已清空批量颜色和共享数量。");
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
 
   await page.getByLabel(/^M C5 \/ C H07 当前库存 \d+，选择编辑$/).click();
@@ -1777,9 +1787,11 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory list search can be cleared",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch palette shortcut clears stale shared amount",
+        "batch palette shortcut closes pending color suggestions",
         "batch palette shortcut notice summarizes inserted rows",
         "batch reset clears palette rows and amount",
         "batch reset notice confirms cleared rows and amount",
+        "batch reset closes pending color suggestions",
         "batch reset is disabled until batch rows or amount are entered",
         "batch preview shows merged per-color current delta and next counts",
         "batch preview shows actual clamped impact when a deduction exceeds stock",

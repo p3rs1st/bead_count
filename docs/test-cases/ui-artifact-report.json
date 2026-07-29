@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T15:36:06.460Z",
+  "generatedAt": "2026-07-29T15:42:02.496Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "acf302e7e29a863ba9f82b620f1c68cef2bf8bb506021be973df253a3a1aad19"
+      "sha256": "3ef4837d44468a918498e3c050aaf87bc2818903dc0bb0a76101f89940c2c950"
     },
     {
       "file": "App.tsx",
-      "sha256": "af1f94a91162c71fabba4238d05541960f2589647dbfc7438cec5e268303dcc8"
+      "sha256": "0dc0faa42f18a4a628422a88ab0743985cd34a0c613c92d57df59d2f3ab13cd7"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "77419d6466b30a6a3634369027bf3524a520c5738adccf9bb6dded2d25c79ad2"
+      "sha256": "ed250d1cfe1633fa899751ba205992dd5b55b1ebaf93fa09e6d08170ccd02571"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34789,
+      "bytes": 35355,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79424,
+      "bytes": 78861,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 466482,
+      "bytes": 468224,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 105,
+      "checkedCount": 107,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 105,
+      "checkedCount": 107,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1333,8 +1333,10 @@
           "inventory list search empty state distinguishes search from filter-only empty states",
           "inventory list search can be cleared",
           "batch palette shortcut clears stale shared amount",
+          "batch palette shortcut closes pending color suggestions",
           "batch palette shortcut notice summarizes inserted rows",
           "batch reset notice confirms cleared rows and amount",
+          "batch reset closes pending color suggestions",
           "batch reset is disabled until batch rows or amount are entered",
           "batch preview shows merged per-color current delta and next counts",
           "batch preview shows actual clamped impact when a deduction exceeds stock",

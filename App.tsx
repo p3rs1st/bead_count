@@ -1345,6 +1345,7 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    closeColorSuggestionMenu();
     setBatchCodes('');
     setBatchDelta('');
     notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');
@@ -1410,6 +1411,7 @@ export default function App() {
       notify('无法填入色卡', '没有找到对应的色卡集合，请重新选择。', 'error');
       return;
     }
+    closeColorSuggestionMenu();
     setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\n'));
     setBatchDelta('');
     notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');
