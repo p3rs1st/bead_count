@@ -910,7 +910,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 15,
+    sourceCheckCount: 17,
   },
   {
     id: "input-purpose-labels",

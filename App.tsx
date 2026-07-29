@@ -922,12 +922,25 @@ export default function App() {
   };
   const closeColorSuggestionMenu = () => setFocusedColorField(null);
   const switchTab = (nextTab: Tab) => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
     closeColorSuggestionMenu();
     setTab(nextTab);
   };
   const switchInventoryFilter = (nextFilter: InventoryFilter) => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
     closeColorSuggestionMenu();
     setInventoryFilter(nextFilter);
+  };
+  const switchPatternFilter = (nextFilter: PatternFilter) => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    closeColorSuggestionMenu();
+    setPatternFilter(nextFilter);
   };
 
   const onSingleMardChange = (value: string) => {
@@ -3042,7 +3055,7 @@ export default function App() {
                       accessibilityRole="button"
                       accessibilityLabel={filter.accessibilityLabel}
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
-                      onPress={() => setPatternFilter(filter.key)}
+                      onPress={() => switchPatternFilter(filter.key)}
                     >
                       <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}>
                         {filter.label} {patternFilterCounts[filter.key]}
