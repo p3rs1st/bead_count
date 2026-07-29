@@ -273,7 +273,7 @@ const contracts: FeedbackContract[] = [
   },
   {
     id: "pattern-import-feedback",
-    requirement: "Pattern import exposes selection, preparation, and recognition busy phases with success and failure notices.",
+    requirement: "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
     sourceChecks: [
       { file: "App.tsx", snippet: "busyRef.current = '选择图纸';" },
       { file: "App.tsx", snippet: "setBusy('选择图纸');" },
@@ -291,8 +291,10 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "pattern name input can be cleared before import" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern name clear also clears stale failure panel" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern import save failure preserves name and leaves no pattern record" },
+      { file: "tests/web-ui.spec.ts", snippet: "pattern import save failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern import shows preparation and recognition busy phases after fixture selection" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image shows failure notice and clears busy state" },
+      { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image preserves active account data snapshot" },
     ],
     reportEvidence: [
       {
@@ -302,7 +304,9 @@ const contracts: FeedbackContract[] = [
           "pattern name input can be cleared before import",
           "pattern name clear also clears stale failure panel",
           "pattern import save failure preserves name and leaves no pattern record",
+          "pattern import save failure preserves active account data snapshot",
           "invalid pattern image shows failure notice and clears busy state",
+          "invalid pattern image preserves active account data snapshot",
         ],
       },
       {

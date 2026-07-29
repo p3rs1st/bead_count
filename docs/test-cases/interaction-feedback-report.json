@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T07:04:26.637Z",
+  "generatedAt": "2026-07-29T07:07:53.993Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "2bb17ac84127bb41a3efbc9f699286897efb398a10159d187b2ea0412d1ced42"
+      "sha256": "e4d39a6eda68cf513f67607c1fc315b79975fe25be2d0e37be8db2442b38968d"
     },
     {
       "file": "App.tsx",
@@ -175,8 +175,8 @@
     },
     {
       "id": "pattern-import-feedback",
-      "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success and failure notices.",
-      "sourceCheckCount": 18,
+      "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
+      "sourceCheckCount": 20,
       "reportEvidence": [
         {
           "reports": [
@@ -188,7 +188,9 @@
             "pattern name input can be cleared before import",
             "pattern name clear also clears stale failure panel",
             "pattern import save failure preserves name and leaves no pattern record",
-            "invalid pattern image shows failure notice and clears busy state"
+            "pattern import save failure preserves active account data snapshot",
+            "invalid pattern image shows failure notice and clears busy state",
+            "invalid pattern image preserves active account data snapshot"
           ],
           "reportCount": 2
         },
