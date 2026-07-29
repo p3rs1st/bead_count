@@ -164,6 +164,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "package.json",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-disabled-state-consistency.ts",
+  "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-handoff.ts",
@@ -177,6 +178,7 @@ const expectedLocalAuditSteps = [
   { id: "web-visual-review", command: "npm run test:web-visual-review" },
   { id: "interaction-feedback", command: "npm run test:interaction-feedback" },
   { id: "disabled-state-consistency", command: "npm run test:disabled-state-consistency" },
+  { id: "text-input-disabled-consistency", command: "npm run test:text-input-disabled-consistency" },
   { id: "design-system", command: "npm run test:design-system" },
   { id: "native-contracts", command: "npm run test:native-contracts" },
   { id: "native-file-helpers", command: "npm run test:native-file-helpers" },
@@ -211,6 +213,10 @@ const expectedDisabledStateConsistencySourceSnapshotFiles = [
   "scripts/verify-disabled-state-consistency.ts",
   "App.tsx",
 ] as const;
+const expectedTextInputDisabledConsistencySourceSnapshotFiles = [
+  "scripts/verify-text-input-disabled-consistency.ts",
+  "App.tsx",
+] as const;
 const expectedDesignSystemSourceSnapshotFiles = [
   "scripts/verify-design-system.ts",
   "App.tsx",
@@ -243,6 +249,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
   "scripts/verify-disabled-state-consistency.ts",
+  "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
@@ -1365,6 +1372,7 @@ const requiredFiles = [
   "scripts/verify-web-visual-review.ts",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-disabled-state-consistency.ts",
+  "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/verify-native-contracts.ts",
   "scripts/verify-native-readiness.ts",
@@ -1397,6 +1405,7 @@ const requiredFiles = [
   "docs/test-cases/web-visual-review-report.json",
   "docs/test-cases/interaction-feedback-report.json",
   "docs/test-cases/disabled-state-consistency-report.json",
+  "docs/test-cases/text-input-disabled-consistency-report.json",
   "docs/test-cases/design-system-report.json",
   "docs/test-cases/native-contract-report.json",
   "docs/test-cases/native-readiness-report.json",
@@ -1723,6 +1732,18 @@ const disabledStateConsistencyReport = JSON.parse(readText("docs/test-cases/disa
   sourceSnapshots: SourceSnapshot[];
   checkedControlCount: number;
   checkedControls: Array<{
+    line: number;
+    label: string;
+    disabledCondition: string;
+  }>;
+  assertions: string[];
+  limitation: string;
+};
+const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/text-input-disabled-consistency-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  checkedInputCount: number;
+  checkedInputs: Array<{
     line: number;
     label: string;
     disabledCondition: string;
@@ -2805,6 +2826,13 @@ assert.equal(
   true,
   "local audit disabled-state consistency verification must pass",
 );
+const localTextInputDisabledConsistencyStep = localAuditReport.steps.find((step) => step.id === "text-input-disabled-consistency");
+assert(localTextInputDisabledConsistencyStep, "local audit must include TextInput disabled-state consistency verification");
+assert.equal(
+  localTextInputDisabledConsistencyStep.passed,
+  true,
+  "local audit TextInput disabled-state consistency verification must pass",
+);
 const localDesignSystemStep = localAuditReport.steps.find((step) => step.id === "design-system");
 assert(localDesignSystemStep, "local audit must include design system verification");
 assert.equal(localDesignSystemStep.passed, true, "local audit design system verification must pass");
@@ -3320,6 +3348,39 @@ assert(
     disabledStateConsistencyReport.limitation,
   ),
   "disabled-state consistency limitation must keep native/accessibility gap explicit",
+);
+assert.equal(textInputDisabledConsistencyReport.passed, true, "TextInput disabled-state consistency report must pass");
+assertSourceSnapshotsCurrent(
+  "TextInput disabled-state consistency report",
+  textInputDisabledConsistencyReport.sourceSnapshots,
+  expectedTextInputDisabledConsistencySourceSnapshotFiles,
+);
+assert(
+  textInputDisabledConsistencyReport.checkedInputCount >= 12,
+  "TextInput disabled-state consistency report must check enough busy-disabled inputs",
+);
+assert.equal(
+  textInputDisabledConsistencyReport.checkedInputCount,
+  textInputDisabledConsistencyReport.checkedInputs.length,
+  "TextInput disabled-state consistency report count must match checked inputs",
+);
+assert(
+  textInputDisabledConsistencyReport.assertions.includes(
+    "busy-disabled TextInput controls share the same visual disabled style",
+  ) &&
+    textInputDisabledConsistencyReport.assertions.includes(
+      "busy-disabled TextInput controls become non-editable with the same condition",
+    ) &&
+    textInputDisabledConsistencyReport.assertions.includes(
+      "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
+    ),
+  "TextInput disabled-state consistency report must keep visual, editable, and accessibility assertions",
+);
+assert(
+  /does not execute native keyboard focus or device accessibility review/.test(
+    textInputDisabledConsistencyReport.limitation,
+  ),
+  "TextInput disabled-state consistency limitation must keep native/accessibility gap explicit",
 );
 assert.equal(designSystemReport.passed, true, "design system report must pass");
 assertSourceSnapshotsCurrent(
@@ -6155,6 +6216,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/web-ui-run-report.json records fresh completion-notice Playwright tests",
       "docs/test-cases/interaction-feedback-report.json verifies source and saved-Web-report contracts for busy states, cancellation notices, completion notices, and disabled controls",
       "docs/test-cases/disabled-state-consistency-report.json verifies complex disabled controls keep visual, text, and accessibility disabled states aligned",
+      "docs/test-cases/text-input-disabled-consistency-report.json verifies busy-disabled inputs keep visual, editable, and accessibility disabled states aligned",
       "docs/test-cases/ui-artifact-report.json records saved Web busy-interaction reports for Excel, backup, and pattern imports",
       "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
       "src/lib/patternRecognition.ts yields during long recognition loops",
@@ -6183,6 +6245,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/interaction-feedback-report.json",
       "docs/test-cases/disabled-state-consistency-report.json",
+      "docs/test-cases/text-input-disabled-consistency-report.json",
       "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/native-contract-report.json",
       "docs/test-cases/native-launch-attempt-report.json",
@@ -6192,6 +6255,7 @@ const checklist: ChecklistItem[] = [
       "npm run test:web-run-report",
       "npm run test:interaction-feedback",
       "npm run test:disabled-state-consistency",
+      "npm run test:text-input-disabled-consistency",
       "npm run test:native-contracts",
       "npm run test:native-launch-attempt",
       "npm run test:manual-plan",
@@ -6542,6 +6606,12 @@ assert(
     /disabled-state-consistency-report\.json/.test(verificationDoc),
   "verification doc must include disabled-state consistency coverage",
 );
+assert(
+  /npm run test:text-input-disabled-consistency/.test(verificationDoc) &&
+    /verify-text-input-disabled-consistency\.ts/.test(verificationDoc) &&
+    /text-input-disabled-consistency-report\.json/.test(verificationDoc),
+  "verification doc must include TextInput disabled-state consistency coverage",
+);
 assert(/24 total passed tests/.test(verificationDoc), "verification doc must describe the current Web UI run matrix size");
 assert(/Use downloaded pattern test cases/.test(verificationDoc), "verification doc must include downloaded pattern fixture coverage");
 assert(/pixelbeads-cute-cat\.webp/.test(verificationDoc), "verification doc must name the downloaded Pixelbeads fixture");
@@ -6642,6 +6712,7 @@ const report = {
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
       disabledStateConsistency: disabledStateConsistencyReport.sourceSnapshots,
+      textInputDisabledConsistency: textInputDisabledConsistencyReport.sourceSnapshots,
       designSystem: designSystemReport.sourceSnapshots,
       manualPlan: manualPlanReport.sourceSnapshots,
       manualPlanNegative: manualPlanNegativeReport.sourceSnapshots,
@@ -6722,6 +6793,11 @@ const report = {
       checkedControlCount: disabledStateConsistencyReport.checkedControlCount,
       assertions: disabledStateConsistencyReport.assertions,
       limitation: disabledStateConsistencyReport.limitation,
+    },
+    textInputDisabledConsistency: {
+      checkedInputCount: textInputDisabledConsistencyReport.checkedInputCount,
+      assertions: textInputDisabledConsistencyReport.assertions,
+      limitation: textInputDisabledConsistencyReport.limitation,
     },
     designSystem: designSystemReport.checks,
     designSystemLimitation: designSystemReport.limitation,

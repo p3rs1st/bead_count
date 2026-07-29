@@ -26,6 +26,7 @@ const sourceSnapshotPaths = [
   "package.json",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-disabled-state-consistency.ts",
+  "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-handoff.ts",
@@ -111,6 +112,12 @@ const steps: Step[] = [
     command: "npm run test:disabled-state-consistency",
     purpose: "Verify complex Pressable disabled states keep visual, text, and accessibility disabled conditions aligned.",
     requiredArtifacts: ["docs/test-cases/disabled-state-consistency-report.json"],
+  },
+  {
+    id: "text-input-disabled-consistency",
+    command: "npm run test:text-input-disabled-consistency",
+    purpose: "Verify busy-disabled TextInput controls keep visual, editable, and accessibility disabled conditions aligned.",
+    requiredArtifacts: ["docs/test-cases/text-input-disabled-consistency-report.json"],
   },
   {
     id: "design-system",

@@ -540,7 +540,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
         onChangeText={onChangeText}
         editable={!disabled}
         accessibilityLabel={accessibilityLabel}
-        accessibilityState={{ disabled }}
+        accessibilityState={{ disabled: disabled, busy: disabled }}
         onFocus={disabled ? undefined : onFocus}
         onBlur={onBlur}
         autoCorrect={false}
@@ -556,7 +556,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
             onChangeText={onChangeText}
             editable={!disabled}
             accessibilityLabel={`${accessibilityLabel}搜索`}
-            accessibilityState={{ disabled }}
+            accessibilityState={{ disabled: disabled, busy: disabled }}
             autoCorrect={false}
             autoCapitalize="characters"
           />

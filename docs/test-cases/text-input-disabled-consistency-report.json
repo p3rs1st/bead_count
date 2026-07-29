@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-07-29T18:37:54.398Z",
+  "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-text-input-disabled-consistency.ts",
+      "sha256": "c9e3bf79f70dea20c0052222e0241df59f4ad4d7fd4565d652ea29a668fec582"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "7727102c8d8d10d9c575cb1dc3c5304120165f7dc1d542d8aad2acb8ea06e2ab"
+    }
+  ],
+  "checkedInputCount": 12,
+  "checkedInputs": [
+    {
+      "line": 536,
+      "label": "accessibilityLabel",
+      "disabledCondition": "disabled"
+    },
+    {
+      "line": 552,
+      "label": "`${accessibilityLabel}搜索`",
+      "disabledCondition": "disabled"
+    },
+    {
+      "line": 2581,
+      "label": "单色增删数量",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 2752,
+      "label": "批量增删颜色列表",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 2796,
+      "label": "批量同增删数量",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 2852,
+      "label": "低库存补货目标",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 2950,
+      "label": "搜索库存色号",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 3033,
+      "label": "图纸名称",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 3105,
+      "label": "搜索图纸或色号",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 3383,
+      "label": "搜索账号、库存或图纸",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 3442,
+      "label": "重命名账号名称",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 3558,
+      "label": "新账号名称",
+      "disabledCondition": "isBusy"
+    }
+  ],
+  "assertions": [
+    "busy-disabled TextInput controls share the same visual disabled style",
+    "busy-disabled TextInput controls become non-editable with the same condition",
+    "busy-disabled TextInput controls expose matching accessibility disabled and busy states"
+  ],
+  "limitation": "This verifier statically checks React Native TextInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
+}

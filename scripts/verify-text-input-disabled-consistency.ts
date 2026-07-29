@@ -1,0 +1,129 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type CheckedInput = {
+  line: number;
+  label: string;
+  disabledCondition: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-text-input-disabled-consistency.ts",
+  "App.tsx",
+] as const;
+
+const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+const appSource = readText("App.tsx");
+
+const normalizeExpression = (value: string) =>
+  value
+    .replace(/\s+/g, "")
+    .replace(/^\((.*)\)$/u, "$1")
+    .replace(/[()]/g, "");
+
+const extractBracedExpression = (block: string, marker: string) => {
+  const start = block.indexOf(marker);
+  if (start < 0) {
+    return null;
+  }
+  const expressionStart = start + marker.length;
+  let depth = 1;
+  for (let index = expressionStart; index < block.length; index += 1) {
+    const char = block[index];
+    if (char === "{") {
+      depth += 1;
+    } else if (char === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return block.slice(expressionStart, index).trim();
+      }
+    }
+  }
+  return null;
+};
+
+const extractLabel = (block: string) => {
+  const quotedLabel = block.match(/accessibilityLabel="([^"]+)"/u)?.[1];
+  if (quotedLabel) {
+    return quotedLabel;
+  }
+  const bracedLabel = extractBracedExpression(block, "accessibilityLabel={");
+  return bracedLabel ? bracedLabel.replace(/\s+/g, " ") : "unlabeled TextInput";
+};
+
+const extractDisabledInputCondition = (block: string) => {
+  const match = block.match(/([A-Za-z0-9_!?.|&\s]+?)\s*&&\s*styles\.disabledInput/u);
+  return match?.[1].trim() ?? null;
+};
+
+const lineForOffset = (offset: number) => appSource.slice(0, offset).split(/\r?\n/u).length;
+const textInputBlocks = Array.from(appSource.matchAll(/<TextInput[\s\S]*?\/>/gu)).map((match) => ({
+  block: match[0],
+  line: lineForOffset(match.index ?? 0),
+}));
+
+const checkedInputs: CheckedInput[] = [];
+const issues: string[] = [];
+
+for (const { block, line } of textInputBlocks) {
+  const disabledCondition = extractDisabledInputCondition(block);
+  if (!disabledCondition) {
+    continue;
+  }
+
+  const label = extractLabel(block);
+  const normalizedDisabled = normalizeExpression(disabledCondition);
+  const editableExpression = extractBracedExpression(block, "editable={");
+  const accessibilityDisabled = block.match(/accessibilityState=\{\{[\s\S]*?disabled:\s*([^,}\n]+)/u)?.[1]?.trim();
+  const accessibilityBusy = block.match(/accessibilityState=\{\{[\s\S]*?busy:\s*([^,}\n]+)/u)?.[1]?.trim();
+
+  checkedInputs.push({
+    line,
+    label,
+    disabledCondition: disabledCondition.replace(/\s+/g, " "),
+  });
+
+  if (!editableExpression || normalizeExpression(editableExpression) !== `!${normalizedDisabled}`) {
+    issues.push(`${line} ${label}: editable does not use !${disabledCondition}`);
+  }
+  if (!accessibilityDisabled || normalizeExpression(accessibilityDisabled) !== normalizedDisabled) {
+    issues.push(`${line} ${label}: accessibility disabled state does not use ${disabledCondition}`);
+  }
+  if (!accessibilityBusy || normalizeExpression(accessibilityBusy) !== normalizedDisabled) {
+    issues.push(`${line} ${label}: accessibility busy state does not use ${disabledCondition}`);
+  }
+}
+
+assert(checkedInputs.length >= 12, "not enough busy-disabled TextInput controls were checked");
+assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  passed: true,
+  sourceSnapshots: buildSourceSnapshots(),
+  checkedInputCount: checkedInputs.length,
+  checkedInputs,
+  assertions: [
+    "busy-disabled TextInput controls share the same visual disabled style",
+    "busy-disabled TextInput controls become non-editable with the same condition",
+    "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
+  ],
+  limitation:
+    "This verifier statically checks React Native TextInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`TextInput disabled-state consistency verification passed: ${checkedInputs.length} inputs.`);
