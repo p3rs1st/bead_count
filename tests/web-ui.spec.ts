@@ -260,6 +260,46 @@ const longPatternShortageState = {
   },
 };
 
+const longPatternDeductState = {
+  activeAccountId: "acct_long_deduct",
+  accounts: [
+    { id: "acct_long_deduct", name: "长扣减账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_long_deduct: {
+      inventory: MARD_COCO_221_COLORS.slice(0, 8).map((color) => ({
+        id: color.mard,
+        mard: color.mard,
+        coco: color.coco,
+        count: 10,
+        updatedAt: "2026-07-27T00:00:00.000Z",
+      })),
+      patterns: [
+        {
+          id: "pattern_long_deduct",
+          name: "长扣减图纸",
+          imageUri: TEST_GRID_PATTERN_IMAGE_URI,
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: MARD_COCO_221_COLORS.slice(0, 8).map((color) => ({
+            key: `${color.mard}::${color.coco}`,
+            mard: color.mard,
+            coco: color.coco,
+            count: 6,
+            colorHex: color.hex ?? "#AAB5C0",
+          })),
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "grid-color-count",
+            confidence: "medium",
+            note: "长扣减图纸测试。",
+          },
+        },
+      ],
+    },
+  },
+};
+
 const longQueryDemandState = {
   activeAccountId: "acct_long_query",
   accounts: [
@@ -3295,6 +3335,22 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
     "A8 E08 6",
   ].join("\n"));
 
+  await page.evaluate(({ storageKey, state }) => {
+    window.localStorage.setItem(storageKey, JSON.stringify(state));
+  }, { storageKey: STORAGE_KEY, state: longPatternDeductState });
+  await page.goto("/");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("长扣减图纸")).toBeVisible();
+  await expect(page.getByText("库存充足", { exact: true })).toBeVisible();
+  await page.getByLabel("长扣减图纸 扣减").click();
+  await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 48 个 · 实扣 48 个 · 扣后库存 32 个");
+  await expect(page.getByLabel("图纸扣减预览")).toContainText("还有 4 种颜色未展开，确认后会一并扣减。");
+  await page.getByRole("button", { name: "确认扣减图纸库存" }).click();
+  await expect(page.getByText("识别成功 · 按格取色 · 8 色 · 已扣减")).toBeVisible();
+  await expect(page.getByLabel("长扣减图纸 已扣影响摘要")).toContainText(
+    "已扣 48 个 · M A1 / C E02 扣 6、M A2 / C E01 扣 6，另有 6 色已扣",
+  );
+
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-actions.png`),
     fullPage: true,
@@ -3355,6 +3411,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern rollback through UI",
         "pattern rollback completion summarizes restored colors and bead totals",
         "pattern deducted summary clears after rollback",
+        "pattern deducted summary caps long lists and summarizes hidden deducted colors",
         "pattern rollback save failure keeps deducted state and inventory",
         "pattern rollback save failure preserves active account data snapshot",
         "pattern rollback shows busy state while local persistence is pending",

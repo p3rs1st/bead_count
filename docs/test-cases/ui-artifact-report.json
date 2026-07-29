@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T12:38:11.069Z",
+  "generatedAt": "2026-07-29T12:44:15.528Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9f92939b1d82c061a3fee42afce727079d42a748dbe34988adbd8a4127ba754b"
+      "sha256": "2ae8da177fd490c1eb4d6aad09b99b4da2193ee6d986461d0635936e68d374e0"
     },
     {
       "file": "App.tsx",
-      "sha256": "fb302349d8c160da291f3d33e1c6ec357f2054d4183481f6347dee31dc0a33ab"
+      "sha256": "2d00ab7d1a39700e22f92c40ebebe37694096f4f2c647e547fe11c6c39dfb6d7"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "31c26e3fab952560bc90604e4b24624d9c8e6c56ed49b9e71744d5c34afcb3a3"
+      "sha256": "864c1e60237f285e02cb4adc913fdc4939f472ab03096c96dbde892117b180cc"
     },
     {
       "file": "src/lib/files.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 38060,
+      "bytes": 34078,
       "width": 1280,
       "height": 900
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 100087,
+      "bytes": 80642,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 58269,
+      "bytes": 56805,
       "width": 1081,
       "height": 1999
     }
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 83,
+      "checkedCount": 84,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 83,
+      "checkedCount": 84,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1410,6 +1410,7 @@
           "deducted pattern disables repeat deduct and enables rollback",
           "pattern rollback completion summarizes restored colors and bead totals",
           "pattern deducted summary clears after rollback",
+          "pattern deducted summary caps long lists and summarizes hidden deducted colors",
           "rolled back pattern re-enables deduct and disables rollback",
           "shortage dialog shows total missing bead count",
           "shortage dialog caps long lists and summarizes hidden missing colors",

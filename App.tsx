@@ -134,7 +134,8 @@ const describeDeductedDeltas = (deltas: BeadDelta[] = []) => {
     .sort(compareInventoryByMard)
     .slice(0, 2)
     .map((delta) => `${displayCode(delta.mard, delta.coco)} 扣 ${Math.abs(delta.delta)}`);
-  const more = deltas.length > topRows.length ? ` 等 ${deltas.length} 色` : '';
+  const hiddenCount = Math.max(0, deltas.length - topRows.length);
+  const more = hiddenCount ? `，另有 ${hiddenCount} 色已扣` : '';
   return `已扣 ${total} 个 · ${topRows.join('、')}${more}`;
 };
 

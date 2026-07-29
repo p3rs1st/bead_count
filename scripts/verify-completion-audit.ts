@@ -1152,6 +1152,7 @@ const expectedFeatureEntryEvidence = [
       "deducted pattern disables repeat deduct and enables rollback",
       "pattern rollback completion summarizes restored colors and bead totals",
       "pattern deducted summary clears after rollback",
+      "pattern deducted summary caps long lists and summarizes hidden deducted colors",
       "rolled back pattern re-enables deduct and disables rollback",
       "shortage dialog shows total missing bead count",
       "shortage dialog caps long lists and summarizes hidden missing colors",
