@@ -5440,6 +5440,26 @@ const checklist: ChecklistItem[] = [
     status: "covered",
   },
   {
+    requirement: "统计图纸所需数量是否充足",
+    evidence: [
+      "scripts/verify-core.ts verifies per-color pattern shortage calculation, missing bead totals, and natural shortage sorting",
+      "tests/web-ui.spec.ts verifies pattern list stock readiness, first missing color, total missing bead count, readiness filters, and pattern detail current-stock or shortage rows",
+      "tests/web-ui.spec.ts verifies shortage dialog totals, copying shortages into batch inventory input, normal deduct blocking on shortages, forced deduct clamping missing inventory, and rollback restoring actual deducted inventory",
+      "docs/test-cases/ui/desktop-pattern-actions-report.json and mobile counterpart preserve stock readiness, shortage, deduct, rollback, and fill-shortage UI checks",
+      "docs/test-cases/core-report.json records B2 shortage detection and pattern shortage sort evidence",
+    ],
+    artifacts: [
+      "scripts/verify-core.ts",
+      "tests/web-ui.spec.ts",
+      "docs/test-cases/core-report.json",
+      "docs/test-cases/web-ui-run-report.json",
+      "docs/test-cases/ui/desktop-pattern-actions-report.json",
+      "docs/test-cases/ui/mobile-pattern-actions-report.json",
+    ],
+    commands: ["npm run test:core", "npm run test:web-run-report", "npm run test:ui-artifacts"],
+    status: "covered",
+  },
+  {
     requirement: "支持切换账号、重命名和安全删除账号",
     evidence: [
       "tests/web-ui.spec.ts verifies account switching, account creation, blank-name create rejection, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename with explicit cancel and save labels, account-delete impact summaries, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling",
@@ -5757,6 +5777,7 @@ const requiredChecklistRequirements = [
   "导入拼豆图纸并自动识别数量",
   "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
   "显示识别方式",
+  "统计图纸所需数量是否充足",
   "支持切换账号、重命名和安全删除账号",
   "支持导入导出账号内容",
   "使用功能按钮时不能无提示卡住，长操作完成时提示",
