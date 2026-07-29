@@ -2709,6 +2709,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
   await expect(page.getByText("只会删除图纸记录，不会自动扣减或回退库存。")).toBeVisible();
+  await page.getByLabel("取消删除图纸").click();
+  await expect(page.getByLabel("删除图纸确认对话框")).toHaveCount(0);
+  await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
+  await page.getByLabel("库存不足图纸 删除").click();
+  await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   const deletePatternButton = page.getByRole("button", { name: "确认删除图纸" });
   await failNextStateSave(page, "模拟图纸删除保存失败");
   await deletePatternButton.click();
@@ -2796,6 +2801,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete confirmation through UI",
         "pattern delete confirmation exposes an explicit confirm label",
         "pattern delete confirmation explains inventory will not be changed",
+        "pattern delete cancel closes confirmation without deleting the pattern",
         "pattern delete save failure keeps confirmation open and restores pattern list",
         "pattern delete shows busy state while local persistence is pending",
         "pattern delete cancel is disabled while local persistence is pending",
