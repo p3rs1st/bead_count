@@ -1230,6 +1230,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await inventorySearchInput.fill("f8");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 搜索：F08 · 1 色 · 10 个");
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
+  await expect(currentInventoryList.getByText("匹配：COCO F08", { exact: true })).toBeVisible();
   await expect(currentInventoryList.getByText("F2", { exact: true })).toHaveCount(0);
   await expect(currentInventoryList.getByText("C5", { exact: true })).toHaveCount(0);
   await expect(clearInventorySearchButton).not.toHaveAttribute("aria-disabled", "true");
@@ -1529,6 +1530,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("H07");
   await inventorySearchInput.fill("C5");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 搜索：C5 · 1 色 · 7 个");
+  await expect(currentInventoryList.getByText("匹配：MARD C5", { exact: true })).toBeVisible();
 
   await page.getByText("账号", { exact: true }).click();
   const newAccountNameInput = page.getByPlaceholder("新账号名称");
@@ -1719,6 +1721,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory filter summary shows filtered color and bead totals",
         "inventory list search narrows swatches by COCO code",
         "inventory list search combines with stock filters",
+        "inventory search result swatches show the matched MARD or COCO source",
         "inventory list search empty state distinguishes search from filter-only empty states",
         "inventory list search can be cleared",
         "batch palette shortcut fills all MARD/COCO rows",

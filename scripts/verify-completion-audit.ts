@@ -996,6 +996,14 @@ const expectedLowStockTargetValidationEvidence = [
     reportCount: 2,
   },
   {
+    id: "inventory-search-match-summary",
+    requirement: "inventory search result swatches explain whether the match came from the MARD or COCO code",
+    reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+    checkedItem: "inventory search result swatches show the matched MARD or COCO source",
+    sourceCheckCount: 6,
+    reportCount: 2,
+  },
+  {
     id: "pattern-search-match-summary",
     requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
@@ -1053,6 +1061,7 @@ const expectedFeatureEntryEvidence = [
       "inventory filter summary shows filtered color and bead totals",
       "inventory list search narrows swatches by COCO code",
       "inventory list search combines with stock filters",
+      "inventory search result swatches show the matched MARD or COCO source",
       "inventory list search empty state distinguishes search from filter-only empty states",
       "inventory list search can be cleared",
       "batch palette shortcut clears stale shared amount",

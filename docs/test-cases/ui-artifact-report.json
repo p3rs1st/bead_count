@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T13:22:04.579Z",
+  "generatedAt": "2026-07-29T13:31:07.393Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3e524f53725d4b54fe46950cc125e0d00f43271b7c24daf367213b1438b64c51"
+      "sha256": "cf84043b1ce05b989f663cca88c165d9a220d1f771c41a7e79251e4fa60bbd86"
     },
     {
       "file": "App.tsx",
-      "sha256": "48cb2ab8dec3dfac80ae7c8e1bbef3ea907580323b2c5e0592e6972967a60e83"
+      "sha256": "7b3a160722fe15473ba24c322c524c2aaec9895424ca29967ca4482ce673a736"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ec19306227ab8ccc3eb2a08e028f3070aa3a6dc362786364c4b6287536f2d5f7"
+      "sha256": "d1ff135a3ab1b9f09d25b8c8798707733845b15c7e5a3f27b524f1c6e054c002"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34140,
+      "bytes": 33838,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31658,
+      "bytes": 32546,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 72305,
+      "bytes": 69096,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 60179,
+      "bytes": 63762,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 96,
+      "checkedCount": 97,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 96,
+      "checkedCount": 97,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1234,6 +1234,17 @@
         "reportCount": 2
       },
       {
+        "id": "inventory-search-match-summary",
+        "requirement": "inventory search result swatches explain whether the match came from the MARD or COCO code",
+        "reports": [
+          "desktop-direct-actions-report.json",
+          "mobile-direct-actions-report.json"
+        ],
+        "checkedItem": "inventory search result swatches show the matched MARD or COCO source",
+        "sourceCheckCount": 6,
+        "reportCount": 2
+      },
+      {
         "id": "pattern-search-match-summary",
         "requirement": "pattern search result cards explain whether the match came from the pattern name or a recognized color",
         "reports": [
@@ -1302,6 +1313,7 @@
           "inventory filter summary shows filtered color and bead totals",
           "inventory list search narrows swatches by COCO code",
           "inventory list search combines with stock filters",
+          "inventory search result swatches show the matched MARD or COCO source",
           "inventory list search empty state distinguishes search from filter-only empty states",
           "inventory list search can be cleared",
           "batch palette shortcut clears stale shared amount",

@@ -140,6 +140,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "inventory filter summary shows filtered color and bead totals",
     "inventory list search narrows swatches by COCO code",
     "inventory list search combines with stock filters",
+    "inventory search result swatches show the matched MARD or COCO source",
     "inventory list search empty state distinguishes search from filter-only empty states",
     "inventory list search can be cleared",
     "batch palette shortcut fills all MARD/COCO rows",
@@ -885,7 +886,7 @@ const busyProtectedActionCoverage = [
       "disabled={!hasBatchInput || isBusy}",
       "accessibilityState={{ disabled: isBusy, busy: isBusy }}",
       'accessibilityLabel="应用批量库存"',
-      "accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}，选择编辑`}",
+      "accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}",
       "应用",
       "批量应用",
     ],
@@ -1288,6 +1289,21 @@ const accountSearchMatchCoverage = {
   ],
 } as const;
 
+const inventorySearchMatchCoverage = {
+  id: "inventory-search-match-summary",
+  requirement: "inventory search result swatches explain whether the match came from the MARD or COCO code",
+  reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+  checkedItem: "inventory search result swatches show the matched MARD or COCO source",
+  sourceChecks: [
+    "const describeInventorySearchMatch = (",
+    "matches.push(`MARD ${mard}`);",
+    "matches.push(`COCO ${coco}`);",
+    "return matches.length ? `匹配：${matches.join(' · ')}` : '';",
+    "const inventorySearchMatchText = hasInventorySearch",
+    "styles.inventorySearchMatchText",
+  ],
+} as const;
+
 const patternSearchMatchCoverage = {
   id: "pattern-search-match-summary",
   requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
@@ -1352,6 +1368,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "inventory filter summary shows filtered color and bead totals",
       "inventory list search narrows swatches by COCO code",
       "inventory list search combines with stock filters",
+      "inventory search result swatches show the matched MARD or COCO source",
       "inventory list search empty state distinguishes search from filter-only empty states",
       "inventory list search can be cleared",
       "batch palette shortcut clears stale shared amount",
@@ -2040,6 +2057,29 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   checkedItem: accountSearchMatchCoverage.checkedItem,
   sourceCheckCount: accountSearchMatchCoverage.sourceChecks.length,
   reportCount: accountSearchMatchCoverage.reports.length,
+});
+
+for (const sourceCheck of inventorySearchMatchCoverage.sourceChecks) {
+  assert(
+    appSource.includes(sourceCheck),
+    `${inventorySearchMatchCoverage.id} source check is missing: ${sourceCheck}`,
+  );
+}
+for (const reportFileName of inventorySearchMatchCoverage.reports) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `${inventorySearchMatchCoverage.id} report is missing: ${reportFileName}`);
+  assert(
+    report.checked?.includes(inventorySearchMatchCoverage.checkedItem),
+    `${reportFileName} does not include inventory search match summary coverage`,
+  );
+}
+summary.interactionEvidence.lowStockTargetValidation.push({
+  id: inventorySearchMatchCoverage.id,
+  requirement: inventorySearchMatchCoverage.requirement,
+  reports: [...inventorySearchMatchCoverage.reports],
+  checkedItem: inventorySearchMatchCoverage.checkedItem,
+  sourceCheckCount: inventorySearchMatchCoverage.sourceChecks.length,
+  reportCount: inventorySearchMatchCoverage.reports.length,
 });
 
 for (const sourceCheck of patternSearchMatchCoverage.sourceChecks) {

@@ -260,6 +260,23 @@ const describePatternSearchMatch = (
   return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';
 };
 
+const describeInventorySearchMatch = (
+  item: AccountData['inventory'][number],
+  normalizedMardSearch: string,
+  normalizedCocoSearch: string,
+) => {
+  const matches: string[] = [];
+  const mard = normalizeMardCode(item.mard);
+  const coco = normalizeCocoCode(item.coco);
+  if (normalizedMardSearch && mard.includes(normalizedMardSearch)) {
+    matches.push(`MARD ${mard}`);
+  }
+  if (normalizedCocoSearch && coco.includes(normalizedCocoSearch)) {
+    matches.push(`COCO ${coco}`);
+  }
+  return matches.length ? `匹配：${matches.join(' · ')}` : '';
+};
+
 const looksLikeAmount = (value: string) =>
   /^[-+]?(?:\d+|\d*\.\d+)$/.test(value.trim());
 
@@ -2831,13 +2848,16 @@ export default function App() {
                   const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);
                   const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
                   const textColor = readableTextColor(backgroundColor);
+                  const inventorySearchMatchText = hasInventorySearch
+                    ? describeInventorySearchMatch(item, normalizedInventoryMardSearch, normalizedInventoryCocoSearch)
+                    : '';
                   return (
                     <Pressable
                       key={item.id}
                       style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
                       disabled={isBusy}
                       accessibilityRole="button"
-                      accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}，选择编辑`}
+                      accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
                       onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
                     >
@@ -2850,6 +2870,16 @@ export default function App() {
                       <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
                         {item.count}
                       </Text>
+                      {inventorySearchMatchText ? (
+                        <Text
+                          style={[styles.inventorySearchMatchText, { color: textColor }]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.65}
+                        >
+                          {inventorySearchMatchText}
+                        </Text>
+                      ) : null}
                     </Pressable>
                   );
                 })}
@@ -4278,6 +4308,14 @@ const styles = StyleSheet.create({
     color: '#1B5E20',
     fontSize: 18,
     fontWeight: '800',
+  },
+  inventorySearchMatchText: {
+    width: '100%',
+    marginTop: 4,
+    textAlign: 'center',
+    color: '#1C242C',
+    fontSize: 10,
+    fontWeight: '700',
   },
   queryResultCard: {
     minHeight: 62,
