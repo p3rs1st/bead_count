@@ -358,6 +358,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
         checkedItems: [
           "account switch completion summarizes inventory and pattern totals",
+          "account switch clears pending account rename editor",
           "transient inventory inputs reset after account switch",
         ],
       },
@@ -863,6 +864,7 @@ const contracts: FeedbackContract[] = [
           "account switch save failure keeps active account and transient inputs",
           "account switch save failure preserves active account data snapshot",
           "account switch completion summarizes inventory and pattern totals",
+          "account switch clears pending account rename editor",
         ],
       },
       {

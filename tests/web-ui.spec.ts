@@ -1629,11 +1629,15 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeAccountSwitchFailure);
   await restoreStateSave(page);
   await page.getByText("账号", { exact: true }).click();
+  await page.getByLabel("新账号 重命名").click();
+  await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("切换残留名称");
   await page.getByLabel("默认账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、0 张图纸、0 个图纸用量");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
+  await expect(page.getByLabel("新账号 重命名")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(singleMardInput).toHaveValue("");
   await expect(singleDeltaInput).toHaveValue("");
@@ -1793,6 +1797,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account switch save failure preserves active account data snapshot",
         "account switch controls expose current-account selected state",
         "account switch completion summarizes inventory and pattern totals",
+        "account switch clears pending account rename editor",
         "transient inventory inputs reset after account switch",
         "account switch resets inventory search",
         "account switch resets inventory filter to all",

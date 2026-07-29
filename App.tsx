@@ -1391,8 +1391,11 @@ export default function App() {
     setSelectedPattern(null);
     setZoomedPattern(null);
     setPatternActionId(null);
+    setRollbackPatternId(null);
     setDeletePatternId(null);
     setDeleteAccountId(null);
+    setEditingAccountId(null);
+    setEditingAccountName('');
   };
 
   const fillCollectionToBatch = (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {
