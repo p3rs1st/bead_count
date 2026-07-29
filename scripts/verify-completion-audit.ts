@@ -157,6 +157,35 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-design-system.ts",
   "scripts/verify-native-manual-handoff.ts",
 ] as const;
+const expectedLocalAuditStepIds = [
+  "typecheck",
+  "core",
+  "ui-artifacts",
+  "visual-review",
+  "web-visual-review",
+  "interaction-feedback",
+  "design-system",
+  "native-contracts",
+  "native-file-helpers",
+  "native-bundles",
+  "native-launch-attempt",
+  "native-unblocker",
+  "native-device-evidence",
+  "native-fixture-staging",
+  "native-direct-build-attempt",
+  "native-app-launch-prep",
+  "native-case-evidence",
+  "native-result-draft",
+  "native-result-apply-noop",
+  "native-result-apply-negative",
+  "native-manual-runbook",
+  "native-manual-handoff",
+  "android-emulator-probe",
+  "native-readiness",
+  "manual-plan",
+  "manual-plan-negative",
+] as const;
+const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditStepIds.length} prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
 const expectedInteractionFeedbackSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
   "App.tsx",
@@ -2409,7 +2438,11 @@ assertSourceSnapshotsCurrent(
   localAuditReport.sourceSnapshots,
   expectedLocalAuditSourceSnapshotFiles,
 );
-assert(localAuditReport.steps.length >= 11, "local audit must include all locally executable prerequisite steps");
+assert.deepEqual(
+  localAuditReport.steps.map((step) => step.id),
+  [...expectedLocalAuditStepIds],
+  "local audit step list changed unexpectedly",
+);
 assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),
   [],
@@ -5658,7 +5691,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "多次测试并保证功能正确性",
     evidence: [
-      "docs/test-cases/local-audit-report.json records 23 prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation",
+      localAuditStepEvidence,
       "docs/test-cases/web-ui-run-report.json records a fresh 22-test desktop/mobile Playwright Web UI run",
       "docs/test-cases/core-report.json records generated inventory, file, backup, and recognition fixtures",
       "docs/test-cases/ui-artifact-report.json records desktop and mobile saved UI evidence plus checked report items",
