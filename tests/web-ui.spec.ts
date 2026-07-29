@@ -1136,6 +1136,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchDeltaInput(page).fill("3");
   await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
   await batchResetButton.click();
+  await expect(operationNotice(page)).toContainText("批量输入已重置");
+  await expect(operationNotice(page)).toContainText("已清空批量颜色和共享数量。");
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
@@ -1408,6 +1410,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch palette shortcut clears stale shared amount",
         "batch palette shortcut notice summarizes inserted rows",
         "batch reset clears palette rows and amount",
+        "batch reset notice confirms cleared rows and amount",
         "batch reset is disabled until batch rows or amount are entered",
         "inventory swatch fills single-edit inputs",
         "inventory swatch selection notice includes current stock",

@@ -984,6 +984,7 @@ export default function App() {
     }
     setBatchCodes('');
     setBatchDelta('');
+    notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');
   };
 
   const resetTransientInputs = () => {

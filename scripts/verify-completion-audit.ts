@@ -635,7 +635,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 35,
+    sourceCheckCount: 36,
   },
   {
     id: "backup-export",
@@ -895,6 +895,7 @@ const expectedFeatureEntryEvidence = [
       "inventory filter summary shows filtered color and bead totals",
       "batch palette shortcut clears stale shared amount",
       "batch palette shortcut notice summarizes inserted rows",
+      "batch reset notice confirms cleared rows and amount",
       "batch reset is disabled until batch rows or amount are entered",
       "inventory swatch fills single-edit inputs",
       "inventory swatch selection notice includes current stock",
