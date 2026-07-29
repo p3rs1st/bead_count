@@ -897,14 +897,16 @@ export default function App() {
       })
       .filter((item) => item.missing > 0)
       .sort((left, right) => right.missing - left.missing || compareInventoryByMard(left, right));
+    const missingTotal = rows.reduce((sum, item) => sum + item.missing, 0);
     return {
       activePatternCount: filteredPatterns.filter(canDeductPattern).length,
       colorCount: rows.length,
-      missingTotal: rows.reduce((sum, item) => sum + item.missing, 0),
+      missingTotal,
+      afterRefillTotal: totalBeads + missingTotal,
       first: rows[0],
       rows,
     };
-  }, [activeData.inventory, filteredPatterns]);
+  }, [activeData.inventory, filteredPatterns, totalBeads]);
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
   const matchingPatternCoco = filteredPatterns
     .flatMap((pattern) => pattern.beads)
@@ -920,7 +922,7 @@ export default function App() {
       `当前筛选：${activePatternFilterLabel}${hasPatternSearch ? ` · 搜索：${patternSearchLabel}` : ''} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`,
       filteredPatternCombinedShortage.activePatternCount
         ? filteredPatternCombinedShortage.colorCount
-          ? `合并制作缺 ${filteredPatternCombinedShortage.colorCount} 色 / ${filteredPatternCombinedShortage.missingTotal} 个 · ${displayCode(filteredPatternCombinedShortage.first.mard, filteredPatternCombinedShortage.first.coco)} 缺 ${filteredPatternCombinedShortage.first.missing}`
+          ? `合并制作缺 ${filteredPatternCombinedShortage.colorCount} 色 / ${filteredPatternCombinedShortage.missingTotal} 个 · ${displayCode(filteredPatternCombinedShortage.first.mard, filteredPatternCombinedShortage.first.coco)} 缺 ${filteredPatternCombinedShortage.first.missing} · 补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个`
           : '合并制作库存充足'
         : '当前筛选无可制作图纸',
     ].join(' · ')
@@ -1911,7 +1913,7 @@ export default function App() {
     setTab('inventory');
     notify(
       '已填入筛选缺口',
-      `${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${filteredPatternCombinedShortage.colorCount} 色、共 ${filteredPatternCombinedShortage.missingTotal} 个缺少拼豆的批量补库存记录。`,
+      `${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${filteredPatternCombinedShortage.colorCount} 色、共 ${filteredPatternCombinedShortage.missingTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个。`,
       'info',
     );
   };
