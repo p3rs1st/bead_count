@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-29T08:38:36.954Z",
+  "generatedAt": "2026-07-29T08:44:29.060Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -1091,7 +1091,11 @@
       "localAudit": [
         {
           "file": "scripts/verify-local-audit.ts",
-          "sha256": "c6b9b81c0938e5656acff9e9e91a2cf101a3d4b2ae0d003b23036780f2ffc1ff"
+          "sha256": "7c1dad9b7ab776e2d2b53274dc436e8a60b482ad4c8aa16371f94e70b68d76f0"
+        },
+        {
+          "file": "docs/verification.md",
+          "sha256": "9dd9a3686cf5cb5e7e1f3a47c6e8bfdc4a36f4810f538dd3ee07831deb05bf00"
         },
         {
           "file": "package.json",
@@ -1267,27 +1271,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "0f738386f90eb0277036e323cb9f1d8514252de421d1e7b3c5bbb56593786ba9"
+          "sha256": "9b0e5221294bc350433207dc2765613434b18dc510d838b4b477c1d1d4942a84"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "1dc6cb705a85a180cfa9de49f253fcfdc2e62d51c0b2b37aeacb54bb4b405a70"
+          "sha256": "ae5b954e2162714d317180998811a9a290e57cde0dcf764fea4a13a13544701b"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "bca80de0fe76e72681ee5f6ea5326a525eed4c82dbd0c5d4b6b5a442335dbfea"
+          "sha256": "86c43a266fcd9242d47dcb4b02dcd5a3e5fb1eb12517880b4cce2a6be266fa94"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "6950580ee6273059762dc41430fb95f8c79cedfae44ec5e22c4f5d04ab922b3d"
+          "sha256": "d261fdab5aefe36ac71de713248ee605285d3c5db04e61df2133189e137e2a03"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "ad42191b1817514fe32ea08b343eae44734a87d9eb94f37eb579964400421ebd"
+          "sha256": "967f1e51edc6439229f3c8a45e0eb925b7b65f408bf67b9fb780972fec5b3261"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "0a686faf6865f53c9f00f02c178826037b991a101e4af52461596c6781fac8ac"
+          "sha256": "8fb726b005102a5489b2e14e9eabf212a9f7f273d31c437a157372cef81cd0a0"
         }
       ],
       "nativeManualHandoff": [
@@ -1301,11 +1305,11 @@
         },
         {
           "file": "scripts/verify-local-audit.ts",
-          "sha256": "c6b9b81c0938e5656acff9e9e91a2cf101a3d4b2ae0d003b23036780f2ffc1ff"
+          "sha256": "7c1dad9b7ab776e2d2b53274dc436e8a60b482ad4c8aa16371f94e70b68d76f0"
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "9f6bb4b8abb93195c27f9f07ee77167f4ec4d0c2c626fd187c0bf92cd11d74e8"
+          "sha256": "4873acdae11cf71f38420e73d524905706246853c298eef55d237461ff5b9a42"
         },
         {
           "file": "scripts/generate-native-manual-result-draft.ts",
@@ -1325,7 +1329,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-runbook-report.json",
-          "sha256": "e6cc6159c2c8b004605551f9309ee3353794a4a09775e8e204fe17940185e6af"
+          "sha256": "fc27cfb213b992d94fb7eda45e858dca2202c7eef621141ecb5046cdc81f182d"
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -1333,27 +1337,27 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "0f738386f90eb0277036e323cb9f1d8514252de421d1e7b3c5bbb56593786ba9"
+          "sha256": "9b0e5221294bc350433207dc2765613434b18dc510d838b4b477c1d1d4942a84"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "1dc6cb705a85a180cfa9de49f253fcfdc2e62d51c0b2b37aeacb54bb4b405a70"
+          "sha256": "ae5b954e2162714d317180998811a9a290e57cde0dcf764fea4a13a13544701b"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "bca80de0fe76e72681ee5f6ea5326a525eed4c82dbd0c5d4b6b5a442335dbfea"
+          "sha256": "86c43a266fcd9242d47dcb4b02dcd5a3e5fb1eb12517880b4cce2a6be266fa94"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "6950580ee6273059762dc41430fb95f8c79cedfae44ec5e22c4f5d04ab922b3d"
+          "sha256": "d261fdab5aefe36ac71de713248ee605285d3c5db04e61df2133189e137e2a03"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "ad42191b1817514fe32ea08b343eae44734a87d9eb94f37eb579964400421ebd"
+          "sha256": "967f1e51edc6439229f3c8a45e0eb925b7b65f408bf67b9fb780972fec5b3261"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "0a686faf6865f53c9f00f02c178826037b991a101e4af52461596c6781fac8ac"
+          "sha256": "8fb726b005102a5489b2e14e9eabf212a9f7f273d31c437a157372cef81cd0a0"
         }
       ],
       "nativeManualResultDraft": [
@@ -1421,7 +1425,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "8b1795992541ee3338701a648d44112c78a384c64e2ac0ae9564b692f45dbcae"
+          "sha256": "91792cc71e240147095ed79a0fce1d2d7106c4c9b91602b3774f1484e8a71868"
         }
       ],
       "nativeDeviceEvidence": [
@@ -1447,7 +1451,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "dd589ff5e53780019e23c3c27b84c91b135d9bf765c2aa3690d4cd64148c4069"
+          "sha256": "22e20b63c4c5ecb273d8b8233fbaf45a19cf5da69be2670dedfaeaf0cf74d8cf"
         }
       ],
       "nativeCaseEvidenceCapture": [

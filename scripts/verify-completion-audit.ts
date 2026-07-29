@@ -151,6 +151,7 @@ const expectedWebUiRunSourceSnapshotFiles = [
 ] as const;
 const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
+  "docs/verification.md",
   "package.json",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-design-system.ts",
