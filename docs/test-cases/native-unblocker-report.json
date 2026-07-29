@@ -1,19 +1,21 @@
 {
-  "generatedAt": "2026-07-29T08:06:22.063Z",
+  "generatedAt": "2026-07-29T08:11:25.262Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-unblocker.ts",
-      "sha256": "9f549e014040ddeeb200fb0c283551ecc511148a214c5e3a429e6e0acb5149dc"
+      "sha256": "bbeba11697f61c84219dfca4f78f25a2a561dda0c9e205898968ef6b460637b6"
     },
     {
       "file": "docs/test-cases/native-launch-attempt-report.json",
-      "sha256": "f0cf622e6ebe0ff5a67f0c95710face6e0946d71511bf8f32e178db8bff2ece7"
+      "sha256": "6d1ae8b3b925e201065f44fee25bd90ea77d7dc9878d564740a73bf91441ea17"
     }
   ],
   "passed": true,
   "currentEnvironment": {
     "androidSdkRoot": "/data00/home/liucaiyu/Android/Sdk",
     "adbExists": true,
+    "adbOnPath": false,
+    "recommendedAdbCommand": "/data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
     "emulatorExists": true,
     "avdmanagerExists": true,
     "devKvmExists": false
@@ -87,6 +89,7 @@
     "reason": "No adb device is online, /dev/kvm is unavailable, emulator acceleration check fails, and prior persisted-package plus quick-capture probes did not produce usable app UI."
   },
   "nextActions": [
+    "Use /data00/home/liucaiyu/Android/Sdk/platform-tools/adb directly if adb is not on PATH.",
     "Use a host with hardware virtualization/KVM or connect a real Android device.",
     "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
     "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence."

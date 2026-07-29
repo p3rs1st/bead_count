@@ -109,6 +109,7 @@ type NativeLaunchReport = {
 };
 
 const adbDevicesResult = run(`${ADB} devices -l`);
+const adbPathResult = run("command -v adb || true");
 const avdListResult = run(`${AVDMANAGER} list avd`, 30000);
 const accelCheckResult = run(`${EMULATOR} -accel-check`);
 const adbDevices = parseAdbDevices(adbDevicesResult.stdoutTail);
@@ -148,6 +149,8 @@ const report = {
   currentEnvironment: {
     androidSdkRoot: SDK_ROOT,
     adbExists: existsSync(ADB),
+    adbOnPath: adbPathResult.stdoutTail.length > 0,
+    recommendedAdbCommand: ADB,
     emulatorExists: existsSync(EMULATOR),
     avdmanagerExists: existsSync(AVDMANAGER),
     devKvmExists: existsSync("/dev/kvm"),
@@ -199,6 +202,7 @@ const report = {
         "Record native picker, share-sheet, gesture, responsiveness, and visual evidence in docs/test-cases/manual-native-results.json.",
       ]
     : [
+        `Use ${ADB} directly if adb is not on PATH.`,
         "Use a host with hardware virtualization/KVM or connect a real Android device.",
         "Then run the native/manual cases in docs/test-cases/manual-native-plan.json.",
         "Re-run npm run test:native-unblocker, npm run test:manual-plan, and npm run test:completion-audit after recording native evidence.",
@@ -208,6 +212,7 @@ const report = {
 };
 
 assert.equal(report.currentEnvironment.adbExists, true, "adb must exist for native unblocker assessment");
+assert(report.currentEnvironment.recommendedAdbCommand.endsWith("/platform-tools/adb"), "native unblocker assessment must expose the fixed adb command");
 assert.equal(report.currentEnvironment.emulatorExists, true, "emulator must exist for native unblocker assessment");
 assert.equal(report.currentEnvironment.avdmanagerExists, true, "avdmanager must exist for native unblocker assessment");
 assert(report.avd.configuredAvdCount >= 1, "native unblocker assessment must see at least one configured AVD");

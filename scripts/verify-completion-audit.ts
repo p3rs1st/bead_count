@@ -1939,6 +1939,8 @@ const nativeUnblockerReport = JSON.parse(readText("docs/test-cases/native-unbloc
   passed: boolean;
   currentEnvironment: {
     adbExists: boolean;
+    adbOnPath: boolean;
+    recommendedAdbCommand: string;
     emulatorExists: boolean;
     avdmanagerExists: boolean;
     devKvmExists: boolean;
@@ -3931,6 +3933,10 @@ assertSourceSnapshotsCurrent(
 );
 assert.equal(nativeUnblockerReport.passed, true, "native unblocker report must pass");
 assert.equal(nativeUnblockerReport.currentEnvironment.adbExists, true, "native unblocker report must find adb");
+assert(
+  nativeUnblockerReport.currentEnvironment.recommendedAdbCommand.endsWith("/platform-tools/adb"),
+  "native unblocker report must expose the fixed adb command",
+);
 assert.equal(nativeUnblockerReport.currentEnvironment.emulatorExists, true, "native unblocker report must find emulator");
 assert.equal(nativeUnblockerReport.currentEnvironment.avdmanagerExists, true, "native unblocker report must find avdmanager");
 assert(
