@@ -163,6 +163,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "docs/verification.md",
   "package.json",
   "scripts/verify-interaction-feedback.ts",
+  "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-handoff.ts",
@@ -175,6 +176,7 @@ const expectedLocalAuditSteps = [
   { id: "visual-review", command: "npm run test:visual-review" },
   { id: "web-visual-review", command: "npm run test:web-visual-review" },
   { id: "interaction-feedback", command: "npm run test:interaction-feedback" },
+  { id: "disabled-state-consistency", command: "npm run test:disabled-state-consistency" },
   { id: "design-system", command: "npm run test:design-system" },
   { id: "native-contracts", command: "npm run test:native-contracts" },
   { id: "native-file-helpers", command: "npm run test:native-file-helpers" },
@@ -204,6 +206,10 @@ const expectedInteractionFeedbackSourceSnapshotFiles = [
   "src/lib/files.ts",
   "src/lib/storage.ts",
   "tests/web-ui.spec.ts",
+] as const;
+const expectedDisabledStateConsistencySourceSnapshotFiles = [
+  "scripts/verify-disabled-state-consistency.ts",
+  "App.tsx",
 ] as const;
 const expectedDesignSystemSourceSnapshotFiles = [
   "scripts/verify-design-system.ts",
@@ -236,6 +242,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "package.json",
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
+  "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
@@ -1357,6 +1364,7 @@ const requiredFiles = [
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-visual-review.ts",
   "scripts/verify-interaction-feedback.ts",
+  "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/verify-native-contracts.ts",
   "scripts/verify-native-readiness.ts",
@@ -1388,6 +1396,7 @@ const requiredFiles = [
   "docs/test-cases/web-visual-review.json",
   "docs/test-cases/web-visual-review-report.json",
   "docs/test-cases/interaction-feedback-report.json",
+  "docs/test-cases/disabled-state-consistency-report.json",
   "docs/test-cases/design-system-report.json",
   "docs/test-cases/native-contract-report.json",
   "docs/test-cases/native-readiness-report.json",
@@ -1707,6 +1716,18 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
       reportCount: number;
     }>;
   }>;
+  limitation: string;
+};
+const disabledStateConsistencyReport = JSON.parse(readText("docs/test-cases/disabled-state-consistency-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  checkedControlCount: number;
+  checkedControls: Array<{
+    line: number;
+    label: string;
+    disabledCondition: string;
+  }>;
+  assertions: string[];
   limitation: string;
 };
 const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-report.json")) as {
@@ -2769,6 +2790,13 @@ assert.equal(localNativeResultApplyNegativeStep.passed, true, "local audit nativ
 const localInteractionFeedbackStep = localAuditReport.steps.find((step) => step.id === "interaction-feedback");
 assert(localInteractionFeedbackStep, "local audit must include interaction feedback verification");
 assert.equal(localInteractionFeedbackStep.passed, true, "local audit interaction feedback verification must pass");
+const localDisabledStateConsistencyStep = localAuditReport.steps.find((step) => step.id === "disabled-state-consistency");
+assert(localDisabledStateConsistencyStep, "local audit must include disabled-state consistency verification");
+assert.equal(
+  localDisabledStateConsistencyStep.passed,
+  true,
+  "local audit disabled-state consistency verification must pass",
+);
 const localDesignSystemStep = localAuditReport.steps.find((step) => step.id === "design-system");
 assert(localDesignSystemStep, "local audit must include design system verification");
 assert.equal(localDesignSystemStep.passed, true, "local audit design system verification must pass");
@@ -3251,6 +3279,39 @@ assert(
     interactionFeedbackReport.limitation,
   ),
   "interaction feedback limitation must keep native/manual gap explicit",
+);
+assert.equal(disabledStateConsistencyReport.passed, true, "disabled-state consistency report must pass");
+assertSourceSnapshotsCurrent(
+  "disabled-state consistency report",
+  disabledStateConsistencyReport.sourceSnapshots,
+  expectedDisabledStateConsistencySourceSnapshotFiles,
+);
+assert(
+  disabledStateConsistencyReport.checkedControlCount >= 20,
+  "disabled-state consistency report must check enough complex Pressable controls",
+);
+assert.equal(
+  disabledStateConsistencyReport.checkedControlCount,
+  disabledStateConsistencyReport.checkedControls.length,
+  "disabled-state consistency report count must match checked controls",
+);
+assert(
+  disabledStateConsistencyReport.assertions.includes(
+    "complex Pressable disabled conditions share the same visual disabled style",
+  ) &&
+    disabledStateConsistencyReport.assertions.includes(
+      "complex Pressable disabled conditions share the same disabled text style",
+    ) &&
+    disabledStateConsistencyReport.assertions.includes(
+      "complex Pressable disabled conditions share the same accessibility disabled state",
+    ),
+  "disabled-state consistency report must keep visual, text, and accessibility assertions",
+);
+assert(
+  /does not execute native touch handling or replace device accessibility review/.test(
+    disabledStateConsistencyReport.limitation,
+  ),
+  "disabled-state consistency limitation must keep native/accessibility gap explicit",
 );
 assert.equal(designSystemReport.passed, true, "design system report must pass");
 assertSourceSnapshotsCurrent(
@@ -6085,6 +6146,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts verifies busy live regions and disabled file-action controls before Web file selection completes",
       "docs/test-cases/web-ui-run-report.json records fresh completion-notice Playwright tests",
       "docs/test-cases/interaction-feedback-report.json verifies source and saved-Web-report contracts for busy states, cancellation notices, completion notices, and disabled controls",
+      "docs/test-cases/disabled-state-consistency-report.json verifies complex disabled controls keep visual, text, and accessibility disabled states aligned",
       "docs/test-cases/ui-artifact-report.json records saved Web busy-interaction reports for Excel, backup, and pattern imports",
       "scripts/verify-native-contracts.ts verifies Excel, backup, recognition, and Expo FileSystem tools are deferred from app startup",
       "src/lib/patternRecognition.ts yields during long recognition loops",
@@ -6112,6 +6174,7 @@ const checklist: ChecklistItem[] = [
       "src/lib/files.ts",
       "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/interaction-feedback-report.json",
+      "docs/test-cases/disabled-state-consistency-report.json",
       "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/native-contract-report.json",
       "docs/test-cases/native-launch-attempt-report.json",
@@ -6120,6 +6183,7 @@ const checklist: ChecklistItem[] = [
     commands: [
       "npm run test:web-run-report",
       "npm run test:interaction-feedback",
+      "npm run test:disabled-state-consistency",
       "npm run test:native-contracts",
       "npm run test:native-launch-attempt",
       "npm run test:manual-plan",
@@ -6562,6 +6626,7 @@ const report = {
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
+      disabledStateConsistency: disabledStateConsistencyReport.sourceSnapshots,
       designSystem: designSystemReport.sourceSnapshots,
       manualPlan: manualPlanReport.sourceSnapshots,
       manualPlanNegative: manualPlanNegativeReport.sourceSnapshots,
@@ -6638,6 +6703,11 @@ const report = {
     webVisualReviewLimitation: webVisualReviewReport.limitation,
     interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
     interactionFeedbackLimitation: interactionFeedbackReport.limitation,
+    disabledStateConsistency: {
+      checkedControlCount: disabledStateConsistencyReport.checkedControlCount,
+      assertions: disabledStateConsistencyReport.assertions,
+      limitation: disabledStateConsistencyReport.limitation,
+    },
     designSystem: designSystemReport.checks,
     designSystemLimitation: designSystemReport.limitation,
     nativeContractChecks: nativeContractReport.checkedCount,

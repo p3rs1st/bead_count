@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-07-29T18:13:11.454Z",
+  "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-disabled-state-consistency.ts",
+      "sha256": "48c02b8a6fb120fd63a55835b10a88926146817646e67df7c29f4f4135c3fe70"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "cc76b1243a35f07ee2ae85d922d3c28c5c52ac907209b8a5843be4c083c1b35e"
+    }
+  ],
+  "checkedControlCount": 31,
+  "checkedControls": [
+    {
+      "line": 2592,
+      "label": "应用单色库存",
+      "disabledCondition": "!hasSingleEditInput || isBusy"
+    },
+    {
+      "line": 2602,
+      "label": "清空单色编辑",
+      "disabledCondition": "!hasSingleEditInput || isBusy"
+    },
+    {
+      "line": 2661,
+      "label": "编辑查询颜色",
+      "disabledCondition": "!queryColor || isBusy"
+    },
+    {
+      "line": 2671,
+      "label": "补齐查询颜色",
+      "disabledCondition": "!queryColor || queryReplenishAmount <= 0 || isBusy"
+    },
+    {
+      "line": 2681,
+      "label": "填入查询颜色图纸缺口到批量输入",
+      "disabledCondition": "!queryColor || !queryPatternDemand?.combinedMissing || isBusy"
+    },
+    {
+      "line": 2691,
+      "label": "清空查询颜色",
+      "disabledCondition": "!hasQueryInput || isBusy"
+    },
+    {
+      "line": 2807,
+      "label": "应用批量库存",
+      "disabledCondition": "!hasBatchInput || isBusy"
+    },
+    {
+      "line": 2817,
+      "label": "重置批量输入",
+      "disabledCondition": "!hasBatchInput || isBusy"
+    },
+    {
+      "line": 2862,
+      "label": "重置补货目标",
+      "disabledCondition": "!canResetLowStockTarget || isBusy"
+    },
+    {
+      "line": 2962,
+      "label": "清空库存搜索",
+      "disabledCondition": "!hasInventorySearch || isBusy"
+    },
+    {
+      "line": 3043,
+      "label": "清空图纸名称",
+      "disabledCondition": "!patternName.trim() || isBusy"
+    },
+    {
+      "line": 3117,
+      "label": "清空图纸搜索",
+      "disabledCondition": "!hasPatternSearch || isBusy"
+    },
+    {
+      "line": 3133,
+      "label": "填入当前筛选图纸合并缺口到批量输入",
+      "disabledCondition": "!filteredPatternCombinedShortage.rows.length || isBusy"
+    },
+    {
+      "line": 3206,
+      "label": "`${pattern.name} 明细`",
+      "disabledCondition": "!canInspect || isBusy"
+    },
+    {
+      "line": 3216,
+      "label": "`${pattern.name} 放大`",
+      "disabledCondition": "!pattern.imageUri || isBusy"
+    },
+    {
+      "line": 3226,
+      "label": "`${pattern.name} 重新识别`",
+      "disabledCondition": "!canRerunRecognition || isBusy"
+    },
+    {
+      "line": 3236,
+      "label": "`${pattern.name} 扣减`",
+      "disabledCondition": "!canDeduct || isBusy"
+    },
+    {
+      "line": 3246,
+      "label": "`${pattern.name} 回退`",
+      "disabledCondition": "!canRollback || isBusy"
+    },
+    {
+      "line": 3256,
+      "label": "`${pattern.name} 导出`",
+      "disabledCondition": "!canInspect || isBusy"
+    },
+    {
+      "line": 3395,
+      "label": "清空账号搜索",
+      "disabledCondition": "!hasAccountSearch || isBusy"
+    },
+    {
+      "line": 3453,
+      "label": "清空重命名账号名称",
+      "disabledCondition": "!editingAccountName.trim() || isBusy"
+    },
+    {
+      "line": 3475,
+      "label": "保存重命名账号",
+      "disabledCondition": "isRenameSaveDisabled"
+    },
+    {
+      "line": 3537,
+      "label": "`${account.name} 删除`",
+      "disabledCondition": "isOnlyAccount || isBusy"
+    },
+    {
+      "line": 3568,
+      "label": "清空新账号名称",
+      "disabledCondition": "!accountName.trim() || isBusy"
+    },
+    {
+      "line": 3579,
+      "label": "创建账号并切换",
+      "disabledCondition": "isAccountCreateDisabled"
+    },
+    {
+      "line": 3767,
+      "label": "填入图纸缺口到批量输入",
+      "disabledCondition": "isPatternShortageFillDisabled"
+    },
+    {
+      "line": 3778,
+      "label": "确认扣减图纸库存",
+      "disabledCondition": "isPatternDeductConfirmDisabled"
+    },
+    {
+      "line": 3789,
+      "label": "强制扣减图纸库存到零",
+      "disabledCondition": "isPatternForceDeductDisabled"
+    },
+    {
+      "line": 3822,
+      "label": "确认回退图纸库存",
+      "disabledCondition": "isPatternRollbackConfirmDisabled"
+    },
+    {
+      "line": 3854,
+      "label": "确认删除图纸",
+      "disabledCondition": "isPatternDeleteConfirmDisabled"
+    },
+    {
+      "line": 3886,
+      "label": "确认删除账号",
+      "disabledCondition": "isAccountDeleteConfirmDisabled"
+    }
+  ],
+  "assertions": [
+    "complex Pressable disabled conditions share the same visual disabled style",
+    "complex Pressable disabled conditions share the same disabled text style",
+    "complex Pressable disabled conditions share the same accessibility disabled state"
+  ],
+  "limitation": "This verifier statically checks React Native Pressable disabled-state consistency in App.tsx. It does not execute native touch handling or replace device accessibility review."
+}
