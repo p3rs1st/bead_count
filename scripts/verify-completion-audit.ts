@@ -5261,6 +5261,37 @@ assert(
     ),
   "native manual evidence gap report must expose rerun and safe apply commands",
 );
+const nativeManualNextCaseActions = nativeManualEvidenceGapsReport.caseGaps.map((caseGap) => ({
+  id: caseGap.id,
+  category: caseGap.category,
+  missingEvidenceCount: caseGap.missingEvidenceCount,
+  missingRequiredEvidenceCount: caseGap.missingRequiredEvidence.length,
+  nextCaptureCommand: caseGap.nextCaptureCommand,
+  notesTemplate: caseGap.notesTemplate,
+  readyForResultEntry: caseGap.readyForResultEntry,
+}));
+assert.equal(
+  nativeManualNextCaseActions.length,
+  nativeManualEvidenceGapsReport.caseCount,
+  "native manual next-case action count must match gap report",
+);
+assert.deepEqual(
+  nativeManualNextCaseActions.map((action) => action.id),
+  [...expectedNativeDeviceCaseIds],
+  "native manual next-case actions must preserve required case order",
+);
+for (const action of nativeManualNextCaseActions) {
+  const caseGap = nativeManualEvidenceGapsReport.caseGaps.find((gap) => gap.id === action.id);
+  assert(caseGap, `${action.id} next-case action must match an evidence gap`);
+  assert.equal(action.missingEvidenceCount, caseGap.missingEvidenceCount, `${action.id} next-case missing evidence mismatch`);
+  assert.equal(
+    action.missingRequiredEvidenceCount,
+    caseGap.missingRequiredEvidence.length,
+    `${action.id} next-case required evidence mismatch`,
+  );
+  assert(action.nextCaptureCommand.includes(`CASE_ID=${action.id}`), `${action.id} next-case command must include CASE_ID`);
+  assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next-case action must remain blocked by missing files`);
+}
 assert(
   /does not execute native picker/.test(nativeManualEvidenceGapsReport.limitation) &&
     /does not edit manual-native-results\.json/.test(nativeManualEvidenceGapsReport.limitation) &&
@@ -7057,6 +7088,7 @@ const report = {
       missingEvidence: nativeManualEvidenceGapsReport.totals.missingEvidence,
       manualCasesStillRequired: nativeManualEvidenceGapsReport.manualCasesStillRequired,
     },
+    nativeManualNextCaseActions,
     nativeManualEvidenceGapsLimitation: nativeManualEvidenceGapsReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
     nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
