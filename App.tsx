@@ -1350,6 +1350,8 @@ export default function App() {
           next: Math.max(0, current + delta.delta),
         };
       });
+    const previousTotal = totalInventoryBeads(activeData.inventory);
+    const actualTotalDelta = impactRows.reduce((sum, item) => sum + item.next - item.current, 0);
     return {
       ...preview,
       impactRows,
@@ -1358,7 +1360,9 @@ export default function App() {
       hiddenActualImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.next - item.current, 0),
       count: impactRows.length,
       totalDelta: preview.deltas.reduce((sum, item) => sum + item.delta, 0),
-      actualTotalDelta: impactRows.reduce((sum, item) => sum + item.next - item.current, 0),
+      actualTotalDelta,
+      previousTotal,
+      nextTotal: previousTotal + actualTotalDelta,
     };
   }, [activeData.inventory, batchCodes, batchDelta]);
   const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());
@@ -2776,6 +2780,11 @@ export default function App() {
                 {batchPreview.ignored ? (
                   <Text style={styles.itemMeta}>
                     已忽略 {batchPreview.ignored} 行{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
+                  </Text>
+                ) : null}
+                {batchPreview.count ? (
+                  <Text style={styles.batchPreviewSummary}>
+                    库存总数 {batchPreview.previousTotal} → {batchPreview.nextTotal}
                   </Text>
                 ) : null}
                 {batchPreview.impactRows.length ? (
@@ -4434,6 +4443,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 20,
+  },
+  batchPreviewSummary: {
+    color: '#52616F',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
   },
   batchPreviewImpactList: {
     gap: 2,

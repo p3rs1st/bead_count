@@ -1193,6 +1193,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("B2 F08\nC5 H07");
   await batchDeltaInput(page).fill("10");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +20");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 25 → 45");
   const beforeBatchInventorySaveFailure = await snapshotActiveAccountData(page);
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
@@ -1304,6 +1305,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2 2\nC02 -1\nC5 H07 -3");
   await batchDeltaInput(page).fill("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 -2");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 45 → 43");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 10 · -3 → 7");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M F2 / C C02 当前 25 · +1 → 26");
   await page.getByLabel("应用批量库存").click();
@@ -1314,6 +1316,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2\nC02");
   await batchDeltaInput(page).fill("1");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +2");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 43 → 45");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M F2 / C C02 当前 26 · +2 → 28");
   await page.getByLabel("应用批量库存").click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
@@ -1382,6 +1385,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nB2 F08 2");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +7");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 45 → 52");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M B2 / C F08 当前 10 · +2 → 12");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · +5 → 12");
 
@@ -1465,11 +1469,13 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   await batchDeltaInput(page).fill("3");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 221 种，合计 +663");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 45 → 708");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · +3 → 3");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 +654");
   await expect(page.getByLabel("批量库存影响明细")).not.toContainText("还有 218 种将在应用后更新，合计 +654 · 实际");
   await batchDeltaInput(page).fill("-3");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 221 种，合计 -663 · 实际 -9");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 45 → 36");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · -3 · 实际 +0 → 0");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 -654 · 实际 -9");
   await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
@@ -1885,6 +1891,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch preview shows merged per-color current delta and next counts",
         "batch preview shows actual clamped impact when a deduction exceeds stock",
         "batch preview summary shows actual clamped total when deductions exceed stock",
+        "batch preview shows account inventory total before and after applying",
         "batch preview caps long impact lists and summarizes hidden impact totals",
         "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
         "batch preview hides impact rows when there are no valid deltas",

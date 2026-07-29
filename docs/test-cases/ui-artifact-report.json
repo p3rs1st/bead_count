@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T21:06:07.861Z",
+  "generatedAt": "2026-07-29T21:12:53.133Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "61c6740e6e951f5c408add855f0136be4e58667540ceed9293f730a6e68964ce"
+      "sha256": "69e10f94d28e5d7651b3615baf138f63fafc18ddb34d2bab74ffe1f1c6566daf"
     },
     {
       "file": "App.tsx",
-      "sha256": "b16be2822484271fceb501aa404bbbbfea1931f99a72234d1ac6974da16040c9"
+      "sha256": "157b01dfc14c35e20cb261ee1700abb0cb82cec3d6291d479fc21669f0b50244"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bbc7bdaeb5ee5f821137274d63ce9ddfef7227d3870c58a73ac3162599074f80"
+      "sha256": "24bfd06004a9940a47297409a5955dc34a0c4bf16a2055e951b50a77fde9a210"
     },
     {
       "file": "src/lib/files.ts",
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 116,
+      "checkedCount": 117,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 116,
+      "checkedCount": 117,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -954,7 +954,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 51
+        "sourceCheckCount": 54
       },
       {
         "id": "backup-export",
@@ -1355,6 +1355,7 @@
           "batch preview shows merged per-color current delta and next counts",
           "batch preview shows actual clamped impact when a deduction exceeds stock",
           "batch preview summary shows actual clamped total when deductions exceed stock",
+          "batch preview shows account inventory total before and after applying",
           "batch preview caps long impact lists and summarizes hidden impact totals",
           "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
           "batch preview hides impact rows when there are no valid deltas",
