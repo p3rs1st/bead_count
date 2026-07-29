@@ -35,6 +35,10 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const assertUnique = (label: string, values: readonly string[]) => {
+  const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
+  assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
+};
 
 const steps: Step[] = [
   {
@@ -238,6 +242,13 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-readiness-report.json"],
   },
 ];
+
+assertUnique("local audit source snapshots", [...sourceSnapshotPaths]);
+assertUnique("local audit step ids", steps.map((step) => step.id));
+assertUnique("local audit step commands", steps.map((step) => step.command));
+for (const step of steps) {
+  assertUnique(`${step.id} required artifacts`, step.requiredArtifacts);
+}
 
 const runStep = (step: Step) => {
   const startedAt = new Date().toISOString();
