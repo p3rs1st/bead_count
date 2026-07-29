@@ -124,6 +124,12 @@ const describeDeltaImpact = (deltas: BeadDelta[]) =>
 const describeAccountData = (data: AccountData) =>
   `${data.inventory.length} 色、${data.inventory.reduce((sum, item) => sum + item.count, 0)} 个拼豆、${data.patterns.length} 张图纸、${totalPatternsBeads(data.patterns)} 个图纸用量`;
 
+const totalInventoryBeads = (inventory: AccountData['inventory']) =>
+  inventory.reduce((sum, item) => sum + item.count, 0);
+
+const formatSignedCount = (value: number) =>
+  `${value >= 0 ? '+' : ''}${value}`;
+
 const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory: AccountData['inventory']) => {
   if (filter === 'all') {
     return true;
@@ -896,11 +902,19 @@ export default function App() {
       );
       return;
     }
-    await updateActiveData((data) => ({
-      ...data,
-      inventory: applyDeltas(data.inventory, deltas),
-    }));
-    notify(title, `已处理 ${deltas.length} 种拼豆。${detail ?? ''}`);
+    let previousTotal = 0;
+    let nextTotal = 0;
+    await updateActiveData((data) => {
+      const nextInventory = applyDeltas(data.inventory, deltas);
+      previousTotal = totalInventoryBeads(data.inventory);
+      nextTotal = totalInventoryBeads(nextInventory);
+      return {
+        ...data,
+        inventory: nextInventory,
+      };
+    });
+    const totalDelta = nextTotal - previousTotal;
+    notify(title, `已处理 ${deltas.length} 种拼豆，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);
   };
 
   const onSingleApply = async () => {
@@ -2049,7 +2063,7 @@ export default function App() {
                   {batchPreview.invalidSharedAmount
                     ? '共享数量需填写非 0 整数'
                     : batchPreview.count
-                    ? `将处理 ${batchPreview.count} 种，合计 ${batchPreview.totalDelta >= 0 ? '+' : ''}${batchPreview.totalDelta}`
+                    ? `将处理 ${batchPreview.count} 种，合计 ${formatSignedCount(batchPreview.totalDelta)}`
                     : '没有可处理的有效颜色或数量'}
                 </Text>
                 {batchPreview.ignored ? (

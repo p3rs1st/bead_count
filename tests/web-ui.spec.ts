@@ -920,7 +920,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存已更新");
-  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 0 → 25（+25）。");
 
   await replaceInputValue(singleMardInput, "");
   await replaceInputValue(singleCocoInput, "F08");
@@ -1706,7 +1706,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await fileChooser.setFiles(WEB_IMPORT_EXCEL_PATH);
 
   await expect(operationNotice(page)).toContainText("Excel 已导入");
-  await expect(operationNotice(page)).toContainText("已处理 3 种拼豆。");
+  await expect(operationNotice(page)).toContainText("已处理 3 种拼豆，库存总数 30 → 43（+13）。");
   await expect(page.getByText("默认账号 · 3 色 · 43 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await expect(page.getByText("F2 / C02")).toBeVisible();
@@ -1720,7 +1720,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
   await (await missingAmountFileChooserPromise).setFiles(WEB_MISSING_AMOUNT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("Excel 已导入");
-  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆。");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 43 → 49（+6）。");
   await expect(page.getByText("默认账号 · 3 色 · 49 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("F2");
