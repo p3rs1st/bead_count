@@ -108,6 +108,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-manual-plan.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
+  "scripts/verify-native-manual-execution-queue.ts",
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -290,7 +291,13 @@ assert.equal(
   "tsx scripts/verify-native-manual-evidence-gaps.ts",
   "package.json must expose the native/manual evidence gap verifier",
 );
+assert.equal(
+  packageJson.scripts["test:native-manual-execution-queue"],
+  "tsx scripts/verify-native-manual-execution-queue.ts",
+  "package.json must expose the native/manual execution queue verifier",
+);
 assert(localAuditSource.includes("test:native-manual-evidence-gaps"), "local audit must run the native/manual evidence gap verifier");
+assert(localAuditSource.includes("test:native-manual-execution-queue"), "local audit must run the native/manual execution queue verifier");
 assert(localAuditSource.includes("test:native-manual-handoff"), "local audit must run the native/manual handoff verifier");
 assert(
   completionAuditSource.includes("docs/test-cases/native-manual-evidence-gaps-report.json"),
@@ -301,7 +308,12 @@ assert(
   "completion audit must require the native/manual handoff report",
 );
 assert(
+  completionAuditSource.includes("docs/test-cases/native-manual-execution-queue-report.json"),
+  "completion audit must require the native/manual execution queue report",
+);
+assert(
   completionAuditSource.includes("nativeManualEvidenceGaps") &&
+    completionAuditSource.includes("nativeManualExecutionQueue") &&
     completionAuditSource.includes("nativeManualHandoff") &&
     completionAuditSource.includes("expectedNativeManualHandoffSourceSnapshotFiles"),
   "completion audit must validate native/manual handoff evidence and source snapshots",
@@ -804,7 +816,9 @@ const requiredRunbookCommands = [
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run test:native-result-apply-negative",
   "npm run test:native-manual-handoff",
+  "npm run test:native-manual-execution-queue",
   "npm run test:manual-plan",
+  "npm run test:local-audit",
   "npm run test:completion-audit",
   "git diff --check",
 ] as const;
@@ -931,11 +945,15 @@ const report = {
   auditIntegration: {
     packageScript: "test:native-manual-handoff",
     evidenceGapScript: "test:native-manual-evidence-gaps",
+    executionQueueScript: "test:native-manual-execution-queue",
     localAuditGapStep: "native-manual-evidence-gaps",
+    localAuditExecutionQueueStep: "native-manual-execution-queue",
     localAuditStep: "native-manual-handoff",
     completionAuditGapArtifact: "docs/test-cases/native-manual-evidence-gaps-report.json",
+    completionAuditExecutionQueueArtifact: "docs/test-cases/native-manual-execution-queue-report.json",
     completionAuditArtifact: "docs/test-cases/native-manual-handoff-report.json",
     completionAuditGapSnapshotKey: "nativeManualEvidenceGaps",
+    completionAuditExecutionQueueSnapshotKey: "nativeManualExecutionQueue",
     completionAuditSnapshotKey: "nativeManualHandoff",
   },
   caseHandoff: planCases,

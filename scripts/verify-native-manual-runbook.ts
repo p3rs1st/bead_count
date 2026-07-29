@@ -363,8 +363,10 @@ const requiredCommands = [
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run test:native-result-apply-negative",
   "npm run test:native-manual-handoff",
+  "npm run test:native-manual-execution-queue",
   "npm run typecheck",
   "npm run test:manual-plan",
+  "npm run test:local-audit",
   "npm run test:completion-audit",
   "git diff --check",
 ];

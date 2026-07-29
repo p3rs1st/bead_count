@@ -1,0 +1,389 @@
+{
+  "generatedAt": "2026-07-29T19:37:01.201Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-execution-queue.ts",
+      "sha256": "1b2743f91bec11c9b10df801315a2aac9dad3a0f64c8a30e851f2fa839c2dae6"
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-draft-report.json",
+      "sha256": "b374585e3a353e0db8e613f63bf8848fdb04a58127bdc1a595ab83a08a7720dd"
+    },
+    {
+      "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "sha256": "e2ce18e718ab88ad7d72dcaca478283c2c038a6421adb3b2066ed5ddb8ef8d9f"
+    },
+    {
+      "file": "docs/test-cases/native-manual-handoff-report.json",
+      "sha256": "ce82cb05c86d788ae61ca17153a61632be493fa5f24934283c318fbedf317354"
+    }
+  ],
+  "passed": true,
+  "status": "missing_native_manual_evidence",
+  "plan": {
+    "file": "docs/test-cases/manual-native-plan.json",
+    "caseCount": 8,
+    "requiredCaseCount": 8,
+    "caseIds": [
+      "native-pattern-generated-grid",
+      "native-pattern-downloaded-webp",
+      "native-excel-import",
+      "native-backup-import",
+      "native-export-share-sheets",
+      "native-runtime-responsiveness",
+      "native-zoom-gesture",
+      "human-visual-review"
+    ]
+  },
+  "totals": {
+    "caseCount": 8,
+    "missingEvidence": 175,
+    "captureCommandCount": 31,
+    "nextActionCount": 8
+  },
+  "preparationCommands": [
+    "npm run test:native-device-evidence",
+    "npm run test:native-fixture-staging",
+    "npm run test:native-app-launch-prep",
+    "npm run test:native-result-draft",
+    "npm run test:native-manual-evidence-gaps"
+  ],
+  "caseQueue": [
+    {
+      "id": "native-pattern-generated-grid",
+      "title": "Native import of generated grid JPEG",
+      "category": "native-pattern-import",
+      "fixtures": [
+        "generated-grid-pattern"
+      ],
+      "requiredEvidenceCount": 4,
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
+        "E3: Screenshot and UI hierarchy of pattern detail counts",
+        "E4: Tester notes on responsiveness"
+      ],
+      "requiredOutcomeNotes": [
+        "Record the observed recognition method, including grid-color-count if the case passed.",
+        "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+        "Record the busy state, or explain why recognition completed too quickly to capture it.",
+        "Record responsiveness notes during recognition."
+      ],
+      "draftEvidenceCount": 15,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 14,
+      "missingRequiredEvidenceCount": 4,
+      "allCaptureCommands": [
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
+      ],
+      "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "title": "Native import of downloaded Pixelbeads WebP",
+      "category": "native-pattern-import",
+      "fixtures": [
+        "pixelbeads-cute-cat-webp"
+      ],
+      "requiredEvidenceCount": 5,
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot and UI hierarchy of picker WebP state",
+        "E3: Screenshot and UI hierarchy of success or user-visible failure",
+        "E4: Notes on picker WebP behavior",
+        "E5: Tester notes on responsiveness"
+      ],
+      "requiredOutcomeNotes": [
+        "Describe the native picker WebP behavior.",
+        "Record the user-visible success or failure state.",
+        "State that no silent hang occurred, or mark the case failed/blocked.",
+        "Record responsiveness notes during image normalization or recognition."
+      ],
+      "draftEvidenceCount": 15,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 14,
+      "missingRequiredEvidenceCount": 5,
+      "allCaptureCommands": [
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
+      ],
+      "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-excel-import",
+      "title": "Native inventory Excel import through DocumentPicker",
+      "category": "native-inventory-import",
+      "fixtures": [
+        "web-import-deltas",
+        "web-missing-amount-deltas",
+        "web-empty-deltas"
+      ],
+      "requiredEvidenceCount": 6,
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot and UI hierarchy before Excel import showing target inventory",
+        "E3: Screenshot and UI hierarchy after main Excel import showing updated inventory",
+        "E4: Screenshot and UI hierarchy showing missing, zero, and fractional rows ignored",
+        "E5: Screenshot and UI hierarchy of empty Excel failure notice and unchanged inventory",
+        "E6: Tester notes on DocumentPicker behavior and responsiveness"
+      ],
+      "requiredOutcomeNotes": [
+        "Record the target inventory before Excel import.",
+        "Record the main Excel import completion notice and the three processed bead colors.",
+        "Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.",
+        "Record that missing, zero, and fractional Excel rows were ignored.",
+        "Confirm the missing-amount workbook applied only the valid B2 +6 row.",
+        "Record the empty Excel import failure notice and unchanged inventory.",
+        "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
+      ],
+      "draftEvidenceCount": 23,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 22,
+      "missingRequiredEvidenceCount": 6,
+      "allCaptureCommands": [
+        "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
+      ],
+      "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-backup-import",
+      "title": "Native backup ZIP import into another account",
+      "category": "native-backup",
+      "fixtures": [
+        "web-import-backup",
+        "web-incomplete-backup",
+        "web-missing-pattern-image-backup",
+        "web-dirty-backup",
+        "web-invalid-backup",
+        "web-corrupt-manifest-backup",
+        "web-missing-manifest-backup",
+        "web-incompatible-backup"
+      ],
+      "requiredEvidenceCount": 11,
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot and UI hierarchy before import showing target account",
+        "E3: Screenshot and UI hierarchy after import showing inventory or pattern merge",
+        "E4: Screenshot and UI hierarchy of missing-pattern-image warning and retained pattern detail",
+        "E5: Screenshot and UI hierarchy showing dirty backup sanitization results",
+        "E6: Screenshot and UI hierarchy showing invalid non-ZIP backup failure result",
+        "E7: Screenshot and UI hierarchy showing corrupt-manifest backup failure result",
+        "E8: Screenshot and UI hierarchy showing missing-manifest backup failure result",
+        "E9: Screenshot and UI hierarchy showing incompatible-version backup failure result",
+        "E10: Screenshot and UI hierarchy of incomplete-backup failure notice",
+        "E11: Tester notes on picker and responsiveness"
+      ],
+      "requiredOutcomeNotes": [
+        "Record the target account before import.",
+        "Record the backup import completion notice.",
+        "Describe the imported inventory or pattern merge result.",
+        "State whether other accounts remained isolated.",
+        "Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
+        "State whether the missing image zoom entry is disabled.",
+        "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
+        "Confirm the valid dirty backup pattern remains available after sanitization.",
+        "Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
+        "Record the corrupt-manifest backup parse failure notice and unchanged account data.",
+        "Record the missing-manifest backup failure notice and unchanged account data.",
+        "Record the incompatible-version backup failure notice and unchanged account data.",
+        "Record the incomplete backup failure notice.",
+        "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
+      ],
+      "draftEvidenceCount": 43,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 42,
+      "missingRequiredEvidenceCount": 11,
+      "allCaptureCommands": [
+        "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence"
+      ],
+      "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-export-share-sheets",
+      "title": "Native inventory, backup, and pattern export share sheets",
+      "category": "native-export",
+      "fixtures": [],
+      "requiredEvidenceCount": 6,
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot and UI hierarchy of inventory export native share sheet",
+        "E3: Screenshot and UI hierarchy of backup export native share sheet",
+        "E4: Screenshot and UI hierarchy of pattern export native share sheet",
+        "E5: Screenshot and UI hierarchy of app completion notice after export",
+        "E6: Notes listing all three export actions and return behavior"
+      ],
+      "requiredOutcomeNotes": [
+        "List inventory export, backup export, and pattern export outcomes.",
+        "Confirm the inventory export native share sheet opened and returned to the app.",
+        "Confirm the backup export native share sheet opened and returned to the app.",
+        "Confirm the pattern export native share sheet opened and returned to the app.",
+        "Record the app completion notice after returning from export."
+      ],
+      "draftEvidenceCount": 23,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 22,
+      "missingRequiredEvidenceCount": 6,
+      "allCaptureCommands": [
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
+      ],
+      "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "title": "Native long-action responsiveness",
+      "category": "native-responsiveness",
+      "fixtures": [
+        "generated-grid-pattern",
+        "web-import-backup"
+      ],
+      "requiredEvidenceCount": 8,
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot or video and UI hierarchy of recognition responsiveness busy state",
+        "E3: Gfxinfo artifact captured during recognition responsiveness",
+        "E4: Screenshot or video and UI hierarchy of backup import responsiveness busy state",
+        "E5: Gfxinfo artifact captured during backup import responsiveness",
+        "E6: Video and UI hierarchy of backup export responsiveness busy state",
+        "E7: Screenrecord status and gfxinfo artifact captured during backup export responsiveness",
+        "E8: Notes for recognition, backup import, and backup export observed delay or duration, disabled conflicting buttons, and completion or failure feedback"
+      ],
+      "requiredOutcomeNotes": [
+        "Record recognition, backup import, and backup export responsiveness.",
+        "Mention visible busy state and disabled conflicting buttons.",
+        "Record completion or failure feedback and observed delay or duration."
+      ],
+      "draftEvidenceCount": 22,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 21,
+      "missingRequiredEvidenceCount": 8,
+      "allCaptureCommands": [
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      ],
+      "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-zoom-gesture",
+      "title": "Native full-screen pattern image pinch zoom and drag",
+      "category": "native-gesture",
+      "fixtures": [
+        "generated-grid-pattern"
+      ],
+      "requiredEvidenceCount": 6,
+      "requiredEvidenceChecklist": [
+        "E1: Device or simulator platform and OS version",
+        "E2: Screenshot and UI hierarchy of full-screen viewer opened",
+        "E3: Screenshot and UI hierarchy after pinch zoom changes image scale",
+        "E4: Screenshot and UI hierarchy after dragging while zoomed",
+        "E5: Screenshot and UI hierarchy after closing the viewer",
+        "E6: Tester notes confirming pinch, drag, close-control behavior, and clipping or overlap observations"
+      ],
+      "requiredOutcomeNotes": [
+        "Confirm pinch zoom changed image scale.",
+        "Confirm drag worked while zoomed.",
+        "Confirm the close control remained usable.",
+        "Record any native viewer clipping or overlap."
+      ],
+      "draftEvidenceCount": 23,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 22,
+      "missingRequiredEvidenceCount": 6,
+      "allCaptureCommands": [
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence"
+      ],
+      "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "human-visual-review",
+      "title": "Human review of saved Web screenshots and native screens",
+      "category": "manual-visual-review",
+      "fixtures": [
+        "saved-web-screenshots"
+      ],
+      "requiredEvidenceCount": 8,
+      "requiredEvidenceChecklist": [
+        "E1: Reviewer name",
+        "E2: Review date",
+        "E3: List of screenshot groups reviewed",
+        "E4: Saved Web visual review reports",
+        "E5: Native inventory screen screenshot or video and UI hierarchy",
+        "E6: Native pattern detail screen screenshot or video and UI hierarchy",
+        "E7: Native account/export screen screenshot or video and UI hierarchy",
+        "E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity"
+      ],
+      "requiredOutcomeNotes": [
+        "Record reviewer identity and review date.",
+        "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
+        "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
+      ],
+      "draftEvidenceCount": 21,
+      "presentEvidenceCount": 3,
+      "missingEvidenceCount": 18,
+      "missingRequiredEvidenceCount": 8,
+      "allCaptureCommands": [
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      ],
+      "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    }
+  ],
+  "finalizationCommands": [
+    "npm run test:native-manual-evidence-gaps",
+    "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+    "npm run test:native-manual-handoff",
+    "npm run test:manual-plan",
+    "npm run test:local-audit",
+    "npm run test:completion-audit",
+    "git diff --check"
+  ],
+  "manualCasesStillRequired": true,
+  "limitation": "This queue is derived from the manual/native plan, pending result draft, evidence gap report, and handoff report. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
+}

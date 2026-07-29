@@ -95,7 +95,15 @@ npm run test:native-manual-evidence-gaps
 
 This read-only report compares `manual-native-plan.json` and `manual-native-results.device-draft.json` with the files currently present under `docs/test-cases/native-device-evidence/`, then writes `docs/test-cases/native-manual-evidence-gaps-report.json`. It lists present evidence, missing evidence, required `E*:` checklist items still needing human observations, and next capture commands for each case. It does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, does not edit `manual-native-results.json`, and must not be treated as completion evidence.
 
-9. When a manual case reaches a relevant screen, capture case-specific device artifacts:
+9. Generate the short execution queue:
+
+```bash
+npm run test:native-manual-execution-queue
+```
+
+This read-only report writes `docs/test-cases/native-manual-execution-queue-report.json`. It derives the preparation commands, every case capture command, the current first missing capture command, notes template, missing evidence counts, and finalization commands from the plan, pending result draft, evidence gap report, and handoff report. It does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, does not edit `manual-native-results.json`, and must not be treated as completion evidence.
+
+10. When a manual case reaches a relevant screen, capture case-specific device artifacts:
 
 ```bash
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
@@ -314,7 +322,9 @@ npm run test:native-result-apply-negative
 npm run test:native-case-evidence
 npm run test:native-manual-runbook
 npm run test:native-manual-handoff
+npm run test:native-manual-execution-queue
 npm run test:manual-plan
+npm run test:local-audit
 npm run test:completion-audit
 git diff --check
 ```

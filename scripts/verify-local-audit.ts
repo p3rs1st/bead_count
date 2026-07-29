@@ -31,6 +31,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
+  "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-handoff.ts",
 ] as const;
 
@@ -262,6 +263,13 @@ const steps: Step[] = [
     purpose:
       "Validate that the native/manual plan, runbook, draft, apply helpers, and audits agree on required cases, evidence names, fixture staging, and completion boundaries.",
     requiredArtifacts: ["docs/test-cases/native-manual-handoff-report.json"],
+  },
+  {
+    id: "native-manual-execution-queue",
+    command: "npm run test:native-manual-execution-queue",
+    purpose:
+      "Derive a short real-device native/manual execution queue from the plan, draft, gap, and handoff reports.",
+    requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-report.json"],
   },
   {
     id: "android-emulator-probe",

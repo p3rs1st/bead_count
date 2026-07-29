@@ -1,0 +1,254 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type ManualCase = {
+  id: string;
+  category: string;
+  title: string;
+  required: boolean;
+  fixtures: string[];
+  requiredEvidence: string[];
+};
+
+type ManualPlan = {
+  cases: ManualCase[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-execution-queue.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
+  "docs/test-cases/native-manual-handoff-report.json",
+] as const;
+
+const readJson = <T>(relativePath: string) =>
+  JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const assertUnique = (label: string, values: readonly string[]) => {
+  const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
+  assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
+};
+
+const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const draftReport = readJson<{
+  passed: boolean;
+  caseCount: number;
+  resultStatus: {
+    overallStatus: string;
+    pending: number;
+    passed: number;
+    blocked: number;
+    failed: number;
+  };
+  evidenceCounts: Record<string, number>;
+  captureCommands: Record<string, string[]>;
+  requiredEvidenceChecklist: Record<string, string[]>;
+  requiredOutcomeNotes: Record<string, string[]>;
+  limitation: string;
+}>("docs/test-cases/native-manual-result-draft-report.json");
+const evidenceGapsReport = readJson<{
+  passed: boolean;
+  status: string;
+  caseCount: number;
+  totals: {
+    missingEvidence: number;
+  };
+  caseGaps: Array<{
+    id: string;
+    category: string;
+    title: string;
+    requiredEvidenceCount: number;
+    draftEvidenceCount: number;
+    presentEvidenceCount: number;
+    missingEvidenceCount: number;
+    missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    resultDraftStatus: string;
+    readyForResultEntry: string;
+  }>;
+  nextCommands: string[];
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>("docs/test-cases/native-manual-evidence-gaps-report.json");
+const handoffReport = readJson<{
+  passed: boolean;
+  plan: {
+    caseCount: number;
+    requiredCaseCount: number;
+    caseIds: string[];
+  };
+  runbook: {
+    requiredCommands: string[];
+  };
+  evidenceGaps: {
+    missingEvidence: number;
+    caseCount: number;
+    nextCommands: string[];
+    manualCasesStillRequired: boolean;
+  };
+  caseHandoff: Array<{
+    id: string;
+    draftCaptureCommands: string[];
+    notesTemplate: string;
+  }>;
+  limitation: string;
+}>("docs/test-cases/native-manual-handoff-report.json");
+
+const requiredCases = plan.cases.filter((manualCase) => manualCase.required);
+assert(requiredCases.length > 0, "native/manual execution queue must have required cases");
+assert.equal(draftReport.passed, true, "native/manual draft report must pass before queue generation");
+assert.equal(evidenceGapsReport.passed, true, "native/manual evidence gap report must pass before queue generation");
+assert.equal(handoffReport.passed, true, "native/manual handoff report must pass before queue generation");
+assert.equal(draftReport.caseCount, requiredCases.length, "draft report case count must match required cases");
+assert.equal(evidenceGapsReport.caseCount, requiredCases.length, "evidence gap case count must match required cases");
+assert.equal(handoffReport.plan.requiredCaseCount, requiredCases.length, "handoff required case count must match required cases");
+assert.equal(handoffReport.evidenceGaps.caseCount, evidenceGapsReport.caseCount, "handoff evidence gap case count must match gap report");
+assert.equal(
+  handoffReport.evidenceGaps.missingEvidence,
+  evidenceGapsReport.totals.missingEvidence,
+  "handoff missing evidence total must match gap report",
+);
+assert.equal(evidenceGapsReport.manualCasesStillRequired, true, "native/manual cases must remain required until real execution");
+assert.equal(handoffReport.evidenceGaps.manualCasesStillRequired, true, "handoff must keep manual cases required");
+assert.equal(draftReport.resultStatus.overallStatus, "pending", "queue must be based on the pending result draft");
+assert.equal(draftReport.resultStatus.pending, requiredCases.length, "draft must keep every required case pending");
+assert.equal(draftReport.resultStatus.passed, 0, "draft must not pass native/manual cases");
+assert.equal(draftReport.resultStatus.blocked, 0, "draft must not block native/manual cases");
+assert.equal(draftReport.resultStatus.failed, 0, "draft must not fail native/manual cases");
+
+const requiredCaseIds = requiredCases.map((manualCase) => manualCase.id);
+assertUnique("required native/manual case ids", requiredCaseIds);
+assert.deepEqual(
+  evidenceGapsReport.caseGaps.map((caseGap) => caseGap.id),
+  requiredCaseIds,
+  "evidence gap case order must match manual plan",
+);
+assert.deepEqual(handoffReport.plan.caseIds, requiredCaseIds, "handoff case order must match manual plan");
+
+const preparationCommands = [
+  "npm run test:native-device-evidence",
+  "npm run test:native-fixture-staging",
+  "npm run test:native-app-launch-prep",
+  "npm run test:native-result-draft",
+  "npm run test:native-manual-evidence-gaps",
+] as const;
+const finalizationCommands = [
+  "npm run test:native-manual-evidence-gaps",
+  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+  "npm run test:native-manual-handoff",
+  "npm run test:manual-plan",
+  "npm run test:local-audit",
+  "npm run test:completion-audit",
+  "git diff --check",
+] as const;
+
+for (const command of [...preparationCommands, ...finalizationCommands]) {
+  assert(
+    handoffReport.runbook.requiredCommands.includes(command) || evidenceGapsReport.nextCommands.includes(command),
+    `execution queue command must be documented by handoff or gap report: ${command}`,
+  );
+}
+
+const caseQueue = requiredCases.map((manualCase) => {
+  const caseGap = evidenceGapsReport.caseGaps.find((gap) => gap.id === manualCase.id);
+  const handoffCase = handoffReport.caseHandoff.find((handoff) => handoff.id === manualCase.id);
+  const allCaptureCommands = draftReport.captureCommands[manualCase.id] ?? [];
+  const requiredEvidenceChecklist = draftReport.requiredEvidenceChecklist[manualCase.id] ?? [];
+  const requiredOutcomeNotes = draftReport.requiredOutcomeNotes[manualCase.id] ?? [];
+  assert(caseGap, `${manualCase.id} must have an evidence gap entry`);
+  assert(handoffCase, `${manualCase.id} must have a handoff entry`);
+  assert.deepEqual(allCaptureCommands, handoffCase.draftCaptureCommands, `${manualCase.id} capture commands must match handoff`);
+  assert(allCaptureCommands.length > 0, `${manualCase.id} must have capture commands`);
+  assert(allCaptureCommands.includes(caseGap.nextCaptureCommand), `${manualCase.id} next capture command must come from draft commands`);
+  assert.equal(caseGap.category, manualCase.category, `${manualCase.id} category mismatch`);
+  assert.equal(caseGap.title, manualCase.title, `${manualCase.id} title mismatch`);
+  assert.equal(caseGap.requiredEvidenceCount, manualCase.requiredEvidence.length, `${manualCase.id} required evidence count mismatch`);
+  assert.equal(
+    caseGap.draftEvidenceCount,
+    draftReport.evidenceCounts[manualCase.id],
+    `${manualCase.id} draft evidence count mismatch`,
+  );
+  assert.equal(
+    requiredEvidenceChecklist.length,
+    manualCase.requiredEvidence.length,
+    `${manualCase.id} required evidence checklist count mismatch`,
+  );
+  assert.equal(caseGap.missingRequiredEvidence.length, manualCase.requiredEvidence.length, `${manualCase.id} missing prompt count mismatch`);
+  assert.equal(caseGap.notesTemplate, handoffCase.notesTemplate, `${manualCase.id} notes template mismatch`);
+  for (const command of allCaptureCommands) {
+    assert(command.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} capture command must include CASE_ID`);
+    assert(command.includes("npm run test:native-case-evidence"), `${manualCase.id} capture command must use native case evidence helper`);
+  }
+  return {
+    id: manualCase.id,
+    title: manualCase.title,
+    category: manualCase.category,
+    fixtures: manualCase.fixtures,
+    requiredEvidenceCount: manualCase.requiredEvidence.length,
+    requiredEvidenceChecklist,
+    requiredOutcomeNotes,
+    draftEvidenceCount: caseGap.draftEvidenceCount,
+    presentEvidenceCount: caseGap.presentEvidenceCount,
+    missingEvidenceCount: caseGap.missingEvidenceCount,
+    missingRequiredEvidenceCount: caseGap.missingRequiredEvidence.length,
+    allCaptureCommands,
+    nextCaptureCommand: caseGap.nextCaptureCommand,
+    notesTemplate: caseGap.notesTemplate,
+    resultDraftStatus: caseGap.resultDraftStatus,
+    readyForResultEntry: caseGap.readyForResultEntry,
+  };
+});
+
+const allCaptureCommands = caseQueue.flatMap((manualCase) => manualCase.allCaptureCommands);
+assertUnique("native/manual capture commands", allCaptureCommands);
+assert.equal(
+  caseQueue.reduce((total, manualCase) => total + manualCase.missingEvidenceCount, 0),
+  evidenceGapsReport.totals.missingEvidence,
+  "execution queue missing evidence total must match gap report",
+);
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status: evidenceGapsReport.status,
+  plan: {
+    file: "docs/test-cases/manual-native-plan.json",
+    caseCount: plan.cases.length,
+    requiredCaseCount: requiredCases.length,
+    caseIds: requiredCaseIds,
+  },
+  totals: {
+    caseCount: caseQueue.length,
+    missingEvidence: evidenceGapsReport.totals.missingEvidence,
+    captureCommandCount: allCaptureCommands.length,
+    nextActionCount: caseQueue.length,
+  },
+  preparationCommands,
+  caseQueue,
+  finalizationCommands,
+  manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
+  limitation:
+    "This queue is derived from the manual/native plan, pending result draft, evidence gap report, and handoff report. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual execution queue generated: ${caseQueue.length} cases, ${allCaptureCommands.length} capture commands.`);
