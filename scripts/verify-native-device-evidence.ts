@@ -261,8 +261,11 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     "Executed at: TODO",
     "Environment: TODO",
     "",
+    "Reviewed evidence files:",
+    "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
+    "",
     "Required evidence from plan:",
-    ...manualCase.requiredEvidence.map((item) => `- TODO: ${item}`),
+    ...manualCase.requiredEvidence.map((item, index) => `- TODO: E${index + 1}: ${item}`),
     "",
     "Required outcome notes:",
     ...notes.map((note) => `- TODO: ${note}`),
@@ -532,6 +535,8 @@ for (const [caseId, templatePath] of Object.entries(report.caseNoteTemplates)) {
   assert(existsSync(path.join(process.cwd(), templatePath)), `${caseId} notes template was not written`);
   const templateText = readFileSync(path.join(process.cwd(), templatePath), "utf8");
   assert(templateText.includes("Do not list this template as passed evidence"), `${caseId} template must keep evidence boundary explicit`);
+  assert(templateText.includes("Reviewed evidence files:"), `${caseId} template must include reviewed evidence section`);
+  assert(templateText.includes("E1:"), `${caseId} template must include E-numbered required evidence prompts`);
   assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} template must point to the real notes evidence name`);
 }
 assert.equal(report.manualCasesStillRequired, true, "device evidence collection must not replace manual native cases");
