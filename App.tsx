@@ -1304,6 +1304,7 @@ export default function App() {
     if (patternError) {
       setPatternError('');
     }
+    notify('图纸名称已清空', '已清空待导入图纸名称。', 'info');
   };
 
   const deductPattern = async (pattern: Pattern, force: boolean) => {

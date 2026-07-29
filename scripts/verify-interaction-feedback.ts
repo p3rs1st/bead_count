@@ -255,6 +255,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "setBusy('识别图纸');" },
       { file: "App.tsx", snippet: "const clearPatternNameInput = () => {" },
       { file: "App.tsx", snippet: "accessibilityLabel=\"清空图纸名称\"" },
+      { file: "App.tsx", snippet: "notify('图纸名称已清空', '已清空待导入图纸名称。', 'info');" },
       { file: "App.tsx", snippet: "notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);" },
       { file: "App.tsx", snippet: "notify('图纸识别失败', message, 'error');" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern name input can be cleared before import" },

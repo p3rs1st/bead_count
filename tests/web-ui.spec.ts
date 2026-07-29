@@ -1799,6 +1799,8 @@ test("pattern image import recognizes a local file from the web picker", async (
   await patternNameInput.fill("临时图纸名称");
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
+  await expect(operationNotice(page)).toContainText("图纸名称已清空");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称。");
   await expect(patternNameInput).toHaveValue("");
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
 
@@ -1848,10 +1850,12 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
+  await expect(operationNotice(page)).toContainText("图纸名称已清空");
+  await expect(operationNotice(page)).toContainText("已清空待导入图纸名称。");
   await expect(patternNameInput).toHaveValue("");
-  await expect(page.getByText("图片加载失败")).toHaveCount(1);
+  await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await patternNameInput.fill("重试图纸");
-  await expect(page.getByText("图片加载失败")).toHaveCount(1);
+  await expect(page.getByText("图片加载失败")).toHaveCount(0);
   const retryFileChooserPromise = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   await (await retryFileChooserPromise).setFiles([]);
@@ -1872,6 +1876,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "web file picker opens from the pattern import button",
         "pattern import button exposes an explicit image-recognition action label",
         "pattern name input can be cleared before import",
+        "pattern name clear notice confirms cleared pending name",
         "generated JPEG pattern imports into pattern management",
         "browser base64 recognition completes through the UI",
         "legend-usage recognition note is shown after import",
