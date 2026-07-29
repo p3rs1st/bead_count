@@ -1159,6 +1159,7 @@ export default function App() {
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
     : null;
+  const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
   const deleteAccountInventoryTotal = deleteAccountData?.inventory.reduce((sum, item) => sum + item.count, 0) ?? 0;
   const deleteAccountPatternTotal = deleteAccountData ? totalPatternsBeads(deleteAccountData.patterns) : 0;
   const deleteAccountImpactText = deleteAccountData
@@ -3882,14 +3883,14 @@ export default function App() {
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
               <Pressable
-                style={[styles.dangerButton, isBusy && styles.disabledButton]}
+                style={[styles.dangerButton, isAccountDeleteConfirmDisabled && styles.disabledButton]}
                 accessibilityLabel="确认删除账号"
-                disabled={!deleteAccountTarget || isBusy}
+                disabled={isAccountDeleteConfirmDisabled}
                 accessibilityRole="button"
-                accessibilityState={{ disabled: !deleteAccountTarget || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isAccountDeleteConfirmDisabled, busy: isBusy }}
                 onPress={confirmDeleteAccount}
               >
-                <Text style={[styles.dangerButtonText, isBusy && styles.disabledButtonText]}>删除账号</Text>
+                <Text style={[styles.dangerButtonText, isAccountDeleteConfirmDisabled && styles.disabledButtonText]}>删除账号</Text>
               </Pressable>
             </View>
           </View>
