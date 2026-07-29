@@ -779,7 +779,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 49,
+    sourceCheckCount: 51,
   },
   {
     id: "backup-export",
@@ -1059,6 +1059,7 @@ const expectedFeatureEntryEvidence = [
       "single inventory preview shows current and next count",
       "single inventory preview shows actual clamped impact when a deduction exceeds stock",
       "single inventory edit inputs can be cleared",
+      "blank single inventory edit keeps apply action disabled",
       "single inventory clear notice confirms cleared fields",
       "single inventory clear closes pending color suggestions",
       "operation notice can be dismissed after feedback is read",

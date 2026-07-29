@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T17:36:10.195Z",
+  "generatedAt": "2026-07-29T17:41:43.155Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "17956e2461db280ade80b1140bfe6c2b179d6bc476203a35efa4fe65e29dd387"
+      "sha256": "894c93edce0ae097444bb7d71e39bd56669abd286ea632f2100ccfb5bf5f4b29"
     },
     {
       "file": "App.tsx",
-      "sha256": "9b552c431fa474d35146daa477e73e7247f8b6c66af372b8b7c3392ebd38626c"
+      "sha256": "b8e481ef7db4efa0be9ff56472e4a06015bb2f0a3caae37f75e69959c7784eb5"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "50448a94eb1478f3200952f7cf24113b58ea56f14207e26585f0c2f42b4f5b50"
+      "sha256": "a3d66aec36d71ef67e3289521dea9ffa6586edd4bd34fca05c287ce32ada217b"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33255,
+      "bytes": 34681,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31829,
+      "bytes": 34073,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 32889,
+      "bytes": 32741,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35411,
+      "bytes": 35227,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29740,
+      "bytes": 29754,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127527,
+      "bytes": 125527,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68577,
+      "bytes": 76369,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 77874,
+      "bytes": 81096,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 69096,
+      "bytes": 68645,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79751,
+      "bytes": 79458,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468224,
+      "bytes": 466482,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 113,
+      "checkedCount": 114,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 113,
+      "checkedCount": 114,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -954,7 +954,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 49
+        "sourceCheckCount": 51
       },
       {
         "id": "backup-export",
@@ -1301,6 +1301,7 @@
           "single inventory preview shows current and next count",
           "single inventory preview shows actual clamped impact when a deduction exceeds stock",
           "single inventory edit inputs can be cleared",
+          "blank single inventory edit keeps apply action disabled",
           "single inventory clear notice confirms cleared fields",
           "single inventory clear closes pending color suggestions",
           "operation notice can be dismissed after feedback is read",

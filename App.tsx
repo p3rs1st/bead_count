@@ -2584,14 +2584,14 @@ export default function App() {
                 keyboardType={numericKeyboard}
               />
               <Pressable
-                style={[styles.primaryButton, isBusy && styles.disabledButton]}
-                disabled={isBusy}
+                style={[styles.primaryButton, (!hasSingleEditInput || isBusy) && styles.disabledButton]}
+                disabled={!hasSingleEditInput || isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="应用单色库存"
-                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: !hasSingleEditInput || isBusy, busy: isBusy }}
                 onPress={onSingleApply}
               >
-                <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>应用</Text>
+                <Text style={[styles.primaryButtonText, (!hasSingleEditInput || isBusy) && styles.disabledButtonText]}>应用</Text>
               </Pressable>
               <Pressable
                 style={[styles.compactSecondaryButton, (!hasSingleEditInput || isBusy) && styles.disabledButton]}
