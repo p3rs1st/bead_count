@@ -1126,6 +1126,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleMardInput, "F2");
   await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 → 25");
+  await expect(page.getByLabel("单色预览")).toContainText("库存总数 0 → 25");
   await expect(singleClearButton).not.toHaveAttribute("aria-disabled", "true");
   await singleClearButton.click();
   await expect(operationNotice(page)).toContainText("单色编辑已清空");
@@ -1143,6 +1144,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("应用单色库存")).not.toHaveAttribute("aria-disabled", "true");
   await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 → 25");
+  await expect(page.getByLabel("单色预览")).toContainText("库存总数 0 → 25");
   await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存已更新");
@@ -1184,6 +1186,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleCocoInput, "F08");
   await replaceInputValue(singleDeltaInput, "-50");
   await expect(page.getByLabel("单色预览")).toContainText("M B2 / C F08 · 当前 5 · 变化 -50 · 实际 -5 → 0");
+  await expect(page.getByLabel("单色预览")).toContainText("库存总数 30 → 25");
   await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("F08");
@@ -1828,6 +1831,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "MARD input filters suggestions and fills the paired COCO code",
         "single inventory preview shows current and next count",
         "single inventory preview shows actual clamped impact when a deduction exceeds stock",
+        "single inventory preview shows account inventory total before and after applying",
         "single inventory edit inputs can be cleared",
         "blank single inventory edit keeps apply action disabled",
         "single inventory clear notice confirms cleared fields",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T21:19:53.315Z",
+  "generatedAt": "2026-07-29T21:22:22.669Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "69e10f94d28e5d7651b3615baf138f63fafc18ddb34d2bab74ffe1f1c6566daf"
+      "sha256": "04ef4db94117fecd4f0f53b47c6aff00489c267e6c7a26488d00902f177f3a5e"
     },
     {
       "file": "App.tsx",
-      "sha256": "157b01dfc14c35e20cb261ee1700abb0cb82cec3d6291d479fc21669f0b50244"
+      "sha256": "0d3d188d3ebb038faf5bed8f290132f88ddd904e7fe726b64cafa10680619173"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "24bfd06004a9940a47297409a5955dc34a0c4bf16a2055e951b50a77fde9a210"
+      "sha256": "1d7eaaf03fe871872ae87cc0b4655b2610b03a578dced9b4e91df0319e4690be"
     },
     {
       "file": "src/lib/files.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 32741,
+      "bytes": 33531,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 68645,
+      "bytes": 77320,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 117,
+      "checkedCount": 118,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 117,
+      "checkedCount": 118,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -954,7 +954,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 54
+        "sourceCheckCount": 57
       },
       {
         "id": "backup-export",
@@ -1300,6 +1300,7 @@
           "MARD input filters suggestions and fills the paired COCO code",
           "single inventory preview shows current and next count",
           "single inventory preview shows actual clamped impact when a deduction exceeds stock",
+          "single inventory preview shows account inventory total before and after applying",
           "single inventory edit inputs can be cleared",
           "blank single inventory edit keeps apply action disabled",
           "single inventory clear notice confirms cleared fields",

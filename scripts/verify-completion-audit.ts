@@ -854,7 +854,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 54,
+    sourceCheckCount: 57,
   },
   {
     id: "backup-export",
@@ -1133,6 +1133,7 @@ const expectedFeatureEntryEvidence = [
       "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
       "single inventory preview shows actual clamped impact when a deduction exceeds stock",
+      "single inventory preview shows account inventory total before and after applying",
       "single inventory edit inputs can be cleared",
       "blank single inventory edit keeps apply action disabled",
       "single inventory clear notice confirms cleared fields",

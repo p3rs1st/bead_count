@@ -1088,11 +1088,15 @@ export default function App() {
       normalizeMardCode(item.mard) === normalizeMardCode(delta.mard) ||
       normalizeCocoCode(item.coco) === normalizeCocoCode(delta.coco),
     )?.count ?? 0;
+    const previousTotal = totalInventoryBeads(activeData.inventory);
+    const next = Math.max(0, current + delta.delta);
     return {
       code: displayCode(delta.mard, delta.coco),
       current,
-      next: Math.max(0, current + delta.delta),
+      next,
       delta: delta.delta,
+      previousTotal,
+      nextTotal: previousTotal + next - current,
     };
   }, [activeData.inventory, singleMard, singleCoco, singleDelta]);
   const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
@@ -2621,6 +2625,9 @@ export default function App() {
                 <Text style={styles.batchPreviewLabel}>单色预览</Text>
                 <Text style={styles.batchPreviewText}>
                   {singlePreview.code} · 当前 {singlePreview.current} · 变化 {describePreviewImpact(singlePreview.delta, singlePreview.current, singlePreview.next)}
+                </Text>
+                <Text style={styles.batchPreviewSummary}>
+                  库存总数 {singlePreview.previousTotal} → {singlePreview.nextTotal}
                 </Text>
               </View>
             ) : null}
