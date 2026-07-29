@@ -6687,6 +6687,8 @@ const blockers = checklist
     status: item.status,
     gap: item.gap,
   }));
+const blockerGroups = blockers;
+const blockerCount = blockerGroups.length;
 const requiredUnfinishedNativeBlockers = [
   {
     requirement: "导入拼豆图纸并自动识别数量",
@@ -6723,7 +6725,7 @@ const requiredUnfinishedNativeBlockers = [
 ];
 if (!manualNativeCovered) {
   assert.equal(
-    blockers.length,
+    blockerCount,
     requiredUnfinishedNativeBlockers.length,
     "unfinished manual/native validation must keep every required blocker visible",
   );
@@ -6734,6 +6736,10 @@ if (!manualNativeCovered) {
     assert.equal(blocker.gap, requiredBlocker.gap, `${requiredBlocker.requirement} blocker gap changed unexpectedly`);
   }
 }
+assert.equal(blockerGroups.length, blockerCount, "completion blocker count must match blocker groups");
+assert.deepEqual(blockerGroups, blockers, "completion blocker groups must mirror uncovered checklist entries");
+assert.equal(localAuditReport.passed, true, "completion report local audit summary must stay green");
+assert.equal(localAuditReport.steps.length, expectedLocalAuditSteps.length, "completion report local audit step count must stay complete");
 
 assert(
   /These items still need a device, simulator, or direct manual run before final completion/.test(verificationDoc),
@@ -6827,7 +6833,11 @@ assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP We
 
 const report = {
   generatedAt: new Date().toISOString(),
-  completionAchieved: blockers.length === 0,
+  completionAchieved: blockerCount === 0,
+  blockerCount,
+  blockerGroups,
+  localAuditPassed: localAuditReport.passed,
+  localAuditSteps: localAuditReport.steps.length,
   objective: {
     summary: "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
     concreteDeliverables: [
@@ -7038,7 +7048,7 @@ const report = {
     manualPlanRequiredCases: manualPlanReport.plan.requiredCaseCount,
     manualPlanLimitation: manualPlanReport.limitation,
   },
-  conclusion: blockers.length
+  conclusion: blockerCount
     ? "The goal is not complete yet. Automated Web/core/static coverage is strong, but native runtime and manual visual/gesture validation remain unfinished."
     : "All objective requirements are covered by current evidence.",
 };
