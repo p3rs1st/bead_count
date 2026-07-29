@@ -258,9 +258,10 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     `After executing the case, copy the completed observations into ${manualCase.id}-notes.txt and replace every TODO.`,
     "",
     "Tester: TODO",
-    "Executed at: TODO",
-    "Environment: TODO",
-    "Evidence reviewed: TODO",
+    "Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00",
+    "Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count",
+    "App build/source revision: TODO APK variant or source commit used for this native/manual run",
+    "Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result",
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
@@ -538,6 +539,12 @@ for (const [caseId, templatePath] of Object.entries(report.caseNoteTemplates)) {
   assert(templateText.includes("Do not list this template as passed evidence"), `${caseId} template must keep evidence boundary explicit`);
   assert(templateText.includes("Evidence reviewed:"), `${caseId} template must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${caseId} template must include reviewed evidence section`);
+  assert(templateText.includes("ISO timestamp"), `${caseId} template must request an ISO-like execution timestamp`);
+  assert(templateText.includes("Android OS version"), `${caseId} template must request native OS version`);
+  assert(templateText.includes("SDK level"), `${caseId} template must request native SDK level`);
+  assert(templateText.includes("adb serial"), `${caseId} template must request adb serial`);
+  assert(templateText.includes("app package com.anonymous.bead_count"), `${caseId} template must request the app package name`);
+  assert(templateText.includes("App build/source revision:"), `${caseId} template must request app build/source revision`);
   assert(templateText.includes("E1:"), `${caseId} template must include E-numbered required evidence prompts`);
   assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} template must point to the real notes evidence name`);
 }

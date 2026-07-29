@@ -733,6 +733,15 @@ for (const caseId of REQUIRED_CASE_IDS) {
   const templateText = readText(caseEvidenceCaptureReport.notesTemplates[caseId]);
   assert(templateText.includes("Evidence reviewed:"), `${caseId} notes template must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${caseId} notes template must include reviewed evidence section`);
+  assert(templateText.includes("ISO timestamp"), `${caseId} notes template must request an ISO-like execution timestamp`);
+  assert(templateText.includes("Android OS version"), `${caseId} notes template must request native OS version`);
+  assert(templateText.includes("SDK level"), `${caseId} notes template must request native SDK level`);
+  assert(templateText.includes("adb serial"), `${caseId} notes template must request adb serial`);
+  assert(
+    templateText.includes("app package com.anonymous.bead_count"),
+    `${caseId} notes template must request the app package name`,
+  );
+  assert(templateText.includes("App build/source revision:"), `${caseId} notes template must request app build/source revision`);
   assert(runbook.includes(`${caseId}-notes.txt`), `${caseId} runbook must name the passed notes evidence file`);
 }
 assert(

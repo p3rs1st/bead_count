@@ -6,9 +6,10 @@ This is a template for real-device execution notes. Do not list this template as
 After executing the case, copy the completed observations into native-export-share-sheets-notes.txt and replace every TODO.
 
 Tester: TODO
-Executed at: TODO
-Environment: TODO
-Evidence reviewed: TODO
+Executed at: TODO ISO timestamp, for example 2026-07-30T10:15:00+08:00
+Environment: TODO Android device or stable emulator model, Android OS version, SDK level, adb serial, and app package com.anonymous.bead_count
+App build/source revision: TODO APK variant or source commit used for this native/manual run
+Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result
 
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.

@@ -1142,6 +1142,18 @@ for (const manualCase of plan.cases) {
   const templateText = readFileSync(path.join(process.cwd(), caseEvidenceCaptureReport.notesTemplates[manualCase.id]), "utf8");
   assert(templateText.includes("Evidence reviewed:"), `${manualCase.id} native case notes template must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${manualCase.id} native case notes template must include reviewed evidence section`);
+  assert(templateText.includes("ISO timestamp"), `${manualCase.id} native case notes template must request an ISO-like execution timestamp`);
+  assert(templateText.includes("Android OS version"), `${manualCase.id} native case notes template must request native OS version`);
+  assert(templateText.includes("SDK level"), `${manualCase.id} native case notes template must request native SDK level`);
+  assert(templateText.includes("adb serial"), `${manualCase.id} native case notes template must request adb serial`);
+  assert(
+    templateText.includes("app package com.anonymous.bead_count"),
+    `${manualCase.id} native case notes template must request the app package name`,
+  );
+  assert(
+    templateText.includes("App build/source revision:"),
+    `${manualCase.id} native case notes template must request app build/source revision`,
+  );
 }
 
 const report = {

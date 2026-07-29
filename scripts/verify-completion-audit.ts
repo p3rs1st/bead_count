@@ -56,6 +56,17 @@ const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd()
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readBytes(relativePath)).digest("hex");
+const assertNativeNotesTemplateGuidance = (label: string, templateText: string) => {
+  assert(templateText.includes("Do not list this template as passed evidence"), `${label} must keep evidence boundary explicit`);
+  assert(templateText.includes("Evidence reviewed:"), `${label} must include evidence reviewed summary`);
+  assert(templateText.includes("Reviewed evidence files:"), `${label} must include reviewed evidence section`);
+  assert(templateText.includes("ISO timestamp"), `${label} must request an ISO-like execution timestamp`);
+  assert(templateText.includes("Android OS version"), `${label} must request native OS version`);
+  assert(templateText.includes("SDK level"), `${label} must request native SDK level`);
+  assert(templateText.includes("adb serial"), `${label} must request adb serial`);
+  assert(templateText.includes("app package com.anonymous.bead_count"), `${label} must request the app package name`);
+  assert(templateText.includes("App build/source revision:"), `${label} must request app build/source revision`);
+};
 const assertSourceSnapshotsCurrent = (
   reportName: string,
   actualSnapshots: SourceSnapshot[],
@@ -4691,18 +4702,7 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   );
   assert(fileExists(templatePath), `${caseId} notes template file is missing`);
   const nativeDeviceTemplateText = readText(templatePath);
-  assert(
-    nativeDeviceTemplateText.includes("Do not list this template as passed evidence"),
-    `${caseId} notes template must keep evidence boundary explicit`,
-  );
-  assert(
-    nativeDeviceTemplateText.includes("Evidence reviewed:"),
-    `${caseId} notes template must include evidence reviewed summary`,
-  );
-  assert(
-    nativeDeviceTemplateText.includes("Reviewed evidence files:"),
-    `${caseId} notes template must include reviewed evidence section`,
-  );
+  assertNativeNotesTemplateGuidance(`${caseId} notes template`, nativeDeviceTemplateText);
 }
 assert.equal(
   nativeDeviceEvidenceReport.manualCasesStillRequired,
@@ -4938,18 +4938,7 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     `${caseId} native case capture notes template must exist`,
   );
   const nativeCaseTemplateText = readText(nativeCaseEvidenceCaptureReport.notesTemplates[caseId]);
-  assert(
-    nativeCaseTemplateText.includes("Do not list this template as passed evidence"),
-    `${caseId} native case capture notes template must keep evidence boundary explicit`,
-  );
-  assert(
-    nativeCaseTemplateText.includes("Evidence reviewed:"),
-    `${caseId} native case capture notes template must include evidence reviewed summary`,
-  );
-  assert(
-    nativeCaseTemplateText.includes("Reviewed evidence files:"),
-    `${caseId} native case capture notes template must include reviewed evidence section`,
-  );
+  assertNativeNotesTemplateGuidance(`${caseId} native case capture notes template`, nativeCaseTemplateText);
   assert(
     nativeCaseTemplateText.includes(`${caseId}-notes.txt`),
     `${caseId} native case capture notes template must point to passed notes evidence`,
@@ -5170,13 +5159,9 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     `${caseId} runbook report notes template must stay separate from passed notes evidence`,
   );
   assert(fileExists(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]), `${caseId} runbook report notes template must exist`);
-  assert(
-    readText(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]).includes("Evidence reviewed:"),
-    `${caseId} runbook report notes template must include evidence reviewed summary`,
-  );
-  assert(
-    readText(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]).includes("Reviewed evidence files:"),
-    `${caseId} runbook report notes template must include reviewed evidence section`,
+  assertNativeNotesTemplateGuidance(
+    `${caseId} runbook report notes template`,
+    readText(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]),
   );
   if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
     assert(
