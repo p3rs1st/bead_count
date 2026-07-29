@@ -258,6 +258,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern workbook downloaded content matches selected pattern beads",
     "pattern export completion summarizes exported colors and bead totals",
     "pattern export download failure shows error notice and clears busy state",
+    "pattern export download failure preserves active account data snapshot",
     "pattern delete confirmation through UI",
     "pattern delete confirmation exposes an explicit confirm label",
     "pattern delete confirmation explains inventory will not be changed",
@@ -514,7 +515,10 @@ const completionNoticeCoverage = [
     id: "pattern-export-download-failure",
     action: "pattern workbook export download failure",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
-    checkedItem: "pattern export download failure shows error notice and clears busy state",
+    checkedItems: [
+      "pattern export download failure shows error notice and clears busy state",
+      "pattern export download failure preserves active account data snapshot",
+    ],
   },
   {
     id: "generated-pattern-import",

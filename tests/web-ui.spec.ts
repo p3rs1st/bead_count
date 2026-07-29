@@ -2797,12 +2797,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("6", { exact: true }).first()).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();
+  const beforePatternExportFailure = await snapshotActiveAccountData(page);
   await failNextBrowserDownload(page, "模拟图纸导出下载失败");
   await page.getByLabel("库存充足图纸 导出").click();
   await expect(operationNotice(page)).toContainText("准备图纸文件");
   await expect(operationNotice(page)).toContainText("模拟图纸导出下载失败");
   await expect(page.getByLabel("正在处理：准备图纸文件")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 导出")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternExportFailure);
   await restoreBrowserDownload(page);
   const patternDownloadPromise = page.waitForEvent("download");
   await page.getByLabel("库存充足图纸 导出").click();
@@ -2914,6 +2916,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern workbook downloaded content matches selected pattern beads",
         "pattern export completion summarizes exported colors and bead totals",
         "pattern export download failure shows error notice and clears busy state",
+        "pattern export download failure preserves active account data snapshot",
         "pattern delete confirmation through UI",
         "pattern delete confirmation exposes an explicit confirm label",
         "pattern delete confirmation explains inventory will not be changed",

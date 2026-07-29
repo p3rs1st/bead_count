@@ -509,7 +509,10 @@ const expectedCompletionNoticeEvidence = [
     id: "pattern-export-download-failure",
     action: "pattern workbook export download failure",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
-    checkedItem: "pattern export download failure shows error notice and clears busy state",
+    checkedItems: [
+      "pattern export download failure shows error notice and clears busy state",
+      "pattern export download failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
