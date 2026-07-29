@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T02:31:28.341Z",
+  "generatedAt": "2026-07-29T02:39:59.995Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d7889fd9b62f48b1ca22eef790c2efcaaedbb37a8c838bafac6fcc71fd6b305a"
+      "sha256": "346c28ca9590bfeec61d2a751a4090ad84eaad3d14fd5b44a183950e16225d97"
     },
     {
       "file": "App.tsx",
-      "sha256": "3a150ffc782933c56fa65a53203b49afb8bb4846ad8c74640663b536a6fc92e0"
+      "sha256": "002def06dfed62738f096df104cf2869549f96e286026beb876f8cc41f6d8b40"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ac68820498745d3bad2559eee45382a7569b585eb2fe091e4a97a854291a5b8e"
+      "sha256": "9a78888ee293844040951dcee1157c2418f88fef386dd12e70c170e0404e5de0"
     },
     {
       "file": "src/lib/files.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 29688,
+      "bytes": 28566,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125425,
+      "bytes": 126954,
       "width": 1280,
       "height": 900
     },
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 23,
+      "checkedCount": 25,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 48,
+      "checkedCount": 49,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -272,7 +272,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 23,
+      "checkedCount": 25,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 48,
+      "checkedCount": 49,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -818,7 +818,7 @@
         ],
         "disabledControl": "导出库存 Excel",
         "completionFeedback": "导出库存 Excel 完成",
-        "sourceCheckCount": 13
+        "sourceCheckCount": 15
       },
       {
         "id": "inventory-mutating-actions",
@@ -846,7 +846,7 @@
         ],
         "disabledControl": "导出完整数据备份",
         "completionFeedback": "导出完整数据备份完成",
-        "sourceCheckCount": 16
+        "sourceCheckCount": 18
       },
       {
         "id": "backup-import",
@@ -873,7 +873,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 导出`}",
         "completionFeedback": "导出图纸 Excel 完成",
-        "sourceCheckCount": 11
+        "sourceCheckCount": 13
       },
       {
         "id": "pattern-mutating-actions",
@@ -1266,11 +1266,14 @@
           "data screen shows current account low-stock summary",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
+          "inventory export completion summarizes exported colors and bead totals",
           "inventory export download failure shows error notice and clears busy state",
           "full backup download through UI",
           "full backup downloaded content contains account, inventory, pattern, and image",
+          "full backup export completion summarizes inventory and pattern totals",
           "full backup export download failure shows error notice and clears busy state",
           "pattern workbook downloaded content matches selected pattern beads",
+          "pattern export completion summarizes exported colors and bead totals",
           "pattern export download failure shows error notice and clears busy state",
           "web file picker opens from the Excel import button",
           "Excel import button exposes an explicit inventory-delta action label",

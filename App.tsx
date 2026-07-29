@@ -1450,6 +1450,8 @@ export default function App() {
       notify('无法导出备份', '当前没有可用账号，请先创建或切换账号。', 'error');
       return;
     }
+    const inventoryTotal = activeData.inventory.reduce((sum, item) => sum + item.count, 0);
+    const patternTotal = totalPatternsBeads(activeData.patterns);
     await runBusy(
       '导出数据',
       async () => {
@@ -1460,7 +1462,11 @@ export default function App() {
           await waitForUiPaint();
         });
       },
-      { kind: 'success', title: '导出完整数据备份完成', message: '备份文件已生成。' },
+      {
+        kind: 'success',
+        title: '导出完整数据备份完成',
+        message: `已导出 ${activeData.inventory.length} 色、${inventoryTotal} 个拼豆、${activeData.patterns.length} 张图纸、${patternTotal} 个图纸用量。`,
+      },
     );
   };
 
@@ -1468,6 +1474,7 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const inventoryTotal = activeData.inventory.reduce((sum, item) => sum + item.count, 0);
     await runBusy(
       '导出库存',
       async () => {
@@ -1478,7 +1485,11 @@ export default function App() {
           await waitForUiPaint();
         });
       },
-      { kind: 'success', title: '导出库存 Excel 完成', message: '库存文件已生成。' },
+      {
+        kind: 'success',
+        title: '导出库存 Excel 完成',
+        message: `已导出 ${activeData.inventory.length} 色、${inventoryTotal} 个拼豆。`,
+      },
     );
   };
 
@@ -1486,6 +1497,7 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
+    const patternTotal = totalPatternBeads(pattern);
     await runBusy(
       '导出图纸',
       async () => {
@@ -1496,7 +1508,11 @@ export default function App() {
           await waitForUiPaint();
         });
       },
-      { kind: 'success', title: '导出图纸 Excel 完成', message: pattern.name },
+      {
+        kind: 'success',
+        title: '导出图纸 Excel 完成',
+        message: `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量。`,
+      },
     );
   };
 

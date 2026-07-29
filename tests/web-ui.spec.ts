@@ -765,6 +765,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
     { mard: "F2", coco: "C02", 数量: 100 },
   ]);
   await expect(operationNotice(page)).toContainText("导出库存 Excel 完成");
+  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆。");
   const backupDownloadPromise = page.waitForEvent("download");
   await backupExportButton.click();
   const backupDownload = await backupDownloadPromise;
@@ -782,6 +783,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   expect(Object.values(backupManifest.patternImages)).toEqual(["patterns/pattern_legend.jpg"]);
   expect(backupZip.file("patterns/pattern_legend.jpg")).toBeTruthy();
   await expect(operationNotice(page)).toContainText("导出完整数据备份完成");
+  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆、1 张图纸、20 个图纸用量。");
   await failNextBrowserDownload(page, "模拟备份导出下载失败");
   await backupExportButton.click();
   await expect(operationNotice(page)).toContainText("准备备份文件");
@@ -836,9 +838,11 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data screen shows current account low-stock summary",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
+        "inventory export completion summarizes exported colors and bead totals",
         "inventory export download failure shows error notice and clears busy state",
         "full backup download through UI",
         "full backup downloaded content contains account, inventory, pattern, and image",
+        "full backup export completion summarizes inventory and pattern totals",
         "full backup export download failure shows error notice and clears busy state",
         "account list shows inventory totals before switching",
         "account list shows pattern bead totals before switching",
@@ -2646,6 +2650,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
     { mard: "F2", coco: "C02", 数量: 12, color: "#F73D48" },
   ]);
   await expect(operationNotice(page)).toContainText("导出图纸 Excel 完成");
+  await expect(operationNotice(page)).toContainText("库存充足图纸 · 2 色、20 个图纸用量。");
 
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
@@ -2730,6 +2735,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "forced pattern rollback restores only the actually deducted inventory",
         "pattern workbook download through UI",
         "pattern workbook downloaded content matches selected pattern beads",
+        "pattern export completion summarizes exported colors and bead totals",
         "pattern export download failure shows error notice and clears busy state",
         "pattern delete confirmation through UI",
         "pattern delete confirmation exposes an explicit confirm label",

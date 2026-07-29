@@ -18,9 +18,11 @@
     "data screen shows current account low-stock summary",
     "inventory workbook download through UI",
     "inventory workbook downloaded content matches active account",
+    "inventory export completion summarizes exported colors and bead totals",
     "inventory export download failure shows error notice and clears busy state",
     "full backup download through UI",
     "full backup downloaded content contains account, inventory, pattern, and image",
+    "full backup export completion summarizes inventory and pattern totals",
     "full backup export download failure shows error notice and clears busy state",
     "account list shows inventory totals before switching",
     "account list shows pattern bead totals before switching",
@@ -32,7 +34,7 @@
   "consoleErrors": [],
   "downloadContent": {
     "inventoryWorkbook": {
-      "fileName": "bead_inventory_1785292179501.xlsx",
+      "fileName": "bead_inventory_1785292704147.xlsx",
       "rows": [
         {
           "mard": "B2",
@@ -52,7 +54,7 @@
       ]
     },
     "backupZip": {
-      "fileName": "bead_count_backup_1785292179574.zip",
+      "fileName": "bead_count_backup_1785292704220.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,

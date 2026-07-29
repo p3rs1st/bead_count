@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T02:31:29.917Z",
+  "generatedAt": "2026-07-29T02:40:01.560Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "40f26d3f292ac65d27845a4a160fbdbd774a77e0f56875c4d10a0eda01369c3f"
+      "sha256": "9583370e03293627d868b94a4a208b4669cb7abdf7c5de6e3826f4aff8c7286d"
     },
     {
       "file": "App.tsx",
-      "sha256": "3a150ffc782933c56fa65a53203b49afb8bb4846ad8c74640663b536a6fc92e0"
+      "sha256": "002def06dfed62738f096df104cf2869549f96e286026beb876f8cc41f6d8b40"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ac68820498745d3bad2559eee45382a7569b585eb2fe091e4a97a854291a5b8e"
+      "sha256": "9a78888ee293844040951dcee1157c2418f88fef386dd12e70c170e0404e5de0"
     }
   ],
   "contracts": [
@@ -198,7 +198,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 24,
+      "sourceCheckCount": 25,
       "reportEvidence": [
         {
           "reports": [
@@ -221,6 +221,16 @@
         },
         {
           "reports": [
+            "desktop-report.json",
+            "mobile-report.json"
+          ],
+          "checkedItems": [
+            "full backup export completion summarizes inventory and pattern totals"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
             "desktop-busy-interactions-report.json",
             "mobile-busy-interactions-report.json"
           ],
@@ -236,7 +246,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 49,
+      "sourceCheckCount": 51,
       "reportEvidence": [
         {
           "reports": [
@@ -245,8 +255,10 @@
           ],
           "checkedItems": [
             "inventory workbook download through UI",
+            "inventory export completion summarizes exported colors and bead totals",
             "inventory export download failure shows error notice and clears busy state",
             "full backup download through UI",
+            "full backup export completion summarizes inventory and pattern totals",
             "full backup export download failure shows error notice and clears busy state"
           ],
           "reportCount": 2
@@ -258,6 +270,7 @@
           ],
           "checkedItems": [
             "pattern workbook download through UI",
+            "pattern export completion summarizes exported colors and bead totals",
             "pattern export download failure shows error notice and clears busy state",
             "pattern deduct completion summarizes affected colors and bead totals",
             "pattern deduct save failure keeps action dialog and restores inventory",

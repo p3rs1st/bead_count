@@ -295,6 +295,7 @@ const contracts: FeedbackContract[] = [
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"保存备份\");" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"分享备份\");" },
       { file: "App.tsx", snippet: "title: '导出完整数据备份完成'" },
+      { file: "App.tsx", snippet: "message: `已导出 ${activeData.inventory.length} 色、${inventoryTotal} 个拼豆、${activeData.patterns.length} 张图纸、${patternTotal} 个图纸用量。`," },
       { file: "App.tsx", snippet: "await runBusy('选择备份', async () =>" },
       { file: "App.tsx", snippet: "busyRef.current = '解析备份';\n        setBusy('解析备份');" },
       { file: "App.tsx", snippet: "await waitForFileStageDelayForTesting();" },
@@ -328,6 +329,10 @@ const contracts: FeedbackContract[] = [
         ],
       },
       {
+        reports: ["desktop-report.json", "mobile-report.json"],
+        checkedItems: ["full backup export completion summarizes inventory and pattern totals"],
+      },
+      {
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
         checkedItems: [
           "backup import shows busy live region before file selection completes",
@@ -348,6 +353,7 @@ const contracts: FeedbackContract[] = [
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"保存库存文件\");" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"分享库存文件\");" },
       { file: "App.tsx", snippet: "title: '导出库存 Excel 完成'" },
+      { file: "App.tsx", snippet: "message: `已导出 ${activeData.inventory.length} 色、${inventoryTotal} 个拼豆。`," },
       { file: "App.tsx", snippet: "await runBusy(\n      '导出图纸'," },
       { file: "App.tsx", snippet: "await exportPatternExcel(pattern, async (label) =>" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"生成图纸表\");" },
@@ -356,6 +362,7 @@ const contracts: FeedbackContract[] = [
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"分享图纸文件\");" },
       { file: "src/lib/files.ts", snippet: "throw new Error(\"当前设备不支持系统分享面板，请稍后重试或换用支持分享的设备。\");" },
       { file: "App.tsx", snippet: "title: '导出图纸 Excel 完成'" },
+      { file: "App.tsx", snippet: "message: `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量。`," },
       { file: "App.tsx", snippet: "await runBusy('保存图纸', async () =>" },
       { file: "App.tsx", snippet: "notify(\n        '无法扣减图纸'," },
       { file: "App.tsx", snippet: "<Text style={styles.dialogTitle}>扣减图纸库存</Text>" },
@@ -396,8 +403,10 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-report.json", "mobile-report.json"],
         checkedItems: [
           "inventory workbook download through UI",
+          "inventory export completion summarizes exported colors and bead totals",
           "inventory export download failure shows error notice and clears busy state",
           "full backup download through UI",
+          "full backup export completion summarizes inventory and pattern totals",
           "full backup export download failure shows error notice and clears busy state",
         ],
       },
@@ -405,6 +414,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern workbook download through UI",
+          "pattern export completion summarizes exported colors and bead totals",
           "pattern export download failure shows error notice and clears busy state",
           "pattern deduct completion summarizes affected colors and bead totals",
           "pattern deduct save failure keeps action dialog and restores inventory",
