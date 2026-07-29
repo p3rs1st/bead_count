@@ -3283,6 +3283,16 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("1 色 / 10 个");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("缺 1 色 / 4 个");
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
+  await page.getByLabel("库存不足图纸 从明细填入缺口到批量输入").click();
+  await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
+  await expect(operationNotice(page)).toContainText("已填入缺口");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 · 已生成 1 种、共 4 个缺少拼豆的批量补库存记录。");
+  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await page.getByText("图纸", { exact: true }).click();
+  await page.getByLabel("库存不足图纸 明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await page.getByLabel("M C5 / C H07 编辑库存").click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 6 个");
@@ -3643,6 +3653,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list search can be cleared",
         "pattern detail rows show current stock and shortage",
         "pattern detail summary shows total usage and stock readiness",
+        "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit notice includes current stock",

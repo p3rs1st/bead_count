@@ -1288,6 +1288,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list search can be cleared",
       "pattern detail rows show current stock and shortage",
       "pattern detail summary shows total usage and stock readiness",
+      "pattern detail shortage action fills batch replenishment input",
       "pattern detail rows can fill inventory edit inputs",
       "pattern detail inventory edit notice includes current stock",
       "pattern detail inventory edit also updates the query result",
@@ -6762,7 +6763,7 @@ const checklist: ChecklistItem[] = [
     requirement: "统计图纸所需数量是否充足",
     evidence: [
       "scripts/verify-core.ts verifies per-color pattern shortage calculation, missing bead totals, and natural shortage sorting",
-      "tests/web-ui.spec.ts verifies pattern list stock readiness, first missing color, total missing bead count, readiness filters, pattern-list search, and pattern detail current-stock or shortage rows",
+      "tests/web-ui.spec.ts verifies pattern list stock readiness, first missing color, total missing bead count, readiness filters, pattern-list search, pattern detail current-stock or shortage rows, and direct detail-to-batch shortage fill",
       "tests/web-ui.spec.ts verifies shortage dialog totals, copying shortages into batch inventory input, normal deduct blocking on shortages, forced deduct clamping missing inventory, and rollback restoring actual deducted inventory",
       "docs/test-cases/ui/desktop-pattern-actions-report.json and mobile counterpart preserve stock readiness, shortage, deduct, rollback, and fill-shortage UI checks",
       "docs/test-cases/core-report.json records B2 shortage detection and pattern shortage sort evidence",

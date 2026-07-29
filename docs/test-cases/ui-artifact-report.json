@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T20:21:46.999Z",
+  "generatedAt": "2026-07-29T20:34:23.735Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0559442f88c737a47da6236b5c02cfc6517038e0c2672052d30035f37913a86d"
+      "sha256": "79da50490444d0e8730eb55d72885ae6a78fef3a2864adf771f37d1977be029a"
     },
     {
       "file": "App.tsx",
-      "sha256": "2543dbaaef15b579efeee3b528eb6a9f5dec82f8ac19be70cb0a111cb0420e22"
+      "sha256": "349fb499a59cd07b018ffe30b1116de38dc6cb97297095dbe7286f21778c1635"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c0088149c0a1293cdfeeceaffde637123bf04e4559912a5a4467ac62087f839d"
+      "sha256": "d0cde3c99f823c3e331c20b8bf3302be68160aeb4ea7ccafd58af8888de4042a"
     },
     {
       "file": "src/lib/files.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 32647,
+      "bytes": 31579,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35042,
+      "bytes": 35125,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31093,
+      "bytes": 31100,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 128674,
+      "bytes": 126098,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 26135,
+      "bytes": 27051,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 80845,
+      "bytes": 77613,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79120,
+      "bytes": 79121,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468963,
+      "bytes": 461881,
       "width": 1081,
       "height": 1999
     },
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 88,
+      "checkedCount": 89,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 88,
+      "checkedCount": 89,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1470,6 +1470,7 @@
           "pattern list search can be cleared",
           "pattern detail rows show current stock and shortage",
           "pattern detail summary shows total usage and stock readiness",
+          "pattern detail shortage action fills batch replenishment input",
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail inventory edit notice includes current stock",
           "pattern detail inventory edit also updates the query result",

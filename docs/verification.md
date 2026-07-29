@@ -15,7 +15,7 @@ Updated: 2026-07-29
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates two-color, extended-prefix, and five-color legend fixtures plus a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins for supported single-letter MARD prefixes plus the palette-backed ZG series. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid, a non-29px rectangular-cell grid, and a single-color grid; it verifies `grid-color-count` returns all detected cell counts, including one-cell rare colors. | Covered by core test |
 | Show recognition method and inspect image | `tests/web-ui.spec.ts` opens pattern detail, verifies the legend-priority recognition note, and opens the full-screen image viewer from a generated pattern fixture. | Covered by web UI test |
-| Check whether inventory is sufficient for a pattern | `scripts/verify-core.ts` verifies per-color pattern shortage calculation and natural shortage sorting; `tests/web-ui.spec.ts` verifies pattern readiness filters, list-level stock readiness, first missing color, total missing bead count, detail current-stock/shortage rows, shortage copy to batch input, forced deduct clamping, and rollback of actual deducted inventory. | Covered by core + web UI test |
+| Check whether inventory is sufficient for a pattern | `scripts/verify-core.ts` verifies per-color pattern shortage calculation and natural shortage sorting; `tests/web-ui.spec.ts` verifies pattern readiness filters, list-level stock readiness, first missing color, total missing bead count, detail current-stock/shortage rows, detail-to-batch shortage fill, shortage copy to batch input, forced deduct clamping, and rollback of actual deducted inventory. | Covered by core + web UI test |
 | Deduct, force deduct, rollback, and delete patterns | `tests/web-ui.spec.ts` opens the in-app pattern action panel, verifies shortage details, deducts a fully stocked pattern, rolls it back, force deducts a shortage pattern to zero, and confirms deletion. | Covered by web UI test |
 | Switch accounts | `tests/web-ui.spec.ts` switches from primary to backup account and verifies isolated inventory summary/count; direct-actions test creates and switches to a new account and verifies transient inventory inputs reset before editing the new account. | Covered by web UI test |
 | Rename and delete accounts | `tests/web-ui.spec.ts` renames an account inline, deletes a non-active account, deletes the active account with automatic fallback to another account, and verifies the last remaining account cannot be deleted. | Covered by web UI test |
@@ -244,7 +244,7 @@ Generated cases in `scripts/verify-core.ts`:
    - Opens the in-app pattern operation panel instead of relying on native alert buttons.
    - Deducts a stocked pattern and verifies inventory totals.
    - Rolls the pattern back and verifies inventory is restored.
-   - Opens a shortage pattern, verifies the missing color detail, and force deducts it to zero.
+   - Opens a shortage pattern, verifies the missing color detail, fills the missing beads directly from the pattern detail into the batch inventory form, and force deducts it to zero.
    - Downloads a pattern workbook from the Patterns tab and verifies the completion notification.
    - Confirms pattern deletion through the in-app confirmation panel.
    - Verifies visible completion notifications after pattern operations.

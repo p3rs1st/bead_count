@@ -1881,6 +1881,7 @@ export default function App() {
     setBatchCodes(shortage.map((item) => `${item.bead.mard} ${item.bead.coco} ${item.missing}`).join('\n'));
     setBatchDelta('');
     setPatternActionId(null);
+    setSelectedPattern(null);
     setTab('inventory');
     notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${totalMissingBeads(shortage)} 个缺少拼豆的批量补库存记录。`, 'info');
   };
@@ -3636,19 +3637,35 @@ export default function App() {
               </Text>
             ) : null}
             {selectedPatternSummary ? (
-              <View style={styles.patternDetailSummaryPanel} accessibilityLabel="图纸明细用量摘要">
-                <View style={styles.dataSummaryItem}>
-                  <Text style={styles.dataSummaryLabel}>总用量</Text>
-                  <Text style={styles.dataSummaryValue}>{selectedPatternSummary.colorCount} 色 / {selectedPatternSummary.total} 个</Text>
+              <View style={styles.patternDetailSummaryWrap}>
+                <View style={styles.patternDetailSummaryPanel} accessibilityLabel="图纸明细用量摘要">
+                  <View style={styles.dataSummaryItem}>
+                    <Text style={styles.dataSummaryLabel}>总用量</Text>
+                    <Text style={styles.dataSummaryValue}>{selectedPatternSummary.colorCount} 色 / {selectedPatternSummary.total} 个</Text>
+                  </View>
+                  <View style={styles.dataSummaryItem}>
+                    <Text style={styles.dataSummaryLabel}>库存状态</Text>
+                    <Text style={selectedPatternSummary.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}>
+                      {selectedPatternSummary.shortageCount
+                        ? `缺 ${selectedPatternSummary.shortageCount} 色 / ${selectedPatternSummary.missingTotal} 个`
+                        : '库存充足'}
+                    </Text>
+                  </View>
                 </View>
-                <View style={styles.dataSummaryItem}>
-                  <Text style={styles.dataSummaryLabel}>库存状态</Text>
-                  <Text style={selectedPatternSummary.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}>
-                    {selectedPatternSummary.shortageCount
-                      ? `缺 ${selectedPatternSummary.shortageCount} 色 / ${selectedPatternSummary.missingTotal} 个`
-                      : '库存充足'}
-                  </Text>
-                </View>
+                {selectedPatternSummary.shortageCount && selectedPattern ? (
+                  <Pressable
+                    style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+                    disabled={isBusy}
+                    accessibilityRole="button"
+                    accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                    accessibilityLabel={`${selectedPattern.name} 从明细填入缺口到批量输入`}
+                    onPress={() => fillShortageToBatch(selectedPattern)}
+                  >
+                    <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>
+                      补齐该图纸缺口
+                    </Text>
+                  </Pressable>
+                ) : null}
               </View>
             ) : null}
             <Text style={styles.note}>{selectedPattern?.recognition.note}</Text>
@@ -4461,8 +4478,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     lineHeight: 17,
   },
+  patternDetailSummaryWrap: {
+    gap: 10,
+  },
   patternDetailSummaryPanel: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
   },
   patternDetailSummaryOkValue: {
