@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T11:51:04.182Z",
+  "generatedAt": "2026-07-29T11:55:48.340Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7978210d046664248eabe391f336529b8a012511bd4e37c84c4279b2a0c45f5c"
+      "sha256": "11d28b7863b08b898a2f60dfe0b2d06479eb673850845c7fc8d2ce87e5b8decc"
     },
     {
       "file": "App.tsx",
-      "sha256": "cf86443af7c7d9f54f4437d5d6811b6a4dc38e2505f37384a873c49b4614f305"
+      "sha256": "88ff7a3ddf102e4ec3d4b2a75766bfa93cd87a2a8316f74a450a6102edef9a06"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "53df0d4ea5e4a7d6a65fab0cababff6c94eee8e77698b57fa569bfac275d83d9"
+      "sha256": "60e86707db803d41ca062a0d757e72c624801ab658da877cce060c188caad6b5"
     },
     {
       "file": "src/lib/files.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 30267,
+      "bytes": 32874,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 33925,
+      "bytes": 33669,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 27893,
+      "bytes": 25714,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 28455,
+      "bytes": 30615,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 30421,
+      "bytes": 32272,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 58806,
+      "bytes": 64491,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 68324,
+      "bytes": 58850,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 57736,
+      "bytes": 60488,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 76222,
+      "bytes": 80167,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 67089,
+      "bytes": 67212,
       "width": 1081,
       "height": 1999
     }
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 74,
+      "checkedCount": 78,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 74,
+      "checkedCount": 78,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1373,6 +1373,10 @@
           "pattern filter summary shows combined shortage for currently visible patterns",
           "pattern filter summary shows combined readiness when visible patterns can be made together",
           "pattern filter summary excludes deducted and unavailable patterns from combined shortage",
+          "combined pattern shortage can be copied into batch inventory input",
+          "combined pattern shortage copy returns to inventory batch input",
+          "combined pattern shortage copy notice summarizes filtered pattern count and missing bead total",
+          "combined pattern shortage fill is disabled when current pattern filter has no shortage",
           "pattern list search narrows cards by pattern name",
           "pattern list search narrows cards by recognized COCO code",
           "pattern list search combines with readiness filters",

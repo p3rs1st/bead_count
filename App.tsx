@@ -792,6 +792,7 @@ export default function App() {
       colorCount: rows.length,
       missingTotal: rows.reduce((sum, item) => sum + item.missing, 0),
       first: rows[0],
+      rows,
     };
   }, [activeData.inventory, filteredPatterns]);
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
@@ -1642,6 +1643,24 @@ export default function App() {
     setPatternActionId(null);
     setTab('inventory');
     notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${totalMissingBeads(shortage)} 个缺少拼豆的批量补库存记录。`, 'info');
+  };
+
+  const fillFilteredPatternShortageToBatch = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    if (!filteredPatternCombinedShortage.rows.length) {
+      notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口。', 'info');
+      return;
+    }
+    setBatchCodes(filteredPatternCombinedShortage.rows.map((item) => `${item.mard} ${item.coco} ${item.missing}`).join('\n'));
+    setBatchDelta('');
+    setTab('inventory');
+    notify(
+      '已填入筛选缺口',
+      `${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${filteredPatternCombinedShortage.colorCount} 色、共 ${filteredPatternCombinedShortage.missingTotal} 个缺少拼豆的批量补库存记录。`,
+      'info',
+    );
   };
 
   const recognizeStoredPatternImage = async (imageUri: string) => {
@@ -2782,6 +2801,20 @@ export default function App() {
             <Text style={styles.inventorySummaryText} accessibilityLabel="当前图纸筛选摘要">
               {patternSummaryText}
             </Text>
+            {activeData.patterns.length ? (
+              <Pressable
+                style={[styles.secondaryButton, (!filteredPatternCombinedShortage.rows.length || isBusy) && styles.disabledButton]}
+                disabled={!filteredPatternCombinedShortage.rows.length || isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="填入当前筛选图纸合并缺口到批量输入"
+                accessibilityState={{ disabled: !filteredPatternCombinedShortage.rows.length || isBusy, busy: isBusy }}
+                onPress={fillFilteredPatternShortageToBatch}
+              >
+                <Text style={[styles.secondaryButtonText, (!filteredPatternCombinedShortage.rows.length || isBusy) && styles.disabledButtonText]}>
+                  补齐当前筛选缺口
+                </Text>
+              </Pressable>
+            ) : null}
             {filteredPatterns.length ? (
               <View style={styles.patternList} accessibilityLabel="当前图纸列表">
                 {filteredPatterns.map((pattern) => {
