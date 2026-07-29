@@ -1735,6 +1735,7 @@ export default function App() {
       return;
     }
     setEditingAccountName('');
+    notify('重命名账号名称已清空', '已清空待重命名账号名称。', 'info');
   };
 
   const saveRenameAccount = async () => {

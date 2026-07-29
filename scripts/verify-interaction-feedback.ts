@@ -394,6 +394,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${describeAccountData(currentData)}`, 'info');" },
       { file: "App.tsx", snippet: "notify('账号已切换', `${account.name} · ${describeAccountData(targetData)}`);" },
       { file: "App.tsx", snippet: "notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
+      { file: "App.tsx", snippet: "notify('重命名账号名称已清空', '已清空待重命名账号名称。', 'info');" },
       { file: "App.tsx", snippet: "notify('账号已重命名', `${account.name} → ${nextName}`);" },
       { file: "App.tsx", snippet: "notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');" },
       { file: "App.tsx", snippet: "notify('无法重命名', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
@@ -454,6 +455,7 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "account rename shows busy state while local persistence is pending",
           "account rename save failure keeps editable name and restores account list",
+          "account rename clear notice confirms cleared pending name",
           "account delete save failure keeps confirmation open and restores account list",
           "account delete shows busy state while local persistence is pending",
           "account rename completion summarizes old and new names",
