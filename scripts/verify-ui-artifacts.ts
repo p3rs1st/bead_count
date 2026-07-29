@@ -62,6 +62,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern list and detail modal",
     "pattern full-screen zoom modal",
     "pattern detail and full-screen modals expose stable labels",
+    "pattern modal close controls return to the previous context",
     "recognition method note",
     "data import/export controls",
     "data import/export controls expose explicit account-scoped action labels",

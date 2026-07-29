@@ -723,7 +723,11 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(zoomModal).toBeVisible();
   await expect(zoomModal.getByText("优先级测试图纸")).toBeVisible();
   await page.getByLabel("关闭全屏图纸").click();
+  await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await page.getByLabel("关闭图纸明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
+  await expect(page.getByText("优先级测试图纸")).toBeVisible();
 
   await page.getByText("数据", { exact: true }).click();
   await expect(page.getByText("导出库存 Excel")).toBeVisible();
@@ -830,6 +834,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "pattern list and detail modal",
         "pattern full-screen zoom modal",
         "pattern detail and full-screen modals expose stable labels",
+        "pattern modal close controls return to the previous context",
         "recognition method note",
         "data import/export controls",
         "data import/export controls expose explicit account-scoped action labels",
