@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T01:51:22.437Z",
+  "generatedAt": "2026-07-29T01:56:24.411Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "05a39704218099235227b843ef406b559f55496682df79abac17f2a6c6e19b04"
+      "sha256": "3c3c0f951e35f68c66da2d7df6e54098fe735d014215e55afa9587a7dd0334d3"
     },
     {
       "file": "App.tsx",
-      "sha256": "e8c0b477d384f06e38de8ab444c41dd698fe5c57e12307f0cd7d9ad9991dbd49"
+      "sha256": "00a7f8a08acab037db7b3158a31b335df40aea791fb3e8abaddd16a90ef08892"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "893a63d798a61817b3d501b6b6b024b6bbc1cd6bbca1d1e3cc04699ac71a6ef8"
+      "sha256": "d37dda4c94a0258432c79220b114015b853dafe42d55e4ae587cb9793778c3db"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31098,
+      "bytes": 31361,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72888,
+      "bytes": 73314,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 469134,
       "width": 1081,
       "height": 1999
     },
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 22,
+      "checkedCount": 23,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -272,7 +272,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 22,
+      "checkedCount": 23,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -1259,6 +1259,7 @@
           "data import/export controls expose explicit account-scoped action labels",
           "data screen shows current export and import target account summary",
           "data screen shows current account pattern readiness summary",
+          "data screen shows current account low-stock summary",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
           "inventory export download failure shows error notice and clears busy state",

@@ -738,6 +738,8 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(dataSummary).toContainText("1 张 / 20 个");
   await expect(dataSummary).toContainText("图纸状态");
   await expect(dataSummary).toContainText("可开工 0 张 / 需补货 1 张");
+  await expect(dataSummary).toContainText("低库存");
+  await expect(dataSummary).toContainText("0 色 / 需补 0 个");
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
   await failNextBrowserDownload(page, "模拟库存导出下载失败");
@@ -831,6 +833,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data import/export controls expose explicit account-scoped action labels",
         "data screen shows current export and import target account summary",
         "data screen shows current account pattern readiness summary",
+        "data screen shows current account low-stock summary",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
         "inventory export download failure shows error notice and clears busy state",

@@ -2410,6 +2410,12 @@ export default function App() {
                     可开工 {activeReadyPatternCount} 张 / 需补货 {activeShortagePatternCount} 张
                   </Text>
                 </View>
+                <View style={styles.dataSummaryItem}>
+                  <Text style={styles.dataSummaryLabel}>低库存</Text>
+                  <Text style={styles.dataSummaryValue}>
+                    {lowStockTotal} 色 / 需补 {lowStockReplenishTotal} 个
+                  </Text>
+                </View>
               </View>
             </View>
             <Pressable
