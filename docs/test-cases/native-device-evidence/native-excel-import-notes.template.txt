@@ -14,6 +14,11 @@ Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status fil
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 
+Required fixtures from plan:
+- web-import-deltas: docs/test-cases/ui/web-import-deltas.xlsx (Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation.)
+- web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)
+- web-empty-deltas: docs/test-cases/ui/web-empty-deltas.xlsx (Generated Excel workbook without importable bead deltas for native empty-import failure validation.)
+
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot and UI hierarchy before Excel import showing target inventory

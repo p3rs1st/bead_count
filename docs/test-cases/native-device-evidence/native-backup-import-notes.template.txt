@@ -14,6 +14,16 @@ Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status fil
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 
+Required fixtures from plan:
+- web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
+- web-incomplete-backup: docs/test-cases/ui/web-incomplete-backup.zip (Generated incomplete backup ZIP fixture for native DocumentPicker error handling validation.)
+- web-missing-pattern-image-backup: docs/test-cases/ui/web-missing-pattern-image-backup.zip (Generated backup ZIP fixture whose manifest references a missing pattern image, for native partial image-restore validation.)
+- web-dirty-backup: docs/test-cases/ui/web-dirty-backup.zip (Generated backup ZIP fixture with fractional, negative, unknown, and empty rows for native import sanitization validation.)
+- web-invalid-backup: docs/test-cases/ui/web-invalid-backup.zip (Generated non-ZIP backup fixture for native DocumentPicker unreadable-backup error validation.)
+- web-corrupt-manifest-backup: docs/test-cases/ui/web-corrupt-manifest-backup.zip (Generated backup ZIP fixture with corrupt JSON manifest for native DocumentPicker parse-error validation.)
+- web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
+- web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
+
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot and UI hierarchy before import showing target account

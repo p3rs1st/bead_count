@@ -78,10 +78,19 @@ type NativeDeviceEvidenceReport = {
 type ManualCase = {
   id: string;
   title: string;
+  fixtures: string[];
   requiredEvidence: string[];
 };
 
+type ManualFixture = {
+  id: string;
+  path: string;
+  required: boolean;
+  purpose: string;
+};
+
 type ManualPlan = {
+  fixtures: ManualFixture[];
   cases: ManualCase[];
 };
 
@@ -247,6 +256,19 @@ const writeCommand = (fileName: string, result: RunResult, extraLines: string[] 
 
 const manualPlan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
 const manualCaseById = new Map(manualPlan.cases.map((manualCase) => [manualCase.id, manualCase]));
+const fixtureById = new Map(manualPlan.fixtures.map((fixture) => [fixture.id, fixture]));
+
+const buildFixtureLines = (manualCase: ManualCase) => {
+  if (manualCase.fixtures.length === 0) {
+    return ["- None required by this manual case."];
+  }
+
+  return manualCase.fixtures.map((fixtureId) => {
+    const fixture = fixtureById.get(fixtureId);
+    assert(fixture, `${manualCase.id} references unknown fixture: ${fixtureId}`);
+    return `- ${fixture.id}: ${fixture.path} (${fixture.purpose})`;
+  });
+};
 
 const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
   [
@@ -265,6 +287,9 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
+    "",
+    "Required fixtures from plan:",
+    ...buildFixtureLines(manualCase),
     "",
     "Required evidence from plan:",
     ...manualCase.requiredEvidence.map((item, index) => `- TODO: E${index + 1}: ${item}`),

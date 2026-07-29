@@ -8,11 +8,20 @@ type ManualCase = {
   id: string;
   title: string;
   required: boolean;
+  fixtures: string[];
   requiredEvidence: string[];
+};
+
+type ManualFixture = {
+  id: string;
+  path: string;
+  required: boolean;
+  purpose: string;
 };
 
 type ManualPlan = {
   schemaVersion: number;
+  fixtures: ManualFixture[];
   cases: ManualCase[];
 };
 
@@ -205,7 +214,19 @@ const requiredOutcomePrompts: Record<string, string[]> = {
   ],
 };
 
-const buildNotesTemplate = (manualCase: ManualCase, label: string) =>
+const buildFixtureLines = (manualCase: ManualCase, fixtureById: Map<string, ManualFixture>) => {
+  if (manualCase.fixtures.length === 0) {
+    return ["- None required by this manual case."];
+  }
+
+  return manualCase.fixtures.map((fixtureId) => {
+    const fixture = fixtureById.get(fixtureId);
+    assert(fixture, `${manualCase.id} references unknown fixture: ${fixtureId}`);
+    return `- ${fixture.id}: ${fixture.path} (${fixture.purpose})`;
+  });
+};
+
+const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: Map<string, ManualFixture>) =>
   [
     `Case: ${manualCase.id}`,
     `Title: ${manualCase.title}`,
@@ -222,6 +243,9 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string) =>
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
+    "",
+    "Required fixtures from plan:",
+    ...buildFixtureLines(manualCase, fixtureById),
     "",
     "Required evidence from plan:",
     ...manualCase.requiredEvidence.map((item, index) => `- TODO: E${index + 1}: ${item}`),
@@ -407,6 +431,7 @@ assert(plan.cases.every((manualCase) => manualCase.required), "every native/manu
 
 const manualCaseIds = plan.cases.map((manualCase) => manualCase.id);
 const manualCaseById = new Map(plan.cases.map((manualCase) => [manualCase.id, manualCase]));
+const fixtureById = new Map(plan.fixtures.map((fixture) => [fixture.id, fixture]));
 const selectedCaseId = parseCaseId();
 if (selectedCaseId) {
   assert(manualCaseIds.includes(selectedCaseId), `unknown CASE_ID: ${selectedCaseId}`);
@@ -419,7 +444,7 @@ const captureVideo = parseCaptureVideo();
 const captureVideoSeconds = parseCaptureVideoSeconds();
 const writeNotesTemplate = (manualCase: ManualCase) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-notes.template.txt`);
-  writeFileSync(notesPath, buildNotesTemplate(manualCase, captureLabel));
+  writeFileSync(notesPath, buildNotesTemplate(manualCase, captureLabel, fixtureById));
   return path.relative(process.cwd(), notesPath);
 };
 const commandExamples = Object.fromEntries(

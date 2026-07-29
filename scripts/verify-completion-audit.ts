@@ -60,6 +60,7 @@ const assertNativeNotesTemplateGuidance = (label: string, templateText: string) 
   assert(templateText.includes("Do not list this template as passed evidence"), `${label} must keep evidence boundary explicit`);
   assert(templateText.includes("Evidence reviewed:"), `${label} must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${label} must include reviewed evidence section`);
+  assert(templateText.includes("Required fixtures from plan:"), `${label} must include fixture detail guidance`);
   assert(templateText.includes("ISO timestamp"), `${label} must request an ISO-like execution timestamp`);
   assert(templateText.includes("Android OS version"), `${label} must request native OS version`);
   assert(templateText.includes("SDK level"), `${label} must request native SDK level`);
@@ -3040,6 +3041,32 @@ const manualNativePlan = JSON.parse(readText("docs/test-cases/manual-native-plan
     fixtures: string[];
   }>;
 };
+const manualFixtureById = new Map(manualNativePlan.fixtures.map((fixture) => [fixture.id, fixture]));
+const expectedFixtureDetailsForCase = (caseId: string) => {
+  const planCase = manualNativePlan.cases.find((manualCase) => manualCase.id === caseId);
+  assert(planCase, `${caseId} manual plan case is missing`);
+  return planCase.fixtures.map((fixtureId) => {
+    const fixture = manualFixtureById.get(fixtureId);
+    assert(fixture, `${caseId} manual plan fixture is missing catalog entry: ${fixtureId}`);
+    return fixture;
+  });
+};
+const assertNativeNotesTemplateFixtures = (caseId: string, label: string, templateText: string) => {
+  const expectedFixtureDetails = expectedFixtureDetailsForCase(caseId);
+  if (expectedFixtureDetails.length === 0) {
+    assert(
+      templateText.includes("- None required by this manual case."),
+      `${label} must explicitly state when no fixture is required`,
+    );
+    return;
+  }
+
+  for (const fixture of expectedFixtureDetails) {
+    assert(templateText.includes(fixture.id), `${label} is missing fixture id: ${fixture.id}`);
+    assert(templateText.includes(fixture.path), `${label} is missing fixture path: ${fixture.path}`);
+    assert(templateText.includes(fixture.purpose), `${label} is missing fixture purpose: ${fixture.id}`);
+  }
+};
 const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   manualCompletionAchieved: boolean;
@@ -4966,6 +4993,7 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   assert(fileExists(templatePath), `${caseId} notes template file is missing`);
   const nativeDeviceTemplateText = readText(templatePath);
   assertNativeNotesTemplateGuidance(`${caseId} notes template`, nativeDeviceTemplateText);
+  assertNativeNotesTemplateFixtures(caseId, `${caseId} notes template`, nativeDeviceTemplateText);
 }
 assert.equal(
   nativeDeviceEvidenceReport.manualCasesStillRequired,
@@ -5202,6 +5230,7 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   );
   const nativeCaseTemplateText = readText(nativeCaseEvidenceCaptureReport.notesTemplates[caseId]);
   assertNativeNotesTemplateGuidance(`${caseId} native case capture notes template`, nativeCaseTemplateText);
+  assertNativeNotesTemplateFixtures(caseId, `${caseId} native case capture notes template`, nativeCaseTemplateText);
   assert(
     nativeCaseTemplateText.includes(`${caseId}-notes.txt`),
     `${caseId} native case capture notes template must point to passed notes evidence`,
@@ -5440,6 +5469,11 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   );
   assert(fileExists(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]), `${caseId} runbook report notes template must exist`);
   assertNativeNotesTemplateGuidance(
+    `${caseId} runbook report notes template`,
+    readText(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]),
+  );
+  assertNativeNotesTemplateFixtures(
+    caseId,
     `${caseId} runbook report notes template`,
     readText(nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]),
   );
