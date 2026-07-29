@@ -309,6 +309,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "missing backup manifest shows failure notice and preserves account data",
     "incompatible backup manifest shows failure notice and preserves account data",
     "incomplete backup manifest shows failure notice and preserves account data",
+    "invalid backup imports preserve active account inventory and patterns",
   ],
   "busy-interactions-report": [
     "Excel import shows busy live region before file selection completes",

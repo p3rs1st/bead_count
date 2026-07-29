@@ -314,6 +314,30 @@ const restoreBrowserDownload = async (page: Page) => {
 };
 
 const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
+  const snapshotActiveAccount = async () => page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      accounts?: Array<{ id?: string; name?: string }>;
+      dataByAccount?: Record<string, {
+        inventory?: Array<{ mard?: string; coco?: string; count?: number }>;
+        patterns?: Array<{ name?: string; status?: string; beads?: Array<{ count?: number }> }>;
+      }>;
+    };
+    const activeAccount = saved.accounts?.find((account) => account.id === saved.activeAccountId);
+    const data = activeAccount?.id ? saved.dataByAccount?.[activeAccount.id] : undefined;
+    return {
+      activeAccountId: saved.activeAccountId,
+      activeAccountName: activeAccount?.name,
+      inventory: data?.inventory?.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })) ?? [],
+      patterns: data?.patterns?.map((pattern) => ({
+        name: pattern.name,
+        status: pattern.status,
+        beadTotal: pattern.beads?.reduce((sum, bead) => sum + (bead.count ?? 0), 0) ?? 0,
+      })) ?? [],
+    };
+  }, STORAGE_KEY);
+  const beforeImport = await snapshotActiveAccount();
+
   await page.getByText("数据", { exact: true }).click();
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "导入完整数据备份到当前账号" }).click();
@@ -321,8 +345,12 @@ const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePa
   await expect(operationNotice(page)).toContainText("解析备份");
   await expect(operationNotice(page)).toContainText(expectedMessage);
   await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
+  await expect(snapshotActiveAccount()).resolves.toEqual(beforeImport);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("优先级测试图纸")).toBeVisible();
+  await expect(page.getByText("备份导入图纸")).toHaveCount(0);
 };
 
 type LayoutAuditIssue = {
@@ -2161,6 +2189,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "missing backup manifest shows failure notice and preserves account data",
         "incompatible backup manifest shows failure notice and preserves account data",
         "incomplete backup manifest shows failure notice and preserves account data",
+        "invalid backup imports preserve active account inventory and patterns",
       ],
       dialogMessages,
       backupFixture: path.relative(process.cwd(), WEB_IMPORT_BACKUP_PATH),
