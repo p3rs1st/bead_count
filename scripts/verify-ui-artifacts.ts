@@ -125,6 +125,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "COCO query through UI",
     "query result shows target-reached status without zero replenishment copy",
     "query result shows low-stock status",
+    "query result updates in a named live region",
     "query result shows exact replenishment amount",
     "query result can fill replenishment batch row",
     "query result fills single-edit inputs",
@@ -853,6 +854,17 @@ const accessibilityStateCoverage = [
       "accessibilityLabel={filter.accessibilityLabel}",
     ],
   },
+  {
+    id: "query-result-live-region",
+    requirement: "query result changes are exposed through a named polite live region",
+    sourceChecks: [
+      "accessibilityLabel=\"查询颜色结果\"",
+      "accessibilityLiveRegion=\"polite\"",
+      "const queryResultLabel =",
+      "const queryResultStatus =",
+      "const queryResultCount =",
+    ],
+  },
 ] as const;
 
 const fileTaskResponsivenessCoverage = [
@@ -1007,6 +1019,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "account creation exposes an explicit create-and-switch label",
       "new account name input can be cleared after save failure",
       "account switch save failure keeps active account and transient inputs",
+      "query result updates in a named live region",
     ],
   },
   {
@@ -1019,6 +1032,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "COCO query through UI",
       "query result shows low-stock status",
       "query result shows target-reached status without zero replenishment copy",
+      "query result updates in a named live region",
       "query result shows exact replenishment amount",
       "query result can fill replenishment batch row",
       "query result fills single-edit inputs",

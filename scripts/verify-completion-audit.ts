@@ -777,6 +777,11 @@ const expectedAccessibilityStateEvidence = [
     requirement: "inventory filter controls expose natural action labels without repeated wording",
     sourceCheckCount: 5,
   },
+  {
+    id: "query-result-live-region",
+    requirement: "query result changes are exposed through a named polite live region",
+    sourceCheckCount: 5,
+  },
 ];
 const expectedFileTaskResponsivenessEvidence = [
   {
@@ -884,6 +889,7 @@ const expectedFeatureEntryEvidence = [
       "account creation exposes an explicit create-and-switch label",
       "new account name input can be cleared after save failure",
       "account switch save failure keeps active account and transient inputs",
+      "query result updates in a named live region",
     ],
     screenshotCount: 2,
     reportCount: 4,
@@ -898,6 +904,7 @@ const expectedFeatureEntryEvidence = [
       "COCO query through UI",
       "query result shows low-stock status",
       "query result shows target-reached status without zero replenishment copy",
+      "query result updates in a named live region",
       "query result shows exact replenishment amount",
       "query result can fill replenishment batch row",
       "query result fills single-edit inputs",

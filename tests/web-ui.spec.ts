@@ -986,9 +986,11 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.getByLabel("清空查询颜色").click();
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
+  const queryResult = page.getByLabel("查询颜色结果");
+  await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
-  await expect(page.getByText("B2 / F08")).toBeVisible();
-  await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
+  await expect(queryResult).toContainText("B2 / F08");
+  await expect(queryResult).toContainText("10");
   await expect(page.getByRole("button", { name: "显示全部库存" })).toContainText("全部 3");
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toContainText("缺货 0");
   await expect(page.getByRole("button", { name: "显示低库存颜色" })).toContainText("低库存 2");
@@ -1024,12 +1026,12 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("F2");
-  await expect(page.getByText("F2 / C02")).toBeVisible();
-  await expect(page.getByText("28", { exact: true }).first()).toBeVisible();
+  await expect(queryResult).toContainText("F2 / C02");
+  await expect(queryResult).toContainText("28");
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
-  await expect(page.getByText("C5 / H07")).toBeVisible();
-  await expect(page.getByText("7", { exact: true }).first()).toBeVisible();
+  await expect(queryResult).toContainText("C5 / H07");
+  await expect(queryResult).toContainText("7");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 3");
 
@@ -1069,7 +1071,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
-  await expect(page.getByText("低库存 · 建议补到 12 个 · 需补 5")).toBeVisible();
+  await expect(queryResult).toContainText("低库存 · 建议补到 12 个 · 需补 5");
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 5 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5");
@@ -1180,15 +1182,15 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("Z999");
-  await expect(page.getByText("未找到该色号")).toBeVisible();
-  await expect(page.getByText("无法判断库存状态")).toBeVisible();
-  await expect(page.getByText("-", { exact: true }).first()).toBeVisible();
+  await expect(queryResult).toContainText("未找到该色号");
+  await expect(queryResult).toContainText("无法判断库存状态");
+  await expect(queryResult).toContainText("-");
 
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
-  await expect(page.getByText("B2 / F08")).toBeVisible();
-  await expect(page.getByText("10", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("已达到补货目标 · 当前 10 个")).toBeVisible();
+  await expect(queryResult).toContainText("B2 / F08");
+  await expect(queryResult).toContainText("10");
+  await expect(queryResult).toContainText("已达到补货目标 · 当前 10 个");
   await expect(page.getByLabel("补齐查询颜色")).toHaveAttribute("aria-disabled", "true");
   await page.getByLabel("编辑查询颜色").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
@@ -1198,8 +1200,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
-  await expect(page.getByText("C5 / H07")).toBeVisible();
-  await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 3")).toBeVisible();
+  await expect(queryResult).toContainText("C5 / H07");
+  await expect(queryResult).toContainText("低库存 · 建议补到 10 个 · 需补 3");
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("已填入查询颜色");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 3 个。");
@@ -1207,7 +1209,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
   await page.getByLabel("清空查询颜色").click();
-  await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
+  await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
 
@@ -1218,7 +1220,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
-  await expect(page.getByText("C5 / H07")).toBeVisible();
+  await expect(queryResult).toContainText("C5 / H07");
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换").click();
   await expect(operationNotice(page)).toContainText("已在当前账号");
@@ -1377,6 +1379,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO query through UI",
         "query result shows target-reached status without zero replenishment copy",
         "query result shows low-stock status",
+        "query result updates in a named live region",
         "query result shows exact replenishment amount",
         "query result can fill replenishment batch row",
         "query result fills single-edit inputs",

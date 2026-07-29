@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T00:26:18.274Z",
+  "generatedAt": "2026-07-29T00:34:19.996Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0ab05553d4ca4f490336a2249a08d76104b6229c50c1d88ebb1f7d64cd18cbb5"
+      "sha256": "6356b0b524c207ba42f6e57b3ae8856195bf87d56681267d404c55f48258ad01"
     },
     {
       "file": "App.tsx",
-      "sha256": "321b844d4195eec606a9e2356623d67655806898ffd82efe7299226ceed5d67e"
+      "sha256": "1be31be499c71ec3946080de1aed2e0fd76213f1bebe95b4b72ba99f1279fdd3"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4541db75f64305a684119a2bbbc215bbb2bb4bf99a93809c9880ec8d677f89bb"
+      "sha256": "a840b97d9046707ff70455f34e63d37327f7dcadaf07e8d9346e77e95a6074fc"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 30869,
+      "bytes": 29977,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125425,
+      "bytes": 119081,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 79886,
+      "bytes": 76554,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 62,
+      "checkedCount": 63,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 62,
+      "checkedCount": 63,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1011,6 +1011,11 @@
         "id": "inventory-filter-labels",
         "requirement": "inventory filter controls expose natural action labels without repeated wording",
         "sourceCheckCount": 5
+      },
+      {
+        "id": "query-result-live-region",
+        "requirement": "query result changes are exposed through a named polite live region",
+        "sourceCheckCount": 5
       }
     ],
     "fileTaskResponsiveness": [
@@ -1135,7 +1140,8 @@
           "account creation save failure keeps typed name and active account",
           "account creation exposes an explicit create-and-switch label",
           "new account name input can be cleared after save failure",
-          "account switch save failure keeps active account and transient inputs"
+          "account switch save failure keeps active account and transient inputs",
+          "query result updates in a named live region"
         ],
         "screenshotCount": 2,
         "reportCount": 4
@@ -1160,6 +1166,7 @@
           "COCO query through UI",
           "query result shows low-stock status",
           "query result shows target-reached status without zero replenishment copy",
+          "query result updates in a named live region",
           "query result shows exact replenishment amount",
           "query result can fill replenishment batch row",
           "query result fills single-edit inputs",

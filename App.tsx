@@ -1901,7 +1901,11 @@ export default function App() {
                 onBlur={() => setTimeout(() => setFocusedColorField((current) => current === 'queryCoco' ? null : current), 120)}
               />
             </View>
-            <View style={styles.queryResultCard}>
+            <View
+              style={styles.queryResultCard}
+              accessibilityLabel="查询颜色结果"
+              accessibilityLiveRegion="polite"
+            >
               <View style={styles.queryResultTopRow}>
                 <View style={styles.queryResultBody}>
                   <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
