@@ -3218,12 +3218,26 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByText("图纸", { exact: true }).click();
   const enoughPatternRollbackButton = page.getByLabel("库存充足图纸 回退");
+  await enoughPatternRollbackButton.click();
+  await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
+  await expect(page.getByText("确认回退「库存充足图纸」？")).toBeVisible();
+  await expect(page.getByText("将恢复 2 色、20 个拼豆；只回退该图纸上次实际扣减的库存。")).toBeVisible();
+  await page.getByLabel("取消回退图纸").click();
+  await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
+  await enoughPatternRollbackButton.click();
+  await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
+  const confirmRollbackPatternButton = page.getByRole("button", { name: "确认回退图纸库存" });
   const beforePatternRollbackFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟图纸回退保存失败");
-  await enoughPatternRollbackButton.click();
+  await confirmRollbackPatternButton.click();
   await expect(operationNotice(page)).toContainText("模拟图纸回退保存失败");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
+  await expect(page.getByText("将恢复 2 色、20 个拼豆；只回退该图纸上次实际扣减的库存。")).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
+  await expect(confirmRollbackPatternButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消回退图纸")).not.toHaveAttribute("aria-disabled", "true");
   await expect(enoughPatternRollbackButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
@@ -3238,10 +3252,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   }, STORAGE_KEY)).resolves.toEqual({ f2: 28, patternStatus: "deducted" });
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternRollbackFailure);
   await restoreStateSave(page);
-  await enoughPatternRollbackButton.click();
+  await confirmRollbackPatternButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
-  await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
+  await expect(confirmRollbackPatternButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消回退图纸")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
@@ -3287,8 +3303,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 回退").click();
+  await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
+  await expect(page.getByText("将恢复 1 色、6 个拼豆；只回退该图纸上次实际扣减的库存。")).toBeVisible();
+  await page.getByRole("button", { name: "确认回退图纸库存" }).click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 未扣减")).toBeVisible();
+  await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await expect(operationNotice(page)).toContainText("已回退 1 色、6 个拼豆。");
@@ -3479,6 +3499,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail and zoom entry points are disabled while local persistence is pending",
         "deducted pattern disables repeat deduct and enables rollback",
         "pattern rollback through UI",
+        "pattern rollback confirmation previews restored inventory",
+        "pattern rollback cancel closes confirmation without changing inventory",
         "pattern rollback completion summarizes restored colors and bead totals",
         "pattern deducted summary clears after rollback",
         "pattern deducted summary caps long lists and summarizes hidden deducted colors",

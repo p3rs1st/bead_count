@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T14:35:08.109Z",
+  "generatedAt": "2026-07-29T14:43:18.384Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6f086186f176b314651c4c486b5636ae514adea39218dd0ab338a20ff1dc7f80"
+      "sha256": "8b1015310705a127fd59c40190a57e6343343a434a46f0096da0dc5000717183"
     },
     {
       "file": "App.tsx",
-      "sha256": "4c2f1156d9d7b2c4840e2af468a65150a496e46914966b06fb5a42ef6554e264"
+      "sha256": "ef3dc41044f6bd082c6c5918752e750c26220040c6435fbc1ae1f9e0e2b60f0f"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7919c4cf23bf5de26b3b064ea134fdfb84c3b7ff8e0345aca4c13548ea377cbb"
+      "sha256": "6f1a2b4148c77303ce018665151e63f84c9026a2d528ce168383c99aabc81827"
     },
     {
       "file": "src/lib/files.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31195,
+      "bytes": 30472,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 28948,
+      "bytes": 29741,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76143,
+      "bytes": 76966,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78861,
+      "bytes": 79787,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 76146,
+      "bytes": 77814,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 51632,
+      "bytes": 59831,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 472017,
+      "bytes": 466482,
       "width": 1081,
       "height": 1999
     },
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 85,
+      "checkedCount": 87,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 85,
+      "checkedCount": 87,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1006,7 +1006,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 48
+        "sourceCheckCount": 55
       },
       {
         "id": "account-mutating-actions",
@@ -1462,6 +1462,8 @@
           "pattern list shows deducted impact summary after normal deduct",
           "account list shows deducted pattern totals after pattern deduct",
           "deducted pattern disables repeat deduct and enables rollback",
+          "pattern rollback confirmation previews restored inventory",
+          "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback completion summarizes restored colors and bead totals",
           "pattern deducted summary clears after rollback",
           "pattern deducted summary caps long lists and summarizes hidden deducted colors",

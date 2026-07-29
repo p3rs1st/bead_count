@@ -795,7 +795,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 48,
+    sourceCheckCount: 55,
   },
   {
     id: "account-mutating-actions",
@@ -1192,6 +1192,8 @@ const expectedFeatureEntryEvidence = [
       "pattern list shows deducted impact summary after normal deduct",
       "account list shows deducted pattern totals after pattern deduct",
       "deducted pattern disables repeat deduct and enables rollback",
+      "pattern rollback confirmation previews restored inventory",
+      "pattern rollback cancel closes confirmation without changing inventory",
       "pattern rollback completion summarizes restored colors and bead totals",
       "pattern deducted summary clears after rollback",
       "pattern deducted summary caps long lists and summarizes hidden deducted colors",

@@ -201,15 +201,20 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     id: "pattern-rollback",
     label: "图纸回退",
     anchorSnippet: "accessibilityLabel={`${pattern.name} 回退`}",
-    onPressSnippet: "onPress={() => rollbackPattern(pattern)}",
+    onPressSnippet: "onPress={() => requestRollbackPattern(pattern)}",
     handlerSnippets: [
+      "const requestRollbackPattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
+      'accessibilityLabel="确认回退图纸库存"',
+      "onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}",
     ],
     reportEvidence: [
       {
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
+          "pattern rollback confirmation previews restored inventory",
+          "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback shows busy state while local persistence is pending",
           "pattern rollback completion summarizes restored colors and bead totals",
         ],

@@ -633,6 +633,7 @@ export default function App() {
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
+  const [rollbackPatternId, setRollbackPatternId] = useState<string | null>(null);
   const [deletePatternId, setDeletePatternId] = useState<string | null>(null);
   const [editingAccountId, setEditingAccountId] = useState<string | null>(null);
   const [editingAccountName, setEditingAccountName] = useState('');
@@ -1058,6 +1059,14 @@ export default function App() {
   }, [activeData.inventory, singleMard, singleCoco, singleDelta]);
   const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
+  const rollbackPatternTarget = activeData.patterns.find((pattern) => pattern.id === rollbackPatternId) ?? null;
+  const rollbackPatternImpactText = useMemo(() => {
+    if (!rollbackPatternTarget) {
+      return "";
+    }
+    const rollbackDeltas = patternRollbackDeltas(rollbackPatternTarget);
+    return `将恢复 ${describeDeltaImpact(rollbackDeltas)}；只回退该图纸上次实际扣减的库存。`;
+  }, [rollbackPatternTarget]);
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
   const deletePatternImpactText = useMemo(() => {
     if (!deletePatternTarget) {
@@ -1754,6 +1763,21 @@ export default function App() {
     setPatternActionId(pattern.id);
   };
 
+  const requestRollbackPattern = (pattern: Pattern) => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    if (!canRollbackPattern(pattern)) {
+      notify(
+        '无法回退图纸',
+        canInspectPattern(pattern) ? '该图纸尚未扣减，无需回退。' : patternUnavailableReason(pattern),
+        'error',
+      );
+      return;
+    }
+    setRollbackPatternId(pattern.id);
+  };
+
   const rollbackPattern = async (pattern: Pattern) => {
     if (isActionBlockedByBusy()) {
       return;
@@ -1775,8 +1799,16 @@ export default function App() {
         ),
       }));
       setPatternActionId(null);
+      setRollbackPatternId(null);
       notify('已回退图纸', `已回退 ${describeDeltaImpact(rollbackDeltas)}。`);
     });
+  };
+
+  const closeRollbackPatternDialog = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setRollbackPatternId(null);
   };
 
   const fillShortageToBatch = (pattern: Pattern) => {
@@ -3131,7 +3163,7 @@ export default function App() {
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !canRollback || isBusy, busy: isBusy }}
                         accessibilityLabel={`${pattern.name} 回退`}
-                        onPress={() => rollbackPattern(pattern)}
+                        onPress={() => requestRollbackPattern(pattern)}
                       >
                         <Text style={[styles.smallButtonText, (!canRollback || isBusy) && styles.disabledButtonText]}>回退</Text>
                       </Pressable>
@@ -3678,6 +3710,38 @@ export default function App() {
                   <Text style={[styles.dangerButtonText, isBusy && styles.disabledButtonText]}>数量强制扣减</Text>
                 </Pressable>
               ) : null}
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={Boolean(rollbackPatternTarget)} transparent animationType="fade" onRequestClose={closeRollbackPatternDialog}>
+        <View style={styles.dialogBackdrop}>
+          <View style={styles.dialogPanel} accessibilityLabel="回退图纸确认对话框">
+            <Text style={styles.dialogTitle}>回退图纸库存</Text>
+            <Text style={styles.dialogBody}>确认回退「{rollbackPatternTarget?.name}」？</Text>
+            {rollbackPatternImpactText ? <Text style={styles.note}>{rollbackPatternImpactText}</Text> : null}
+            <View style={styles.dialogActions}>
+              <Pressable
+                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                disabled={isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="取消回退图纸"
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                onPress={closeRollbackPatternDialog}
+              >
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
+              </Pressable>
+              <Pressable
+                style={[styles.primaryButton, isBusy && styles.disabledButton]}
+                accessibilityLabel="确认回退图纸库存"
+                disabled={!rollbackPatternTarget || isBusy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !rollbackPatternTarget || isBusy, busy: isBusy }}
+                onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}
+              >
+                <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>回退</Text>
+              </Pressable>
             </View>
           </View>
         </View>
