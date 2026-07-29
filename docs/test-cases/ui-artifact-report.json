@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T04:04:34.009Z",
+  "generatedAt": "2026-07-29T04:12:54.332Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "94fbe14ebf92c1028f01c27df1c2fd32d56ac684be880ade56a2d7755106ba68"
+      "sha256": "4f4e60cb6466e0867f8591e550253a147e5374dc5927e5d46b16a4b817724379"
     },
     {
       "file": "App.tsx",
-      "sha256": "fef04ae9f88266c8d6fde5420c18d780a57aeb3495267a96c1ed77ade81fe3ed"
+      "sha256": "b8b56d6352fb47b4ef86d0a530cbf70c818467337abda448379582fd1e5b012a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e58b09ed3ddfb0e2b064de058d661d74b577a7996a4ca3bfea2b4b110f7e2062"
+      "sha256": "65aa5adecda0a7a4154c5feeb94c2d76cfb14426f19b556dc155fb08b77649fb"
     },
     {
       "file": "src/lib/files.ts",
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 77250,
+      "bytes": 76782,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 74,
+      "checkedCount": 75,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 74,
+      "checkedCount": 75,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1072,7 +1072,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "fractional low stock replenishment target shows default-value hint",
-        "sourceCheckCount": 12,
+        "sourceCheckCount": 13,
         "reportCount": 2
       },
       {
@@ -1140,6 +1140,7 @@
           "low stock warning hides replenishment action when every threshold color is already at target",
           "low stock replenishment target can be adjusted",
           "low stock replenishment target can be reset to default",
+          "low stock reset notice confirms default target",
           "fractional low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
           "low stock replenishment notice summarizes target and total amount",

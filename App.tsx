@@ -1082,6 +1082,7 @@ export default function App() {
       return;
     }
     setLowStockTargetText(String(defaultLowStockTarget));
+    notify('补货目标已重置', `已恢复默认 ${defaultLowStockTarget} 个。`, 'info');
   };
 
   const fillLowStockToBatch = () => {
