@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T21:58:55.350Z",
+  "generatedAt": "2026-07-29T22:05:51.146Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d6e060a57a17acc2f9e0103374e080756b57ce3e19900da0553e3a7a2ab85c56"
+      "sha256": "130ebce120a873cf5b4349ccba09569c600bf6c9705d41458707e3d855a26303"
     },
     {
       "file": "App.tsx",
-      "sha256": "b0952121c0a73554ebd21d7fbc36a96b7a425d9471887a554cf60017b5f6f5e9"
+      "sha256": "cd4c95ce8e07c05ebc0928262bfbd053351be8ddb16f4dff28f81e128d431532"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "376370a585399400dc00e5c549269191ddce9edb796ea08f2ed9d4f01568886e"
+      "sha256": "533f7adb1b343ccc195ad143eb38e3aefce01a9450c3aa49986246c2e2406ad1"
     },
     {
       "file": "src/lib/files.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31100,
+      "bytes": 31569,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 30045,
+      "bytes": 31296,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 60843,
+      "bytes": 51632,
       "width": 1081,
       "height": 1999
     },
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 94,
+      "checkedCount": 95,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 94,
+      "checkedCount": 95,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1009,7 +1009,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 82
+        "sourceCheckCount": 83
       },
       {
         "id": "account-mutating-actions",
@@ -1577,6 +1577,7 @@
           "pattern deduct dialog explains confirmation will update inventory and mark deducted",
           "shortage can be copied into batch inventory input",
           "shortage copy notice summarizes pattern name and total missing bead count",
+          "shortage copy notice shows inventory total after filling shortage",
           "pattern list shows forced deduct impact summary",
           "forced pattern rollback restores only the actually deducted inventory",
           "pattern delete confirmation previews removed usage and unchanged inventory",

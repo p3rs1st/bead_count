@@ -1892,12 +1892,13 @@ export default function App() {
       notify('库存已充足', '当前库存满足该图纸。', 'info');
       return;
     }
+    const shortageTotal = totalMissingBeads(shortage);
     setBatchCodes(shortage.map((item) => `${item.bead.mard} ${item.bead.coco} ${item.missing}`).join('\n'));
     setBatchDelta('');
     setPatternActionId(null);
     setSelectedPattern(null);
     setTab('inventory');
-    notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${totalMissingBeads(shortage)} 个缺少拼豆的批量补库存记录。`, 'info');
+    notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageTotal} 个。`, 'info');
   };
 
   const fillFilteredPatternShortageToBatch = () => {
