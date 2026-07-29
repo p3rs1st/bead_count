@@ -49,12 +49,12 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'data', label: '数据' },
   { key: 'accounts', label: '账号' },
 ];
-const PATTERN_FILTERS: { key: PatternFilter; label: string }[] = [
-  { key: 'all', label: '全部' },
-  { key: 'ready', label: '可开工' },
-  { key: 'shortage', label: '需补货' },
-  { key: 'deducted', label: '已扣减' },
-  { key: 'attention', label: '识别异常' },
+const PATTERN_FILTERS: { key: PatternFilter; label: string; accessibilityLabel: string }[] = [
+  { key: 'all', label: '全部', accessibilityLabel: '显示全部图纸' },
+  { key: 'ready', label: '可开工', accessibilityLabel: '显示可开工图纸' },
+  { key: 'shortage', label: '需补货', accessibilityLabel: '显示需补货图纸' },
+  { key: 'deducted', label: '已扣减', accessibilityLabel: '显示已扣减图纸' },
+  { key: 'attention', label: '识别异常', accessibilityLabel: '显示识别异常图纸' },
 ];
 const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLabel: string }[] = [
   { key: 'all', label: '全部', accessibilityLabel: '显示全部库存' },
@@ -2232,7 +2232,7 @@ export default function App() {
                       style={[styles.collectionChip, selected && styles.collectionChipActive, isBusy && styles.disabledButton]}
                       disabled={isBusy}
                       accessibilityRole="button"
-                      accessibilityLabel={`筛选${filter.label}图纸`}
+                      accessibilityLabel={filter.accessibilityLabel}
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => setPatternFilter(filter.key)}
                     >

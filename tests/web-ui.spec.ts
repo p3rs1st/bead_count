@@ -1313,7 +1313,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await (await filterResetPatternChooserPromise).setFiles(GENERATED_GRID_PATTERN_PATH);
   await expect(page.getByText("筛选重置图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
-  await page.getByRole("button", { name: "筛选识别异常图纸" }).click();
+  await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("新账号 切换账号").click();
@@ -1951,9 +1951,9 @@ test("full backup import merges inventory and patterns into the active web accou
     fullPage: true,
   });
   await page.getByLabel("关闭图纸明细").click();
-  await page.getByRole("button", { name: "筛选识别异常图纸" }).click();
+  await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
-  await page.getByRole("button", { name: "筛选全部图纸" }).click();
+  await page.getByRole("button", { name: "显示全部图纸" }).click();
 
   await page.getByText("数据", { exact: true }).click();
   const missingPatternImageChooserPromise = page.waitForEvent("filechooser");
@@ -2170,8 +2170,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(page.getByRole("textbox", { name: "图纸名称" })).not.toBeEditable();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "筛选识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
-  await page.getByRole("button", { name: "筛选识别异常图纸" }).click({ force: true });
+  await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "显示识别异常图纸" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有图纸。")).toHaveCount(0);
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(page.getByLabel("正在处理：准备图纸")).toBeVisible();
@@ -2405,18 +2405,18 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个 · M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "筛选全部图纸" })).toContainText("全部 2");
-  await expect(page.getByRole("button", { name: "筛选可开工图纸" })).toContainText("可开工 1");
-  await expect(page.getByRole("button", { name: "筛选需补货图纸" })).toContainText("需补货 1");
-  await page.getByRole("button", { name: "筛选可开工图纸" }).click();
+  await expect(page.getByRole("button", { name: "显示全部图纸" })).toContainText("全部 2");
+  await expect(page.getByRole("button", { name: "显示可开工图纸" })).toContainText("可开工 1");
+  await expect(page.getByRole("button", { name: "显示需补货图纸" })).toContainText("需补货 1");
+  await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toHaveCount(0);
-  await page.getByRole("button", { name: "筛选需补货图纸" }).click();
+  await page.getByRole("button", { name: "显示需补货图纸" }).click();
   await expect(page.getByText("库存不足图纸")).toBeVisible();
   await expect(page.getByText("库存充足图纸")).toHaveCount(0);
-  await page.getByRole("button", { name: "筛选识别异常图纸" }).click();
+  await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
-  await page.getByRole("button", { name: "筛选全部图纸" }).click();
+  await page.getByRole("button", { name: "显示全部图纸" }).click();
 
   await page.getByLabel("库存充足图纸 明细").click();
   await expect(page.getByText("库存 40 · 充足", { exact: true })).toBeVisible();
@@ -2483,11 +2483,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 扣减")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("button", { name: "筛选已扣减图纸" })).toContainText("已扣减 1");
-  await page.getByRole("button", { name: "筛选已扣减图纸" }).click();
+  await expect(page.getByRole("button", { name: "显示已扣减图纸" })).toContainText("已扣减 1");
+  await page.getByRole("button", { name: "显示已扣减图纸" }).click();
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("库存不足图纸")).toHaveCount(0);
-  await page.getByRole("button", { name: "筛选全部图纸" }).click();
+  await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(operationNotice(page)).toContainText("已扣减");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();

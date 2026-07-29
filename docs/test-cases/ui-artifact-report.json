@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T00:43:01.817Z",
+  "generatedAt": "2026-07-29T00:47:18.090Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c032da6a566630ead3a7e368595b9988679826aff8e8d01152930798790e4994"
+      "sha256": "0bc76e176d043fff3605c3afac634494027e70bfcbdbecc61b30b05ce5fe4a1c"
     },
     {
       "file": "App.tsx",
-      "sha256": "819cc6075aa6c41e9b9e8353760685c0161ffd6a9bf9eb2a58c2879e9fa2dcc8"
+      "sha256": "27c8e68bc44d14f06825fdd3bf1d0c61d38c9cd49cd802d67e75c80526d2b687"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a10b058000069d7d4f015b3a8ec5724c5569c6d35b34ee813e8dfbc3b008f4da"
+      "sha256": "2d80a0971f39e82064c5652431d5c7da9033cb95ceaf1fdcc69864fa53c4fd17"
     },
     {
       "file": "src/lib/files.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 19237,
+      "bytes": 20198,
       "width": 1280,
       "height": 900
     },
@@ -1012,6 +1012,11 @@
         "id": "inventory-filter-labels",
         "requirement": "inventory filter controls expose natural action labels without repeated wording",
         "sourceCheckCount": 5
+      },
+      {
+        "id": "pattern-filter-labels",
+        "requirement": "pattern filter controls expose natural action labels without repeated wording",
+        "sourceCheckCount": 6
       },
       {
         "id": "query-result-live-region",

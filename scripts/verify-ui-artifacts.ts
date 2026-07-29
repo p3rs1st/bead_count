@@ -859,6 +859,18 @@ const accessibilityStateCoverage = [
     ],
   },
   {
+    id: "pattern-filter-labels",
+    requirement: "pattern filter controls expose natural action labels without repeated wording",
+    sourceChecks: [
+      "accessibilityLabel: '显示全部图纸'",
+      "accessibilityLabel: '显示可开工图纸'",
+      "accessibilityLabel: '显示需补货图纸'",
+      "accessibilityLabel: '显示已扣减图纸'",
+      "accessibilityLabel: '显示识别异常图纸'",
+      "accessibilityLabel={filter.accessibilityLabel}",
+    ],
+  },
+  {
     id: "query-result-live-region",
     requirement: "query result changes are exposed through a named polite live region",
     sourceChecks: [

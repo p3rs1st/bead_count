@@ -779,6 +779,11 @@ const expectedAccessibilityStateEvidence = [
     sourceCheckCount: 5,
   },
   {
+    id: "pattern-filter-labels",
+    requirement: "pattern filter controls expose natural action labels without repeated wording",
+    sourceCheckCount: 6,
+  },
+  {
     id: "query-result-live-region",
     requirement: "query result changes are exposed through a named polite live region",
     sourceCheckCount: 5,
