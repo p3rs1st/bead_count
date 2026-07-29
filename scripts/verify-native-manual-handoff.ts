@@ -109,6 +109,7 @@ const sourceSnapshotPaths = [
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -296,8 +297,14 @@ assert.equal(
   "tsx scripts/verify-native-manual-execution-queue.ts",
   "package.json must expose the native/manual execution queue verifier",
 );
+assert.equal(
+  packageJson.scripts["test:native-result-readiness"],
+  "tsx scripts/verify-native-manual-result-readiness.ts",
+  "package.json must expose the native/manual result readiness verifier",
+);
 assert(localAuditSource.includes("test:native-manual-evidence-gaps"), "local audit must run the native/manual evidence gap verifier");
 assert(localAuditSource.includes("test:native-manual-execution-queue"), "local audit must run the native/manual execution queue verifier");
+assert(localAuditSource.includes("test:native-result-readiness"), "local audit must run the native/manual result readiness verifier");
 assert(localAuditSource.includes("test:native-manual-handoff"), "local audit must run the native/manual handoff verifier");
 assert(
   completionAuditSource.includes("docs/test-cases/native-manual-evidence-gaps-report.json"),
@@ -312,8 +319,13 @@ assert(
   "completion audit must require the native/manual execution queue report",
 );
 assert(
+  completionAuditSource.includes("docs/test-cases/native-manual-result-readiness-report.json"),
+  "completion audit must require the native/manual result readiness report",
+);
+assert(
   completionAuditSource.includes("nativeManualEvidenceGaps") &&
     completionAuditSource.includes("nativeManualExecutionQueue") &&
+    completionAuditSource.includes("nativeManualResultReadiness") &&
     completionAuditSource.includes("nativeManualHandoff") &&
     completionAuditSource.includes("expectedNativeManualHandoffSourceSnapshotFiles"),
   "completion audit must validate native/manual handoff evidence and source snapshots",
@@ -813,7 +825,9 @@ const requiredRunbookCommands = [
   "npm run test:native-case-evidence",
   "npm run test:native-manual-evidence-gaps",
   "npm run test:native-result-draft",
+  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+  "npm run test:native-result-readiness",
   "npm run test:native-result-apply-negative",
   "npm run test:native-manual-handoff",
   "npm run test:native-manual-execution-queue",
@@ -936,6 +950,7 @@ const report = {
   },
   apply: {
     file: "docs/test-cases/native-manual-result-apply-report.json",
+    readinessReport: "docs/test-cases/native-manual-result-readiness-report.json",
     negativeReport: "docs/test-cases/native-manual-result-apply-negative-report.json",
     status: applyReport.status,
     applied: applyReport.applied,
@@ -946,14 +961,18 @@ const report = {
     packageScript: "test:native-manual-handoff",
     evidenceGapScript: "test:native-manual-evidence-gaps",
     executionQueueScript: "test:native-manual-execution-queue",
+    resultReadinessScript: "test:native-result-readiness",
     localAuditGapStep: "native-manual-evidence-gaps",
     localAuditExecutionQueueStep: "native-manual-execution-queue",
+    localAuditResultReadinessStep: "native-result-readiness-noop",
     localAuditStep: "native-manual-handoff",
     completionAuditGapArtifact: "docs/test-cases/native-manual-evidence-gaps-report.json",
     completionAuditExecutionQueueArtifact: "docs/test-cases/native-manual-execution-queue-report.json",
+    completionAuditResultReadinessArtifact: "docs/test-cases/native-manual-result-readiness-report.json",
     completionAuditArtifact: "docs/test-cases/native-manual-handoff-report.json",
     completionAuditGapSnapshotKey: "nativeManualEvidenceGaps",
     completionAuditExecutionQueueSnapshotKey: "nativeManualExecutionQueue",
+    completionAuditResultReadinessSnapshotKey: "nativeManualResultReadiness",
     completionAuditSnapshotKey: "nativeManualHandoff",
   },
   caseHandoff: planCases,

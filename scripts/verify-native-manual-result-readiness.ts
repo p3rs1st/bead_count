@@ -1,0 +1,342 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type ReadinessStatus =
+  | "not_requested"
+  | "candidate_rejected"
+  | "blocked_missing_queue_evidence"
+  | "ready_for_apply";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type ExecutionQueueReport = {
+  passed: boolean;
+  status: string;
+  totals: {
+    caseCount: number;
+    missingEvidence: number;
+    captureCommandCount: number;
+    nextActionCount: number;
+  };
+  caseQueue: Array<{
+    id: string;
+    missingEvidenceCount: number;
+    missingRequiredEvidenceCount: number;
+    readyForResultEntry: string;
+  }>;
+  finalizationCommands: string[];
+  manualCasesStillRequired: boolean;
+  limitation: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
+const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
+const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
+const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
+const validationCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan";
+const readinessCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness";
+const applyCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply";
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/apply-native-manual-results.ts",
+  "scripts/verify-manual-plan.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.json",
+  "docs/test-cases/manual-native-results.template.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
+] as const;
+
+const sha256File = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const sha256RepoFile = (relativePath: string) => sha256File(path.join(process.cwd(), relativePath));
+const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
+const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256RepoFile(relativePath),
+  }));
+
+const disallowedSources = new Map([
+  [path.resolve(RESULTS_PATH), "candidate must be separate from the live manual-native-results.json target"],
+  [path.resolve(TEMPLATE_PATH), "candidate must not be the manual-native-results.template.json placeholder"],
+  [path.resolve(DRAFT_PATH), "candidate must not be the generated manual-native-results.device-draft.json file"],
+  [path.resolve(APPLY_REPORT_PATH), "candidate must not be a native manual result apply report"],
+  [path.resolve(QUEUE_REPORT_PATH), "candidate must not be a native manual execution queue report"],
+  [path.resolve(OUTPUT_PATH), "candidate must not be a native manual result readiness report"],
+]);
+
+const hasPlaceholderText = (value: unknown): boolean => {
+  if (typeof value === "string") {
+    return /\bTODO\b|待填写|after real-device execution|Draft only|No native\/manual case has been executed yet/i.test(value);
+  }
+  if (Array.isArray(value)) {
+    return value.some(hasPlaceholderText);
+  }
+  if (value && typeof value === "object") {
+    return Object.values(value).some(hasPlaceholderText);
+  }
+  return false;
+};
+
+const assertManualResultsShape = (candidateResults: unknown): string | null => {
+  if (!candidateResults || typeof candidateResults !== "object" || Array.isArray(candidateResults)) {
+    return "candidate must be a manual native result object";
+  }
+  const candidateRecord = candidateResults as {
+    schemaVersion?: unknown;
+    summary?: unknown;
+    results?: unknown;
+  };
+  if (candidateRecord.schemaVersion !== 1) {
+    return "candidate must have schemaVersion 1";
+  }
+  if (!candidateRecord.summary || typeof candidateRecord.summary !== "object" || Array.isArray(candidateRecord.summary)) {
+    return "candidate must include a manual native summary object";
+  }
+  if (!Array.isArray(candidateRecord.results) || candidateRecord.results.length === 0) {
+    return "candidate must include manual native result entries";
+  }
+  for (const [index, result] of candidateRecord.results.entries()) {
+    if (!result || typeof result !== "object" || Array.isArray(result)) {
+      return `candidate result ${index} must be an object`;
+    }
+    const resultRecord = result as {
+      caseId?: unknown;
+      status?: unknown;
+      evidence?: unknown;
+      observations?: unknown;
+    };
+    if (typeof resultRecord.caseId !== "string" || !resultRecord.caseId.trim()) {
+      return `candidate result ${index} must include caseId`;
+    }
+    if (!["pending", "blocked", "failed", "passed"].includes(String(resultRecord.status))) {
+      return `candidate result ${resultRecord.caseId} has invalid status`;
+    }
+    if (!Array.isArray(resultRecord.evidence)) {
+      return `candidate result ${resultRecord.caseId} must include evidence paths`;
+    }
+    if (typeof resultRecord.observations !== "string") {
+      return `candidate result ${resultRecord.caseId} must include observations`;
+    }
+  }
+  return null;
+};
+
+const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
+assert.equal(queueReport.passed, true, "native manual execution queue report must pass before readiness verification");
+assert(
+  queueReport.finalizationCommands.includes(
+    "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+  ),
+  "native manual execution queue must document the safe result apply command",
+);
+const blockedQueueCases = queueReport.caseQueue
+  .filter((queueCase) => queueCase.missingEvidenceCount > 0 || queueCase.readyForResultEntry === "missing_evidence_files")
+  .map((queueCase) => ({
+    id: queueCase.id,
+    missingEvidenceCount: queueCase.missingEvidenceCount,
+    missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
+    readyForResultEntry: queueCase.readyForResultEntry,
+  }));
+const queueEvidenceComplete = queueReport.totals.missingEvidence === 0 && blockedQueueCases.length === 0;
+
+const writeReport = (
+  status: ReadinessStatus,
+  fields: {
+    passed: boolean;
+    candidate?: string | null;
+    candidateSha256?: string;
+    rejectionReason?: string;
+    validationExitCode?: number | null;
+    validationStdout?: string;
+    validationStderr?: string;
+    candidateChecks?: Record<string, boolean | null>;
+  },
+) => {
+  mkdirSync(ARTIFACT_DIR, { recursive: true });
+  const report = {
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
+    passed: fields.passed,
+    status,
+    readyForApply: status === "ready_for_apply",
+    candidate: fields.candidate ?? null,
+    candidateSha256: fields.candidateSha256,
+    target: repoRelative(RESULTS_PATH),
+    queue: {
+      status: queueReport.status,
+      caseCount: queueReport.totals.caseCount,
+      missingEvidence: queueReport.totals.missingEvidence,
+      captureCommandCount: queueReport.totals.captureCommandCount,
+      nextActionCount: queueReport.totals.nextActionCount,
+      queueEvidenceComplete,
+      blockedCases: blockedQueueCases,
+      manualCasesStillRequired: queueReport.manualCasesStillRequired,
+    },
+    candidateChecks: fields.candidateChecks ?? {
+      safeSourcePath: null,
+      regularFile: null,
+      validJson: null,
+      manualResultShape: null,
+      noPlaceholderText: null,
+      hasExecutedResult: null,
+      queueEvidenceComplete,
+      manualPlanValidationPassed: null,
+    },
+    commands: {
+      readinessCommand,
+      validationCommand,
+      applyCommand,
+    },
+    rejectionReason: fields.rejectionReason,
+    validationExitCode: fields.validationExitCode,
+    validationStdoutTail: fields.validationStdout ? commandTail(fields.validationStdout) : [],
+    validationStderrTail: fields.validationStderr ? commandTail(fields.validationStderr) : [],
+    limitation:
+      "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
+  };
+  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+};
+
+const rejectCandidate = (
+  candidate: string,
+  rejectionReason: string,
+  candidateChecks: Record<string, boolean | null>,
+  candidateSha256?: string,
+): never => {
+  writeReport("candidate_rejected", {
+    passed: false,
+    candidate,
+    candidateSha256,
+    rejectionReason,
+    candidateChecks,
+  });
+  throw new Error(rejectionReason);
+};
+
+if (!CANDIDATE_PATH) {
+  writeReport("not_requested", { passed: true });
+  console.log(
+    "Native manual result readiness not requested. Set MANUAL_NATIVE_RESULTS_PATH to a completed candidate file before applying results.",
+  );
+  process.exit(0);
+}
+
+const candidatePath = path.resolve(process.cwd(), CANDIDATE_PATH);
+const candidate = repoRelative(candidatePath);
+const candidateChecks: Record<string, boolean | null> = {
+  safeSourcePath: false,
+  regularFile: false,
+  validJson: false,
+  manualResultShape: false,
+  noPlaceholderText: false,
+  hasExecutedResult: false,
+  queueEvidenceComplete,
+  manualPlanValidationPassed: null,
+};
+
+const disallowedReason = disallowedSources.get(candidatePath);
+if (disallowedReason) {
+  rejectCandidate(candidate, disallowedReason, candidateChecks);
+}
+candidateChecks.safeSourcePath = true;
+
+if (!existsSync(candidatePath)) {
+  rejectCandidate(candidate, `manual native result candidate is missing: ${candidatePath}`, candidateChecks);
+}
+if (lstatSync(candidatePath).isSymbolicLink()) {
+  rejectCandidate(candidate, `manual native result candidate must be a regular file, not a symlink: ${candidatePath}`, candidateChecks);
+}
+if (!statSync(candidatePath).isFile()) {
+  rejectCandidate(candidate, `manual native result candidate must be a file: ${candidatePath}`, candidateChecks);
+}
+candidateChecks.regularFile = true;
+
+let candidateResults: unknown;
+try {
+  candidateResults = readJson<unknown>(candidatePath);
+  candidateChecks.validJson = true;
+} catch {
+  rejectCandidate(candidate, "candidate must be valid JSON", candidateChecks);
+}
+const candidateSha256 = sha256File(candidatePath);
+const shapeError = assertManualResultsShape(candidateResults);
+if (shapeError) {
+  rejectCandidate(candidate, shapeError, candidateChecks, candidateSha256);
+}
+candidateChecks.manualResultShape = true;
+if (hasPlaceholderText(candidateResults)) {
+  rejectCandidate(candidate, "candidate must not contain generated draft, template, or TODO placeholder text", candidateChecks, candidateSha256);
+}
+candidateChecks.noPlaceholderText = true;
+
+const candidateRecord = candidateResults && typeof candidateResults === "object" ? candidateResults as { results?: Array<{ status?: string }> } : {};
+if (
+  Array.isArray(candidateRecord.results) &&
+  candidateRecord.results.length > 0 &&
+  candidateRecord.results.every((result) => result.status === "pending")
+) {
+  rejectCandidate(candidate, "candidate must contain at least one executed manual/native result", candidateChecks, candidateSha256);
+}
+candidateChecks.hasExecutedResult = true;
+
+if (!queueEvidenceComplete) {
+  writeReport("blocked_missing_queue_evidence", {
+    passed: false,
+    candidate,
+    candidateSha256,
+    rejectionReason: "candidate cannot be applied while the native/manual execution queue still has missing evidence files",
+    candidateChecks,
+  });
+  throw new Error("candidate cannot be applied while the native/manual execution queue still has missing evidence files");
+}
+
+const validation = spawnSync("npm", ["run", "test:manual-plan"], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  env: {
+    ...process.env,
+    MANUAL_NATIVE_RESULTS_PATH: candidatePath,
+    MANUAL_NATIVE_RESULTS_ALLOW_OVERRIDE_COMPLETION: "1",
+  },
+  timeout: 120000,
+});
+candidateChecks.manualPlanValidationPassed = validation.status === 0;
+
+if (validation.status !== 0) {
+  writeReport("candidate_rejected", {
+    passed: false,
+    candidate,
+    candidateSha256,
+    rejectionReason: "candidate failed manual native result verification",
+    validationExitCode: validation.status,
+    validationStdout: validation.stdout,
+    validationStderr: validation.stderr,
+    candidateChecks,
+  });
+  throw new Error(`manual native result candidate failed verification: ${candidate}`);
+}
+
+writeReport("ready_for_apply", {
+  passed: true,
+  candidate,
+  candidateSha256,
+  validationExitCode: validation.status,
+  validationStdout: validation.stdout,
+  validationStderr: validation.stderr,
+  candidateChecks,
+});
+console.log(`Native manual result candidate is ready for apply: ${candidate}`);

@@ -275,6 +275,14 @@ For a safer write path, save the completed candidate result JSON outside the liv
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
 ```
 
+Before applying, run the read-only readiness preflight:
+
+```bash
+MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness
+```
+
+It writes `docs/test-cases/native-manual-result-readiness-report.json`, rejects unsafe result sources, placeholder or pending-only candidates, and keeps `readyForApply=false` while the execution queue still has missing evidence files. It does not edit `manual-native-results.json` and must not be treated as completion evidence.
+
 The apply helper first runs `MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan` with its apply-only completion gate, rejects symlink candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, the live `manual-native-results.json`, report-shaped files, and malformed manual result objects as direct sources, and only then replaces `docs/test-cases/manual-native-results.json`. Without `MANUAL_NATIVE_RESULTS_PATH`, it writes a no-op report and does not update the live result file.
 
 Run `npm run test:native-result-apply-negative` before relying on this write path. It rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, verifies post-apply verification failures roll back, then resets the no-op apply report without modifying `manual-native-results.json`.
@@ -317,7 +325,9 @@ npm run test:native-app-launch-prep
 npm run test:native-device-evidence
 npm run test:native-result-draft
 npm run test:native-manual-evidence-gaps
+MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
+npm run test:native-result-readiness
 npm run test:native-result-apply-negative
 npm run test:native-case-evidence
 npm run test:native-manual-runbook

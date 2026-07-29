@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-07-29T19:54:35.542Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-result-readiness.ts",
+      "sha256": "a4eaec22d8128fbaea0b73e5ef53899ed6db2d3265892422422fffdd18e1a01f"
+    },
+    {
+      "file": "scripts/apply-native-manual-results.ts",
+      "sha256": "0b232f33e2e73c2891287277373344a456c8a48daa854dc36b9aff9249d32629"
+    },
+    {
+      "file": "scripts/verify-manual-plan.ts",
+      "sha256": "1765fe35280ff5e1a535d5d84a679b1f08276975a51eddcd6e85bf59b460d85d"
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.json",
+      "sha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.template.json",
+      "sha256": "83117c9984505af7e6441711b7bec88eaf10b1b3e95efd8081980c56c1c3c64e"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.device-draft.json",
+      "sha256": "0aad965d9642aa1af89e7e2fe9c56351340ca2b8aa307ee26457f6a5111b9afb"
+    },
+    {
+      "file": "docs/test-cases/native-manual-execution-queue-report.json",
+      "sha256": "f1a9e5e90a390f6fc6e5dae0456963192c6edbaa3f9ef016fb9232fa206c8a9c"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-apply-report.json",
+      "sha256": "34fba621602540fd20dbf9693fd33d97d2dddff1574a43d129ab3d80985d81aa"
+    }
+  ],
+  "passed": true,
+  "status": "not_requested",
+  "readyForApply": false,
+  "candidate": null,
+  "target": "docs/test-cases/manual-native-results.json",
+  "queue": {
+    "status": "missing_native_manual_evidence",
+    "caseCount": 8,
+    "missingEvidence": 175,
+    "captureCommandCount": 31,
+    "nextActionCount": 8,
+    "queueEvidenceComplete": false,
+    "blockedCases": [
+      {
+        "id": "native-pattern-generated-grid",
+        "missingEvidenceCount": 14,
+        "missingRequiredEvidenceCount": 4,
+        "readyForResultEntry": "missing_evidence_files"
+      },
+      {
+        "id": "native-pattern-downloaded-webp",
+        "missingEvidenceCount": 14,
+        "missingRequiredEvidenceCount": 5,
+        "readyForResultEntry": "missing_evidence_files"
+      },
+      {
+        "id": "native-excel-import",
+        "missingEvidenceCount": 22,
+        "missingRequiredEvidenceCount": 6,
+        "readyForResultEntry": "missing_evidence_files"
+      },
+      {
+        "id": "native-backup-import",
+        "missingEvidenceCount": 42,
+        "missingRequiredEvidenceCount": 11,
+        "readyForResultEntry": "missing_evidence_files"
+      },
+      {
+        "id": "native-export-share-sheets",
+        "missingEvidenceCount": 22,
+        "missingRequiredEvidenceCount": 6,
+        "readyForResultEntry": "missing_evidence_files"
+      },
+      {
+        "id": "native-runtime-responsiveness",
+        "missingEvidenceCount": 21,
+        "missingRequiredEvidenceCount": 8,
+        "readyForResultEntry": "missing_evidence_files"
+      },
+      {
+        "id": "native-zoom-gesture",
+        "missingEvidenceCount": 22,
+        "missingRequiredEvidenceCount": 6,
+        "readyForResultEntry": "missing_evidence_files"
+      },
+      {
+        "id": "human-visual-review",
+        "missingEvidenceCount": 18,
+        "missingRequiredEvidenceCount": 8,
+        "readyForResultEntry": "missing_evidence_files"
+      }
+    ],
+    "manualCasesStillRequired": true
+  },
+  "candidateChecks": {
+    "safeSourcePath": null,
+    "regularFile": null,
+    "validJson": null,
+    "manualResultShape": null,
+    "noPlaceholderText": null,
+    "hasExecutedResult": null,
+    "queueEvidenceComplete": false,
+    "manualPlanValidationPassed": null
+  },
+  "commands": {
+    "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
+    "validationCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
+    "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"
+  },
+  "validationStdoutTail": [],
+  "validationStderrTail": [],
+  "limitation": "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
+}

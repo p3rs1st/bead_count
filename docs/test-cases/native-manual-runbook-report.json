@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T19:37:00.629Z",
+  "generatedAt": "2026-07-29T19:54:34.645Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "a58986313092c23b3bf9bb2985c24ba721c4c6ee7ac0ff77ca945fc0bfea2fd7"
+      "sha256": "91f86b85cfd158e618bbcc3b0e90f7f66f539d8acf8a6ccc74a437f58dc90efb"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "f91a061cc47ba7b318bc71ed14bc1aa46d3e68e520f7558c0942f0c80e3140bf"
+      "sha256": "1a4dfd87ff3b282f67463214dac7857512741ac8eb0a4278d5da753a43ac4514"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "e35dd7a0b5ce4935c3c0904abaf8a78b5b4d98865ae4c67854545e559ef44013"
+      "sha256": "0fab5040408976d35ed7f093a699e0553d7f47571783c0bcec109f3767343c4d"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -27,31 +27,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "b374585e3a353e0db8e613f63bf8848fdb04a58127bdc1a595ab83a08a7720dd"
+      "sha256": "ce3ef479e276b89f7202b8d16917c037b7af7715dff86f1720a77c48754859e6"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "e2ce18e718ab88ad7d72dcaca478283c2c038a6421adb3b2066ed5ddb8ef8d9f"
+      "sha256": "de5b400cf15074b3a942cdaa1c1b7bf303326d9c00f1231f4e0c8ae6dd060ac3"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "43e07bbd41e6a97a360b262788729e1af272adb71cf2f54f971f1e9845203a9e"
+      "sha256": "34fba621602540fd20dbf9693fd33d97d2dddff1574a43d129ab3d80985d81aa"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "34d55ad8ac8631e05d96abdb5d899d5d5b7c9f6256f9ad34ec54a95c87709fd4"
+      "sha256": "5b50441977b431f162757a67b912120aa6412491080c966a237320765664798c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "a017c436386ccc2cb867038ec87973966ca7724d26f383afde7790f36c1ff273"
+      "sha256": "b139f117f0130f7d9ccc3f51ee079e5586faa5f105e235445ac854d9fb6f962e"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "76c4ef806fc708936bcb2eb1d2605f6e56767ff18499e1174043fe92bb88fadf"
+      "sha256": "d8117091699c2486fd819fa205555c4202803fecc1bc872f90e06f7797ac39ac"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "3fd794965ebb623730321f58c82a8158afedd2a26622afd4ea7c6e0106306fea"
+      "sha256": "36040e2682f301c6a12bf4a229479abdeb229061003757b42e533c24b56a5fb7"
     }
   ],
   "passed": true,
@@ -134,6 +134,7 @@
       "docs/test-cases/manual-native-results.device-draft.json",
       "docs/test-cases/native-manual-result-draft-report.json",
       "docs/test-cases/native-manual-result-apply-report.json",
+      "docs/test-cases/native-manual-result-readiness-report.json",
       "docs/test-cases/native-manual-result-apply-negative-report.json",
       "docs/test-cases/native-device-evidence/",
       "docs/test-cases/native-unblocker-report.json",
@@ -169,7 +170,9 @@
       "npm run test:native-case-evidence",
       "npm run test:native-manual-evidence-gaps",
       "npm run test:native-result-draft",
+      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+      "npm run test:native-result-readiness",
       "npm run test:native-result-apply-negative",
       "npm run test:native-manual-handoff",
       "npm run test:native-manual-execution-queue",
@@ -502,6 +505,7 @@
   },
   "apply": {
     "file": "docs/test-cases/native-manual-result-apply-report.json",
+    "readinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
     "negativeReport": "docs/test-cases/native-manual-result-apply-negative-report.json",
     "negativeCaseCount": 12,
     "status": "not_requested",

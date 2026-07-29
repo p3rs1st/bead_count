@@ -32,6 +32,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-design-system.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-handoff.ts",
 ] as const;
 
@@ -270,6 +271,12 @@ const steps: Step[] = [
     purpose:
       "Derive a short real-device native/manual execution queue from the plan, draft, gap, and handoff reports.",
     requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-report.json"],
+  },
+  {
+    id: "native-result-readiness-noop",
+    command: "npm run test:native-result-readiness",
+    purpose: "Verify the manual/native result readiness preflight stays a no-op unless a candidate file is supplied.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-readiness-report.json"],
   },
   {
     id: "android-emulator-probe",

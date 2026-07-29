@@ -181,6 +181,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-design-system.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-handoff.ts",
 ] as const;
 const expectedLocalAuditSteps = [
@@ -215,6 +216,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
   { id: "native-manual-execution-queue", command: "npm run test:native-manual-execution-queue" },
+  { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
 ] as const;
@@ -280,6 +282,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -312,6 +315,17 @@ const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
+] as const;
+const expectedNativeManualResultReadinessSourceSnapshotFiles = [
+  "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/apply-native-manual-results.ts",
+  "scripts/verify-manual-plan.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.json",
+  "docs/test-cases/manual-native-results.template.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
 ] as const;
 const expectedNativeManualApplySourceSnapshotFiles = [
   "scripts/apply-native-manual-results.ts",
@@ -1424,6 +1438,7 @@ const requiredFiles = [
   "scripts/verify-native-manual-handoff.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
@@ -1461,6 +1476,7 @@ const requiredFiles = [
   "docs/test-cases/native-manual-handoff-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
@@ -2432,6 +2448,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
   };
   apply: {
     file: string;
+    readinessReport: string;
     negativeReport: string;
     negativeCaseCount: number;
     status: "not_requested" | "rejected" | "applied";
@@ -2489,6 +2506,9 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     manualCasesStillRequired: boolean;
   };
   apply: {
+    file: string;
+    readinessReport: string;
+    negativeReport: string;
     status: "not_requested" | "rejected" | "applied";
     applied: boolean;
     target: string;
@@ -2498,14 +2518,18 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     packageScript: string;
     evidenceGapScript: string;
     executionQueueScript: string;
+    resultReadinessScript: string;
     localAuditGapStep: string;
     localAuditExecutionQueueStep: string;
+    localAuditResultReadinessStep: string;
     localAuditStep: string;
     completionAuditGapArtifact: string;
     completionAuditExecutionQueueArtifact: string;
+    completionAuditResultReadinessArtifact: string;
     completionAuditArtifact: string;
     completionAuditGapSnapshotKey: string;
     completionAuditExecutionQueueSnapshotKey: string;
+    completionAuditResultReadinessSnapshotKey: string;
     completionAuditSnapshotKey: string;
   };
   caseHandoff: Array<{
@@ -2620,6 +2644,36 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
   target: string;
   validationCommand: string;
   applyCommand: string;
+  limitation: string;
+};
+const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/native-manual-result-readiness-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "not_requested" | "candidate_rejected" | "blocked_missing_queue_evidence" | "ready_for_apply";
+  readyForApply: boolean;
+  candidate: string | null;
+  target: string;
+  queue: {
+    status: string;
+    caseCount: number;
+    missingEvidence: number;
+    captureCommandCount: number;
+    nextActionCount: number;
+    queueEvidenceComplete: boolean;
+    blockedCases: Array<{
+      id: string;
+      missingEvidenceCount: number;
+      missingRequiredEvidenceCount: number;
+      readyForResultEntry: string;
+    }>;
+    manualCasesStillRequired: boolean;
+  };
+  candidateChecks: Record<string, boolean | null>;
+  commands: {
+    readinessCommand: string;
+    validationCommand: string;
+    applyCommand: string;
+  };
   limitation: string;
 };
 const nativeManualResultApplyNegativeReport = JSON.parse(readText("docs/test-cases/native-manual-result-apply-negative-report.json")) as {
@@ -2924,6 +2978,9 @@ assert.equal(localManualNegativeStep.passed, true, "local audit manual negative 
 const localNativeResultApplyNegativeStep = localAuditReport.steps.find((step) => step.id === "native-result-apply-negative");
 assert(localNativeResultApplyNegativeStep, "local audit must include native result apply negative verification");
 assert.equal(localNativeResultApplyNegativeStep.passed, true, "local audit native result apply negative verification must pass");
+const localNativeResultReadinessStep = localAuditReport.steps.find((step) => step.id === "native-result-readiness-noop");
+assert(localNativeResultReadinessStep, "local audit must include native result readiness verification");
+assert.equal(localNativeResultReadinessStep.passed, true, "local audit native result readiness verification must pass");
 assert(
   readText("scripts/verify-local-audit.ts").includes('assertUnique("local audit step ids"') &&
     readText("scripts/verify-local-audit.ts").includes('assertUnique("local audit step commands"') &&
@@ -5105,8 +5162,12 @@ assert(
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-case-evidence") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-manual-evidence-gaps") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
+    ) &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes(
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
     ) &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-result-readiness") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-result-apply-negative") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-manual-handoff") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:completion-audit") &&
@@ -5116,6 +5177,7 @@ assert(
 assert(
   nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/manual-native-results.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-manual-result-apply-report.json") &&
+    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-manual-result-readiness-report.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-manual-result-apply-negative-report.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-device-evidence/") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-fixture-staging-report.json") &&
@@ -5178,6 +5240,11 @@ assert.equal(
   nativeManualRunbookReport.apply.file,
   "docs/test-cases/native-manual-result-apply-report.json",
   "native manual runbook must expose result apply report",
+);
+assert.equal(
+  nativeManualRunbookReport.apply.readinessReport,
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "native manual runbook must expose result readiness report",
 );
 assert.equal(
   nativeManualRunbookReport.apply.negativeReport,
@@ -5402,6 +5469,9 @@ assert(
 );
 assert(
   nativeManualExecutionQueueReport.finalizationCommands.includes(
+    "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
+  ) &&
+    nativeManualExecutionQueueReport.finalizationCommands.includes(
     "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   ) &&
     nativeManualExecutionQueueReport.finalizationCommands.includes("npm run test:completion-audit"),
@@ -5437,6 +5507,82 @@ assert(
     /does not edit manual-native-results\.json/.test(nativeManualExecutionQueueReport.limitation) &&
     /must not be treated as completion evidence/.test(nativeManualExecutionQueueReport.limitation),
   "native manual execution queue limitation must keep completion boundary explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native manual result readiness report",
+  nativeManualResultReadinessReport.sourceSnapshots,
+  expectedNativeManualResultReadinessSourceSnapshotFiles,
+);
+assert.equal(nativeManualResultReadinessReport.passed, true, "native manual result readiness report must pass without a candidate");
+assert.equal(
+  nativeManualResultReadinessReport.status,
+  "not_requested",
+  "native manual result readiness report must stay no-op without a candidate",
+);
+assert.equal(nativeManualResultReadinessReport.readyForApply, false, "native manual result readiness must not be ready without a candidate");
+assert.equal(nativeManualResultReadinessReport.candidate, null, "native manual result readiness no-op report must not have a candidate");
+assert.equal(
+  nativeManualResultReadinessReport.target,
+  "docs/test-cases/manual-native-results.json",
+  "native manual result readiness target changed unexpectedly",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.status,
+  nativeManualExecutionQueueReport.status,
+  "native manual result readiness queue status must match execution queue",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.caseCount,
+  nativeManualExecutionQueueReport.totals.caseCount,
+  "native manual result readiness queue case count mismatch",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.missingEvidence,
+  nativeManualExecutionQueueReport.totals.missingEvidence,
+  "native manual result readiness missing evidence must match execution queue",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.captureCommandCount,
+  nativeManualExecutionQueueReport.totals.captureCommandCount,
+  "native manual result readiness capture command count mismatch",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.nextActionCount,
+  nativeManualExecutionQueueReport.totals.nextActionCount,
+  "native manual result readiness next action count mismatch",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.queueEvidenceComplete,
+  false,
+  "native manual result readiness must keep queue incomplete while evidence is missing",
+);
+assert.deepEqual(
+  nativeManualResultReadinessReport.queue.blockedCases.map((blockedCase) => blockedCase.id),
+  [...expectedNativeDeviceCaseIds],
+  "native manual result readiness must list blocked queue cases",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.manualCasesStillRequired,
+  true,
+  "native manual result readiness must keep manual cases required",
+);
+assert.equal(
+  nativeManualResultReadinessReport.candidateChecks.queueEvidenceComplete,
+  false,
+  "native manual result readiness candidate checks must reflect incomplete queue evidence",
+);
+assert(
+  nativeManualResultReadinessReport.commands.readinessCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&
+    nativeManualResultReadinessReport.commands.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
+    nativeManualResultReadinessReport.commands.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+  "native manual result readiness report must expose readiness, validation, and apply commands",
+);
+assert(
+  /read-only verifier/.test(nativeManualResultReadinessReport.limitation) &&
+    /does not execute native picker/.test(nativeManualResultReadinessReport.limitation) &&
+    /does not edit manual-native-results\.json/.test(nativeManualResultReadinessReport.limitation) &&
+    /must not be treated as completion evidence/.test(nativeManualResultReadinessReport.limitation),
+  "native manual result readiness limitation must keep result-entry boundary explicit",
 );
 assertSourceSnapshotsCurrent(
   "native manual result draft report",
@@ -5702,7 +5848,9 @@ for (const command of [
   "npm run test:native-case-evidence",
   "npm run test:native-manual-evidence-gaps",
   "npm run test:native-result-draft",
+  "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+  "npm run test:native-result-readiness",
   "npm run test:native-result-apply-negative",
   "npm run test:native-manual-handoff",
   "npm run test:native-manual-execution-queue",
@@ -5807,6 +5955,21 @@ assert.equal(
   "docs/test-cases/manual-native-results.json",
   "native manual handoff apply target changed unexpectedly",
 );
+assert.equal(
+  nativeManualHandoffReport.apply.file,
+  "docs/test-cases/native-manual-result-apply-report.json",
+  "native manual handoff must expose result apply report",
+);
+assert.equal(
+  nativeManualHandoffReport.apply.readinessReport,
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "native manual handoff must expose result readiness report",
+);
+assert.equal(
+  nativeManualHandoffReport.apply.negativeReport,
+  "docs/test-cases/native-manual-result-apply-negative-report.json",
+  "native manual handoff must expose result apply negative report",
+);
 for (const requiredCase of requiredApplyNegativeCases) {
   assert(
     nativeManualHandoffReport.apply.rejectedCandidateCases.includes(requiredCase),
@@ -5829,6 +5992,11 @@ assert.equal(
   "native manual handoff must expose execution queue package script",
 );
 assert.equal(
+  nativeManualHandoffReport.auditIntegration.resultReadinessScript,
+  "test:native-result-readiness",
+  "native manual handoff must expose result readiness package script",
+);
+assert.equal(
   nativeManualHandoffReport.auditIntegration.localAuditGapStep,
   "native-manual-evidence-gaps",
   "native manual handoff must expose evidence gap local audit step",
@@ -5837,6 +6005,11 @@ assert.equal(
   nativeManualHandoffReport.auditIntegration.localAuditExecutionQueueStep,
   "native-manual-execution-queue",
   "native manual handoff must expose execution queue local audit step",
+);
+assert.equal(
+  nativeManualHandoffReport.auditIntegration.localAuditResultReadinessStep,
+  "native-result-readiness-noop",
+  "native manual handoff must expose result readiness local audit step",
 );
 assert.equal(
   nativeManualHandoffReport.auditIntegration.localAuditStep,
@@ -5854,6 +6027,11 @@ assert.equal(
   "native manual handoff must expose completion audit execution queue artifact",
 );
 assert.equal(
+  nativeManualHandoffReport.auditIntegration.completionAuditResultReadinessArtifact,
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "native manual handoff must expose completion audit result readiness artifact",
+);
+assert.equal(
   nativeManualHandoffReport.auditIntegration.completionAuditArtifact,
   "docs/test-cases/native-manual-handoff-report.json",
   "native manual handoff must expose completion audit artifact",
@@ -5867,6 +6045,11 @@ assert.equal(
   nativeManualHandoffReport.auditIntegration.completionAuditExecutionQueueSnapshotKey,
   "nativeManualExecutionQueue",
   "native manual handoff must expose completion audit execution queue snapshot key",
+);
+assert.equal(
+  nativeManualHandoffReport.auditIntegration.completionAuditResultReadinessSnapshotKey,
+  "nativeManualResultReadiness",
+  "native manual handoff must expose completion audit result readiness snapshot key",
 );
 assert.equal(
   nativeManualHandoffReport.auditIntegration.completionAuditSnapshotKey,
@@ -7120,6 +7303,7 @@ const report = {
       nativeManualExecutionQueue: nativeManualExecutionQueueReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultApply: nativeManualResultApplyReport.sourceSnapshots,
+      nativeManualResultReadiness: nativeManualResultReadinessReport.sourceSnapshots,
       nativeManualResultApplyNegative: nativeManualResultApplyNegativeReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
@@ -7269,6 +7453,14 @@ const report = {
       target: nativeManualResultApplyReport.target,
     },
     nativeManualResultApplyLimitation: nativeManualResultApplyReport.limitation,
+    nativeManualResultReadinessStatus: {
+      status: nativeManualResultReadinessReport.status,
+      readyForApply: nativeManualResultReadinessReport.readyForApply,
+      queueMissingEvidence: nativeManualResultReadinessReport.queue.missingEvidence,
+      blockedCaseCount: nativeManualResultReadinessReport.queue.blockedCases.length,
+      target: nativeManualResultReadinessReport.target,
+    },
+    nativeManualResultReadinessLimitation: nativeManualResultReadinessReport.limitation,
     nativeManualResultApplyNegativeStatus: {
       passed: nativeManualResultApplyNegativeReport.passed,
       caseCount: nativeManualResultApplyNegativeReport.caseCount,

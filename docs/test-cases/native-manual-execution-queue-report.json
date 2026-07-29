@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T19:37:01.201Z",
+  "generatedAt": "2026-07-29T19:54:35.216Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "1b2743f91bec11c9b10df801315a2aac9dad3a0f64c8a30e851f2fa839c2dae6"
+      "sha256": "d36ff1e376007e1f862975b2c9cb1cf8de44bb832108e963afcf0764dc1e6a95"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,15 +11,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "b374585e3a353e0db8e613f63bf8848fdb04a58127bdc1a595ab83a08a7720dd"
+      "sha256": "ce3ef479e276b89f7202b8d16917c037b7af7715dff86f1720a77c48754859e6"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "e2ce18e718ab88ad7d72dcaca478283c2c038a6421adb3b2066ed5ddb8ef8d9f"
+      "sha256": "de5b400cf15074b3a942cdaa1c1b7bf303326d9c00f1231f4e0c8ae6dd060ac3"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "ce82cb05c86d788ae61ca17153a61632be493fa5f24934283c318fbedf317354"
+      "sha256": "42fea0a8cea4af799613762e459b4c8ab31e4e8a0afd4d6e35fbc4c91e171e54"
     }
   ],
   "passed": true,
@@ -377,6 +377,7 @@
   ],
   "finalizationCommands": [
     "npm run test:native-manual-evidence-gaps",
+    "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
     "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
     "npm run test:native-manual-handoff",
     "npm run test:manual-plan",
