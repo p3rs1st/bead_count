@@ -1315,6 +1315,24 @@ export default function App() {
     notify('已填入查询颜色', `${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。`, 'info');
   };
 
+  const fillQueryPatternDemandToBatch = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    if (!queryColor) {
+      notify('无法补齐图纸缺口', '请先选择或输入有效的 MARD/COCO 色号。', 'error');
+      return;
+    }
+    const combinedMissing = queryPatternDemand?.combinedMissing ?? 0;
+    if (combinedMissing <= 0) {
+      notify('图纸缺口已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸不需要补货。`, 'info');
+      return;
+    }
+    setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${combinedMissing}`);
+    setBatchDelta('');
+    notify('已填入图纸缺口', `${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。`, 'info');
+  };
+
   const clearQueryColor = () => {
     if (isActionBlockedByBusy()) {
       return;
@@ -2408,6 +2426,16 @@ export default function App() {
                   onPress={fillQueryColorToBatch}
                 >
                   <Text style={[styles.compactSecondaryButtonText, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButtonText]}>补齐</Text>
+                </Pressable>
+                <Pressable
+                  style={[styles.compactSecondaryButton, (!queryColor || !queryPatternDemand?.combinedMissing || isBusy) && styles.disabledButton]}
+                  disabled={!queryColor || !queryPatternDemand?.combinedMissing || isBusy}
+                  accessibilityRole="button"
+                  accessibilityLabel="填入查询颜色图纸缺口到批量输入"
+                  accessibilityState={{ disabled: !queryColor || !queryPatternDemand?.combinedMissing || isBusy, busy: isBusy }}
+                  onPress={fillQueryPatternDemandToBatch}
+                >
+                  <Text style={[styles.compactSecondaryButtonText, (!queryColor || !queryPatternDemand?.combinedMissing || isBusy) && styles.disabledButtonText]}>补图纸</Text>
                 </Pressable>
                 <Pressable
                   style={[styles.compactSecondaryButton, (!hasQueryInput || isBusy) && styles.disabledButton]}

@@ -3068,6 +3068,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
+  await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toHaveAttribute("aria-disabled", "true");
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 回退").click();
@@ -3086,6 +3087,13 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("1 张未扣减图纸共需 10 个");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("按全部制作还缺 4 个 · 1 张单独制作会缺");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("库存不足图纸 需 10 个 · 单张缺 4");
+  await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).not.toHaveAttribute("aria-disabled", "true");
+  await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
+  await expect(operationNotice(page)).toContainText("已填入图纸缺口");
+  await expect(operationNotice(page)).toContainText("M C5 / C H07 按当前未扣减图纸还缺 4 个。");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +4");
 
   await page.getByText("图纸", { exact: true }).click();
   const beforePatternExportFailure = await snapshotActiveAccountData(page);
@@ -3191,6 +3199,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail inventory edit also updates the query result",
         "query result shows selected color demand from active patterns",
         "query result excludes deducted patterns from active demand",
+        "query result pattern shortage fill is disabled when the selected color has no active pattern shortage",
+        "query result pattern shortage can be copied into batch inventory input",
+        "query result pattern shortage copy notice summarizes the selected color and missing bead total",
         "pattern detail modal exposes a stable label",
         "pattern deduct action and dialog are labelled as deduct instead of select",
         "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",

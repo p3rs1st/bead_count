@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T11:55:48.340Z",
+  "generatedAt": "2026-07-29T12:01:55.604Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "11d28b7863b08b898a2f60dfe0b2d06479eb673850845c7fc8d2ce87e5b8decc"
+      "sha256": "5bf8c0de65dd516d87f22e3f9aab79e5da8425cb74b368098d1f043b3f7e5418"
     },
     {
       "file": "App.tsx",
-      "sha256": "88ff7a3ddf102e4ec3d4b2a75766bfa93cd87a2a8316f74a450a6102edef9a06"
+      "sha256": "fa8ac651386c3c8ab40099aba73729221ef79febdfe8f5546357f92c394c19bf"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "60e86707db803d41ca062a0d757e72c624801ab658da877cce060c188caad6b5"
+      "sha256": "81726284bcc8368cf39efc93fa3828563808bdb5ad5e5827925a78b6ed7b4436"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 31947,
+      "bytes": 32786,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 32874,
+      "bytes": 34257,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 33669,
+      "bytes": 33925,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 25714,
+      "bytes": 25791,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 30615,
+      "bytes": 31135,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 32272,
+      "bytes": 31151,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 67708,
+      "bytes": 70764,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 64491,
+      "bytes": 63935,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 58850,
+      "bytes": 59646,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 60488,
+      "bytes": 63762,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 80167,
+      "bytes": 72233,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 67212,
+      "bytes": 56805,
       "width": 1081,
       "height": 1999
     }
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 78,
+      "checkedCount": 81,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 78,
+      "checkedCount": 81,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1389,6 +1389,9 @@
           "pattern detail inventory edit also updates the query result",
           "query result shows selected color demand from active patterns",
           "query result excludes deducted patterns from active demand",
+          "query result pattern shortage fill is disabled when the selected color has no active pattern shortage",
+          "query result pattern shortage can be copied into batch inventory input",
+          "query result pattern shortage copy notice summarizes the selected color and missing bead total",
           "pattern deduct action and dialog are labelled as deduct instead of select",
           "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
           "pattern action and delete confirmation dialogs expose stable labels",
