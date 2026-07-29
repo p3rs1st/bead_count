@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-29T22:53:26.256Z",
+  "generatedAt": "2026-07-29T23:09:15.970Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "af0ec51824f5c622dfede8d32b40ffc037babd7e0e7bed14fc24466827cc3b12"
+      "sha256": "bef46451c59b802e298b64b2a721574e3125c41fd21b16010f62f89a4c556ee6"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "1765fe35280ff5e1a535d5d84a679b1f08276975a51eddcd6e85bf59b460d85d"
+      "sha256": "d9b79b7d409cf7c5d954235fcc5a3319c725622b1d77858401cd4b0ba29d8a2f"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 69,
+  "caseCount": 70,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1298:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1316:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -1526,6 +1526,28 @@
       ],
       "stderrTail": [
         "    at Module.load (node:internal/modules/cjs/loader:1465:32) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-notes-missing-reviewed-evidence-path",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed notes Reviewed evidence files must list docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy\\.png",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",

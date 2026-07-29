@@ -1004,6 +1004,7 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
   const searchableText = `${result.observations}\n${notesText}`
     .split(/\r?\n/)
     .filter((line) => !/^\s*E\d+:\s/.test(line))
+    .filter((line) => !/^\s*docs\/test-cases\//.test(line))
     .join("\n");
   for (const requirement of requirements) {
     assert(
@@ -1041,6 +1042,22 @@ const assertPassedCaseNotesProvenance = (result: ManualResult) => {
     /(^|\n)\s*Reviewed evidence files\s*:/i.test(notesText),
     `${result.caseId} passed notes must include Reviewed evidence files list`,
   );
+};
+
+const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
+  const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
+  const nativeEvidencePaths = result.evidence.filter(
+    (evidencePath) =>
+      evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) &&
+      evidencePath.includes(result.caseId) &&
+      !isCaseNotesEvidencePath(result.caseId, evidencePath),
+  );
+  for (const evidencePath of nativeEvidencePaths) {
+    assert(
+      notesText.includes(evidencePath),
+      `${result.caseId} passed notes Reviewed evidence files must list ${evidencePath}`,
+    );
+  }
 };
 
 const assertPassedEnvironmentCoverage = ({ caseId, environment }: EnvironmentContext) => {
@@ -1188,6 +1205,7 @@ for (const result of results.results) {
       );
       assertPassedEnvironmentCoverage(result);
       assertPassedCaseNotesProvenance(result);
+      assertPassedReviewedEvidenceFilesCoverage(result);
       assertPassedRequiredEvidenceChecklistCoverage(result, plannedCase);
       assertPassedCaseOutcomeCoverage(result);
     }

@@ -453,6 +453,7 @@ const makeCaseNotesEvidence = (
   content = passedNotesByCase[caseId],
   includeChecklist = true,
   includeReviewedEvidenceFiles = true,
+  reviewedEvidenceFiles: string[] = [],
 ) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
@@ -460,7 +461,7 @@ const makeCaseNotesEvidence = (
     "Reviewed evidence files:",
     ...BASE_DEVICE_EVIDENCE,
     `docs/test-cases/native-device-evidence/${caseId}-notes.txt`,
-    `docs/test-cases/native-device-evidence/${caseId}-case-specific-media`,
+    ...reviewedEvidenceFiles,
   ].join("\n");
   const contentWithReviewedEvidence = includeReviewedEvidenceFiles ? `${content.trimEnd()}\n${reviewedEvidence}\n` : content;
   writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence) : contentWithReviewedEvidence);
@@ -472,6 +473,7 @@ const makeTempCaseNotesEvidence = (
   content = passedNotesByCase[caseId],
   includeChecklist = true,
   includeReviewedEvidenceFiles = true,
+  reviewedEvidenceFiles: string[] = [],
 ) => {
   const notesPath = path.join(TEMP_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
@@ -479,7 +481,7 @@ const makeTempCaseNotesEvidence = (
     "Reviewed evidence files:",
     ...BASE_DEVICE_EVIDENCE,
     `docs/test-cases/native-device-evidence/${caseId}-notes.txt`,
-    `docs/test-cases/native-device-evidence/${caseId}-case-specific-media`,
+    ...reviewedEvidenceFiles,
   ].join("\n");
   const contentWithReviewedEvidence = includeReviewedEvidenceFiles ? `${content.trimEnd()}\n${reviewedEvidence}\n` : content;
   writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence) : contentWithReviewedEvidence);
@@ -626,24 +628,27 @@ const makeCompleteCaseSpecificVisualEvidence = (caseId: string) =>
       ? makeZoomGestureEvidence(caseId)
     : makeCaseSpecificVisualEvidence(caseId);
 const makeCleanPassedEvidenceFor = (caseId: string) => {
-  const notesEvidence = makeCaseNotesEvidence(caseId);
   if (caseId === "human-visual-review") {
     ensureTemporaryBaseDeviceEvidence();
+    const visualReviewScreenEvidence = makeVisualReviewScreenEvidence();
+    const notesEvidence = makeCaseNotesEvidence(caseId, passedNotesByCase[caseId], true, true, visualReviewScreenEvidence);
     return [
       ...BASE_DEVICE_EVIDENCE,
       ...cleanPassedEvidence,
       "docs/test-cases/visual-review-report.json",
       "docs/test-cases/web-visual-review-report.json",
       notesEvidence,
-      ...makeVisualReviewScreenEvidence(),
+      ...visualReviewScreenEvidence,
     ];
   }
   ensureTemporaryBaseDeviceEvidence();
+  const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(caseId);
+  const notesEvidence = makeCaseNotesEvidence(caseId, passedNotesByCase[caseId], true, true, caseSpecificEvidence);
   return [
     ...BASE_DEVICE_EVIDENCE,
     ...cleanPassedEvidence,
     notesEvidence,
-    ...makeCompleteCaseSpecificVisualEvidence(caseId),
+    ...caseSpecificEvidence,
   ];
 };
 const markSummaryPassed = (results: ManualResults) => {
@@ -1195,6 +1200,7 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
       target.evidence = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
@@ -1224,6 +1230,7 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
       target.evidence = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
@@ -1254,6 +1261,7 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
       target.evidence = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
@@ -1744,20 +1752,25 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      const notesEvidence = makeCaseNotesEvidence(
+        target.caseId,
+        [
+          "Tester: negative verifier",
+          "Executed at: 2026-07-28T00:30:00Z",
+          `Environment: ${PASSED_ENVIRONMENT}`,
+          "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+          "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.",
+        ].join("\n"),
+        true,
+        true,
+        caseSpecificEvidence,
+      );
       target.evidence = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
-        makeCaseNotesEvidence(
-          target.caseId,
-          [
-            "Tester: negative verifier",
-            "Executed at: 2026-07-28T00:30:00Z",
-            `Environment: ${PASSED_ENVIRONMENT}`,
-            "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
-            "grid-color-count recognition completed on native, but this intentionally weak note omits the required F2 per-color count assertion while mentioning B2=30 and C5=15.",
-          ].join("\n"),
-        ),
-        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
+        notesEvidence,
+        ...caseSpecificEvidence,
       ];
     },
   },
@@ -1774,11 +1787,12 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
       assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
       target.evidence = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
-        makeCaseNotesEvidence(target.caseId, passedNotesByCase[target.caseId], false),
-        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
+        makeCaseNotesEvidence(target.caseId, passedNotesByCase[target.caseId], false, true, caseSpecificEvidence),
+        ...caseSpecificEvidence,
       ];
     },
   },
@@ -1795,6 +1809,7 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-excel-import");
       assert(target, "native-excel-import result must exist");
+      const caseSpecificEvidence = makeExcelImportEvidence(target.caseId);
       target.evidence = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
@@ -1809,8 +1824,11 @@ const negativeCases: NegativeCase[] = [
             "The missing-amount workbook ignored missing, zero, and fractional rows and applied only the valid B2 +6 row. The empty Excel import showed a failure notice and inventory stayed unchanged.",
             "DocumentPicker behavior, busy labels, and responsiveness were observed during Excel imports with no silent hang.",
           ].join("\n"),
+          true,
+          true,
+          caseSpecificEvidence,
         ),
-        ...makeExcelImportEvidence(target.caseId),
+        ...caseSpecificEvidence,
       ];
     },
   },
@@ -1827,6 +1845,9 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-backup-import");
       assert(target, "native-backup-import result must exist");
+      const caseSpecificEvidence = target.evidence.filter(
+        (evidencePath) => evidencePath.startsWith("docs/test-cases/native-device-evidence/") && evidencePath.includes(target.caseId),
+      );
       makeCaseNotesEvidence(
         target.caseId,
         [
@@ -1842,6 +1863,9 @@ const negativeCases: NegativeCase[] = [
           "The incompatible-version backup showed the incompatible format failure notice and left inventory, patterns, and active account unchanged.",
           "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
         ].join("\n"),
+        true,
+        true,
+        caseSpecificEvidence,
       );
     },
   },
@@ -1858,6 +1882,9 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-backup-import");
       assert(target, "native-backup-import result must exist");
+      const caseSpecificEvidence = target.evidence.filter(
+        (evidencePath) => evidencePath.startsWith("docs/test-cases/native-device-evidence/") && evidencePath.includes(target.caseId),
+      );
       makeCaseNotesEvidence(
         target.caseId,
         [
@@ -1873,6 +1900,9 @@ const negativeCases: NegativeCase[] = [
           "The incompatible-version backup showed the incompatible format failure notice and left inventory, patterns, and active account unchanged.",
           "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
         ].join("\n"),
+        true,
+        true,
+        caseSpecificEvidence,
       );
     },
   },
@@ -1889,6 +1919,9 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-backup-import");
       assert(target, "native-backup-import result must exist");
+      const caseSpecificEvidence = target.evidence.filter(
+        (evidencePath) => evidencePath.startsWith("docs/test-cases/native-device-evidence/") && evidencePath.includes(target.caseId),
+      );
       makeCaseNotesEvidence(
         target.caseId,
         [
@@ -1901,6 +1934,9 @@ const negativeCases: NegativeCase[] = [
           "The dirty backup sanitization filtered fractional, negative, unknown, invalid, and empty rows, while the valid dirty backup pattern 脏备份图纸 remained available.",
           "The incomplete backup showed a failure notice and the inventory, patterns, and active account stayed unchanged.",
         ].join("\n"),
+        true,
+        true,
+        caseSpecificEvidence,
       );
     },
   },
@@ -1966,6 +2002,43 @@ const negativeCases: NegativeCase[] = [
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15.",
           ].join("\n"),
         ),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-notes-missing-reviewed-evidence-path",
+    expectedError: /passed notes Reviewed evidence files must list docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy\.png/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const notesEvidence = makeCaseNotesEvidence(
+        target.caseId,
+        [
+          "Tester: negative verifier",
+          "Executed at: 2026-07-28T00:30:00Z",
+          `Environment: ${PASSED_ENVIRONMENT}`,
+          "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+          "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          "Reviewed evidence files:",
+          ...BASE_DEVICE_EVIDENCE,
+          ...cleanPassedEvidence,
+          `docs/test-cases/native-device-evidence/${target.caseId}-notes.txt`,
+        ].join("\n"),
+        true,
+        false,
+      );
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        notesEvidence,
         ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];
     },
