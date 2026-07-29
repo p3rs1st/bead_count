@@ -182,6 +182,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "duplicate account rename shows failure notice and preserves account name",
     "renamed account appears in account list and old name is removed",
     "account rename save failure keeps editable name and restores account list",
+    "account rename save failure preserves active account data snapshot",
     "account rename name input can be cleared after save failure",
     "account rename clear notice confirms cleared pending name",
     "account rename inline controls expose explicit cancel and save labels",
@@ -191,6 +192,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account delete confirmation summarizes inventory and pattern impact",
     "account delete cancel closes confirmation without deleting the account",
     "account delete save failure keeps confirmation open and restores account list",
+    "account delete save failure preserves active account data snapshot",
     "account delete confirmation dialog exposes a stable label",
     "account delete shows busy state while local persistence is pending",
     "account delete cancel is disabled while local persistence is pending",
@@ -471,7 +473,10 @@ const completionNoticeCoverage = [
     id: "account-rename-save-failure",
     action: "account rename save failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
-    checkedItem: "account rename save failure keeps editable name and restores account list",
+    checkedItems: [
+      "account rename save failure keeps editable name and restores account list",
+      "account rename save failure preserves active account data snapshot",
+    ],
   },
   {
     id: "account-rename-clear-after-failure",
@@ -483,7 +488,10 @@ const completionNoticeCoverage = [
     id: "account-delete-save-failure",
     action: "account delete save failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
-    checkedItem: "account delete save failure keeps confirmation open and restores account list",
+    checkedItems: [
+      "account delete save failure keeps confirmation open and restores account list",
+      "account delete save failure preserves active account data snapshot",
+    ],
   },
   {
     id: "excel-import",

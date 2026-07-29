@@ -1580,6 +1580,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
+  const beforeAccountRenameFailure = await snapshotActiveAccountData(page);
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
     let failNextStateSave = true;
@@ -1610,6 +1611,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
     };
     return saved.accounts?.map((account) => account.name) ?? [];
   }, STORAGE_KEY)).resolves.toEqual(["主账号", "备用账号", "临时账号", "达标账号"]);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeAccountRenameFailure);
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
@@ -1641,6 +1643,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
   await page.getByLabel("旅行备用 删除").click();
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
+  const beforeAccountDeleteFailure = await snapshotActiveAccountData(page);
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
     let failNextStateSave = true;
@@ -1671,6 +1674,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
     };
     return saved.accounts?.map((account) => account.name) ?? [];
   }, STORAGE_KEY)).resolves.toEqual(["主账号", "旅行备用", "临时账号", "达标账号"]);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeAccountDeleteFailure);
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
@@ -1731,6 +1735,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "duplicate account rename shows failure notice and preserves account name",
         "renamed account appears in account list and old name is removed",
         "account rename save failure keeps editable name and restores account list",
+        "account rename save failure preserves active account data snapshot",
         "account rename name input can be cleared after save failure",
         "account rename clear notice confirms cleared pending name",
         "account rename inline controls expose explicit cancel and save labels",
@@ -1740,6 +1745,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account delete confirmation summarizes inventory and pattern impact",
         "account delete cancel closes confirmation without deleting the account",
         "account delete save failure keeps confirmation open and restores account list",
+        "account delete save failure preserves active account data snapshot",
         "account delete confirmation dialog exposes a stable label",
         "account delete shows busy state while local persistence is pending",
         "account delete cancel is disabled while local persistence is pending",

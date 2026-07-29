@@ -451,7 +451,10 @@ const expectedCompletionNoticeEvidence = [
     id: "account-rename-save-failure",
     action: "account rename save failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
-    checkedItem: "account rename save failure keeps editable name and restores account list",
+    checkedItems: [
+      "account rename save failure keeps editable name and restores account list",
+      "account rename save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
@@ -465,7 +468,10 @@ const expectedCompletionNoticeEvidence = [
     id: "account-delete-save-failure",
     action: "account delete save failure",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
-    checkedItem: "account delete save failure keeps confirmation open and restores account list",
+    checkedItems: [
+      "account delete save failure keeps confirmation open and restores account list",
+      "account delete save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
