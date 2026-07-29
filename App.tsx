@@ -1165,6 +1165,7 @@ export default function App() {
   const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
   const normalizedAccountCocoSearch = normalizeCocoCode(accountSearchTerm);
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
+  const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const filteredAccounts = useMemo(
     () => state?.accounts.filter((account) => {
       if (!hasAccountSearch) {
@@ -3570,14 +3571,14 @@ export default function App() {
               </Pressable>
             </View>
             <Pressable
-              style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
-              disabled={isBusy}
+              style={[styles.primaryButtonWide, isAccountCreateDisabled && styles.disabledButton]}
+              disabled={isAccountCreateDisabled}
               accessibilityRole="button"
               accessibilityLabel="创建账号并切换"
-              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              accessibilityState={{ disabled: isAccountCreateDisabled, busy: isBusy }}
               onPress={addAccount}
             >
-              <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>创建并切换</Text>
+              <Text style={[styles.primaryButtonText, isAccountCreateDisabled && styles.disabledButtonText]}>创建并切换</Text>
             </Pressable>
           </View>
         ) : null}

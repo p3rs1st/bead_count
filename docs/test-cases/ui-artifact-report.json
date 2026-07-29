@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T17:24:47.116Z",
+  "generatedAt": "2026-07-29T17:36:10.195Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6371007220c8169a3ac55dcb8825c77bff2d60f99039607b2d1e2957b233da7f"
+      "sha256": "17956e2461db280ade80b1140bfe6c2b179d6bc476203a35efa4fe65e29dd387"
     },
     {
       "file": "App.tsx",
-      "sha256": "0da9accd2e50a3485b4e09bfdbd549bd0e4a2cc761a040f95214d1161f7c7b04"
+      "sha256": "9b552c431fa474d35146daa477e73e7247f8b6c66af372b8b7c3392ebd38626c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "abcf596b940632d033e7013760473689590b59b69025f9599575abc75d51ce55"
+      "sha256": "50448a94eb1478f3200952f7cf24113b58ea56f14207e26585f0c2f42b4f5b50"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34098,
+      "bytes": 33255,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 32654,
+      "bytes": 31829,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35355,
+      "bytes": 35411,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31191,
+      "bytes": 31192,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125527,
+      "bytes": 127527,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71607,
+      "bytes": 68577,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 81045,
+      "bytes": 77874,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 466482,
+      "bytes": 468224,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 112,
+      "checkedCount": 113,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 112,
+      "checkedCount": 113,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1023,7 +1023,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 50
+        "sourceCheckCount": 52
       }
     ],
     "busyInteractionReports": [
@@ -1366,6 +1366,7 @@
           "account creation save failure keeps typed name and active account",
           "account creation exposes an explicit create-and-switch label",
           "account creation completion summarizes empty account totals",
+          "blank account creation keeps create action disabled",
           "new account name input can be cleared after save failure",
           "new account name clear notice confirms cleared pending name",
           "account switch save failure keeps active account and transient inputs",

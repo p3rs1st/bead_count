@@ -1636,12 +1636,15 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("账号", { exact: true }).click();
   const newAccountNameInput = page.getByPlaceholder("新账号名称");
   const newAccountNameClearButton = page.getByLabel("清空新账号名称");
+  const createAndSwitchAccountButton = page.getByRole("button", { name: "创建账号并切换" });
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("失败账号");
   await expect(newAccountNameClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
   const beforeAccountCreateFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟账号创建保存失败");
-  await page.getByRole("button", { name: "创建账号并切换" }).click();
+  await createAndSwitchAccountButton.click();
   await expect(operationNotice(page)).toContainText("保存账号");
   await expect(operationNotice(page)).toContainText("模拟账号创建保存失败");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
@@ -1666,8 +1669,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已清空待创建账号名称。");
   await expect(newAccountNameInput).toHaveValue("");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("新账号");
-  await page.getByRole("button", { name: "创建账号并切换" }).click();
+  await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
+  await createAndSwitchAccountButton.click();
   await expect(operationNotice(page)).toContainText("账号已创建");
   await expect(operationNotice(page)).toContainText("新账号 · 0 色、0 个拼豆、0 张图纸、0 个图纸用量");
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
@@ -1896,6 +1901,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation and switch through UI",
         "account creation exposes an explicit create-and-switch label",
         "account creation completion summarizes empty account totals",
+        "blank account creation keeps create action disabled",
         "account switch save failure keeps active account and transient inputs",
         "account switch save failure preserves active account data snapshot",
         "account switch controls expose current-account selected state",
@@ -1970,14 +1976,14 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("已恢复账号列表。");
   await expect(accountSearchInput).toHaveValue("");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
+  const createAndSwitchAccountButton = page.getByRole("button", { name: "创建账号并切换" });
   await page.getByPlaceholder("新账号名称").fill("   ");
-  await page.getByRole("button", { name: "创建账号并切换" }).click();
-  await expect(operationNotice(page)).toContainText("无法创建账号");
-  await expect(operationNotice(page)).toContainText("账号名称不能为空。");
+  await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveCount(0);
   await page.getByPlaceholder("新账号名称").fill("备用账号");
-  await page.getByRole("button", { name: "创建账号并切换" }).click();
+  await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
+  await createAndSwitchAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
@@ -2179,7 +2185,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search result cards show the matched account, inventory, or pattern source",
         "account search empty state is explicit",
         "account search can be cleared",
-        "blank account creation shows failure notice and does not create a fallback account",
+        "blank account creation keeps create action disabled",
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account rename shows failure notice and preserves account name",
         "unchanged account rename exits edit mode without saving",

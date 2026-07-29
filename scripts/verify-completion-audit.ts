@@ -819,7 +819,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 50,
+    sourceCheckCount: 52,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -1124,6 +1124,7 @@ const expectedFeatureEntryEvidence = [
       "account creation save failure keeps typed name and active account",
       "account creation exposes an explicit create-and-switch label",
       "account creation completion summarizes empty account totals",
+      "blank account creation keeps create action disabled",
       "new account name input can be cleared after save failure",
       "new account name clear notice confirms cleared pending name",
       "account switch save failure keeps active account and transient inputs",
@@ -6015,7 +6016,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "支持切换账号、重命名和安全删除账号",
     evidence: [
-      "tests/web-ui.spec.ts verifies account switching, account creation, blank-name create rejection, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename with explicit cancel and save labels, blank-name rename save disabling, account-delete impact summaries, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling with visible reason copy",
+      "tests/web-ui.spec.ts verifies account switching, account creation, blank-name create disabling, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename with explicit cancel and save labels, blank-name rename save disabling, account-delete impact summaries, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling with visible reason copy",
       "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
     ],
