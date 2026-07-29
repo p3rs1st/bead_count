@@ -2414,10 +2414,11 @@ export default function App() {
               const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);
               const accountPatternBeads = totalPatternsBeads(accountData.patterns);
               const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);
+              const isActiveAccount = account.id === state.activeAccountId;
               return (
                 <View
                   key={account.id}
-                  style={[styles.accountCard, account.id === state.activeAccountId && styles.accountRowActive]}
+                  style={[styles.accountCard, isActiveAccount && styles.accountRowActive]}
                 >
                   {isEditing ? (
                     <View style={styles.accountEditArea}>
@@ -2471,15 +2472,16 @@ export default function App() {
                     <>
                       <Pressable
                         style={[styles.accountMain, isBusy && styles.disabledButton]}
-                        accessibilityLabel={`${account.name} 切换`}
+                        accessibilityLabel={isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}
                         disabled={isBusy}
                         accessibilityRole="button"
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        accessibilityState={{ selected: isActiveAccount, disabled: isBusy, busy: isBusy }}
+                        aria-selected={isActiveAccount}
                         onPress={() => switchAccount(account.id)}
                       >
                         <View style={styles.accountTitleRow}>
                           <Text style={styles.itemTitle}>{account.name}</Text>
-                          {account.id === state.activeAccountId ? <Text style={styles.activeBadge}>当前</Text> : null}
+                          {isActiveAccount ? <Text style={styles.activeBadge}>当前</Text> : null}
                         </View>
                         <Text style={styles.itemMeta}>
                           {accountData.inventory.length} 色 · {accountTotalBeads} 个 · {accountData.patterns.length} 张图纸

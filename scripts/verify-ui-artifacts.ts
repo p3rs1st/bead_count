@@ -137,6 +137,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account creation and switch through UI",
     "account creation exposes an explicit create-and-switch label",
     "account switch save failure keeps active account and transient inputs",
+    "account switch controls expose current-account selected state",
     "transient inventory inputs reset after account switch",
     "account switch resets inventory filter to all",
     "account switch resets pattern filter to all",
@@ -762,6 +763,9 @@ const busyProtectedActionCoverage = [
     completionFeedback: "账号已创建",
     sourceChecks: [
       "style={[styles.accountMain, isBusy && styles.disabledButton]}",
+      "accessibilityLabel={isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}",
+      "accessibilityState={{ selected: isActiveAccount, disabled: isBusy, busy: isBusy }}",
+      "aria-selected={isActiveAccount}",
       "style={[styles.smallButton, isBusy && styles.disabledButton]}",
       "style={[styles.dangerSmallButton, (isOnlyAccount || isBusy) && styles.disabledButton]}",
       "style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}",
@@ -1019,6 +1023,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "account creation exposes an explicit create-and-switch label",
       "new account name input can be cleared after save failure",
       "account switch save failure keeps active account and transient inputs",
+      "account switch controls expose current-account selected state",
       "query result updates in a named live region",
     ],
   },
@@ -1468,6 +1473,7 @@ const transientResetReportNames = ["desktop-direct-actions-report.json", "mobile
 const transientResetCheckedItems = [
   "reselecting the active account preserves transient inventory inputs",
   "account switch save failure keeps active account and transient inputs",
+  "account switch controls expose current-account selected state",
   "transient inventory inputs reset after account switch",
   "account switch resets inventory filter to all",
   "account switch resets pattern filter to all",

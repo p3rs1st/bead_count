@@ -1222,7 +1222,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(queryResult).toContainText("C5 / H07");
   await page.getByText("账号", { exact: true }).click();
-  await page.getByLabel("默认账号 切换").click();
+  await page.getByLabel("默认账号 当前账号，重新选择").click();
   await expect(operationNotice(page)).toContainText("已在当前账号");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
@@ -1246,7 +1246,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(newAccountNameInput).toHaveValue("失败账号");
   await expect(newAccountNameInput).toBeEditable();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
-  await expect(page.getByLabel("失败账号 切换")).toHaveCount(0);
+  await expect(page.getByLabel("失败账号 切换账号")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
       activeAccountId?: string;
@@ -1277,12 +1277,13 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 10")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
   await failNextStateSave(page, "模拟账号切换保存失败");
-  await page.getByLabel("默认账号 切换").click();
+  await page.getByLabel("默认账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("保存账号");
   await expect(operationNotice(page)).toContainText("模拟账号切换保存失败");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
-  await expect(page.getByLabel("默认账号 切换")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("新账号 当前账号，重新选择")).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByLabel("默认账号 切换账号")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
       activeAccountId?: string;
@@ -1298,8 +1299,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("F08");
   await restoreStateSave(page);
   await page.getByText("账号", { exact: true }).click();
-  await page.getByLabel("默认账号 切换").click();
+  await page.getByLabel("默认账号 切换账号").click();
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-selected", "true");
   await page.getByText("库存", { exact: true }).click();
   await expect(singleMardInput).toHaveValue("");
   await expect(singleDeltaInput).toHaveValue("");
@@ -1314,10 +1316,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByRole("button", { name: "筛选识别异常图纸" }).click();
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
-  await page.getByLabel("新账号 切换").click();
+  await page.getByLabel("新账号 切换账号").click();
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
-  await page.getByLabel("默认账号 切换").click();
+  await page.getByLabel("默认账号 切换账号").click();
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("筛选重置图纸")).toBeVisible();
 
@@ -1391,6 +1393,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation and switch through UI",
         "account creation exposes an explicit create-and-switch label",
         "account switch save failure keeps active account and transient inputs",
+        "account switch controls expose current-account selected state",
         "transient inventory inputs reset after account switch",
         "account switch resets inventory filter to all",
         "account switch resets pattern filter to all",
@@ -1425,13 +1428,13 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("无法创建账号");
   await expect(operationNotice(page)).toContainText("账号名称不能为空。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
-  await expect(page.getByLabel("默认账号 切换")).toHaveCount(0);
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveCount(0);
   await page.getByPlaceholder("新账号名称").fill("备用账号");
   await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
-  await expect(page.getByLabel("备用账号 切换")).toHaveCount(1);
+  await expect(page.getByLabel("备用账号 切换账号")).toHaveCount(1);
 
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("临时账号 重命名").click();
@@ -1442,7 +1445,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("主账号");
   await page.getByRole("button", { name: "取消重命名账号" }).click();
-  await expect(page.getByLabel("临时账号 切换")).toBeVisible();
+  await expect(page.getByLabel("临时账号 切换账号")).toBeVisible();
 
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
@@ -1469,7 +1472,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   const renameAccountClearButton = page.getByLabel("清空重命名账号名称");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
-  await expect(page.getByLabel("旅行备用 切换")).toHaveCount(0);
+  await expect(page.getByLabel("旅行备用 切换账号")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
       accounts?: Array<{ name?: string }>;
@@ -1492,7 +1495,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
-  await expect(page.getByLabel("旅行备用 切换")).toBeVisible();
+  await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toHaveCount(0);
 
   await page.getByLabel("旅行备用 删除").click();
@@ -1518,7 +1521,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
   await expect(page.getByLabel("确认删除账号")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消删除账号")).not.toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("旅行备用 切换")).toBeVisible();
+  await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
       accounts?: Array<{ name?: string }>;
@@ -1535,7 +1538,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("取消删除账号")).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("账号已删除");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
-  await expect(page.getByLabel("旅行备用 切换")).toHaveCount(0);
+  await expect(page.getByLabel("旅行备用 切换账号")).toHaveCount(0);
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
@@ -1543,14 +1546,14 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("确认删除「达标账号」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
   await page.getByLabel("确认删除账号").click();
   await expect(operationNotice(page)).toContainText("账号已删除");
-  await expect(page.getByLabel("达标账号 切换")).toHaveCount(0);
+  await expect(page.getByLabel("达标账号 切换账号")).toHaveCount(0);
 
   await page.getByLabel("主账号 删除").click();
   await expect(page.getByText("确认删除「主账号」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
   await page.getByLabel("确认删除账号").click();
   await expect(operationNotice(page)).toContainText("账号已删除");
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
-  await expect(page.getByLabel("主账号 切换")).toHaveCount(0);
+  await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveCount(0);
 
   await expect(page.getByLabel("临时账号 删除")).toHaveAttribute("aria-disabled", "true");
   await page.getByText("库存", { exact: true }).click();
@@ -2288,7 +2291,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
 
   await page.getByText("账号", { exact: true }).click();
-  await page.getByLabel("默认账号 切换").click();
+  await page.getByLabel("默认账号 切换账号").click();
   await expect(page.getByText("默认账号 · 1 色 · 22 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("F2", { exact: true })).toBeVisible();

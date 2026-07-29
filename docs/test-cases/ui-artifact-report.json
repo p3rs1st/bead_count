@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T00:34:19.996Z",
+  "generatedAt": "2026-07-29T00:43:01.817Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6356b0b524c207ba42f6e57b3ae8856195bf87d56681267d404c55f48258ad01"
+      "sha256": "c032da6a566630ead3a7e368595b9988679826aff8e8d01152930798790e4994"
     },
     {
       "file": "App.tsx",
-      "sha256": "1be31be499c71ec3946080de1aed2e0fd76213f1bebe95b4b72ba99f1279fdd3"
+      "sha256": "819cc6075aa6c41e9b9e8353760685c0161ffd6a9bf9eb2a58c2879e9fa2dcc8"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a840b97d9046707ff70455f34e63d37327f7dcadaf07e8d9346e77e95a6074fc"
+      "sha256": "a10b058000069d7d4f015b3a8ec5724c5569c6d35b34ee813e8dfbc3b008f4da"
     },
     {
       "file": "src/lib/files.ts",
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 119081,
+      "bytes": 125425,
       "width": 1280,
       "height": 900
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 63,
+      "checkedCount": 64,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 63,
+      "checkedCount": 64,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -901,7 +901,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 27
+        "sourceCheckCount": 30
       }
     ],
     "busyInteractionReports": [
@@ -979,6 +979,7 @@
         "checkedItems": [
           "reselecting the active account preserves transient inventory inputs",
           "account switch save failure keeps active account and transient inputs",
+          "account switch controls expose current-account selected state",
           "transient inventory inputs reset after account switch",
           "account switch resets inventory filter to all",
           "account switch resets pattern filter to all"
@@ -1141,6 +1142,7 @@
           "account creation exposes an explicit create-and-switch label",
           "new account name input can be cleared after save failure",
           "account switch save failure keeps active account and transient inputs",
+          "account switch controls expose current-account selected state",
           "query result updates in a named live region"
         ],
         "screenshotCount": 2,
