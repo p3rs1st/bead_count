@@ -1296,6 +1296,7 @@ export default function App() {
       hiddenImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.delta, 0),
       count: impactRows.length,
       totalDelta: preview.deltas.reduce((sum, item) => sum + item.delta, 0),
+      actualTotalDelta: impactRows.reduce((sum, item) => sum + item.next - item.current, 0),
     };
   }, [activeData.inventory, batchCodes, batchDelta]);
   const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());
@@ -2639,7 +2640,7 @@ export default function App() {
                   {batchPreview.invalidSharedAmount
                     ? '共享数量需填写非 0 整数'
                     : batchPreview.count
-                    ? `将处理 ${batchPreview.count} 种，合计 ${formatSignedCount(batchPreview.totalDelta)}`
+                    ? `将处理 ${batchPreview.count} 种，合计 ${formatSignedCount(batchPreview.totalDelta)}${batchPreview.actualTotalDelta === batchPreview.totalDelta ? '' : ` · 实际 ${formatSignedCount(batchPreview.actualTotalDelta)}`}`
                     : '没有可处理的有效颜色或数量'}
                 </Text>
                 {batchPreview.ignored ? (

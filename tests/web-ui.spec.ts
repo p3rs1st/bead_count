@@ -1457,7 +1457,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("C5 H07 -30");
   await batchDeltaInput(page).fill("");
-  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 -30");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 -30 · 实际 -7");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · -30 · 实际 -7 → 0");
 
   await batchCodesInput(page).fill("F2 C02 0.5\nB2 F08 0");
@@ -1734,6 +1734,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch reset is disabled until batch rows or amount are entered",
         "batch preview shows merged per-color current delta and next counts",
         "batch preview shows actual clamped impact when a deduction exceeds stock",
+        "batch preview summary shows actual clamped total when deductions exceed stock",
         "batch preview caps long impact lists and summarizes hidden impact totals",
         "batch preview hides impact rows when there are no valid deltas",
         "inventory swatch fills single-edit inputs",
