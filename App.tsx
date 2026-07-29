@@ -2529,6 +2529,7 @@ export default function App() {
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}
               accessibilityRole="button"
+              accessibilityLabel="创建账号并切换"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={addAccount}
             >

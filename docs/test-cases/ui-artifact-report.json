@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-28T23:59:15.941Z",
+  "generatedAt": "2026-07-29T00:06:48.393Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "71dc16fcbd5d55164933f5ee8b813edbf1a4113ace0bf95a754e494f93592fd1"
+      "sha256": "ad701a8aad63d3c8a4504fd5d2418fcedbe60d22178fe49bc1ba131de8f872e4"
     },
     {
       "file": "App.tsx",
-      "sha256": "1de841213b7c3042a26ef45a1a8d15f7e40d0ee04bd94b3e542bae7d33f2e1a3"
+      "sha256": "15a447970be44f1ba94dcaacf875116a11bb71fd1ea39391c80f443d8e39f6a1"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "59b8a3d5149d869cf651c6f8e08d8a197689a6d9cbe84265bdd8d829a3dc2637"
+      "sha256": "952d0c16686fda69a97711274a7aa0a8562dc0471745a39195ed20d9c786e1f6"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31098,
+      "bytes": 31361,
       "width": 1280,
       "height": 900
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 61,
+      "checkedCount": 62,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 61,
+      "checkedCount": 62,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -901,7 +901,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 26
+        "sourceCheckCount": 27
       }
     ],
     "busyInteractionReports": [
@@ -1119,6 +1119,7 @@
           "invalid batch inventory edit preserves editable input without entering save busy state",
           "reselecting the active account preserves transient inventory inputs",
           "account creation save failure keeps typed name and active account",
+          "account creation exposes an explicit create-and-switch label",
           "new account name input can be cleared after save failure",
           "account switch save failure keeps active account and transient inputs"
         ],

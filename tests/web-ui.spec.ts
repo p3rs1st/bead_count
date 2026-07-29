@@ -1237,7 +1237,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await newAccountNameInput.fill("失败账号");
   await expect(newAccountNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await failNextStateSave(page, "模拟账号创建保存失败");
-  await page.getByText("创建并切换", { exact: true }).click();
+  await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(operationNotice(page)).toContainText("保存账号");
   await expect(operationNotice(page)).toContainText("模拟账号创建保存失败");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
@@ -1260,7 +1260,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(newAccountNameInput).toHaveValue("");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("新账号");
-  await page.getByText("创建并切换", { exact: true }).click();
+  await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(operationNotice(page)).toContainText("账号已创建");
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
   await expect(singleMardInput).toHaveValue("");
@@ -1386,6 +1386,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "reselecting the active account preserves transient inventory inputs",
         "account creation save failure keeps typed name and active account",
         "account creation and switch through UI",
+        "account creation exposes an explicit create-and-switch label",
         "account switch save failure keeps active account and transient inputs",
         "transient inventory inputs reset after account switch",
         "account switch resets inventory filter to all",
@@ -1417,13 +1418,13 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("低库存 2 色 · 补到 10 个还需 9 个", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 1 色 · 均已达到补货目标", { exact: true })).toBeVisible();
   await page.getByPlaceholder("新账号名称").fill("   ");
-  await page.getByRole("button", { name: "创建并切换" }).click();
+  await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
   await expect(operationNotice(page)).toContainText("账号名称不能为空。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("默认账号 切换")).toHaveCount(0);
   await page.getByPlaceholder("新账号名称").fill("备用账号");
-  await page.getByRole("button", { name: "创建并切换" }).click();
+  await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
@@ -2246,7 +2247,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByPlaceholder("新账号名称").fill("隔离账号");
-  await page.getByText("创建并切换", { exact: true }).click();
+  await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(page.getByText("隔离账号 · 0 色 · 0 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await batchCodesInput(page).fill("B2 F08");
