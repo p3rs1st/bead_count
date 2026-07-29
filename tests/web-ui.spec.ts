@@ -2088,6 +2088,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
 
   await page.getByText("数据", { exact: true }).click();
+  const beforeBackupImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟备份导入保存失败");
   const failedBackupChooserPromise = page.waitForEvent("filechooser");
   const backupImportButton = page.getByRole("button", { name: "导入完整数据备份到当前账号" });
@@ -2119,6 +2120,7 @@ test("full backup import merges inventory and patterns into the active web accou
       patterns: data?.patterns?.map((item) => item.name) ?? [],
     };
   }, STORAGE_KEY)).resolves.toEqual({ inventory: [{ mard: "H7", count: 7 }], patterns: [] });
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBackupImportFailure);
   await restoreStateSave(page);
   await page.getByText("库存", { exact: true }).click();
   await page.getByLabel("清空查询颜色").click();
@@ -2234,6 +2236,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "imported pattern and image record appear in pattern management",
         "backup import completion summarizes imported inventory and pattern totals",
         "backup import save failure restores account data and clears busy state",
+        "backup import save failure preserves active account data snapshot",
         "backup import with missing pattern image keeps pattern and reports image recovery warning",
         "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
         "dirty backup import filters invalid pattern beads and empty patterns",

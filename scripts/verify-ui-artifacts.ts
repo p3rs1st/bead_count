@@ -314,6 +314,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "imported pattern and image record appear in pattern management",
     "backup import completion summarizes imported inventory and pattern totals",
     "backup import save failure restores account data and clears busy state",
+    "backup import save failure preserves active account data snapshot",
     "backup import with missing pattern image keeps pattern and reports image recovery warning",
     "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
     "dirty backup import filters invalid pattern beads and empty patterns",
@@ -608,7 +609,10 @@ const completionNoticeCoverage = [
     id: "backup-import-save-failure",
     action: "full backup import save failure",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "backup import save failure restores account data and clears busy state",
+    checkedItems: [
+      "backup import save failure restores account data and clears busy state",
+      "backup import save failure preserves active account data snapshot",
+    ],
   },
   {
     id: "invalid-backup-import",

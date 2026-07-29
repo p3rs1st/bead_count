@@ -601,7 +601,10 @@ const expectedCompletionNoticeEvidence = [
     id: "backup-import-save-failure",
     action: "full backup import save failure",
     reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
-    checkedItem: "backup import save failure restores account data and clears busy state",
+    checkedItems: [
+      "backup import save failure restores account data and clears busy state",
+      "backup import save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {

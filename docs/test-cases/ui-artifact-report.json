@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T06:31:29.687Z",
+  "generatedAt": "2026-07-29T06:36:54.496Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "20b044f80647ea08e585c5059c9c0f102ab4b480cc01b9d58fdcf4dafb6ff0f7"
+      "sha256": "4ef0f91de37aaf19ef458af06a952dc2297e6734c2ee382d0a01de9ef9df144e"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0597a57535185f0fc0f505c8d1ab17567819210c471ef48b02007e5634585223"
+      "sha256": "50581c42c3f7bff5f0733d8f34a984a1a73ec2f3c60fa5ed1238638921de6980"
     },
     {
       "file": "src/lib/files.ts",
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 25017,
+      "bytes": 24830,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72819,
+      "bytes": 73041,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 49876,
+      "bytes": 50455,
       "width": 1081,
       "height": 1999
     }
@@ -236,7 +236,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 19,
+      "checkedCount": 20,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -335,7 +335,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 19,
+      "checkedCount": 20,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -764,7 +764,10 @@
           "mobile-backup-import-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "backup import save failure restores account data and clears busy state"
+        "checkedItems": [
+          "backup import save failure restores account data and clears busy state",
+          "backup import save failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "invalid-backup-import",

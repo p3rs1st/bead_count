@@ -334,6 +334,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "busyRef.current = '保存数据';\n      setBusy('保存数据');" },
       { file: "App.tsx", snippet: "张图纸图片未恢复，可重新导入图片。" },
       { file: "tests/web-ui.spec.ts", snippet: "backup import save failure restores account data and clears busy state" },
+      { file: "tests/web-ui.spec.ts", snippet: "backup import save failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "backup import shows parsing restore and save busy phases after fixture selection" },
       { file: "tests/web-ui.spec.ts", snippet: "backup import with missing pattern image keeps pattern and reports image recovery warning" },
       { file: "tests/web-ui.spec.ts", snippet: "incomplete backup manifest shows failure notice and preserves account data" },
@@ -344,6 +345,7 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "visible completion notice after backup import",
           "backup import save failure restores account data and clears busy state",
+          "backup import save failure preserves active account data snapshot",
           "invalid backup import shows friendly failure notice and preserves account data",
           "corrupt backup manifest shows friendly failure notice and preserves account data",
           "missing backup manifest shows failure notice and preserves account data",
