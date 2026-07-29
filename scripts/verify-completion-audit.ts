@@ -995,6 +995,7 @@ const expectedFeatureEntryEvidence = [
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "inventory summary and swatches",
+      "header overview shows current account inventory and pattern readiness",
       "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
       "single inventory edit inputs can be cleared",
@@ -5503,8 +5504,8 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "查看库存数量",
     evidence: [
-      "App.tsx renders account subtitle totals and inventory cells",
-      "tests/web-ui.spec.ts verifies seeded inventory summaries on desktop and mobile",
+      "App.tsx renders header overview totals and inventory cells",
+      "tests/web-ui.spec.ts verifies seeded inventory summaries plus header pattern readiness on desktop and mobile",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright run",
       "docs/test-cases/ui-artifact-report.json validates saved inventory screenshots",
     ],

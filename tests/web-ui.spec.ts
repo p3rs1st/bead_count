@@ -753,7 +753,11 @@ test("inventory, query, patterns, data, and accounts render without layout regre
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
-  await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
+  const headerOverview = page.getByLabel("当前账号总览");
+  await expect(headerOverview).toContainText("主账号");
+  await expect(headerOverview).toContainText("3 色 · 195 个");
+  await expect(headerOverview).toContainText("图纸 1 张 / 20 个");
+  await expect(headerOverview).toContainText("可开工 0 张 / 需补货 1 张");
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
   await expect(page.getByText("100", { exact: true }).first()).toBeVisible();
 
@@ -894,6 +898,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
       viewport,
       checked: [
         "inventory summary and swatches",
+        "header overview shows current account inventory and pattern readiness",
         "query by MARD",
         "pattern list and detail modal",
         "pattern full-screen zoom modal",
@@ -2708,6 +2713,9 @@ test("key screens pass automated layout quality checks", async ({ page }, testIn
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸账号 · 3 色 · 76 个");
+  await expect(page.getByLabel("当前账号总览")).toContainText("图纸 2 张 / 30 个");
+  await expect(page.getByLabel("当前账号总览")).toContainText("可开工 1 张 / 需补货 1 张");
   issues.push(...await runLayoutAudit(page, "inventory"));
 
   await page.getByText("图纸", { exact: true }).click();

@@ -589,6 +589,8 @@ export default function App() {
     () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage', activeData.inventory)).length,
     [activeData.inventory, activeData.patterns],
   );
+  const headerSummaryPrimary = `${activeAccount?.name ?? '未选择账号'} · ${activeData.inventory.length} 色 · ${totalBeads} 个`;
+  const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;
   const parsedLowStockTarget = Number(lowStockTargetText);
   const integerLowStockTarget = Math.trunc(parsedLowStockTarget);
   const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
@@ -2104,9 +2106,10 @@ export default function App() {
       <StatusBar style="dark" />
       <NativeStatusBar backgroundColor="#FFFFFF" translucent={false} barStyle="dark-content" />
       <View style={styles.header}>
-        <View>
+        <View style={styles.headerTitleGroup} accessibilityLabel="当前账号总览">
           <Text style={styles.title}>拼豆库存</Text>
-          <Text style={styles.subtitle}>{activeAccount?.name} · {activeData.inventory.length} 色 · {totalBeads} 个</Text>
+          <Text style={styles.subtitle}>{headerSummaryPrimary}</Text>
+          <Text style={styles.subtitleDetail}>{headerSummaryDetail}</Text>
         </View>
         {busy ? (
           <Text accessibilityLabel={`正在处理：${busy}`} accessibilityLiveRegion="polite" style={styles.busy}>
@@ -3342,6 +3345,10 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E1E5EA',
     borderBottomWidth: 1,
   },
+  headerTitleGroup: {
+    flex: 1,
+    paddingRight: 12,
+  },
   title: {
     color: '#1C242C',
     fontSize: 24,
@@ -3351,6 +3358,14 @@ const styles = StyleSheet.create({
     marginTop: 4,
     color: '#62707D',
     fontSize: 13,
+    lineHeight: 18,
+  },
+  subtitleDetail: {
+    marginTop: 2,
+    color: '#52616F',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
   },
   busy: {
     color: '#0F766E',

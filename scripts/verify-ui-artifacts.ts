@@ -60,6 +60,7 @@ const requiredReports = [
 const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]> = {
   report: [
     "inventory summary and swatches",
+    "header overview shows current account inventory and pattern readiness",
     "query by MARD",
     "pattern list and detail modal",
     "pattern full-screen zoom modal",
@@ -1234,6 +1235,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "inventory summary and swatches",
+      "header overview shows current account inventory and pattern readiness",
       "MARD input filters suggestions and fills the paired COCO code",
       "single inventory preview shows current and next count",
       "single inventory edit inputs can be cleared",
