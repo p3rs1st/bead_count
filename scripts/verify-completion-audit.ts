@@ -886,7 +886,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 81,
+    sourceCheckCount: 82,
   },
   {
     id: "account-mutating-actions",
@@ -1360,6 +1360,7 @@ const expectedFeatureEntryEvidence = [
       "query result pattern shortage can be copied into batch inventory input",
       "query result pattern shortage fill closes pending color suggestions",
       "query result pattern shortage copy notice summarizes the selected color and missing bead total",
+      "query result pattern shortage copy notice shows inventory total after filling shortage",
       "pattern deduct action and dialog are labelled as deduct instead of select",
       "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
       "pattern action and delete confirmation dialogs expose stable labels",

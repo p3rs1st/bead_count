@@ -1540,7 +1540,7 @@ export default function App() {
     closeColorSuggestionMenu();
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${combinedMissing}`);
     setBatchDelta('');
-    notify('已填入图纸缺口', `${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。`, 'info');
+    notify('已填入图纸缺口', `${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。补齐后库存 ${totalBeads + combinedMissing} 个。`, 'info');
   };
 
   const clearQueryColor = () => {

@@ -3560,6 +3560,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入图纸缺口");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 按当前未扣减图纸还缺 4 个。");
+  await expect(operationNotice(page)).toContainText("补齐后库存 80 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +4");
@@ -3722,6 +3723,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "query result pattern shortage can be copied into batch inventory input",
         "query result pattern shortage fill closes pending color suggestions",
         "query result pattern shortage copy notice summarizes the selected color and missing bead total",
+        "query result pattern shortage copy notice shows inventory total after filling shortage",
         "pattern detail modal exposes a stable label",
         "pattern deduct action and dialog are labelled as deduct instead of select",
         "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T21:54:49.407Z",
+  "generatedAt": "2026-07-29T21:58:55.350Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "19d3321125f6008a1ffaab083dc4db30db6d14785fc9ee7001295e5a26b89ffd"
+      "sha256": "d6e060a57a17acc2f9e0103374e080756b57ce3e19900da0553e3a7a2ab85c56"
     },
     {
       "file": "App.tsx",
-      "sha256": "9d97696386a92fc012bcf49b5fbfc8e66d36467ab0b0250d2d74740520763012"
+      "sha256": "b0952121c0a73554ebd21d7fbc36a96b7a425d9471887a554cf60017b5f6f5e9"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "221ce5f1957b9697b2c2087c7388046307207ccf05093f2bfe13cd374540841f"
+      "sha256": "376370a585399400dc00e5c549269191ddce9edb796ea08f2ed9d4f01568886e"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33949,
+      "bytes": 33112,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 32741,
+      "bytes": 33137,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34789,
+      "bytes": 35042,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31566,
+      "bytes": 31100,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125983,
+      "bytes": 126328,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71153,
+      "bytes": 68114,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 68645,
+      "bytes": 69959,
       "width": 1081,
       "height": 1999
     },
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 93,
+      "checkedCount": 94,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 93,
+      "checkedCount": 94,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1009,7 +1009,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 81
+        "sourceCheckCount": 82
       },
       {
         "id": "account-mutating-actions",
@@ -1552,6 +1552,7 @@
           "query result pattern shortage can be copied into batch inventory input",
           "query result pattern shortage fill closes pending color suggestions",
           "query result pattern shortage copy notice summarizes the selected color and missing bead total",
+          "query result pattern shortage copy notice shows inventory total after filling shortage",
           "pattern deduct action and dialog are labelled as deduct instead of select",
           "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
           "pattern action and delete confirmation dialogs expose stable labels",
