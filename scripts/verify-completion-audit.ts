@@ -910,7 +910,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 13,
+    sourceCheckCount: 15,
   },
   {
     id: "input-purpose-labels",
@@ -1073,6 +1073,7 @@ const expectedFeatureEntryEvidence = [
       "low stock replenishment action closes pending color suggestions",
       "bottom tab switch closes pending color suggestions",
       "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
+      "inventory filter switch closes pending color suggestions",
       "inventory filter summary shows filtered color and bead totals",
       "inventory list search narrows swatches by COCO code",
       "inventory list search combines with stock filters",

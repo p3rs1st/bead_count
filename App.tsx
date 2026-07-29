@@ -925,6 +925,10 @@ export default function App() {
     closeColorSuggestionMenu();
     setTab(nextTab);
   };
+  const switchInventoryFilter = (nextFilter: InventoryFilter) => {
+    closeColorSuggestionMenu();
+    setInventoryFilter(nextFilter);
+  };
 
   const onSingleMardChange = (value: string) => {
     if (!value.trim()) {
@@ -2876,7 +2880,7 @@ export default function App() {
                       accessibilityRole="button"
                       accessibilityLabel={filter.accessibilityLabel}
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
-                      onPress={() => setInventoryFilter(filter.key)}
+                      onPress={() => switchInventoryFilter(filter.key)}
                     >
                       <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}>
                         {filter.label} {inventoryFilterCounts[filter.key]}

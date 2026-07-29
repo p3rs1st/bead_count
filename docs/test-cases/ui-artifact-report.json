@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T16:11:54.553Z",
+  "generatedAt": "2026-07-29T16:17:48.405Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "51624f6db8538cb9c044db632e5ed52b0bd6560e8984f9792dd0a49467fc465d"
+      "sha256": "475e4411bde3fd1d9189f0bd57c3318275a05d18324e8daeaa6ece18748a391d"
     },
     {
       "file": "App.tsx",
-      "sha256": "98d21a059cf65ff0d7ede5bb3d4c919a2f29fd27231a6b97e9aad017c25a1f66"
+      "sha256": "8c138c8f890062e2c2838199bf6f9a0d916d7a9a8ec9f9d3b81928bef51f3a5a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "8e2bdb91ee3fbffc62d17bba231cfffa0fc12853660fc4126c225df548fb92ac"
+      "sha256": "badb40ec88b77d9371a531a01de8cc4b94ef67babb8aadf29c9ae690fdfe8fe2"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35067,
+      "bytes": 35355,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30469,
+      "bytes": 31191,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127527,
+      "bytes": 125527,
       "width": 1280,
       "height": 900
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79751,
+      "bytes": 79787,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 76146,
+      "bytes": 77814,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468224,
+      "bytes": 466482,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 111,
+      "checkedCount": 112,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 111,
+      "checkedCount": 112,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1136,7 +1136,7 @@
       {
         "id": "color-suggestion-menu",
         "requirement": "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-        "sourceCheckCount": 13
+        "sourceCheckCount": 15
       },
       {
         "id": "input-purpose-labels",
@@ -1328,6 +1328,7 @@
           "low stock replenishment action closes pending color suggestions",
           "bottom tab switch closes pending color suggestions",
           "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
+          "inventory filter switch closes pending color suggestions",
           "inventory filter summary shows filtered color and bead totals",
           "inventory list search narrows swatches by COCO code",
           "inventory list search combines with stock filters",

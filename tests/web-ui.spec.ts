@@ -1256,8 +1256,13 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(currentInventoryList.getByText("F2", { exact: true })).toHaveCount(0);
   await expect(currentInventoryList.getByText("C5", { exact: true })).toHaveCount(0);
   await expect(clearInventorySearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await singleDeltaInput.click();
+  await singleMardInput.click();
+  await singleMardInput.fill("F");
+  await expect(page.getByText("mard 色号")).toBeVisible();
   await page.getByRole("button", { name: "显示低库存颜色" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：F08 · 1 色 · 10 个");
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
   await clearInventorySearchButton.click();
   await expect(operationNotice(page)).toContainText("库存搜索已清空");
@@ -1837,6 +1842,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock replenishment action closes pending color suggestions",
         "bottom tab switch closes pending color suggestions",
         "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
+        "inventory filter switch closes pending color suggestions",
         "inventory filter summary shows filtered color and bead totals",
         "inventory list search narrows swatches by COCO code",
         "inventory list search combines with stock filters",
