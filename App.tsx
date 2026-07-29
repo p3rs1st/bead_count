@@ -118,6 +118,9 @@ const totalPatternBeads = (pattern: Pattern) =>
 const totalPatternsBeads = (patterns: Pattern[]) =>
   patterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0);
 
+const describeDeltaImpact = (deltas: BeadDelta[]) =>
+  `${deltas.length} 色、${deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0)} 个拼豆`;
+
 const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory: AccountData['inventory']) => {
   if (filter === 'all') {
     return true;
@@ -1300,8 +1303,9 @@ export default function App() {
       return;
     }
     await runBusy('保存图纸', async () => {
+      let deductedDeltas: BeadDelta[] = [];
       await updateActiveData((data) => {
-        const deductedDeltas = buildPatternDeductDeltas(pattern, data.inventory, force);
+        deductedDeltas = buildPatternDeductDeltas(pattern, data.inventory, force);
         return {
           inventory: applyDeltas(data.inventory, deductedDeltas),
           patterns: data.patterns.map((item) =>
@@ -1311,7 +1315,7 @@ export default function App() {
       });
       setSelectedPattern(null);
       setPatternActionId(null);
-      notify(force ? '已强制扣减' : '已扣减', '库存已经更新。');
+      notify(force ? '已强制扣减' : '已扣减', `已扣减 ${describeDeltaImpact(deductedDeltas)}。`);
     });
   };
 
@@ -1343,14 +1347,15 @@ export default function App() {
       return;
     }
     await runBusy('保存图纸', async () => {
+      const rollbackDeltas = patternRollbackDeltas(pattern);
       await updateActiveData((data) => ({
-        inventory: applyDeltas(data.inventory, patternRollbackDeltas(pattern)),
+        inventory: applyDeltas(data.inventory, rollbackDeltas),
         patterns: data.patterns.map((item) =>
           item.id === pattern.id ? { ...item, status: 'available', deductedDeltas: undefined } : item,
         ),
       }));
       setPatternActionId(null);
-      notify('已回退图纸', '图纸用量已经加回库存。');
+      notify('已回退图纸', `已回退 ${describeDeltaImpact(rollbackDeltas)}。`);
     });
   };
 

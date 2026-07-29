@@ -667,7 +667,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 32,
+    sourceCheckCount: 35,
   },
   {
     id: "account-mutating-actions",
@@ -955,7 +955,9 @@ const expectedFeatureEntryEvidence = [
       "pattern detail modal exposes a stable label",
       "pattern detail and zoom entry points are disabled while local persistence is pending",
       "available pattern enables deduct and disables rollback",
+      "pattern deduct completion summarizes affected colors and bead totals",
       "deducted pattern disables repeat deduct and enables rollback",
+      "pattern rollback completion summarizes restored colors and bead totals",
       "rolled back pattern re-enables deduct and disables rollback",
       "shortage dialog shows total missing bead count",
       "pattern action dialog previews deduction totals",

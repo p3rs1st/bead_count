@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T02:23:05.956Z",
+  "generatedAt": "2026-07-29T02:31:29.917Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "0009c07206b081db3cf3b869aa98459da166cad00ce9e8634ed13a83daa618cb"
+      "sha256": "40f26d3f292ac65d27845a4a160fbdbd774a77e0f56875c4d10a0eda01369c3f"
     },
     {
       "file": "App.tsx",
-      "sha256": "c390f8462a4239e73e18f1dd73a357434b9cdca02c8c0784bd73239f5b06391c"
+      "sha256": "3a150ffc782933c56fa65a53203b49afb8bb4846ad8c74640663b536a6fc92e0"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "747b7d3d3ef2f761bb44374c05074b21dcecfd1bb983463d86be2b579ffa9853"
+      "sha256": "ac68820498745d3bad2559eee45382a7569b585eb2fe091e4a97a854291a5b8e"
     }
   ],
   "contracts": [
@@ -236,7 +236,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 48,
+      "sourceCheckCount": 49,
       "reportEvidence": [
         {
           "reports": [
@@ -259,7 +259,9 @@
           "checkedItems": [
             "pattern workbook download through UI",
             "pattern export download failure shows error notice and clears busy state",
+            "pattern deduct completion summarizes affected colors and bead totals",
             "pattern deduct save failure keeps action dialog and restores inventory",
+            "pattern rollback completion summarizes restored colors and bead totals",
             "pattern rollback save failure keeps deducted state and inventory",
             "pattern delete save failure keeps confirmation open and restores pattern list",
             "pattern deduct shows busy state while local persistence is pending",

@@ -2543,6 +2543,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示全部图纸" }).click();
   await expect(operationNotice(page)).toContainText("已扣减");
+  await expect(operationNotice(page)).toContainText("已扣减 2 色、20 个拼豆。");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 56 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
@@ -2578,6 +2579,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("已回退图纸");
+  await expect(operationNotice(page)).toContainText("已回退 2 色、20 个拼豆。");
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
 
@@ -2599,6 +2601,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已强制扣减");
+  await expect(operationNotice(page)).toContainText("已扣减 1 色、6 个拼豆。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 70 个")).toBeVisible();
@@ -2613,6 +2616,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 未扣减")).toBeVisible();
   await expect(operationNotice(page)).toContainText("已回退图纸");
+  await expect(operationNotice(page)).toContainText("已回退 1 色、6 个拼豆。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
@@ -2704,12 +2708,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern action and delete confirmation dialogs expose stable labels",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
+        "pattern deduct completion summarizes affected colors and bead totals",
         "pattern deduct save failure keeps action dialog and restores inventory",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern action cancel is disabled while local persistence is pending",
         "pattern detail and zoom entry points are disabled while local persistence is pending",
         "deducted pattern disables repeat deduct and enables rollback",
         "pattern rollback through UI",
+        "pattern rollback completion summarizes restored colors and bead totals",
         "pattern rollback save failure keeps deducted state and inventory",
         "pattern rollback shows busy state while local persistence is pending",
         "rolled back pattern re-enables deduct and disables rollback",

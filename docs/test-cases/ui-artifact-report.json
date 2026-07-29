@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T02:23:06.014Z",
+  "generatedAt": "2026-07-29T02:31:28.341Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "bc35f5ff9405c857d265420108f1b22ae42e158a36ba6f8d48303360ad12b860"
+      "sha256": "d7889fd9b62f48b1ca22eef790c2efcaaedbb37a8c838bafac6fcc71fd6b305a"
     },
     {
       "file": "App.tsx",
-      "sha256": "c390f8462a4239e73e18f1dd73a357434b9cdca02c8c0784bd73239f5b06391c"
+      "sha256": "3a150ffc782933c56fa65a53203b49afb8bb4846ad8c74640663b536a6fc92e0"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "747b7d3d3ef2f761bb44374c05074b21dcecfd1bb983463d86be2b579ffa9853"
+      "sha256": "ac68820498745d3bad2559eee45382a7569b585eb2fe091e4a97a854291a5b8e"
     },
     {
       "file": "src/lib/files.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 28566,
+      "bytes": 29688,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 25017,
+      "bytes": 24830,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 50455,
+      "bytes": 49876,
       "width": 1081,
       "height": 1999
     }
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 46,
+      "checkedCount": 48,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 46,
+      "checkedCount": 48,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -887,7 +887,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 32
+        "sourceCheckCount": 35
       },
       {
         "id": "account-mutating-actions",
@@ -1225,7 +1225,9 @@
           "pattern detail modal exposes a stable label",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "available pattern enables deduct and disables rollback",
+          "pattern deduct completion summarizes affected colors and bead totals",
           "deducted pattern disables repeat deduct and enables rollback",
+          "pattern rollback completion summarizes restored colors and bead totals",
           "rolled back pattern re-enables deduct and disables rollback",
           "shortage dialog shows total missing bead count",
           "pattern action dialog previews deduction totals",
