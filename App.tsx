@@ -1152,6 +1152,7 @@ export default function App() {
     };
   }, [activeData.inventory, patternAction, totalBeads]);
   const isPatternShortageFillDisabled = !patternAction || isBusy;
+  const isPatternDeductConfirmDisabled = patternActionShortage.length > 0 || !patternAction || isBusy;
   const isPatternForceDeductDisabled = !patternAction || isBusy;
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
@@ -3775,14 +3776,14 @@ export default function App() {
                 </Pressable>
               ) : null}
               <Pressable
-                style={[styles.primaryButton, styles.patternActionDialogButton, (patternActionShortage.length > 0 || isBusy) && styles.disabledButton]}
-                disabled={patternActionShortage.length > 0 || !patternAction || isBusy}
+                style={[styles.primaryButton, styles.patternActionDialogButton, isPatternDeductConfirmDisabled && styles.disabledButton]}
+                disabled={isPatternDeductConfirmDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="确认扣减图纸库存"
-                accessibilityState={{ disabled: patternActionShortage.length > 0 || !patternAction || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isPatternDeductConfirmDisabled, busy: isBusy }}
                 onPress={() => patternAction && deductPattern(patternAction, false)}
               >
-                <Text style={[styles.primaryButtonText, (patternActionShortage.length > 0 || isBusy) && styles.disabledButtonText]}>数量扣减</Text>
+                <Text style={[styles.primaryButtonText, isPatternDeductConfirmDisabled && styles.disabledButtonText]}>数量扣减</Text>
               </Pressable>
               {patternActionShortage.length ? (
                 <Pressable
