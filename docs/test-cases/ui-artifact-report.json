@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T14:13:13.602Z",
+  "generatedAt": "2026-07-29T14:17:19.252Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5e63f3372224b71066b5bb1e28cebd0a06010e48153ca388d2c727a4c8b49bee"
+      "sha256": "65a1c67b83f6e0d794769b5d203c6b4c204c0f03c50222a438dca4696934e4ce"
     },
     {
       "file": "App.tsx",
-      "sha256": "38998e4ead65473d97352db6030bf05f361d9bdce356584205d5b0ad0f7c2010"
+      "sha256": "857128bbc8b31a53e484df433f0007257d400077850e5d8609854579215c8bfc"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a7373ffa7e41b19340965d9cc2787f3818c27c0dce59d1ad94994eb4be5bb371"
+      "sha256": "54a0fa032c2677c05d9a92629789d64e21d260564eb665344358c603e5c0f894"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32153,
+      "bytes": 33255,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 30731,
+      "bytes": 31829,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 31892,
+      "bytes": 32958,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34140,
+      "bytes": 35067,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 34009,
+      "bytes": 35236,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31736,
+      "bytes": 32430,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127511,
+      "bytes": 126089,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 74113,
+      "bytes": 77874,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 80736,
+      "bytes": 79424,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 82867,
+      "bytes": 85623,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 466482,
+      "bytes": 468224,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 99,
+      "checkedCount": 100,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 99,
+      "checkedCount": 100,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1295,6 +1295,7 @@
           "single inventory save failure keeps typed amount and restores inventory",
           "single inventory unmatched MARD clears stale COCO code",
           "single inventory unmatched COCO clears stale MARD code",
+          "batch inventory format hint explains per-row and shared quantities",
           "successful batch inventory apply clears rows and shared amount",
           "batch inventory save failure keeps rows and restores inventory",
           "batch preview summarizes valid rows before applying",

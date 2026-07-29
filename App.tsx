@@ -2622,6 +2622,9 @@ export default function App() {
                 </Pressable>
               ))}
             </ScrollView>
+            <Text style={styles.note} accessibilityLabel="批量增删格式说明">
+              每行填写 MARD、COCO 和数量，也可只填一个色号；共享数量留空时使用每行数量。
+            </Text>
             <TextInput
               style={[styles.textarea, isBusy && styles.disabledInput]}
               placeholder={'每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5'}

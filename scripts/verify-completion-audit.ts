@@ -1040,6 +1040,7 @@ const expectedFeatureEntryEvidence = [
       "single inventory save failure keeps typed amount and restores inventory",
       "single inventory unmatched MARD clears stale COCO code",
       "single inventory unmatched COCO clears stale MARD code",
+      "batch inventory format hint explains per-row and shared quantities",
       "successful batch inventory apply clears rows and shared amount",
       "batch inventory save failure keeps rows and restores inventory",
       "batch preview summarizes valid rows before applying",

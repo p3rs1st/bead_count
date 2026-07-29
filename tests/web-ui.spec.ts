@@ -1088,6 +1088,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   const singleDeltaInput = page.getByPlaceholder("数量，负数为删");
   const singleClearButton = page.getByLabel("清空单色编辑");
   const batchResetButton = page.getByLabel("重置批量输入");
+  const batchFormatHint = page.getByLabel("批量增删格式说明");
+  await expect(batchFormatHint).toContainText("每行填写 MARD、COCO 和数量");
+  await expect(batchFormatHint).toContainText("共享数量留空时使用每行数量");
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
 
@@ -1702,6 +1705,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
+        "batch inventory format hint explains per-row and shared quantities",
         "batch inventory save failure keeps rows and restores inventory",
         "batch inventory save failure preserves active account data snapshot",
         "successful batch inventory apply clears rows and shared amount",
