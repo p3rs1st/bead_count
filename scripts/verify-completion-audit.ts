@@ -772,6 +772,11 @@ const expectedAccessibilityStateEvidence = [
     requirement: "form inputs expose stable labels that describe their exact purpose instead of relying only on placeholders",
     sourceCheckCount: 10,
   },
+  {
+    id: "inventory-filter-labels",
+    requirement: "inventory filter controls expose natural action labels without repeated wording",
+    sourceCheckCount: 5,
+  },
 ];
 const expectedFileTaskResponsivenessEvidence = [
   {
@@ -867,7 +872,7 @@ const expectedFeatureEntryEvidence = [
       "fractional low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
       "low stock replenishment action exposes an explicit batch-fill label",
-      "inventory filters show all, empty, low-stock, enough, and empty states",
+      "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
       "batch palette shortcut clears stale shared amount",
       "batch reset is disabled until batch rows or amount are entered",
       "inventory swatch fills single-edit inputs",

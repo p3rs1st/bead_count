@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T00:21:24.326Z",
+  "generatedAt": "2026-07-29T00:26:18.274Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4e417aaa94a222b27abef35912cd01ea799279c1097b07f89f748e010914657f"
+      "sha256": "0ab05553d4ca4f490336a2249a08d76104b6229c50c1d88ebb1f7d64cd18cbb5"
     },
     {
       "file": "App.tsx",
-      "sha256": "a98df292d71238731dd59d257e49dfc60f02f67d1a58365f8d5c84e2ae5ede68"
+      "sha256": "321b844d4195eec606a9e2356623d67655806898ffd82efe7299226ceed5d67e"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d41e2742bcb582a25c06e9c4bd78da0e79f8736bf1f008949721915cda1836c3"
+      "sha256": "4541db75f64305a684119a2bbbc215bbb2bb4bf99a93809c9880ec8d677f89bb"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 29977,
+      "bytes": 30869,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76554,
+      "bytes": 79886,
       "width": 1081,
       "height": 1999
     },
@@ -1006,6 +1006,11 @@
         "id": "input-purpose-labels",
         "requirement": "form inputs expose stable labels that describe their exact purpose instead of relying only on placeholders",
         "sourceCheckCount": 10
+      },
+      {
+        "id": "inventory-filter-labels",
+        "requirement": "inventory filter controls expose natural action labels without repeated wording",
+        "sourceCheckCount": 5
       }
     ],
     "fileTaskResponsiveness": [
@@ -1119,7 +1124,7 @@
           "fractional low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
           "low stock replenishment action exposes an explicit batch-fill label",
-          "inventory filters show all, empty, low-stock, enough, and empty states",
+          "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
           "batch palette shortcut clears stale shared amount",
           "batch reset is disabled until batch rows or amount are entered",
           "inventory swatch fills single-edit inputs",

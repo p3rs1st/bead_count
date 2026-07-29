@@ -110,7 +110,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "fractional low stock replenishment target shows default-value hint",
     "low stock warning can generate replenishment batch rows",
     "low stock replenishment action exposes an explicit batch-fill label",
-    "inventory filters show all, empty, low-stock, enough, and empty states",
+    "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
     "batch palette shortcut fills all MARD/COCO rows",
     "batch palette shortcut clears stale shared amount",
     "batch reset clears palette rows and amount",
@@ -842,6 +842,17 @@ const accessibilityStateCoverage = [
       "accessibilityLabel=\"新账号名称\"",
     ],
   },
+  {
+    id: "inventory-filter-labels",
+    requirement: "inventory filter controls expose natural action labels without repeated wording",
+    sourceChecks: [
+      "accessibilityLabel: '显示全部库存'",
+      "accessibilityLabel: '显示缺货颜色'",
+      "accessibilityLabel: '显示低库存颜色'",
+      "accessibilityLabel: '显示库存充足颜色'",
+      "accessibilityLabel={filter.accessibilityLabel}",
+    ],
+  },
 ] as const;
 
 const fileTaskResponsivenessCoverage = [
@@ -984,7 +995,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "fractional low stock replenishment target shows default-value hint",
       "low stock warning can generate replenishment batch rows",
       "low stock replenishment action exposes an explicit batch-fill label",
-      "inventory filters show all, empty, low-stock, enough, and empty states",
+      "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
       "batch palette shortcut clears stale shared amount",
       "batch reset is disabled until batch rows or amount are entered",
       "inventory swatch fills single-edit inputs",

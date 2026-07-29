@@ -56,11 +56,11 @@ const PATTERN_FILTERS: { key: PatternFilter; label: string }[] = [
   { key: 'deducted', label: '已扣减' },
   { key: 'attention', label: '识别异常' },
 ];
-const INVENTORY_FILTERS: { key: InventoryFilter; label: string }[] = [
-  { key: 'all', label: '全部' },
-  { key: 'empty', label: '缺货' },
-  { key: 'low', label: '低库存' },
-  { key: 'enough', label: '充足' },
+const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLabel: string }[] = [
+  { key: 'all', label: '全部', accessibilityLabel: '显示全部库存' },
+  { key: 'empty', label: '缺货', accessibilityLabel: '显示缺货颜色' },
+  { key: 'low', label: '低库存', accessibilityLabel: '显示低库存颜色' },
+  { key: 'enough', label: '充足', accessibilityLabel: '显示库存充足颜色' },
 ];
 
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
@@ -2121,7 +2121,7 @@ export default function App() {
                       style={[styles.collectionChip, selected && styles.collectionChipActive, isBusy && styles.disabledButton]}
                       disabled={isBusy}
                       accessibilityRole="button"
-                      accessibilityLabel={`筛选${filter.label}库存`}
+                      accessibilityLabel={filter.accessibilityLabel}
                       accessibilityState={{ selected, disabled: isBusy, busy: isBusy }}
                       onPress={() => setInventoryFilter(filter.key)}
                     >
