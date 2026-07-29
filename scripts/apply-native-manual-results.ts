@@ -15,6 +15,12 @@ const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const FORCE_POSTCHECK_FAILURE = process.env.MANUAL_NATIVE_RESULT_APPLY_FORCE_POSTCHECK_FAILURE === "1";
 const validationCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan";
 const applyCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply";
+const buildLiveManualPlanEnv = () => {
+  const env = { ...process.env };
+  delete env.MANUAL_NATIVE_RESULTS_PATH;
+  delete env.MANUAL_NATIVE_RESULTS_ALLOW_OVERRIDE_COMPLETION;
+  return env;
+};
 
 const sha256File = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
@@ -23,6 +29,8 @@ const buildSourceSnapshots = () =>
     "scripts/apply-native-manual-results.ts",
     "scripts/verify-manual-plan.ts",
     "docs/test-cases/manual-native-plan.json",
+    "docs/test-cases/manual-native-plan-report.json",
+    "docs/test-cases/manual-native-results.json",
     "docs/test-cases/manual-native-results.template.json",
     "docs/test-cases/manual-native-results.device-draft.json",
   ].map((relativePath) => ({
@@ -219,6 +227,7 @@ renameSync(tempPath, RESULTS_PATH);
 const postApply = spawnSync("npm", ["run", "test:manual-plan"], {
   cwd: process.cwd(),
   encoding: "utf8",
+  env: buildLiveManualPlanEnv(),
   timeout: 120000,
 });
 if (postApply.status !== 0 || FORCE_POSTCHECK_FAILURE) {

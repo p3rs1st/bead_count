@@ -159,21 +159,6 @@ const steps: Step[] = [
     ],
   },
   {
-    id: "native-result-apply-noop",
-    command: "npm run test:native-result-apply",
-    purpose: "Verify the safe manual/native result apply helper stays a no-op unless a candidate file is supplied.",
-    requiredArtifacts: ["docs/test-cases/native-manual-result-apply-report.json"],
-  },
-  {
-    id: "native-result-apply-negative",
-    command: "npm run test:native-result-apply-negative",
-    purpose: "Confirm invalid manual/native result apply candidates are rejected without changing the live result file.",
-    requiredArtifacts: [
-      "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "docs/test-cases/native-manual-result-apply-report.json",
-    ],
-  },
-  {
     id: "manual-plan",
     command: "npm run test:manual-plan",
     purpose: "Validate manual/native plan and current blocked or passed result evidence.",
@@ -187,6 +172,21 @@ const steps: Step[] = [
     command: "npm run test:manual-plan-negative",
     purpose: "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
     requiredArtifacts: ["docs/test-cases/manual-native-plan-negative-report.json"],
+  },
+  {
+    id: "native-result-apply-noop",
+    command: "npm run test:native-result-apply",
+    purpose: "Verify the safe manual/native result apply helper stays a no-op unless a candidate file is supplied.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-apply-report.json"],
+  },
+  {
+    id: "native-result-apply-negative",
+    command: "npm run test:native-result-apply-negative",
+    purpose: "Confirm invalid manual/native result apply candidates are rejected without changing the live result file.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-result-apply-negative-report.json",
+      "docs/test-cases/native-manual-result-apply-report.json",
+    ],
   },
   {
     id: "native-manual-runbook",

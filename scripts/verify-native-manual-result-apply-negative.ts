@@ -18,6 +18,7 @@ const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
+const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-negative-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-apply-negative");
 
@@ -37,6 +38,12 @@ const buildSourceSnapshots = () =>
   }));
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
+const buildLiveManualPlanEnv = () => {
+  const env = { ...process.env };
+  delete env.MANUAL_NATIVE_RESULTS_PATH;
+  delete env.MANUAL_NATIVE_RESULTS_ALLOW_OVERRIDE_COMPLETION;
+  return env;
+};
 
 assert(existsSync(LIVE_RESULTS_PATH), "manual-native-results.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
@@ -256,20 +263,62 @@ try {
   rmSync(TEMP_DIR, { recursive: true, force: true });
 }
 
-const applyReportReset = spawnSync("npm", ["run", "test:native-result-apply"], {
+const initialApplyReportReset = spawnSync("npm", ["run", "test:native-result-apply"], {
   cwd: process.cwd(),
   encoding: "utf8",
   timeout: 120000,
 });
-assert.equal(applyReportReset.status, 0, `failed to reset native result apply report: ${applyReportReset.stderr}`);
+assert.equal(
+  initialApplyReportReset.status,
+  0,
+  `failed to reset native result apply report: ${initialApplyReportReset.stderr}`,
+);
+
+const manualPlanReset = spawnSync("npm", ["run", "test:manual-plan"], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  env: buildLiveManualPlanEnv(),
+  timeout: 120000,
+});
+assert.equal(manualPlanReset.status, 0, `failed to reset manual native plan report: ${manualPlanReset.stderr}`);
+const manualPlanReport = JSON.parse(readFileSync(MANUAL_PLAN_REPORT_PATH, "utf8")) as {
+  resultSource: string;
+  sourceSnapshots: Array<{ file: string }>;
+};
+assert.equal(
+  manualPlanReport.resultSource,
+  repoRelative(LIVE_RESULTS_PATH),
+  "reset manual native plan report must use live manual-native-results.json",
+);
+assert(
+  manualPlanReport.sourceSnapshots.some((snapshot) => snapshot.file === repoRelative(LIVE_RESULTS_PATH)),
+  "reset manual native plan report source snapshots must include live manual-native-results.json",
+);
+
+const finalApplyReportReset = spawnSync("npm", ["run", "test:native-result-apply"], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 120000,
+});
+assert.equal(
+  finalApplyReportReset.status,
+  0,
+  `failed to rebuild native result apply report after manual plan reset: ${finalApplyReportReset.stderr}`,
+);
 const applyReport = JSON.parse(readFileSync(APPLY_REPORT_PATH, "utf8")) as {
   passed: boolean;
   status: string;
   applied: boolean;
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
 };
 assert.equal(applyReport.passed, true, "reset native manual result apply report must pass");
 assert.equal(applyReport.status, "not_requested", "reset native manual result apply report must be no-op");
 assert.equal(applyReport.applied, false, "reset native manual result apply report must not apply");
+assert.equal(
+  applyReport.sourceSnapshots.find((snapshot) => snapshot.file === repoRelative(MANUAL_PLAN_REPORT_PATH))?.sha256,
+  sha256Path(MANUAL_PLAN_REPORT_PATH),
+  "reset native manual result apply report must snapshot the restored live manual plan report",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
