@@ -601,6 +601,8 @@ for (const caseId of REQUIRED_CASE_IDS) {
     `${caseId} notes template name changed unexpectedly`,
   );
   assert(existsInRepo(caseEvidenceCaptureReport.notesTemplates[caseId]), `${caseId} notes template must exist`);
+  const templateText = readText(caseEvidenceCaptureReport.notesTemplates[caseId]);
+  assert(templateText.includes("Reviewed evidence files:"), `${caseId} notes template must include reviewed evidence section`);
   assert(runbook.includes(`${caseId}-notes.txt`), `${caseId} runbook must name the passed notes evidence file`);
 }
 assert(

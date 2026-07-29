@@ -324,7 +324,8 @@ const requiredLiterals = [
   "also refreshes case-specific notes templates",
   "Do not list a `.template.txt` file as `passed` evidence",
   "copy the completed observations into the canonical notes file",
-  "replace every TODO line with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations",
+  "Reviewed evidence files",
+  "replace every TODO line with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, the `Reviewed evidence files` list, required evidence notes, outcome notes, and observations",
   "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
   "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
   "Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations",
@@ -975,6 +976,8 @@ for (const manualCase of plan.cases) {
     existsInRepo(caseEvidenceCaptureReport.notesTemplates[manualCase.id]),
     `${manualCase.id} native case notes template must exist`,
   );
+  const templateText = readFileSync(path.join(process.cwd(), caseEvidenceCaptureReport.notesTemplates[manualCase.id]), "utf8");
+  assert(templateText.includes("Reviewed evidence files:"), `${manualCase.id} native case notes template must include reviewed evidence section`);
 }
 
 const report = {
