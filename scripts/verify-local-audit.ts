@@ -33,6 +33,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/verify-native-manual-handoff.ts",
 ] as const;
 
@@ -271,6 +272,15 @@ const steps: Step[] = [
     purpose:
       "Derive a short real-device native/manual execution queue from the plan, draft, gap, and handoff reports.",
     requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-report.json"],
+  },
+  {
+    id: "native-result-readiness-negative",
+    command: "npm run test:native-result-readiness-negative",
+    purpose: "Confirm invalid manual/native readiness candidates are rejected without changing the live result file.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-result-readiness-negative-report.json",
+      "docs/test-cases/native-manual-result-readiness-report.json",
+    ],
   },
   {
     id: "native-result-readiness-noop",

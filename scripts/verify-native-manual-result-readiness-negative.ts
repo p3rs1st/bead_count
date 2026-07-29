@@ -1,0 +1,328 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type NegativeCase = {
+  id: string;
+  candidatePath: string;
+  expectedError: RegExp;
+  expectedReadinessStatus?: string;
+  prepare?: () => void;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
+const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
+const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
+const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
+const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-negative-report.json");
+const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-readiness-negative");
+
+const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
+const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
+const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const buildSourceSnapshots = () =>
+  [
+    "scripts/verify-native-manual-result-readiness-negative.ts",
+    "scripts/verify-native-manual-result-readiness.ts",
+    "scripts/verify-manual-plan.ts",
+    "docs/test-cases/manual-native-results.json",
+    "docs/test-cases/manual-native-results.template.json",
+    "docs/test-cases/manual-native-results.device-draft.json",
+    "docs/test-cases/native-manual-execution-queue-report.json",
+    "docs/test-cases/native-manual-result-apply-report.json",
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+assert(existsSync(LIVE_RESULTS_PATH), "manual-native-results.json is missing");
+assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
+assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
+assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
+assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
+assert(existsSync(READINESS_REPORT_PATH), "native-manual-result-readiness-report.json is missing");
+
+mkdirSync(TEMP_DIR, { recursive: true });
+const copiedDraftPath = path.join(TEMP_DIR, "copied-device-draft.json");
+const copiedTemplatePath = path.join(TEMP_DIR, "copied-template.json");
+const invalidJsonCandidatePath = path.join(TEMP_DIR, "invalid-candidate.json");
+const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.json");
+const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
+const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
+const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candidate.json");
+const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
+const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
+
+const negativeCases: NegativeCase[] = [
+  {
+    id: "reject-live-result-target",
+    candidatePath: LIVE_RESULTS_PATH,
+    expectedError: /candidate must be separate from the live manual-native-results\.json target/,
+  },
+  {
+    id: "reject-generated-draft-path",
+    candidatePath: DRAFT_PATH,
+    expectedError: /candidate must not be the generated manual-native-results\.device-draft\.json file/,
+  },
+  {
+    id: "reject-template-path",
+    candidatePath: TEMPLATE_PATH,
+    expectedError: /candidate must not be the manual-native-results\.template\.json placeholder/,
+  },
+  {
+    id: "reject-apply-report-path",
+    candidatePath: APPLY_REPORT_PATH,
+    expectedError: /candidate must not be a native manual result apply report/,
+  },
+  {
+    id: "reject-queue-report-path",
+    candidatePath: QUEUE_REPORT_PATH,
+    expectedError: /candidate must not be a native manual execution queue report/,
+  },
+  {
+    id: "reject-readiness-report-path",
+    candidatePath: READINESS_REPORT_PATH,
+    expectedError: /candidate must not be a native manual result readiness report/,
+  },
+  {
+    id: "reject-copied-draft-placeholder",
+    candidatePath: copiedDraftPath,
+    expectedError: /candidate must not contain generated draft, template, or TODO placeholder text/,
+    prepare: () => {
+      writeFileSync(copiedDraftPath, readFileSync(DRAFT_PATH));
+    },
+  },
+  {
+    id: "reject-copied-template-placeholder",
+    candidatePath: copiedTemplatePath,
+    expectedError: /candidate must not contain generated draft, template, or TODO placeholder text/,
+    prepare: () => {
+      writeFileSync(copiedTemplatePath, readFileSync(TEMPLATE_PATH));
+    },
+  },
+  {
+    id: "reject-invalid-json-candidate",
+    candidatePath: invalidJsonCandidatePath,
+    expectedError: /candidate must be valid JSON/,
+    prepare: () => {
+      writeFileSync(invalidJsonCandidatePath, "{not-json");
+    },
+  },
+  {
+    id: "reject-symlink-candidate",
+    candidatePath: symlinkCandidatePath,
+    expectedError: /manual native result candidate must be a regular file, not a symlink/,
+    prepare: () => {
+      symlinkSync(LIVE_RESULTS_PATH, symlinkCandidatePath);
+    },
+  },
+  {
+    id: "reject-report-shape-candidate",
+    candidatePath: reportShapeCandidatePath,
+    expectedError: /candidate must have schemaVersion 1/,
+    prepare: () => {
+      writeFileSync(reportShapeCandidatePath, readFileSync(READINESS_REPORT_PATH));
+    },
+  },
+  {
+    id: "reject-malformed-result-object",
+    candidatePath: malformedResultCandidatePath,
+    expectedError: /candidate result native-pattern-generated-grid must include evidence paths/,
+    prepare: () => {
+      writeFileSync(
+        malformedResultCandidatePath,
+        `${JSON.stringify(
+          {
+            schemaVersion: 1,
+            updatedAt: "2026-07-30",
+            summary: {
+              overallStatus: "blocked",
+              completionClaim: "Malformed candidate for readiness negative verification.",
+              testedBy: "TRAE CLI",
+              executionWindow: "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z",
+              environments: ["Malformed readiness candidate fixture"],
+            },
+            results: [
+              {
+                caseId: "native-pattern-generated-grid",
+                status: "blocked",
+                observations: "Blocked malformed candidate fixture.",
+              },
+            ],
+          },
+          null,
+          2,
+        )}\n`,
+      );
+    },
+  },
+  {
+    id: "reject-pending-only-candidate",
+    candidatePath: pendingOnlyCandidatePath,
+    expectedError: /candidate must contain at least one executed manual\/native result/,
+    prepare: () => {
+      const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
+        summary: {
+          overallStatus: string;
+          completionClaim: string;
+          testedBy: string;
+          executionWindow: string;
+          environments: string[];
+        };
+        results: Array<{
+          status: string;
+          tester: string;
+          executedAt: string;
+          environment: string;
+          observations: string;
+        }>;
+      };
+      liveResults.summary.overallStatus = "pending";
+      liveResults.summary.completionClaim = "Pending-only candidate fixture for readiness negative verification.";
+      liveResults.summary.testedBy = "";
+      liveResults.summary.executionWindow = "";
+      liveResults.summary.environments = [];
+      for (const result of liveResults.results) {
+        result.status = "pending";
+        result.tester = "";
+        result.executedAt = "";
+        result.environment = "";
+        result.observations = "Pending-only candidate fixture with no executed case.";
+      }
+      writeFileSync(pendingOnlyCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+    },
+  },
+  {
+    id: "block-valid-shaped-candidate-while-queue-has-missing-evidence",
+    candidatePath: blockedByQueueCandidatePath,
+    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing evidence files/,
+    expectedReadinessStatus: "blocked_missing_queue_evidence",
+    prepare: () => {
+      writeFileSync(blockedByQueueCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+    },
+  },
+  {
+    id: "reject-missing-candidate",
+    candidatePath: missingCandidatePath,
+    expectedError: /manual native result candidate is missing/,
+  },
+];
+
+const liveResultShaBefore = sha256Path(LIVE_RESULTS_PATH);
+let caseResults: Array<{
+  id: string;
+  candidate: string;
+  exitCode: number | null;
+  signal: NodeJS.Signals | null;
+  expectedError: string;
+  readinessStatus: string;
+  stdoutTail: string[];
+  stderrTail: string[];
+  passed: true;
+}> = [];
+
+try {
+  caseResults = negativeCases.map((negativeCase) => {
+    negativeCase.prepare?.();
+    const result = spawnSync("npm", ["run", "test:native-result-readiness"], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        MANUAL_NATIVE_RESULTS_PATH: negativeCase.candidatePath,
+      },
+      timeout: 120000,
+    });
+    const output = `${result.stdout}\n${result.stderr}`;
+    const failedAsExpected = result.status !== 0 && negativeCase.expectedError.test(output);
+    assert(
+      failedAsExpected,
+      `${negativeCase.id} did not fail with expected readiness verifier error. exit=${result.status} stdout=${result.stdout} stderr=${result.stderr}`,
+    );
+    assert.equal(
+      sha256Path(LIVE_RESULTS_PATH),
+      liveResultShaBefore,
+      `${negativeCase.id} must not modify manual-native-results.json`,
+    );
+    const readinessReport = JSON.parse(readFileSync(READINESS_REPORT_PATH, "utf8")) as {
+      status: string;
+      readyForApply: boolean;
+      queue: {
+        missingEvidence: number;
+        blockedCases: unknown[];
+      };
+    };
+    assert.equal(readinessReport.readyForApply, false, `${negativeCase.id} must not report readyForApply`);
+    if (negativeCase.expectedReadinessStatus) {
+      assert.equal(readinessReport.status, negativeCase.expectedReadinessStatus, `${negativeCase.id} readiness status mismatch`);
+      assert(readinessReport.queue.missingEvidence > 0, `${negativeCase.id} must expose missing queue evidence`);
+      assert(readinessReport.queue.blockedCases.length > 0, `${negativeCase.id} must expose blocked queue cases`);
+    } else {
+      assert.equal(readinessReport.status, "candidate_rejected", `${negativeCase.id} readiness status mismatch`);
+    }
+
+    return {
+      id: negativeCase.id,
+      candidate: repoRelative(negativeCase.candidatePath),
+      exitCode: result.status,
+      signal: result.signal,
+      expectedError: negativeCase.expectedError.source,
+      readinessStatus: readinessReport.status,
+      stdoutTail: commandTail(result.stdout),
+      stderrTail: commandTail(result.stderr),
+      passed: true,
+    };
+  });
+} finally {
+  rmSync(TEMP_DIR, { recursive: true, force: true });
+}
+
+const readinessReportReset = spawnSync("npm", ["run", "test:native-result-readiness"], {
+  cwd: process.cwd(),
+  encoding: "utf8",
+  timeout: 120000,
+});
+assert.equal(
+  readinessReportReset.status,
+  0,
+  `failed to reset native result readiness report: ${readinessReportReset.stderr}`,
+);
+const finalReadinessReport = JSON.parse(readFileSync(READINESS_REPORT_PATH, "utf8")) as {
+  passed: boolean;
+  status: string;
+  readyForApply: boolean;
+  candidate: string | null;
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
+};
+assert.equal(finalReadinessReport.passed, true, "reset readiness report must pass");
+assert.equal(finalReadinessReport.status, "not_requested", "reset readiness report must be no-op");
+assert.equal(finalReadinessReport.readyForApply, false, "reset readiness report must not be ready for apply");
+assert.equal(finalReadinessReport.candidate, null, "reset readiness report must not keep a candidate");
+assert.equal(
+  finalReadinessReport.sourceSnapshots.find((snapshot) => snapshot.file === repoRelative(MANUAL_PLAN_REPORT_PATH))?.sha256,
+  undefined,
+  "readiness report must not snapshot manual-native-plan-report.json and create a report dependency cycle",
+);
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  sourceResults: repoRelative(LIVE_RESULTS_PATH),
+  liveResultSha256: liveResultShaBefore,
+  caseCount: caseResults.length,
+  cases: caseResults,
+  finalReadinessReport: repoRelative(READINESS_REPORT_PATH),
+  limitation:
+    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, report-shaped, copied-placeholder, invalid-JSON, symlink, malformed-result, pending-only, missing, and queue-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+};
+
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual result readiness negative verification passed: ${caseResults.length} invalid candidates rejected.`);

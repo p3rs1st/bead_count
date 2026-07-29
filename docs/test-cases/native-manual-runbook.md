@@ -19,6 +19,8 @@ Generated draft for result entry:
 - `docs/test-cases/manual-native-results.device-draft.json`
 - `docs/test-cases/native-manual-result-draft-report.json`
 - `docs/test-cases/native-manual-evidence-gaps-report.json`
+- `docs/test-cases/native-manual-result-readiness-report.json`
+- `docs/test-cases/native-manual-result-readiness-negative-report.json`
 - `docs/test-cases/native-manual-result-apply-report.json`
 - `docs/test-cases/native-manual-result-apply-negative-report.json`
 
@@ -285,7 +287,7 @@ It writes `docs/test-cases/native-manual-result-readiness-report.json`, rejects 
 
 The apply helper first runs `MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan` with its apply-only completion gate, rejects symlink candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, the live `manual-native-results.json`, report-shaped files, and malformed manual result objects as direct sources, and only then replaces `docs/test-cases/manual-native-results.json`. Without `MANUAL_NATIVE_RESULTS_PATH`, it writes a no-op report and does not update the live result file.
 
-Run `npm run test:native-result-apply-negative` before relying on this write path. It rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, verifies post-apply verification failures roll back, then resets the no-op apply report without modifying `manual-native-results.json`.
+Run `npm run test:native-result-readiness-negative` and `npm run test:native-result-apply-negative` before relying on this write path. The readiness negative verifier rejects live, template, generated-draft, readiness/apply/queue report-shaped, copied-placeholder, invalid-JSON, symlink, malformed-result, pending-only, missing, and queue-incomplete candidates, then resets the no-op readiness report without modifying `manual-native-results.json`. The apply negative verifier rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, verifies post-apply verification failures roll back, then resets the no-op apply report without modifying `manual-native-results.json`.
 
 Before finalizing a handoff or relying on a completed candidate, run:
 
@@ -328,6 +330,7 @@ npm run test:native-manual-evidence-gaps
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
 npm run test:native-result-readiness
+npm run test:native-result-readiness-negative
 npm run test:native-result-apply-negative
 npm run test:native-case-evidence
 npm run test:native-manual-runbook

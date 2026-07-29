@@ -328,6 +328,7 @@ const requiredFiles = [
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
+  "docs/test-cases/native-manual-result-readiness-negative-report.json",
   "docs/test-cases/native-manual-result-apply-negative-report.json",
   "docs/test-cases/native-device-evidence/",
   "docs/test-cases/native-unblocker-report.json",
@@ -364,6 +365,7 @@ const requiredCommands = [
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run test:native-result-readiness",
+  "npm run test:native-result-readiness-negative",
   "npm run test:native-result-apply-negative",
   "npm run test:native-manual-handoff",
   "npm run test:native-manual-execution-queue",
@@ -1219,6 +1221,7 @@ const report = {
   apply: {
     file: path.relative(process.cwd(), APPLY_REPORT_PATH),
     readinessReport: "docs/test-cases/native-manual-result-readiness-report.json",
+    readinessNegativeReport: "docs/test-cases/native-manual-result-readiness-negative-report.json",
     negativeReport: path.relative(process.cwd(), APPLY_NEGATIVE_REPORT_PATH),
     negativeCaseCount: applyNegativeReport.caseCount,
     status: applyReport.status,
