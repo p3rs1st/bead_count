@@ -1379,7 +1379,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchDeltaInput(page).fill("3");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 221 种，合计 +663");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · +3 → 3");
-  await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 +654");
   await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
   await batchResetButton.click();
   await expect(operationNotice(page)).toContainText("批量输入已重置");
@@ -1716,7 +1716,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch reset notice confirms cleared rows and amount",
         "batch reset is disabled until batch rows or amount are entered",
         "batch preview shows merged per-color current delta and next counts",
-        "batch preview caps long impact lists and summarizes remaining colors",
+        "batch preview caps long impact lists and summarizes hidden impact totals",
         "batch preview hides impact rows when there are no valid deltas",
         "inventory swatch fills single-edit inputs",
         "inventory swatch selection notice includes current stock",

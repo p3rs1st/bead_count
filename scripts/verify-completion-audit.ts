@@ -1043,7 +1043,7 @@ const expectedFeatureEntryEvidence = [
       "batch reset notice confirms cleared rows and amount",
       "batch reset is disabled until batch rows or amount are entered",
       "batch preview shows merged per-color current delta and next counts",
-      "batch preview caps long impact lists and summarizes remaining colors",
+      "batch preview caps long impact lists and summarizes hidden impact totals",
       "batch preview hides impact rows when there are no valid deltas",
       "inventory swatch fills single-edit inputs",
       "inventory swatch selection notice includes current stock",

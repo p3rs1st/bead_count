@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T12:44:15.528Z",
+  "generatedAt": "2026-07-29T12:49:17.709Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2ae8da177fd490c1eb4d6aad09b99b4da2193ee6d986461d0635936e68d374e0"
+      "sha256": "a7a0ee09ccaea5968faeeb0d6cc829053aa44447d2bff838eddb26b1d83bcec5"
     },
     {
       "file": "App.tsx",
-      "sha256": "2d00ab7d1a39700e22f92c40ebebe37694096f4f2c647e547fe11c6c39dfb6d7"
+      "sha256": "62c689f699721f5374c4917c73af71ecf5b2ded146803eb221b92aaff6f566b2"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "864c1e60237f285e02cb4adc913fdc4939f472ab03096c96dbde892117b180cc"
+      "sha256": "2e5aedfedfafc25978fb2e31c04d257bf06ce9ffe3dbc911cb75e7ce9195c6a7"
     },
     {
       "file": "src/lib/files.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 31892,
+      "bytes": 33013,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34140,
+      "bytes": 34430,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 34078,
+      "bytes": 31658,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 31135,
+      "bytes": 31140,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 31151,
+      "bytes": 31051,
       "width": 1280,
       "height": 900
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 80642,
+      "bytes": 76188,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
       "project": "mobile",
       "view": "pattern-rerun",
-      "bytes": 72233,
+      "bytes": 72469,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 56805,
+      "bytes": 58269,
       "width": 1081,
       "height": 1999
     }
@@ -1286,7 +1286,7 @@
           "batch reset notice confirms cleared rows and amount",
           "batch reset is disabled until batch rows or amount are entered",
           "batch preview shows merged per-color current delta and next counts",
-          "batch preview caps long impact lists and summarizes remaining colors",
+          "batch preview caps long impact lists and summarizes hidden impact totals",
           "batch preview hides impact rows when there are no valid deltas",
           "inventory swatch fills single-edit inputs",
           "inventory swatch selection notice includes current stock",

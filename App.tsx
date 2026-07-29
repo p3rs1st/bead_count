@@ -71,6 +71,7 @@ const defaultLowStockTarget = 10;
 const queryPatternDemandPreviewLimit = 2;
 const patternActionPreviewLimit = 4;
 const patternActionShortagePreviewLimit = 5;
+const batchImpactPreviewLimit = 3;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   if (status === 'success') {
@@ -1199,6 +1200,8 @@ export default function App() {
     return {
       ...preview,
       impactRows,
+      hiddenImpactCount: Math.max(0, impactRows.length - batchImpactPreviewLimit),
+      hiddenImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.delta, 0),
       count: impactRows.length,
       totalDelta: preview.deltas.reduce((sum, item) => sum + item.delta, 0),
     };
@@ -2553,13 +2556,15 @@ export default function App() {
                 ) : null}
                 {batchPreview.impactRows.length ? (
                   <View style={styles.batchPreviewImpactList} accessibilityLabel="批量库存影响明细">
-                    {batchPreview.impactRows.slice(0, 3).map((item) => (
+                    {batchPreview.impactRows.slice(0, batchImpactPreviewLimit).map((item) => (
                       <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText}>
                         {displayCode(item.mard, item.coco)} 当前 {item.current} · {formatSignedCount(item.delta)} → {item.next}
                       </Text>
                     ))}
-                    {batchPreview.impactRows.length > 3 ? (
-                      <Text style={styles.batchPreviewImpactMore}>还有 {batchPreview.impactRows.length - 3} 种将在应用后更新</Text>
+                    {batchPreview.hiddenImpactCount ? (
+                      <Text style={styles.batchPreviewImpactMore}>
+                        还有 {batchPreview.hiddenImpactCount} 种将在应用后更新，合计 {formatSignedCount(batchPreview.hiddenImpactDelta)}
+                      </Text>
                     ) : null}
                   </View>
                 ) : null}
