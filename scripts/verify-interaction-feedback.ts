@@ -141,7 +141,7 @@ const contracts: FeedbackContract[] = [
   },
   {
     id: "file-picker-cancel-feedback",
-    requirement: "File-picker cancellation produces a visible non-mutating notice and clears the busy state.",
+    requirement: "File-picker cancellation produces a visible non-mutating notice, preserves active account data, and clears the busy state.",
     sourceChecks: [
       { file: "App.tsx", snippet: "const notifyFileSelectionCanceled = (target: string) =>" },
       { file: "App.tsx", snippet: "notify('已取消选择文件', `${target}未执行，数据未改变。`, 'info');" },
@@ -149,11 +149,19 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('图纸导入');" },
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('完整备份导入');" },
       { file: "tests/web-ui.spec.ts", snippet: "file picker cancellation shows a completion notice and clears busy state" },
+      { file: "tests/web-ui.spec.ts", snippet: "Excel picker cancellation preserves active account data snapshot" },
+      { file: "tests/web-ui.spec.ts", snippet: "backup picker cancellation preserves active account data snapshot" },
+      { file: "tests/web-ui.spec.ts", snippet: "pattern picker cancellation preserves active account data snapshot" },
     ],
     reportEvidence: [
       {
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
-        checkedItems: ["file picker cancellation shows a completion notice and clears busy state"],
+        checkedItems: [
+          "file picker cancellation shows a completion notice and clears busy state",
+          "Excel picker cancellation preserves active account data snapshot",
+          "backup picker cancellation preserves active account data snapshot",
+          "pattern picker cancellation preserves active account data snapshot",
+        ],
       },
     ],
   },

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T06:56:19.243Z",
+  "generatedAt": "2026-07-29T07:04:26.637Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "985790ef6cde3044ba76552f0100cb5af378a180953e393c0777da3981de4b5d"
+      "sha256": "2bb17ac84127bb41a3efbc9f699286897efb398a10159d187b2ea0412d1ced42"
     },
     {
       "file": "App.tsx",
@@ -81,8 +81,8 @@
     },
     {
       "id": "file-picker-cancel-feedback",
-      "requirement": "File-picker cancellation produces a visible non-mutating notice and clears the busy state.",
-      "sourceCheckCount": 6,
+      "requirement": "File-picker cancellation produces a visible non-mutating notice, preserves active account data, and clears the busy state.",
+      "sourceCheckCount": 9,
       "reportEvidence": [
         {
           "reports": [
@@ -90,7 +90,10 @@
             "mobile-busy-interactions-report.json"
           ],
           "checkedItems": [
-            "file picker cancellation shows a completion notice and clears busy state"
+            "file picker cancellation shows a completion notice and clears busy state",
+            "Excel picker cancellation preserves active account data snapshot",
+            "backup picker cancellation preserves active account data snapshot",
+            "pattern picker cancellation preserves active account data snapshot"
           ],
           "reportCount": 2
         }
