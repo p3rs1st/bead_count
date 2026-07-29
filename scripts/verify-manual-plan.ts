@@ -1036,7 +1036,11 @@ const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   assert(/\d{4}-\d{2}-\d{2}T/.test(notesText), `${result.caseId} passed notes must include an ISO-like execution timestamp`);
   assert(/environment|Android|device|simulator|emulator|环境/i.test(notesText), `${result.caseId} passed notes must record native environment`);
   assert(/com\.anonymous\.bead_count/.test(notesText), `${result.caseId} passed notes must include app package com.anonymous.bead_count`);
-  assert(/evidence reviewed|evidence|证据/i.test(notesText), `${result.caseId} passed notes must mention reviewed evidence`);
+  assert(/(^|\n)\s*Evidence reviewed\s*:/i.test(notesText), `${result.caseId} passed notes must mention reviewed evidence`);
+  assert(
+    /(^|\n)\s*Reviewed evidence files\s*:/i.test(notesText),
+    `${result.caseId} passed notes must include Reviewed evidence files list`,
+  );
 };
 
 const assertPassedEnvironmentCoverage = ({ caseId, environment }: EnvironmentContext) => {

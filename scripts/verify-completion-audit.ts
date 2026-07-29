@@ -5136,6 +5136,7 @@ const requiredManualNegativeCases = [
   "passed-notes-missing-iso-time",
   "passed-notes-missing-package",
   "passed-notes-missing-evidence-review",
+  "passed-notes-missing-reviewed-evidence-files",
   "passed-only-notes-case-specific-evidence",
   "passed-text-only-case-specific-evidence",
   "passed-case-screenshot-status-missing",

@@ -448,17 +448,41 @@ Saved Web screenshots and native screens were reviewed. Visual pass criteria met
 `,
 };
 
-const makeCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId], includeChecklist = true) => {
+const makeCaseNotesEvidence = (
+  caseId: string,
+  content = passedNotesByCase[caseId],
+  includeChecklist = true,
+  includeReviewedEvidenceFiles = true,
+) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
-  writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, content) : content);
+  const reviewedEvidence = [
+    "Reviewed evidence files:",
+    ...BASE_DEVICE_EVIDENCE,
+    `docs/test-cases/native-device-evidence/${caseId}-notes.txt`,
+    `docs/test-cases/native-device-evidence/${caseId}-case-specific-media`,
+  ].join("\n");
+  const contentWithReviewedEvidence = includeReviewedEvidenceFiles ? `${content.trimEnd()}\n${reviewedEvidence}\n` : content;
+  writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence) : contentWithReviewedEvidence);
   createdTemporaryDeviceEvidencePaths.push(notesPath);
   return path.relative(process.cwd(), notesPath);
 };
-const makeTempCaseNotesEvidence = (caseId: string, content = passedNotesByCase[caseId], includeChecklist = true) => {
+const makeTempCaseNotesEvidence = (
+  caseId: string,
+  content = passedNotesByCase[caseId],
+  includeChecklist = true,
+  includeReviewedEvidenceFiles = true,
+) => {
   const notesPath = path.join(TEMP_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
-  writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, content) : content);
+  const reviewedEvidence = [
+    "Reviewed evidence files:",
+    ...BASE_DEVICE_EVIDENCE,
+    `docs/test-cases/native-device-evidence/${caseId}-notes.txt`,
+    `docs/test-cases/native-device-evidence/${caseId}-case-specific-media`,
+  ].join("\n");
+  const contentWithReviewedEvidence = includeReviewedEvidenceFiles ? `${content.trimEnd()}\n${reviewedEvidence}\n` : content;
+  writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence) : contentWithReviewedEvidence);
   return path.relative(process.cwd(), notesPath);
 };
 const makeCaseSpecificImageEvidence = (caseId: string, label = "negative-temp-detail") => {
@@ -1271,6 +1295,38 @@ const negativeCases: NegativeCase[] = [
             `Environment: ${PASSED_ENVIRONMENT}`,
             "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
           ].join("\n"),
+        ),
+        ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-notes-missing-reviewed-evidence-files",
+    expectedError: /passed notes must include Reviewed evidence files list/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:30:00Z",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+            "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          ].join("\n"),
+          true,
+          false,
         ),
         ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
       ];

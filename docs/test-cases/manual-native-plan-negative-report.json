@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-29T07:39:30.153Z",
+  "generatedAt": "2026-07-29T07:47:43.377Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "74ff2e4689484d755f533dce38690e93584214baeb7aea0dbf4151a77d43fb4b"
+      "sha256": "af0ec51824f5c622dfede8d32b40ffc037babd7e0e7bed14fc24466827cc3b12"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "34e9cbc934635846b3dfd638325ce013c7217ec8790231532e7c127542f6e496"
+      "sha256": "1765fe35280ff5e1a535d5d84a679b1f08276975a51eddcd6e85bf59b460d85d"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 68,
+  "caseCount": 69,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1294:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1298:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -904,6 +904,28 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes must mention reviewed evidence",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-notes-missing-reviewed-evidence-files",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed notes must include Reviewed evidence files list",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
