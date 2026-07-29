@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T07:27:01.087Z",
+  "generatedAt": "2026-07-29T07:32:38.587Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "b8a163f643b3d9ce8cb4f6f543bbfeb417a18c9d4b1680218443f8d017b6bdb4"
+      "sha256": "48620fede55883fc226057a1ed1b078fe725f693bc2370a49d097f5c001dd216"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
@@ -15,31 +15,31 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "68bf3de074be3eeb62f7d51232de1c4c27ea7e969d0655905f4e42ac067b75b1"
+      "sha256": "6b70f43964cca77e2338cecbd750d475ca0e1c36a6bd633249ab4deb4ca74a1a"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "8ba57a7c5dfffda3488de8f6ee6b4ffd489ac6ceb7d956bd5aec8a0596343690"
+      "sha256": "8ccc0b0d948c24a8056b92e7314d941ee9d006b6855f7d9d393d12bc4956b6d9"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "a1016dab3e9df8b6239d6da27daa4188b7a6ecc743cc98460599bbb773cd5753"
+      "sha256": "ab0d7b50a10925b8eee122ec303ca33f501e8e6cbe8e28a05d0949b12c407bd0"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "d5a8b22d6c4f86fb5434c8dccb340ba96c10094098dd19117b3f07493e7a54b7"
+      "sha256": "ab8794ab38f199747e7b2bcd5f64e897029081021a4505095525f043019f2b24"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "a816d6be405856e2c0f898198174f0890a9dc892fb7019d608da27e3d6433075"
+      "sha256": "d65eb013935a53726a00d1030b4ca112f230a2acbd4e68ccce765eab00b28a7b"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "87bbf5274fb00c36950696e1d7dfaa5271928639c601cd7735d08099729a61b8"
+      "sha256": "59fc31023b3dd555a846b84bc263430c93b287c2fb3c979886afc950fdcb7d66"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "ae6fc5683beed2b501d96347f9463b25e6c379e16dc14e2da731ce230d10ac00"
+      "sha256": "2d7bf888ed346d1dcadea5f14e249051588e078eb2571d1d9062b2f71f28ca27"
     }
   ],
   "passed": true,
@@ -401,6 +401,16 @@
         "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
         "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ]
+    },
+    "observations": {
+      "native-pattern-generated-grid": "TODO: execute 'Native import of generated grid JPEG' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-pattern-downloaded-webp": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-excel-import": "TODO: execute 'Native inventory Excel import through DocumentPicker' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-backup-import": "TODO: execute 'Native backup ZIP import into another account' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-export-share-sheets": "TODO: execute 'Native inventory, backup, and pattern export share sheets' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-runtime-responsiveness": "TODO: execute 'Native long-action responsiveness' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-zoom-gesture": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "human-visual-review": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     "evidenceCoverage": [
       {

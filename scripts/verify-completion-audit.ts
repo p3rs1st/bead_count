@@ -2265,6 +2265,7 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
+  observations: Record<string, string>;
   limitation: string;
 };
 const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
@@ -4598,6 +4599,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   }
   const prompts = nativeManualDraftReport.requiredOutcomeNotes[caseId];
   assert(prompts?.length >= 2, `${caseId} native manual result draft must expose required outcome prompts`);
+  assert(
+    nativeManualDraftReport.observations[caseId]?.includes("Reviewed evidence files"),
+    `${caseId} native manual result draft observations must prompt for reviewed evidence files`,
+  );
   const promptText = prompts.join("\n");
   for (const pattern of expectedNativeDraftOutcomePromptPatterns[caseId]) {
     assert(pattern.test(promptText), `${caseId} native manual result draft prompts are missing ${pattern}`);

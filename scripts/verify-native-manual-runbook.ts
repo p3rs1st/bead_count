@@ -185,6 +185,7 @@ const draftReport = readJson<{
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
+  observations: Record<string, string>;
   limitation: string;
 }>(DRAFT_REPORT_PATH);
 const applyReport = readJson<{
@@ -476,6 +477,10 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
   assert(
     result.evidence.some((evidencePath) => evidencePath.endsWith(`${manualCase.id}-notes.txt`)),
     `${manualCase.id} draft evidence must include case-specific notes`,
+  );
+  assert(
+    result.observations.includes("Reviewed evidence files"),
+    `${manualCase.id} draft observations must prompt for reviewed evidence files`,
   );
   assert(result.captureCommands.length > 0, `${manualCase.id} draft must include capture commands`);
   for (const command of result.captureCommands) {
@@ -810,6 +815,10 @@ for (const manualCase of plan.cases) {
     `${manualCase.id} draft report must expose the same required evidence checklist as the draft`,
   );
   assert(
+    draftReport.observations[manualCase.id]?.includes("Reviewed evidence files"),
+    `${manualCase.id} draft report observations must prompt for reviewed evidence files`,
+  );
+  assert(
     draftReport.requiredOutcomeNotes[manualCase.id]?.length >= 2,
     `${manualCase.id} draft report must expose required outcome note prompts`,
   );
@@ -1024,6 +1033,7 @@ const report = {
     captureCommands: draftReport.captureCommands,
     requiredEvidenceChecklist: draftReport.requiredEvidenceChecklist,
     requiredOutcomeNotes: draftReport.requiredOutcomeNotes,
+    observations: draftReport.observations,
     evidenceCoverage: draftEvidenceCoverage,
   },
   apply: {

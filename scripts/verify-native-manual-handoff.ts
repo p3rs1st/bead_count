@@ -189,6 +189,7 @@ const draftReport = readJson<{
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
+  observations: Record<string, string>;
   limitation: string;
 }>("docs/test-cases/native-manual-result-draft-report.json");
 const applyReport = readJson<{
@@ -304,6 +305,10 @@ for (const result of draft.results) {
     `${result.caseId} draft must include the passed notes evidence path`,
   );
   assert(
+    result.observations.includes("Reviewed evidence files"),
+    `${result.caseId} draft observations must prompt for reviewed evidence files`,
+  );
+  assert(
     result.requiredEvidenceChecklist.length >= 3 &&
       draftReport.requiredEvidenceChecklist[result.caseId]?.length === result.requiredEvidenceChecklist.length,
     `${result.caseId} required evidence checklist must be mirrored in the draft report`,
@@ -321,6 +326,10 @@ for (const result of draft.results) {
     result.requiredOutcomeNotes.length >= 2 &&
       draftReport.requiredOutcomeNotes[result.caseId]?.length === result.requiredOutcomeNotes.length,
     `${result.caseId} required outcome prompts must be mirrored in the draft report`,
+  );
+  assert(
+    draftReport.observations[result.caseId]?.includes("Reviewed evidence files"),
+    `${result.caseId} draft report observations must prompt for reviewed evidence files`,
   );
   assert(result.captureCommands.length > 0, `${result.caseId} draft must include capture commands`);
   assert.deepEqual(

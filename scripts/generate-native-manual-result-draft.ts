@@ -330,7 +330,7 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
     captureCommands: suggestedCaptureCommandsByCase[manualCase.id],
     requiredEvidenceChecklist: buildRequiredEvidenceChecklist(manualCase),
     requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
-    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.`,
+    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.`,
   };
 });
 
@@ -387,6 +387,7 @@ const report = {
     draft.results.map((result) => [result.caseId, result.requiredEvidenceChecklist]),
   ),
   requiredOutcomeNotes: Object.fromEntries(draft.results.map((result) => [result.caseId, result.requiredOutcomeNotes])),
+  observations: Object.fromEntries(draft.results.map((result) => [result.caseId, result.observations])),
   limitation:
     "This generated draft is a result-entry aid only. Its requiredEvidenceChecklist and requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
 };

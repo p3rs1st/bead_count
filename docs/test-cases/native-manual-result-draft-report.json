@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T07:26:53.853Z",
+  "generatedAt": "2026-07-29T07:32:31.496Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "bd8da7a3ef2e38ab6820fc2cac55b57d4360e1816c114918b7b0292663b04937"
+      "sha256": "a16d093f668b3431a6fdefc9931c886bfd3d954ac10f610242917403aaf67def"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -213,6 +213,16 @@
       "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
       "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
     ]
+  },
+  "observations": {
+    "native-pattern-generated-grid": "TODO: execute 'Native import of generated grid JPEG' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+    "native-pattern-downloaded-webp": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+    "native-excel-import": "TODO: execute 'Native inventory Excel import through DocumentPicker' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+    "native-backup-import": "TODO: execute 'Native backup ZIP import into another account' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+    "native-export-share-sheets": "TODO: execute 'Native inventory, backup, and pattern export share sheets' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+    "native-runtime-responsiveness": "TODO: execute 'Native long-action responsiveness' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+    "native-zoom-gesture": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+    "human-visual-review": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
   },
   "limitation": "This generated draft is a result-entry aid only. Its requiredEvidenceChecklist and requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence."
 }
