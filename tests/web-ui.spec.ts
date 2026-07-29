@@ -1102,7 +1102,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleDeltaInput, "");
   await replaceInputValue(singleMardInput, "F2");
   await replaceInputValue(singleDeltaInput, "25");
-  await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 · 应用后 25");
+  await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 → 25");
   await expect(singleClearButton).not.toHaveAttribute("aria-disabled", "true");
   await singleClearButton.click();
   await expect(operationNotice(page)).toContainText("单色编辑已清空");
@@ -1116,7 +1116,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toHaveCount(0);
   await replaceInputValue(singleMardInput, "F2");
   await replaceInputValue(singleDeltaInput, "25");
-  await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 · 应用后 25");
+  await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 → 25");
   await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(operationNotice(page)).toContainText("库存已更新");
@@ -1157,7 +1157,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await replaceInputValue(singleCocoInput, "F08");
   await replaceInputValue(singleDeltaInput, "-50");
-  await expect(page.getByLabel("单色预览")).toContainText("M B2 / C F08 · 当前 5 · 变化 -50 · 应用后 0");
+  await expect(page.getByLabel("单色预览")).toContainText("M B2 / C F08 · 当前 5 · 变化 -50 · 实际 -5 → 0");
   await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
   await page.getByPlaceholder("coco").nth(1).fill("F08");
@@ -1262,6 +1262,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByRole("button", { name: "显示全部库存" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");
   await expect(page.getByText("B2", { exact: true })).toBeVisible();
+
+  await replaceInputValue(singleCocoInput, "");
+  await replaceInputValue(singleMardInput, "C5");
+  await replaceInputValue(singleDeltaInput, "-15");
+  await expect(page.getByLabel("单色预览")).toContainText("M C5 / C H07 · 当前 10 · 变化 -15 · 实际 -10 → 0");
 
   await batchCodesInput(page).fill("F2 2\nC02 -1\nC5 H07 -3");
   await batchDeltaInput(page).fill("");
@@ -1446,6 +1451,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("F2\nC02");
   await expect(batchDeltaInput(page)).toHaveValue("0");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+
+  await batchCodesInput(page).fill("C5 H07 -30");
+  await batchDeltaInput(page).fill("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 -30");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · -30 · 实际 -7 → 0");
 
   await batchCodesInput(page).fill("F2 C02 0.5\nB2 F08 0");
   await batchDeltaInput(page).fill("");
@@ -1666,6 +1676,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory add through UI",
         "MARD input filters suggestions and fills the paired COCO code",
         "single inventory preview shows current and next count",
+        "single inventory preview shows actual clamped impact when a deduction exceeds stock",
         "single inventory edit inputs can be cleared",
         "single inventory clear notice confirms cleared fields",
         "operation notice can be dismissed after feedback is read",
@@ -1716,6 +1727,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch reset notice confirms cleared rows and amount",
         "batch reset is disabled until batch rows or amount are entered",
         "batch preview shows merged per-color current delta and next counts",
+        "batch preview shows actual clamped impact when a deduction exceeds stock",
         "batch preview caps long impact lists and summarizes hidden impact totals",
         "batch preview hides impact rows when there are no valid deltas",
         "inventory swatch fills single-edit inputs",

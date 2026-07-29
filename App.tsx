@@ -149,6 +149,12 @@ const totalInventoryBeads = (inventory: AccountData['inventory']) =>
 const formatSignedCount = (value: number) =>
   `${value >= 0 ? '+' : ''}${value}`;
 
+const describePreviewImpact = (requestedDelta: number, current: number, next: number) => {
+  const actualDelta = next - current;
+  const actualText = actualDelta === requestedDelta ? '' : ` · 实际 ${formatSignedCount(actualDelta)}`;
+  return `${formatSignedCount(requestedDelta)}${actualText} → ${next}`;
+};
+
 const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory: AccountData['inventory']) => {
   if (filter === 'all') {
     return true;
@@ -2396,7 +2402,7 @@ export default function App() {
               <View style={styles.batchPreviewCard} accessibilityLabel="单色预览">
                 <Text style={styles.batchPreviewLabel}>单色预览</Text>
                 <Text style={styles.batchPreviewText}>
-                  {singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.delta >= 0 ? '+' : ''}{singlePreview.delta} · 应用后 {singlePreview.next}
+                  {singlePreview.code} · 当前 {singlePreview.current} · 变化 {describePreviewImpact(singlePreview.delta, singlePreview.current, singlePreview.next)}
                 </Text>
               </View>
             ) : null}
@@ -2558,7 +2564,7 @@ export default function App() {
                   <View style={styles.batchPreviewImpactList} accessibilityLabel="批量库存影响明细">
                     {batchPreview.impactRows.slice(0, batchImpactPreviewLimit).map((item) => (
                       <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText}>
-                        {displayCode(item.mard, item.coco)} 当前 {item.current} · {formatSignedCount(item.delta)} → {item.next}
+                        {displayCode(item.mard, item.coco)} 当前 {item.current} · {describePreviewImpact(item.delta, item.current, item.next)}
                       </Text>
                     ))}
                     {batchPreview.hiddenImpactCount ? (
