@@ -800,6 +800,14 @@ export default function App() {
     };
   }, [activeData.inventory, patternAction, totalBeads]);
   const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;
+  const deleteAccountData = deleteAccountTarget && state
+    ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
+    : null;
+  const deleteAccountInventoryTotal = deleteAccountData?.inventory.reduce((sum, item) => sum + item.count, 0) ?? 0;
+  const deleteAccountPatternTotal = deleteAccountData ? totalPatternsBeads(deleteAccountData.patterns) : 0;
+  const deleteAccountImpactText = deleteAccountData
+    ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountInventoryTotal} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountPatternTotal} 个图纸用量。`
+    : '';
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
     const current = stateRef.current;
@@ -2838,6 +2846,7 @@ export default function App() {
           <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框">
             <Text style={styles.dialogTitle}>删除账号</Text>
             <Text style={styles.dialogBody}>确认删除「{deleteAccountTarget?.name}」？该账号的库存和图纸记录会一并删除。</Text>
+            {deleteAccountImpactText ? <Text style={styles.note}>{deleteAccountImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
                 style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}

@@ -1529,6 +1529,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByLabel("旅行备用 删除").click();
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await expect(page.getByText("将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。")).toBeVisible();
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
     let failNextStateSave = true;
@@ -1549,6 +1550,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await expect(page.getByText("将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。")).toBeVisible();
   await expect(page.getByLabel("确认删除账号")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消删除账号")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
@@ -1574,12 +1576,14 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.getByLabel("达标账号 删除").click();
   await expect(page.getByText("确认删除「达标账号」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await expect(page.getByText("将删除 1 色库存、10 个拼豆、0 张图纸和 0 个图纸用量。")).toBeVisible();
   await page.getByLabel("确认删除账号").click();
   await expect(operationNotice(page)).toContainText("账号已删除");
   await expect(page.getByLabel("达标账号 切换账号")).toHaveCount(0);
 
   await page.getByLabel("主账号 删除").click();
   await expect(page.getByText("确认删除「主账号」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
+  await expect(page.getByText("将删除 2 色库存、180 个拼豆、1 张图纸和 20 个图纸用量。")).toBeVisible();
   await page.getByLabel("确认删除账号").click();
   await expect(operationNotice(page)).toContainText("账号已删除");
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
@@ -1616,6 +1620,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename inline controls expose explicit cancel and save labels",
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",
+        "account delete confirmation summarizes inventory and pattern impact",
         "account delete save failure keeps confirmation open and restores account list",
         "account delete confirmation dialog exposes a stable label",
         "account delete shows busy state while local persistence is pending",
