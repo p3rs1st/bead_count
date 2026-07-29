@@ -2441,6 +2441,8 @@ export default function App() {
               const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
               const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);
               const accountPatternBeads = totalPatternsBeads(accountData.patterns);
+              const accountReadyPatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready', accountData.inventory)).length;
+              const accountShortagePatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage', accountData.inventory)).length;
               const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);
               const isActiveAccount = account.id === state.activeAccountId;
               return (
@@ -2515,6 +2517,11 @@ export default function App() {
                           {accountData.inventory.length} 色 · {accountTotalBeads} 个 · {accountData.patterns.length} 张图纸
                           {accountData.patterns.length ? ` · 图纸用量 ${accountPatternBeads} 个` : ''}
                         </Text>
+                        {accountData.patterns.length ? (
+                          <Text style={styles.itemMeta}>
+                            可开工 {accountReadyPatternCount} 张 · 需补货 {accountShortagePatternCount} 张
+                          </Text>
+                        ) : null}
                         {accountLowStock.count ? (
                           <Text style={styles.accountStockAlert}>
                             {accountLowStock.replenish > 0
