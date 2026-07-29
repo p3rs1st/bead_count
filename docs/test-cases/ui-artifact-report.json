@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T00:51:52.907Z",
+  "generatedAt": "2026-07-29T01:02:32.499Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2a19e4006d9415be55e22a7414ddd832828bec55fd11c2dc30bae458aff70687"
+      "sha256": "84bc14765b34452d5ac06941557a1299731b75e0c4a37987d7b21820731411de"
     },
     {
       "file": "App.tsx",
-      "sha256": "233d386e3697449d52657d952003e50715091a835cc19ef588e1c4332fa3e6e6"
+      "sha256": "94d993f9cf11543b872f165842548b2808ac6d331db7197b72749dd59e6b006d"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "aa7d2ed610e297ff5aaabb300695328d88733c1f472017d0cdbbe7791e78a076"
+      "sha256": "7824e3bb66cb9b190f212c2ea83dbfb4613c80ab3950eb92831d3b619ca7386e"
     },
     {
       "file": "src/lib/files.ts",
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 18,
+      "checkedCount": 19,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 42,
+      "checkedCount": 43,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -272,7 +272,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 18,
+      "checkedCount": 19,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 42,
+      "checkedCount": 43,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -887,7 +887,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 30
+        "sourceCheckCount": 32
       },
       {
         "id": "account-mutating-actions",
@@ -1199,6 +1199,7 @@
         "checkedItems": [
           "pattern list and detail modal",
           "pattern full-screen zoom modal",
+          "pattern detail and full-screen modals expose stable labels",
           "pattern detail action entry through UI",
           "pattern list shows recognition method labels",
           "pattern list shows total bead usage before opening detail",
@@ -1212,6 +1213,7 @@
           "pattern deduct action and dialog are labelled as deduct instead of select",
           "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
           "pattern action and delete confirmation dialogs expose stable labels",
+          "pattern detail modal exposes a stable label",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "available pattern enables deduct and disables rollback",
           "deducted pattern disables repeat deduct and enables rollback",

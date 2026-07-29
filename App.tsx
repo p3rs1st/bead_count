@@ -2577,7 +2577,7 @@ export default function App() {
       </View>
 
       <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={closeSelectedPattern}>
-        <SafeAreaView style={styles.modal}>
+        <SafeAreaView style={styles.modal} accessibilityLabel="图纸明细对话框">
           <View style={styles.header}>
             <Text style={styles.title}>{selectedPattern?.name}</Text>
             <Pressable
@@ -2804,7 +2804,7 @@ export default function App() {
       </Modal>
 
       <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={closeZoomedPattern}>
-        <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸">
+        <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸对话框">
           <View style={styles.zoomHeader}>
             <Text style={styles.zoomTitle}>{zoomedPattern?.name}</Text>
             <Pressable

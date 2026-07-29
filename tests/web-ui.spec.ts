@@ -715,10 +715,11 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("优先级测试图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await page.getByText("明细", { exact: true }).click();
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByText("已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
   await expect(page.getByText("M F2 / C C02")).toBeVisible();
   await page.getByLabel("优先级测试图纸 打开全屏").click();
-  const zoomModal = page.getByLabel("全屏图纸", { exact: true });
+  const zoomModal = page.getByLabel("全屏图纸对话框", { exact: true });
   await expect(zoomModal).toBeVisible();
   await expect(zoomModal.getByText("优先级测试图纸")).toBeVisible();
   await page.getByLabel("关闭全屏图纸").click();
@@ -817,6 +818,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "query by MARD",
         "pattern list and detail modal",
         "pattern full-screen zoom modal",
+        "pattern detail and full-screen modals expose stable labels",
         "recognition method note",
         "data import/export controls",
         "data import/export controls expose explicit account-scoped action labels",
@@ -2422,6 +2424,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByRole("button", { name: "显示全部图纸" }).click();
 
   await page.getByLabel("库存充足图纸 明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByText("库存 40 · 充足", { exact: true })).toBeVisible();
   const naturalDetailOrder = (await page.getByLabel("图纸明细内容").textContent()) ?? "";
   const detailB2Index = naturalDetailOrder.indexOf("M B2 / C F08");
@@ -2431,6 +2434,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   expect(detailB2Index).toBeLessThan(detailF2Index);
   await page.getByLabel("关闭图纸明细").click();
   await page.getByLabel("库存不足图纸 明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
   await page.getByLabel("M C5 / C H07 编辑库存").click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
@@ -2646,6 +2650,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit also updates the query result",
+        "pattern detail modal exposes a stable label",
         "pattern deduct action and dialog are labelled as deduct instead of select",
         "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
         "pattern action and delete confirmation dialogs expose stable labels",

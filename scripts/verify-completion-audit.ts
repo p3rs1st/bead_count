@@ -667,7 +667,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 30,
+    sourceCheckCount: 32,
   },
   {
     id: "account-mutating-actions",
@@ -929,6 +929,7 @@ const expectedFeatureEntryEvidence = [
     checkedItems: [
       "pattern list and detail modal",
       "pattern full-screen zoom modal",
+      "pattern detail and full-screen modals expose stable labels",
       "pattern detail action entry through UI",
       "pattern list shows recognition method labels",
       "pattern list shows total bead usage before opening detail",
@@ -942,6 +943,7 @@ const expectedFeatureEntryEvidence = [
       "pattern deduct action and dialog are labelled as deduct instead of select",
       "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
       "pattern action and delete confirmation dialogs expose stable labels",
+      "pattern detail modal exposes a stable label",
       "pattern detail and zoom entry points are disabled while local persistence is pending",
       "available pattern enables deduct and disables rollback",
       "deducted pattern disables repeat deduct and enables rollback",
