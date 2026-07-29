@@ -644,6 +644,14 @@ export default function App() {
     () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, patternFilter, activeData.inventory)),
     [activeData.inventory, activeData.patterns, patternFilter],
   );
+  const filteredPatternBeadTotal = useMemo(
+    () => filteredPatterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0),
+    [filteredPatterns],
+  );
+  const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
+  const patternSummaryText = activeData.patterns.length
+    ? `当前筛选：${activePatternFilterLabel} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`
+    : '还没有图纸记录';
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode),
     [],
@@ -2261,6 +2269,9 @@ export default function App() {
                 })}
               </ScrollView>
             ) : null}
+            <Text style={styles.inventorySummaryText} accessibilityLabel="当前图纸筛选摘要">
+              {patternSummaryText}
+            </Text>
             {filteredPatterns.length ? filteredPatterns.map((pattern) => {
               const canInspect = canInspectPattern(pattern);
               const canDeduct = canDeductPattern(pattern);

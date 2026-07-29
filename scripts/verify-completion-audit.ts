@@ -945,6 +945,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list shows first missing color and amount before opening the action dialog",
       "pattern list shows total missing bead count before opening the action dialog",
       "pattern readiness filters show all, ready, shortage, deducted, and empty states",
+      "pattern filter summary shows filtered pattern count and total bead usage",
       "pattern detail rows show current stock and shortage",
       "pattern detail rows can fill inventory edit inputs",
       "pattern detail inventory edit also updates the query result",
