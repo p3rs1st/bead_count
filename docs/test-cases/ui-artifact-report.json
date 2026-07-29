@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T14:43:18.384Z",
+  "generatedAt": "2026-07-29T14:50:04.046Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "8b1015310705a127fd59c40190a57e6343343a434a46f0096da0dc5000717183"
+      "sha256": "e3343950b2a809dfec98e77a4981d76f7121a4d9f5dfe6efee70865f7717b4a6"
     },
     {
       "file": "App.tsx",
-      "sha256": "ef3dc41044f6bd082c6c5918752e750c26220040c6435fbc1ae1f9e0e2b60f0f"
+      "sha256": "59dae7ba8f8f50de11639f16b7042b0399dbbd732ce9df241498db927cbcefd2"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6f1a2b4148c77303ce018665151e63f84c9026a2d528ce168383c99aabc81827"
+      "sha256": "ff4338c3e66954f78703debc7cefd908079c86dc653e8694a7b9ec55c11abb49"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35441,
+      "bytes": 34098,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31829,
+      "bytes": 32654,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35067,
+      "bytes": 34789,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30472,
+      "bytes": 30469,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29741,
+      "bytes": 30992,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 26470,
+      "bytes": 26980,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76966,
+      "bytes": 71607,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 77874,
+      "bytes": 81085,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79787,
+      "bytes": 78861,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 77814,
+      "bytes": 76146,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 58922,
+      "bytes": 60959,
       "width": 1081,
       "height": 1999
     }
@@ -261,7 +261,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 25,
+      "checkedCount": 26,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -369,7 +369,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 25,
+      "checkedCount": 26,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1539,6 +1539,7 @@
           "data screen explains export file use cases before backup import",
           "data screen explains full backup ZIP versus inventory Excel import files",
           "backup import completion summarizes imported inventory and pattern totals",
+          "backup import completion names target account and merged totals",
           "backup import save failure restores account data and clears busy state",
           "backup import with missing pattern image keeps pattern and reports image recovery warning",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",

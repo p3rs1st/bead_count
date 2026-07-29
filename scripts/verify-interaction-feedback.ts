@@ -704,6 +704,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "skippedPatternImageCount += 1;" },
       { file: "App.tsx", snippet: "busyRef.current = '还原图纸';\n        setBusy('还原图纸');" },
       { file: "App.tsx", snippet: "busyRef.current = '保存数据';\n      setBusy('保存数据');" },
+      { file: "App.tsx", snippet: "const backupImportMergedSummary = `已合并到 ${backupImportTargetName}，当前账号共 ${mergedInventory.length} 色、${totalInventoryBeads(mergedInventory)} 个拼豆、${mergedPatterns.length} 张图纸、${totalPatternsBeads(mergedPatterns)} 个图纸用量。`;" },
       { file: "App.tsx", snippet: "张图纸图片未恢复，可重新导入图片。" },
       { file: "tests/web-ui.spec.ts", snippet: "backup import save failure restores account data and clears busy state" },
       { file: "tests/web-ui.spec.ts", snippet: "backup import save failure preserves active account data snapshot" },
@@ -716,6 +717,7 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
         checkedItems: [
           "visible completion notice after backup import",
+          "backup import completion names target account and merged totals",
           "backup import save failure restores account data and clears busy state",
           "backup import save failure preserves active account data snapshot",
           "invalid backup import shows friendly failure notice and preserves account data",

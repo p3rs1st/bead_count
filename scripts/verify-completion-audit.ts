@@ -1264,6 +1264,7 @@ const expectedFeatureEntryEvidence = [
       "data screen explains export file use cases before backup import",
       "data screen explains full backup ZIP versus inventory Excel import files",
       "backup import completion summarizes imported inventory and pattern totals",
+      "backup import completion names target account and merged totals",
       "backup import save failure restores account data and clears busy state",
       "backup import with missing pattern image keeps pattern and reports image recovery warning",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",

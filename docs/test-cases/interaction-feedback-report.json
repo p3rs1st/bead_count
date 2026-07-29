@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T14:43:20.038Z",
+  "generatedAt": "2026-07-29T14:50:05.724Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "81fdfb76ba4481ac2dcc308dd27048203ebf15286ca1c8fd002878b9e56e275e"
+      "sha256": "33781ff6b0e987e63e5184ed72b7b4ea54172fb48e3986143cdb4c83dbbe610a"
     },
     {
       "file": "App.tsx",
-      "sha256": "ef3dc41044f6bd082c6c5918752e750c26220040c6435fbc1ae1f9e0e2b60f0f"
+      "sha256": "59dae7ba8f8f50de11639f16b7042b0399dbbd732ce9df241498db927cbcefd2"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6f1a2b4148c77303ce018665151e63f84c9026a2d528ce168383c99aabc81827"
+      "sha256": "ff4338c3e66954f78703debc7cefd908079c86dc653e8694a7b9ec55c11abb49"
     }
   ],
   "contracts": [
@@ -225,7 +225,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 26,
+      "sourceCheckCount": 27,
       "reportEvidence": [
         {
           "reports": [
@@ -234,6 +234,7 @@
           ],
           "checkedItems": [
             "visible completion notice after backup import",
+            "backup import completion names target account and merged totals",
             "backup import save failure restores account data and clears busy state",
             "backup import save failure preserves active account data snapshot",
             "invalid backup import shows friendly failure notice and preserves account data",

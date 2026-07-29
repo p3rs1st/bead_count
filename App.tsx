@@ -2187,19 +2187,23 @@ export default function App() {
       setBusy('保存数据');
       await waitForUiPaint();
       await waitForFileStageDelayForTesting();
+      let mergedInventory: AccountData['inventory'] = [];
+      let mergedPatterns: Pattern[] = [];
       await updateActiveData((data) => ({
-        inventory: applyDeltas(
+        inventory: mergedInventory = applyDeltas(
           data.inventory,
           imported.inventory.map((item) => ({ mard: item.mard, coco: item.coco, delta: item.count })),
         ),
-        patterns: [...restoredPatterns, ...data.patterns],
+        patterns: mergedPatterns = [...restoredPatterns, ...data.patterns],
       }));
       const importedInventoryTotal = imported.inventory.reduce((sum, item) => sum + item.count, 0);
       const importedPatternTotal = totalPatternsBeads(restoredPatterns);
       const backupImportSummary = `导入 ${imported.inventory.length} 色、${importedInventoryTotal} 个拼豆、${restoredPatterns.length} 张图纸、${importedPatternTotal} 个图纸用量。`;
+      const backupImportTargetName = activeAccount?.name ?? '当前账号';
+      const backupImportMergedSummary = `已合并到 ${backupImportTargetName}，当前账号共 ${mergedInventory.length} 色、${totalInventoryBeads(mergedInventory)} 个拼豆、${mergedPatterns.length} 张图纸、${totalPatternsBeads(mergedPatterns)} 个图纸用量。`;
       const backupImportDetail = skippedPatternImageCount
-        ? `${backupImportSummary}${skippedPatternImageCount} 张图纸图片未恢复，可重新导入图片。`
-        : backupImportSummary;
+        ? `${backupImportSummary}${backupImportMergedSummary}${skippedPatternImageCount} 张图纸图片未恢复，可重新导入图片。`
+        : `${backupImportSummary}${backupImportMergedSummary}`;
       notify('数据已导入', backupImportDetail);
     });
   };
