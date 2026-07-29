@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T01:47:12.919Z",
+  "generatedAt": "2026-07-29T01:51:22.437Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1adf18cf6a168a18dd69282b387439d35efc37ad3254eb98019d8344a490bbf0"
+      "sha256": "05a39704218099235227b843ef406b559f55496682df79abac17f2a6c6e19b04"
     },
     {
       "file": "App.tsx",
-      "sha256": "d25252ce876e283ce626e8ef385b648db184ba7d0bf2da2079e0298a0d1ddff4"
+      "sha256": "e8c0b477d384f06e38de8ab444c41dd698fe5c57e12307f0cd7d9ad9991dbd49"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cb1e3ac2b162b04e6bafc1f9e18635c33f865526d96f9bcbc6cb27c216faa594"
+      "sha256": "893a63d798a61817b3d501b6b6b024b6bbc1cd6bbca1d1e3cc04699ac71a6ef8"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31361,
+      "bytes": 31098,
       "width": 1280,
       "height": 900
     },
@@ -173,7 +173,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 21,
+      "checkedCount": 22,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -272,7 +272,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 21,
+      "checkedCount": 22,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -1258,6 +1258,7 @@
           "data import/export controls",
           "data import/export controls expose explicit account-scoped action labels",
           "data screen shows current export and import target account summary",
+          "data screen shows current account pattern readiness summary",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
           "inventory export download failure shows error notice and clears busy state",

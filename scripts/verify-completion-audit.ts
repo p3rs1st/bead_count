@@ -983,6 +983,7 @@ const expectedFeatureEntryEvidence = [
       "data import/export controls",
       "data import/export controls expose explicit account-scoped action labels",
       "data screen shows current export and import target account summary",
+      "data screen shows current account pattern readiness summary",
       "inventory workbook download through UI",
       "inventory workbook downloaded content matches active account",
       "inventory export download failure shows error notice and clears busy state",

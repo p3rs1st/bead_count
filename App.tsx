@@ -561,6 +561,14 @@ export default function App() {
     () => totalPatternsBeads(activeData.patterns),
     [activeData.patterns],
   );
+  const activeReadyPatternCount = useMemo(
+    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready', activeData.inventory)).length,
+    [activeData.inventory, activeData.patterns],
+  );
+  const activeShortagePatternCount = useMemo(
+    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage', activeData.inventory)).length,
+    [activeData.inventory, activeData.patterns],
+  );
   const parsedLowStockTarget = Number(lowStockTargetText);
   const integerLowStockTarget = Math.trunc(parsedLowStockTarget);
   const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
@@ -2394,6 +2402,12 @@ export default function App() {
                   <Text style={styles.dataSummaryLabel}>图纸用量</Text>
                   <Text style={styles.dataSummaryValue}>
                     {activeData.patterns.length} 张 / {activePatternBeadTotal} 个
+                  </Text>
+                </View>
+                <View style={styles.dataSummaryItem}>
+                  <Text style={styles.dataSummaryLabel}>图纸状态</Text>
+                  <Text style={styles.dataSummaryValue}>
+                    可开工 {activeReadyPatternCount} 张 / 需补货 {activeShortagePatternCount} 张
                   </Text>
                 </View>
               </View>
