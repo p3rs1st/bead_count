@@ -1,64 +1,68 @@
 {
-  "generatedAt": "2026-07-29T20:13:22.666Z",
+  "generatedAt": "2026-07-29T20:22:06.789Z",
   "passed": true,
   "exports": [
     {
       "platform": "android",
-      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-JT4Z3M",
-      "startedAt": "2026-07-29T20:13:08.939Z",
-      "finishedAt": "2026-07-29T20:13:15.810Z",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-dXNfsd",
+      "startedAt": "2026-07-29T20:21:51.185Z",
+      "finishedAt": "2026-07-29T20:21:59.082Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-android-bundle-JT4Z3M",
+      "outputDir": "/tmp/bead-count-native-android-bundle-dXNfsd",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/android/index-b92239172e13f26f1456ad85a25acc24.hbc",
+        "bundle": "_expo/static/js/android/index-6238d4baaccfc725a58b0931dedec0b6.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/android/index-b92239172e13f26f1456ad85a25acc24.hbc",
-        "bytes": 3266805
+        "file": "_expo/static/js/android/index-6238d4baaccfc725a58b0931dedec0b6.hbc",
+        "bytes": 3266930
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "Android Bundled 5752ms index.ts (620 modules)",
+        "| (node:2052499) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "Android Bundled 6807ms index.ts (620 modules)",
         "› android bundles (1):",
-        "_expo/static/js/android/index-b92239172e13f26f1456ad85a25acc24.hbc (3.3MB)",
+        "_expo/static/js/android/index-6238d4baaccfc725a58b0931dedec0b6.hbc (3.3MB)",
         "› Files (1):",
         "metadata.json (150B)",
-        "Exported: /tmp/bead-count-native-android-bundle-JT4Z3M"
+        "Exported: /tmp/bead-count-native-android-bundle-dXNfsd"
       ],
       "stderrTail": []
     },
     {
       "platform": "ios",
-      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-Acz64L",
-      "startedAt": "2026-07-29T20:13:15.812Z",
-      "finishedAt": "2026-07-29T20:13:22.665Z",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-j4uUwH",
+      "startedAt": "2026-07-29T20:21:59.084Z",
+      "finishedAt": "2026-07-29T20:22:06.788Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-ios-bundle-Acz64L",
+      "outputDir": "/tmp/bead-count-native-ios-bundle-j4uUwH",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/ios/index-f5ed2f835fdd70d350ca325630c2405f.hbc",
+        "bundle": "_expo/static/js/ios/index-f5d50d71fb3e5408bde844954c372912.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/ios/index-f5ed2f835fdd70d350ca325630c2405f.hbc",
-        "bytes": 3260975
+        "file": "_expo/static/js/ios/index-f5d50d71fb3e5408bde844954c372912.hbc",
+        "bytes": 3261099
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "iOS Bundled 5769ms index.ts (622 modules)",
+        "| (node:2052670) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "iOS Bundled 6617ms index.ts (622 modules)",
         "› ios bundles (1):",
-        "_expo/static/js/ios/index-f5ed2f835fdd70d350ca325630c2405f.hbc (3.3MB)",
+        "_expo/static/js/ios/index-f5d50d71fb3e5408bde844954c372912.hbc (3.3MB)",
         "› Files (1):",
         "metadata.json (142B)",
-        "Exported: /tmp/bead-count-native-ios-bundle-Acz64L"
+        "Exported: /tmp/bead-count-native-ios-bundle-j4uUwH"
       ],
       "stderrTail": []
     }

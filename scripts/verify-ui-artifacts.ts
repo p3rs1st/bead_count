@@ -401,6 +401,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "browser image conversion feeds WebP content into recognition",
     "fallback grid-color recognition completes through the UI",
     "real WebP recognized color count is recorded without exceeding source-page color count",
+    "real WebP detail header shows grid-color method and persisted total bead count",
     "recognition method note is shown after importing the real pattern",
     "recognized H7 black bead row is visible in pattern detail",
     "visible completion notice after real WebP pattern import",

@@ -2500,6 +2500,14 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
   await expect(operationNotice(page)).toContainText("真实猫咪图纸 识别成功");
   await expect(operationNotice(page)).toContainText(`识别到 ${recognizedColorCount} 种颜色。`);
   await page.getByLabel("真实猫咪图纸 明细").click();
+  await expect(page.getByLabel("图纸明细内容").getByText("识别成功 · 按格取色 · 未扣减")).toBeVisible();
+  const realPatternDetailSummaryText = (await page.getByLabel("图纸明细用量摘要").textContent()) ?? "";
+  const recognizedBeadTotal = Number(realPatternDetailSummaryText.match(/(\d+) 色 \/ (\d+) 个/)?.[2] ?? 0);
+  expect(recognizedBeadTotal).toBeGreaterThan(0);
+  const importedPatternSnapshot = (await snapshotActiveAccountData(page)).patterns.find(
+    (pattern) => pattern.name === "真实猫咪图纸",
+  );
+  expect(importedPatternSnapshot?.beadTotal).toBe(recognizedBeadTotal);
   await expect(page.getByText("真实猫咪图纸 识别成功。未读取到可信色号用量栏，已按图纸主体豆子格颜色统计。")).toBeVisible();
   await expect(page.getByText("M H7 / C B09")).toBeVisible();
 
@@ -2519,11 +2527,13 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
         "browser image conversion feeds WebP content into recognition",
         "fallback grid-color recognition completes through the UI",
         "real WebP recognized color count is recorded without exceeding source-page color count",
+        "real WebP detail header shows grid-color method and persisted total bead count",
         "recognition method note is shown after importing the real pattern",
         "recognized H7 black bead row is visible in pattern detail",
         "visible completion notice after real WebP pattern import",
       ],
       recognizedColorCount,
+      recognizedBeadTotal,
       dialogMessages,
       sourceFixture: {
         name: realWebpPatternMetadata.name,

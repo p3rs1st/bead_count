@@ -6734,6 +6734,7 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts verifies grid-color-count on a non-29px rectangular grid fixture using detected grid lines",
       "scripts/verify-core.ts verifies grid-color-count keeps a one-cell rare color and a single-color grid",
       "tests/web-ui.spec.ts verifies fallback grid-color recognition note on the downloaded WebP fixture",
+      "tests/web-ui.spec.ts verifies the real WebP detail header shows the grid-color method and persisted total bead count",
       "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP recognition Playwright tests",
     ],
     artifacts: [
@@ -6749,8 +6750,8 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "显示识别方式",
     evidence: [
-      "App.tsx renders recognition method explanation and pattern detail recognition notes",
-      "tests/web-ui.spec.ts verifies legend-usage and grid-color recognition notes in detail views",
+      "App.tsx renders recognition method explanation, pattern detail method headers, and pattern detail recognition notes",
+      "tests/web-ui.spec.ts verifies legend-usage and grid-color method labels in detail views",
       "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP detail-view tests",
     ],
     artifacts: ["App.tsx", "tests/web-ui.spec.ts", "docs/test-cases/web-ui-run-report.json", "docs/test-cases/ui/desktop-pattern-import-report.json"],
@@ -7363,6 +7364,14 @@ assert(
 );
 assert(/busy/.test(appSource), "App busy labels are not discoverable in source");
 assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP Web UI test is missing");
+assert(
+  /selectedPattern\.recognitionStatus === 'success' \? ` · \$\{recognitionMethodLabel\(selectedPattern\.recognition\.method\)\}`/.test(appSource),
+  "pattern detail header must include the recognition method label",
+);
+assert(
+  /real WebP detail header shows grid-color method and persisted total bead count/.test(webTestSource),
+  "real WebP detail header method coverage is missing from the Web UI test",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),

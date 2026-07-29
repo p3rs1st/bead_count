@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-29T20:13:07.329Z",
+  "generatedAt": "2026-07-29T20:21:49.560Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "7727102c8d8d10d9c575cb1dc3c5304120165f7dc1d542d8aad2acb8ea06e2ab"
+      "sha256": "2543dbaaef15b579efeee3b528eb6a9f5dec82f8ac19be70cb0a111cb0420e22"
     }
   ],
   "checkedControlCount": 31,
@@ -139,32 +139,32 @@
       "disabledCondition": "isAccountCreateDisabled"
     },
     {
-      "line": 3767,
+      "line": 3770,
       "label": "填入图纸缺口到批量输入",
       "disabledCondition": "isPatternShortageFillDisabled"
     },
     {
-      "line": 3778,
+      "line": 3781,
       "label": "确认扣减图纸库存",
       "disabledCondition": "isPatternDeductConfirmDisabled"
     },
     {
-      "line": 3789,
+      "line": 3792,
       "label": "强制扣减图纸库存到零",
       "disabledCondition": "isPatternForceDeductDisabled"
     },
     {
-      "line": 3822,
+      "line": 3825,
       "label": "确认回退图纸库存",
       "disabledCondition": "isPatternRollbackConfirmDisabled"
     },
     {
-      "line": 3854,
+      "line": 3857,
       "label": "确认删除图纸",
       "disabledCondition": "isPatternDeleteConfirmDisabled"
     },
     {
-      "line": 3886,
+      "line": 3889,
       "label": "确认删除账号",
       "disabledCondition": "isAccountDeleteConfirmDisabled"
     }

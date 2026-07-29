@@ -3629,7 +3629,10 @@ export default function App() {
           <ScrollView style={styles.content} contentContainerStyle={styles.contentInner} accessibilityLabel="图纸明细内容">
             {selectedPattern ? (
               <Text style={styles.itemMeta}>
-                {recognitionStatusLabel(selectedPattern.recognitionStatus)} · {selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}
+                {recognitionStatusLabel(selectedPattern.recognitionStatus)}
+                {selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''}
+                {' · '}
+                {selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}
               </Text>
             ) : null}
             {selectedPatternSummary ? (
