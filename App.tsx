@@ -1521,7 +1521,7 @@ export default function App() {
     closeColorSuggestionMenu();
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);
     setBatchDelta('');
-    notify('已填入查询颜色', `${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。`, 'info');
+    notify('已填入查询颜色', `${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。补齐后库存 ${totalBeads + queryReplenishAmount} 个。`, 'info');
   };
 
   const fillQueryPatternDemandToBatch = () => {

@@ -854,7 +854,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 59,
+    sourceCheckCount: 60,
   },
   {
     id: "backup-export",
@@ -1293,6 +1293,7 @@ const expectedFeatureEntryEvidence = [
       "query result shows when no active pattern needs the color",
       "query result shows exact replenishment amount",
       "query result can fill replenishment batch row",
+      "query replenishment notice shows inventory total after replenishment",
       "query replenishment action closes pending color suggestions",
       "query result caps long pattern demand lists and summarizes hidden related patterns",
       "query result fills single-edit inputs",

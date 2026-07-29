@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T21:47:50.954Z",
+  "generatedAt": "2026-07-29T21:54:49.407Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9b3c8fbf1828a046c0ed30e7370efadbafe55c22a1ba50db6c676b864eda2467"
+      "sha256": "19d3321125f6008a1ffaab083dc4db30db6d14785fc9ee7001295e5a26b89ffd"
     },
     {
       "file": "App.tsx",
-      "sha256": "3f0493e52dee12d2c214100aeb52ca7974d8e3ea805887b0f4c80630d88d157f"
+      "sha256": "9d97696386a92fc012bcf49b5fbfc8e66d36467ab0b0250d2d74740520763012"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4bfa670ef5263565d3a30c3a461c319f4ddd7304e4f8df27e8f7bf25f688fcfe"
+      "sha256": "221ce5f1957b9697b2c2087c7388046307207ccf05093f2bfe13cd374540841f"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33112,
+      "bytes": 33949,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35042,
+      "bytes": 34789,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31093,
+      "bytes": 31566,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 31295,
+      "bytes": 30045,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68114,
+      "bytes": 71153,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79120,
+      "bytes": 79121,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 75791,
+      "bytes": 77448,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 120,
+      "checkedCount": 121,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 120,
+      "checkedCount": 121,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -954,7 +954,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 59
+        "sourceCheckCount": 60
       },
       {
         "id": "backup-export",
@@ -1480,6 +1480,7 @@
           "query result shows when no active pattern needs the color",
           "query result shows exact replenishment amount",
           "query result can fill replenishment batch row",
+          "query replenishment notice shows inventory total after replenishment",
           "query replenishment action closes pending color suggestions",
           "query result caps long pattern demand lists and summarizes hidden related patterns",
           "query result fills single-edit inputs",

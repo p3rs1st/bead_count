@@ -1419,6 +1419,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("coco 色号")).toBeVisible();
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 5 个。");
+  await expect(operationNotice(page)).toContainText("补齐后库存 50 个。");
   await expect(page.getByText("coco 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +5");
@@ -1613,6 +1614,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("已填入查询颜色");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 3 个。");
+  await expect(operationNotice(page)).toContainText("补齐后库存 48 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
@@ -1920,6 +1922,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result shows when no active pattern needs the color",
         "query result shows exact replenishment amount",
         "query result can fill replenishment batch row",
+        "query replenishment notice shows inventory total after replenishment",
         "query replenishment action closes pending color suggestions",
         "query result caps long pattern demand lists and summarizes hidden related patterns",
         "query result fills single-edit inputs",
