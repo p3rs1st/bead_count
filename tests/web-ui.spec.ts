@@ -771,6 +771,9 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await expect(page.getByText("F2 / C02")).toBeVisible();
   await expect(page.getByText("100", { exact: true }).first()).toBeVisible();
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("1 张未扣减图纸共需 12 个");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("按全部制作库存充足");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("优先级测试图纸 需 12 个 · 单张充足");
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-inventory.png`),
@@ -909,6 +912,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "header overview shows deducted pattern count",
         "bottom tabs show inventory, pattern, and account summaries before switching",
         "query by MARD",
+        "query result shows related pattern demand",
         "pattern list and detail modal",
         "pattern full-screen zoom modal",
         "pattern detail and full-screen modals expose stable labels",
@@ -1107,6 +1111,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(queryResult).toContainText("B2 / F08");
   await expect(queryResult).toContainText("10");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   const inventoryFilterSummary = page.getByLabel("当前库存筛选摘要");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");
   await expect(page.getByRole("button", { name: "显示全部库存" })).toContainText("全部 3");
@@ -1174,10 +1179,12 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("F2");
   await expect(queryResult).toContainText("F2 / C02");
   await expect(queryResult).toContainText("28");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(queryResult).toContainText("C5 / H07");
   await expect(queryResult).toContainText("7");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 3");
 
@@ -1221,6 +1228,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(queryResult).toContainText("低库存 · 建议补到 12 个 · 需补 5");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 5 个。");
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5");
@@ -1340,12 +1348,14 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("未找到该色号");
   await expect(queryResult).toContainText("无法判断库存状态");
   await expect(queryResult).toContainText("-");
+  await expect(page.getByLabel("查询颜色图纸需求")).toHaveCount(0);
 
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(queryResult).toContainText("B2 / F08");
   await expect(queryResult).toContainText("10");
   await expect(queryResult).toContainText("已达到补货目标 · 当前 10 个");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   await expect(page.getByLabel("补齐查询颜色")).toHaveAttribute("aria-disabled", "true");
   await page.getByLabel("编辑查询颜色").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
@@ -1357,6 +1367,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(queryResult).toContainText("C5 / H07");
   await expect(queryResult).toContainText("低库存 · 建议补到 10 个 · 需补 3");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("已填入查询颜色");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 3 个。");
@@ -1441,6 +1452,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("F2 C02 2");
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 10")).toBeVisible();
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   await page.getByText("账号", { exact: true }).click();
   const beforeAccountSwitchFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟账号切换保存失败");
@@ -1575,6 +1587,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result shows target-reached status without zero replenishment copy",
         "query result shows low-stock status",
         "query result updates in a named live region",
+        "query result shows when no active pattern needs the color",
         "query result shows exact replenishment amount",
         "query result can fill replenishment batch row",
         "query result fills single-edit inputs",
@@ -3021,6 +3034,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 回退").click();
@@ -3036,6 +3050,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(page.getByText("C5 / H07")).toBeVisible();
   await expect(page.getByText("6", { exact: true }).first()).toBeVisible();
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("1 张未扣减图纸共需 10 个");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("按全部制作还缺 4 个 · 1 张单独制作会缺");
+  await expect(page.getByLabel("查询颜色图纸需求")).toContainText("库存不足图纸 需 10 个 · 单张缺 4");
 
   await page.getByText("图纸", { exact: true }).click();
   const beforePatternExportFailure = await snapshotActiveAccountData(page);
@@ -3132,6 +3149,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows can fill inventory edit inputs",
         "pattern detail inventory edit notice includes current stock",
         "pattern detail inventory edit also updates the query result",
+        "query result shows selected color demand from active patterns",
+        "query result excludes deducted patterns from active demand",
         "pattern detail modal exposes a stable label",
         "pattern deduct action and dialog are labelled as deduct instead of select",
         "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",

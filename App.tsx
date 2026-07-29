@@ -868,6 +868,38 @@ export default function App() {
     : hasQueryInput
       ? '无法判断库存状态'
       : '';
+  const queryPatternDemand = useMemo(() => {
+    if (!queryColor) {
+      return null;
+    }
+    const rows = activeData.patterns
+      .filter(canDeductPattern)
+      .map((pattern) => {
+        const bead = pattern.beads.find((item) =>
+          normalizeMardCode(item.mard) === queryColor.mard ||
+          normalizeCocoCode(item.coco) === queryColor.coco,
+        );
+        if (!bead) {
+          return null;
+        }
+        return {
+          id: pattern.id,
+          name: pattern.name,
+          required: bead.count,
+          missing: Math.max(0, bead.count - queryInventoryCount),
+        };
+      })
+      .filter((item): item is { id: string; name: string; required: number; missing: number } => Boolean(item))
+      .sort((left, right) => right.missing - left.missing || right.required - left.required || left.name.localeCompare(right.name));
+    const totalRequired = rows.reduce((sum, item) => sum + item.required, 0);
+    return {
+      rows,
+      patternCount: rows.length,
+      totalRequired,
+      combinedMissing: Math.max(0, totalRequired - queryInventoryCount),
+      shortagePatternCount: rows.filter((item) => item.missing > 0).length,
+    };
+  }, [activeData.patterns, queryColor, queryInventoryCount]);
   const singlePreview = useMemo(() => {
     const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);
     if (!delta || !String(singleDelta).trim()) {
@@ -2329,6 +2361,30 @@ export default function App() {
                   <Text style={[styles.compactSecondaryButtonText, (!hasQueryInput || isBusy) && styles.disabledButtonText]}>清空</Text>
                 </Pressable>
               </View>
+              {queryPatternDemand ? (
+                <View style={styles.queryPatternDemandPanel} accessibilityLabel="查询颜色图纸需求">
+                  <Text style={styles.queryPatternDemandLabel}>图纸需求</Text>
+                  <Text style={styles.queryPatternDemandText}>
+                    {queryPatternDemand.patternCount
+                      ? `${queryPatternDemand.patternCount} 张未扣减图纸共需 ${queryPatternDemand.totalRequired} 个`
+                      : '当前未被未扣减图纸使用'}
+                  </Text>
+                  {queryPatternDemand.patternCount ? (
+                    <>
+                      <Text style={queryPatternDemand.combinedMissing ? styles.queryPatternDemandWarningText : styles.queryPatternDemandOkText}>
+                        {queryPatternDemand.combinedMissing
+                          ? `按全部制作还缺 ${queryPatternDemand.combinedMissing} 个${queryPatternDemand.shortagePatternCount ? ` · ${queryPatternDemand.shortagePatternCount} 张单独制作会缺` : ''}`
+                          : '按全部制作库存充足'}
+                      </Text>
+                      {queryPatternDemand.rows.slice(0, 2).map((item) => (
+                        <Text key={item.id} style={styles.queryPatternDemandMeta}>
+                          {item.name} 需 {item.required} 个 · {item.missing ? `单张缺 ${item.missing}` : '单张充足'}
+                        </Text>
+                      ))}
+                    </>
+                  ) : null}
+                </View>
+              ) : null}
             </View>
 
             <Text style={styles.sectionTitle}>批量增删</Text>
@@ -3971,6 +4027,45 @@ const styles = StyleSheet.create({
     color: '#1C242C',
     fontSize: 28,
     fontWeight: '800',
+  },
+  queryPatternDemandPanel: {
+    gap: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#C8DED0',
+    backgroundColor: '#F2F8F4',
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  queryPatternDemandLabel: {
+    color: '#355244',
+    fontSize: 12,
+    fontWeight: '800',
+    lineHeight: 17,
+  },
+  queryPatternDemandText: {
+    color: '#1C242C',
+    fontSize: 13,
+    fontWeight: '800',
+    lineHeight: 18,
+  },
+  queryPatternDemandOkText: {
+    color: '#1B5E20',
+    fontSize: 13,
+    fontWeight: '800',
+    lineHeight: 18,
+  },
+  queryPatternDemandWarningText: {
+    color: '#8A4B00',
+    fontSize: 13,
+    fontWeight: '800',
+    lineHeight: 18,
+  },
+  queryPatternDemandMeta: {
+    color: '#52616F',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
   },
   listItem: {
     minHeight: 62,

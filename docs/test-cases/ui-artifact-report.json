@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T11:34:07.791Z",
+  "generatedAt": "2026-07-29T11:44:10.744Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "86d6944ada1bad2fe64cad3bc549d9c29f7cd8a4c48df995c0c3f2ab3d5570d3"
+      "sha256": "14438338fc89de0c3153da5d82b57985921679b9056f8c0f167761bcb51e41e7"
     },
     {
       "file": "App.tsx",
-      "sha256": "3e587ad5af424e7a38192c5bc65a9b5c3719e7166883f309da5a1af3e1ba7e1f"
+      "sha256": "1022c80d8a49eff6a08f0d4b9bb366e23058334b2282f56f664559ce1a9af2f3"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a6aaaa8bd291731be1be0cacfa8d305217c6756acd63cb3a39737d086d3caf72"
+      "sha256": "28b5c538241bbad023070615570a58f0790e1f6307d3c5c79ec95a00e5149019"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33071,
+      "bytes": 34597,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 123475,
+      "bytes": 125948,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24675,
+      "bytes": 25211,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 79203,
+      "bytes": 76001,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 460801,
+      "bytes": 466482,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 65791,
+      "bytes": 65642,
       "width": 1081,
       "height": 1999
     }
@@ -189,7 +189,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 33,
+      "checkedCount": 34,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 87,
+      "checkedCount": 88,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 69,
+      "checkedCount": 71,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -297,7 +297,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 33,
+      "checkedCount": 34,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 87,
+      "checkedCount": 88,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 69,
+      "checkedCount": 71,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1301,7 +1301,9 @@
           "account switch completion summarizes inventory and pattern totals",
           "account switch resets inventory search",
           "account switch resets pattern search",
-          "query result updates in a named live region"
+          "query result updates in a named live region",
+          "query result shows related pattern demand",
+          "query result shows when no active pattern needs the color"
         ],
         "screenshotCount": 2,
         "reportCount": 4
@@ -1327,6 +1329,8 @@
           "query result shows low-stock status",
           "query result shows target-reached status without zero replenishment copy",
           "query result updates in a named live region",
+          "query result shows related pattern demand",
+          "query result shows when no active pattern needs the color",
           "query result shows exact replenishment amount",
           "query result can fill replenishment batch row",
           "query result fills single-edit inputs",
@@ -1376,6 +1380,8 @@
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail inventory edit notice includes current stock",
           "pattern detail inventory edit also updates the query result",
+          "query result shows selected color demand from active patterns",
+          "query result excludes deducted patterns from active demand",
           "pattern deduct action and dialog are labelled as deduct instead of select",
           "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
           "pattern action and delete confirmation dialogs expose stable labels",
