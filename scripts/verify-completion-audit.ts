@@ -890,6 +890,7 @@ const expectedFeatureEntryEvidence = [
       "low stock warning can generate replenishment batch rows",
       "low stock replenishment action exposes an explicit batch-fill label",
       "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
+      "inventory filter summary shows filtered color and bead totals",
       "batch palette shortcut clears stale shared amount",
       "batch reset is disabled until batch rows or amount are entered",
       "inventory swatch fills single-edit inputs",

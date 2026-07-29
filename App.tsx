@@ -608,6 +608,14 @@ export default function App() {
     () => activeData.inventory.filter((item) => inventoryMatchesFilter(item.count, inventoryFilter, lowStockTarget)),
     [activeData.inventory, inventoryFilter, lowStockTarget],
   );
+  const filteredInventoryTotal = useMemo(
+    () => filteredInventory.reduce((sum, item) => sum + item.count, 0),
+    [filteredInventory],
+  );
+  const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
+  const inventorySummaryText = activeData.inventory.length
+    ? `当前筛选：${activeInventoryFilterLabel} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
+    : '还没有库存记录';
   const patternFilterCounts = useMemo(() => {
     const counts: Record<PatternFilter, number> = {
       all: activeData.patterns.length,
@@ -2143,6 +2151,9 @@ export default function App() {
                 })}
               </ScrollView>
             ) : null}
+            <Text style={styles.inventorySummaryText} accessibilityLabel="当前库存筛选摘要">
+              {inventorySummaryText}
+            </Text>
             {filteredInventory.length ? (
               <View style={styles.inventoryGrid}>
                 {filteredInventory.map((item) => {
@@ -3293,6 +3304,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
+  },
+  inventorySummaryText: {
+    color: '#52616F',
+    fontSize: 13,
+    fontWeight: '700',
+    lineHeight: 18,
   },
   inventoryCell: {
     width: '23%',

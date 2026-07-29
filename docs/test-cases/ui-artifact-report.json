@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T01:18:37.453Z",
+  "generatedAt": "2026-07-29T01:27:48.408Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "194a1aeab27ffbd8609cdf2402dbcba9d4a95fd729c6e214a7785a8b447956a4"
+      "sha256": "486d88bdee74b5fb4e5124e8cdf4336ea1d709404dd9e7d419b024837b9f4e91"
     },
     {
       "file": "App.tsx",
-      "sha256": "e8bee002182ad367e4468ba7db2217ac3c7ee78244a892106a420ede7ff6cd6f"
+      "sha256": "257444f5b4eb544e6e2bc0c7c18d355efcebb4f7afe4442910ecb0dd9894b0e2"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f05e393331c74f89307762e69836d9e70e049c0aa6c52c2dbe81bddcc2e2a1d0"
+      "sha256": "565db4be22cbdff09920733430d0ec784bd45724c2bf9d1802345da275da419f"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31361,
+      "bytes": 31589,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 23271,
+      "bytes": 24660,
       "width": 1280,
       "height": 900
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 65,
+      "checkedCount": 66,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 65,
+      "checkedCount": 66,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1142,6 +1142,7 @@
           "low stock warning can generate replenishment batch rows",
           "low stock replenishment action exposes an explicit batch-fill label",
           "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
+          "inventory filter summary shows filtered color and bead totals",
           "batch palette shortcut clears stale shared amount",
           "batch reset is disabled until batch rows or amount are entered",
           "inventory swatch fills single-edit inputs",

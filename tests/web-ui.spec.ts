@@ -993,20 +993,26 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(queryResult).toContainText("B2 / F08");
   await expect(queryResult).toContainText("10");
+  const inventoryFilterSummary = page.getByLabel("当前库存筛选摘要");
+  await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");
   await expect(page.getByRole("button", { name: "显示全部库存" })).toContainText("全部 3");
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toContainText("缺货 0");
   await expect(page.getByRole("button", { name: "显示低库存颜色" })).toContainText("低库存 2");
   await expect(page.getByRole("button", { name: "显示库存充足颜色" })).toContainText("充足 1");
   await page.getByRole("button", { name: "显示低库存颜色" }).click();
+  await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 2 色 · 20 个");
   await expect(page.getByText("F2", { exact: true })).toHaveCount(0);
   await expect(page.getByText("B2", { exact: true })).toBeVisible();
   await expect(page.getByText("C5", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "显示缺货颜色" }).click();
+  await expect(inventoryFilterSummary).toContainText("当前筛选：缺货 · 0 色 · 0 个");
   await expect(page.getByText("当前筛选下没有库存。")).toBeVisible();
   await page.getByRole("button", { name: "显示库存充足颜色" }).click();
+  await expect(inventoryFilterSummary).toContainText("当前筛选：充足 · 1 色 · 25 个");
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
   await expect(page.getByText("B2", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "显示全部库存" }).click();
+  await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");
   await expect(page.getByText("B2", { exact: true })).toBeVisible();
 
   await batchCodesInput(page).fill("F2 2\nC02 -1\nC5 H07 -3");
@@ -1369,6 +1375,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning can generate replenishment batch rows",
         "low stock replenishment action exposes an explicit batch-fill label",
         "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
+        "inventory filter summary shows filtered color and bead totals",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch palette shortcut clears stale shared amount",
         "batch reset clears palette rows and amount",
