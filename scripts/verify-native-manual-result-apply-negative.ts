@@ -18,6 +18,7 @@ const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
+const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-negative-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-apply-negative");
@@ -48,6 +49,7 @@ const buildLiveManualPlanEnv = () => {
 assert(existsSync(LIVE_RESULTS_PATH), "manual-native-results.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
+assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 
 mkdirSync(TEMP_DIR, { recursive: true });
 const copiedDraftPath = path.join(TEMP_DIR, "copied-device-draft.json");
@@ -56,9 +58,33 @@ const invalidJsonCandidatePath = path.join(TEMP_DIR, "invalid-candidate.json");
 const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.json");
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
+const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
+
+const queueReportTextBefore = readFileSync(QUEUE_REPORT_PATH, "utf8");
+const writeQueueCompleteFixture = () => {
+  const queueReport = JSON.parse(queueReportTextBefore) as {
+    status: string;
+    totals: { missingEvidence: number };
+    nextActions: unknown[];
+    caseQueue: Array<{
+      missingEvidenceCount: number;
+      missingRequiredEvidenceCount: number;
+      readyForResultEntry: string;
+    }>;
+  };
+  queueReport.status = "ready_for_result_entry";
+  queueReport.totals.missingEvidence = 0;
+  queueReport.nextActions = [];
+  for (const queueCase of queueReport.caseQueue) {
+    queueCase.missingEvidenceCount = 0;
+    queueCase.missingRequiredEvidenceCount = 0;
+    queueCase.readyForResultEntry = "ready";
+  }
+  writeFileSync(QUEUE_REPORT_PATH, `${JSON.stringify(queueReport, null, 2)}\n`);
+};
 
 const negativeCases: NegativeCase[] = [
   {
@@ -185,6 +211,14 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "block-valid-shaped-candidate-while-queue-has-missing-evidence",
+    candidatePath: blockedByQueueCandidatePath,
+    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing evidence files/,
+    prepare: () => {
+      writeFileSync(blockedByQueueCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+    },
+  },
+  {
     id: "rollback-after-postcheck-failure",
     candidatePath: rollbackCandidatePath,
     expectedError: /applied manual native results failed verification and were rolled back/,
@@ -192,6 +226,7 @@ const negativeCases: NegativeCase[] = [
     expectRolledBackReport: true,
     prepare: () => {
       writeFileSync(rollbackCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+      writeQueueCompleteFixture();
     },
   },
   {
@@ -260,6 +295,7 @@ try {
     };
   });
 } finally {
+  writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
   rmSync(TEMP_DIR, { recursive: true, force: true });
 }
 
@@ -330,7 +366,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, and missing candidates, and rolls back post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

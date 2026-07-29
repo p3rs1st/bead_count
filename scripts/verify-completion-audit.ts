@@ -2771,6 +2771,21 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
   applied: boolean;
   candidate: string | null;
   target: string;
+  queue: {
+    status: string;
+    caseCount: number;
+    missingEvidence: number;
+    captureCommandCount: number;
+    nextActionCount: number;
+    queueEvidenceComplete: boolean;
+    blockedCases: Array<{
+      id: string;
+      missingEvidenceCount: number;
+      missingRequiredEvidenceCount: number;
+      readyForResultEntry: string;
+    }>;
+    manualCasesStillRequired: boolean;
+  };
   validationCommand: string;
   applyCommand: string;
   limitation: string;
@@ -6060,6 +6075,26 @@ assert.equal(
   "docs/test-cases/manual-native-results.json",
   "native manual result apply report target changed unexpectedly",
 );
+assert.equal(
+  nativeManualResultApplyReport.queue.status,
+  nativeManualExecutionQueueReport.status,
+  "native manual result apply report queue status must match execution queue",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.missingEvidence,
+  nativeManualExecutionQueueReport.totals.missingEvidence,
+  "native manual result apply report queue missing evidence must match execution queue",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.queueEvidenceComplete,
+  false,
+  "native manual result apply report must keep queue incomplete until native/manual evidence exists",
+);
+assert.deepEqual(
+  nativeManualResultApplyReport.queue.blockedCases,
+  nativeManualResultReadinessReport.queue.blockedCases,
+  "native manual result apply report blocked queue cases must match readiness preflight",
+);
 assert(
   nativeManualResultApplyReport.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
     nativeManualResultApplyReport.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
@@ -6067,8 +6102,9 @@ assert(
 );
 assert(
   /only applies a tester-supplied candidate result file/.test(nativeManualResultApplyReport.limitation) &&
+    /queue has no missing evidence/.test(nativeManualResultApplyReport.limitation) &&
     /does not execute native picker/.test(nativeManualResultApplyReport.limitation) &&
-    /rejects symlink candidates, the generated template, device draft, report-shaped files, and malformed manual result objects/.test(
+    /rejects symlink candidates, the generated template, device draft, report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
       nativeManualResultApplyReport.limitation,
     ),
   "native manual result apply limitation must keep result writes and native execution boundaries explicit",
@@ -6096,6 +6132,7 @@ const requiredApplyNegativeCases = [
   "reject-report-shape-candidate",
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
+  "block-valid-shaped-candidate-while-queue-has-missing-evidence",
   "rollback-after-postcheck-failure",
   "reject-missing-candidate",
 ];
@@ -6112,7 +6149,7 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates/.test(
+  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&

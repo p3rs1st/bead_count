@@ -93,6 +93,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-report-shape-candidate",
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
+  "block-valid-shaped-candidate-while-queue-has-missing-evidence",
   "rollback-after-postcheck-failure",
   "reject-missing-candidate",
 ] as const;
@@ -807,7 +808,9 @@ assert(
   "apply report must expose validation and apply commands",
 );
 assert(
-  /rejects symlink candidates/.test(applyReport.limitation) && /generated template, device draft/.test(applyReport.limitation),
+  /rejects symlink candidates/.test(applyReport.limitation) &&
+    /generated template, device draft/.test(applyReport.limitation) &&
+    /queue-incomplete candidates/.test(applyReport.limitation),
   "apply report limitation must document rejected candidate sources",
 );
 assert(applySource.includes("disallowedSources"), "apply helper must explicitly disallow unsafe source files");
@@ -826,6 +829,7 @@ assert.equal(
 );
 assert(
   /rolls back post-apply verification failures/.test(applyNegativeReport.limitation) &&
+    /queue-incomplete/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );

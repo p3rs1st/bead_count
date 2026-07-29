@@ -1014,7 +1014,8 @@ assert(
 );
 assert(
   /only applies a tester-supplied candidate result file/.test(applyReport.limitation) &&
-    /rejects symlink candidates, the generated template, device draft, report-shaped files, and malformed manual result objects/.test(
+    /queue has no missing evidence/.test(applyReport.limitation) &&
+    /rejects symlink candidates, the generated template, device draft, report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
       applyReport.limitation,
     ),
   "native manual result apply report limitation must keep the result write boundary explicit",
@@ -1037,6 +1038,7 @@ const requiredApplyNegativeCases = [
   "reject-report-shape-candidate",
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
+  "block-valid-shaped-candidate-while-queue-has-missing-evidence",
   "rollback-after-postcheck-failure",
   "reject-missing-candidate",
 ];
@@ -1050,7 +1052,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, and missing candidates/.test(applyNegativeReport.limitation) &&
+  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
     /rolls back post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",

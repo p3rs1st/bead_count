@@ -6,10 +6,29 @@ import path from "node:path";
 
 type ApplyStatus = "not_requested" | "rejected" | "applied";
 
+type ExecutionQueueReport = {
+  passed: boolean;
+  status: string;
+  totals: {
+    caseCount: number;
+    missingEvidence: number;
+    captureCommandCount: number;
+    nextActionCount: number;
+  };
+  caseQueue: Array<{
+    id: string;
+    missingEvidenceCount: number;
+    missingRequiredEvidenceCount: number;
+    readyForResultEntry: string;
+  }>;
+  manualCasesStillRequired: boolean;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const FORCE_POSTCHECK_FAILURE = process.env.MANUAL_NATIVE_RESULT_APPLY_FORCE_POSTCHECK_FAILURE === "1";
@@ -24,6 +43,7 @@ const buildLiveManualPlanEnv = () => {
 
 const sha256File = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
+const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const buildSourceSnapshots = () =>
   [
     "scripts/apply-native-manual-results.ts",
@@ -39,6 +59,17 @@ const buildSourceSnapshots = () =>
   }));
 
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
+assert.equal(queueReport.passed, true, "native manual execution queue report must pass before applying manual results");
+const blockedQueueCases = queueReport.caseQueue
+  .filter((queueCase) => queueCase.missingEvidenceCount > 0 || queueCase.readyForResultEntry === "missing_evidence_files")
+  .map((queueCase) => ({
+    id: queueCase.id,
+    missingEvidenceCount: queueCase.missingEvidenceCount,
+    missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
+    readyForResultEntry: queueCase.readyForResultEntry,
+  }));
+const queueEvidenceComplete = queueReport.totals.missingEvidence === 0 && blockedQueueCases.length === 0;
 const writeReport = (
   status: ApplyStatus,
   fields: {
@@ -64,6 +95,16 @@ const writeReport = (
     applied: status === "applied",
     candidate: fields.candidate ?? null,
     target: repoRelative(RESULTS_PATH),
+    queue: {
+      status: queueReport.status,
+      caseCount: queueReport.totals.caseCount,
+      missingEvidence: queueReport.totals.missingEvidence,
+      captureCommandCount: queueReport.totals.captureCommandCount,
+      nextActionCount: queueReport.totals.nextActionCount,
+      queueEvidenceComplete,
+      blockedCases: blockedQueueCases,
+      manualCasesStillRequired: queueReport.manualCasesStillRequired,
+    },
     validationCommand,
     applyCommand,
     rejectionReason: fields.rejectionReason,
@@ -76,7 +117,7 @@ const writeReport = (
     postApplyStderrTail: fields.postApplyStderr ? commandTail(fields.postApplyStderr) : [],
     appliedSha256: fields.appliedSha256,
     limitation:
-      "This helper only applies a tester-supplied candidate result file after the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink candidates, the generated template, device draft, report-shaped files, and malformed manual result objects.",
+      "This helper only applies a tester-supplied candidate result file after the native/manual execution queue has no missing evidence and the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink candidates, the generated template, device draft, report-shaped files, queue-incomplete candidates, and malformed manual result objects.",
   };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 };
@@ -194,6 +235,9 @@ if (
   candidateRecord.results.every((result) => result.status === "pending")
 ) {
   rejectCandidate(candidate, "candidate must contain at least one executed manual/native result");
+}
+if (!queueEvidenceComplete) {
+  rejectCandidate(candidate, "candidate cannot be applied while the native/manual execution queue still has missing evidence files");
 }
 
 const validation = spawnSync("npm", ["run", "test:manual-plan"], {
