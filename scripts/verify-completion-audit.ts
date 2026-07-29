@@ -6689,6 +6689,25 @@ const blockers = checklist
   }));
 const blockerGroups = blockers;
 const blockerCount = blockerGroups.length;
+const checklistStatusCounts: Record<ChecklistItem["status"], number> = {
+  covered: 0,
+  partial: 0,
+  blocked: 0,
+};
+for (const item of checklist) {
+  checklistStatusCounts[item.status] += 1;
+}
+const checklistSummary = {
+  total: checklist.length,
+  covered: checklistStatusCounts.covered,
+  partial: checklistStatusCounts.partial,
+  blocked: checklistStatusCounts.blocked,
+  evidenceCount: checklist.reduce((total, item) => total + item.evidence.length, 0),
+  artifactCount: checklist.reduce((total, item) => total + item.artifacts.length, 0),
+  commandCount: checklist.reduce((total, item) => total + item.commands.length, 0),
+  blockerCount,
+  completionAchieved: blockerCount === 0,
+};
 const requiredUnfinishedNativeBlockers = [
   {
     requirement: "导入拼豆图纸并自动识别数量",
@@ -6738,6 +6757,25 @@ if (!manualNativeCovered) {
 }
 assert.equal(blockerGroups.length, blockerCount, "completion blocker count must match blocker groups");
 assert.deepEqual(blockerGroups, blockers, "completion blocker groups must mirror uncovered checklist entries");
+assert.equal(
+  checklistSummary.total,
+  checklistSummary.covered + checklistSummary.partial + checklistSummary.blocked,
+  "completion checklist summary status counts must add up",
+);
+assert.equal(
+  checklistSummary.partial + checklistSummary.blocked,
+  blockerCount,
+  "completion checklist summary unfinished count must match blockers",
+);
+assert.equal(checklistSummary.blockerCount, blockerCount, "completion checklist summary blocker count must match blockers");
+assert.equal(
+  checklistSummary.completionAchieved,
+  blockerCount === 0,
+  "completion checklist summary completion flag must match blockers",
+);
+assert(checklistSummary.evidenceCount >= checklistSummary.total, "completion checklist summary must count checklist evidence");
+assert(checklistSummary.artifactCount >= checklistSummary.total, "completion checklist summary must count checklist artifacts");
+assert(checklistSummary.commandCount >= checklistSummary.total, "completion checklist summary must count checklist commands");
 assert.equal(localAuditReport.passed, true, "completion report local audit summary must stay green");
 assert.equal(localAuditReport.steps.length, expectedLocalAuditSteps.length, "completion report local audit step count must stay complete");
 
@@ -6838,6 +6876,7 @@ const report = {
   blockerGroups,
   localAuditPassed: localAuditReport.passed,
   localAuditSteps: localAuditReport.steps.length,
+  checklistSummary,
   objective: {
     summary: "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
     concreteDeliverables: [
