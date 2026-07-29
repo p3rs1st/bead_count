@@ -761,7 +761,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
-    sourceCheckCount: 5,
+    sourceCheckCount: 6,
   },
   {
     id: "color-suggestion-menu",

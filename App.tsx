@@ -1789,6 +1789,7 @@ export default function App() {
             notice.kind === 'error' ? styles.noticeBarError : notice.kind === 'info' ? styles.noticeBarInfo : styles.noticeBarSuccess,
           ]}
           accessibilityLabel="操作通知"
+          accessibilityRole="alert"
           accessibilityLiveRegion="polite"
         >
           <View style={styles.noticeContent}>

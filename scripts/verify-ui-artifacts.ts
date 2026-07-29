@@ -817,6 +817,7 @@ const accessibilityStateCoverage = [
     sourceChecks: [
       "setNotice({ kind, title, message });",
       'accessibilityLabel="操作通知"',
+      'accessibilityRole="alert"',
       'accessibilityLiveRegion="polite"',
       'accessibilityRole="button"',
       'accessibilityLabel="关闭操作通知"',
