@@ -1249,6 +1249,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 当前账号，重新选择").click();
   await expect(operationNotice(page)).toContainText("已在当前账号");
+  await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、0 张图纸、0 个图纸用量");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(singleMardInput).toHaveValue("F2");
@@ -1325,6 +1326,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await restoreStateSave(page);
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换账号").click();
+  await expect(operationNotice(page)).toContainText("账号已切换");
+  await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、0 张图纸、0 个图纸用量");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-selected", "true");
   await page.getByText("库存", { exact: true }).click();
@@ -1421,6 +1424,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation exposes an explicit create-and-switch label",
         "account switch save failure keeps active account and transient inputs",
         "account switch controls expose current-account selected state",
+        "account switch completion summarizes inventory and pattern totals",
         "transient inventory inputs reset after account switch",
         "account switch resets inventory filter to all",
         "account switch resets pattern filter to all",

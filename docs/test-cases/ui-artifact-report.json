@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T02:39:59.995Z",
+  "generatedAt": "2026-07-29T02:50:23.221Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "346c28ca9590bfeec61d2a751a4090ad84eaad3d14fd5b44a183950e16225d97"
+      "sha256": "30116f8930fc2f3bc5d1acd368fd4cece3793bffc376d6a3b8d8f047df81fa53"
     },
     {
       "file": "App.tsx",
-      "sha256": "002def06dfed62738f096df104cf2869549f96e286026beb876f8cc41f6d8b40"
+      "sha256": "da57a681359ff2eb76849b39309c5be954c1b3ad40dc1f7034ff1e6c73b63dfb"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9a78888ee293844040951dcee1157c2418f88fef386dd12e70c170e0404e5de0"
+      "sha256": "cb9c1816ab79c075dff5a5fb2f021da8ef51733cd7c4f059f1fbe1001354c821"
     },
     {
       "file": "src/lib/files.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 28566,
+      "bytes": 29436,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 25046,
+      "bytes": 26193,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31361,
+      "bytes": 31589,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126954,
+      "bytes": 125425,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 64834,
+      "bytes": 67152,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 62980,
+      "bytes": 66564,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 66,
+      "checkedCount": 67,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 66,
+      "checkedCount": 67,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -901,7 +901,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 35
+        "sourceCheckCount": 38
       }
     ],
     "busyInteractionReports": [
@@ -981,6 +981,7 @@
           "reselecting the active account preserves transient inventory inputs",
           "account switch save failure keeps active account and transient inputs",
           "account switch controls expose current-account selected state",
+          "account switch completion summarizes inventory and pattern totals",
           "transient inventory inputs reset after account switch",
           "account switch resets inventory filter to all",
           "account switch resets pattern filter to all"
@@ -1156,6 +1157,7 @@
           "new account name input can be cleared after save failure",
           "account switch save failure keeps active account and transient inputs",
           "account switch controls expose current-account selected state",
+          "account switch completion summarizes inventory and pattern totals",
           "query result updates in a named live region"
         ],
         "screenshotCount": 2,

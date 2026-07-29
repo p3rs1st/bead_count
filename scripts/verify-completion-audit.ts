@@ -675,7 +675,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 35,
+    sourceCheckCount: 38,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -746,6 +746,7 @@ const expectedTransientResetReportEvidence = [
       "reselecting the active account preserves transient inventory inputs",
       "account switch save failure keeps active account and transient inputs",
       "account switch controls expose current-account selected state",
+      "account switch completion summarizes inventory and pattern totals",
       "transient inventory inputs reset after account switch",
       "account switch resets inventory filter to all",
       "account switch resets pattern filter to all",
@@ -904,6 +905,7 @@ const expectedFeatureEntryEvidence = [
       "new account name input can be cleared after save failure",
       "account switch save failure keeps active account and transient inputs",
       "account switch controls expose current-account selected state",
+      "account switch completion summarizes inventory and pattern totals",
       "query result updates in a named live region",
     ],
     screenshotCount: 2,

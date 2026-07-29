@@ -121,6 +121,9 @@ const totalPatternsBeads = (patterns: Pattern[]) =>
 const describeDeltaImpact = (deltas: BeadDelta[]) =>
   `${deltas.length} 色、${deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0)} 个拼豆`;
 
+const describeAccountData = (data: AccountData) =>
+  `${data.inventory.length} 色、${data.inventory.reduce((sum, item) => sum + item.count, 0)} 个拼豆、${data.patterns.length} 张图纸、${totalPatternsBeads(data.patterns)} 个图纸用量`;
+
 const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory: AccountData['inventory']) => {
   if (filter === 'all') {
     return true;
@@ -1673,7 +1676,8 @@ export default function App() {
     }
     if (current.activeAccountId === accountId) {
       const currentAccount = current.accounts.find((item) => item.id === accountId);
-      notify('已在当前账号', currentAccount?.name ?? '当前账号', 'info');
+      const currentData = current.dataByAccount[accountId] ?? emptyAccountData();
+      notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${describeAccountData(currentData)}`, 'info');
       return;
     }
     const account = current.accounts.find((item) => item.id === accountId);
@@ -1681,10 +1685,11 @@ export default function App() {
       notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');
       return;
     }
+    const targetData = current.dataByAccount[accountId] ?? emptyAccountData();
     await runBusy('保存账号', async () => {
       await updateState((current) => ({ ...current, activeAccountId: accountId }));
       resetTransientInputs();
-      notify('账号已切换', account.name);
+      notify('账号已切换', `${account.name} · ${describeAccountData(targetData)}`);
     });
   };
 
