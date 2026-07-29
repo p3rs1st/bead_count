@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T21:22:22.669Z",
+  "generatedAt": "2026-07-29T21:33:43.704Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "04ef4db94117fecd4f0f53b47c6aff00489c267e6c7a26488d00902f177f3a5e"
+      "sha256": "cb4ce6def799ea8c840009ff094a856d511ac285efbc619021e84e83aad0cbc9"
     },
     {
       "file": "App.tsx",
-      "sha256": "0d3d188d3ebb038faf5bed8f290132f88ddd904e7fe726b64cafa10680619173"
+      "sha256": "36700ca189ffe01e07cbbe2e6d4fbd65ab27b0773241de189ea22d22df57de80"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1d7eaaf03fe871872ae87cc0b4655b2610b03a578dced9b4e91df0319e4690be"
+      "sha256": "0dd35fd17d06a875786e5ea41d7d5c16214fbed5b65512994c4ae1bf4a509cfa"
     },
     {
       "file": "src/lib/files.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 33531,
+      "bytes": 32741,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121186,
+      "bytes": 126328,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 77320,
+      "bytes": 68645,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 461881,
+      "bytes": 464044,
       "width": 1081,
       "height": 1999
     },
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 89,
+      "checkedCount": 91,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 89,
+      "checkedCount": 91,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1009,7 +1009,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 73
+        "sourceCheckCount": 78
       },
       {
         "id": "account-mutating-actions",
@@ -1536,6 +1536,7 @@
           "pattern list search can be cleared",
           "pattern detail rows show current stock and shortage",
           "pattern detail summary shows total usage and stock readiness",
+          "pattern detail summary shows inventory total after filling shortage",
           "pattern detail shortage action fills batch replenishment input",
           "pattern detail rows can fill inventory edit inputs",
           "pattern detail inventory edit notice includes current stock",
@@ -1563,6 +1564,7 @@
           "pattern deducted summary caps long lists and summarizes hidden deducted colors",
           "rolled back pattern re-enables deduct and disables rollback",
           "shortage dialog shows total missing bead count",
+          "shortage dialog shows inventory total after filling shortage",
           "shortage dialog caps long lists and summarizes hidden missing colors",
           "pattern action dialog previews deduction totals",
           "pattern action dialog caps long deduction previews and summarizes hidden colors",

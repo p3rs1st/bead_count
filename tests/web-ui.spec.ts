@@ -3324,6 +3324,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("1 色 / 10 个");
   await expect(page.getByLabel("图纸明细用量摘要")).toContainText("缺 1 色 / 4 个");
+  await expect(page.getByLabel("图纸明细用量摘要")).toContainText("补齐后库存 80 个");
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
   await page.getByLabel("库存不足图纸 从明细填入缺口到批量输入").click();
   await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
@@ -3494,6 +3495,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 10 个 · 实扣 6 个 · 扣后库存 70 个");
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M C5 / C H07 当前 6 · 需 10 · 扣后 0");
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
+  await expect(page.getByText("补齐后库存 80 个。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "填入图纸缺口到批量输入" }).click();
   await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
@@ -3629,6 +3631,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("还有 4 种颜色未展开，确认后会一并扣减。");
   await expect(page.getByText("库存不足 8 种 · 共缺 48 个，可强制扣减到 0。")).toBeVisible();
+  await expect(page.getByText("补齐后库存 48 个。")).toBeVisible();
   await expect(page.getByText("M A1 / C E02 缺 6", { exact: true })).toBeVisible();
   await expect(page.getByText("M A5 / C D03 缺 6", { exact: true })).toBeVisible();
   await expect(page.getByText("还有 3 种缺口未展开，补齐缺口按钮会一并填入。")).toBeVisible();
@@ -3695,6 +3698,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list search can be cleared",
         "pattern detail rows show current stock and shortage",
         "pattern detail summary shows total usage and stock readiness",
+        "pattern detail summary shows inventory total after filling shortage",
         "pattern detail shortage action fills batch replenishment input",
         "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
@@ -3739,6 +3743,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern action dialog rows use natural MARD sorting",
         "pattern workbook rows use natural MARD sorting",
         "shortage dialog shows total missing bead count",
+        "shortage dialog shows inventory total after filling shortage",
         "shortage dialog caps long lists and summarizes hidden missing colors",
         "shortage can be copied into batch inventory input",
         "shortage copy closes dialog and returns to inventory batch input",

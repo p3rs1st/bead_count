@@ -1126,9 +1126,12 @@ export default function App() {
       total: totalPatternBeads(selectedPattern),
       shortageCount: shortage.length,
       missingTotal: totalMissingBeads(shortage),
+      afterRefillTotal: totalBeads + totalMissingBeads(shortage),
     };
-  }, [activeData.inventory, selectedPattern]);
+  }, [activeData.inventory, selectedPattern, totalBeads]);
   const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
+  const patternActionShortageTotal = totalMissingBeads(patternActionShortage);
+  const patternActionAfterRefillTotal = totalBeads + patternActionShortageTotal;
   const hiddenPatternActionShortageCount = Math.max(0, patternActionShortage.length - patternActionShortagePreviewLimit);
   const patternActionPreview = useMemo(() => {
     if (!patternAction) {
@@ -3699,6 +3702,11 @@ export default function App() {
                         ? `缺 ${selectedPatternSummary.shortageCount} 色 / ${selectedPatternSummary.missingTotal} 个`
                         : '库存充足'}
                     </Text>
+                    {selectedPatternSummary.shortageCount ? (
+                      <Text style={styles.itemMeta}>
+                        补齐后库存 {selectedPatternSummary.afterRefillTotal} 个
+                      </Text>
+                    ) : null}
                   </View>
                 </View>
                 {selectedPatternSummary.shortageCount && selectedPattern ? (
@@ -3805,7 +3813,10 @@ export default function App() {
             {patternActionShortage.length ? (
               <View style={[styles.shortagePanel, styles.patternActionShortagePanel]}>
                 <Text style={styles.warningText}>
-                  库存不足 {patternActionShortage.length} 种 · 共缺 {totalMissingBeads(patternActionShortage)} 个，可强制扣减到 0。
+                  库存不足 {patternActionShortage.length} 种 · 共缺 {patternActionShortageTotal} 个，可强制扣减到 0。
+                </Text>
+                <Text style={styles.shortageText}>
+                  补齐后库存 {patternActionAfterRefillTotal} 个。
                 </Text>
                 {patternActionShortage.slice(0, patternActionShortagePreviewLimit).map((item) => (
                   <Text key={item.bead.key} style={styles.shortageText}>
