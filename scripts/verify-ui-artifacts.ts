@@ -207,6 +207,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "Excel import save failure restores inventory and clears busy state",
     "Excel import save failure preserves active account inventory snapshot",
     "empty Excel import shows actionable failure notice and preserves inventory",
+    "empty Excel import preserves active account inventory snapshot",
   ],
   "pattern-actions-report": [
     "pattern detail action entry through UI",
