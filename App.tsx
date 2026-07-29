@@ -648,6 +648,7 @@ export default function App() {
     () => activeData.inventory.filter((item) => item.count <= lowStockTarget).length,
     [activeData.inventory, lowStockTarget],
   );
+  const hiddenLowStockCount = Math.max(0, lowStockTotal - lowStockItems.length);
   const lowStockReplenishTotal = useMemo(
     () => activeData.inventory.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0),
     [activeData.inventory, lowStockTarget],
@@ -2656,6 +2657,11 @@ export default function App() {
                         </View>
                       ))}
                     </View>
+                    {hiddenLowStockCount ? (
+                      <Text style={styles.lowStockMoreText}>
+                        还有 {hiddenLowStockCount} 色低库存未展开，补货按钮会一并填入。
+                      </Text>
+                    ) : null}
                     {lowStockReplenishTotal > 0 ? (
                       <Pressable
                         style={[styles.secondaryButton, isBusy && styles.disabledButton]}
@@ -3891,6 +3897,12 @@ const styles = StyleSheet.create({
     color: '#8A4B00',
     fontSize: 13,
     fontWeight: '800',
+  },
+  lowStockMoreText: {
+    color: '#6F5D00',
+    fontSize: 12,
+    fontWeight: '800',
+    lineHeight: 17,
   },
   lowStockOkText: {
     color: '#52616F',

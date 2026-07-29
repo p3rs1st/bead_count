@@ -1521,6 +1521,13 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByRole("textbox", { name: "搜索图纸或色号" })).toHaveValue("");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：全部 · 1 张 · 总用量 85 个");
   await expect(page.getByText("筛选重置图纸")).toBeVisible();
+  await page.getByText("库存", { exact: true }).click();
+  await page.getByLabel("填入MARD/COCO 221色到批量输入").click();
+  await batchDeltaInput(page).fill("3");
+  await page.getByLabel("应用批量库存").click();
+  await expect(lowStockPanel).toContainText("219 色 ≤ 10 个");
+  await expect(lowStockPanel).toContainText("还有 213 色低库存未展开，补货按钮会一并填入。");
+  await expect(page.getByRole("button", { name: "填入低库存补货到批量输入" })).toBeVisible();
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-direct-actions.png`),
@@ -1563,6 +1570,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning highlights colors at or below threshold",
         "low stock warning shows total replenishment amount",
         "low stock warning shows per-color replenishment amount",
+        "low stock warning caps long lists and summarizes hidden low-stock colors",
         "low stock warning hides replenishment action when every threshold color is already at target",
         "low stock replenishment target can be adjusted",
         "low stock replenishment target can be reset to default",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T12:13:39.681Z",
+  "generatedAt": "2026-07-29T12:19:32.690Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "88654b05c1fd633475f4250f2ea870f36ed622e86e0988234c10349add843c70"
+      "sha256": "e4fcd448204c3176b89bc142ef89a292da31a0ae55fa94c9251c7f227fbdae67"
     },
     {
       "file": "App.tsx",
-      "sha256": "a03f1fa9fea715233550869882ccf9f520dec63b1880472d9ea9593845a9b0f3"
+      "sha256": "e0e498c560cd34c0da6f8b75eb08e75060a8e0bd390fd339540e6c253c1cbfee"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "604fbce931daa0b85b7623c2bf873db150e2a8793ecdb46bd01323277c11d1f5"
+      "sha256": "7bbe2bd05eed423dc5b1c5c947a5d7dbe75567303600387d177bbed4d58b1331"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32999,
+      "bytes": 32153,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 33353,
+      "bytes": 43663,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34430,
+      "bytes": 34140,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125948,
+      "bytes": 127456,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24316,
+      "bytes": 25211,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71607,
+      "bytes": 68577,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 63935,
+      "bytes": 93211,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 76648,
+      "bytes": 75749,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 56805,
+      "bytes": 58269,
       "width": 1081,
       "height": 1999
     }
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 91,
+      "checkedCount": 92,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 91,
+      "checkedCount": 92,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1266,6 +1266,7 @@
           "low stock warning highlights colors at or below threshold",
           "low stock warning shows total replenishment amount",
           "low stock warning shows per-color replenishment amount",
+          "low stock warning caps long lists and summarizes hidden low-stock colors",
           "low stock warning hides replenishment action when every threshold color is already at target",
           "low stock replenishment target can be adjusted",
           "low stock replenishment target can be reset to default",
