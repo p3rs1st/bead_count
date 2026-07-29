@@ -14,6 +14,9 @@ type ManualCase = {
   title: string;
   required: boolean;
   fixtures: string[];
+  codePaths: string[];
+  steps: string[];
+  expectedResults: string[];
   requiredEvidence: string[];
 };
 
@@ -181,6 +184,9 @@ const caseQueue = requiredCases.map((manualCase) => {
   assert(allCaptureCommands.includes(caseGap.nextCaptureCommand), `${manualCase.id} next capture command must come from draft commands`);
   assert.equal(caseGap.category, manualCase.category, `${manualCase.id} category mismatch`);
   assert.equal(caseGap.title, manualCase.title, `${manualCase.id} title mismatch`);
+  assert(manualCase.codePaths.length > 0, `${manualCase.id} must document code paths`);
+  assert(manualCase.steps.length > 0, `${manualCase.id} must document execution steps`);
+  assert(manualCase.expectedResults.length > 0, `${manualCase.id} must document expected results`);
   assert.equal(caseGap.requiredEvidenceCount, manualCase.requiredEvidence.length, `${manualCase.id} required evidence count mismatch`);
   assert.equal(
     caseGap.draftEvidenceCount,
@@ -203,6 +209,9 @@ const caseQueue = requiredCases.map((manualCase) => {
     title: manualCase.title,
     category: manualCase.category,
     fixtures: manualCase.fixtures,
+    codePaths: manualCase.codePaths,
+    steps: manualCase.steps,
+    expectedResults: manualCase.expectedResults,
     requiredEvidenceCount: manualCase.requiredEvidence.length,
     requiredEvidenceChecklist,
     requiredOutcomeNotes,
@@ -252,6 +261,15 @@ const checklistLines = [
     `Missing evidence: ${manualCase.missingEvidenceCount}`,
     `First capture command: \`${manualCase.nextCaptureCommand}\``,
     `Notes template: \`${manualCase.notesTemplate}\``,
+    "",
+    "Code paths:",
+    ...manualCase.codePaths.map((item) => `- ${item}`),
+    "",
+    "Execution steps:",
+    ...manualCase.steps.map((item, stepIndex) => `${stepIndex + 1}. ${item}`),
+    "",
+    "Expected results:",
+    ...manualCase.expectedResults.map((item) => `- ${item}`),
     "",
     "Required evidence checklist:",
     ...manualCase.requiredEvidenceChecklist.map((item) => `- ${item}`),
