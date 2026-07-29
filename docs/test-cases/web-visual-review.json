@@ -12,6 +12,7 @@
     "desktop-excel-import",
     "desktop-pattern-actions",
     "desktop-pattern-import",
+    "desktop-pattern-rerun",
     "desktop-real-pattern-import",
     "desktop-backup-import",
     "mobile-inventory",
@@ -21,6 +22,7 @@
     "mobile-excel-import",
     "mobile-pattern-actions",
     "mobile-pattern-import",
+    "mobile-pattern-rerun",
     "mobile-real-pattern-import",
     "mobile-backup-import"
   ],
@@ -39,7 +41,7 @@
     {
       "name": "desktop and mobile coverage",
       "status": "passed",
-      "notes": "The saved screenshot matrix covers matching desktop and mobile views for inventory, accounts, direct actions, account management, Excel import, pattern actions, pattern import, real pattern import, and backup import."
+      "notes": "The saved screenshot matrix covers matching desktop and mobile views for inventory, accounts, direct actions, account management, Excel import, pattern actions, pattern import, pattern re-recognition, real pattern import, and backup import."
     },
     {
       "name": "text fit and overlap",
@@ -49,12 +51,12 @@
     {
       "name": "visual substance",
       "status": "passed",
-      "notes": "Automated visual review decoded 18 PNG screenshots and found nonblank, detailed, visually varied screens."
+      "notes": "Automated visual review decoded 20 PNG screenshots and found nonblank, detailed, visually varied screens."
     },
     {
       "name": "workflow feedback",
       "status": "passed",
-      "notes": "Saved UI reports and screenshots include post-action states for imports, exports, account operations, pattern actions, and recognition details."
+      "notes": "Saved UI reports and screenshots include post-action states for imports, exports, account operations, pattern actions, pattern re-recognition, and recognition details."
     }
   ],
   "issues": [],

@@ -94,6 +94,7 @@ const expectedUiViews = [
   "excel-import",
   "pattern-actions",
   "pattern-import",
+  "pattern-rerun",
   "real-pattern-import",
   "backup-import",
 ] as const;
@@ -104,6 +105,7 @@ const expectedUiReportKinds = [
   "excel-import-report",
   "pattern-actions-report",
   "pattern-import-report",
+  "pattern-rerun-report",
   "real-pattern-import-report",
   "backup-import-report",
   "busy-interactions-report",
@@ -121,6 +123,7 @@ const expectedWebUiRunTitles = [
   "Excel inventory import merges deltas from the web file picker",
   "pattern image import recognizes a local file from the web picker",
   "real downloaded WebP pattern imports through the web picker",
+  "pattern recognition can be rerun without deleting the pattern",
   "full backup import merges inventory and patterns into the active web account",
   "busy states disable long-action controls before file selection completes",
   "UI changes persist across reloads and stay account-isolated",
@@ -594,6 +597,20 @@ const expectedCompletionNoticeEvidence = [
     reportCount: 2,
   },
   {
+    id: "pattern-rerun-recognition",
+    action: "pattern re-recognition",
+    reports: ["desktop-pattern-rerun-report.json", "mobile-pattern-rerun-report.json"],
+    checkedItems: [
+      "available pattern exposes a re-recognition action",
+      "pattern re-recognition reuses the saved image without opening the file picker",
+      "pattern re-recognition shows busy progress and an in-list recognition progress row",
+      "pattern re-recognition completion notice summarizes recognized color count",
+      "pattern re-recognition updates the method label, bead count, and detail note",
+      "deducted pattern disables re-recognition until rollback",
+    ],
+    reportCount: 2,
+  },
+  {
     id: "generated-pattern-import",
     action: "generated pattern image import",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
@@ -1059,8 +1076,15 @@ const expectedFeatureEntryEvidence = [
   {
     id: "pattern-detail-and-zoom",
     requirement: "inspect imported pattern details and zoom image",
-    screenshots: ["desktop-pattern-actions.png", "mobile-pattern-actions.png"],
-    reports: ["desktop-report.json", "mobile-report.json", "desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    screenshots: ["desktop-pattern-actions.png", "mobile-pattern-actions.png", "desktop-pattern-rerun.png", "mobile-pattern-rerun.png"],
+    reports: [
+      "desktop-report.json",
+      "mobile-report.json",
+      "desktop-pattern-actions-report.json",
+      "mobile-pattern-actions-report.json",
+      "desktop-pattern-rerun-report.json",
+      "mobile-pattern-rerun-report.json",
+    ],
     checkedItems: [
       "pattern list and detail modal",
       "pattern full-screen zoom modal",
@@ -1094,9 +1118,15 @@ const expectedFeatureEntryEvidence = [
       "shortage copy notice summarizes pattern name and total missing bead count",
       "forced pattern rollback restores only the actually deducted inventory",
       "pattern delete confirmation explains inventory will not be changed",
+      "available pattern exposes a re-recognition action",
+      "pattern re-recognition reuses the saved image without opening the file picker",
+      "pattern re-recognition shows busy progress and an in-list recognition progress row",
+      "pattern re-recognition completion notice summarizes recognized color count",
+      "pattern re-recognition updates the method label, bead count, and detail note",
+      "deducted pattern disables re-recognition until rollback",
     ],
-    screenshotCount: 2,
-    reportCount: 4,
+    screenshotCount: 4,
+    reportCount: 6,
   },
   {
     id: "data-import-export",
@@ -3180,7 +3210,11 @@ assert(
 );
 assert.equal(webVisualReviewReport.passed, true, "web visual review report must pass");
 assert.equal(webVisualReviewReport.review.status, "passed", "web visual review must pass");
-assert.equal(webVisualReviewReport.review.screenshotCount, 18, "web visual review must cover all saved screenshots");
+assert.equal(
+  webVisualReviewReport.review.screenshotCount,
+  expectedUiScreenshotIds.length,
+  "web visual review must cover all saved screenshots",
+);
 assert(webVisualReviewReport.review.checkCount >= 5, "web visual review must cover review dimensions");
 assert.equal(webVisualReviewReport.review.issueCount, 0, "web visual review must not have unresolved issues");
 assert.equal(webVisualReviewReport.verifiedEvidence.desktopLayoutIssues, 0, "desktop layout issues remain");

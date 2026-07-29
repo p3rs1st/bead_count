@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T09:55:44.710Z",
+  "generatedAt": "2026-07-29T10:20:37.361Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c4458f4c799ddcdc4dbdfa4325582dda3b4988eae61e80f14114f51ebf36fec1"
+      "sha256": "f1cf7e9ed0a8e57613a9cb63795d459eba1ba1b0bf1dde5691b094001b320405"
     },
     {
       "file": "App.tsx",
-      "sha256": "cab00a907e3a55afc40dbfec6115d8bc65e7eff606976a8edcc64e22bd661d73"
+      "sha256": "f4f5d4ca1d2739cc3145896958b1d936d62ce66e41a6700e655dd9bcead8c113"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "79a5563be9d78e81b124616b271359732fa12ecb9a7453f31f363e89ef3ea40f"
+      "sha256": "38537b534d3a62053a2c9c3a9488a93c6fd61d934779b4c8cab5b83b248ec4c1"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 30869,
+      "bytes": 29977,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 26193,
+      "bytes": 26581,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 20584,
+      "bytes": 21985,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,15 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 24518,
+      "bytes": 24893,
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
+      "project": "desktop",
+      "view": "pattern-rerun",
+      "bytes": 29980,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126954,
+      "bytes": 127374,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24830,
+      "bytes": 24426,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 79886,
+      "bytes": 76554,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 66564,
+      "bytes": 65103,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72080,
+      "bytes": 72819,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 55052,
+      "bytes": 54662,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +155,15 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 65769,
+      "bytes": 63220,
+      "width": 1081,
+      "height": 1999
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-rerun.png",
+      "project": "mobile",
+      "view": "pattern-rerun",
+      "bytes": 72966,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 469134,
+      "bytes": 461117,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 49876,
+      "bytes": 50581,
       "width": 1081,
       "height": 1999
     }
@@ -219,6 +235,15 @@
       "project": "desktop",
       "kind": "pattern-import-report",
       "checkedCount": 16,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/desktop-pattern-rerun-report.json",
+      "project": "desktop",
+      "kind": "pattern-rerun-report",
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -318,6 +343,15 @@
       "project": "mobile",
       "kind": "pattern-import-report",
       "checkedCount": 16,
+      "hasConsoleErrorsField": false,
+      "hasDialogMessagesField": true,
+      "hasIssuesField": false
+    },
+    {
+      "file": "docs/test-cases/ui/mobile-pattern-rerun-report.json",
+      "project": "mobile",
+      "kind": "pattern-rerun-report",
+      "checkedCount": 7,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -686,6 +720,23 @@
         "checkedItems": [
           "pattern export download failure shows error notice and clears busy state",
           "pattern export download failure preserves active account data snapshot"
+        ]
+      },
+      {
+        "id": "pattern-rerun-recognition",
+        "action": "pattern re-recognition",
+        "reports": [
+          "desktop-pattern-rerun-report.json",
+          "mobile-pattern-rerun-report.json"
+        ],
+        "reportCount": 2,
+        "checkedItems": [
+          "available pattern exposes a re-recognition action",
+          "pattern re-recognition reuses the saved image without opening the file picker",
+          "pattern re-recognition shows busy progress and an in-list recognition progress row",
+          "pattern re-recognition completion notice summarizes recognized color count",
+          "pattern re-recognition updates the method label, bead count, and detail note",
+          "deducted pattern disables re-recognition until rollback"
         ]
       },
       {
@@ -1280,13 +1331,17 @@
         "requirement": "inspect imported pattern details and zoom image",
         "screenshots": [
           "desktop-pattern-actions.png",
-          "mobile-pattern-actions.png"
+          "mobile-pattern-actions.png",
+          "desktop-pattern-rerun.png",
+          "mobile-pattern-rerun.png"
         ],
         "reports": [
           "desktop-report.json",
           "mobile-report.json",
           "desktop-pattern-actions-report.json",
-          "mobile-pattern-actions-report.json"
+          "mobile-pattern-actions-report.json",
+          "desktop-pattern-rerun-report.json",
+          "mobile-pattern-rerun-report.json"
         ],
         "checkedItems": [
           "pattern list and detail modal",
@@ -1320,10 +1375,16 @@
           "shortage can be copied into batch inventory input",
           "shortage copy notice summarizes pattern name and total missing bead count",
           "forced pattern rollback restores only the actually deducted inventory",
-          "pattern delete confirmation explains inventory will not be changed"
+          "pattern delete confirmation explains inventory will not be changed",
+          "available pattern exposes a re-recognition action",
+          "pattern re-recognition reuses the saved image without opening the file picker",
+          "pattern re-recognition shows busy progress and an in-list recognition progress row",
+          "pattern re-recognition completion notice summarizes recognized color count",
+          "pattern re-recognition updates the method label, bead count, and detail note",
+          "deducted pattern disables re-recognition until rollback"
         ],
-        "screenshotCount": 2,
-        "reportCount": 4
+        "screenshotCount": 4,
+        "reportCount": 6
       },
       {
         "id": "data-import-export",

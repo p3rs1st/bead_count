@@ -29,6 +29,7 @@ const requiredViews = [
   "excel-import",
   "pattern-actions",
   "pattern-import",
+  "pattern-rerun",
   "real-pattern-import",
   "backup-import",
 ] as const;

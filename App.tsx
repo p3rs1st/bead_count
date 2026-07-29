@@ -388,6 +388,11 @@ const browserImageToJpeg = (dataUri: string) =>
     image.src = dataUri;
   });
 
+const extractBase64DataUri = (uri: string) => {
+  const match = uri.match(/^data:(.*?);base64,(.+)$/);
+  return match ? { mimeType: match[1] || 'application/octet-stream', base64: match[2] } : null;
+};
+
 type ColorCodeInputProps = {
   label: 'mard' | 'coco';
   accessibilityLabel: string;
@@ -1398,6 +1403,122 @@ export default function App() {
     notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${totalMissingBeads(shortage)} 个缺少拼豆的批量补库存记录。`, 'info');
   };
 
+  const recognizeStoredPatternImage = async (imageUri: string) => {
+    const { recognizePatternImage, recognizePatternImageBase64 } = await loadRecognitionTools();
+    if (!isWeb) {
+      return recognizePatternImage(imageUri);
+    }
+    const dataUri = extractBase64DataUri(imageUri);
+    if (dataUri && /^image\/jpe?g$/i.test(dataUri.mimeType)) {
+      return recognizePatternImageBase64(dataUri.base64);
+    }
+    const jpegImage = await browserImageToJpeg(imageUri);
+    return recognizePatternImageBase64(jpegImage.base64);
+  };
+
+  const rerunPatternRecognition = async (pattern: Pattern) => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    if (!pattern.imageUri) {
+      notify('无法重新识别图纸', '该图纸没有可用图片，请重新导入图片。', 'error');
+      return;
+    }
+    if (pattern.status === 'deducted') {
+      notify('无法重新识别图纸', '该图纸已经扣减过，请先回退库存后再重新识别。', 'error');
+      return;
+    }
+    const accountId = state?.activeAccountId;
+    if (!accountId) {
+      notify('无法重新识别图纸', '当前没有可用账号，请先创建或切换账号。', 'error');
+      return;
+    }
+    let markedRecognizing = false;
+    try {
+      busyRef.current = '识别图纸';
+      setBusy('识别图纸');
+      await waitForUiPaint();
+      await updateState((current) => {
+        const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
+        return {
+          ...current,
+          dataByAccount: {
+            ...current.dataByAccount,
+            [accountId]: {
+              ...accountData,
+              patterns: accountData.patterns.map((item) =>
+                item.id === pattern.id
+                  ? {
+                    ...item,
+                    recognitionStatus: 'recognizing',
+                    recognition: {
+                      ...item.recognition,
+                      confidence: 'low',
+                      note: '正在重新识别色号用量，原结果会在失败时保留。',
+                    },
+                  }
+                  : item,
+              ),
+            },
+          },
+        };
+      });
+      markedRecognizing = true;
+      await waitForUiPaint();
+      await waitForFileStageDelayForTesting();
+      const recognition = await recognizeStoredPatternImage(pattern.imageUri);
+      await updateState((current) => {
+        const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
+        return {
+          ...current,
+          dataByAccount: {
+            ...current.dataByAccount,
+            [accountId]: {
+              ...accountData,
+              patterns: accountData.patterns.map((item) =>
+                item.id === pattern.id
+                  ? {
+                    ...item,
+                    beads: recognition.beads,
+                    recognitionStatus: 'success',
+                    recognition: {
+                      method: recognition.method,
+                      confidence: recognition.confidence,
+                      note: `${item.name} 重新识别成功。${recognition.note}`,
+                    },
+                  }
+                  : item,
+              ),
+            },
+          },
+        };
+      });
+      notify(`${pattern.name} 重新识别成功`, `识别到 ${recognition.beads.length} 种颜色。`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setPatternError(message);
+      notify('图纸重新识别失败', message, 'error');
+      if (markedRecognizing) {
+        await updateState((current) => {
+          const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
+          return {
+            ...current,
+            dataByAccount: {
+              ...current.dataByAccount,
+              [accountId]: {
+                ...accountData,
+                patterns: accountData.patterns.map((item) => (item.id === pattern.id ? pattern : item)),
+              },
+            },
+          };
+        }).catch(() => undefined);
+      }
+    } finally {
+      busyRef.current = '';
+      setBusy('');
+    }
+  };
+
   const openSelectedPattern = (pattern: Pattern) => {
     if (isActionBlockedByBusy()) {
       return;
@@ -2347,6 +2468,7 @@ export default function App() {
               const canInspect = canInspectPattern(pattern);
               const canDeduct = canDeductPattern(pattern);
               const canRollback = canRollbackPattern(pattern);
+              const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
               const shortage = canDeduct ? getPatternShortage(activeData.inventory, pattern.beads) : [];
               const missingTotal = totalMissingBeads(shortage);
               const patternTotal = totalPatternBeads(pattern);
@@ -2384,7 +2506,7 @@ export default function App() {
                     ) : null}
                     <View style={styles.patternActions}>
                       <Pressable
-                        style={[styles.smallButton, (!canInspect || isBusy) && styles.disabledButton]}
+                        style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
                         disabled={!canInspect || isBusy}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
@@ -2394,7 +2516,7 @@ export default function App() {
                         <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>明细</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, (!pattern.imageUri || isBusy) && styles.disabledButton]}
+                        style={[styles.smallButton, styles.patternActionButton, (!pattern.imageUri || isBusy) && styles.disabledButton]}
                         disabled={!pattern.imageUri || isBusy}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !pattern.imageUri || isBusy, busy: isBusy }}
@@ -2404,7 +2526,17 @@ export default function App() {
                         <Text style={[styles.smallButtonText, (!pattern.imageUri || isBusy) && styles.disabledButtonText]}>放大</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, (!canDeduct || isBusy) && styles.disabledButton]}
+                        style={[styles.smallButton, styles.patternActionButton, (!canRerunRecognition || isBusy) && styles.disabledButton]}
+                        disabled={!canRerunRecognition || isBusy}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: !canRerunRecognition || isBusy, busy: isBusy }}
+                        accessibilityLabel={`${pattern.name} 重新识别`}
+                        onPress={() => rerunPatternRecognition(pattern)}
+                      >
+                        <Text style={[styles.smallButtonText, (!canRerunRecognition || isBusy) && styles.disabledButtonText]}>重识别</Text>
+                      </Pressable>
+                      <Pressable
+                        style={[styles.smallButton, styles.patternActionButton, (!canDeduct || isBusy) && styles.disabledButton]}
                         disabled={!canDeduct || isBusy}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !canDeduct || isBusy, busy: isBusy }}
@@ -2414,7 +2546,7 @@ export default function App() {
                         <Text style={[styles.smallButtonText, (!canDeduct || isBusy) && styles.disabledButtonText]}>扣减</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, (!canRollback || isBusy) && styles.disabledButton]}
+                        style={[styles.smallButton, styles.patternActionButton, (!canRollback || isBusy) && styles.disabledButton]}
                         disabled={!canRollback || isBusy}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !canRollback || isBusy, busy: isBusy }}
@@ -2424,7 +2556,7 @@ export default function App() {
                         <Text style={[styles.smallButtonText, (!canRollback || isBusy) && styles.disabledButtonText]}>回退</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.smallButton, (!canInspect || isBusy) && styles.disabledButton]}
+                        style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
                         disabled={!canInspect || isBusy}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
@@ -2434,7 +2566,7 @@ export default function App() {
                         <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>导出</Text>
                       </Pressable>
                       <Pressable
-                        style={[styles.dangerSmallButton, isBusy && styles.disabledButton]}
+                        style={[styles.dangerSmallButton, styles.patternActionButton, isBusy && styles.disabledButton]}
                         disabled={isBusy}
                         accessibilityRole="button"
                         accessibilityState={{ disabled: isBusy, busy: isBusy }}
@@ -3564,7 +3696,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   smallButton: {
-    minHeight: 34,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
@@ -3572,6 +3704,12 @@ const styles = StyleSheet.create({
     borderColor: '#B9C2CC',
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 10,
+  },
+  patternActionButton: {
+    minWidth: 0,
+    flexBasis: 74,
+    flexGrow: 1,
+    flexShrink: 1,
   },
   smallButtonText: {
     color: '#263238',
@@ -3626,7 +3764,7 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   dangerSmallButton: {
-    minHeight: 34,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,

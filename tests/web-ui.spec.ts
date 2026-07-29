@@ -190,6 +190,7 @@ const patternActionState = {
         {
           id: "pattern_enough",
           name: "库存充足图纸",
+          imageUri: TEST_PATTERN_IMAGE_URI,
           importedAt: "2026-07-27T00:00:00.000Z",
           beads: [
             { key: "F2::C02", mard: "F2", coco: "C02", count: 12, colorHex: "#F73D48" },
@@ -206,6 +207,7 @@ const patternActionState = {
         {
           id: "pattern_shortage",
           name: "库存不足图纸",
+          imageUri: TEST_GRID_PATTERN_IMAGE_URI,
           importedAt: "2026-07-27T00:00:00.000Z",
           beads: [
             { key: "C5::H07", mard: "C5", coco: "H07", count: 10, colorHex: "#06ABE3" },
@@ -218,6 +220,22 @@ const patternActionState = {
             note: "库存不足图纸识别成功。",
           },
         },
+      ],
+    },
+  },
+};
+
+const patternRerunState = {
+  ...patternActionState,
+  dataByAccount: {
+    acct_patterns: {
+      ...patternActionState.dataByAccount.acct_patterns,
+      inventory: [
+        ...patternActionState.dataByAccount.acct_patterns.inventory,
+        { id: "F3", mard: "F3", coco: "C03", count: 10, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "F4", mard: "F4", coco: "C06", count: 10, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "G1", mard: "G1", coco: "Z02", count: 10, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "H7", mard: "H7", coco: "B09", count: 10, updatedAt: "2026-07-27T00:00:00.000Z" },
       ],
     },
   },
@@ -436,7 +454,13 @@ const runLayoutAudit = async (page: Page, label: string) =>
       return { r: 255, g: 255, b: 255 };
     };
 
-    document.querySelectorAll("span, div, p, h1, h2, h3, button, a").forEach((element) => {
+    const activeDialog = Array.from(document.querySelectorAll("[role='dialog'], dialog, [aria-label$='对话框']"))
+      .find((element) => visible(element));
+    const auditRoot = activeDialog ?? document;
+    const queryVisibleElements = (selector: string) =>
+      Array.from(auditRoot.querySelectorAll(selector)).filter((element) => visible(element));
+
+    queryVisibleElements("span, div, p, h1, h2, h3, button, a").forEach((element) => {
       if (!visible(element) || !textOf(element)) {
         return;
       }
@@ -488,8 +512,7 @@ const runLayoutAudit = async (page: Page, label: string) =>
       }
     });
 
-    const interactiveElements = Array.from(document.querySelectorAll("button, a, input, textarea, [role='button'], [tabindex]"))
-      .filter((element) => visible(element))
+    const interactiveElements = queryVisibleElements("button, a, input, textarea, [role='button'], [tabindex]")
       .map((element) => ({
         element,
         rect: element.getBoundingClientRect(),
@@ -2058,6 +2081,68 @@ test("real downloaded WebP pattern imports through the web picker", async ({ pag
         expectedSummaryFromSourcePage: realWebpPatternMetadata.expectedSummaryFromSourcePage,
         localImage: path.relative(process.cwd(), REAL_WEBP_PATTERN_PATH),
       },
+    }, null, 2)}\n`,
+  );
+});
+
+test("pattern recognition can be rerun without deleting the pattern", async ({ page }, testInfo) => {
+  await seedPageState(page, patternRerunState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("库存充足图纸")).toBeVisible();
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 重新识别")).not.toHaveAttribute("aria-disabled", "true");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
+  await page.getByLabel("库存充足图纸 重新识别").click();
+  await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
+  await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("库存充足图纸 重新识别成功");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色。");
+  await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
+  await page.getByLabel("库存充足图纸 明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
+  await expect(page.getByText("库存充足图纸 重新识别成功。已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
+  await expect(page.getByText("M F4 / C C06")).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "450"));
+  await page.getByLabel("库存充足图纸 扣减").click();
+  await page.getByRole("button", { name: "确认扣减图纸库存" }).click();
+  await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 已扣减")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 重新识别")).toHaveAttribute("aria-disabled", "true");
+  await page.getByLabel("库存充足图纸 重新识别").click({ force: true });
+  await expect(operationNotice(page)).not.toContainText("重新识别成功");
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-rerun.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-rerun-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "available pattern exposes a re-recognition action",
+        "pattern re-recognition reuses the saved image without opening the file picker",
+        "pattern re-recognition shows busy progress and an in-list recognition progress row",
+        "pattern re-recognition completion notice summarizes recognized color count",
+        "pattern re-recognition updates the method label, bead count, and detail note",
+        "pattern re-recognition keeps the pattern available for normal deduct",
+        "deducted pattern disables re-recognition until rollback",
+      ],
+      dialogMessages,
     }, null, 2)}\n`,
   );
 });

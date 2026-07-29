@@ -50,6 +50,7 @@ const expectedTitles = [
   "Excel inventory import merges deltas from the web file picker",
   "pattern image import recognizes a local file from the web picker",
   "real downloaded WebP pattern imports through the web picker",
+  "pattern recognition can be rerun without deleting the pattern",
   "full backup import merges inventory and patterns into the active web account",
   "busy states disable long-action controls before file selection completes",
   "UI changes persist across reloads and stay account-isolated",
