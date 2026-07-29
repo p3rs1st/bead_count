@@ -763,7 +763,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 43,
+    sourceCheckCount: 45,
   },
   {
     id: "backup-export",
@@ -1072,6 +1072,7 @@ const expectedFeatureEntryEvidence = [
       "batch preview shows actual clamped impact when a deduction exceeds stock",
       "batch preview summary shows actual clamped total when deductions exceed stock",
       "batch preview caps long impact lists and summarizes hidden impact totals",
+      "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
       "batch preview hides impact rows when there are no valid deltas",
       "inventory swatch fills single-edit inputs",
       "inventory swatch selection notice includes current stock",

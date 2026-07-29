@@ -1388,6 +1388,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("将处理 221 种，合计 +663");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · +3 → 3");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 +654");
+  await expect(page.getByLabel("批量库存影响明细")).not.toContainText("还有 218 种将在应用后更新，合计 +654 · 实际");
+  await batchDeltaInput(page).fill("-3");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 221 种，合计 -663 · 实际 -9");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · -3 · 实际 +0 → 0");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 -654 · 实际 -9");
   await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
   await batchResetButton.click();
   await expect(operationNotice(page)).toContainText("批量输入已重置");
@@ -1736,6 +1741,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch preview shows actual clamped impact when a deduction exceeds stock",
         "batch preview summary shows actual clamped total when deductions exceed stock",
         "batch preview caps long impact lists and summarizes hidden impact totals",
+        "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
         "batch preview hides impact rows when there are no valid deltas",
         "inventory swatch fills single-edit inputs",
         "inventory swatch selection notice includes current stock",

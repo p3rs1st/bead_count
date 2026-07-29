@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T13:41:17.604Z",
+  "generatedAt": "2026-07-29T13:47:15.241Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "37380f9731e6adac0c2b4bd1fefc36236dc7283051682d3679b5c48f0c047281"
+      "sha256": "48b07e134e405bf743e13f2bfe7e372da03eadaa6b249044faaf0e36f1ee76a8"
     },
     {
       "file": "App.tsx",
-      "sha256": "ad8e96ad5f2e09d0029cc0654ea69e615b47c58f6cd3513abba518de5bf15d67"
+      "sha256": "9bba65ff1012f8c163ea5a9593b0e6122683fd92e7387a987e82e59a6ec804d9"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2a631d935505d79ee3ad7055505ea33c6617660c811fbab03121947a58936913"
+      "sha256": "7b5bf6b579a95df78a3f2d8b1fec8d199c3ad2ab218386d20f360986758d6bcd"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32153,
+      "bytes": 32999,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 32725,
+      "bytes": 32917,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34140,
+      "bytes": 33838,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127456,
+      "bytes": 125948,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68577,
+      "bytes": 71607,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 74339,
+      "bytes": 72305,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 77730,
+      "bytes": 76188,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 98,
+      "checkedCount": 99,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 98,
+      "checkedCount": 99,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -951,7 +951,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 43
+        "sourceCheckCount": 45
       },
       {
         "id": "backup-export",
@@ -1324,6 +1324,7 @@
           "batch preview shows actual clamped impact when a deduction exceeds stock",
           "batch preview summary shows actual clamped total when deductions exceed stock",
           "batch preview caps long impact lists and summarizes hidden impact totals",
+          "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
           "batch preview hides impact rows when there are no valid deltas",
           "inventory swatch fills single-edit inputs",
           "inventory swatch selection notice includes current stock",

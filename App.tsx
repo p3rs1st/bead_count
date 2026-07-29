@@ -1294,6 +1294,7 @@ export default function App() {
       impactRows,
       hiddenImpactCount: Math.max(0, impactRows.length - batchImpactPreviewLimit),
       hiddenImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.delta, 0),
+      hiddenActualImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.next - item.current, 0),
       count: impactRows.length,
       totalDelta: preview.deltas.reduce((sum, item) => sum + item.delta, 0),
       actualTotalDelta: impactRows.reduce((sum, item) => sum + item.next - item.current, 0),
@@ -2657,7 +2658,7 @@ export default function App() {
                     ))}
                     {batchPreview.hiddenImpactCount ? (
                       <Text style={styles.batchPreviewImpactMore}>
-                        还有 {batchPreview.hiddenImpactCount} 种将在应用后更新，合计 {formatSignedCount(batchPreview.hiddenImpactDelta)}
+                        {`还有 ${batchPreview.hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(batchPreview.hiddenImpactDelta)}${batchPreview.hiddenActualImpactDelta === batchPreview.hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(batchPreview.hiddenActualImpactDelta)}`}`}
                       </Text>
                     ) : null}
                   </View>
