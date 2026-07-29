@@ -866,6 +866,7 @@ const expectedFeatureEntryEvidence = [
       "single inventory preview shows current and next count",
       "single inventory edit inputs can be cleared",
       "single inventory clear notice confirms cleared fields",
+      "operation notice can be dismissed after feedback is read",
       "single inventory save failure keeps typed amount and restores inventory",
       "single inventory unmatched MARD clears stale COCO code",
       "single inventory unmatched COCO clears stale MARD code",
@@ -1032,6 +1033,7 @@ const expectedFeatureEntryEvidence = [
 const expectedInteractionFeedbackContractIds = [
   "startup-load-failure-feedback",
   "busy-runner-contract",
+  "notice-dismiss-feedback",
   "file-picker-cancel-feedback",
   "inventory-feedback",
   "excel-import-feedback",

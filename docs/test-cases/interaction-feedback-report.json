@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T04:26:39.492Z",
+  "generatedAt": "2026-07-29T04:35:21.665Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "35b2a4b5b016dd1bf53d18cfcc8664b1fe995d0ad5f4891354abf12bbe530d25"
+      "sha256": "4fecbe101341150517ed6a330004ee2d68516375b7b449627d11f21d7bb748dd"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d43a9398c7739996ebb681267ebe9f24d2eb93bf1952cf043a7b0f443802cef4"
+      "sha256": "3b19c94282788059c478367afd7a4a8e8ea9ec41211a819ec3c7334304783f53"
     }
   ],
   "contracts": [
@@ -57,6 +57,23 @@
             "single inventory save shows busy live region before local persistence completes",
             "bottom tabs are disabled while a long action is pending",
             "busy bottom tabs do not switch the active screen"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "notice-dismiss-feedback",
+      "requirement": "Operation notices can be dismissed after the user reads feedback so stale messages do not obscure the next action.",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "operation notice can be dismissed after feedback is read"
           ],
           "reportCount": 2
         }

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T04:26:37.900Z",
+  "generatedAt": "2026-07-29T04:35:20.090Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ec0da98553cd888f8250e791ebf4b3b447d525499e0ffeb07039472f4926f7a5"
+      "sha256": "539b36a60436c203ca1df8d39b5da99a9bdd5440fd2d81b69198706d06e14215"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d43a9398c7739996ebb681267ebe9f24d2eb93bf1952cf043a7b0f443802cef4"
+      "sha256": "3b19c94282788059c478367afd7a4a8e8ea9ec41211a819ec3c7334304783f53"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 32707,
+      "bytes": 32498,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 24518,
+      "bytes": 24553,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125425,
+      "bytes": 126954,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 469134,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 49876,
+      "bytes": 50455,
       "width": 1081,
       "height": 1999
     }
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 76,
+      "checkedCount": 77,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 76,
+      "checkedCount": 77,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1118,6 +1118,7 @@
           "single inventory preview shows current and next count",
           "single inventory edit inputs can be cleared",
           "single inventory clear notice confirms cleared fields",
+          "operation notice can be dismissed after feedback is read",
           "single inventory save failure keeps typed amount and restores inventory",
           "single inventory unmatched MARD clears stale COCO code",
           "single inventory unmatched COCO clears stale MARD code",

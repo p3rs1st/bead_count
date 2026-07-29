@@ -122,6 +122,24 @@ const contracts: FeedbackContract[] = [
     ],
   },
   {
+    id: "notice-dismiss-feedback",
+    requirement: "Operation notices can be dismissed after the user reads feedback so stale messages do not obscure the next action.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: 'accessibilityLabel="操作通知"' },
+      { file: "App.tsx", snippet: 'accessibilityRole="alert"' },
+      { file: "App.tsx", snippet: 'accessibilityLabel="关闭操作通知"' },
+      { file: "App.tsx", snippet: "onPress={() => setNotice(null)}" },
+      { file: "tests/web-ui.spec.ts", snippet: 'await page.getByLabel("关闭操作通知").click();' },
+      { file: "tests/web-ui.spec.ts", snippet: "operation notice can be dismissed after feedback is read" },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: ["operation notice can be dismissed after feedback is read"],
+      },
+    ],
+  },
+  {
     id: "file-picker-cancel-feedback",
     requirement: "File-picker cancellation produces a visible non-mutating notice and clears the busy state.",
     sourceChecks: [

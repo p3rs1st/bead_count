@@ -916,6 +916,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleDeltaInput).toHaveValue("");
   await expect(page.getByLabel("单色预览")).toHaveCount(0);
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
+  await page.getByLabel("关闭操作通知").click();
+  await expect(operationNotice(page)).toHaveCount(0);
   await replaceInputValue(singleMardInput, "F2");
   await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 · 应用后 25");
@@ -1385,6 +1387,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "single inventory preview shows current and next count",
         "single inventory edit inputs can be cleared",
         "single inventory clear notice confirms cleared fields",
+        "operation notice can be dismissed after feedback is read",
         "visible completion notice after inventory edit",
         "single inventory save failure keeps typed amount and restores inventory",
         "single inventory unmatched MARD clears stale COCO code",
