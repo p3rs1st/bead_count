@@ -2566,6 +2566,22 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   expect(previewB2Index).toBeLessThan(previewF2Index);
   await expect(page.getByLabel("图纸扣减预览")).toContainText("M F2 / C C02 当前 40 · 需 12 · 扣后 28");
   await expect(page.getByText("当前库存满足该图纸。")).toBeVisible();
+  await page.getByLabel("取消图纸扣减").click();
+  await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      dataByAccount?: Record<string, { inventory?: Array<{ mard?: string; count?: number }>; patterns?: Array<{ name?: string; status?: string }> }>;
+    };
+    const data = saved.dataByAccount?.[saved.activeAccountId as string];
+    return {
+      f2: data?.inventory?.find((item) => item.mard === "F2")?.count,
+      patternStatus: data?.patterns?.find((item) => item.name === "库存充足图纸")?.status,
+    };
+  }, STORAGE_KEY)).resolves.toEqual({ f2: 40, patternStatus: "available" });
+  await page.getByLabel("库存充足图纸 扣减").click();
+  await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   const deductButton = page.getByRole("button", { name: "确认扣减图纸库存" });
   await failNextStateSave(page, "模拟图纸扣减保存失败");
@@ -2780,6 +2796,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "pattern deduct completion summarizes affected colors and bead totals",
+        "pattern action cancel closes dialog without deducting inventory",
         "pattern deduct save failure keeps action dialog and restores inventory",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern action cancel is disabled while local persistence is pending",
