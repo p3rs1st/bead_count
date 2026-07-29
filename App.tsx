@@ -1587,9 +1587,12 @@ export default function App() {
         ),
         patterns: [...restoredPatterns, ...data.patterns],
       }));
+      const importedInventoryTotal = imported.inventory.reduce((sum, item) => sum + item.count, 0);
+      const importedPatternTotal = totalPatternsBeads(restoredPatterns);
+      const backupImportSummary = `导入 ${imported.inventory.length} 色、${importedInventoryTotal} 个拼豆、${restoredPatterns.length} 张图纸、${importedPatternTotal} 个图纸用量。`;
       const backupImportDetail = skippedPatternImageCount
-        ? `库存已合并到当前账号，图纸已加入图纸管理。${skippedPatternImageCount} 张图纸图片未恢复，可重新导入图片。`
-        : '库存已合并到当前账号，图纸已加入图纸管理。';
+        ? `${backupImportSummary}${skippedPatternImageCount} 张图纸图片未恢复，可重新导入图片。`
+        : backupImportSummary;
       notify('数据已导入', backupImportDetail);
     });
   };

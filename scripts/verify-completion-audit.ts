@@ -651,7 +651,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 11,
+    sourceCheckCount: 13,
   },
   {
     id: "pattern-export",
@@ -1001,6 +1001,7 @@ const expectedFeatureEntryEvidence = [
       "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
       "backup import button exposes an explicit current-account action label",
+      "backup import completion summarizes imported inventory and pattern totals",
       "backup import save failure restores account data and clears busy state",
       "backup import with missing pattern image keeps pattern and reports image recovery warning",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",

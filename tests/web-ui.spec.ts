@@ -1972,6 +1972,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await fileChooser.setFiles(WEB_IMPORT_BACKUP_PATH);
 
   await expect(operationNotice(page)).toContainText("数据已导入");
+  await expect(operationNotice(page)).toContainText("导入 2 色、20 个拼豆、1 张图纸、7 个图纸用量。");
   await expect(page.getByText("备用账号 · 3 色 · 27 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("H7", { exact: true })).toBeVisible();
@@ -1998,6 +1999,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await backupImportButton.click();
   await (await missingPatternImageChooserPromise).setFiles(WEB_MISSING_PATTERN_IMAGE_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("数据已导入");
+  await expect(operationNotice(page)).toContainText("导入 1 色、6 个拼豆、1 张图纸、6 个图纸用量。");
   await expect(operationNotice(page)).toContainText("1 张图纸图片未恢复，可重新导入图片。");
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("缺图备份图纸")).toBeVisible();
@@ -2012,6 +2014,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await backupImportButton.click();
   await (await dirtyBackupChooserPromise).setFiles(WEB_DIRTY_BACKUP_PATH);
   await expect(operationNotice(page)).toContainText("数据已导入");
+  await expect(operationNotice(page)).toContainText("导入 1 色、5 个拼豆、1 张图纸、2 个图纸用量。");
   await expect(page.getByText("备用账号 · 4 色 · 38 个")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
@@ -2070,6 +2073,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "backup zip fixture imports into the active account",
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",
+        "backup import completion summarizes imported inventory and pattern totals",
         "backup import save failure restores account data and clears busy state",
         "backup import with missing pattern image keeps pattern and reports image recovery warning",
         "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
