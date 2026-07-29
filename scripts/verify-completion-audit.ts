@@ -803,7 +803,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 47,
+    sourceCheckCount: 48,
   },
 ];
 const expectedBusyInteractionReportEvidence = [

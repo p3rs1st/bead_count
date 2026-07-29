@@ -1892,6 +1892,21 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
     return saved.accounts?.map((account) => account.name) ?? [];
   }, STORAGE_KEY)).resolves.toEqual(["主账号", "备用账号", "临时账号", "达标账号"]);
 
+  await page.getByLabel("临时账号 重命名").click();
+  await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill(" 临时账号 ");
+  await saveRenameAccountButton.click();
+  await expect(operationNotice(page)).toContainText("账号名称未改变");
+  await expect(operationNotice(page)).toContainText("临时账号 已保持原名称。");
+  await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveCount(0);
+  await expect(page.getByLabel("临时账号 切换账号")).toBeVisible();
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      accounts?: Array<{ name?: string }>;
+    };
+    return saved.accounts?.map((account) => account.name) ?? [];
+  }, STORAGE_KEY)).resolves.toEqual(["主账号", "备用账号", "临时账号", "达标账号"]);
+
   await page.getByLabel("备用账号 重命名").click();
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   const beforeAccountRenameFailure = await snapshotActiveAccountData(page);
@@ -2055,6 +2070,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "blank account creation shows failure notice and does not create a fallback account",
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account rename shows failure notice and preserves account name",
+        "unchanged account rename exits edit mode without saving",
         "renamed account appears in account list and old name is removed",
         "account rename save failure keeps editable name and restores account list",
         "account rename save failure preserves active account data snapshot",

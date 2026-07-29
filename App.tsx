@@ -2320,14 +2320,20 @@ export default function App() {
       notify('无法重命名', '账号名称不能为空。', 'error');
       return;
     }
-    if (accountNameExists(nextName, accountId)) {
-      notify('无法重命名', '已存在同名账号。', 'error');
-      return;
-    }
     const account = current.accounts.find((item) => item.id === accountId);
     if (!account) {
       cancelRenameAccount();
       notify('无法重命名', '目标账号不存在，请刷新账号列表后重试。', 'error');
+      return;
+    }
+    if (account.name.trim() === nextName) {
+      setEditingAccountId(null);
+      setEditingAccountName('');
+      notify('账号名称未改变', `${account.name} 已保持原名称。`, 'info');
+      return;
+    }
+    if (accountNameExists(nextName, accountId)) {
+      notify('无法重命名', '已存在同名账号。', 'error');
       return;
     }
     await runBusy('保存账号', async () => {

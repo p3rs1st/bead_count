@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T14:50:05.724Z",
+  "generatedAt": "2026-07-29T14:59:32.743Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "33781ff6b0e987e63e5184ed72b7b4ea54172fb48e3986143cdb4c83dbbe610a"
+      "sha256": "a765d4ed4f47aea851b9d9f5d6cd2841ed0ba6f13767d8f2539819e90c863e43"
     },
     {
       "file": "App.tsx",
-      "sha256": "59dae7ba8f8f50de11639f16b7042b0399dbbd732ce9df241498db927cbcefd2"
+      "sha256": "2066acb8e41a0786ee304685e1d28002064cf8f8a65973d3079c39b9ded55409"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ff4338c3e66954f78703debc7cefd908079c86dc653e8694a7b9ec55c11abb49"
+      "sha256": "b93cbfc5b281b1e5725bc1c3472d7152b1dabc19fa0e29d9d0e2b853225399bf"
     }
   ],
   "contracts": [
@@ -276,7 +276,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 64,
+      "sourceCheckCount": 65,
       "reportEvidence": [
         {
           "reports": [
@@ -349,6 +349,7 @@
             "account rename save failure keeps editable name and restores account list",
             "account rename save failure preserves active account data snapshot",
             "account rename clear notice confirms cleared pending name",
+            "unchanged account rename exits edit mode without saving",
             "account delete save failure keeps confirmation open and restores account list",
             "account delete save failure preserves active account data snapshot",
             "account delete shows busy state while local persistence is pending",
