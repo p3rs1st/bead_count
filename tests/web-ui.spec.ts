@@ -2486,6 +2486,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await expect(page.getByText("扣减图纸库存", { exact: true })).toBeVisible();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
+  await expect(page.getByLabel("图纸扣减预览")).toContainText("确认后会更新库存，并将图纸标记为已扣减。");
   const naturalPreviewOrder = (await page.getByLabel("图纸扣减预览").textContent()) ?? "";
   const previewB2Index = naturalPreviewOrder.indexOf("M B2 / C F08");
   const previewF2Index = naturalPreviewOrder.indexOf("M F2 / C C02");
@@ -2703,6 +2704,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
         "pattern action dialog previews deduction totals",
+        "pattern deduct dialog explains confirmation will update inventory and mark deducted",
         "pattern action dialog rows use natural MARD sorting",
         "pattern workbook rows use natural MARD sorting",
         "shortage dialog shows total missing bead count",

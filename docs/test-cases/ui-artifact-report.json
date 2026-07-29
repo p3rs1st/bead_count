@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T01:56:24.411Z",
+  "generatedAt": "2026-07-29T02:06:04.671Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3c3c0f951e35f68c66da2d7df6e54098fe735d014215e55afa9587a7dd0334d3"
+      "sha256": "66b42d38431bbbe8fbe21d8acdd0a7a5b9e528d9753ff08ac1d42442bbdb7dd4"
     },
     {
       "file": "App.tsx",
-      "sha256": "00a7f8a08acab037db7b3158a31b335df40aea791fb3e8abaddd16a90ef08892"
+      "sha256": "ce34bd4df97a61f2ede7f320faeaf2272a192db959ca8bd6fc6130d4b6d14405"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d37dda4c94a0258432c79220b114015b853dafe42d55e4ae587cb9793778c3db"
+      "sha256": "70e180d9a38ef9f548a5c37859e6ed38ca6bd7c5ea551bf361b6b1a85c2641f6"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 29977,
+      "bytes": 30928,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76554,
+      "bytes": 79886,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 73314,
+      "bytes": 72888,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 469134,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 44,
+      "checkedCount": 45,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 44,
+      "checkedCount": 45,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1229,6 +1229,7 @@
           "rolled back pattern re-enables deduct and disables rollback",
           "shortage dialog shows total missing bead count",
           "pattern action dialog previews deduction totals",
+          "pattern deduct dialog explains confirmation will update inventory and mark deducted",
           "shortage can be copied into batch inventory input",
           "forced pattern rollback restores only the actually deducted inventory"
         ],

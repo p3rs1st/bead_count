@@ -2716,13 +2716,16 @@ export default function App() {
 
       <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={closePatternActionDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel} accessibilityLabel="图纸扣减对话框">
+          <View style={[styles.dialogPanel, styles.patternActionDialogPanel]} accessibilityLabel="图纸扣减对话框">
             <Text style={styles.dialogTitle}>扣减图纸库存</Text>
             <Text style={styles.dialogBody}>{patternAction?.name}</Text>
             {patternActionPreview ? (
-              <View style={styles.deductPreviewPanel} accessibilityLabel="图纸扣减预览">
+              <View style={[styles.deductPreviewPanel, styles.patternActionPreviewPanel]} accessibilityLabel="图纸扣减预览">
                 <Text style={styles.deductPreviewTitle}>
                   将扣减 {patternActionPreview.requestedTotal} 个 · 实扣 {patternActionPreview.actualDeductTotal} 个 · 扣后库存 {patternActionPreview.remainingTotal} 个
+                </Text>
+                <Text style={styles.deductPreviewText}>
+                  确认后会更新库存，并将图纸标记为已扣减。
                 </Text>
                 {patternActionPreview.rows.slice(0, 4).map((item) => (
                   <Text key={item.key} style={item.missing ? styles.deductPreviewWarningText : styles.deductPreviewText}>
@@ -2735,7 +2738,7 @@ export default function App() {
               </View>
             ) : null}
             {patternActionShortage.length ? (
-              <View style={styles.shortagePanel}>
+              <View style={[styles.shortagePanel, styles.patternActionShortagePanel]}>
                 <Text style={styles.warningText}>
                   库存不足 {patternActionShortage.length} 种 · 共缺 {totalMissingBeads(patternActionShortage)} 个，可强制扣减到 0。
                 </Text>
@@ -2748,9 +2751,9 @@ export default function App() {
             ) : (
               <Text style={styles.note}>当前库存满足该图纸。</Text>
             )}
-            <View style={styles.dialogActions}>
+            <View style={[styles.dialogActions, styles.patternActionDialogActions]}>
               <Pressable
-                style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                style={[styles.compactSecondaryButton, styles.patternActionDialogButton, isBusy && styles.disabledButton]}
                 disabled={isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="取消图纸扣减"
@@ -2761,7 +2764,7 @@ export default function App() {
               </Pressable>
               {patternActionShortage.length ? (
                 <Pressable
-                  style={[styles.secondaryButton, isBusy && styles.disabledButton]}
+                  style={[styles.secondaryButton, styles.patternActionDialogButton, isBusy && styles.disabledButton]}
                   disabled={!patternAction || isBusy}
                   accessibilityRole="button"
                   accessibilityLabel="填入图纸缺口到批量输入"
@@ -2772,7 +2775,7 @@ export default function App() {
                 </Pressable>
               ) : null}
               <Pressable
-                style={[styles.primaryButton, (patternActionShortage.length > 0 || isBusy) && styles.disabledButton]}
+                style={[styles.primaryButton, styles.patternActionDialogButton, (patternActionShortage.length > 0 || isBusy) && styles.disabledButton]}
                 disabled={patternActionShortage.length > 0 || !patternAction || isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="确认扣减图纸库存"
@@ -2783,7 +2786,7 @@ export default function App() {
               </Pressable>
               {patternActionShortage.length ? (
                 <Pressable
-                  style={[styles.dangerButton, isBusy && styles.disabledButton]}
+                  style={[styles.dangerButton, styles.patternActionDialogButton, isBusy && styles.disabledButton]}
                   disabled={!patternAction || isBusy}
                   accessibilityRole="button"
                   accessibilityLabel="强制扣减图纸库存到零"
@@ -3588,6 +3591,10 @@ const styles = StyleSheet.create({
     shadowRadius: 18,
     elevation: 12,
   },
+  patternActionDialogPanel: {
+    gap: 8,
+    padding: 12,
+  },
   dialogTitle: {
     color: '#1C242C',
     fontSize: 18,
@@ -3604,6 +3611,13 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     gap: 10,
   },
+  patternActionDialogActions: {
+    gap: 8,
+  },
+  patternActionDialogButton: {
+    minHeight: 38,
+    paddingHorizontal: 10,
+  },
   shortagePanel: {
     gap: 4,
     borderRadius: 8,
@@ -3611,6 +3625,9 @@ const styles = StyleSheet.create({
     borderColor: '#F0C36A',
     backgroundColor: '#FFF8E5',
     padding: 10,
+  },
+  patternActionShortagePanel: {
+    padding: 8,
   },
   warningText: {
     color: '#7A4B00',
@@ -3629,6 +3646,9 @@ const styles = StyleSheet.create({
     borderColor: '#B9D5EB',
     backgroundColor: '#EFF7FC',
     padding: 10,
+  },
+  patternActionPreviewPanel: {
+    padding: 8,
   },
   deductPreviewTitle: {
     color: '#194E70',
