@@ -996,7 +996,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "busy-live-region",
     requirement: "busy state is announced with visible progress feedback while long actions are running",
-    sourceCheckCount: 6,
+    sourceCheckCount: 7,
   },
   {
     id: "notice-live-region",

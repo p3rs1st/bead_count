@@ -503,6 +503,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "busyRef.current = '';" },
       { file: "App.tsx", snippet: "setBusy('');" },
       { file: "App.tsx", snippet: "accessibilityLabel={`正在处理：${busy}`}" },
+      { file: "App.tsx", snippet: "{`正在处理：${busy}`}" },
       { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
       { file: "App.tsx", snippet: 'accessibilityRole="progressbar"' },
       { file: "App.tsx", snippet: '<ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />' },

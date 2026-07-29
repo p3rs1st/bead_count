@@ -1189,6 +1189,7 @@ const accessibilityStateCoverage = [
     requirement: "busy state is announced with visible progress feedback while long actions are running",
     sourceChecks: [
       "accessibilityLabel={`正在处理：${busy}`}",
+      "{`正在处理：${busy}`}",
       'accessibilityLiveRegion="polite"',
       'accessibilityRole="progressbar"',
       '<ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />',

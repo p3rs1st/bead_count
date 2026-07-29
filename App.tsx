@@ -2519,7 +2519,7 @@ export default function App() {
           >
             <ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />
             <Text style={styles.busy}>
-              {busy}
+              {`正在处理：${busy}`}
             </Text>
           </View>
         ) : null}
