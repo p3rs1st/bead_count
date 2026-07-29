@@ -3196,6 +3196,12 @@ export default function App() {
                   备份会合并到当前账号，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。
                 </Text>
               </View>
+              <View style={styles.dataTransferHint} accessibilityLabel="导出文件用途说明">
+                <Text style={styles.dataTransferHintTitle}>导出选择</Text>
+                <Text style={styles.dataTransferHintText}>
+                  库存 Excel 适合补货核对；完整备份用于换机或迁移，并包含图纸记录和图片。
+                </Text>
+              </View>
             </View>
             <Pressable
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
