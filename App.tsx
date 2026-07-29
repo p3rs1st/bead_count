@@ -69,6 +69,7 @@ const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
 const bottomTabsHeight = 72 + bottomSafeInset;
 const defaultLowStockTarget = 10;
 const queryPatternDemandPreviewLimit = 2;
+const patternActionPreviewLimit = 4;
 const patternActionShortagePreviewLimit = 5;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
@@ -3429,13 +3430,15 @@ export default function App() {
                 <Text style={styles.deductPreviewText}>
                   确认后会更新库存，并将图纸标记为已扣减。
                 </Text>
-                {patternActionPreview.rows.slice(0, 4).map((item) => (
+                {patternActionPreview.rows.slice(0, patternActionPreviewLimit).map((item) => (
                   <Text key={item.key} style={item.missing ? styles.deductPreviewWarningText : styles.deductPreviewText}>
                     {item.label} 当前 {item.current} · 需 {item.required} · 扣后 {item.next}
                   </Text>
                 ))}
-                {patternActionPreview.rows.length > 4 ? (
-                  <Text style={styles.deductPreviewText}>另有 {patternActionPreview.rows.length - 4} 种颜色。</Text>
+                {patternActionPreview.rows.length > patternActionPreviewLimit ? (
+                  <Text style={styles.deductPreviewText}>
+                    还有 {patternActionPreview.rows.length - patternActionPreviewLimit} 种颜色未展开，确认后会一并扣减。
+                  </Text>
                 ) : null}
               </View>
             ) : null}

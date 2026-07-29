@@ -3276,6 +3276,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足 8 种 · 共缺 48 个 · M A1 / C E02 缺 6", { exact: true })).toBeVisible();
   await page.getByLabel("长缺口图纸 扣减").click();
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
+  await expect(page.getByLabel("图纸扣减预览")).toContainText("还有 4 种颜色未展开，确认后会一并扣减。");
   await expect(page.getByText("库存不足 8 种 · 共缺 48 个，可强制扣减到 0。")).toBeVisible();
   await expect(page.getByText("M A1 / C E02 缺 6", { exact: true })).toBeVisible();
   await expect(page.getByText("M A5 / C D03 缺 6", { exact: true })).toBeVisible();
@@ -3360,6 +3361,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
         "pattern action dialog previews deduction totals",
+        "pattern action dialog caps long deduction previews and summarizes hidden colors",
         "pattern deduct dialog explains confirmation will update inventory and mark deducted",
         "pattern action dialog rows use natural MARD sorting",
         "pattern workbook rows use natural MARD sorting",
