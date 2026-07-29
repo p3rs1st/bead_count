@@ -1899,6 +1899,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
 
   await patternNameInput.fill("Web 导入图纸");
+  const beforePatternSaveFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟图纸导入保存失败");
   const failedImportChooserPromise = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
@@ -1917,6 +1918,7 @@ test("pattern image import recognizes a local file from the web picker", async (
     };
     return saved.dataByAccount?.[saved.activeAccountId as string]?.patterns ?? [];
   }, STORAGE_KEY)).resolves.toEqual([]);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternSaveFailure);
   await restoreStateSave(page);
 
   const fileChooserPromise = page.waitForEvent("filechooser");
@@ -1936,12 +1938,14 @@ test("pattern image import recognizes a local file from the web picker", async (
   await page.getByLabel("关闭图纸明细").click();
   await patternNameInput.fill("坏图纸");
   const invalidFileChooserPromise = page.waitForEvent("filechooser");
+  const beforeInvalidPatternImport = await snapshotActiveAccountData(page);
   await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
   await (await invalidFileChooserPromise).setFiles(WEB_INVALID_PATTERN_PATH);
   await expect(operationNotice(page)).toContainText("图纸识别失败");
   await expect(operationNotice(page)).toContainText("图片加载失败");
   await expect(page.getByText("图片加载失败")).toHaveCount(2);
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeInvalidPatternImport);
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
@@ -1977,7 +1981,9 @@ test("pattern image import recognizes a local file from the web picker", async (
         "recognized bead counts are visible in pattern detail",
         "visible completion notice after pattern image import",
         "pattern import save failure preserves name and leaves no pattern record",
+        "pattern import save failure preserves active account data snapshot",
         "invalid pattern image shows failure notice and clears busy state",
+        "invalid pattern image preserves active account data snapshot",
         "pattern import retry clears stale failure panel",
         "pattern name clear also clears stale failure panel",
         "cancelled retry after failed pattern import leaves no failed pattern record",

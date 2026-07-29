@@ -523,14 +523,20 @@ const expectedCompletionNoticeEvidence = [
     id: "pattern-import-save-failure",
     action: "pattern image import save failure",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
-    checkedItem: "pattern import save failure preserves name and leaves no pattern record",
+    checkedItems: [
+      "pattern import save failure preserves name and leaves no pattern record",
+      "pattern import save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "invalid-pattern-import",
     action: "invalid pattern image import",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
-    checkedItem: "invalid pattern image shows failure notice and clears busy state",
+    checkedItems: [
+      "invalid pattern image shows failure notice and clears busy state",
+      "invalid pattern image preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {

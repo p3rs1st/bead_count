@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T05:53:11.176Z",
+  "generatedAt": "2026-07-29T06:01:40.945Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "91fdd26658eee13d7960e603adb962a3b24ced1f64aca5d834054bb9ebb3cf52"
+      "sha256": "551f2e1df63307c07c73aab6ebc331b5d3fb83987ce6c7916895873bc985e7e0"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "775ab63866c862d8db4cded31d5834598ea61fb6f8dc559cb257b3cd64e41774"
+      "sha256": "dca7e62ea42afa893ec427af086a83c12a9d829f515327be058062ca252aaec0"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 32536,
+      "bytes": 32751,
       "width": 1280,
       "height": 900
     },
@@ -218,7 +218,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 14,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -317,7 +317,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 14,
+      "checkedCount": 16,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -427,8 +427,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "visible completion notice after inventory edit",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "visible completion notice after inventory edit"
       },
       {
         "id": "invalid-single-inventory-edit",
@@ -437,8 +437,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "invalid single inventory edit shows failure notice and preserves inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "invalid single inventory edit shows failure notice and preserves inventory"
       },
       {
         "id": "single-inventory-save-failure",
@@ -447,8 +447,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "single inventory save failure keeps typed amount and restores inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "single inventory save failure keeps typed amount and restores inventory"
       },
       {
         "id": "batch-inventory-save-failure",
@@ -457,8 +457,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "batch inventory save failure keeps rows and restores inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "batch inventory save failure keeps rows and restores inventory"
       },
       {
         "id": "invalid-single-inventory-edit-input-preservation",
@@ -467,8 +467,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "invalid single inventory edit preserves editable input without entering save busy state",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "invalid single inventory edit preserves editable input without entering save busy state"
       },
       {
         "id": "fractional-single-inventory-edit",
@@ -477,8 +477,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "fractional single inventory amount is rejected without changing inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "fractional single inventory amount is rejected without changing inventory"
       },
       {
         "id": "fractional-batch-inventory-edit",
@@ -487,8 +487,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "fractional and zero batch row amounts are ignored without changing inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "fractional and zero batch row amounts are ignored without changing inventory"
       },
       {
         "id": "invalid-batch-inventory-edit",
@@ -497,8 +497,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "invalid batch inventory edit shows actionable failure notice and preserves inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "invalid batch inventory edit shows actionable failure notice and preserves inventory"
       },
       {
         "id": "invalid-batch-inventory-edit-input-preservation",
@@ -507,8 +507,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "invalid batch inventory edit preserves editable input without entering save busy state",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "invalid batch inventory edit preserves editable input without entering save busy state"
       },
       {
         "id": "account-management",
@@ -517,8 +517,8 @@
           "desktop-account-management-report.json",
           "mobile-account-management-report.json"
         ],
-        "checkedItem": "visible completion notices after account rename and delete",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "visible completion notices after account rename and delete"
       },
       {
         "id": "account-create-save-failure",
@@ -527,8 +527,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "account creation save failure keeps typed name and active account",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "account creation save failure keeps typed name and active account"
       },
       {
         "id": "account-switch-save-failure",
@@ -537,8 +537,8 @@
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "account switch save failure keeps active account and transient inputs",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "account switch save failure keeps active account and transient inputs"
       },
       {
         "id": "account-rename-save-failure",
@@ -547,8 +547,8 @@
           "desktop-account-management-report.json",
           "mobile-account-management-report.json"
         ],
-        "checkedItem": "account rename save failure keeps editable name and restores account list",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "account rename save failure keeps editable name and restores account list"
       },
       {
         "id": "account-rename-clear-after-failure",
@@ -557,8 +557,8 @@
           "desktop-account-management-report.json",
           "mobile-account-management-report.json"
         ],
-        "checkedItem": "account rename name input can be cleared after save failure",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "account rename name input can be cleared after save failure"
       },
       {
         "id": "account-delete-save-failure",
@@ -567,8 +567,8 @@
           "desktop-account-management-report.json",
           "mobile-account-management-report.json"
         ],
-        "checkedItem": "account delete save failure keeps confirmation open and restores account list",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "account delete save failure keeps confirmation open and restores account list"
       },
       {
         "id": "excel-import",
@@ -577,8 +577,8 @@
           "desktop-excel-import-report.json",
           "mobile-excel-import-report.json"
         ],
-        "checkedItem": "visible completion notice after Excel import",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "visible completion notice after Excel import"
       },
       {
         "id": "excel-import-save-failure",
@@ -587,8 +587,8 @@
           "desktop-excel-import-report.json",
           "mobile-excel-import-report.json"
         ],
-        "checkedItem": "Excel import save failure restores inventory and clears busy state",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "Excel import save failure restores inventory and clears busy state"
       },
       {
         "id": "empty-excel-import",
@@ -597,8 +597,8 @@
           "desktop-excel-import-report.json",
           "mobile-excel-import-report.json"
         ],
-        "checkedItem": "empty Excel import shows actionable failure notice and preserves inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "empty Excel import shows actionable failure notice and preserves inventory"
       },
       {
         "id": "pattern-actions",
@@ -607,8 +607,8 @@
           "desktop-pattern-actions-report.json",
           "mobile-pattern-actions-report.json"
         ],
-        "checkedItem": "visible completion notices after pattern actions",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "visible completion notices after pattern actions"
       },
       {
         "id": "pattern-deduct-save-failure",
@@ -617,8 +617,8 @@
           "desktop-pattern-actions-report.json",
           "mobile-pattern-actions-report.json"
         ],
-        "checkedItem": "pattern deduct save failure keeps action dialog and restores inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "pattern deduct save failure keeps action dialog and restores inventory"
       },
       {
         "id": "pattern-rollback-save-failure",
@@ -627,8 +627,8 @@
           "desktop-pattern-actions-report.json",
           "mobile-pattern-actions-report.json"
         ],
-        "checkedItem": "pattern rollback save failure keeps deducted state and inventory",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "pattern rollback save failure keeps deducted state and inventory"
       },
       {
         "id": "pattern-delete-save-failure",
@@ -637,8 +637,8 @@
           "desktop-pattern-actions-report.json",
           "mobile-pattern-actions-report.json"
         ],
-        "checkedItem": "pattern delete save failure keeps confirmation open and restores pattern list",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "pattern delete save failure keeps confirmation open and restores pattern list"
       },
       {
         "id": "pattern-export-download-failure",
@@ -647,8 +647,8 @@
           "desktop-pattern-actions-report.json",
           "mobile-pattern-actions-report.json"
         ],
-        "checkedItem": "pattern export download failure shows error notice and clears busy state",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "pattern export download failure shows error notice and clears busy state"
       },
       {
         "id": "generated-pattern-import",
@@ -657,8 +657,8 @@
           "desktop-pattern-import-report.json",
           "mobile-pattern-import-report.json"
         ],
-        "checkedItem": "visible completion notice after pattern image import",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "visible completion notice after pattern image import"
       },
       {
         "id": "pattern-import-save-failure",
@@ -667,8 +667,11 @@
           "desktop-pattern-import-report.json",
           "mobile-pattern-import-report.json"
         ],
-        "checkedItem": "pattern import save failure preserves name and leaves no pattern record",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItems": [
+          "pattern import save failure preserves name and leaves no pattern record",
+          "pattern import save failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "invalid-pattern-import",
@@ -677,8 +680,11 @@
           "desktop-pattern-import-report.json",
           "mobile-pattern-import-report.json"
         ],
-        "checkedItem": "invalid pattern image shows failure notice and clears busy state",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItems": [
+          "invalid pattern image shows failure notice and clears busy state",
+          "invalid pattern image preserves active account data snapshot"
+        ]
       },
       {
         "id": "downloaded-webp-pattern-import",
@@ -687,8 +693,8 @@
           "desktop-real-pattern-import-report.json",
           "mobile-real-pattern-import-report.json"
         ],
-        "checkedItem": "visible completion notice after real WebP pattern import",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "visible completion notice after real WebP pattern import"
       },
       {
         "id": "backup-import",
@@ -697,8 +703,8 @@
           "desktop-backup-import-report.json",
           "mobile-backup-import-report.json"
         ],
-        "checkedItem": "visible completion notice after backup import",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "visible completion notice after backup import"
       },
       {
         "id": "inventory-export-download-failure",
@@ -707,8 +713,8 @@
           "desktop-report.json",
           "mobile-report.json"
         ],
-        "checkedItem": "inventory export download failure shows error notice and clears busy state",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "inventory export download failure shows error notice and clears busy state"
       },
       {
         "id": "backup-export-download-failure",
@@ -717,8 +723,8 @@
           "desktop-report.json",
           "mobile-report.json"
         ],
-        "checkedItem": "full backup export download failure shows error notice and clears busy state",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "full backup export download failure shows error notice and clears busy state"
       },
       {
         "id": "backup-import-save-failure",
@@ -727,8 +733,8 @@
           "desktop-backup-import-report.json",
           "mobile-backup-import-report.json"
         ],
-        "checkedItem": "backup import save failure restores account data and clears busy state",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "backup import save failure restores account data and clears busy state"
       },
       {
         "id": "invalid-backup-import",
@@ -737,8 +743,8 @@
           "desktop-backup-import-report.json",
           "mobile-backup-import-report.json"
         ],
-        "checkedItem": "invalid backup import shows friendly failure notice and preserves account data",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "invalid backup import shows friendly failure notice and preserves account data"
       },
       {
         "id": "corrupt-backup-manifest-import",
@@ -747,8 +753,8 @@
           "desktop-backup-import-report.json",
           "mobile-backup-import-report.json"
         ],
-        "checkedItem": "corrupt backup manifest shows friendly failure notice and preserves account data",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "corrupt backup manifest shows friendly failure notice and preserves account data"
       },
       {
         "id": "missing-backup-manifest-import",
@@ -757,8 +763,8 @@
           "desktop-backup-import-report.json",
           "mobile-backup-import-report.json"
         ],
-        "checkedItem": "missing backup manifest shows failure notice and preserves account data",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "missing backup manifest shows failure notice and preserves account data"
       },
       {
         "id": "incompatible-backup-import",
@@ -767,8 +773,8 @@
           "desktop-backup-import-report.json",
           "mobile-backup-import-report.json"
         ],
-        "checkedItem": "incompatible backup manifest shows failure notice and preserves account data",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "incompatible backup manifest shows failure notice and preserves account data"
       },
       {
         "id": "incomplete-backup-import",
@@ -777,8 +783,8 @@
           "desktop-backup-import-report.json",
           "mobile-backup-import-report.json"
         ],
-        "checkedItem": "incomplete backup manifest shows failure notice and preserves account data",
-        "reportCount": 2
+        "reportCount": 2,
+        "checkedItem": "incomplete backup manifest shows failure notice and preserves account data"
       }
     ],
     "busyProtectedActions": [

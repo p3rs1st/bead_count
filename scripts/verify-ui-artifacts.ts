@@ -279,7 +279,9 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "recognized bead counts are visible in pattern detail",
     "visible completion notice after pattern image import",
     "pattern import save failure preserves name and leaves no pattern record",
+    "pattern import save failure preserves active account data snapshot",
     "invalid pattern image shows failure notice and clears busy state",
+    "invalid pattern image preserves active account data snapshot",
     "pattern import retry clears stale failure panel",
     "pattern name clear also clears stale failure panel",
     "cancelled retry after failed pattern import leaves no failed pattern record",
@@ -524,13 +526,19 @@ const completionNoticeCoverage = [
     id: "pattern-import-save-failure",
     action: "pattern image import save failure",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
-    checkedItem: "pattern import save failure preserves name and leaves no pattern record",
+    checkedItems: [
+      "pattern import save failure preserves name and leaves no pattern record",
+      "pattern import save failure preserves active account data snapshot",
+    ],
   },
   {
     id: "invalid-pattern-import",
     action: "invalid pattern image import",
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
-    checkedItem: "invalid pattern image shows failure notice and clears busy state",
+    checkedItems: [
+      "invalid pattern image shows failure notice and clears busy state",
+      "invalid pattern image preserves active account data snapshot",
+    ],
   },
   {
     id: "downloaded-webp-pattern-import",
@@ -1335,9 +1343,8 @@ const summary = {
       id: string;
       action: string;
       reports: string[];
-      checkedItem: string;
       reportCount: number;
-    }>,
+    } & ({ checkedItem: string } | { checkedItems: string[] })>,
     busyProtectedActions: [] as Array<{
       id: string;
       action: string;
@@ -1554,20 +1561,23 @@ const persistenceReportNames = ["desktop-persistence-report.json", "mobile-persi
 const persistenceCheckedItems = expectedCheckedByReport["persistence-report"];
 
 for (const item of completionNoticeCoverage) {
+  const checkedItems = "checkedItem" in item ? [item.checkedItem] : [...item.checkedItems];
   for (const reportFileName of item.reports) {
     const report = reportByFileName.get(reportFileName);
     assert(report, `${item.id} completion notice report is missing: ${reportFileName}`);
-    assert(
-      report.checked?.includes(item.checkedItem),
-      `${item.id} completion notice report does not include checked item: ${item.checkedItem}`,
-    );
+    for (const checkedItem of checkedItems) {
+      assert(
+        report.checked?.includes(checkedItem),
+        `${item.id} completion notice report does not include checked item: ${checkedItem}`,
+      );
+    }
   }
   summary.interactionEvidence.completionNotices.push({
     id: item.id,
     action: item.action,
     reports: [...item.reports],
-    checkedItem: item.checkedItem,
     reportCount: item.reports.length,
+    ...("checkedItem" in item ? { checkedItem: item.checkedItem } : { checkedItems }),
   });
 }
 
