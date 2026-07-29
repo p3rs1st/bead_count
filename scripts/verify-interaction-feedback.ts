@@ -164,6 +164,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify(title, `已处理 ${deltas.length} 种拼豆，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);" },
       { file: "App.tsx", snippet: "notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');" },
       { file: "App.tsx", snippet: "notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');" },
+      { file: "App.tsx", snippet: "notify('查询颜色已清空', '已清空查询 MARD 和 COCO。', 'info');" },
       { file: "tests/web-ui.spec.ts", snippet: "visible completion notice after inventory edit" },
       { file: "tests/web-ui.spec.ts", snippet: "single inventory save failure keeps typed amount and restores inventory" },
       { file: "tests/web-ui.spec.ts", snippet: "single inventory edit inputs can be cleared" },

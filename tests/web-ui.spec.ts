@@ -1006,6 +1006,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("补到 10 个", { exact: true })).toHaveCount(0);
 
   await page.getByLabel("清空查询颜色").click();
+  await expect(operationNotice(page)).toContainText("查询颜色已清空");
+  await expect(operationNotice(page)).toContainText("已清空查询 MARD 和 COCO。");
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
   const queryResult = page.getByLabel("查询颜色结果");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
@@ -1243,6 +1245,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
   await page.getByLabel("清空查询颜色").click();
+  await expect(operationNotice(page)).toContainText("查询颜色已清空");
+  await expect(operationNotice(page)).toContainText("已清空查询 MARD 和 COCO。");
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
@@ -1432,6 +1436,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result can fill replenishment batch row",
         "query result fills single-edit inputs",
         "query inputs can be cleared from the result card",
+        "query clear notice confirms cleared query fields",
         "unknown color query shows an explicit empty state",
         "unknown color query shows no stock status",
         "reselecting the active account preserves transient inventory inputs",

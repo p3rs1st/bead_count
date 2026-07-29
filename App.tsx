@@ -1074,6 +1074,7 @@ export default function App() {
     }
     setQueryMard('');
     setQueryCoco('');
+    notify('查询颜色已清空', '已清空查询 MARD 和 COCO。', 'info');
   };
 
   const resetLowStockTargetInput = () => {
