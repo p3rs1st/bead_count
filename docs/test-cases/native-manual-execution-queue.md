@@ -11,6 +11,8 @@ Capture commands: 31
 
 1. native-pattern-generated-grid
    - Category: native-pattern-import
+   - Fixtures:
+     - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
    - Missing evidence: 14
    - Missing required prompts: 4
    - Capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
@@ -18,6 +20,8 @@ Capture commands: 31
    - Result entry: missing_evidence_files
 2. native-pattern-downloaded-webp
    - Category: native-pattern-import
+   - Fixtures:
+     - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
    - Missing evidence: 14
    - Missing required prompts: 5
    - Capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
@@ -25,6 +29,10 @@ Capture commands: 31
    - Result entry: missing_evidence_files
 3. native-excel-import
    - Category: native-inventory-import
+   - Fixtures:
+     - web-import-deltas: docs/test-cases/ui/web-import-deltas.xlsx (Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation.)
+     - web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)
+     - web-empty-deltas: docs/test-cases/ui/web-empty-deltas.xlsx (Generated Excel workbook without importable bead deltas for native empty-import failure validation.)
    - Missing evidence: 22
    - Missing required prompts: 6
    - Capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
@@ -32,6 +40,15 @@ Capture commands: 31
    - Result entry: missing_evidence_files
 4. native-backup-import
    - Category: native-backup
+   - Fixtures:
+     - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
+     - web-incomplete-backup: docs/test-cases/ui/web-incomplete-backup.zip (Generated incomplete backup ZIP fixture for native DocumentPicker error handling validation.)
+     - web-missing-pattern-image-backup: docs/test-cases/ui/web-missing-pattern-image-backup.zip (Generated backup ZIP fixture whose manifest references a missing pattern image, for native partial image-restore validation.)
+     - web-dirty-backup: docs/test-cases/ui/web-dirty-backup.zip (Generated backup ZIP fixture with fractional, negative, unknown, and empty rows for native import sanitization validation.)
+     - web-invalid-backup: docs/test-cases/ui/web-invalid-backup.zip (Generated non-ZIP backup fixture for native DocumentPicker unreadable-backup error validation.)
+     - web-corrupt-manifest-backup: docs/test-cases/ui/web-corrupt-manifest-backup.zip (Generated backup ZIP fixture with corrupt JSON manifest for native DocumentPicker parse-error validation.)
+     - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
+     - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
    - Missing evidence: 42
    - Missing required prompts: 11
    - Capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
@@ -39,6 +56,7 @@ Capture commands: 31
    - Result entry: missing_evidence_files
 5. native-export-share-sheets
    - Category: native-export
+   - Fixtures: none
    - Missing evidence: 22
    - Missing required prompts: 6
    - Capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
@@ -46,6 +64,9 @@ Capture commands: 31
    - Result entry: missing_evidence_files
 6. native-runtime-responsiveness
    - Category: native-responsiveness
+   - Fixtures:
+     - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
+     - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
    - Missing evidence: 21
    - Missing required prompts: 8
    - Capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
@@ -53,6 +74,8 @@ Capture commands: 31
    - Result entry: missing_evidence_files
 7. native-zoom-gesture
    - Category: native-gesture
+   - Fixtures:
+     - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
    - Missing evidence: 22
    - Missing required prompts: 6
    - Capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
@@ -60,6 +83,8 @@ Capture commands: 31
    - Result entry: missing_evidence_files
 8. human-visual-review
    - Category: manual-visual-review
+   - Fixtures:
+     - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
    - Missing evidence: 18
    - Missing required prompts: 8
    - Capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
@@ -83,6 +108,8 @@ npm run test:native-manual-evidence-gaps
 Title: Native import of generated grid JPEG
 Category: native-pattern-import
 Fixtures: generated-grid-pattern
+Fixture files:
+- generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 Missing evidence: 14
 First capture command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
@@ -127,6 +154,8 @@ CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-c
 Title: Native import of downloaded Pixelbeads WebP
 Category: native-pattern-import
 Fixtures: pixelbeads-cute-cat-webp
+Fixture files:
+- pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
 Missing evidence: 14
 First capture command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
@@ -172,6 +201,10 @@ CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-
 Title: Native inventory Excel import through DocumentPicker
 Category: native-inventory-import
 Fixtures: web-import-deltas, web-missing-amount-deltas, web-empty-deltas
+Fixture files:
+- web-import-deltas: docs/test-cases/ui/web-import-deltas.xlsx (Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation.)
+- web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)
+- web-empty-deltas: docs/test-cases/ui/web-empty-deltas.xlsx (Generated Excel workbook without importable bead deltas for native empty-import failure validation.)
 Missing evidence: 22
 First capture command: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
@@ -230,6 +263,15 @@ CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case
 Title: Native backup ZIP import into another account
 Category: native-backup
 Fixtures: web-import-backup, web-incomplete-backup, web-missing-pattern-image-backup, web-dirty-backup, web-invalid-backup, web-corrupt-manifest-backup, web-missing-manifest-backup, web-incompatible-backup
+Fixture files:
+- web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
+- web-incomplete-backup: docs/test-cases/ui/web-incomplete-backup.zip (Generated incomplete backup ZIP fixture for native DocumentPicker error handling validation.)
+- web-missing-pattern-image-backup: docs/test-cases/ui/web-missing-pattern-image-backup.zip (Generated backup ZIP fixture whose manifest references a missing pattern image, for native partial image-restore validation.)
+- web-dirty-backup: docs/test-cases/ui/web-dirty-backup.zip (Generated backup ZIP fixture with fractional, negative, unknown, and empty rows for native import sanitization validation.)
+- web-invalid-backup: docs/test-cases/ui/web-invalid-backup.zip (Generated non-ZIP backup fixture for native DocumentPicker unreadable-backup error validation.)
+- web-corrupt-manifest-backup: docs/test-cases/ui/web-corrupt-manifest-backup.zip (Generated backup ZIP fixture with corrupt JSON manifest for native DocumentPicker parse-error validation.)
+- web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
+- web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
 Missing evidence: 42
 First capture command: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
@@ -365,6 +407,9 @@ CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-
 Title: Native long-action responsiveness
 Category: native-responsiveness
 Fixtures: generated-grid-pattern, web-import-backup
+Fixture files:
+- generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
+- web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
 Missing evidence: 21
 First capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
@@ -413,6 +458,8 @@ CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=
 Title: Native full-screen pattern image pinch zoom and drag
 Category: native-gesture
 Fixtures: generated-grid-pattern
+Fixture files:
+- generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 Missing evidence: 22
 First capture command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
@@ -460,6 +507,8 @@ CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case
 Title: Human review of saved Web screenshots and native screens
 Category: manual-visual-review
 Fixtures: saved-web-screenshots
+Fixture files:
+- saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
 Missing evidence: 18
 First capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`

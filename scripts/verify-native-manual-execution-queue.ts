@@ -8,6 +8,13 @@ type SourceSnapshot = {
   sha256: string;
 };
 
+type ManualFixture = {
+  id: string;
+  path: string;
+  required: boolean;
+  purpose: string;
+};
+
 type ManualCase = {
   id: string;
   category: string;
@@ -21,6 +28,7 @@ type ManualCase = {
 };
 
 type ManualPlan = {
+  fixtures: ManualFixture[];
   cases: ManualCase[];
 };
 
@@ -139,6 +147,11 @@ assert.equal(draftReport.resultStatus.failed, 0, "draft must not fail native/man
 
 const requiredCaseIds = requiredCases.map((manualCase) => manualCase.id);
 assertUnique("required native/manual case ids", requiredCaseIds);
+assertUnique(
+  "native/manual fixture ids",
+  plan.fixtures.map((fixture) => fixture.id),
+);
+const fixtureById = new Map(plan.fixtures.map((fixture) => [fixture.id, fixture]));
 assert.deepEqual(
   evidenceGapsReport.caseGaps.map((caseGap) => caseGap.id),
   requiredCaseIds,
@@ -177,6 +190,14 @@ const caseQueue = requiredCases.map((manualCase) => {
   const allCaptureCommands = draftReport.captureCommands[manualCase.id] ?? [];
   const requiredEvidenceChecklist = draftReport.requiredEvidenceChecklist[manualCase.id] ?? [];
   const requiredOutcomeNotes = draftReport.requiredOutcomeNotes[manualCase.id] ?? [];
+  const fixtureDetails = manualCase.fixtures.map((fixtureId) => {
+    const fixture = fixtureById.get(fixtureId);
+    assert(fixture, `${manualCase.id} references unknown fixture: ${fixtureId}`);
+    assert(fixture.required, `${manualCase.id} fixture must be required: ${fixtureId}`);
+    assert(fixture.path.length > 0, `${manualCase.id} fixture must include a path: ${fixtureId}`);
+    assert(fixture.purpose.length > 0, `${manualCase.id} fixture must include a purpose: ${fixtureId}`);
+    return fixture;
+  });
   assert(caseGap, `${manualCase.id} must have an evidence gap entry`);
   assert(handoffCase, `${manualCase.id} must have a handoff entry`);
   assert.deepEqual(allCaptureCommands, handoffCase.draftCaptureCommands, `${manualCase.id} capture commands must match handoff`);
@@ -209,6 +230,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     title: manualCase.title,
     category: manualCase.category,
     fixtures: manualCase.fixtures,
+    fixtureDetails,
     codePaths: manualCase.codePaths,
     steps: manualCase.steps,
     expectedResults: manualCase.expectedResults,
@@ -231,6 +253,7 @@ const allCaptureCommands = caseQueue.flatMap((manualCase) => manualCase.allCaptu
 const nextActions = caseQueue.map((manualCase) => ({
   id: manualCase.id,
   category: manualCase.category,
+  fixtureDetails: manualCase.fixtureDetails,
   missingEvidenceCount: manualCase.missingEvidenceCount,
   missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
   nextCaptureCommand: manualCase.nextCaptureCommand,
@@ -271,6 +294,9 @@ const checklistLines = [
   ...nextActions.flatMap((action, index) => [
     `${index + 1}. ${action.id}`,
     `   - Category: ${action.category}`,
+    ...(action.fixtureDetails.length
+      ? ["   - Fixtures:", ...action.fixtureDetails.map((fixture) => `     - ${fixture.id}: ${fixture.path} (${fixture.purpose})`)]
+      : ["   - Fixtures: none"]),
     `   - Missing evidence: ${action.missingEvidenceCount}`,
     `   - Missing required prompts: ${action.missingRequiredEvidenceCount}`,
     `   - Capture: \`${action.nextCaptureCommand}\``,
@@ -290,6 +316,9 @@ const checklistLines = [
     `Title: ${manualCase.title}`,
     `Category: ${manualCase.category}`,
     `Fixtures: ${manualCase.fixtures.length ? manualCase.fixtures.join(", ") : "none"}`,
+    ...(manualCase.fixtureDetails.length
+      ? ["Fixture files:", ...manualCase.fixtureDetails.map((fixture) => `- ${fixture.id}: ${fixture.path} (${fixture.purpose})`)]
+      : []),
     `Missing evidence: ${manualCase.missingEvidenceCount}`,
     `First capture command: \`${manualCase.nextCaptureCommand}\``,
     `Notes template: \`${manualCase.notesTemplate}\``,

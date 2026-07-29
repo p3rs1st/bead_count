@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T22:32:12.552Z",
+  "generatedAt": "2026-07-29T22:37:40.489Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "e6ed78e64c16a55df0b293a7aaddd4a1c9517e4119adc94b2f6d0ade62de87da"
+      "sha256": "473c45201d6055e0aae7a63cdc8f636b3887e8686f6107ff60060ea8d3f7a145"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,15 +11,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "035dd56b93e16990abbe167364607c750f6f0afb999c1178be4d76bf78a43a86"
+      "sha256": "57e571623d57cc555210d3aa889f12baf457871e74e40a37f0c469bf34a8c548"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "792834bc1a88264a8e085d0926dec029be84a8b07d1161a7f6979ab74c5c1aeb"
+      "sha256": "519dc9ce57091a757baf90557cf7e119326a0605f12ab22a93a5bea72330d5e8"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "01c958c3d810037e8087df10642d7d32bc66246bd8457494a9ccfc7863f17897"
+      "sha256": "f6bca63ebc13593b7c6429f79adeb6f440fa4d63ae5b3ace36e7a461ff77c505"
     }
   ],
   "passed": true,
@@ -49,6 +49,14 @@
     {
       "id": "native-pattern-generated-grid",
       "category": "native-pattern-import",
+      "fixtureDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "required": true,
+          "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        }
+      ],
       "missingEvidenceCount": 14,
       "missingRequiredEvidenceCount": 4,
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -58,6 +66,14 @@
     {
       "id": "native-pattern-downloaded-webp",
       "category": "native-pattern-import",
+      "fixtureDetails": [
+        {
+          "id": "pixelbeads-cute-cat-webp",
+          "path": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+          "required": true,
+          "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
+        }
+      ],
       "missingEvidenceCount": 14,
       "missingRequiredEvidenceCount": 5,
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
@@ -67,6 +83,26 @@
     {
       "id": "native-excel-import",
       "category": "native-inventory-import",
+      "fixtureDetails": [
+        {
+          "id": "web-import-deltas",
+          "path": "docs/test-cases/ui/web-import-deltas.xlsx",
+          "required": true,
+          "purpose": "Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation."
+        },
+        {
+          "id": "web-missing-amount-deltas",
+          "path": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+          "required": true,
+          "purpose": "Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation."
+        },
+        {
+          "id": "web-empty-deltas",
+          "path": "docs/test-cases/ui/web-empty-deltas.xlsx",
+          "required": true,
+          "purpose": "Generated Excel workbook without importable bead deltas for native empty-import failure validation."
+        }
+      ],
       "missingEvidenceCount": 22,
       "missingRequiredEvidenceCount": 6,
       "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -76,6 +112,56 @@
     {
       "id": "native-backup-import",
       "category": "native-backup",
+      "fixtureDetails": [
+        {
+          "id": "web-import-backup",
+          "path": "docs/test-cases/ui/web-import-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture for native restore into another account."
+        },
+        {
+          "id": "web-incomplete-backup",
+          "path": "docs/test-cases/ui/web-incomplete-backup.zip",
+          "required": true,
+          "purpose": "Generated incomplete backup ZIP fixture for native DocumentPicker error handling validation."
+        },
+        {
+          "id": "web-missing-pattern-image-backup",
+          "path": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture whose manifest references a missing pattern image, for native partial image-restore validation."
+        },
+        {
+          "id": "web-dirty-backup",
+          "path": "docs/test-cases/ui/web-dirty-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture with fractional, negative, unknown, and empty rows for native import sanitization validation."
+        },
+        {
+          "id": "web-invalid-backup",
+          "path": "docs/test-cases/ui/web-invalid-backup.zip",
+          "required": true,
+          "purpose": "Generated non-ZIP backup fixture for native DocumentPicker unreadable-backup error validation."
+        },
+        {
+          "id": "web-corrupt-manifest-backup",
+          "path": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture with corrupt JSON manifest for native DocumentPicker parse-error validation."
+        },
+        {
+          "id": "web-missing-manifest-backup",
+          "path": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation."
+        },
+        {
+          "id": "web-incompatible-backup",
+          "path": "docs/test-cases/ui/web-incompatible-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation."
+        }
+      ],
       "missingEvidenceCount": 42,
       "missingRequiredEvidenceCount": 11,
       "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
@@ -85,6 +171,7 @@
     {
       "id": "native-export-share-sheets",
       "category": "native-export",
+      "fixtureDetails": [],
       "missingEvidenceCount": 22,
       "missingRequiredEvidenceCount": 6,
       "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
@@ -94,6 +181,20 @@
     {
       "id": "native-runtime-responsiveness",
       "category": "native-responsiveness",
+      "fixtureDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "required": true,
+          "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        },
+        {
+          "id": "web-import-backup",
+          "path": "docs/test-cases/ui/web-import-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture for native restore into another account."
+        }
+      ],
       "missingEvidenceCount": 21,
       "missingRequiredEvidenceCount": 8,
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
@@ -103,6 +204,14 @@
     {
       "id": "native-zoom-gesture",
       "category": "native-gesture",
+      "fixtureDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "required": true,
+          "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        }
+      ],
       "missingEvidenceCount": 22,
       "missingRequiredEvidenceCount": 6,
       "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
@@ -112,6 +221,14 @@
     {
       "id": "human-visual-review",
       "category": "manual-visual-review",
+      "fixtureDetails": [
+        {
+          "id": "saved-web-screenshots",
+          "path": "docs/test-cases/ui",
+          "required": true,
+          "purpose": "Saved desktop and mobile screenshots for human visual review."
+        }
+      ],
       "missingEvidenceCount": 18,
       "missingRequiredEvidenceCount": 8,
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
@@ -128,7 +245,7 @@
   ],
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
-    "lineCount": 518,
+    "lineCount": 567,
     "caseCount": 8,
     "captureCommandCount": 31
   },
@@ -139,6 +256,14 @@
       "category": "native-pattern-import",
       "fixtures": [
         "generated-grid-pattern"
+      ],
+      "fixtureDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "required": true,
+          "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        }
       ],
       "codePaths": [
         "App.tsx:onImportPattern",
@@ -189,6 +314,14 @@
       "category": "native-pattern-import",
       "fixtures": [
         "pixelbeads-cute-cat-webp"
+      ],
+      "fixtureDetails": [
+        {
+          "id": "pixelbeads-cute-cat-webp",
+          "path": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+          "required": true,
+          "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
+        }
       ],
       "codePaths": [
         "App.tsx:onImportPattern",
@@ -242,6 +375,26 @@
         "web-import-deltas",
         "web-missing-amount-deltas",
         "web-empty-deltas"
+      ],
+      "fixtureDetails": [
+        {
+          "id": "web-import-deltas",
+          "path": "docs/test-cases/ui/web-import-deltas.xlsx",
+          "required": true,
+          "purpose": "Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation."
+        },
+        {
+          "id": "web-missing-amount-deltas",
+          "path": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+          "required": true,
+          "purpose": "Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation."
+        },
+        {
+          "id": "web-empty-deltas",
+          "path": "docs/test-cases/ui/web-empty-deltas.xlsx",
+          "required": true,
+          "purpose": "Generated Excel workbook without importable bead deltas for native empty-import failure validation."
+        }
       ],
       "codePaths": [
         "App.tsx:onImportExcel",
@@ -313,6 +466,56 @@
         "web-corrupt-manifest-backup",
         "web-missing-manifest-backup",
         "web-incompatible-backup"
+      ],
+      "fixtureDetails": [
+        {
+          "id": "web-import-backup",
+          "path": "docs/test-cases/ui/web-import-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture for native restore into another account."
+        },
+        {
+          "id": "web-incomplete-backup",
+          "path": "docs/test-cases/ui/web-incomplete-backup.zip",
+          "required": true,
+          "purpose": "Generated incomplete backup ZIP fixture for native DocumentPicker error handling validation."
+        },
+        {
+          "id": "web-missing-pattern-image-backup",
+          "path": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture whose manifest references a missing pattern image, for native partial image-restore validation."
+        },
+        {
+          "id": "web-dirty-backup",
+          "path": "docs/test-cases/ui/web-dirty-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture with fractional, negative, unknown, and empty rows for native import sanitization validation."
+        },
+        {
+          "id": "web-invalid-backup",
+          "path": "docs/test-cases/ui/web-invalid-backup.zip",
+          "required": true,
+          "purpose": "Generated non-ZIP backup fixture for native DocumentPicker unreadable-backup error validation."
+        },
+        {
+          "id": "web-corrupt-manifest-backup",
+          "path": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture with corrupt JSON manifest for native DocumentPicker parse-error validation."
+        },
+        {
+          "id": "web-missing-manifest-backup",
+          "path": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation."
+        },
+        {
+          "id": "web-incompatible-backup",
+          "path": "docs/test-cases/ui/web-incompatible-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation."
+        }
       ],
       "codePaths": [
         "App.tsx:onImportBackup",
@@ -403,6 +606,7 @@
       "title": "Native inventory, backup, and pattern export share sheets",
       "category": "native-export",
       "fixtures": [],
+      "fixtureDetails": [],
       "codePaths": [
         "App.tsx:onExportInventory",
         "App.tsx:onExportBackup",
@@ -460,6 +664,20 @@
         "generated-grid-pattern",
         "web-import-backup"
       ],
+      "fixtureDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "required": true,
+          "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        },
+        {
+          "id": "web-import-backup",
+          "path": "docs/test-cases/ui/web-import-backup.zip",
+          "required": true,
+          "purpose": "Generated backup ZIP fixture for native restore into another account."
+        }
+      ],
       "codePaths": [
         "App.tsx busy state",
         "src/lib/patternRecognition.ts:yieldToUI",
@@ -514,6 +732,14 @@
       "fixtures": [
         "generated-grid-pattern"
       ],
+      "fixtureDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "required": true,
+          "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        }
+      ],
       "codePaths": [
         "App.tsx:ZoomableImage",
         "React Native ScrollView maximumZoomScale/minimumZoomScale"
@@ -566,6 +792,14 @@
       "category": "manual-visual-review",
       "fixtures": [
         "saved-web-screenshots"
+      ],
+      "fixtureDetails": [
+        {
+          "id": "saved-web-screenshots",
+          "path": "docs/test-cases/ui",
+          "required": true,
+          "purpose": "Saved desktop and mobile screenshots for human visual review."
+        }
       ],
       "codePaths": [
         "docs/test-cases/ui/*.png",

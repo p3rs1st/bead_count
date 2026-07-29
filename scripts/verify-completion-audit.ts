@@ -2715,6 +2715,12 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   nextActions: Array<{
     id: string;
     category: string;
+    fixtureDetails: Array<{
+      id: string;
+      path: string;
+      required: boolean;
+      purpose: string;
+    }>;
     missingEvidenceCount: number;
     missingRequiredEvidenceCount: number;
     nextCaptureCommand: string;
@@ -2733,6 +2739,12 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     title: string;
     category: string;
     fixtures: string[];
+    fixtureDetails: Array<{
+      id: string;
+      path: string;
+      required: boolean;
+      purpose: string;
+    }>;
     requiredEvidenceCount: number;
     requiredEvidenceChecklist: string[];
     requiredOutcomeNotes: string[];
@@ -3015,6 +3027,18 @@ const androidEmulatorProbeReport = JSON.parse(readText("docs/test-cases/android-
   };
   checks: string[];
   limitation: string;
+};
+const manualNativePlan = JSON.parse(readText("docs/test-cases/manual-native-plan.json")) as {
+  fixtures: Array<{
+    id: string;
+    path: string;
+    required: boolean;
+    purpose: string;
+  }>;
+  cases: Array<{
+    id: string;
+    fixtures: string[];
+  }>;
 };
 const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
@@ -5601,7 +5625,7 @@ assert.equal(
   "native manual execution queue next actions must cover every case",
 );
 assert.deepEqual(
-  nativeManualExecutionQueueReport.nextActions,
+  nativeManualExecutionQueueReport.nextActions.map(({ fixtureDetails, ...action }) => action),
   nativeManualNextCaseActions,
   "native manual execution queue next actions must match evidence gap next-case actions",
 );
@@ -5660,10 +5684,20 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   const caseGap = nativeManualEvidenceGapsReport.caseGaps.find((gap) => gap.id === queueCase.id);
   const handoffCase = nativeManualHandoffReport.caseHandoff.find((handoff) => handoff.id === queueCase.id);
   const nextAction = nativeManualExecutionQueueReport.nextActions.find((action) => action.id === queueCase.id);
+  const planCase = manualNativePlan.cases.find((manualCase) => manualCase.id === queueCase.id);
   assert(caseGap, `${queueCase.id} execution queue entry must match evidence gap`);
   assert(handoffCase, `${queueCase.id} execution queue entry must match handoff`);
   assert(nextAction, `${queueCase.id} execution queue entry must have a next action`);
+  assert(planCase, `${queueCase.id} execution queue entry must match manual plan`);
   assert.equal(queueCase.category, caseGap.category, `${queueCase.id} execution queue category mismatch`);
+  assert.deepEqual(queueCase.fixtures, planCase.fixtures, `${queueCase.id} execution queue fixture ids must match manual plan`);
+  const expectedFixtureDetails = planCase.fixtures.map((fixtureId) => {
+    const fixture = manualNativePlan.fixtures.find((planFixture) => planFixture.id === fixtureId);
+    assert(fixture, `${queueCase.id} manual plan fixture is missing catalog entry: ${fixtureId}`);
+    return fixture;
+  });
+  assert.deepEqual(queueCase.fixtureDetails, expectedFixtureDetails, `${queueCase.id} execution queue fixture details must match manual plan`);
+  assert.deepEqual(nextAction.fixtureDetails, expectedFixtureDetails, `${queueCase.id} next action fixture details must match manual plan`);
   assert.equal(queueCase.requiredEvidenceCount, caseGap.requiredEvidenceCount, `${queueCase.id} execution queue required evidence mismatch`);
   assert.equal(queueCase.draftEvidenceCount, caseGap.draftEvidenceCount, `${queueCase.id} execution queue draft evidence mismatch`);
   assert.equal(queueCase.presentEvidenceCount, caseGap.presentEvidenceCount, `${queueCase.id} execution queue present evidence mismatch`);
@@ -5687,6 +5721,13 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       nativeManualExecutionQueueChecklist.includes(`Notes template: \`${queueCase.notesTemplate}\``),
     `${queueCase.id} execution queue checklist entry is missing or stale`,
   );
+  for (const fixture of expectedFixtureDetails) {
+    assert(
+      nativeManualExecutionQueueChecklist.includes(`${fixture.id}: ${fixture.path}`) &&
+        nativeManualExecutionQueueChecklist.includes(fixture.purpose),
+      `${queueCase.id} execution queue checklist is missing fixture detail: ${fixture.id}`,
+    );
+  }
   for (const command of queueCase.allCaptureCommands) {
     assert(nativeManualExecutionQueueChecklist.includes(command), `${queueCase.id} execution queue checklist is missing capture command`);
   }
