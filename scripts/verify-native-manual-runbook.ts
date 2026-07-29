@@ -132,8 +132,10 @@ const draftOutcomePromptPatterns: Record<string, RegExp[]> = {
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-manual-runbook.ts",
+    "scripts/verify-manual-plan.ts",
     "docs/test-cases/native-manual-runbook.md",
     "docs/test-cases/manual-native-plan.json",
+    "docs/test-cases/manual-native-plan-report.json",
     "docs/test-cases/manual-native-results.device-draft.json",
     "docs/test-cases/native-manual-result-draft-report.json",
     "docs/test-cases/native-manual-result-apply-report.json",

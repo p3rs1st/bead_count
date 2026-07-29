@@ -178,12 +178,12 @@ const expectedLocalAuditSteps = [
   { id: "native-result-draft", command: "npm run test:native-result-draft" },
   { id: "native-result-apply-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-negative", command: "npm run test:native-result-apply-negative" },
+  { id: "manual-plan", command: "npm run test:manual-plan" },
+  { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
   { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
-  { id: "manual-plan", command: "npm run test:manual-plan" },
-  { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
 ] as const;
 const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
 const expectedInteractionFeedbackSourceSnapshotFiles = [
@@ -206,8 +206,10 @@ const expectedManualPlanSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualRunbookSourceSnapshotFiles = [
   "scripts/verify-native-manual-runbook.ts",
+  "scripts/verify-manual-plan.ts",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
@@ -221,9 +223,11 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "package.json",
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
+  "scripts/verify-manual-plan.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",

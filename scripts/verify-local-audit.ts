@@ -174,6 +174,21 @@ const steps: Step[] = [
     ],
   },
   {
+    id: "manual-plan",
+    command: "npm run test:manual-plan",
+    purpose: "Validate manual/native plan and current blocked or passed result evidence.",
+    requiredArtifacts: [
+      "docs/test-cases/manual-native-plan-report.json",
+      "docs/test-cases/manual-native-results.json",
+    ],
+  },
+  {
+    id: "manual-plan-negative",
+    command: "npm run test:manual-plan-negative",
+    purpose: "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
+    requiredArtifacts: ["docs/test-cases/manual-native-plan-negative-report.json"],
+  },
+  {
     id: "native-manual-runbook",
     command: "npm run test:native-manual-runbook",
     purpose: "Validate the real-device manual runbook against the manual/native plan and required evidence flow.",
@@ -200,21 +215,6 @@ const steps: Step[] = [
     command: "npm run test:native-readiness",
     purpose: "Record whether this machine can launch native simulator or real-device validation.",
     requiredArtifacts: ["docs/test-cases/native-readiness-report.json"],
-  },
-  {
-    id: "manual-plan",
-    command: "npm run test:manual-plan",
-    purpose: "Validate manual/native plan and current blocked or passed result evidence.",
-    requiredArtifacts: [
-      "docs/test-cases/manual-native-plan-report.json",
-      "docs/test-cases/manual-native-results.json",
-    ],
-  },
-  {
-    id: "manual-plan-negative",
-    command: "npm run test:manual-plan-negative",
-    purpose: "Confirm invalid manual/native result shapes are rejected by the manual plan verifier.",
-    requiredArtifacts: ["docs/test-cases/manual-native-plan-negative-report.json"],
   },
 ];
 
