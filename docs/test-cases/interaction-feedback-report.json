@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T06:24:51.803Z",
+  "generatedAt": "2026-07-29T06:31:31.275Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "72f817eafb26395510803cf30a411ad9476d9c27efd9f3222bc5e125eebe33de"
+      "sha256": "4b2b84bd2b0f1152c0aae8aa7c9d4680a5032b442c8587f06b73665027c759b2"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a2cf74247eecdd8e1e9646a53f3331f9428f072a5738f75c65cb2f21d7e13cce"
+      "sha256": "0597a57535185f0fc0f505c8d1ab17567819210c471ef48b02007e5634585223"
     }
   ],
   "contracts": [
@@ -263,7 +263,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 58,
+      "sourceCheckCount": 61,
       "reportEvidence": [
         {
           "reports": [
@@ -291,9 +291,12 @@
             "pattern export download failure shows error notice and clears busy state",
             "pattern deduct completion summarizes affected colors and bead totals",
             "pattern deduct save failure keeps action dialog and restores inventory",
+            "pattern deduct save failure preserves active account data snapshot",
             "pattern rollback completion summarizes restored colors and bead totals",
             "pattern rollback save failure keeps deducted state and inventory",
+            "pattern rollback save failure preserves active account data snapshot",
             "pattern delete save failure keeps confirmation open and restores pattern list",
+            "pattern delete save failure preserves active account data snapshot",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
             "pattern rollback shows busy state while local persistence is pending",

@@ -506,21 +506,30 @@ const expectedCompletionNoticeEvidence = [
     id: "pattern-deduct-save-failure",
     action: "pattern deduct save failure",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
-    checkedItem: "pattern deduct save failure keeps action dialog and restores inventory",
+    checkedItems: [
+      "pattern deduct save failure keeps action dialog and restores inventory",
+      "pattern deduct save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "pattern-rollback-save-failure",
     action: "pattern rollback save failure",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
-    checkedItem: "pattern rollback save failure keeps deducted state and inventory",
+    checkedItems: [
+      "pattern rollback save failure keeps deducted state and inventory",
+      "pattern rollback save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "pattern-delete-save-failure",
     action: "pattern delete save failure",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
-    checkedItem: "pattern delete save failure keeps confirmation open and restores pattern list",
+    checkedItems: [
+      "pattern delete save failure keeps confirmation open and restores pattern list",
+      "pattern delete save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {

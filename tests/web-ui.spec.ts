@@ -2692,6 +2692,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   const deductButton = page.getByRole("button", { name: "确认扣减图纸库存" });
+  const beforePatternDeductFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟图纸扣减保存失败");
   await deductButton.click();
   await expect(operationNotice(page)).toContainText("保存图纸");
@@ -2712,6 +2713,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       patternStatus: data?.patterns?.find((item) => item.name === "库存充足图纸")?.status,
     };
   }, STORAGE_KEY)).resolves.toEqual({ f2: 40, patternStatus: "available" });
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternDeductFailure);
   await restoreStateSave(page);
   await deductButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
@@ -2739,6 +2741,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
 
   await page.getByText("图纸", { exact: true }).click();
   const enoughPatternRollbackButton = page.getByLabel("库存充足图纸 回退");
+  const beforePatternRollbackFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟图纸回退保存失败");
   await enoughPatternRollbackButton.click();
   await expect(operationNotice(page)).toContainText("模拟图纸回退保存失败");
@@ -2756,6 +2759,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
       patternStatus: data?.patterns?.find((item) => item.name === "库存充足图纸")?.status,
     };
   }, STORAGE_KEY)).resolves.toEqual({ f2: 28, patternStatus: "deducted" });
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternRollbackFailure);
   await restoreStateSave(page);
   await enoughPatternRollbackButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
@@ -2849,6 +2853,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   const deletePatternButton = page.getByRole("button", { name: "确认删除图纸" });
+  const beforePatternDeleteFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟图纸删除保存失败");
   await deletePatternButton.click();
   await expect(operationNotice(page)).toContainText("模拟图纸删除保存失败");
@@ -2867,6 +2872,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
     const data = saved.dataByAccount?.[saved.activeAccountId as string];
     return data?.patterns?.map((item) => item.name).sort();
   }, STORAGE_KEY)).resolves.toEqual(["库存不足图纸", "库存充足图纸"]);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternDeleteFailure);
   await restoreStateSave(page);
   await deletePatternButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
@@ -2910,6 +2916,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern deduct completion summarizes affected colors and bead totals",
         "pattern action cancel closes dialog without deducting inventory",
         "pattern deduct save failure keeps action dialog and restores inventory",
+        "pattern deduct save failure preserves active account data snapshot",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern action cancel is disabled while local persistence is pending",
         "pattern detail and zoom entry points are disabled while local persistence is pending",
@@ -2917,6 +2924,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern rollback through UI",
         "pattern rollback completion summarizes restored colors and bead totals",
         "pattern rollback save failure keeps deducted state and inventory",
+        "pattern rollback save failure preserves active account data snapshot",
         "pattern rollback shows busy state while local persistence is pending",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
@@ -2940,6 +2948,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete confirmation explains inventory will not be changed",
         "pattern delete cancel closes confirmation without deleting the pattern",
         "pattern delete save failure keeps confirmation open and restores pattern list",
+        "pattern delete save failure preserves active account data snapshot",
         "pattern delete shows busy state while local persistence is pending",
         "pattern delete cancel is disabled while local persistence is pending",
         "pattern delete completion summarizes removed usage and unchanged inventory",
