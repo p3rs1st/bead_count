@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T09:44:32.405Z",
+  "generatedAt": "2026-07-29T09:55:44.710Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "66d645972827c912761ff24579efbd43f54660d5a23bc26592eb0c36786f0603"
+      "sha256": "c4458f4c799ddcdc4dbdfa4325582dda3b4988eae61e80f14114f51ebf36fec1"
     },
     {
       "file": "App.tsx",
-      "sha256": "4f5b41e1c54b6586a29a4737f757acce47c66c9a8878f65e1969eecc34140b5e"
+      "sha256": "cab00a907e3a55afc40dbfec6115d8bc65e7eff606976a8edcc64e22bd661d73"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "65140b0362e46d1d4e4af0520117817486ae2589d587459d86d7239fc5c28b38"
+      "sha256": "79a5563be9d78e81b124616b271359732fa12ecb9a7453f31f363e89ef3ea40f"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 29977,
+      "bytes": 30869,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 26194,
+      "bytes": 26193,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 32536,
+      "bytes": 32751,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125425,
+      "bytes": 126954,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76554,
+      "bytes": 79886,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72819,
+      "bytes": 72080,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 469134,
       "width": 1081,
       "height": 1999
     },
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 34,
+      "checkedCount": 35,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 34,
+      "checkedCount": 35,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1007,6 +1007,7 @@
           "pattern import busy state is checked through the explicit image-recognition action label",
           "pattern filters are disabled while image selection is pending",
           "busy pattern filters do not change the active pattern list",
+          "pattern import shows an in-list recognition progress row while image recognition is pending",
           "file picker cancellation shows a completion notice and clears busy state",
           "Excel picker cancellation preserves active account data snapshot",
           "backup picker cancellation preserves active account data snapshot",

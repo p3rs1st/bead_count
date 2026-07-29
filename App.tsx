@@ -2370,6 +2370,15 @@ export default function App() {
                           : '库存充足'}
                       </Text>
                     ) : null}
+                    {pattern.recognitionStatus === 'recognizing' ? (
+                      <Text
+                        style={styles.patternProgressText}
+                        accessibilityLabel={`${pattern.name} 正在识别色号用量`}
+                        accessibilityLiveRegion="polite"
+                      >
+                        正在识别色号用量，完成后会提示。
+                      </Text>
+                    ) : null}
                     {pattern.recognitionStatus === 'failed' ? (
                       <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
                     ) : null}
@@ -3580,6 +3589,13 @@ const styles = StyleSheet.create({
     marginTop: 6,
     color: '#B42318',
     fontSize: 12,
+    lineHeight: 17,
+  },
+  patternProgressText: {
+    marginTop: 6,
+    color: '#1565C0',
+    fontSize: 12,
+    fontWeight: '700',
     lineHeight: 17,
   },
   patternStockOkText: {

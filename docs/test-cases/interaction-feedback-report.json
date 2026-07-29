@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T09:44:33.975Z",
+  "generatedAt": "2026-07-29T09:55:46.298Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "84d394c6d84b4825940d870c4317686d2b40180390d3ac971040988929cdcb2f"
+      "sha256": "850c923e38e636b18976b488d7146b0c227855b635a73186c78be72cf04ee9bf"
     },
     {
       "file": "App.tsx",
-      "sha256": "4f5b41e1c54b6586a29a4737f757acce47c66c9a8878f65e1969eecc34140b5e"
+      "sha256": "cab00a907e3a55afc40dbfec6115d8bc65e7eff606976a8edcc64e22bd661d73"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "65140b0362e46d1d4e4af0520117817486ae2589d587459d86d7239fc5c28b38"
+      "sha256": "79a5563be9d78e81b124616b271359732fa12ecb9a7453f31f363e89ef3ea40f"
     }
   ],
   "contracts": [
@@ -178,7 +178,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 20,
+      "sourceCheckCount": 24,
       "reportEvidence": [
         {
           "reports": [
@@ -215,7 +215,8 @@
             "pattern import shows busy live region before image selection completes",
             "pattern import shows preparation and recognition busy phases after fixture selection",
             "pattern name input is read-only while image selection is pending",
-            "pattern import button is disabled while the file picker is pending"
+            "pattern import button is disabled while the file picker is pending",
+            "pattern import shows an in-list recognition progress row while image recognition is pending"
           ],
           "reportCount": 2
         }

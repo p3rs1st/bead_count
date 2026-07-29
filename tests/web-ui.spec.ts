@@ -2375,6 +2375,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：准备图纸")).toBeVisible();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
+  await expect(page.getByLabel("Busy 图纸 正在识别色号用量")).toBeVisible();
+  await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
   await page.getByRole("textbox", { name: "图纸名称" }).fill("取消图纸");
@@ -2420,6 +2422,7 @@ test("busy states disable long-action controls before file selection completes",
         "pattern import busy state is checked through the explicit image-recognition action label",
         "pattern filters are disabled while image selection is pending",
         "busy pattern filters do not change the active pattern list",
+        "pattern import shows an in-list recognition progress row while image recognition is pending",
         "file picker cancellation shows a completion notice and clears busy state",
         "Excel picker cancellation preserves active account data snapshot",
         "backup picker cancellation preserves active account data snapshot",
