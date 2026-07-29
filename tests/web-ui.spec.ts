@@ -1754,6 +1754,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   await (await failedImportChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(operationNotice(page)).toContainText("保存库存");
   await expect(operationNotice(page)).toContainText("模拟 Excel 导入保存失败");
+  await expect(operationNotice(page)).not.toContainText("已处理 3 种拼豆");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(page.getByText("默认账号 · 3 色 · 30 个")).toBeVisible();
   await page.getByPlaceholder("mard").nth(1).fill("F2");
@@ -1835,6 +1836,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
         "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
         "visible completion notice after Excel import",
         "Excel import save failure restores inventory and clears busy state",
+        "Excel import save failure preserves active account inventory snapshot",
         "empty Excel import shows actionable failure notice and preserves inventory",
       ],
       dialogMessages,

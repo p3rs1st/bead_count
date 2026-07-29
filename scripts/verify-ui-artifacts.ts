@@ -205,6 +205,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
     "visible completion notice after Excel import",
     "Excel import save failure restores inventory and clears busy state",
+    "Excel import save failure preserves active account inventory snapshot",
     "empty Excel import shows actionable failure notice and preserves inventory",
   ],
   "pattern-actions-report": [
