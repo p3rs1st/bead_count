@@ -1093,6 +1093,30 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toContainText("缺货 0");
   await expect(page.getByRole("button", { name: "显示低库存颜色" })).toContainText("低库存 2");
   await expect(page.getByRole("button", { name: "显示库存充足颜色" })).toContainText("充足 1");
+  const inventorySearchInput = page.getByRole("textbox", { name: "搜索库存色号" });
+  const clearInventorySearchButton = page.getByLabel("清空库存搜索");
+  const currentInventoryList = page.getByLabel("当前库存列表");
+  await expect(clearInventorySearchButton).toHaveAttribute("aria-disabled", "true");
+  await inventorySearchInput.fill("f8");
+  await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 搜索：F08 · 1 色 · 10 个");
+  await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
+  await expect(currentInventoryList.getByText("F2", { exact: true })).toHaveCount(0);
+  await expect(currentInventoryList.getByText("C5", { exact: true })).toHaveCount(0);
+  await expect(clearInventorySearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "显示低库存颜色" }).click();
+  await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：F08 · 1 色 · 10 个");
+  await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
+  await clearInventorySearchButton.click();
+  await expect(operationNotice(page)).toContainText("库存搜索已清空");
+  await expect(operationNotice(page)).toContainText("已恢复当前库存列表。");
+  await expect(inventorySearchInput).toHaveValue("");
+  await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 2 色 · 20 个");
+  await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
+  await expect(currentInventoryList.getByText("C5", { exact: true })).toBeVisible();
+  await inventorySearchInput.fill("ZZ");
+  await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：ZZ · 0 色 · 0 个");
+  await expect(page.getByText("当前筛选下没有库存。")).toBeVisible();
+  await inventorySearchInput.fill("");
   await page.getByRole("button", { name: "显示低库存颜色" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 2 色 · 20 个");
   await expect(page.getByText("F2", { exact: true })).toHaveCount(0);
@@ -1346,6 +1370,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleDeltaInput).toHaveValue("4");
   await expect(batchCodesInput(page)).toHaveValue("B2 F08 1");
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("H07");
+  await inventorySearchInput.fill("C5");
+  await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 搜索：C5 · 1 色 · 7 个");
 
   await page.getByText("账号", { exact: true }).click();
   const newAccountNameInput = page.getByPlaceholder("新账号名称");
@@ -1430,6 +1456,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleMardInput).toHaveValue("");
   await expect(singleDeltaInput).toHaveValue("");
   await expect(batchCodesInput(page)).toHaveValue("");
+  const resetInventorySearchInput = page.getByRole("textbox", { name: "搜索库存色号" });
+  await expect(resetInventorySearchInput).toHaveValue("");
+  await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 3 色 · 45 个");
   await page.getByText("图纸", { exact: true }).click();
   await page.getByPlaceholder("图纸名称").fill("筛选重置图纸");
   const filterResetPatternChooserPromise = page.waitForEvent("filechooser");
@@ -1498,6 +1527,10 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock replenishment action exposes an explicit batch-fill label",
         "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
         "inventory filter summary shows filtered color and bead totals",
+        "inventory list search narrows swatches by COCO code",
+        "inventory list search combines with stock filters",
+        "inventory list search empty state is explicit",
+        "inventory list search can be cleared",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch palette shortcut clears stale shared amount",
         "batch palette shortcut notice summarizes inserted rows",
@@ -1536,6 +1569,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account switch controls expose current-account selected state",
         "account switch completion summarizes inventory and pattern totals",
         "transient inventory inputs reset after account switch",
+        "account switch resets inventory search",
         "account switch resets inventory filter to all",
         "account switch resets pattern filter to all",
       ],

@@ -515,6 +515,7 @@ export default function App() {
   const [queryMard, setQueryMard] = useState('');
   const [queryCoco, setQueryCoco] = useState('');
   const [inventoryFilter, setInventoryFilter] = useState<InventoryFilter>('all');
+  const [inventorySearch, setInventorySearch] = useState('');
   const [lowStockTargetText, setLowStockTargetText] = useState(String(defaultLowStockTarget));
   const [batchCodes, setBatchCodes] = useState('');
   const [batchDelta, setBatchDelta] = useState('');
@@ -629,17 +630,37 @@ export default function App() {
     });
     return counts;
   }, [activeData.inventory, lowStockTarget]);
+  const inventorySearchTerm = inventorySearch.trim();
+  const normalizedInventoryMardSearch = normalizeMardCode(inventorySearchTerm);
+  const normalizedInventoryCocoSearch = normalizeCocoCode(inventorySearchTerm);
+  const hasInventorySearch = Boolean(normalizedInventoryMardSearch || normalizedInventoryCocoSearch);
   const filteredInventory = useMemo(
-    () => activeData.inventory.filter((item) => inventoryMatchesFilter(item.count, inventoryFilter, lowStockTarget)),
-    [activeData.inventory, inventoryFilter, lowStockTarget],
+    () => activeData.inventory.filter((item) => {
+      if (!inventoryMatchesFilter(item.count, inventoryFilter, lowStockTarget)) {
+        return false;
+      }
+      if (!hasInventorySearch) {
+        return true;
+      }
+      return (
+        normalizeMardCode(item.mard).includes(normalizedInventoryMardSearch) ||
+        normalizeCocoCode(item.coco).includes(normalizedInventoryCocoSearch)
+      );
+    }),
+    [activeData.inventory, inventoryFilter, lowStockTarget, hasInventorySearch, normalizedInventoryMardSearch, normalizedInventoryCocoSearch],
   );
+  const inventorySearchLabel = hasInventorySearch
+    ? filteredInventory.find((item) => normalizeCocoCode(item.coco).includes(normalizedInventoryCocoSearch))?.coco ??
+      filteredInventory.find((item) => normalizeMardCode(item.mard).includes(normalizedInventoryMardSearch))?.mard ??
+      (normalizedInventoryCocoSearch || normalizedInventoryMardSearch)
+    : '';
   const filteredInventoryTotal = useMemo(
     () => filteredInventory.reduce((sum, item) => sum + item.count, 0),
     [filteredInventory],
   );
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
   const inventorySummaryText = activeData.inventory.length
-    ? `当前筛选：${activeInventoryFilterLabel} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
+    ? `当前筛选：${activeInventoryFilterLabel}${hasInventorySearch ? ` · 搜索：${inventorySearchLabel}` : ''} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
     : '还没有库存记录';
   const patternFilterCounts = useMemo(() => {
     const counts: Record<PatternFilter, number> = {
@@ -993,6 +1014,14 @@ export default function App() {
     notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');
   };
 
+  const clearInventorySearch = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setInventorySearch('');
+    notify('库存搜索已清空', '已恢复当前库存列表。', 'info');
+  };
+
   const resetTransientInputs = () => {
     setSingleMard('');
     setSingleCoco('');
@@ -1003,6 +1032,7 @@ export default function App() {
     setBatchDelta('');
     setPatternName('');
     setInventoryFilter('all');
+    setInventorySearch('');
     setPatternFilter('all');
     setPatternError('');
     setSelectedPattern(null);
@@ -2351,11 +2381,37 @@ export default function App() {
                 })}
               </ScrollView>
             ) : null}
+            {activeData.inventory.length ? (
+              <View style={styles.row}>
+                <TextInput
+                  style={[styles.input, styles.inventorySearchInput, isBusy && styles.disabledInput]}
+                  placeholder="搜索库存色号"
+                  value={inventorySearch}
+                  onChangeText={setInventorySearch}
+                  editable={!isBusy}
+                  onFocus={closeColorSuggestionMenu}
+                  accessibilityLabel="搜索库存色号"
+                  accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                />
+                <Pressable
+                  style={[styles.compactSecondaryButton, (!hasInventorySearch || isBusy) && styles.disabledButton]}
+                  disabled={!hasInventorySearch || isBusy}
+                  accessibilityRole="button"
+                  accessibilityLabel="清空库存搜索"
+                  accessibilityState={{ disabled: !hasInventorySearch || isBusy, busy: isBusy }}
+                  onPress={clearInventorySearch}
+                >
+                  <Text style={[styles.compactSecondaryButtonText, (!hasInventorySearch || isBusy) && styles.disabledButtonText]}>清空</Text>
+                </Pressable>
+              </View>
+            ) : null}
             <Text style={styles.inventorySummaryText} accessibilityLabel="当前库存筛选摘要">
               {inventorySummaryText}
             </Text>
             {filteredInventory.length ? (
-              <View style={styles.inventoryGrid}>
+              <View style={styles.inventoryGrid} accessibilityLabel="当前库存列表">
                 {filteredInventory.map((item) => {
                   const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);
                   const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
@@ -3255,6 +3311,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     backgroundColor: '#FFFFFF',
     color: '#1C242C',
+  },
+  inventorySearchInput: {
+    minWidth: 180,
   },
   suggestionMenu: {
     marginTop: 6,

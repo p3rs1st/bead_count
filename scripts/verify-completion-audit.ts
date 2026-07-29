@@ -1028,6 +1028,10 @@ const expectedFeatureEntryEvidence = [
       "low stock replenishment action exposes an explicit batch-fill label",
       "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
       "inventory filter summary shows filtered color and bead totals",
+      "inventory list search narrows swatches by COCO code",
+      "inventory list search combines with stock filters",
+      "inventory list search empty state is explicit",
+      "inventory list search can be cleared",
       "batch palette shortcut clears stale shared amount",
       "batch palette shortcut notice summarizes inserted rows",
       "batch reset notice confirms cleared rows and amount",
@@ -1047,6 +1051,7 @@ const expectedFeatureEntryEvidence = [
       "account switch save failure keeps active account and transient inputs",
       "account switch controls expose current-account selected state",
       "account switch completion summarizes inventory and pattern totals",
+      "account switch resets inventory search",
       "query result updates in a named live region",
     ],
     screenshotCount: 2,
@@ -5522,7 +5527,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "方便使用：常用流程可快捷完成且状态清晰",
     evidence: [
-      "tests/web-ui.spec.ts verifies ergonomic shortcuts including query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill, and batch reset",
+      "tests/web-ui.spec.ts verifies ergonomic shortcuts including inventory-list search, query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill, and batch reset",
       "docs/test-cases/ui/desktop-direct-actions-report.json and mobile counterpart preserve direct-action usability checks for suggestions, clears, previews, shortcuts, and notices",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls",
       "docs/test-cases/interaction-feedback-report.json verifies long-action labels, disabled conflicting controls, non-mutating cancellation, and completion or failure notices across common workflows",

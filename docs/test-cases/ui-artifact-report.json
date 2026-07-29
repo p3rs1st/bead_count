@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T10:20:37.361Z",
+  "generatedAt": "2026-07-29T10:33:45.038Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f1cf7e9ed0a8e57613a9cb63795d459eba1ba1b0bf1dde5691b094001b320405"
+      "sha256": "e4e24c6e6f81ec67bc0319e032359bb1d56ad893f2de3e3cc83cc25d8f2172e3"
     },
     {
       "file": "App.tsx",
-      "sha256": "f4f5d4ca1d2739cc3145896958b1d936d62ce66e41a6700e655dd9bcead8c113"
+      "sha256": "9516b13d52cb602b423c78744e5053d6fd026a49fe7ec6bc0bf3bfad7a3796bd"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "38537b534d3a62053a2c9c3a9488a93c6fd61d934779b4c8cab5b83b248ec4c1"
+      "sha256": "70b267bac452b4104fc9975279d53327356264b052b2c0c167694df8b6a77413"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 32751,
+      "bytes": 33052,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127374,
+      "bytes": 121744,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24426,
+      "bytes": 24703,
       "width": 1280,
       "height": 900
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 461117,
+      "bytes": 451927,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 81,
+      "checkedCount": 86,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 81,
+      "checkedCount": 86,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1271,6 +1271,10 @@
           "low stock replenishment action exposes an explicit batch-fill label",
           "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
           "inventory filter summary shows filtered color and bead totals",
+          "inventory list search narrows swatches by COCO code",
+          "inventory list search combines with stock filters",
+          "inventory list search empty state is explicit",
+          "inventory list search can be cleared",
           "batch palette shortcut clears stale shared amount",
           "batch palette shortcut notice summarizes inserted rows",
           "batch reset notice confirms cleared rows and amount",
@@ -1290,6 +1294,7 @@
           "account switch save failure keeps active account and transient inputs",
           "account switch controls expose current-account selected state",
           "account switch completion summarizes inventory and pattern totals",
+          "account switch resets inventory search",
           "query result updates in a named live region"
         ],
         "screenshotCount": 2,

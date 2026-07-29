@@ -42,6 +42,10 @@
     "low stock replenishment action exposes an explicit batch-fill label",
     "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
     "inventory filter summary shows filtered color and bead totals",
+    "inventory list search narrows swatches by COCO code",
+    "inventory list search combines with stock filters",
+    "inventory list search empty state is explicit",
+    "inventory list search can be cleared",
     "batch palette shortcut fills all MARD/COCO rows",
     "batch palette shortcut clears stale shared amount",
     "batch palette shortcut notice summarizes inserted rows",
@@ -80,6 +84,7 @@
     "account switch controls expose current-account selected state",
     "account switch completion summarizes inventory and pattern totals",
     "transient inventory inputs reset after account switch",
+    "account switch resets inventory search",
     "account switch resets inventory filter to all",
     "account switch resets pattern filter to all"
   ],
