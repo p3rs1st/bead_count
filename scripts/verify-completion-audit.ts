@@ -431,14 +431,20 @@ const expectedCompletionNoticeEvidence = [
     id: "account-create-save-failure",
     action: "account creation save failure",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "account creation save failure keeps typed name and active account",
+    checkedItems: [
+      "account creation save failure keeps typed name and active account",
+      "account creation save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "account-switch-save-failure",
     action: "account switch save failure",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "account switch save failure keeps active account and transient inputs",
+    checkedItems: [
+      "account switch save failure keeps active account and transient inputs",
+      "account switch save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {

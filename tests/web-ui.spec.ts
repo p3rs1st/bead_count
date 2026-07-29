@@ -1330,6 +1330,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("失败账号");
   await expect(newAccountNameClearButton).not.toHaveAttribute("aria-disabled", "true");
+  const beforeAccountCreateFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟账号创建保存失败");
   await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(operationNotice(page)).toContainText("保存账号");
@@ -1349,6 +1350,7 @@ test("single and batch inventory edits plus account creation work from UI contro
       accountNames: saved.accounts?.map((account) => account.name) ?? [],
     };
   }, STORAGE_KEY)).resolves.toEqual({ activeAccountId: "acct_default", accountNames: ["默认账号"] });
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeAccountCreateFailure);
   await restoreStateSave(page);
   await newAccountNameClearButton.click();
   await expect(operationNotice(page)).toContainText("新账号名称已清空");
@@ -1371,6 +1373,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("coco").nth(1).fill("F08");
   await expect(page.getByText("低库存 · 建议补到 10 个 · 需补 10")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
+  const beforeAccountSwitchFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟账号切换保存失败");
   await page.getByLabel("默认账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("保存账号");
@@ -1392,6 +1395,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleDeltaInput).toHaveValue("6");
   await expect(batchCodesInput(page)).toHaveValue("F2 C02 2");
   await expect(page.getByPlaceholder("coco").nth(1)).toHaveValue("F08");
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeAccountSwitchFailure);
   await restoreStateSave(page);
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换账号").click();
@@ -1500,10 +1504,12 @@ test("single and batch inventory edits plus account creation work from UI contro
         "unknown color query shows no stock status",
         "reselecting the active account preserves transient inventory inputs",
         "account creation save failure keeps typed name and active account",
+        "account creation save failure preserves active account data snapshot",
         "account creation and switch through UI",
         "account creation exposes an explicit create-and-switch label",
         "account creation completion summarizes empty account totals",
         "account switch save failure keeps active account and transient inputs",
+        "account switch save failure preserves active account data snapshot",
         "account switch controls expose current-account selected state",
         "account switch completion summarizes inventory and pattern totals",
         "transient inventory inputs reset after account switch",

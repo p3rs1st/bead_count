@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T06:10:17.267Z",
+  "generatedAt": "2026-07-29T06:15:47.127Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4249e9bc318f54e460e782aa31f038b87e195162461b63d14ec0b5e021eb9f82"
+      "sha256": "8fdcfa4e5118cad8dd16f36dba3528220550f02c90bdf42b2ff624d35283b405"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "af1e15543e466e87b1fced51197f7c08834bb682eebe5475cfb665862d92a09e"
+      "sha256": "88ecb7e93484cdf0f2fdaf778fb8ad7eebb028382838b3362ae4e59bc136d644"
     },
     {
       "file": "src/lib/files.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 24553,
+      "bytes": 24518,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24830,
+      "bytes": 25017,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 72819,
+      "bytes": 73041,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 469134,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 79,
+      "checkedCount": 81,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 79,
+      "checkedCount": 81,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -534,7 +534,10 @@
           "mobile-direct-actions-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "account creation save failure keeps typed name and active account"
+        "checkedItems": [
+          "account creation save failure keeps typed name and active account",
+          "account creation save failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "account-switch-save-failure",
@@ -544,7 +547,10 @@
           "mobile-direct-actions-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "account switch save failure keeps active account and transient inputs"
+        "checkedItems": [
+          "account switch save failure keeps active account and transient inputs",
+          "account switch save failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "account-rename-save-failure",
