@@ -675,7 +675,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 41,
+    sourceCheckCount: 42,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -910,6 +910,7 @@ const expectedFeatureEntryEvidence = [
       "account creation exposes an explicit create-and-switch label",
       "account creation completion summarizes empty account totals",
       "new account name input can be cleared after save failure",
+      "new account name clear notice confirms cleared pending name",
       "account switch save failure keeps active account and transient inputs",
       "account switch controls expose current-account selected state",
       "account switch completion summarizes inventory and pattern totals",

@@ -1683,6 +1683,7 @@ export default function App() {
       return;
     }
     setAccountName('');
+    notify('新账号名称已清空', '已清空待创建账号名称。', 'info');
   };
 
   const switchAccount = async (accountId: string) => {

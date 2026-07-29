@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T04:14:26.718Z",
+  "generatedAt": "2026-07-29T04:20:28.689Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "cdb1bef918e221c5b04f73f0170341af6c977a5b1acdced3e8a7eb629677455b"
+      "sha256": "497b5fefe96cb8139c054d654379f1535b39885fc1cc522dc04c65e7da0f615e"
     },
     {
       "file": "App.tsx",
-      "sha256": "b8b56d6352fb47b4ef86d0a530cbf70c818467337abda448379582fd1e5b012a"
+      "sha256": "64421a50103affdcdd34139c0b4eacbb93ba9f1891f874e3c83be1ee1cbb8355"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "65aa5adecda0a7a4154c5feeb94c2d76cfb14426f19b556dc155fb08b77649fb"
+      "sha256": "beaee2ebab8d935df5f2f1011988f3fc361a53d8e3953d1401ba585c775102f7"
     }
   ],
   "contracts": [
@@ -246,7 +246,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 52,
+      "sourceCheckCount": 53,
       "reportEvidence": [
         {
           "reports": [
@@ -293,6 +293,7 @@
           "checkedItems": [
             "reselecting the active account preserves transient inventory inputs",
             "account creation save failure keeps typed name and active account",
+            "new account name clear notice confirms cleared pending name",
             "account creation completion summarizes empty account totals",
             "account switch save failure keeps active account and transient inputs",
             "account switch completion summarizes inventory and pattern totals"

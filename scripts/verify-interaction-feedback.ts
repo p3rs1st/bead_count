@@ -388,6 +388,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "await runBusy('保存账号', async () =>" },
       { file: "App.tsx", snippet: "const clearAccountNameInput = () => {" },
       { file: "App.tsx", snippet: "accessibilityLabel=\"清空新账号名称\"" },
+      { file: "App.tsx", snippet: "notify('新账号名称已清空', '已清空待创建账号名称。', 'info');" },
       { file: "App.tsx", snippet: "notify('账号已创建', `${account.name} · ${describeAccountData(emptyAccountData())}`);" },
       { file: "App.tsx", snippet: "const describeAccountData = (data: AccountData) =>" },
       { file: "App.tsx", snippet: "notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${describeAccountData(currentData)}`, 'info');" },
@@ -442,6 +443,7 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "reselecting the active account preserves transient inventory inputs",
           "account creation save failure keeps typed name and active account",
+          "new account name clear notice confirms cleared pending name",
           "account creation completion summarizes empty account totals",
           "account switch save failure keeps active account and transient inputs",
           "account switch completion summarizes inventory and pattern totals",

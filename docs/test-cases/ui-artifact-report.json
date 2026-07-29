@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T04:12:54.332Z",
+  "generatedAt": "2026-07-29T04:20:27.112Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4f4e60cb6466e0867f8591e550253a147e5374dc5927e5d46b16a4b817724379"
+      "sha256": "5ff4edb6f8c9451f728001130729e438e0dd13162193d786dfa611ff83043ed0"
     },
     {
       "file": "App.tsx",
-      "sha256": "b8b56d6352fb47b4ef86d0a530cbf70c818467337abda448379582fd1e5b012a"
+      "sha256": "64421a50103affdcdd34139c0b4eacbb93ba9f1891f874e3c83be1ee1cbb8355"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "65aa5adecda0a7a4154c5feeb94c2d76cfb14426f19b556dc155fb08b77649fb"
+      "sha256": "beaee2ebab8d935df5f2f1011988f3fc361a53d8e3953d1401ba585c775102f7"
     },
     {
       "file": "src/lib/files.ts",
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 76782,
+      "bytes": 77250,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 75,
+      "checkedCount": 76,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 75,
+      "checkedCount": 76,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -901,7 +901,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 41
+        "sourceCheckCount": 42
       }
     ],
     "busyInteractionReports": [
@@ -1162,6 +1162,7 @@
           "account creation exposes an explicit create-and-switch label",
           "account creation completion summarizes empty account totals",
           "new account name input can be cleared after save failure",
+          "new account name clear notice confirms cleared pending name",
           "account switch save failure keeps active account and transient inputs",
           "account switch controls expose current-account selected state",
           "account switch completion summarizes inventory and pattern totals",

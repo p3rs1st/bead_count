@@ -1301,6 +1301,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   }, STORAGE_KEY)).resolves.toEqual({ activeAccountId: "acct_default", accountNames: ["默认账号"] });
   await restoreStateSave(page);
   await newAccountNameClearButton.click();
+  await expect(operationNotice(page)).toContainText("新账号名称已清空");
+  await expect(operationNotice(page)).toContainText("已清空待创建账号名称。");
   await expect(newAccountNameInput).toHaveValue("");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("新账号");
@@ -1431,6 +1433,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "invalid batch inventory edit shows actionable failure notice and preserves inventory",
         "invalid batch inventory edit preserves editable input without entering save busy state",
         "new account name input can be cleared after save failure",
+        "new account name clear notice confirms cleared pending name",
         "COCO query through UI",
         "query result shows target-reached status without zero replenishment copy",
         "query result shows low-stock status",
