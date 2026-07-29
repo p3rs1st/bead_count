@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T03:27:41.825Z",
+  "generatedAt": "2026-07-29T03:35:33.846Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0c8eefc3199eec8d3b9e7ceb35dcaef1a2fa28027354f098b37d3f4f2a8cbde8"
+      "sha256": "4c24276f3312a916a0272ebd1c2ef4c2e975ea02e9f62bb6a173d96a418992b0"
     },
     {
       "file": "App.tsx",
-      "sha256": "b21d8f654ae992dac5f52b37a0764d03dc29ba8143a81555b5f06016a37d6727"
+      "sha256": "c8373136934bf33b3b256537027f973615caeca2cba6de060c0bcab09e5d28a5"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0f37c422a5b1f99ee51a98f08b71858ac459061d7a74da3b1c13c5e5919d4772"
+      "sha256": "9de6e35b97003c519ba788416d8b75aac6ac41181797aaa33d3ff060d9112bd3"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 33012,
+      "bytes": 32707,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 125425,
+      "bytes": 126954,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24830,
+      "bytes": 25017,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 475168,
+      "bytes": 464458,
       "width": 1081,
       "height": 1999
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 49876,
+      "bytes": 50455,
       "width": 1081,
       "height": 1999
     }
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 70,
+      "checkedCount": 71,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 70,
+      "checkedCount": 71,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -832,7 +832,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 34
+        "sourceCheckCount": 35
       },
       {
         "id": "backup-export",
@@ -1146,6 +1146,7 @@
           "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
           "inventory filter summary shows filtered color and bead totals",
           "batch palette shortcut clears stale shared amount",
+          "batch palette shortcut notice summarizes inserted rows",
           "batch reset is disabled until batch rows or amount are entered",
           "inventory swatch fills single-edit inputs",
           "inventory swatch selection notice includes current stock",

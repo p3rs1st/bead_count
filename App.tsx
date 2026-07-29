@@ -1016,6 +1016,7 @@ export default function App() {
     }
     setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\n'));
     setBatchDelta('');
+    notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');
   };
 
   const selectInventoryItemForEdit = (mard: string, coco: string) => {
