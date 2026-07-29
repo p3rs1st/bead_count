@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T07:07:53.993Z",
+  "generatedAt": "2026-07-29T07:11:03.539Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "e4d39a6eda68cf513f67607c1fc315b79975fe25be2d0e37be8db2442b38968d"
+      "sha256": "d0a0b6268b4d69947ac215556791c25719015d5fa16e1a65331d6ca77016cdf1"
     },
     {
       "file": "App.tsx",
@@ -101,8 +101,8 @@
     },
     {
       "id": "inventory-feedback",
-      "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices.",
-      "sourceCheckCount": 31,
+      "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
+      "sourceCheckCount": 33,
       "reportEvidence": [
         {
           "reports": [
@@ -112,8 +112,10 @@
           "checkedItems": [
             "visible completion notice after inventory edit",
             "single inventory save failure keeps typed amount and restores inventory",
+            "single inventory save failure preserves active account data snapshot",
             "single inventory edit inputs can be cleared",
             "batch inventory save failure keeps rows and restores inventory",
+            "batch inventory save failure preserves active account data snapshot",
             "single inventory unmatched MARD clears stale COCO code",
             "single inventory unmatched COCO clears stale MARD code",
             "successful batch inventory apply clears rows and shared amount",
@@ -271,8 +273,8 @@
     },
     {
       "id": "export-and-pattern-action-feedback",
-      "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback.",
-      "sourceCheckCount": 61,
+      "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
+      "sourceCheckCount": 64,
       "reportEvidence": [
         {
           "reports": [
@@ -300,6 +302,7 @@
             "pattern workbook download through UI",
             "pattern export completion summarizes exported colors and bead totals",
             "pattern export download failure shows error notice and clears busy state",
+            "pattern export download failure preserves active account data snapshot",
             "pattern deduct completion summarizes affected colors and bead totals",
             "pattern deduct save failure keeps action dialog and restores inventory",
             "pattern deduct save failure preserves active account data snapshot",
@@ -325,9 +328,11 @@
           "checkedItems": [
             "reselecting the active account preserves transient inventory inputs",
             "account creation save failure keeps typed name and active account",
+            "account creation save failure preserves active account data snapshot",
             "new account name clear notice confirms cleared pending name",
             "account creation completion summarizes empty account totals",
             "account switch save failure keeps active account and transient inputs",
+            "account switch save failure preserves active account data snapshot",
             "account switch completion summarizes inventory and pattern totals"
           ],
           "reportCount": 2
