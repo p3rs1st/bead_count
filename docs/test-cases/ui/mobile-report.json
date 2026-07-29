@@ -23,6 +23,7 @@
     "data screen shows current export and import target account summary",
     "data screen shows current account pattern readiness summary",
     "data screen shows current account low-stock summary",
+    "data screen disables low-stock batch fill when no replenishment is needed",
     "data screen explains backup import target and merge behavior",
     "data screen explains inventory Excel versus full backup export use cases",
     "data screen explains full backup ZIP versus inventory Excel import files",
@@ -47,7 +48,7 @@
   "consoleErrors": [],
   "downloadContent": {
     "inventoryWorkbook": {
-      "fileName": "bead_inventory_1785357009270.xlsx",
+      "fileName": "bead_inventory_1785357664607.xlsx",
       "rows": [
         {
           "mard": "B2",
@@ -67,7 +68,7 @@
       ]
     },
     "backupZip": {
-      "fileName": "bead_count_backup_1785357009363.zip",
+      "fileName": "bead_count_backup_1785357664724.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,

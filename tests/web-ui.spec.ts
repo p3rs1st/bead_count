@@ -923,6 +923,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(dataSummary).toContainText("可开工 0 张 / 需补货 1 张");
   await expect(dataSummary).toContainText("低库存");
   await expect(dataSummary).toContainText("0 色 / 需补 0 个");
+  await expect(page.getByRole("button", { name: "从数据概览填入低库存补货到批量输入" })).toHaveAttribute("aria-disabled", "true");
   const transferHint = page.getByLabel("完整备份导入目标提示");
   await expect(transferHint).toContainText("导入目标：主账号");
   await expect(transferHint).toContainText("备份会合并到当前账号，其他账号不会被覆盖");
@@ -1040,6 +1041,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data screen shows current export and import target account summary",
         "data screen shows current account pattern readiness summary",
         "data screen shows current account low-stock summary",
+        "data screen disables low-stock batch fill when no replenishment is needed",
         "data screen explains backup import target and merge behavior",
         "data screen explains inventory Excel versus full backup export use cases",
         "data screen explains full backup ZIP versus inventory Excel import files",
@@ -1417,6 +1419,17 @@ test("single and batch inventory edits plus account creation work from UI contro
   await lowStockTargetInput.fill("10");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个。");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 3");
+  await page.getByText("数据", { exact: true }).click();
+  const directActionDataSummary = page.getByLabel("导入导出账号概览");
+  await expect(directActionDataSummary).toContainText("低库存");
+  await expect(directActionDataSummary).toContainText("2 色 / 需补 3 个");
+  await page.getByRole("button", { name: "从数据概览填入低库存补货到批量输入" }).click();
+  await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+  await expect(operationNotice(page)).toContainText("已生成补库存记录");
+  await expect(operationNotice(page)).toContainText("已填入 1 种低库存颜色，补到 10 个共需 3 个。");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 3");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +3");
 
   await fillLowStockToBatchButton.click();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
@@ -1850,6 +1863,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock replenishment notice summarizes target and total amount",
         "low stock replenishment action exposes an explicit batch-fill label",
         "low stock replenishment action closes pending color suggestions",
+        "data overview low-stock fill returns to inventory batch input",
         "bottom tab switch closes pending color suggestions",
         "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
         "inventory filter switch closes pending color suggestions",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T20:34:23.735Z",
+  "generatedAt": "2026-07-29T20:42:24.675Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "79da50490444d0e8730eb55d72885ae6a78fef3a2864adf771f37d1977be029a"
+      "sha256": "0e21666f98af84fa135711133d8e79a33dc8ac21102282182ff57cb1be0668f8"
     },
     {
       "file": "App.tsx",
-      "sha256": "349fb499a59cd07b018ffe30b1116de38dc6cb97297095dbe7286f21778c1635"
+      "sha256": "c3c0c917bd88c2f6837908f8faceff773066897b095f79b55add09f42602cc65"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d0cde3c99f823c3e331c20b8bf3302be68160aeb4ea7ccafd58af8888de4042a"
+      "sha256": "7ae6074fc36ffbea9ed1b70cb79e39c8012a2c7b02061b5ff68876e5b7f9a1d2"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35125,
+      "bytes": 34789,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126098,
+      "bytes": 125138,
       "width": 1280,
       "height": 900
     },
@@ -189,7 +189,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 38,
+      "checkedCount": 39,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 115,
+      "checkedCount": 116,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -297,7 +297,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 38,
+      "checkedCount": 39,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 115,
+      "checkedCount": 116,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1208,7 +1208,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "fractional low stock replenishment target shows default-value hint",
-        "sourceCheckCount": 13,
+        "sourceCheckCount": 14,
         "reportCount": 2
       },
       {
@@ -1219,7 +1219,7 @@
           "mobile-direct-actions-report.json"
         ],
         "checkedItem": "low stock warning hides replenishment action when every threshold color is already at target",
-        "sourceCheckCount": 3,
+        "sourceCheckCount": 4,
         "reportCount": 2
       },
       {
@@ -1335,6 +1335,7 @@
           "low stock replenishment notice summarizes target and total amount",
           "low stock replenishment action exposes an explicit batch-fill label",
           "low stock replenishment action closes pending color suggestions",
+          "data overview low-stock fill returns to inventory batch input",
           "bottom tab switch closes pending color suggestions",
           "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
           "inventory filter switch closes pending color suggestions",
@@ -1541,6 +1542,7 @@
           "data screen shows current export and import target account summary",
           "data screen shows current account pattern readiness summary",
           "data screen shows current account low-stock summary",
+          "data screen disables low-stock batch fill when no replenishment is needed",
           "data screen explains backup import target and merge behavior",
           "data screen explains inventory Excel versus full backup export use cases",
           "data screen explains full backup ZIP versus inventory Excel import files",

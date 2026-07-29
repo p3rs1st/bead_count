@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T20:34:25.422Z",
+  "generatedAt": "2026-07-29T20:42:26.340Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "a9cf0c6db1f0b842b8e374c6d16f1fe6d114fff5fa85a41b68695bb13499927a"
+      "sha256": "ed570261ce38966853efd9f5c05782bb030d240880b40675b5ffbd8983e4b20f"
     },
     {
       "file": "App.tsx",
-      "sha256": "349fb499a59cd07b018ffe30b1116de38dc6cb97297095dbe7286f21778c1635"
+      "sha256": "c3c0c917bd88c2f6837908f8faceff773066897b095f79b55add09f42602cc65"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d0cde3c99f823c3e331c20b8bf3302be68160aeb4ea7ccafd58af8888de4042a"
+      "sha256": "7ae6074fc36ffbea9ed1b70cb79e39c8012a2c7b02061b5ff68876e5b7f9a1d2"
     }
   ],
   "contracts": [
@@ -138,6 +138,7 @@
             "batch reset closes pending color suggestions",
             "inventory swatch selection closes pending color suggestions",
             "low stock replenishment action closes pending color suggestions",
+            "data overview low-stock fill returns to inventory batch input",
             "query replenishment action closes pending color suggestions",
             "bottom tab switch closes pending color suggestions",
             "inventory filter switch closes pending color suggestions",

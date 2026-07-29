@@ -1563,6 +1563,7 @@ export default function App() {
     closeColorSuggestionMenu();
     setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\n'));
     setBatchDelta('');
+    setTab('inventory');
     notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${totalReplenish} 个。`, 'info');
   };
 
@@ -3322,6 +3323,26 @@ export default function App() {
                   <Text style={styles.dataSummaryValue}>
                     {lowStockTotal} 色 / 需补 {lowStockReplenishTotal} 个
                   </Text>
+                  <Pressable
+                    style={[
+                      styles.compactSecondaryButton,
+                      (lowStockReplenishTotal <= 0 || isBusy) && styles.disabledButton,
+                    ]}
+                    disabled={lowStockReplenishTotal <= 0 || isBusy}
+                    accessibilityRole="button"
+                    accessibilityLabel="从数据概览填入低库存补货到批量输入"
+                    accessibilityState={{ disabled: lowStockReplenishTotal <= 0 || isBusy, busy: isBusy }}
+                    onPress={fillLowStockToBatch}
+                  >
+                    <Text
+                      style={[
+                        styles.compactSecondaryButtonText,
+                        (lowStockReplenishTotal <= 0 || isBusy) && styles.disabledButtonText,
+                      ]}
+                    >
+                      填入补货
+                    </Text>
+                  </Pressable>
                 </View>
               </View>
               <View style={styles.dataTransferHint} accessibilityLabel="完整备份导入目标提示">
