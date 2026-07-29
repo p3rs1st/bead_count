@@ -181,6 +181,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account rename shows busy state while local persistence is pending",
     "non-active account delete uses in-app confirmation",
     "account delete confirmation summarizes inventory and pattern impact",
+    "account delete cancel closes confirmation without deleting the account",
     "account delete save failure keeps confirmation open and restores account list",
     "account delete confirmation dialog exposes a stable label",
     "account delete shows busy state while local persistence is pending",
