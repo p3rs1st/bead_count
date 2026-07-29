@@ -34,6 +34,8 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
   `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+  `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-ui.xml`,
 ];
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
 const GENERATED_GRID_EVIDENCE_LABELS = [
@@ -523,7 +525,7 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     assert(note.length > 20, `${manualCase.id} required outcome note is too thin`);
   }
   const baseEvidencePresent = BASE_DEVICE_EVIDENCE.every((evidencePath) => result.evidence.includes(evidencePath));
-  assert(baseEvidencePresent, `${manualCase.id} draft evidence must include base adb/device/current-screen evidence`);
+  assert(baseEvidencePresent, `${manualCase.id} draft evidence must include base adb/device/current-screen/current-ui evidence`);
   if (manualCase.id === "human-visual-review") {
     assert(
       result.evidence.includes("docs/test-cases/visual-review-report.json") &&

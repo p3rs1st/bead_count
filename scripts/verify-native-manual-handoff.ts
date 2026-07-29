@@ -31,6 +31,8 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
   `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+  `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-ui.xml`,
 ] as const;
 const VISUAL_REVIEW_SCREEN_LABELS = ["inventory", "pattern-detail", "account-export"] as const;
 const GENERATED_GRID_EVIDENCE_LABELS = [
