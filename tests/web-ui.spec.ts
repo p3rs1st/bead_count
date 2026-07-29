@@ -1499,6 +1499,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("备用账号", { exact: true })).toHaveCount(0);
 
   await page.getByLabel("旅行备用 删除").click();
+  await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
@@ -1518,6 +1519,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("保存账号");
   await expect(operationNotice(page)).toContainText("模拟账号删除失败");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「旅行备用」？该账号的库存和图纸记录会一并删除。")).toBeVisible();
   await expect(page.getByLabel("确认删除账号")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消删除账号")).not.toHaveAttribute("aria-disabled", "true");
@@ -1585,6 +1587,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename shows busy state while local persistence is pending",
         "non-active account delete uses in-app confirmation",
         "account delete save failure keeps confirmation open and restores account list",
+        "account delete confirmation dialog exposes a stable label",
         "account delete shows busy state while local persistence is pending",
         "account delete cancel is disabled while local persistence is pending",
         "active account delete switches to a remaining account",
@@ -2441,6 +2444,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
 
   await page.getByLabel("库存充足图纸 扣减").click();
+  await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await expect(page.getByText("扣减图纸库存", { exact: true })).toBeVisible();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
   const naturalPreviewOrder = (await page.getByLabel("图纸扣减预览").textContent()) ?? "";
@@ -2458,6 +2462,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("保存图纸");
   await expect(operationNotice(page)).toContainText("模拟图纸扣减保存失败");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
@@ -2590,12 +2595,14 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("导出图纸 Excel 完成");
 
   await page.getByLabel("库存不足图纸 删除").click();
+  await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
   const deletePatternButton = page.getByRole("button", { name: "确认删除图纸" });
   await failNextStateSave(page, "模拟图纸删除保存失败");
   await deletePatternButton.click();
   await expect(operationNotice(page)).toContainText("模拟图纸删除保存失败");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
   await expect(deletePatternButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消删除图纸")).not.toHaveAttribute("aria-disabled", "true");
@@ -2641,6 +2648,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail inventory edit also updates the query result",
         "pattern deduct action and dialog are labelled as deduct instead of select",
         "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",
+        "pattern action and delete confirmation dialogs expose stable labels",
         "available pattern enables deduct and disables rollback",
         "normal pattern deduct through UI",
         "pattern deduct save failure keeps action dialog and restores inventory",

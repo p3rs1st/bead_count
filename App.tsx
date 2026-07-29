@@ -2659,7 +2659,7 @@ export default function App() {
 
       <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={closePatternActionDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel}>
+          <View style={styles.dialogPanel} accessibilityLabel="图纸扣减对话框">
             <Text style={styles.dialogTitle}>扣减图纸库存</Text>
             <Text style={styles.dialogBody}>{patternAction?.name}</Text>
             {patternActionPreview ? (
@@ -2743,7 +2743,7 @@ export default function App() {
 
       <Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={closeDeletePatternDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel}>
+          <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框">
             <Text style={styles.dialogTitle}>删除图纸</Text>
             <Text style={styles.dialogBody}>确认删除「{deletePatternTarget?.name}」？</Text>
             <View style={styles.dialogActions}>
@@ -2774,7 +2774,7 @@ export default function App() {
 
       <Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={closeDeleteAccountDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel}>
+          <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框">
             <Text style={styles.dialogTitle}>删除账号</Text>
             <Text style={styles.dialogBody}>确认删除「{deleteAccountTarget?.name}」？该账号的库存和图纸记录会一并删除。</Text>
             <View style={styles.dialogActions}>
