@@ -521,6 +521,7 @@ export default function App() {
   const [batchDelta, setBatchDelta] = useState('');
   const [patternName, setPatternName] = useState('');
   const [patternFilter, setPatternFilter] = useState<PatternFilter>('all');
+  const [patternSearch, setPatternSearch] = useState('');
   const [patternError, setPatternError] = useState('');
   const [accountName, setAccountName] = useState('');
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
@@ -686,17 +687,53 @@ export default function App() {
     });
     return counts;
   }, [activeData.inventory, activeData.patterns]);
+  const patternSearchTerm = patternSearch.trim();
+  const normalizedPatternNameSearch = patternSearchTerm.toLowerCase();
+  const normalizedPatternMardSearch = normalizeMardCode(patternSearchTerm);
+  const normalizedPatternCocoSearch = normalizeCocoCode(patternSearchTerm);
+  const hasPatternSearch = Boolean(normalizedPatternNameSearch || normalizedPatternMardSearch || normalizedPatternCocoSearch);
   const filteredPatterns = useMemo(
-    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, patternFilter, activeData.inventory)),
-    [activeData.inventory, activeData.patterns, patternFilter],
+    () => activeData.patterns.filter((pattern) => {
+      if (!patternMatchesFilter(pattern, patternFilter, activeData.inventory)) {
+        return false;
+      }
+      if (!hasPatternSearch) {
+        return true;
+      }
+      return (
+        pattern.name.toLowerCase().includes(normalizedPatternNameSearch) ||
+        pattern.beads.some((bead) => (
+          normalizeMardCode(bead.mard).includes(normalizedPatternMardSearch) ||
+          normalizeCocoCode(bead.coco).includes(normalizedPatternCocoSearch)
+        ))
+      );
+    }),
+    [
+      activeData.inventory,
+      activeData.patterns,
+      patternFilter,
+      hasPatternSearch,
+      normalizedPatternNameSearch,
+      normalizedPatternMardSearch,
+      normalizedPatternCocoSearch,
+    ],
   );
   const filteredPatternBeadTotal = useMemo(
     () => filteredPatterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0),
     [filteredPatterns],
   );
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
+  const matchingPatternCoco = filteredPatterns
+    .flatMap((pattern) => pattern.beads)
+    .find((bead) => normalizeCocoCode(bead.coco).includes(normalizedPatternCocoSearch))?.coco;
+  const matchingPatternMard = filteredPatterns
+    .flatMap((pattern) => pattern.beads)
+    .find((bead) => normalizeMardCode(bead.mard).includes(normalizedPatternMardSearch))?.mard;
+  const patternSearchLabel = hasPatternSearch
+    ? matchingPatternCoco ?? matchingPatternMard ?? patternSearchTerm
+    : '';
   const patternSummaryText = activeData.patterns.length
-    ? `当前筛选：${activePatternFilterLabel} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`
+    ? `当前筛选：${activePatternFilterLabel}${hasPatternSearch ? ` · 搜索：${patternSearchLabel}` : ''} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`
     : '还没有图纸记录';
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode),
@@ -1022,6 +1059,14 @@ export default function App() {
     notify('库存搜索已清空', '已恢复当前库存列表。', 'info');
   };
 
+  const clearPatternSearch = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setPatternSearch('');
+    notify('图纸搜索已清空', '已恢复当前图纸列表。', 'info');
+  };
+
   const resetTransientInputs = () => {
     setSingleMard('');
     setSingleCoco('');
@@ -1034,6 +1079,7 @@ export default function App() {
     setInventoryFilter('all');
     setInventorySearch('');
     setPatternFilter('all');
+    setPatternSearch('');
     setPatternError('');
     setSelectedPattern(null);
     setZoomedPattern(null);
@@ -2517,10 +2563,38 @@ export default function App() {
                 })}
               </ScrollView>
             ) : null}
+            {activeData.patterns.length ? (
+              <View style={styles.row}>
+                <TextInput
+                  style={[styles.input, styles.inventorySearchInput, isBusy && styles.disabledInput]}
+                  placeholder="搜索图纸或色号"
+                  value={patternSearch}
+                  onChangeText={setPatternSearch}
+                  editable={!isBusy}
+                  onFocus={closeColorSuggestionMenu}
+                  accessibilityLabel="搜索图纸或色号"
+                  accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                />
+                <Pressable
+                  style={[styles.compactSecondaryButton, (!hasPatternSearch || isBusy) && styles.disabledButton]}
+                  disabled={!hasPatternSearch || isBusy}
+                  accessibilityRole="button"
+                  accessibilityLabel="清空图纸搜索"
+                  accessibilityState={{ disabled: !hasPatternSearch || isBusy, busy: isBusy }}
+                  onPress={clearPatternSearch}
+                >
+                  <Text style={[styles.compactSecondaryButtonText, (!hasPatternSearch || isBusy) && styles.disabledButtonText]}>清空</Text>
+                </Pressable>
+              </View>
+            ) : null}
             <Text style={styles.inventorySummaryText} accessibilityLabel="当前图纸筛选摘要">
               {patternSummaryText}
             </Text>
-            {filteredPatterns.length ? filteredPatterns.map((pattern) => {
+            {filteredPatterns.length ? (
+              <View style={styles.patternList} accessibilityLabel="当前图纸列表">
+                {filteredPatterns.map((pattern) => {
               const canInspect = canInspectPattern(pattern);
               const canDeduct = canDeductPattern(pattern);
               const canRollback = canRollbackPattern(pattern);
@@ -2635,9 +2709,13 @@ export default function App() {
                   </View>
                 </View>
               );
-            }) : (
+                })}
+              </View>
+            ) : (
               <Text style={styles.emptyText}>
-                {activeData.patterns.length ? '当前筛选下没有图纸。' : '还没有导入图纸。'}
+                {activeData.patterns.length
+                  ? hasPatternSearch ? '当前筛选或搜索下没有图纸。' : '当前筛选下没有图纸。'
+                  : '还没有导入图纸。'}
               </Text>
             )}
           </View>
@@ -3737,6 +3815,9 @@ const styles = StyleSheet.create({
     borderColor: '#E1E5EA',
     backgroundColor: '#FFFFFF',
     padding: 10,
+  },
+  patternList: {
+    gap: 12,
   },
   patternImage: {
     width: 76,

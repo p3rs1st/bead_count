@@ -1468,12 +1468,16 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("识别成功 · 按格取色 · 3 色 · 未扣减")).toBeVisible();
   await page.getByRole("button", { name: "显示识别异常图纸" }).click();
   await expect(page.getByText("当前筛选下没有图纸。")).toBeVisible();
+  await page.getByRole("textbox", { name: "搜索图纸或色号" }).fill("筛选重置图纸");
+  await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 搜索：筛选重置图纸 · 0 张 · 总用量 0 个");
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("新账号 切换账号").click();
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
   await page.getByLabel("默认账号 切换账号").click();
   await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "搜索图纸或色号" })).toHaveValue("");
+  await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：全部 · 1 张 · 总用量 85 个");
   await expect(page.getByText("筛选重置图纸")).toBeVisible();
 
   await page.screenshot({
@@ -1571,6 +1575,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "transient inventory inputs reset after account switch",
         "account switch resets inventory search",
         "account switch resets inventory filter to all",
+        "account switch resets pattern search",
         "account switch resets pattern filter to all",
       ],
       dialogMessages,
@@ -2730,12 +2735,34 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存充足", { exact: true })).toBeVisible();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个 · M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   const patternFilterSummary = page.getByLabel("当前图纸筛选摘要");
+  const patternSearchInput = page.getByRole("textbox", { name: "搜索图纸或色号" });
+  const clearPatternSearchButton = page.getByLabel("清空图纸搜索");
+  const currentPatternList = page.getByLabel("当前图纸列表");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 2 张 · 总用量 30 个");
+  await expect(clearPatternSearchButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "显示全部图纸" })).toContainText("全部 2");
   await expect(page.getByRole("button", { name: "显示可开工图纸" })).toContainText("可开工 1");
   await expect(page.getByRole("button", { name: "显示需补货图纸" })).toContainText("需补货 1");
+  await patternSearchInput.fill("不足");
+  await expect(patternFilterSummary).toContainText("当前筛选：全部 · 搜索：不足 · 1 张 · 总用量 10 个");
+  await expect(currentPatternList.getByText("库存不足图纸")).toBeVisible();
+  await expect(currentPatternList.getByText("库存充足图纸")).toHaveCount(0);
+  await expect(clearPatternSearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await patternSearchInput.fill("h7");
+  await expect(patternFilterSummary).toContainText("当前筛选：全部 · 搜索：H07 · 1 张 · 总用量 10 个");
+  await expect(currentPatternList.getByText("库存不足图纸")).toBeVisible();
+  await expect(currentPatternList.getByText("库存充足图纸")).toHaveCount(0);
+  await page.getByRole("button", { name: "显示可开工图纸" }).click();
+  await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 搜索：h7 · 0 张 · 总用量 0 个");
+  await expect(page.getByText("当前筛选或搜索下没有图纸。")).toBeVisible();
+  await clearPatternSearchButton.click();
+  await expect(operationNotice(page)).toContainText("图纸搜索已清空");
+  await expect(operationNotice(page)).toContainText("已恢复当前图纸列表。");
+  await expect(patternSearchInput).toHaveValue("");
+  await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 1 张 · 总用量 20 个");
+  await expect(currentPatternList.getByText("库存充足图纸")).toBeVisible();
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 1 张 · 总用量 20 个");
   await expect(page.getByText("库存充足图纸")).toBeVisible();
@@ -3016,6 +3043,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list shows total missing bead count before opening the action dialog",
         "pattern readiness filters show all, ready, shortage, deducted, and empty states",
         "pattern filter summary shows filtered pattern count and total bead usage",
+        "pattern list search narrows cards by pattern name",
+        "pattern list search narrows cards by recognized COCO code",
+        "pattern list search combines with readiness filters",
+        "pattern list search empty state is explicit",
+        "pattern list search can be cleared",
         "pattern detail rows show current stock and shortage",
         "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
