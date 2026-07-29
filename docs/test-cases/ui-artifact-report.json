@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T17:10:21.415Z",
+  "generatedAt": "2026-07-29T17:17:24.533Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "61a0cd92feee7f3544f0f541d51afd50372768262c10568881e6a2ef0fa50e06"
+      "sha256": "1d6d3e2061e0923d8217d03192deaa15b680d8a02a74f1e7d08941f8e96100e6"
     },
     {
       "file": "App.tsx",
-      "sha256": "c4ba67179a86d7865299900a28343575efef071d651c90b3f0c2d8b7d06a5ec9"
+      "sha256": "04c4e79932d6005129043243c9c63d0375a09eb33dba36967a319dedb9ec0a9f"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e40bf9dad35fbfb0d8b7af27ef2322e9348ffd13a554ff10a27b5c77072d97d0"
+      "sha256": "a6608cc0aaf4174cc33a08046fb97f4545455001af895f9b752e95ff2b24bf47"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33255,
+      "bytes": 34830,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35355,
+      "bytes": 35067,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31667,
+      "bytes": 31185,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71607,
+      "bytes": 68577,
       "width": 1081,
       "height": 1999
     },
@@ -279,7 +279,7 @@
       "file": "docs/test-cases/ui/desktop-persistence-report.json",
       "project": "desktop",
       "kind": "persistence-report",
-      "checkedCount": 8,
+      "checkedCount": 9,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -387,7 +387,7 @@
       "file": "docs/test-cases/ui/mobile-persistence-report.json",
       "project": "mobile",
       "kind": "persistence-report",
-      "checkedCount": 8,
+      "checkedCount": 9,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1086,6 +1086,7 @@
         ],
         "checkedItems": [
           "startup loading state exposes an accessible progress label",
+          "startup loading state exposes a visible progress indicator",
           "startup storage load failure recovers to editable default account",
           "corrupt saved state recovers to editable default account with a visible notice",
           "inventory edit persists after page reload",
@@ -1125,7 +1126,7 @@
       {
         "id": "startup-loading-live-region",
         "requirement": "startup loading state is announced as progress feedback before local inventory is ready",
-        "sourceCheckCount": 4
+        "sourceCheckCount": 5
       },
       {
         "id": "busy-live-region",

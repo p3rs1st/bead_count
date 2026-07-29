@@ -387,6 +387,16 @@ const getSaveDelayForTesting = () => {
   const delayMs = Number(window.localStorage.getItem('bead-count/test-save-delay-ms') ?? '0');
   return Number.isFinite(delayMs) && delayMs > 0 ? Math.min(Math.trunc(delayMs), 3000) : 0;
 };
+const waitForStartupLoadDelayForTesting = async () => {
+  if (!isWeb || typeof window === 'undefined') {
+    return;
+  }
+  const delayMs = Number(window.localStorage.getItem('bead-count/test-startup-load-delay-ms') ?? '0');
+  const clampedDelay = Number.isFinite(delayMs) && delayMs > 0 ? Math.min(Math.trunc(delayMs), 3000) : 0;
+  if (clampedDelay) {
+    await new Promise((resolve) => setTimeout(resolve, clampedDelay));
+  }
+};
 const waitForFileStageDelayForTesting = async () => {
   if (!isWeb || typeof window === 'undefined') {
     return;
@@ -668,11 +678,11 @@ export default function App() {
   };
 
   useEffect(() => {
-    loadState({
+    waitForStartupLoadDelayForTesting().then(() => loadState({
       onRecover: (error) => {
         notify('加载失败', error instanceof Error ? error.message : String(error), 'error');
       },
-    }).then(setState).catch((error) => {
+    })).then(setState).catch((error) => {
       const fallbackState = createInitialState();
       setState(fallbackState);
       void saveState(fallbackState).catch(() => undefined);
@@ -2475,6 +2485,7 @@ export default function App() {
         accessibilityRole="progressbar"
         accessibilityLiveRegion="polite"
       >
+        <ActivityIndicator size="large" color="#0F766E" accessibilityLabel="启动加载进度指示器" />
         <Text style={styles.loadingText}>正在加载本地库存</Text>
       </SafeAreaView>
     );
@@ -3928,6 +3939,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 12,
     backgroundColor: '#F7F8FA',
   },
   loadingText: {

@@ -876,6 +876,7 @@ const expectedPersistenceReportEvidence = [
     reports: ["desktop-persistence-report.json", "mobile-persistence-report.json"],
     checkedItems: [
       "startup loading state exposes an accessible progress label",
+      "startup loading state exposes a visible progress indicator",
       "startup storage load failure recovers to editable default account",
       "corrupt saved state recovers to editable default account with a visible notice",
       "inventory edit persists after page reload",
@@ -912,7 +913,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "startup-loading-live-region",
     requirement: "startup loading state is announced as progress feedback before local inventory is ready",
-    sourceCheckCount: 4,
+    sourceCheckCount: 5,
   },
   {
     id: "busy-live-region",

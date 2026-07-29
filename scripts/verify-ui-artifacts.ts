@@ -473,6 +473,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   ],
   "persistence-report": [
     "startup loading state exposes an accessible progress label",
+    "startup loading state exposes a visible progress indicator",
     "startup storage load failure recovers to editable default account",
     "corrupt saved state recovers to editable default account with a visible notice",
     "inventory edit persists after page reload",
@@ -1143,6 +1144,7 @@ const accessibilityStateCoverage = [
       'accessibilityLabel="正在加载本地库存"',
       'accessibilityRole="progressbar"',
       'accessibilityLiveRegion="polite"',
+      '<ActivityIndicator size="large" color="#0F766E" accessibilityLabel="启动加载进度指示器" />',
       "style={styles.loading}",
     ],
   },

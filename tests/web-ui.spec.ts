@@ -2994,7 +2994,12 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
     await dialog.accept();
   });
 
+  await page.addInitScript(() => {
+    window.localStorage.setItem("bead-count/test-startup-load-delay-ms", "450");
+  });
   await page.goto("/");
+  await expect(page.getByLabel("正在加载本地库存")).toHaveAttribute("role", "progressbar");
+  await expect(page.getByLabel("启动加载进度指示器")).toBeVisible();
   await expect(page.getByText("正在加载本地库存")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("加载失败");
   await expect(operationNotice(page)).toContainText("模拟启动读取失败");
@@ -3062,6 +3067,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
       project: testInfo.project.name,
       checked: [
         "startup loading state exposes an accessible progress label",
+        "startup loading state exposes a visible progress indicator",
         "startup storage load failure recovers to editable default account",
         "corrupt saved state recovers to editable default account with a visible notice",
         "inventory edit persists after page reload",
