@@ -1140,6 +1140,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.getByLabel(/^M C5 \/ C H07 当前库存 \d+，选择编辑$/).click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
+  await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 7 个");
   await expect(singleMardInput).toHaveValue("C5");
   await expect(singleCocoInput).toHaveValue("H07");
 
@@ -1242,6 +1243,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await page.getByLabel(/^M F2 \/ C C02 当前库存 \d+，选择编辑$/).click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
+  await expect(operationNotice(page)).toContainText("M F2 / C C02 · 当前库存 28 个");
   await replaceInputValue(singleDeltaInput, "4");
   await batchCodesInput(page).fill("B2 F08 1");
   await page.getByPlaceholder("mard").nth(1).fill("");
@@ -1405,6 +1407,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch reset clears palette rows and amount",
         "batch reset is disabled until batch rows or amount are entered",
         "inventory swatch fills single-edit inputs",
+        "inventory swatch selection notice includes current stock",
         "inventory swatch labels include current counts",
         "missing single inventory amount shows failure notice and preserves inventory",
         "invalid single inventory edit shows failure notice and preserves inventory",
@@ -2501,6 +2504,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存 6 · 缺 4", { exact: true })).toBeVisible();
   await page.getByLabel("M C5 / C H07 编辑库存").click();
   await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("M C5 / C H07 · 当前库存 6 个");
   await expect(page.getByPlaceholder("mard").first()).toHaveValue("C5");
   await expect(page.getByPlaceholder("coco").first()).toHaveValue("H07");
   await expect(page.getByPlaceholder("mard").nth(1)).toHaveValue("C5");
@@ -2722,6 +2726,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail rows show current stock and shortage",
         "pattern detail rows use natural MARD sorting",
         "pattern detail rows can fill inventory edit inputs",
+        "pattern detail inventory edit notice includes current stock",
         "pattern detail inventory edit also updates the query result",
         "pattern detail modal exposes a stable label",
         "pattern deduct action and dialog are labelled as deduct instead of select",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T03:19:16.503Z",
+  "generatedAt": "2026-07-29T03:27:41.825Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6795c90185f91d52e3c915610a8107f6fa6bfef2fbf1e555a93d48b453739fbb"
+      "sha256": "0c8eefc3199eec8d3b9e7ceb35dcaef1a2fa28027354f098b37d3f4f2a8cbde8"
     },
     {
       "file": "App.tsx",
-      "sha256": "1783db60cf5390f0763587dd69411a46b3a641ff5b5752298ae683135edbd8d8"
+      "sha256": "b21d8f654ae992dac5f52b37a0764d03dc29ba8143a81555b5f06016a37d6727"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4fd9a533437288e0c79d24372a94a0fe53fe87386b0181ca086962d16d1d66ca"
+      "sha256": "0f37c422a5b1f99ee51a98f08b71858ac459061d7a74da3b1c13c5e5919d4772"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 32707,
+      "bytes": 33012,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464458,
+      "bytes": 475168,
       "width": 1081,
       "height": 1999
     },
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 69,
+      "checkedCount": 70,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -209,7 +209,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 50,
+      "checkedCount": 51,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 69,
+      "checkedCount": 70,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -308,7 +308,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 50,
+      "checkedCount": 51,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -832,7 +832,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 33
+        "sourceCheckCount": 34
       },
       {
         "id": "backup-export",
@@ -1148,6 +1148,7 @@
           "batch palette shortcut clears stale shared amount",
           "batch reset is disabled until batch rows or amount are entered",
           "inventory swatch fills single-edit inputs",
+          "inventory swatch selection notice includes current stock",
           "inventory swatch labels include current counts",
           "missing single inventory amount shows failure notice and preserves inventory",
           "invalid single inventory edit preserves editable input without entering save busy state",
@@ -1222,6 +1223,7 @@
           "pattern filter summary shows filtered pattern count and total bead usage",
           "pattern detail rows show current stock and shortage",
           "pattern detail rows can fill inventory edit inputs",
+          "pattern detail inventory edit notice includes current stock",
           "pattern detail inventory edit also updates the query result",
           "pattern deduct action and dialog are labelled as deduct instead of select",
           "pattern action dialog exposes explicit normal deduct, fill-shortage, and force-deduct labels",

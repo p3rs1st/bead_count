@@ -1028,7 +1028,7 @@ export default function App() {
     setSingleCoco(normalizedCoco);
     setQueryMard(normalizedMard);
     setQueryCoco(normalizedCoco);
-    notify('已选择颜色', displayCode(mard, coco), 'info');
+    notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getInventoryCount(activeData.inventory, { mard, coco })} 个`, 'info');
   };
 
   const editPatternBeadInventory = (mard: string, coco: string) => {
