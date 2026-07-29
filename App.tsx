@@ -972,6 +972,12 @@ export default function App() {
     : hasQueryInput
       ? '未找到该色号'
       : '请选择或输入 MARD/COCO 色号';
+  const queryInputSummary = !queryColor && hasQueryInput
+    ? `输入：${[
+      queryMard.trim() ? `MARD ${queryMard.trim()}` : '',
+      queryCoco.trim() ? `COCO ${queryCoco.trim()}` : '',
+    ].filter(Boolean).join(' · ')}`
+    : '';
   const queryResultCount = queryColor ? String(queryInventoryItem?.count ?? 0) : '-';
   const queryReplenishAmount = queryColor ? Math.max(0, lowStockTarget - (queryInventoryItem?.count ?? 0)) : 0;
   const queryInventoryCount = queryInventoryItem?.count ?? 0;
@@ -2503,6 +2509,7 @@ export default function App() {
               <View style={styles.queryResultTopRow}>
                 <View style={styles.queryResultBody}>
                   <Text style={styles.queryResultLabel}>{queryResultLabel}</Text>
+                  {queryInputSummary ? <Text style={styles.queryInputSummaryText}>{queryInputSummary}</Text> : null}
                   {queryResultStatus ? <Text style={styles.itemMeta}>{queryResultStatus}</Text> : null}
                 </View>
                 <Text style={styles.queryResultCount}>{queryResultCount}</Text>
@@ -4296,6 +4303,13 @@ const styles = StyleSheet.create({
     color: '#52616F',
     fontSize: 14,
     fontWeight: '600',
+  },
+  queryInputSummaryText: {
+    marginTop: 3,
+    color: '#8A4B00',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
   },
   queryResultActions: {
     flexDirection: 'row',

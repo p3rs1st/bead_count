@@ -1107,6 +1107,7 @@ const expectedFeatureEntryEvidence = [
       "query result fills single-edit inputs",
       "query clear notice confirms cleared query fields",
       "unknown color query shows an explicit empty state",
+      "unknown color query echoes the unmatched user input",
       "unknown color query shows no stock status",
     ],
     screenshotCount: 4,

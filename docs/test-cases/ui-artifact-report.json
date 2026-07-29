@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T13:16:51.889Z",
+  "generatedAt": "2026-07-29T13:22:04.579Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "69e67c835922483d944114063f7539989c44011ea6fb4522aedcb2bdd04276b3"
+      "sha256": "3e524f53725d4b54fe46950cc125e0d00f43271b7c24daf367213b1438b64c51"
     },
     {
       "file": "App.tsx",
-      "sha256": "599f320bb021ccb9b1d3156a2f10d16c2e591af7dd756e70a20afb47713d5608"
+      "sha256": "48cb2ab8dec3dfac80ae7c8e1bbef3ea907580323b2c5e0592e6972967a60e83"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "88cfd20959cf969b9298c10a7e582fa2e93e442e9effcf717e417753a68bcb54"
+      "sha256": "ec19306227ab8ccc3eb2a08e028f3070aa3a6dc362786364c4b6287536f2d5f7"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 33838,
+      "bytes": 34140,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 32552,
+      "bytes": 31658,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 24316,
+      "bytes": 25211,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 69096,
+      "bytes": 72305,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 76648,
+      "bytes": 75749,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 77730,
+      "bytes": 76188,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 95,
+      "checkedCount": 96,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 95,
+      "checkedCount": 96,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1366,6 +1366,7 @@
           "query result fills single-edit inputs",
           "query clear notice confirms cleared query fields",
           "unknown color query shows an explicit empty state",
+          "unknown color query echoes the unmatched user input",
           "unknown color query shows no stock status"
         ],
         "screenshotCount": 4,

@@ -1471,6 +1471,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("Z999");
   await expect(queryResult).toContainText("未找到该色号");
+  await expect(queryResult).toContainText("输入：MARD Z999");
   await expect(queryResult).toContainText("无法判断库存状态");
   await expect(queryResult).toContainText("-");
   await expect(page.getByLabel("查询颜色图纸需求")).toHaveCount(0);
@@ -1752,6 +1753,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query inputs can be cleared from the result card",
         "query clear notice confirms cleared query fields",
         "unknown color query shows an explicit empty state",
+        "unknown color query echoes the unmatched user input",
         "unknown color query shows no stock status",
         "reselecting the active account preserves transient inventory inputs",
         "account creation save failure keeps typed name and active account",
