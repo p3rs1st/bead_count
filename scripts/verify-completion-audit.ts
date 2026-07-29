@@ -4013,6 +4013,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     `${caseId} notes template must keep evidence boundary explicit`,
   );
   assert(
+    nativeDeviceTemplateText.includes("Evidence reviewed:"),
+    `${caseId} notes template must include evidence reviewed summary`,
+  );
+  assert(
     nativeDeviceTemplateText.includes("Reviewed evidence files:"),
     `${caseId} notes template must include reviewed evidence section`,
   );
@@ -4254,6 +4258,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
     nativeCaseTemplateText.includes("Do not list this template as passed evidence"),
     `${caseId} native case capture notes template must keep evidence boundary explicit`,
+  );
+  assert(
+    nativeCaseTemplateText.includes("Evidence reviewed:"),
+    `${caseId} native case capture notes template must include evidence reviewed summary`,
   );
   assert(
     nativeCaseTemplateText.includes("Reviewed evidence files:"),

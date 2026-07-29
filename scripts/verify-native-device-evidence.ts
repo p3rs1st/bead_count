@@ -536,6 +536,7 @@ for (const [caseId, templatePath] of Object.entries(report.caseNoteTemplates)) {
   assert(existsSync(path.join(process.cwd(), templatePath)), `${caseId} notes template was not written`);
   const templateText = readFileSync(path.join(process.cwd(), templatePath), "utf8");
   assert(templateText.includes("Do not list this template as passed evidence"), `${caseId} template must keep evidence boundary explicit`);
+  assert(templateText.includes("Evidence reviewed:"), `${caseId} template must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${caseId} template must include reviewed evidence section`);
   assert(templateText.includes("E1:"), `${caseId} template must include E-numbered required evidence prompts`);
   assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} template must point to the real notes evidence name`);

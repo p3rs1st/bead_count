@@ -679,6 +679,7 @@ for (const caseId of manualCaseIds) {
   assert(existsSync(path.join(process.cwd(), report.notesTemplates[caseId])), `${caseId} notes template was not written`);
   const templateText = readFileSync(path.join(process.cwd(), report.notesTemplates[caseId]), "utf8");
   assert(templateText.includes("Do not list this template as passed evidence"), `${caseId} notes template must keep evidence boundary explicit`);
+  assert(templateText.includes("Evidence reviewed:"), `${caseId} notes template must include evidence reviewed summary`);
   assert(templateText.includes("Reviewed evidence files:"), `${caseId} notes template must include reviewed evidence section`);
   assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} notes template must point to the passed notes evidence name`);
 }
