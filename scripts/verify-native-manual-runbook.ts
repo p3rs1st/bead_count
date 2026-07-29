@@ -480,6 +480,10 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     `${manualCase.id} draft evidence must include case-specific notes`,
   );
   assert(
+    result.observations.includes("Evidence reviewed"),
+    `${manualCase.id} draft observations must prompt for evidence reviewed summary`,
+  );
+  assert(
     result.observations.includes("Reviewed evidence files"),
     `${manualCase.id} draft observations must prompt for reviewed evidence files`,
   );
@@ -814,6 +818,10 @@ for (const manualCase of plan.cases) {
     draftReport.requiredEvidenceChecklist[manualCase.id],
     draftResultByCase.get(manualCase.id)?.requiredEvidenceChecklist,
     `${manualCase.id} draft report must expose the same required evidence checklist as the draft`,
+  );
+  assert(
+    draftReport.observations[manualCase.id]?.includes("Evidence reviewed"),
+    `${manualCase.id} draft report observations must prompt for evidence reviewed summary`,
   );
   assert(
     draftReport.observations[manualCase.id]?.includes("Reviewed evidence files"),

@@ -4604,6 +4604,10 @@ for (const caseId of expectedNativeDeviceCaseIds) {
   const prompts = nativeManualDraftReport.requiredOutcomeNotes[caseId];
   assert(prompts?.length >= 2, `${caseId} native manual result draft must expose required outcome prompts`);
   assert(
+    nativeManualDraftReport.observations[caseId]?.includes("Evidence reviewed"),
+    `${caseId} native manual result draft observations must prompt for evidence reviewed summary`,
+  );
+  assert(
     nativeManualDraftReport.observations[caseId]?.includes("Reviewed evidence files"),
     `${caseId} native manual result draft observations must prompt for reviewed evidence files`,
   );

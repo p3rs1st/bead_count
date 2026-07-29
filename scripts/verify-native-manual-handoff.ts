@@ -305,6 +305,10 @@ for (const result of draft.results) {
     `${result.caseId} draft must include the passed notes evidence path`,
   );
   assert(
+    result.observations.includes("Evidence reviewed"),
+    `${result.caseId} draft observations must prompt for evidence reviewed summary`,
+  );
+  assert(
     result.observations.includes("Reviewed evidence files"),
     `${result.caseId} draft observations must prompt for reviewed evidence files`,
   );
@@ -326,6 +330,10 @@ for (const result of draft.results) {
     result.requiredOutcomeNotes.length >= 2 &&
       draftReport.requiredOutcomeNotes[result.caseId]?.length === result.requiredOutcomeNotes.length,
     `${result.caseId} required outcome prompts must be mirrored in the draft report`,
+  );
+  assert(
+    draftReport.observations[result.caseId]?.includes("Evidence reviewed"),
+    `${result.caseId} draft report observations must prompt for evidence reviewed summary`,
   );
   assert(
     draftReport.observations[result.caseId]?.includes("Reviewed evidence files"),

@@ -330,7 +330,7 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
     captureCommands: suggestedCaptureCommandsByCase[manualCase.id],
     requiredEvidenceChecklist: buildRequiredEvidenceChecklist(manualCase),
     requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
-    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.`,
+    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.`,
   };
 });
 
