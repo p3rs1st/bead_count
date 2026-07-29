@@ -1577,7 +1577,7 @@ export default function App() {
     setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\n'));
     setBatchDelta('');
     setTab('inventory');
-    notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${totalReplenish} 个。`, 'info');
+    notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${totalReplenish} 个。补齐后库存 ${totalBeads + totalReplenish} 个。`, 'info');
   };
 
   const onImportExcel = async () => {
@@ -2901,7 +2901,7 @@ export default function App() {
                 {lowStockTotal ? (
                   <Text style={styles.note}>
                     {lowStockReplenishTotal > 0
-                      ? `补到 ${lowStockTarget} 个还需 ${lowStockReplenishTotal} 个。`
+                      ? `补到 ${lowStockTarget} 个还需 ${lowStockReplenishTotal} 个，补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`
                       : '阈值内颜色均已达到补货目标。'}
                   </Text>
                 ) : null}

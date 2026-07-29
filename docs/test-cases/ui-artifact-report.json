@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T21:42:11.135Z",
+  "generatedAt": "2026-07-29T21:47:50.954Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2cb77c7b373a9c09749bdd360144976f33ecabb0ae95b18c2cd878a21e2d5823"
+      "sha256": "9b3c8fbf1828a046c0ed30e7370efadbafe55c22a1ba50db6c676b864eda2467"
     },
     {
       "file": "App.tsx",
-      "sha256": "3a34a70660a984f9b8368c4d43710af46db8059107fcec4f030cc299a1b6bfff"
+      "sha256": "3f0493e52dee12d2c214100aeb52ca7974d8e3ea805887b0f4c80630d88d157f"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d2b6ee925b0b910985e854117832e1deed87aab62f9d977845a0c27b93a7fb47"
+      "sha256": "4bfa670ef5263565d3a30c3a461c319f4ddd7304e4f8df27e8f7bf25f688fcfe"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35125,
+      "bytes": 35042,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31099,
+      "bytes": 31093,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 30045,
+      "bytes": 31295,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 85329,
+      "bytes": 86020,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 77448,
+      "bytes": 75791,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456387,
+      "bytes": 464044,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 118,
+      "checkedCount": 120,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 118,
+      "checkedCount": 120,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -954,7 +954,7 @@
         ],
         "disabledControl": "批量应用",
         "completionFeedback": "库存已更新",
-        "sourceCheckCount": 57
+        "sourceCheckCount": 59
       },
       {
         "id": "backup-export",
@@ -1325,6 +1325,7 @@
           "fractional and zero shared batch quantities preserve inventory",
           "low stock warning highlights colors at or below threshold",
           "low stock warning shows total replenishment amount",
+          "low stock warning shows inventory total after replenishment",
           "low stock warning shows per-color replenishment amount",
           "low stock warning caps long lists and summarizes hidden low-stock colors",
           "low stock warning hides replenishment action when every threshold color is already at target",
@@ -1334,6 +1335,7 @@
           "fractional low stock replenishment target shows default-value hint",
           "low stock warning can generate replenishment batch rows",
           "low stock replenishment notice summarizes target and total amount",
+          "low stock replenishment notice shows inventory total after replenishment",
           "low stock replenishment action exposes an explicit batch-fill label",
           "low stock replenishment action closes pending color suggestions",
           "data overview low-stock fill returns to inventory batch input",
