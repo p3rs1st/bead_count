@@ -234,6 +234,32 @@ const describeAccountSearchMatch = (
   return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';
 };
 
+const describePatternSearchMatch = (
+  pattern: Pattern,
+  searchTerm: string,
+  normalizedNameSearch: string,
+  normalizedMardSearch: string,
+  normalizedCocoSearch: string,
+) => {
+  if (!searchTerm.trim()) {
+    return '';
+  }
+  const matches: string[] = [];
+  if (normalizedNameSearch && pattern.name.toLowerCase().includes(normalizedNameSearch)) {
+    matches.push(`图纸名 ${pattern.name}`);
+  }
+  const matchedBead = (normalizedMardSearch || normalizedCocoSearch)
+    ? pattern.beads.find((bead) => (
+      normalizeMardCode(bead.mard).includes(normalizedMardSearch) ||
+      normalizeCocoCode(bead.coco).includes(normalizedCocoSearch)
+    ))
+    : undefined;
+  if (matchedBead) {
+    matches.push(`色号 ${displayCode(matchedBead.mard, matchedBead.coco)}`);
+  }
+  return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';
+};
+
 const looksLikeAmount = (value: string) =>
   /^[-+]?(?:\d+|\d*\.\d+)$/.test(value.trim());
 
@@ -2954,6 +2980,15 @@ export default function App() {
               const shortage = canDeduct ? getPatternShortage(activeData.inventory, pattern.beads) : [];
               const missingTotal = totalMissingBeads(shortage);
               const patternTotal = totalPatternBeads(pattern);
+              const patternSearchMatchText = hasPatternSearch
+                ? describePatternSearchMatch(
+                  pattern,
+                  patternSearchTerm,
+                  normalizedPatternNameSearch,
+                  normalizedPatternMardSearch,
+                  normalizedPatternCocoSearch,
+                )
+                : '';
               return (
                 <View key={pattern.id} style={styles.patternCard}>
                   {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
@@ -2964,6 +2999,9 @@ export default function App() {
                       {pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''}
                       {` · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
                     </Text>
+                    {patternSearchMatchText ? (
+                      <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
+                    ) : null}
                     {canInspect ? (
                       <Text style={styles.itemMeta}>总用量 {patternTotal} 个</Text>
                     ) : null}
@@ -4346,6 +4384,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   accountSearchMatchText: {
+    marginTop: 5,
+    color: '#285B3D',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  patternSearchMatchText: {
     marginTop: 5,
     color: '#285B3D',
     fontSize: 12,

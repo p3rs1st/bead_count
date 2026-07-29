@@ -995,6 +995,14 @@ const expectedLowStockTargetValidationEvidence = [
     sourceCheckCount: 7,
     reportCount: 2,
   },
+  {
+    id: "pattern-search-match-summary",
+    requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
+    reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+    checkedItem: "pattern search result cards show the matched pattern name or color source",
+    sourceCheckCount: 6,
+    reportCount: 2,
+  },
 ];
 const expectedFeatureEntryEvidence = [
   {
@@ -1138,6 +1146,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list search narrows cards by pattern name",
       "pattern list search narrows cards by recognized COCO code",
       "pattern list search combines with readiness filters",
+      "pattern search result cards show the matched pattern name or color source",
       "pattern list search empty state is explicit",
       "pattern list search can be cleared",
       "pattern detail rows show current stock and shortage",

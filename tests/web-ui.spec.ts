@@ -3000,13 +3000,15 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +4");
   await page.getByText("图纸", { exact: true }).click();
   await expect(patternSearchInput).toHaveValue("不足");
-  await expect(currentPatternList.getByText("库存不足图纸")).toBeVisible();
+  await expect(currentPatternList.getByText("库存不足图纸", { exact: true })).toBeVisible();
+  await expect(currentPatternList.getByText("匹配：图纸名 库存不足图纸", { exact: true })).toBeVisible();
   await expect(currentPatternList.getByText("库存充足图纸")).toHaveCount(0);
   await expect(clearPatternSearchButton).not.toHaveAttribute("aria-disabled", "true");
   await patternSearchInput.fill("h7");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 搜索：H07 · 1 张 · 总用量 10 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
-  await expect(currentPatternList.getByText("库存不足图纸")).toBeVisible();
+  await expect(currentPatternList.getByText("库存不足图纸", { exact: true })).toBeVisible();
+  await expect(currentPatternList.getByText("匹配：色号 M C5 / C H07", { exact: true })).toBeVisible();
   await expect(currentPatternList.getByText("库存充足图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 搜索：h7 · 0 张 · 总用量 0 个");
@@ -3020,7 +3022,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 1 张 · 总用量 20 个");
   await expect(patternFilterSummary).toContainText("合并制作库存充足");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
-  await expect(currentPatternList.getByText("库存充足图纸")).toBeVisible();
+  await expect(currentPatternList.getByText("库存充足图纸", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "显示可开工图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 1 张 · 总用量 20 个");
   await expect(patternFilterSummary).toContainText("合并制作库存充足");
@@ -3396,6 +3398,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern list search narrows cards by pattern name",
         "pattern list search narrows cards by recognized COCO code",
         "pattern list search combines with readiness filters",
+        "pattern search result cards show the matched pattern name or color source",
         "pattern list search empty state is explicit",
         "pattern list search can be cleared",
         "pattern detail rows show current stock and shortage",

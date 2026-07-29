@@ -267,6 +267,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern list search narrows cards by pattern name",
     "pattern list search narrows cards by recognized COCO code",
     "pattern list search combines with readiness filters",
+    "pattern search result cards show the matched pattern name or color source",
     "pattern list search empty state is explicit",
     "pattern list search can be cleared",
     "pattern detail rows show current stock and shortage",
@@ -1286,6 +1287,21 @@ const accountSearchMatchCoverage = {
   ],
 } as const;
 
+const patternSearchMatchCoverage = {
+  id: "pattern-search-match-summary",
+  requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
+  reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+  checkedItem: "pattern search result cards show the matched pattern name or color source",
+  sourceChecks: [
+    "const describePatternSearchMatch = (",
+    "matches.push(`图纸名 ${pattern.name}`);",
+    "matches.push(`色号 ${displayCode(matchedBead.mard, matchedBead.coco)}`);",
+    "return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';",
+    "const patternSearchMatchText = hasPatternSearch",
+    "styles.patternSearchMatchText",
+  ],
+} as const;
+
 const featureEntryCoverage: FeatureEntryCoverage[] = [
   {
     id: "inventory-view",
@@ -1424,6 +1440,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "pattern list search narrows cards by pattern name",
       "pattern list search narrows cards by recognized COCO code",
       "pattern list search combines with readiness filters",
+      "pattern search result cards show the matched pattern name or color source",
       "pattern list search empty state is explicit",
       "pattern list search can be cleared",
       "pattern detail rows show current stock and shortage",
@@ -2021,6 +2038,29 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   checkedItem: accountSearchMatchCoverage.checkedItem,
   sourceCheckCount: accountSearchMatchCoverage.sourceChecks.length,
   reportCount: accountSearchMatchCoverage.reports.length,
+});
+
+for (const sourceCheck of patternSearchMatchCoverage.sourceChecks) {
+  assert(
+    appSource.includes(sourceCheck),
+    `${patternSearchMatchCoverage.id} source check is missing: ${sourceCheck}`,
+  );
+}
+for (const reportFileName of patternSearchMatchCoverage.reports) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `${patternSearchMatchCoverage.id} report is missing: ${reportFileName}`);
+  assert(
+    report.checked?.includes(patternSearchMatchCoverage.checkedItem),
+    `${reportFileName} does not include pattern search match summary coverage`,
+  );
+}
+summary.interactionEvidence.lowStockTargetValidation.push({
+  id: patternSearchMatchCoverage.id,
+  requirement: patternSearchMatchCoverage.requirement,
+  reports: [...patternSearchMatchCoverage.reports],
+  checkedItem: patternSearchMatchCoverage.checkedItem,
+  sourceCheckCount: patternSearchMatchCoverage.sourceChecks.length,
+  reportCount: patternSearchMatchCoverage.reports.length,
 });
 
 for (const item of featureEntryCoverage) {
