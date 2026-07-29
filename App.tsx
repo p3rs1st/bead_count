@@ -1454,7 +1454,7 @@ export default function App() {
       setPatternActionId((current) => current === pattern.id ? null : current);
       setSelectedPattern((current) => current?.id === pattern.id ? null : current);
       setZoomedPattern((current) => current?.id === pattern.id ? null : current);
-      notify('图纸已删除', pattern.name);
+      notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${totalPatternBeads(pattern)} 个图纸用量，库存未改变。`);
     });
   };
 

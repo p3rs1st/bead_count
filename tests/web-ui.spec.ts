@@ -2734,6 +2734,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(deletePatternButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消删除图纸")).toHaveAttribute("aria-disabled", "true");
   await expect(operationNotice(page)).toContainText("图纸已删除");
+  await expect(operationNotice(page)).toContainText("库存不足图纸 · 已删除 1 色、10 个图纸用量，库存未改变。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 删除")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
@@ -2798,6 +2799,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete save failure keeps confirmation open and restores pattern list",
         "pattern delete shows busy state while local persistence is pending",
         "pattern delete cancel is disabled while local persistence is pending",
+        "pattern delete completion summarizes removed usage and unchanged inventory",
         "visible completion notices after pattern actions",
       ],
       dialogMessages,

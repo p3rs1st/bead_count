@@ -255,6 +255,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern delete save failure keeps confirmation open and restores pattern list",
     "pattern delete shows busy state while local persistence is pending",
     "pattern delete cancel is disabled while local persistence is pending",
+    "pattern delete completion summarizes removed usage and unchanged inventory",
     "visible completion notices after pattern actions",
   ],
   "pattern-import-report": [
@@ -819,6 +820,7 @@ const busyProtectedActionCoverage = [
       "const describeDeltaImpact = (deltas: BeadDelta[]) =>",
       "notify(force ? '已强制扣减' : '已扣减', `已扣减 ${describeDeltaImpact(deductedDeltas)}。`);",
       "notify('已回退图纸', `已回退 ${describeDeltaImpact(rollbackDeltas)}。`);",
+      "notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${totalPatternBeads(pattern)} 个图纸用量，库存未改变。`);",
       "await runBusy('保存图纸'",
     ],
   },
