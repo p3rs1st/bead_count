@@ -68,6 +68,7 @@ const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.curren
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
 const bottomTabsHeight = 72 + bottomSafeInset;
 const defaultLowStockTarget = 10;
+const queryPatternDemandPreviewLimit = 2;
 const patternActionShortagePreviewLimit = 5;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
@@ -941,6 +942,7 @@ export default function App() {
       totalRequired,
       combinedMissing: Math.max(0, totalRequired - queryInventoryCount),
       shortagePatternCount: rows.filter((item) => item.missing > 0).length,
+      hiddenPatternCount: Math.max(0, rows.length - queryPatternDemandPreviewLimit),
     };
   }, [activeData.patterns, queryColor, queryInventoryCount]);
   const singlePreview = useMemo(() => {
@@ -2488,11 +2490,16 @@ export default function App() {
                           ? `按全部制作还缺 ${queryPatternDemand.combinedMissing} 个${queryPatternDemand.shortagePatternCount ? ` · ${queryPatternDemand.shortagePatternCount} 张单独制作会缺` : ''}`
                           : '按全部制作库存充足'}
                       </Text>
-                      {queryPatternDemand.rows.slice(0, 2).map((item) => (
+                      {queryPatternDemand.rows.slice(0, queryPatternDemandPreviewLimit).map((item) => (
                         <Text key={item.id} style={styles.queryPatternDemandMeta}>
                           {item.name} 需 {item.required} 个 · {item.missing ? `单张缺 ${item.missing}` : '单张充足'}
                         </Text>
                       ))}
+                      {queryPatternDemand.hiddenPatternCount ? (
+                        <Text style={styles.queryPatternDemandMoreText}>
+                          还有 {queryPatternDemand.hiddenPatternCount} 张相关图纸未展开，补图纸会按全部需求填入。
+                        </Text>
+                      ) : null}
                     </>
                   ) : null}
                 </View>
@@ -4235,6 +4242,12 @@ const styles = StyleSheet.create({
     color: '#52616F',
     fontSize: 12,
     fontWeight: '700',
+    lineHeight: 17,
+  },
+  queryPatternDemandMoreText: {
+    color: '#52616F',
+    fontSize: 12,
+    fontWeight: '600',
     lineHeight: 17,
   },
   listItem: {

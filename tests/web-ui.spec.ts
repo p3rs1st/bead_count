@@ -260,6 +260,36 @@ const longPatternShortageState = {
   },
 };
 
+const longQueryDemandState = {
+  activeAccountId: "acct_long_query",
+  accounts: [
+    { id: "acct_long_query", name: "长需求账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_long_query: {
+      inventory: [
+        { id: "C5", mard: "C5", coco: "H07", count: 2, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [12, 10, 8, 6].map((count, index) => ({
+        id: `pattern_query_demand_${index + 1}`,
+        name: `查询需求图纸${index + 1}`,
+        imageUri: TEST_GRID_PATTERN_IMAGE_URI,
+        importedAt: "2026-07-27T00:00:00.000Z",
+        beads: [
+          { key: "C5::H07", mard: "C5", coco: "H07", count, colorHex: "#06ABE3" },
+        ],
+        status: "available",
+        recognitionStatus: "success",
+        recognition: {
+          method: "grid-color-count",
+          confidence: "medium",
+          note: "查询颜色长需求测试。",
+        },
+      })),
+    },
+  },
+};
+
 const patternRerunState = {
   ...patternActionState,
   dataByAccount: {
@@ -1564,6 +1594,25 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("还有 213 色低库存未展开，补货按钮会一并填入。");
   await expect(page.getByRole("button", { name: "填入低库存补货到批量输入" })).toBeVisible();
 
+  await page.evaluate(({ storageKey, state }) => {
+    window.localStorage.setItem(storageKey, JSON.stringify(state));
+  }, { storageKey: STORAGE_KEY, state: longQueryDemandState });
+  await page.goto("/");
+  await page.getByPlaceholder("mard").nth(1).fill("C5");
+  await expect(queryResult).toContainText("C5 / H07");
+  const longQueryPatternDemand = page.getByLabel("查询颜色图纸需求");
+  await expect(longQueryPatternDemand).toContainText("4 张未扣减图纸共需 36 个");
+  await expect(longQueryPatternDemand).toContainText("按全部制作还缺 34 个 · 4 张单独制作会缺");
+  await expect(longQueryPatternDemand).toContainText("查询需求图纸1 需 12 个 · 单张缺 10");
+  await expect(longQueryPatternDemand).toContainText("查询需求图纸2 需 10 个 · 单张缺 8");
+  await expect(longQueryPatternDemand).toContainText("还有 2 张相关图纸未展开，补图纸会按全部需求填入。");
+  await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
+  await expect(operationNotice(page)).toContainText("已填入图纸缺口");
+  await expect(operationNotice(page)).toContainText("M C5 / C H07 按当前未扣减图纸还缺 34 个。");
+  await expect(batchCodesInput(page)).toHaveValue("C5 H07 34");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +34");
+
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-direct-actions.png`),
     fullPage: true,
@@ -1646,6 +1695,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result shows when no active pattern needs the color",
         "query result shows exact replenishment amount",
         "query result can fill replenishment batch row",
+        "query result caps long pattern demand lists and summarizes hidden related patterns",
         "query result fills single-edit inputs",
         "query inputs can be cleared from the result card",
         "query clear notice confirms cleared query fields",
