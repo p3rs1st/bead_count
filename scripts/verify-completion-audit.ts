@@ -2712,6 +2712,15 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     captureCommandCount: number;
     nextActionCount: number;
   };
+  nextActions: Array<{
+    id: string;
+    category: string;
+    missingEvidenceCount: number;
+    missingRequiredEvidenceCount: number;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    readyForResultEntry: string;
+  }>;
   preparationCommands: string[];
   executionChecklist: {
     file: string;
@@ -5583,8 +5592,18 @@ assert.equal(
 );
 assert.equal(
   nativeManualExecutionQueueReport.totals.nextActionCount,
-  nativeManualExecutionQueueReport.caseQueue.length,
+  nativeManualExecutionQueueReport.nextActions.length,
   "native manual execution queue next action count must match case queue",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.nextActions.length,
+  nativeManualExecutionQueueReport.caseQueue.length,
+  "native manual execution queue next actions must cover every case",
+);
+assert.deepEqual(
+  nativeManualExecutionQueueReport.nextActions,
+  nativeManualNextCaseActions,
+  "native manual execution queue next actions must match evidence gap next-case actions",
 );
 assert(nativeManualExecutionQueueReport.totals.captureCommandCount >= nativeManualExecutionQueueReport.caseQueue.length, "native manual execution queue must include capture commands");
 assert(
@@ -5614,6 +5633,7 @@ assert.equal(
 );
 assert(
   nativeManualExecutionQueueChecklist.includes("# Native Manual Execution Queue") &&
+    nativeManualExecutionQueueChecklist.includes("## Next Actions") &&
     nativeManualExecutionQueueChecklist.includes("## Preparation") &&
     nativeManualExecutionQueueChecklist.includes("## Cases") &&
     nativeManualExecutionQueueChecklist.includes("## Finalization") &&
@@ -5639,8 +5659,10 @@ assert.equal(
 for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   const caseGap = nativeManualEvidenceGapsReport.caseGaps.find((gap) => gap.id === queueCase.id);
   const handoffCase = nativeManualHandoffReport.caseHandoff.find((handoff) => handoff.id === queueCase.id);
+  const nextAction = nativeManualExecutionQueueReport.nextActions.find((action) => action.id === queueCase.id);
   assert(caseGap, `${queueCase.id} execution queue entry must match evidence gap`);
   assert(handoffCase, `${queueCase.id} execution queue entry must match handoff`);
+  assert(nextAction, `${queueCase.id} execution queue entry must have a next action`);
   assert.equal(queueCase.category, caseGap.category, `${queueCase.id} execution queue category mismatch`);
   assert.equal(queueCase.requiredEvidenceCount, caseGap.requiredEvidenceCount, `${queueCase.id} execution queue required evidence mismatch`);
   assert.equal(queueCase.draftEvidenceCount, caseGap.draftEvidenceCount, `${queueCase.id} execution queue draft evidence mismatch`);
@@ -5655,8 +5677,12 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   assert.equal(queueCase.nextCaptureCommand, caseGap.nextCaptureCommand, `${queueCase.id} execution queue next command mismatch`);
   assert.equal(queueCase.notesTemplate, caseGap.notesTemplate, `${queueCase.id} execution queue notes template mismatch`);
   assert.equal(queueCase.readyForResultEntry, caseGap.readyForResultEntry, `${queueCase.id} execution queue readiness mismatch`);
+  assert.equal(nextAction.nextCaptureCommand, queueCase.nextCaptureCommand, `${queueCase.id} next action command must match queue case`);
+  assert.equal(nextAction.notesTemplate, queueCase.notesTemplate, `${queueCase.id} next action notes template must match queue case`);
   assert(
     nativeManualExecutionQueueChecklist.includes(`### ${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
+      nativeManualExecutionQueueChecklist.includes(`${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
+      nativeManualExecutionQueueChecklist.includes(`- Capture: \`${queueCase.nextCaptureCommand}\``) &&
       nativeManualExecutionQueueChecklist.includes(`First capture command: \`${queueCase.nextCaptureCommand}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Notes template: \`${queueCase.notesTemplate}\``),
     `${queueCase.id} execution queue checklist entry is missing or stale`,

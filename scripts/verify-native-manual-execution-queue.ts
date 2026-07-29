@@ -228,12 +228,32 @@ const caseQueue = requiredCases.map((manualCase) => {
 });
 
 const allCaptureCommands = caseQueue.flatMap((manualCase) => manualCase.allCaptureCommands);
+const nextActions = caseQueue.map((manualCase) => ({
+  id: manualCase.id,
+  category: manualCase.category,
+  missingEvidenceCount: manualCase.missingEvidenceCount,
+  missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
+  nextCaptureCommand: manualCase.nextCaptureCommand,
+  notesTemplate: manualCase.notesTemplate,
+  readyForResultEntry: manualCase.readyForResultEntry,
+}));
 assertUnique("native/manual capture commands", allCaptureCommands);
 assert.equal(
   caseQueue.reduce((total, manualCase) => total + manualCase.missingEvidenceCount, 0),
   evidenceGapsReport.totals.missingEvidence,
   "execution queue missing evidence total must match gap report",
 );
+assert.deepEqual(
+  nextActions.map((action) => action.id),
+  requiredCaseIds,
+  "execution queue next actions must preserve required case order",
+);
+for (const action of nextActions) {
+  assert(action.missingEvidenceCount > 0, `${action.id} next action must still show missing evidence`);
+  assert(action.missingRequiredEvidenceCount > 0, `${action.id} next action must still show missing required evidence`);
+  assert(action.nextCaptureCommand.includes(`CASE_ID=${action.id}`), `${action.id} next action command must include CASE_ID`);
+  assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next action must remain blocked by missing files`);
+}
 
 const buildCommandBlock = (commands: readonly string[]) => ["```bash", ...commands, "```"];
 const checklistLines = [
@@ -245,6 +265,18 @@ const checklistLines = [
   `Required cases: ${caseQueue.length}`,
   `Missing evidence files: ${evidenceGapsReport.totals.missingEvidence}`,
   `Capture commands: ${allCaptureCommands.length}`,
+  "",
+  "## Next Actions",
+  "",
+  ...nextActions.flatMap((action, index) => [
+    `${index + 1}. ${action.id}`,
+    `   - Category: ${action.category}`,
+    `   - Missing evidence: ${action.missingEvidenceCount}`,
+    `   - Missing required prompts: ${action.missingRequiredEvidenceCount}`,
+    `   - Capture: \`${action.nextCaptureCommand}\``,
+    `   - Notes: \`${action.notesTemplate}\``,
+    `   - Result entry: ${action.readyForResultEntry}`,
+  ]),
   "",
   "## Preparation",
   "",
@@ -305,8 +337,9 @@ const report = {
     caseCount: caseQueue.length,
     missingEvidence: evidenceGapsReport.totals.missingEvidence,
     captureCommandCount: allCaptureCommands.length,
-    nextActionCount: caseQueue.length,
+    nextActionCount: nextActions.length,
   },
+  nextActions,
   preparationCommands,
   executionChecklist: {
     file: path.relative(process.cwd(), CHECKLIST_OUTPUT_PATH),

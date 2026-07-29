@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T22:28:37.740Z",
+  "generatedAt": "2026-07-29T22:32:12.552Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "f5ce7b99b9541fa9fee2779db664568f76bdd93750a32307b865227bcc69aef1"
+      "sha256": "e6ed78e64c16a55df0b293a7aaddd4a1c9517e4119adc94b2f6d0ade62de87da"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,15 +11,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "48abd713478871f6451772b92d86174c0837e988706b35d77807aafbc1bd5cbb"
+      "sha256": "035dd56b93e16990abbe167364607c750f6f0afb999c1178be4d76bf78a43a86"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "40a3f58414a4e139fd738b61ee077d6b5e6f261bd9d78f58e48a24d0784d8327"
+      "sha256": "792834bc1a88264a8e085d0926dec029be84a8b07d1161a7f6979ab74c5c1aeb"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "cbe4e9f331fe4ee28ec8df8c1d441c5d4e20d730deda132ae04d251e99caabf7"
+      "sha256": "01c958c3d810037e8087df10642d7d32bc66246bd8457494a9ccfc7863f17897"
     }
   ],
   "passed": true,
@@ -45,6 +45,80 @@
     "captureCommandCount": 31,
     "nextActionCount": 8
   },
+  "nextActions": [
+    {
+      "id": "native-pattern-generated-grid",
+      "category": "native-pattern-import",
+      "missingEvidenceCount": 14,
+      "missingRequiredEvidenceCount": 4,
+      "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "category": "native-pattern-import",
+      "missingEvidenceCount": 14,
+      "missingRequiredEvidenceCount": 5,
+      "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-excel-import",
+      "category": "native-inventory-import",
+      "missingEvidenceCount": 22,
+      "missingRequiredEvidenceCount": 6,
+      "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-backup-import",
+      "category": "native-backup",
+      "missingEvidenceCount": 42,
+      "missingRequiredEvidenceCount": 11,
+      "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-export-share-sheets",
+      "category": "native-export",
+      "missingEvidenceCount": 22,
+      "missingRequiredEvidenceCount": 6,
+      "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "category": "native-responsiveness",
+      "missingEvidenceCount": 21,
+      "missingRequiredEvidenceCount": 8,
+      "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-zoom-gesture",
+      "category": "native-gesture",
+      "missingEvidenceCount": 22,
+      "missingRequiredEvidenceCount": 6,
+      "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "human-visual-review",
+      "category": "manual-visual-review",
+      "missingEvidenceCount": 18,
+      "missingRequiredEvidenceCount": 8,
+      "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "readyForResultEntry": "missing_evidence_files"
+    }
+  ],
   "preparationCommands": [
     "npm run test:native-device-evidence",
     "npm run test:native-fixture-staging",
@@ -54,7 +128,7 @@
   ],
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
-    "lineCount": 459,
+    "lineCount": 518,
     "caseCount": 8,
     "captureCommandCount": 31
   },

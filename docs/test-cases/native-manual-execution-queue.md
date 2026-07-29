@@ -7,6 +7,65 @@ Required cases: 8
 Missing evidence files: 175
 Capture commands: 31
 
+## Next Actions
+
+1. native-pattern-generated-grid
+   - Category: native-pattern-import
+   - Missing evidence: 14
+   - Missing required prompts: 4
+   - Capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+   - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
+   - Result entry: missing_evidence_files
+2. native-pattern-downloaded-webp
+   - Category: native-pattern-import
+   - Missing evidence: 14
+   - Missing required prompts: 5
+   - Capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+   - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
+   - Result entry: missing_evidence_files
+3. native-excel-import
+   - Category: native-inventory-import
+   - Missing evidence: 22
+   - Missing required prompts: 6
+   - Capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+   - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
+   - Result entry: missing_evidence_files
+4. native-backup-import
+   - Category: native-backup
+   - Missing evidence: 42
+   - Missing required prompts: 11
+   - Capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+   - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
+   - Result entry: missing_evidence_files
+5. native-export-share-sheets
+   - Category: native-export
+   - Missing evidence: 22
+   - Missing required prompts: 6
+   - Capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+   - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
+   - Result entry: missing_evidence_files
+6. native-runtime-responsiveness
+   - Category: native-responsiveness
+   - Missing evidence: 21
+   - Missing required prompts: 8
+   - Capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+   - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
+   - Result entry: missing_evidence_files
+7. native-zoom-gesture
+   - Category: native-gesture
+   - Missing evidence: 22
+   - Missing required prompts: 6
+   - Capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+   - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
+   - Result entry: missing_evidence_files
+8. human-visual-review
+   - Category: manual-visual-review
+   - Missing evidence: 18
+   - Missing required prompts: 8
+   - Capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+   - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
+   - Result entry: missing_evidence_files
+
 ## Preparation
 
 ```bash
