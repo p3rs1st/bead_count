@@ -2798,6 +2798,12 @@ export default function App() {
                   </Text>
                 </View>
               </View>
+              <View style={styles.dataTransferHint} accessibilityLabel="完整备份导入目标提示">
+                <Text style={styles.dataTransferHintTitle}>导入目标：{activeAccount?.name ?? '未选择账号'}</Text>
+                <Text style={styles.dataTransferHintText}>
+                  备份会合并到当前账号，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。
+                </Text>
+              </View>
             </View>
             <Pressable
               style={[styles.secondaryButton, isBusy && styles.disabledButton]}
@@ -3761,6 +3767,27 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
     lineHeight: 20,
+  },
+  dataTransferHint: {
+    gap: 4,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#C8DED0',
+    backgroundColor: '#F2F8F4',
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  dataTransferHintTitle: {
+    color: '#1E5B36',
+    fontSize: 13,
+    fontWeight: '800',
+    lineHeight: 18,
+  },
+  dataTransferHintText: {
+    color: '#355244',
+    fontSize: 12,
+    fontWeight: '600',
+    lineHeight: 17,
   },
   inventoryGrid: {
     flexDirection: 'row',

@@ -800,6 +800,10 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(dataSummary).toContainText("可开工 0 张 / 需补货 1 张");
   await expect(dataSummary).toContainText("低库存");
   await expect(dataSummary).toContainText("0 色 / 需补 0 个");
+  const transferHint = page.getByLabel("完整备份导入目标提示");
+  await expect(transferHint).toContainText("导入目标：主账号");
+  await expect(transferHint).toContainText("备份会合并到当前账号，其他账号不会被覆盖");
+  await expect(transferHint).toContainText("同色库存按数量累加，图纸会新增到列表顶部");
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
   const beforeInventoryExportFailure = await snapshotActiveAccountData(page);
@@ -901,6 +905,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "data screen shows current export and import target account summary",
         "data screen shows current account pattern readiness summary",
         "data screen shows current account low-stock summary",
+        "data screen explains backup import target and merge behavior",
         "inventory workbook download through UI",
         "inventory workbook downloaded content matches active account",
         "inventory export completion summarizes exported colors and bead totals",
@@ -2232,6 +2237,10 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(page.getByText("备用账号 · 1 色 · 7 个")).toBeVisible();
 
   await page.getByText("数据", { exact: true }).click();
+  const backupTransferHint = page.getByLabel("完整备份导入目标提示");
+  await expect(backupTransferHint).toContainText("导入目标：备用账号");
+  await expect(backupTransferHint).toContainText("其他账号不会被覆盖");
+  await expect(backupTransferHint).toContainText("同色库存按数量累加");
   const beforeBackupImportFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟备份导入保存失败");
   const failedBackupChooserPromise = page.waitForEvent("filechooser");
@@ -2375,6 +2384,8 @@ test("full backup import merges inventory and patterns into the active web accou
       checked: [
         "web file picker opens from the backup import button",
         "backup import button exposes an explicit current-account action label",
+        "data screen explains the active backup import target before file selection",
+        "data screen explains backup import merge behavior before file selection",
         "backup zip fixture imports into the active account",
         "imported inventory merges with existing active-account inventory",
         "imported pattern and image record appear in pattern management",

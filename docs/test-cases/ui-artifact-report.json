@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T10:53:25.046Z",
+  "generatedAt": "2026-07-29T11:02:04.146Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5e729d9b6773b2791341270f94388093869bc0eb4046149a7d711efa3c85ec8e"
+      "sha256": "9d0b4a70752d61db238b2f68841967f2830253627b1897bab6be9e6f0ae46b84"
     },
     {
       "file": "App.tsx",
-      "sha256": "a479c138657e531278fed2bb5779fa07f50ccc379eee8d8967547ef007b43d81"
+      "sha256": "8a9b052bc3d63d22d70d17d08c3d151386823501718f3c86f67d9d1295f16f32"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d162dbc9219bd582f033b4224982042c15e3af9ae5a1a16efd556571bb73f179"
+      "sha256": "a49bb1a4a7f71c8df5f4ebb02b8a3c9ee260f8336749ed868d33eeb2b9261092"
     },
     {
       "file": "src/lib/files.ts",
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 124173,
+      "bytes": 127374,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 25685,
+      "bytes": 23909,
       "width": 1280,
       "height": 900
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464823,
+      "bytes": 457210,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 63224,
+      "bytes": 61852,
       "width": 1081,
       "height": 1999
     }
@@ -189,7 +189,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 28,
+      "checkedCount": 29,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -261,7 +261,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 21,
+      "checkedCount": 23,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -297,7 +297,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 28,
+      "checkedCount": 29,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -369,7 +369,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 21,
+      "checkedCount": 23,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1423,6 +1423,7 @@
           "data screen shows current export and import target account summary",
           "data screen shows current account pattern readiness summary",
           "data screen shows current account low-stock summary",
+          "data screen explains backup import target and merge behavior",
           "inventory workbook download through UI",
           "inventory workbook downloaded content matches active account",
           "inventory export completion summarizes exported colors and bead totals",
@@ -1440,6 +1441,8 @@
           "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
           "web file picker opens from the backup import button",
           "backup import button exposes an explicit current-account action label",
+          "data screen explains the active backup import target before file selection",
+          "data screen explains backup import merge behavior before file selection",
           "backup import completion summarizes imported inventory and pattern totals",
           "backup import save failure restores account data and clears busy state",
           "backup import with missing pattern image keeps pattern and reports image recovery warning",
