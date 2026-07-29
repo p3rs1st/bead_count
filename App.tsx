@@ -1151,6 +1151,10 @@ export default function App() {
       remainingTotal: Math.max(0, totalBeads - actualDeductTotal),
     };
   }, [activeData.inventory, patternAction, totalBeads]);
+  const isPatternShortageFillDisabled = !patternAction || isBusy;
+  const isPatternForceDeductDisabled = !patternAction || isBusy;
+  const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
+  const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
@@ -3759,14 +3763,14 @@ export default function App() {
               </Pressable>
               {patternActionShortage.length ? (
                 <Pressable
-                  style={[styles.secondaryButton, styles.patternActionDialogButton, isBusy && styles.disabledButton]}
-                  disabled={!patternAction || isBusy}
+                  style={[styles.secondaryButton, styles.patternActionDialogButton, isPatternShortageFillDisabled && styles.disabledButton]}
+                  disabled={isPatternShortageFillDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="填入图纸缺口到批量输入"
-                  accessibilityState={{ disabled: !patternAction || isBusy, busy: isBusy }}
+                  accessibilityState={{ disabled: isPatternShortageFillDisabled, busy: isBusy }}
                   onPress={() => patternAction && fillShortageToBatch(patternAction)}
                 >
-                  <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>补齐缺口</Text>
+                  <Text style={[styles.secondaryButtonText, isPatternShortageFillDisabled && styles.disabledButtonText]}>补齐缺口</Text>
                 </Pressable>
               ) : null}
               <Pressable
@@ -3781,14 +3785,14 @@ export default function App() {
               </Pressable>
               {patternActionShortage.length ? (
                 <Pressable
-                  style={[styles.dangerButton, styles.patternActionDialogButton, isBusy && styles.disabledButton]}
-                  disabled={!patternAction || isBusy}
+                  style={[styles.dangerButton, styles.patternActionDialogButton, isPatternForceDeductDisabled && styles.disabledButton]}
+                  disabled={isPatternForceDeductDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="强制扣减图纸库存到零"
-                  accessibilityState={{ disabled: !patternAction || isBusy, busy: isBusy }}
+                  accessibilityState={{ disabled: isPatternForceDeductDisabled, busy: isBusy }}
                   onPress={() => patternAction && deductPattern(patternAction, true)}
                 >
-                  <Text style={[styles.dangerButtonText, isBusy && styles.disabledButtonText]}>数量强制扣减</Text>
+                  <Text style={[styles.dangerButtonText, isPatternForceDeductDisabled && styles.disabledButtonText]}>数量强制扣减</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -3814,14 +3818,14 @@ export default function App() {
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
               <Pressable
-                style={[styles.primaryButton, isBusy && styles.disabledButton]}
+                style={[styles.primaryButton, isPatternRollbackConfirmDisabled && styles.disabledButton]}
                 accessibilityLabel="确认回退图纸库存"
-                disabled={!rollbackPatternTarget || isBusy}
+                disabled={isPatternRollbackConfirmDisabled}
                 accessibilityRole="button"
-                accessibilityState={{ disabled: !rollbackPatternTarget || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isPatternRollbackConfirmDisabled, busy: isBusy }}
                 onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}
               >
-                <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>回退</Text>
+                <Text style={[styles.primaryButtonText, isPatternRollbackConfirmDisabled && styles.disabledButtonText]}>回退</Text>
               </Pressable>
             </View>
           </View>
@@ -3846,14 +3850,14 @@ export default function App() {
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
               <Pressable
-                style={[styles.dangerButton, isBusy && styles.disabledButton]}
+                style={[styles.dangerButton, isPatternDeleteConfirmDisabled && styles.disabledButton]}
                 accessibilityLabel="确认删除图纸"
-                disabled={!deletePatternTarget || isBusy}
+                disabled={isPatternDeleteConfirmDisabled}
                 accessibilityRole="button"
-                accessibilityState={{ disabled: !deletePatternTarget || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isPatternDeleteConfirmDisabled, busy: isBusy }}
                 onPress={() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)}
               >
-                <Text style={[styles.dangerButtonText, isBusy && styles.disabledButtonText]}>删除</Text>
+                <Text style={[styles.dangerButtonText, isPatternDeleteConfirmDisabled && styles.disabledButtonText]}>删除</Text>
               </Pressable>
             </View>
           </View>
