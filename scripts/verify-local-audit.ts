@@ -25,6 +25,7 @@ const sourceSnapshotPaths = [
   "docs/verification.md",
   "package.json",
   "scripts/verify-interaction-feedback.ts",
+  "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
@@ -106,6 +107,12 @@ const steps: Step[] = [
     command: "npm run test:interaction-feedback",
     purpose: "Verify source and saved-Web-report contracts for busy states, completion notices, cancellation notices, and disabled controls.",
     requiredArtifacts: ["docs/test-cases/interaction-feedback-report.json"],
+  },
+  {
+    id: "interactive-accessibility",
+    command: "npm run test:interactive-accessibility",
+    purpose: "Verify interactive controls expose stable labels, roles, and progress semantics.",
+    requiredArtifacts: ["docs/test-cases/interactive-accessibility-report.json"],
   },
   {
     id: "disabled-state-consistency",

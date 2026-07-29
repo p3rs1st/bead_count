@@ -1,0 +1,390 @@
+{
+  "generatedAt": "2026-07-29T18:46:41.330Z",
+  "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-interactive-accessibility.ts",
+      "sha256": "ba5ffad92aeb294cf8b023f0a7668795df987564152b80bdb128123ab6c7892c"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "7727102c8d8d10d9c575cb1dc3c5304120165f7dc1d542d8aad2acb8ea06e2ab"
+    }
+  ],
+  "checkedElementCount": 72,
+  "counts": {
+    "Pressable": 56,
+    "TextInput": 12,
+    "ActivityIndicator": 2,
+    "progressbar": 2
+  },
+  "checkedElements": [
+    {
+      "line": 565,
+      "kind": "Pressable",
+      "label": "`${label} 色号 ${option}`"
+    },
+    {
+      "line": 2539,
+      "kind": "Pressable",
+      "label": "关闭操作通知"
+    },
+    {
+      "line": 2592,
+      "kind": "Pressable",
+      "label": "应用单色库存"
+    },
+    {
+      "line": 2602,
+      "kind": "Pressable",
+      "label": "清空单色编辑"
+    },
+    {
+      "line": 2661,
+      "kind": "Pressable",
+      "label": "编辑查询颜色"
+    },
+    {
+      "line": 2671,
+      "kind": "Pressable",
+      "label": "补齐查询颜色"
+    },
+    {
+      "line": 2681,
+      "kind": "Pressable",
+      "label": "填入查询颜色图纸缺口到批量输入"
+    },
+    {
+      "line": 2691,
+      "kind": "Pressable",
+      "label": "清空查询颜色"
+    },
+    {
+      "line": 2736,
+      "kind": "Pressable",
+      "label": "`填入${collection.label}到批量输入`"
+    },
+    {
+      "line": 2807,
+      "kind": "Pressable",
+      "label": "应用批量库存"
+    },
+    {
+      "line": 2817,
+      "kind": "Pressable",
+      "label": "重置批量输入"
+    },
+    {
+      "line": 2828,
+      "kind": "Pressable",
+      "label": "导入 Excel 库存增删记录"
+    },
+    {
+      "line": 2862,
+      "kind": "Pressable",
+      "label": "重置补货目标"
+    },
+    {
+      "line": 2907,
+      "kind": "Pressable",
+      "label": "填入低库存补货到批量输入"
+    },
+    {
+      "line": 2931,
+      "kind": "Pressable",
+      "label": "filter.accessibilityLabel"
+    },
+    {
+      "line": 2962,
+      "kind": "Pressable",
+      "label": "清空库存搜索"
+    },
+    {
+      "line": 2987,
+      "kind": "Pressable",
+      "label": "`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`"
+    },
+    {
+      "line": 3043,
+      "kind": "Pressable",
+      "label": "清空图纸名称"
+    },
+    {
+      "line": 3058,
+      "kind": "Pressable",
+      "label": "选择图纸图片并识别"
+    },
+    {
+      "line": 3086,
+      "kind": "Pressable",
+      "label": "filter.accessibilityLabel"
+    },
+    {
+      "line": 3117,
+      "kind": "Pressable",
+      "label": "清空图纸搜索"
+    },
+    {
+      "line": 3133,
+      "kind": "Pressable",
+      "label": "填入当前筛选图纸合并缺口到批量输入"
+    },
+    {
+      "line": 3206,
+      "kind": "Pressable",
+      "label": "`${pattern.name} 明细`"
+    },
+    {
+      "line": 3216,
+      "kind": "Pressable",
+      "label": "`${pattern.name} 放大`"
+    },
+    {
+      "line": 3226,
+      "kind": "Pressable",
+      "label": "`${pattern.name} 重新识别`"
+    },
+    {
+      "line": 3236,
+      "kind": "Pressable",
+      "label": "`${pattern.name} 扣减`"
+    },
+    {
+      "line": 3246,
+      "kind": "Pressable",
+      "label": "`${pattern.name} 回退`"
+    },
+    {
+      "line": 3256,
+      "kind": "Pressable",
+      "label": "`${pattern.name} 导出`"
+    },
+    {
+      "line": 3266,
+      "kind": "Pressable",
+      "label": "`${pattern.name} 删除`"
+    },
+    {
+      "line": 3345,
+      "kind": "Pressable",
+      "label": "导出当前账号库存 Excel"
+    },
+    {
+      "line": 3355,
+      "kind": "Pressable",
+      "label": "导出当前账号完整数据备份"
+    },
+    {
+      "line": 3365,
+      "kind": "Pressable",
+      "label": "导入完整数据备份到当前账号"
+    },
+    {
+      "line": 3395,
+      "kind": "Pressable",
+      "label": "清空账号搜索"
+    },
+    {
+      "line": 3453,
+      "kind": "Pressable",
+      "label": "清空重命名账号名称"
+    },
+    {
+      "line": 3465,
+      "kind": "Pressable",
+      "label": "取消重命名账号"
+    },
+    {
+      "line": 3475,
+      "kind": "Pressable",
+      "label": "保存重命名账号"
+    },
+    {
+      "line": 3489,
+      "kind": "Pressable",
+      "label": "`${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`"
+    },
+    {
+      "line": 3527,
+      "kind": "Pressable",
+      "label": "`${account.name} 重命名`"
+    },
+    {
+      "line": 3537,
+      "kind": "Pressable",
+      "label": "`${account.name} 删除`"
+    },
+    {
+      "line": 3568,
+      "kind": "Pressable",
+      "label": "清空新账号名称"
+    },
+    {
+      "line": 3579,
+      "kind": "Pressable",
+      "label": "创建账号并切换"
+    },
+    {
+      "line": 3595,
+      "kind": "Pressable",
+      "label": "`切换到${item.label}页，${tabSummaries[item.key].accessibilityLabel}`"
+    },
+    {
+      "line": 3618,
+      "kind": "Pressable",
+      "label": "关闭图纸明细"
+    },
+    {
+      "line": 3659,
+      "kind": "Pressable",
+      "label": "`${selectedPattern.name} 打开全屏`"
+    },
+    {
+      "line": 3690,
+      "kind": "Pressable",
+      "label": "`${displayCode(bead.mard, bead.coco)} 编辑库存`"
+    },
+    {
+      "line": 3756,
+      "kind": "Pressable",
+      "label": "取消图纸扣减"
+    },
+    {
+      "line": 3767,
+      "kind": "Pressable",
+      "label": "填入图纸缺口到批量输入"
+    },
+    {
+      "line": 3778,
+      "kind": "Pressable",
+      "label": "确认扣减图纸库存"
+    },
+    {
+      "line": 3789,
+      "kind": "Pressable",
+      "label": "强制扣减图纸库存到零"
+    },
+    {
+      "line": 3812,
+      "kind": "Pressable",
+      "label": "取消回退图纸"
+    },
+    {
+      "line": 3822,
+      "kind": "Pressable",
+      "label": "确认回退图纸库存"
+    },
+    {
+      "line": 3844,
+      "kind": "Pressable",
+      "label": "取消删除图纸"
+    },
+    {
+      "line": 3854,
+      "kind": "Pressable",
+      "label": "确认删除图纸"
+    },
+    {
+      "line": 3876,
+      "kind": "Pressable",
+      "label": "取消删除账号"
+    },
+    {
+      "line": 3886,
+      "kind": "Pressable",
+      "label": "确认删除账号"
+    },
+    {
+      "line": 3914,
+      "kind": "Pressable",
+      "label": "关闭全屏图纸"
+    },
+    {
+      "line": 536,
+      "kind": "TextInput",
+      "label": "accessibilityLabel"
+    },
+    {
+      "line": 552,
+      "kind": "TextInput",
+      "label": "`${accessibilityLabel}搜索`"
+    },
+    {
+      "line": 2581,
+      "kind": "TextInput",
+      "label": "单色增删数量"
+    },
+    {
+      "line": 2752,
+      "kind": "TextInput",
+      "label": "批量增删颜色列表"
+    },
+    {
+      "line": 2796,
+      "kind": "TextInput",
+      "label": "批量同增删数量"
+    },
+    {
+      "line": 2852,
+      "kind": "TextInput",
+      "label": "低库存补货目标"
+    },
+    {
+      "line": 2950,
+      "kind": "TextInput",
+      "label": "搜索库存色号"
+    },
+    {
+      "line": 3033,
+      "kind": "TextInput",
+      "label": "图纸名称"
+    },
+    {
+      "line": 3105,
+      "kind": "TextInput",
+      "label": "搜索图纸或色号"
+    },
+    {
+      "line": 3383,
+      "kind": "TextInput",
+      "label": "搜索账号、库存或图纸"
+    },
+    {
+      "line": 3442,
+      "kind": "TextInput",
+      "label": "重命名账号名称"
+    },
+    {
+      "line": 3558,
+      "kind": "TextInput",
+      "label": "新账号名称"
+    },
+    {
+      "line": 2495,
+      "kind": "ActivityIndicator",
+      "label": "启动加载进度指示器"
+    },
+    {
+      "line": 2518,
+      "kind": "ActivityIndicator",
+      "label": "处理进度指示器"
+    },
+    {
+      "line": 2489,
+      "kind": "progressbar",
+      "label": "正在加载本地库存"
+    },
+    {
+      "line": 2512,
+      "kind": "progressbar",
+      "label": "`正在处理：${busy}`"
+    }
+  ],
+  "assertions": [
+    "all Pressable controls expose accessibility labels and button roles",
+    "all TextInput controls expose accessibility labels and state",
+    "all visible progress indicators expose accessibility labels",
+    "startup and busy progress containers expose progressbar roles and polite live regions"
+  ],
+  "limitation": "This verifier statically checks interactive accessibility labels, roles, and progress semantics in App.tsx. It does not replace native screen-reader or device accessibility testing."
+}

@@ -163,6 +163,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "docs/verification.md",
   "package.json",
   "scripts/verify-interaction-feedback.ts",
+  "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
@@ -177,6 +178,7 @@ const expectedLocalAuditSteps = [
   { id: "visual-review", command: "npm run test:visual-review" },
   { id: "web-visual-review", command: "npm run test:web-visual-review" },
   { id: "interaction-feedback", command: "npm run test:interaction-feedback" },
+  { id: "interactive-accessibility", command: "npm run test:interactive-accessibility" },
   { id: "disabled-state-consistency", command: "npm run test:disabled-state-consistency" },
   { id: "text-input-disabled-consistency", command: "npm run test:text-input-disabled-consistency" },
   { id: "design-system", command: "npm run test:design-system" },
@@ -208,6 +210,10 @@ const expectedInteractionFeedbackSourceSnapshotFiles = [
   "src/lib/files.ts",
   "src/lib/storage.ts",
   "tests/web-ui.spec.ts",
+] as const;
+const expectedInteractiveAccessibilitySourceSnapshotFiles = [
+  "scripts/verify-interactive-accessibility.ts",
+  "App.tsx",
 ] as const;
 const expectedDisabledStateConsistencySourceSnapshotFiles = [
   "scripts/verify-disabled-state-consistency.ts",
@@ -248,6 +254,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "package.json",
   "scripts/verify-local-audit.ts",
   "scripts/verify-completion-audit.ts",
+  "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-manual-plan.ts",
@@ -1371,6 +1378,7 @@ const requiredFiles = [
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-web-visual-review.ts",
   "scripts/verify-interaction-feedback.ts",
+  "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
@@ -1404,6 +1412,7 @@ const requiredFiles = [
   "docs/test-cases/web-visual-review.json",
   "docs/test-cases/web-visual-review-report.json",
   "docs/test-cases/interaction-feedback-report.json",
+  "docs/test-cases/interactive-accessibility-report.json",
   "docs/test-cases/disabled-state-consistency-report.json",
   "docs/test-cases/text-input-disabled-consistency-report.json",
   "docs/test-cases/design-system-report.json",
@@ -1725,6 +1734,19 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
       reportCount: number;
     }>;
   }>;
+  limitation: string;
+};
+const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/interactive-accessibility-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  checkedElementCount: number;
+  counts: Record<string, number>;
+  checkedElements: Array<{
+    line: number;
+    kind: string;
+    label: string;
+  }>;
+  assertions: string[];
   limitation: string;
 };
 const disabledStateConsistencyReport = JSON.parse(readText("docs/test-cases/disabled-state-consistency-report.json")) as {
@@ -2819,6 +2841,9 @@ assert(
 const localInteractionFeedbackStep = localAuditReport.steps.find((step) => step.id === "interaction-feedback");
 assert(localInteractionFeedbackStep, "local audit must include interaction feedback verification");
 assert.equal(localInteractionFeedbackStep.passed, true, "local audit interaction feedback verification must pass");
+const localInteractiveAccessibilityStep = localAuditReport.steps.find((step) => step.id === "interactive-accessibility");
+assert(localInteractiveAccessibilityStep, "local audit must include interactive accessibility verification");
+assert.equal(localInteractiveAccessibilityStep.passed, true, "local audit interactive accessibility verification must pass");
 const localDisabledStateConsistencyStep = localAuditReport.steps.find((step) => step.id === "disabled-state-consistency");
 assert(localDisabledStateConsistencyStep, "local audit must include disabled-state consistency verification");
 assert.equal(
@@ -3315,6 +3340,36 @@ assert(
     interactionFeedbackReport.limitation,
   ),
   "interaction feedback limitation must keep native/manual gap explicit",
+);
+assert.equal(interactiveAccessibilityReport.passed, true, "interactive accessibility report must pass");
+assertSourceSnapshotsCurrent(
+  "interactive accessibility report",
+  interactiveAccessibilityReport.sourceSnapshots,
+  expectedInteractiveAccessibilitySourceSnapshotFiles,
+);
+assert(
+  interactiveAccessibilityReport.checkedElementCount === interactiveAccessibilityReport.checkedElements.length,
+  "interactive accessibility report count must match checked elements",
+);
+assert((interactiveAccessibilityReport.counts.Pressable ?? 0) >= 50, "interactive accessibility report must cover Pressable controls");
+assert((interactiveAccessibilityReport.counts.TextInput ?? 0) >= 12, "interactive accessibility report must cover TextInput controls");
+assert(
+  (interactiveAccessibilityReport.counts.ActivityIndicator ?? 0) >= 2,
+  "interactive accessibility report must cover visible progress indicators",
+);
+assert((interactiveAccessibilityReport.counts.progressbar ?? 0) >= 2, "interactive accessibility report must cover progressbar containers");
+assert(
+  interactiveAccessibilityReport.assertions.includes("all Pressable controls expose accessibility labels and button roles") &&
+    interactiveAccessibilityReport.assertions.includes("all TextInput controls expose accessibility labels and state") &&
+    interactiveAccessibilityReport.assertions.includes("all visible progress indicators expose accessibility labels") &&
+    interactiveAccessibilityReport.assertions.includes(
+      "startup and busy progress containers expose progressbar roles and polite live regions",
+    ),
+  "interactive accessibility report must keep label, role, and progress assertions",
+);
+assert(
+  /does not replace native screen-reader or device accessibility testing/.test(interactiveAccessibilityReport.limitation),
+  "interactive accessibility limitation must keep native/accessibility gap explicit",
 );
 assert.equal(disabledStateConsistencyReport.passed, true, "disabled-state consistency report must pass");
 assertSourceSnapshotsCurrent(
@@ -6032,6 +6087,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui/desktop-direct-actions-report.json and mobile counterpart preserve direct-action usability checks for suggestions, clears, previews, shortcuts, and notices",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list search, summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls with visible reason copy",
       "docs/test-cases/interaction-feedback-report.json verifies long-action labels, disabled conflicting controls, non-mutating cancellation, and completion or failure notices across common workflows",
+      "docs/test-cases/interactive-accessibility-report.json verifies interactive controls expose stable labels, roles, input states, and progress semantics",
       "docs/test-cases/web-ui-run-report.json records the desktop/mobile Playwright run covering inventory, query, account, backup, pattern, busy, and persistence flows",
     ],
     artifacts: [
@@ -6039,6 +6095,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/ui-artifact-report.json",
       "docs/test-cases/interaction-feedback-report.json",
+      "docs/test-cases/interactive-accessibility-report.json",
       "docs/test-cases/ui/desktop-direct-actions-report.json",
       "docs/test-cases/ui/mobile-direct-actions-report.json",
       "docs/test-cases/ui/desktop-account-management-report.json",
@@ -6046,7 +6103,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "docs/test-cases/ui/mobile-busy-interactions-report.json",
     ],
-    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts", "npm run test:interaction-feedback"],
+    commands: ["npm run test:web-run-report", "npm run test:ui-artifacts", "npm run test:interaction-feedback", "npm run test:interactive-accessibility"],
     status: "covered",
   },
   {
@@ -6598,6 +6655,12 @@ assert(
 );
 assert(/Convenient common workflows/.test(verificationDoc), "verification doc must include convenient workflow coverage");
 assert(/query-to-edit handoff/.test(verificationDoc), "verification doc must describe query-to-edit workflow evidence");
+assert(
+  /npm run test:interactive-accessibility/.test(verificationDoc) &&
+    /verify-interactive-accessibility\.ts/.test(verificationDoc) &&
+    /interactive-accessibility-report\.json/.test(verificationDoc),
+  "verification doc must include interactive accessibility coverage",
+);
 assert(/Check whether inventory is sufficient for a pattern/.test(verificationDoc), "verification doc must include pattern sufficiency coverage");
 assert(/total missing bead count/.test(verificationDoc), "verification doc must describe pattern missing-count evidence");
 assert(
@@ -6711,6 +6774,7 @@ const report = {
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
+      interactiveAccessibility: interactiveAccessibilityReport.sourceSnapshots,
       disabledStateConsistency: disabledStateConsistencyReport.sourceSnapshots,
       textInputDisabledConsistency: textInputDisabledConsistencyReport.sourceSnapshots,
       designSystem: designSystemReport.sourceSnapshots,
@@ -6789,6 +6853,12 @@ const report = {
     webVisualReviewLimitation: webVisualReviewReport.limitation,
     interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
     interactionFeedbackLimitation: interactionFeedbackReport.limitation,
+    interactiveAccessibility: {
+      checkedElementCount: interactiveAccessibilityReport.checkedElementCount,
+      counts: interactiveAccessibilityReport.counts,
+      assertions: interactiveAccessibilityReport.assertions,
+      limitation: interactiveAccessibilityReport.limitation,
+    },
     disabledStateConsistency: {
       checkedControlCount: disabledStateConsistencyReport.checkedControlCount,
       assertions: disabledStateConsistencyReport.assertions,

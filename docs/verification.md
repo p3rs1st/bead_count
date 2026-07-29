@@ -10,7 +10,7 @@ Updated: 2026-07-29
 | Single-color add/delete inventory | Core test checks add/decrement/lower bound and natural MARD sorting for inventory, suggestions, low-stock replenishment rows, and pattern shortages; `tests/web-ui.spec.ts` fills MARD-only, COCO-only, negative single-color edits, and Excel-imported positive/negative deltas. | Covered by core + web UI test |
 | Batch add/delete inventory | `tests/web-ui.spec.ts` fills two batch rows and imports an Excel delta workbook, then verifies the inventory summary changes. | Covered by web UI test |
 | Query a specific color | `tests/web-ui.spec.ts` verifies MARD query in the smoke test and COCO query in the direct-actions test. | Covered by web UI test |
-| Convenient common workflows | `tests/web-ui.spec.ts` verifies query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill/reset, account summaries, inline account rename labels, delete impact summaries, and visible busy/completion feedback. | Covered by web UI + interaction feedback tests |
+| Convenient common workflows | `tests/web-ui.spec.ts` verifies query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill/reset, account summaries, inline account rename labels, delete impact summaries, and visible busy/completion feedback; `scripts/verify-interactive-accessibility.ts` verifies interactive controls expose stable labels, roles, input states, and progress semantics. | Covered by web UI + interaction/accessibility tests |
 | Import pattern image | `App.tsx` uses native `ImagePicker` on device and a browser file picker on Web; `tests/web-ui.spec.ts` imports the generated legend JPEG plus a downloaded Pixelbeads WebP fixture and verifies recognition result/details. | Covered by web UI test; native picker device test pending |
 | Recognize marked legend before grid colors | `scripts/verify-core.ts` generates two-color, extended-prefix, and five-color legend fixtures plus a conflicting grid fixture; `core-report.json` verifies `legend-usage` wins for supported single-letter MARD prefixes plus the palette-backed ZG series. | Covered by core test |
 | Grid RGB/color matching fallback | `scripts/verify-core.ts` generates a 10x10 JPEG grid, a non-29px rectangular-cell grid, and a single-color grid; it verifies `grid-color-count` returns all detected cell counts, including one-cell rare colors. | Covered by core test |
@@ -43,6 +43,7 @@ npm run test:ui-artifacts
 npm run test:visual-review
 npm run test:web-visual-review
 npm run test:interaction-feedback
+npm run test:interactive-accessibility
 npm run test:disabled-state-consistency
 npm run test:text-input-disabled-consistency
 npm run test:design-system
@@ -141,6 +142,7 @@ Artifacts written by the verification commands:
 - `docs/test-cases/web-visual-review.json`
 - `docs/test-cases/web-visual-review-report.json`
 - `docs/test-cases/interaction-feedback-report.json`
+- `docs/test-cases/interactive-accessibility-report.json`
 - `docs/test-cases/disabled-state-consistency-report.json`
 - `docs/test-cases/text-input-disabled-consistency-report.json`
 - `docs/test-cases/design-system-report.json`
