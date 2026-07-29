@@ -203,6 +203,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account search narrows list by account name",
     "account search narrows list by inventory color",
     "account search narrows list by pattern name",
+    "account search result cards show the matched account, inventory, or pattern source",
     "account search empty state is explicit",
     "account search can be cleared",
     "blank account creation shows failure notice and does not create a fallback account",
@@ -1269,6 +1270,22 @@ const accountLowStockSummaryCoverage = {
   ],
 } as const;
 
+const accountSearchMatchCoverage = {
+  id: "account-search-match-summary",
+  requirement: "account search result cards explain whether the match came from the account name, inventory color, or pattern",
+  reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+  checkedItem: "account search result cards show the matched account, inventory, or pattern source",
+  sourceChecks: [
+    "const describeAccountSearchMatch = (",
+    "matches.push(`账号名 ${accountName}`);",
+    "matches.push(`库存 ${displayCode(matchedInventory.mard, matchedInventory.coco)}`);",
+    "matches.push(`图纸 ${matchedPattern.name}`);",
+    "return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';",
+    "const accountSearchMatchText = hasAccountSearch",
+    "styles.accountSearchMatchText",
+  ],
+} as const;
+
 const featureEntryCoverage: FeatureEntryCoverage[] = [
   {
     id: "inventory-view",
@@ -1981,6 +1998,29 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   checkedItem: accountLowStockSummaryCoverage.checkedItem,
   sourceCheckCount: accountLowStockSummaryCoverage.sourceChecks.length,
   reportCount: accountLowStockSummaryCoverage.reports.length,
+});
+
+for (const sourceCheck of accountSearchMatchCoverage.sourceChecks) {
+  assert(
+    appSource.includes(sourceCheck),
+    `${accountSearchMatchCoverage.id} source check is missing: ${sourceCheck}`,
+  );
+}
+for (const reportFileName of accountSearchMatchCoverage.reports) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `${accountSearchMatchCoverage.id} report is missing: ${reportFileName}`);
+  assert(
+    report.checked?.includes(accountSearchMatchCoverage.checkedItem),
+    `${reportFileName} does not include account search match summary coverage`,
+  );
+}
+summary.interactionEvidence.lowStockTargetValidation.push({
+  id: accountSearchMatchCoverage.id,
+  requirement: accountSearchMatchCoverage.requirement,
+  reports: [...accountSearchMatchCoverage.reports],
+  checkedItem: accountSearchMatchCoverage.checkedItem,
+  sourceCheckCount: accountSearchMatchCoverage.sourceChecks.length,
+  reportCount: accountSearchMatchCoverage.reports.length,
 });
 
 for (const item of featureEntryCoverage) {

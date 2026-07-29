@@ -197,6 +197,43 @@ const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: 
     { count: 0, replenish: 0 },
   );
 
+const describeAccountSearchMatch = (
+  accountName: string,
+  accountData: AccountData,
+  searchTerm: string,
+  normalizedNameSearch: string,
+  normalizedMardSearch: string,
+  normalizedCocoSearch: string,
+) => {
+  if (!searchTerm.trim()) {
+    return '';
+  }
+  const matches: string[] = [];
+  if (normalizedNameSearch && accountName.toLowerCase().includes(normalizedNameSearch)) {
+    matches.push(`账号名 ${accountName}`);
+  }
+  const matchedInventory = (normalizedMardSearch || normalizedCocoSearch)
+    ? accountData.inventory.find((item) => (
+      normalizeMardCode(item.mard).includes(normalizedMardSearch) ||
+      normalizeCocoCode(item.coco).includes(normalizedCocoSearch)
+    ))
+    : undefined;
+  if (matchedInventory) {
+    matches.push(`库存 ${displayCode(matchedInventory.mard, matchedInventory.coco)}`);
+  }
+  const matchedPattern = accountData.patterns.find((pattern) => (
+    (normalizedNameSearch && pattern.name.toLowerCase().includes(normalizedNameSearch)) ||
+    ((normalizedMardSearch || normalizedCocoSearch) && pattern.beads.some((bead) => (
+      normalizeMardCode(bead.mard).includes(normalizedMardSearch) ||
+      normalizeCocoCode(bead.coco).includes(normalizedCocoSearch)
+    )))
+  ));
+  if (matchedPattern) {
+    matches.push(`图纸 ${matchedPattern.name}`);
+  }
+  return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';
+};
+
 const looksLikeAmount = (value: string) =>
   /^[-+]?(?:\d+|\d*\.\d+)$/.test(value.trim());
 
@@ -3159,6 +3196,16 @@ export default function App() {
               const accountDeductedPatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted', accountData.inventory)).length;
               const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);
               const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternBeads} 个，可开工 ${accountReadyPatternCount} 张，需补货 ${accountShortagePatternCount} 张，已扣减 ${accountDeductedPatternCount} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
+              const accountSearchMatchText = hasAccountSearch
+                ? describeAccountSearchMatch(
+                  account.name,
+                  accountData,
+                  accountSearchTerm,
+                  normalizedAccountNameSearch,
+                  normalizedAccountMardSearch,
+                  normalizedAccountCocoSearch,
+                )
+                : '';
               const isActiveAccount = account.id === state.activeAccountId;
               return (
                 <View
@@ -3237,6 +3284,9 @@ export default function App() {
                           <Text style={styles.itemMeta}>
                             可开工 {accountReadyPatternCount} 张 · 需补货 {accountShortagePatternCount} 张 · 已扣减 {accountDeductedPatternCount} 张
                           </Text>
+                        ) : null}
+                        {accountSearchMatchText ? (
+                          <Text style={styles.accountSearchMatchText}>{accountSearchMatchText}</Text>
                         ) : null}
                         {accountLowStock.count ? (
                           <Text style={styles.accountStockAlert}>
@@ -4292,6 +4342,12 @@ const styles = StyleSheet.create({
   accountStockAlert: {
     marginTop: 5,
     color: '#8A4A00',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  accountSearchMatchText: {
+    marginTop: 5,
+    color: '#285B3D',
     fontSize: 12,
     fontWeight: '700',
   },

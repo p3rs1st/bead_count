@@ -1807,16 +1807,20 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await accountSearchInput.fill("备用");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：备用 · 1 / 4 个账号");
   await expect(currentAccountList.getByText("备用账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("匹配：账号名 备用账号", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("主账号", { exact: true })).toHaveCount(0);
   await expect(clearAccountSearchButton).not.toHaveAttribute("aria-disabled", "true");
   await accountSearchInput.fill("B2");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：B2 · 2 / 4 个账号");
   await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("达标账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("匹配：库存 M B2 / C F08 · 图纸 账号图纸", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("匹配：库存 M B2 / C F08", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("备用账号", { exact: true })).toHaveCount(0);
   await accountSearchInput.fill("账号图纸");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：账号图纸 · 1 / 4 个账号");
   await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("匹配：图纸 账号图纸", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("临时账号", { exact: true })).toHaveCount(0);
   await accountSearchInput.fill("不存在账号");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：不存在账号 · 0 / 4 个账号");
@@ -2014,6 +2018,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search narrows list by account name",
         "account search narrows list by inventory color",
         "account search narrows list by pattern name",
+        "account search result cards show the matched account, inventory, or pattern source",
         "account search empty state is explicit",
         "account search can be cleared",
         "blank account creation shows failure notice and does not create a fallback account",
