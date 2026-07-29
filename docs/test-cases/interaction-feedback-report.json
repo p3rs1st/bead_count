@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T09:25:15.398Z",
+  "generatedAt": "2026-07-29T09:33:59.784Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d0a0b6268b4d69947ac215556791c25719015d5fa16e1a65331d6ca77016cdf1"
+      "sha256": "84d394c6d84b4825940d870c4317686d2b40180390d3ac971040988929cdcb2f"
     },
     {
       "file": "App.tsx",
@@ -46,7 +46,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 17,
+      "sourceCheckCount": 57,
       "reportEvidence": [
         {
           "reports": [
@@ -354,6 +354,317 @@
             "account delete completion summarizes removed account impact",
             "active account delete notice names the next active account",
             "visible completion notices after account rename and delete"
+          ],
+          "reportCount": 2
+        }
+      ]
+    }
+  ],
+  "longActionEntryPoints": [
+    {
+      "id": "single-inventory-apply",
+      "label": "应用单色库存",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after inventory edit"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "single inventory save disables edit controls while local persistence is pending"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "batch-inventory-apply",
+      "label": "应用批量库存",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "successful batch inventory apply clears rows and shared amount",
+            "batch apply notice reports ignored invalid rows"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "excel-import",
+      "label": "导入 Excel 库存增删记录",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-excel-import-report.json",
+            "mobile-excel-import-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after Excel import"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "Excel import shows busy live region before file selection completes",
+            "Excel import shows parsing and save busy phases after fixture selection"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-import",
+      "label": "选择图纸图片并识别",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-import-report.json",
+            "mobile-pattern-import-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after pattern image import"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "pattern import shows busy live region before image selection completes",
+            "pattern import shows preparation and recognition busy phases after fixture selection"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-deduct-entry",
+      "label": "图纸扣减入口",
+      "sourceCheckCount": 7,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "pattern deduct shows busy state while local persistence is pending",
+            "pattern deduct completion summarizes affected colors and bead totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-rollback",
+      "label": "图纸回退",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "pattern rollback shows busy state while local persistence is pending",
+            "pattern rollback completion summarizes restored colors and bead totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-export",
+      "label": "图纸导出",
+      "sourceCheckCount": 7,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "pattern workbook download through UI",
+            "pattern export completion summarizes exported colors and bead totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-delete-confirm",
+      "label": "确认删除图纸",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "pattern delete shows busy state while local persistence is pending",
+            "pattern delete completion summarizes removed usage and unchanged inventory"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "inventory-export",
+      "label": "导出当前账号库存 Excel",
+      "sourceCheckCount": 7,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-report.json",
+            "mobile-report.json"
+          ],
+          "checkedItems": [
+            "inventory workbook download through UI",
+            "inventory export completion summarizes exported colors and bead totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "backup-export",
+      "label": "导出当前账号完整数据备份",
+      "sourceCheckCount": 7,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-report.json",
+            "mobile-report.json"
+          ],
+          "checkedItems": [
+            "full backup download through UI",
+            "full backup export completion summarizes inventory and pattern totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "backup-import",
+      "label": "导入完整数据备份到当前账号",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-backup-import-report.json",
+            "mobile-backup-import-report.json"
+          ],
+          "checkedItems": [
+            "visible completion notice after backup import"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "backup import shows busy live region before file selection completes",
+            "backup import shows parsing restore and save busy phases after fixture selection"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "account-create",
+      "label": "创建账号并切换",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "account creation and switch through UI",
+            "account creation completion summarizes empty account totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "account-switch",
+      "label": "切换账号",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "account switch completion summarizes inventory and pattern totals",
+            "transient inventory inputs reset after account switch"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "account-rename-save",
+      "label": "保存重命名账号",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-account-management-report.json",
+            "mobile-account-management-report.json"
+          ],
+          "checkedItems": [
+            "account rename shows busy state while local persistence is pending",
+            "account rename completion summarizes old and new names"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "account-delete-confirm",
+      "label": "确认删除账号",
+      "sourceCheckCount": 6,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-account-management-report.json",
+            "mobile-account-management-report.json"
+          ],
+          "checkedItems": [
+            "account delete shows busy state while local persistence is pending",
+            "account delete completion summarizes removed account impact"
           ],
           "reportCount": 2
         }

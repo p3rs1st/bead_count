@@ -21,6 +21,14 @@ type FeedbackContract = {
   }>;
   reportEvidence: ReportEvidence[];
 };
+type LongActionEntryPoint = {
+  id: string;
+  label: string;
+  anchorSnippet: string;
+  onPressSnippet: string;
+  handlerSnippets: string[];
+  reportEvidence: ReportEvidence[];
+};
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
@@ -56,6 +64,339 @@ const sourceByFile = {
 
 const readSavedUiReport = (reportFile: string) =>
   JSON.parse(readFileSync(path.join(UI_DIR, reportFile), "utf8")) as SavedUiReport;
+
+const findPressableBlock = (anchorSnippet: string) => {
+  const anchorIndex = appSource.indexOf(anchorSnippet);
+  assert(anchorIndex >= 0, `missing long-action Pressable anchor: ${anchorSnippet}`);
+  const blockStart = appSource.lastIndexOf("<Pressable", anchorIndex);
+  const blockEnd = appSource.indexOf("</Pressable>", anchorIndex);
+  assert(blockStart >= 0 && blockEnd > anchorIndex, `could not isolate Pressable block for ${anchorSnippet}`);
+  return appSource.slice(blockStart, blockEnd + "</Pressable>".length);
+};
+
+const verifyReportEvidence = (id: string, reportEvidence: ReportEvidence[]) =>
+  reportEvidence.map((evidence) => {
+    for (const reportFile of evidence.reports) {
+      const checked = readSavedUiReport(reportFile).checked ?? [];
+      const missingItems = evidence.checkedItems.filter((item) => !checked.includes(item));
+      assert.deepEqual(missingItems, [], `${id} missing checked items in ${reportFile}`);
+    }
+    return {
+      ...evidence,
+      reportCount: evidence.reports.length,
+    };
+  });
+
+const longActionEntryPoints: LongActionEntryPoint[] = [
+  {
+    id: "single-inventory-apply",
+    label: "应用单色库存",
+    anchorSnippet: 'accessibilityLabel="应用单色库存"',
+    onPressSnippet: "onPress={onSingleApply}",
+    handlerSnippets: [
+      "const onSingleApply = async () => {\n    if (isActionBlockedByBusy())",
+      "const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: ["visible completion notice after inventory edit"],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: ["single inventory save disables edit controls while local persistence is pending"],
+      },
+    ],
+  },
+  {
+    id: "batch-inventory-apply",
+    label: "应用批量库存",
+    anchorSnippet: 'accessibilityLabel="应用批量库存"',
+    onPressSnippet: "onPress={onBatchApply}",
+    handlerSnippets: [
+      "const onBatchApply = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy(\n      '保存库存',",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "successful batch inventory apply clears rows and shared amount",
+          "batch apply notice reports ignored invalid rows",
+        ],
+      },
+    ],
+  },
+  {
+    id: "excel-import",
+    label: "导入 Excel 库存增删记录",
+    anchorSnippet: 'accessibilityLabel="导入 Excel 库存增删记录"',
+    onPressSnippet: "onPress={onImportExcel}",
+    handlerSnippets: [
+      "const onImportExcel = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('选择 Excel', async () =>",
+      "busyRef.current = '解析 Excel';\n          setBusy('解析 Excel');",
+      "busyRef.current = '保存库存';\n      setBusy('保存库存');",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-excel-import-report.json", "mobile-excel-import-report.json"],
+        checkedItems: ["visible completion notice after Excel import"],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "Excel import shows busy live region before file selection completes",
+          "Excel import shows parsing and save busy phases after fixture selection",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pattern-import",
+    label: "选择图纸图片并识别",
+    anchorSnippet: 'accessibilityLabel="选择图纸图片并识别"',
+    onPressSnippet: "onPress={onImportPattern}",
+    handlerSnippets: [
+      "const onImportPattern = async () => {\n    if (isActionBlockedByBusy())",
+      "busyRef.current = '选择图纸';\n      setBusy('选择图纸');",
+      "busyRef.current = '准备图纸';\n        setBusy('准备图纸');",
+      "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
+        checkedItems: ["visible completion notice after pattern image import"],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "pattern import shows busy live region before image selection completes",
+          "pattern import shows preparation and recognition busy phases after fixture selection",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pattern-deduct-entry",
+    label: "图纸扣减入口",
+    anchorSnippet: "accessibilityLabel={`${pattern.name} 扣减`}",
+    onPressSnippet: "onPress={() => onPatternUsePress(pattern)}",
+    handlerSnippets: [
+      "const onPatternUsePress = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "const deductPattern = async (pattern: Pattern, force: boolean) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('保存图纸', async () =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "pattern deduct shows busy state while local persistence is pending",
+          "pattern deduct completion summarizes affected colors and bead totals",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pattern-rollback",
+    label: "图纸回退",
+    anchorSnippet: "accessibilityLabel={`${pattern.name} 回退`}",
+    onPressSnippet: "onPress={() => rollbackPattern(pattern)}",
+    handlerSnippets: [
+      "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('保存图纸', async () =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "pattern rollback shows busy state while local persistence is pending",
+          "pattern rollback completion summarizes restored colors and bead totals",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pattern-export",
+    label: "图纸导出",
+    anchorSnippet: "accessibilityLabel={`${pattern.name} 导出`}",
+    onPressSnippet: "onPress={() => onExportPattern(pattern)}",
+    handlerSnippets: [
+      "const onExportPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy(\n      '导出图纸',",
+      "await exportPatternExcel(pattern, async (label) =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "pattern workbook download through UI",
+          "pattern export completion summarizes exported colors and bead totals",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pattern-delete-confirm",
+    label: "确认删除图纸",
+    anchorSnippet: 'accessibilityLabel="确认删除图纸"',
+    onPressSnippet: "onPress={() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)}",
+    handlerSnippets: [
+      "const confirmDeletePattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('保存图纸', async () =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "pattern delete shows busy state while local persistence is pending",
+          "pattern delete completion summarizes removed usage and unchanged inventory",
+        ],
+      },
+    ],
+  },
+  {
+    id: "inventory-export",
+    label: "导出当前账号库存 Excel",
+    anchorSnippet: 'accessibilityLabel="导出当前账号库存 Excel"',
+    onPressSnippet: "onPress={onExportInventory}",
+    handlerSnippets: [
+      "const onExportInventory = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy(\n      '导出库存',",
+      "await exportInventoryExcel(activeData, async (label) =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-report.json", "mobile-report.json"],
+        checkedItems: [
+          "inventory workbook download through UI",
+          "inventory export completion summarizes exported colors and bead totals",
+        ],
+      },
+    ],
+  },
+  {
+    id: "backup-export",
+    label: "导出当前账号完整数据备份",
+    anchorSnippet: 'accessibilityLabel="导出当前账号完整数据备份"',
+    onPressSnippet: "onPress={onExportBackup}",
+    handlerSnippets: [
+      "const onExportBackup = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy(\n      '导出数据',",
+      "await buildBackupZip(activeAccount, activeData, async (label) =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-report.json", "mobile-report.json"],
+        checkedItems: [
+          "full backup download through UI",
+          "full backup export completion summarizes inventory and pattern totals",
+        ],
+      },
+    ],
+  },
+  {
+    id: "backup-import",
+    label: "导入完整数据备份到当前账号",
+    anchorSnippet: 'accessibilityLabel="导入完整数据备份到当前账号"',
+    onPressSnippet: "onPress={onImportBackup}",
+    handlerSnippets: [
+      "const onImportBackup = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('选择备份', async () =>",
+      "busyRef.current = '解析备份';\n        setBusy('解析备份');",
+      "busyRef.current = '保存数据';\n      setBusy('保存数据');",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
+        checkedItems: ["visible completion notice after backup import"],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "backup import shows busy live region before file selection completes",
+          "backup import shows parsing restore and save busy phases after fixture selection",
+        ],
+      },
+    ],
+  },
+  {
+    id: "account-create",
+    label: "创建账号并切换",
+    anchorSnippet: 'accessibilityLabel="创建账号并切换"',
+    onPressSnippet: "onPress={addAccount}",
+    handlerSnippets: [
+      "const addAccount = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('保存账号', async () =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "account creation and switch through UI",
+          "account creation completion summarizes empty account totals",
+        ],
+      },
+    ],
+  },
+  {
+    id: "account-switch",
+    label: "切换账号",
+    anchorSnippet: "onPress={() => switchAccount(account.id)}",
+    onPressSnippet: "onPress={() => switchAccount(account.id)}",
+    handlerSnippets: [
+      "const switchAccount = async (accountId: string) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('保存账号', async () =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "account switch completion summarizes inventory and pattern totals",
+          "transient inventory inputs reset after account switch",
+        ],
+      },
+    ],
+  },
+  {
+    id: "account-rename-save",
+    label: "保存重命名账号",
+    anchorSnippet: 'accessibilityLabel="保存重命名账号"',
+    onPressSnippet: "onPress={saveRenameAccount}",
+    handlerSnippets: [
+      "const saveRenameAccount = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('保存账号', async () =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+        checkedItems: [
+          "account rename shows busy state while local persistence is pending",
+          "account rename completion summarizes old and new names",
+        ],
+      },
+    ],
+  },
+  {
+    id: "account-delete-confirm",
+    label: "确认删除账号",
+    anchorSnippet: 'accessibilityLabel="确认删除账号"',
+    onPressSnippet: "onPress={confirmDeleteAccount}",
+    handlerSnippets: [
+      "const confirmDeleteAccount = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('保存账号', async () =>",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+        checkedItems: [
+          "account delete shows busy state while local persistence is pending",
+          "account delete completion summarizes removed account impact",
+        ],
+      },
+    ],
+  },
+];
 
 const contracts: FeedbackContract[] = [
   {
@@ -109,6 +450,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "setBusy('');" },
       { file: "App.tsx", snippet: "accessibilityLabel={`正在处理：${busy}`}" },
       { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
+      ...longActionEntryPoints.flatMap((entry) => entry.handlerSnippets.map((snippet) => ({ file: "App.tsx" as const, snippet }))),
     ],
     reportEvidence: [
       {
@@ -538,17 +880,7 @@ const verifiedContracts = contracts.map((contract) => {
     `${contract.id} is missing source checks`,
   );
 
-  const verifiedReportEvidence = contract.reportEvidence.map((evidence) => {
-    for (const reportFile of evidence.reports) {
-      const checked = readSavedUiReport(reportFile).checked ?? [];
-      const missingItems = evidence.checkedItems.filter((item) => !checked.includes(item));
-      assert.deepEqual(missingItems, [], `${contract.id} missing checked items in ${reportFile}`);
-    }
-    return {
-      ...evidence,
-      reportCount: evidence.reports.length,
-    };
-  });
+  const verifiedReportEvidence = verifyReportEvidence(contract.id, contract.reportEvidence);
 
   return {
     id: contract.id,
@@ -558,15 +890,34 @@ const verifiedContracts = contracts.map((contract) => {
   };
 });
 
+const verifiedLongActionEntryPoints = longActionEntryPoints.map((entry) => {
+  const block = findPressableBlock(entry.anchorSnippet);
+  assert(block.includes(entry.onPressSnippet), `${entry.id} entry point is not wired to ${entry.onPressSnippet}`);
+  assert(block.includes("accessibilityState={{"), `${entry.id} entry point must expose accessibility state`);
+  assert(block.includes("busy: isBusy"), `${entry.id} entry point must expose busy accessibility state`);
+  assert(block.includes("disabled="), `${entry.id} entry point must be disabled while busy or unavailable`);
+  const missingHandlerSnippets = entry.handlerSnippets.filter((snippet) => !appSource.includes(snippet));
+  assert.deepEqual(missingHandlerSnippets, [], `${entry.id} handler is missing busy guard or staged feedback`);
+  return {
+    id: entry.id,
+    label: entry.label,
+    sourceCheckCount: entry.handlerSnippets.length + 4,
+    reportEvidence: verifyReportEvidence(entry.id, entry.reportEvidence),
+  };
+});
+
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
   contracts: verifiedContracts,
+  longActionEntryPoints: verifiedLongActionEntryPoints,
   limitation:
     "This source and saved-Web-report verifier proves visible feedback contracts for locally executable flows. It does not execute native picker, share-sheet, gesture, or real-device responsiveness cases.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log(`Interaction feedback verification passed: ${verifiedContracts.length} contracts.`);
+console.log(
+  `Interaction feedback verification passed: ${verifiedContracts.length} contracts and ${verifiedLongActionEntryPoints.length} long-action entry points.`,
+);

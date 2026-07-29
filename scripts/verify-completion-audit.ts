@@ -1148,6 +1148,23 @@ const expectedInteractionFeedbackContractIds = [
   "account-backup-feedback",
   "export-and-pattern-action-feedback",
 ] as const;
+const expectedLongActionEntryPointIds = [
+  "single-inventory-apply",
+  "batch-inventory-apply",
+  "excel-import",
+  "pattern-import",
+  "pattern-deduct-entry",
+  "pattern-rollback",
+  "pattern-export",
+  "pattern-delete-confirm",
+  "inventory-export",
+  "backup-export",
+  "backup-import",
+  "account-create",
+  "account-switch",
+  "account-rename-save",
+  "account-delete-confirm",
+] as const;
 
 const requiredFiles = [
   "App.tsx",
@@ -1479,6 +1496,16 @@ const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interacti
   contracts: Array<{
     id: string;
     requirement: string;
+    sourceCheckCount: number;
+    reportEvidence: Array<{
+      reports: string[];
+      checkedItems: string[];
+      reportCount: number;
+    }>;
+  }>;
+  longActionEntryPoints: Array<{
+    id: string;
+    label: string;
     sourceCheckCount: number;
     reportEvidence: Array<{
       reports: string[];
@@ -2883,6 +2910,31 @@ for (const contract of interactionFeedbackReport.contracts) {
     assert(evidence.checkedItems.length > 0, `${contract.id} must reference checked report items`);
     for (const report of evidence.reports) {
       assert(fileExists(path.join("docs/test-cases/ui", report)), `${contract.id} saved UI report is missing: ${report}`);
+    }
+  }
+}
+assert.deepEqual(
+  interactionFeedbackReport.longActionEntryPoints.map((entryPoint) => entryPoint.id),
+  [...expectedLongActionEntryPointIds],
+  "interaction feedback long-action entry point list changed unexpectedly",
+);
+for (const entryPoint of interactionFeedbackReport.longActionEntryPoints) {
+  assert(entryPoint.label.length > 0, `${entryPoint.id} must describe the long-action control label`);
+  assert(
+    entryPoint.sourceCheckCount >= 6,
+    `${entryPoint.id} must include source checks for disabled state, accessibility busy state, and guarded handler`,
+  );
+  assert(entryPoint.reportEvidence.length > 0, `${entryPoint.id} must include saved UI report evidence`);
+  for (const evidence of entryPoint.reportEvidence) {
+    assert.equal(
+      evidence.reportCount,
+      evidence.reports.length,
+      `${entryPoint.id} report evidence count changed unexpectedly`,
+    );
+    assert(evidence.reports.length > 0, `${entryPoint.id} must reference saved UI reports`);
+    assert(evidence.checkedItems.length > 0, `${entryPoint.id} must reference checked report items`);
+    for (const report of evidence.reports) {
+      assert(fileExists(path.join("docs/test-cases/ui", report)), `${entryPoint.id} saved UI report is missing: ${report}`);
     }
   }
 }
