@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-29T16:25:40.579Z",
+  "generatedAt": "2026-07-29T16:30:26.783Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "a31b74c8c199bbabe2ff072f2b8cd32faaba15a3aecac81aa73f12a9cfd657b9"
+      "sha256": "19579c894b4579beae93d1ee17bdeab74347fec4fc292fbbc4ca5c79a8b108e6"
     },
     {
       "file": "App.tsx",
@@ -46,7 +46,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 62,
+      "sourceCheckCount": 66,
       "reportEvidence": [
         {
           "reports": [
@@ -490,6 +490,26 @@
           "checkedItems": [
             "pattern deduct shows busy state while local persistence is pending",
             "pattern deduct completion summarizes affected colors and bead totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-rerun-recognition",
+      "label": "图纸重新识别",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-rerun-report.json",
+            "mobile-pattern-rerun-report.json"
+          ],
+          "checkedItems": [
+            "pattern re-recognition shows busy progress and an in-list recognition progress row",
+            "pattern re-recognition completion notice summarizes recognized color count",
+            "pattern re-recognition updates the method label, bead count, and detail note",
+            "deducted pattern disables re-recognition until rollback"
           ],
           "reportCount": 2
         }

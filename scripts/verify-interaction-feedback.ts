@@ -198,6 +198,29 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     ],
   },
   {
+    id: "pattern-rerun-recognition",
+    label: "图纸重新识别",
+    anchorSnippet: "accessibilityLabel={`${pattern.name} 重新识别`}",
+    onPressSnippet: "onPress={() => rerunPatternRecognition(pattern)}",
+    handlerSnippets: [
+      "const rerunPatternRecognition = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
+      "recognitionStatus: 'recognizing'",
+      "notify(`${pattern.name} 重新识别成功`",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-rerun-report.json", "mobile-pattern-rerun-report.json"],
+        checkedItems: [
+          "pattern re-recognition shows busy progress and an in-list recognition progress row",
+          "pattern re-recognition completion notice summarizes recognized color count",
+          "pattern re-recognition updates the method label, bead count, and detail note",
+          "deducted pattern disables re-recognition until rollback",
+        ],
+      },
+    ],
+  },
+  {
     id: "pattern-rollback",
     label: "图纸回退",
     anchorSnippet: "accessibilityLabel={`${pattern.name} 回退`}",
