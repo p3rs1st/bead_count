@@ -2921,6 +2921,7 @@ export default function App() {
                 <Text style={[styles.compactSecondaryButtonText, (!patternName.trim() || isBusy) && styles.disabledButtonText]}>清空</Text>
               </Pressable>
             </View>
+            <Text style={styles.note}>可留空，导入后默认使用图片文件名。</Text>
             <Pressable
               style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}
               disabled={isBusy}

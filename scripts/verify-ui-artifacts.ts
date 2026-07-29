@@ -344,6 +344,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   "pattern-import-report": [
     "web file picker opens from the pattern import button",
     "pattern import button exposes an explicit image-recognition action label",
+    "pattern name hint explains blank names use the image file name",
     "pattern name input can be cleared before import",
     "pattern name clear notice confirms cleared pending name",
     "generated JPEG pattern imports into pattern management",
@@ -805,6 +806,7 @@ const busyProtectedActionCoverage = [
     sourceChecks: [
       "if (isActionBlockedByBusy()) {\n      return;\n    }\n    setPatternError('');",
       "const clearPatternNameInput = () => {",
+      "可留空，导入后默认使用图片文件名。",
       "accessibilityLabel=\"清空图纸名称\"",
       "notify('图纸名称已清空', '已清空待导入图纸名称。', 'info');",
       "notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');",

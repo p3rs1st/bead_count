@@ -2202,6 +2202,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await page.getByText("图纸", { exact: true }).click();
   const patternNameInput = page.getByPlaceholder("图纸名称");
   const patternNameClearButton = page.getByLabel("清空图纸名称");
+  await expect(page.getByText("可留空，导入后默认使用图片文件名。")).toBeVisible();
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
   await patternNameInput.fill("临时图纸名称");
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
@@ -2286,6 +2287,7 @@ test("pattern image import recognizes a local file from the web picker", async (
       checked: [
         "web file picker opens from the pattern import button",
         "pattern import button exposes an explicit image-recognition action label",
+        "pattern name hint explains blank names use the image file name",
         "pattern name input can be cleared before import",
         "pattern name clear notice confirms cleared pending name",
         "generated JPEG pattern imports into pattern management",
