@@ -725,6 +725,7 @@ const expectedPersistenceReportEvidence = [
     action: "Startup load failure recovers to an editable default account before inventory edits, created accounts, and imported patterns survive reload without leaking between accounts",
     reports: ["desktop-persistence-report.json", "mobile-persistence-report.json"],
     checkedItems: [
+      "startup loading state exposes an accessible progress label",
       "startup storage load failure recovers to editable default account",
       "corrupt saved state recovers to editable default account with a visible notice",
       "inventory edit persists after page reload",
@@ -753,6 +754,11 @@ const expectedTransientResetReportEvidence = [
   },
 ];
 const expectedAccessibilityStateEvidence = [
+  {
+    id: "startup-loading-live-region",
+    requirement: "startup loading state is announced as progress feedback before local inventory is ready",
+    sourceCheckCount: 4,
+  },
   {
     id: "busy-live-region",
     requirement: "busy state is announced while long actions are running",

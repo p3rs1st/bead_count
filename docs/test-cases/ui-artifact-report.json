@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T01:04:09.426Z",
+  "generatedAt": "2026-07-29T01:11:01.053Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "485cc1e767e7896aedabd8b8721c413a799afba0193485d86dffb336829738b8"
+      "sha256": "ced948c1568eb52c1dffea247d4649530ce06d9d9a59bd443718deb22cb4c37a"
     },
     {
       "file": "App.tsx",
-      "sha256": "a737da57784817c406b21df2307a44448e4c2f5e6d6dc0bb0aa25302ba37ff3f"
+      "sha256": "97d6c1520c5367c301d1bd53461ef3d4acbeec315a3c9122b3786e662ca50086"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7824e3bb66cb9b190f212c2ea83dbfb4613c80ab3950eb92831d3b619ca7386e"
+      "sha256": "06ddfe320040b91c946638f8db58d8fca0265f0df500c45947ecc60f122cbf55"
     },
     {
       "file": "src/lib/files.ts",
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 31361,
+      "bytes": 31589,
       "width": 1280,
       "height": 900
     },
@@ -254,7 +254,7 @@
       "file": "docs/test-cases/ui/desktop-persistence-report.json",
       "project": "desktop",
       "kind": "persistence-report",
-      "checkedCount": 7,
+      "checkedCount": 8,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -353,7 +353,7 @@
       "file": "docs/test-cases/ui/mobile-persistence-report.json",
       "project": "mobile",
       "kind": "persistence-report",
-      "checkedCount": 7,
+      "checkedCount": 8,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -957,6 +957,7 @@
           "mobile-persistence-report.json"
         ],
         "checkedItems": [
+          "startup loading state exposes an accessible progress label",
           "startup storage load failure recovers to editable default account",
           "corrupt saved state recovers to editable default account with a visible notice",
           "inventory edit persists after page reload",
@@ -988,6 +989,11 @@
       }
     ],
     "accessibilityStates": [
+      {
+        "id": "startup-loading-live-region",
+        "requirement": "startup loading state is announced as progress feedback before local inventory is ready",
+        "sourceCheckCount": 4
+      },
       {
         "id": "busy-live-region",
         "requirement": "busy state is announced while long actions are running",

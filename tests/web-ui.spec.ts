@@ -2311,6 +2311,7 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
     `${JSON.stringify({
       project: testInfo.project.name,
       checked: [
+        "startup loading state exposes an accessible progress label",
         "startup storage load failure recovers to editable default account",
         "corrupt saved state recovers to editable default account with a visible notice",
         "inventory edit persists after page reload",

@@ -301,6 +301,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern import shows preparation and recognition busy phases after fixture selection",
   ],
   "persistence-report": [
+    "startup loading state exposes an accessible progress label",
     "startup storage load failure recovers to editable default account",
     "corrupt saved state recovers to editable default account with a visible notice",
     "inventory edit persists after page reload",
@@ -806,6 +807,16 @@ const busyProtectedActionCoverage = [
 ] as const;
 
 const accessibilityStateCoverage = [
+  {
+    id: "startup-loading-live-region",
+    requirement: "startup loading state is announced as progress feedback before local inventory is ready",
+    sourceChecks: [
+      'accessibilityLabel="正在加载本地库存"',
+      'accessibilityRole="progressbar"',
+      'accessibilityLiveRegion="polite"',
+      "style={styles.loading}",
+    ],
+  },
   {
     id: "busy-live-region",
     requirement: "busy state is announced while long actions are running",

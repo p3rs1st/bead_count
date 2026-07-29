@@ -1761,7 +1761,12 @@ export default function App() {
 
   if (!state) {
     return (
-      <SafeAreaView style={styles.loading}>
+      <SafeAreaView
+        style={styles.loading}
+        accessibilityLabel="正在加载本地库存"
+        accessibilityRole="progressbar"
+        accessibilityLiveRegion="polite"
+      >
         <Text style={styles.loadingText}>正在加载本地库存</Text>
       </SafeAreaView>
     );

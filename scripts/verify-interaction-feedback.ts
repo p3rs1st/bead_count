@@ -64,6 +64,9 @@ const contracts: FeedbackContract[] = [
     sourceChecks: [
       { file: "src/lib/storage.ts", snippet: "type LoadStateOptions = {\n  onRecover?: (error: unknown) => void;\n};" },
       { file: "src/lib/storage.ts", snippet: "options.onRecover?.(error);" },
+      { file: "App.tsx", snippet: 'accessibilityLabel="正在加载本地库存"' },
+      { file: "App.tsx", snippet: 'accessibilityRole="progressbar"' },
+      { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
       { file: "App.tsx", snippet: "loadState({\n      onRecover: (error) => {" },
       { file: "App.tsx", snippet: "const fallbackState = createInitialState();" },
       { file: "App.tsx", snippet: "setState(fallbackState);" },
@@ -78,6 +81,7 @@ const contracts: FeedbackContract[] = [
       {
         reports: ["desktop-persistence-report.json", "mobile-persistence-report.json"],
         checkedItems: [
+          "startup loading state exposes an accessible progress label",
           "startup storage load failure recovers to editable default account",
           "corrupt saved state recovers to editable default account with a visible notice",
         ],

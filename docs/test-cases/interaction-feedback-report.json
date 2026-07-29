@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T01:04:23.816Z",
+  "generatedAt": "2026-07-29T01:11:02.624Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d499ee139a717dae30bd6af9527370a33b0b0e463e7bb78c7d3780394388946d"
+      "sha256": "0009c07206b081db3cf3b869aa98459da166cad00ce9e8634ed13a83daa618cb"
     },
     {
       "file": "App.tsx",
-      "sha256": "a737da57784817c406b21df2307a44448e4c2f5e6d6dc0bb0aa25302ba37ff3f"
+      "sha256": "97d6c1520c5367c301d1bd53461ef3d4acbeec315a3c9122b3786e662ca50086"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,14 +20,14 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7824e3bb66cb9b190f212c2ea83dbfb4613c80ab3950eb92831d3b619ca7386e"
+      "sha256": "06ddfe320040b91c946638f8db58d8fca0265f0df500c45947ecc60f122cbf55"
     }
   ],
   "contracts": [
     {
       "id": "startup-load-failure-feedback",
       "requirement": "Startup storage load failure or corrupt saved state shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 14,
       "reportEvidence": [
         {
           "reports": [
@@ -35,6 +35,7 @@
             "mobile-persistence-report.json"
           ],
           "checkedItems": [
+            "startup loading state exposes an accessible progress label",
             "startup storage load failure recovers to editable default account",
             "corrupt saved state recovers to editable default account with a visible notice"
           ],
