@@ -921,6 +921,10 @@ export default function App() {
     setFocusedColorField((current) => current === field ? null : current);
   };
   const closeColorSuggestionMenu = () => setFocusedColorField(null);
+  const switchTab = (nextTab: Tab) => {
+    closeColorSuggestionMenu();
+    setTab(nextTab);
+  };
 
   const onSingleMardChange = (value: string) => {
     if (!value.trim()) {
@@ -3535,7 +3539,7 @@ export default function App() {
             accessibilityRole="button"
             accessibilityLabel={`切换到${item.label}页，${tabSummaries[item.key].accessibilityLabel}`}
             accessibilityState={{ selected: tab === item.key, disabled: isBusy, busy: isBusy }}
-            onPress={() => setTab(item.key)}
+            onPress={() => switchTab(item.key)}
           >
             <Text style={[styles.tabText, tab === item.key && styles.tabTextActive, isBusy && styles.disabledButtonText]}>
               {item.label}

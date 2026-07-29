@@ -910,7 +910,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "color-suggestion-menu",
     requirement: "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
-    sourceCheckCount: 11,
+    sourceCheckCount: 13,
   },
   {
     id: "input-purpose-labels",
@@ -1071,6 +1071,7 @@ const expectedFeatureEntryEvidence = [
       "low stock replenishment notice summarizes target and total amount",
       "low stock replenishment action exposes an explicit batch-fill label",
       "low stock replenishment action closes pending color suggestions",
+      "bottom tab switch closes pending color suggestions",
       "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
       "inventory filter summary shows filtered color and bead totals",
       "inventory list search narrows swatches by COCO code",
@@ -5635,7 +5636,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "方便使用：常用流程可快捷完成且状态清晰",
     evidence: [
-      "tests/web-ui.spec.ts verifies ergonomic shortcuts including inventory-list search, query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill, and batch reset",
+      "tests/web-ui.spec.ts verifies ergonomic shortcuts including inventory-list search, query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, bottom tab suggestion cleanup, MARD/COCO paired suggestions, batch palette fill, and batch reset",
       "docs/test-cases/ui/desktop-direct-actions-report.json and mobile counterpart preserve direct-action usability checks for suggestions, clears, previews, shortcuts, and notices",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list search, summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls with visible reason copy",
       "docs/test-cases/interaction-feedback-report.json verifies long-action labels, disabled conflicting controls, non-mutating cancellation, and completion or failure notices across common workflows",

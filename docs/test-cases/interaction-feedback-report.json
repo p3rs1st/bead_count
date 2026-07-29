@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T16:00:13.102Z",
+  "generatedAt": "2026-07-29T16:11:56.230Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "a60c839a2bf741097f45a59c34d4b9b7df543ee0329dec7dd72712bba68dc605"
+      "sha256": "88400375d560895f3d70f5f1070e0720f8c6c9292fa52b8bd64fa5131418280a"
     },
     {
       "file": "App.tsx",
-      "sha256": "10c6c41390aa59483aa011c3e90b18aa72ab321d67ac89e7c524e7f0b842e467"
+      "sha256": "98d21a059cf65ff0d7ede5bb3d4c919a2f29fd27231a6b97e9aad017c25a1f66"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "274c42fe0be7c74ef8c5df9a7fae4a9d4cdd47989f15ea4aea20bc01ff9ade76"
+      "sha256": "8e2bdb91ee3fbffc62d17bba231cfffa0fc12853660fc4126c225df548fb92ac"
     }
   ],
   "contracts": [
@@ -102,7 +102,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 40,
+      "sourceCheckCount": 42,
       "reportEvidence": [
         {
           "reports": [
@@ -125,6 +125,7 @@
             "inventory swatch selection closes pending color suggestions",
             "low stock replenishment action closes pending color suggestions",
             "query replenishment action closes pending color suggestions",
+            "bottom tab switch closes pending color suggestions",
             "batch apply notice reports ignored invalid rows",
             "invalid single inventory edit shows failure notice and preserves inventory",
             "fractional single inventory amount is rejected without changing inventory",

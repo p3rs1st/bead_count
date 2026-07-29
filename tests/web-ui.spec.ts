@@ -1375,6 +1375,16 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M B2 / C F08 当前 10 · +2 → 12");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · +5 → 12");
 
+  await singleDeltaInput.click();
+  await singleMardInput.click();
+  await singleMardInput.fill("F");
+  await expect(page.getByText("mard 色号")).toBeVisible();
+  await page.getByRole("button", { name: /切换到图纸页/ }).click();
+  await expect(page.getByText("导入图纸", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /切换到库存页/ }).click();
+  await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
+
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.getByPlaceholder("mard").nth(1).fill("C5");
@@ -1825,6 +1835,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock replenishment notice summarizes target and total amount",
         "low stock replenishment action exposes an explicit batch-fill label",
         "low stock replenishment action closes pending color suggestions",
+        "bottom tab switch closes pending color suggestions",
         "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
         "inventory filter summary shows filtered color and bead totals",
         "inventory list search narrows swatches by COCO code",
