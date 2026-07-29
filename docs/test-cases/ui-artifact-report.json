@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T00:13:55.932Z",
+  "generatedAt": "2026-07-29T00:21:24.326Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "37add7b214c338c607599211e7cb549a667dcb4f21c3018cb4935115e826283a"
+      "sha256": "4e417aaa94a222b27abef35912cd01ea799279c1097b07f89f748e010914657f"
     },
     {
       "file": "App.tsx",
-      "sha256": "12e720d78ee0a726d4abd27355abe4af318d363063e97fa9cef944fee8f76b2d"
+      "sha256": "a98df292d71238731dd59d257e49dfc60f02f67d1a58365f8d5c84e2ae5ede68"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "931ee3d962174bbd6b304e68340f98a762d3e256c8f512be547b8041122776f6"
+      "sha256": "d41e2742bcb582a25c06e9c4bd78da0e79f8736bf1f008949721915cda1836c3"
     },
     {
       "file": "src/lib/files.ts",
@@ -245,7 +245,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 28,
+      "checkedCount": 31,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -344,7 +344,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 28,
+      "checkedCount": 31,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -918,9 +918,11 @@
           "single inventory save disables edit controls while local persistence is pending",
           "Excel import button is disabled while the file picker is pending",
           "Excel import busy state is checked through the explicit inventory-delta action label",
+          "inventory edit and query inputs expose explicit purpose labels",
           "inventory mutating controls are disabled while a file action is pending",
           "inventory edit inputs are read-only while a file action is pending",
           "query inputs and clear action are disabled while a file action is pending",
+          "batch inventory inputs expose explicit purpose labels",
           "batch reset is disabled while a file action is pending",
           "inventory filters are disabled while a file action is pending",
           "busy inventory filters do not change the active inventory list",
@@ -931,6 +933,7 @@
           "backup import disables data action buttons while the file picker is pending",
           "backup import disables access to other tabs while the file picker is pending",
           "pattern import shows busy live region before image selection completes",
+          "pattern name input exposes an explicit purpose label",
           "pattern name input is read-only while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
           "pattern import busy state is checked through the explicit image-recognition action label",
@@ -998,6 +1001,11 @@
         "id": "color-suggestion-menu",
         "requirement": "color suggestion menus remain tappable without a full-screen modal intercepting later controls",
         "sourceCheckCount": 11
+      },
+      {
+        "id": "input-purpose-labels",
+        "requirement": "form inputs expose stable labels that describe their exact purpose instead of relying only on placeholders",
+        "sourceCheckCount": 10
       }
     ],
     "fileTaskResponsiveness": [

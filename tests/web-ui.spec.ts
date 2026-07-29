@@ -255,7 +255,7 @@ const seedCorruptStateOnStartup = async (page: Page, rawState: string) => {
 const operationNotice = (page: Page) => page.getByLabel("操作通知", { exact: true });
 const batchCodesInput = (page: Page) => page.getByPlaceholder("每行一种颜色，例如：\nA01 C01\nA02,C02\nF2 5\nC02 -2\nA03 C03 5");
 const batchDeltaInput = (page: Page) => page.getByPlaceholder("每种同增删数量，可留空用每行数量");
-const accountNameInput = (page: Page) => page.getByRole("textbox", { name: "账号名称", exact: true });
+const accountNameInput = (page: Page) => page.getByRole("textbox", { name: "重命名账号名称", exact: true });
 const replaceInputValue = async (input: Locator, value: string) => {
   await input.fill(value);
   if (await input.inputValue() !== value) {
@@ -1432,17 +1432,17 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("临时账号 重命名").click();
-  await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("主账号");
+  await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("主账号");
   const saveRenameAccountButton = page.getByRole("button", { name: "保存重命名账号" });
   await saveRenameAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法重命名");
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
-  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toHaveValue("主账号");
+  await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("主账号");
   await page.getByRole("button", { name: "取消重命名账号" }).click();
   await expect(page.getByLabel("临时账号 切换")).toBeVisible();
 
   await page.getByLabel("备用账号 重命名").click();
-  await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("旅行备用");
+  await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
     let failNextStateSave = true;
@@ -1461,8 +1461,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("保存账号");
   await expect(operationNotice(page)).toContainText("模拟账号保存失败");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
-  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toHaveValue("旅行备用");
-  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toBeEditable();
+  await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("旅行备用");
+  await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toBeEditable();
   const renameAccountClearButton = page.getByLabel("清空重命名账号名称");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
@@ -1478,15 +1478,15 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
   });
   await renameAccountClearButton.click();
-  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).toHaveValue("");
+  await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
-  await page.getByRole("textbox", { name: "账号名称", exact: true }).fill("旅行备用");
+  await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await saveRenameAccountButton.click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByRole("textbox", { name: "账号名称", exact: true })).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(page.getByLabel("旅行备用 切换")).toBeVisible();
@@ -2062,15 +2062,22 @@ test("busy states disable long-action controls before file selection completes",
 
   await page.goto("/");
   const excelImportButton = page.getByRole("button", { name: "导入 Excel 库存增删记录" });
+  await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "单色 COCO 色号" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "单色增删数量" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "查询 MARD 色号" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "查询 COCO 色号" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "批量增删颜色列表" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "批量同增删数量" })).toBeVisible();
 
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
-  await page.getByPlaceholder("mard").first().fill("H7");
-  await page.getByPlaceholder("数量，负数为删").fill("4");
+  await page.getByRole("textbox", { name: "单色 MARD 色号" }).fill("H7");
+  await page.getByRole("textbox", { name: "单色增删数量" }).fill("4");
   await page.getByLabel("应用单色库存").click();
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByPlaceholder("mard").first()).not.toBeEditable();
-  await expect(page.getByPlaceholder("数量，负数为删")).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "单色增删数量" })).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("库存已更新");
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(page.getByText("主账号 · 4 色 · 199 个")).toBeVisible();
@@ -2081,11 +2088,11 @@ test("busy states disable long-action controls before file selection completes",
   await excelImportButton.click();
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByPlaceholder("mard").first()).not.toBeEditable();
-  await expect(page.getByPlaceholder("coco").first()).not.toBeEditable();
-  await expect(page.getByPlaceholder("mard").nth(1)).not.toBeEditable();
-  await expect(page.getByPlaceholder("coco").nth(1)).not.toBeEditable();
-  await expect(page.getByPlaceholder("数量，负数为删")).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "单色 COCO 色号" })).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "查询 MARD 色号" })).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "查询 COCO 色号" })).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "单色增删数量" })).not.toBeEditable();
   await expect(batchCodesInput(page)).not.toBeEditable();
   await expect(batchDeltaInput(page)).not.toBeEditable();
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
@@ -2149,12 +2156,13 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByText("主账号 · 4 色 · 232 个")).toBeVisible();
 
   await page.getByText("图纸", { exact: true }).click();
-  await page.getByPlaceholder("图纸名称").fill("Busy 图纸");
+  await expect(page.getByRole("textbox", { name: "图纸名称" })).toBeVisible();
+  await page.getByRole("textbox", { name: "图纸名称" }).fill("Busy 图纸");
   const patternImportButton = page.getByRole("button", { name: "选择图纸图片并识别" });
   const patternChooserPromise = page.waitForEvent("filechooser");
   await patternImportButton.click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
-  await expect(page.getByPlaceholder("图纸名称")).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "图纸名称" })).not.toBeEditable();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "筛选识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "筛选识别异常图纸" }).click({ force: true });
@@ -2165,7 +2173,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
-  await page.getByPlaceholder("图纸名称").fill("取消图纸");
+  await page.getByRole("textbox", { name: "图纸名称" }).fill("取消图纸");
   const patternCancelChooserPromise = page.waitForEvent("filechooser");
   await patternImportButton.click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
@@ -2185,9 +2193,11 @@ test("busy states disable long-action controls before file selection completes",
         "single inventory save disables edit controls while local persistence is pending",
         "Excel import button is disabled while the file picker is pending",
         "Excel import busy state is checked through the explicit inventory-delta action label",
+        "inventory edit and query inputs expose explicit purpose labels",
         "inventory mutating controls are disabled while a file action is pending",
         "inventory edit inputs are read-only while a file action is pending",
         "query inputs and clear action are disabled while a file action is pending",
+        "batch inventory inputs expose explicit purpose labels",
         "batch reset is disabled while a file action is pending",
         "inventory filters are disabled while a file action is pending",
         "busy inventory filters do not change the active inventory list",
@@ -2198,6 +2208,7 @@ test("busy states disable long-action controls before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
         "backup import disables access to other tabs while the file picker is pending",
         "pattern import shows busy live region before image selection completes",
+        "pattern name input exposes an explicit purpose label",
         "pattern name input is read-only while image selection is pending",
         "pattern import button is disabled while the file picker is pending",
         "pattern import busy state is checked through the explicit image-recognition action label",

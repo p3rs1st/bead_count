@@ -378,6 +378,7 @@ const browserImageToJpeg = (dataUri: string) =>
 
 type ColorCodeInputProps = {
   label: 'mard' | 'coco';
+  accessibilityLabel: string;
   value: string;
   options: string[];
   focused: boolean;
@@ -387,7 +388,7 @@ type ColorCodeInputProps = {
   onBlur: () => void;
 };
 
-function ColorCodeInput({ label, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
+function ColorCodeInput({ label, accessibilityLabel, value, options, focused, disabled = false, onChangeText, onFocus, onBlur }: ColorCodeInputProps) {
   const searchValue = (label === 'coco' ? normalizeCocoCode(value) : value.trim()).toLowerCase();
   const rawSearchValue = value.trim().toLowerCase();
   const suggestions = options
@@ -405,6 +406,7 @@ function ColorCodeInput({ label, value, options, focused, disabled = false, onCh
         value={value}
         onChangeText={onChangeText}
         editable={!disabled}
+        accessibilityLabel={accessibilityLabel}
         accessibilityState={{ disabled }}
         onFocus={disabled ? undefined : onFocus}
         onBlur={onBlur}
@@ -420,6 +422,7 @@ function ColorCodeInput({ label, value, options, focused, disabled = false, onCh
             value={value}
             onChangeText={onChangeText}
             editable={!disabled}
+            accessibilityLabel={`${accessibilityLabel}搜索`}
             accessibilityState={{ disabled }}
             autoCorrect={false}
             autoCapitalize="characters"
@@ -1810,6 +1813,7 @@ export default function App() {
             <View style={[styles.row, styles.comboRow]}>
               <ColorCodeInput
                 label="mard"
+                accessibilityLabel="单色 MARD 色号"
                 value={singleMard}
                 options={mardOptions}
                 focused={focusedColorField === 'mard'}
@@ -1820,6 +1824,7 @@ export default function App() {
               />
               <ColorCodeInput
                 label="coco"
+                accessibilityLabel="单色 COCO 色号"
                 value={singleCoco}
                 options={cocoOptions}
                 focused={focusedColorField === 'coco'}
@@ -1837,6 +1842,7 @@ export default function App() {
                 onChangeText={setSingleDelta}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
+                accessibilityLabel="单色增删数量"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
               />
@@ -1874,6 +1880,7 @@ export default function App() {
             <View style={[styles.row, styles.comboRow]}>
               <ColorCodeInput
                 label="mard"
+                accessibilityLabel="查询 MARD 色号"
                 value={queryMard}
                 options={mardOptions}
                 focused={focusedColorField === 'queryMard'}
@@ -1884,6 +1891,7 @@ export default function App() {
               />
               <ColorCodeInput
                 label="coco"
+                accessibilityLabel="查询 COCO 色号"
                 value={queryCoco}
                 options={cocoOptions}
                 focused={focusedColorField === 'queryCoco'}
@@ -1958,6 +1966,7 @@ export default function App() {
               onChangeText={setBatchCodes}
               editable={!isBusy}
               onFocus={closeColorSuggestionMenu}
+              accessibilityLabel="批量增删颜色列表"
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               multiline
               scrollEnabled
@@ -1987,6 +1996,7 @@ export default function App() {
                 onChangeText={setBatchDelta}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
+                accessibilityLabel="批量同增删数量"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 keyboardType={numericKeyboard}
               />
@@ -2171,6 +2181,7 @@ export default function App() {
                 onChangeText={updatePatternNameInput}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
+                accessibilityLabel="图纸名称"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
               />
               <Pressable
@@ -2414,6 +2425,7 @@ export default function App() {
                           onChangeText={setEditingAccountName}
                           editable={!isBusy}
                           onFocus={closeColorSuggestionMenu}
+                          accessibilityLabel="重命名账号名称"
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           autoFocus
                         />
@@ -2512,6 +2524,7 @@ export default function App() {
                 onChangeText={setAccountName}
                 editable={!isBusy}
                 onFocus={closeColorSuggestionMenu}
+                accessibilityLabel="新账号名称"
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
               />
               <Pressable
