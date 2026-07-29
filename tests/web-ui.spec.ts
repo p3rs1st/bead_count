@@ -2682,8 +2682,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "填入图纸缺口到批量输入" }).click();
+  await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已填入缺口");
   await expect(operationNotice(page)).toContainText("库存不足图纸 · 已生成 1 种、共 4 个缺少拼豆的批量补库存记录。");
+  await expect(page.getByText("图纸账号 · 3 色 · 76 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 4");
   await expect(batchDeltaInput(page)).toHaveValue("");
 
@@ -2828,6 +2830,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern workbook rows use natural MARD sorting",
         "shortage dialog shows total missing bead count",
         "shortage can be copied into batch inventory input",
+        "shortage copy closes dialog and returns to inventory batch input",
         "shortage copy notice summarizes pattern name and total missing bead count",
         "force pattern deduct clamps missing inventory through UI",
         "forced pattern rollback restores only the actually deducted inventory",

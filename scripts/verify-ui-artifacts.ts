@@ -246,6 +246,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern workbook rows use natural MARD sorting",
     "shortage dialog shows total missing bead count",
     "shortage can be copied into batch inventory input",
+    "shortage copy closes dialog and returns to inventory batch input",
     "shortage copy notice summarizes pattern name and total missing bead count",
     "force pattern deduct clamps missing inventory through UI",
     "forced pattern rollback restores only the actually deducted inventory",
