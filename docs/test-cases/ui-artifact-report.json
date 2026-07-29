@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T13:47:15.241Z",
+  "generatedAt": "2026-07-29T13:53:51.380Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "48b07e134e405bf743e13f2bfe7e372da03eadaa6b249044faaf0e36f1ee76a8"
+      "sha256": "d40cbe75b8123930357f135a970f19d8190f3674331b5e0784d4a6388c8504ef"
     },
     {
       "file": "App.tsx",
-      "sha256": "9bba65ff1012f8c163ea5a9593b0e6122683fd92e7387a987e82e59a6ec804d9"
+      "sha256": "90aede2a800c10c84dd03d8daed088c8d4a64ec7ed7ec6377873f3ce3048601b"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7b5bf6b579a95df78a3f2d8b1fec8d199c3ad2ab218386d20f360986758d6bcd"
+      "sha256": "cba66bce72a973419f035b95ea8ce8977adab243ee379c49f9eb992ae8aeb419"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32999,
+      "bytes": 32153,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 32917,
+      "bytes": 31892,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 33838,
+      "bytes": 35222,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71607,
+      "bytes": 68577,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 72305,
+      "bytes": 69096,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 76648,
+      "bytes": 84410,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468224,
+      "bytes": 466482,
       "width": 1081,
       "height": 1999
     },
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 40,
+      "checkedCount": 41,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -315,7 +315,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 40,
+      "checkedCount": 41,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1020,7 +1020,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 45
+        "sourceCheckCount": 47
       }
     ],
     "busyInteractionReports": [
@@ -1231,6 +1231,17 @@
         ],
         "checkedItem": "account search result cards show the matched account, inventory, or pattern source",
         "sourceCheckCount": 7,
+        "reportCount": 2
+      },
+      {
+        "id": "account-delete-guard-copy",
+        "requirement": "last remaining account delete controls explain why deletion is disabled",
+        "reports": [
+          "desktop-account-management-report.json",
+          "mobile-account-management-report.json"
+        ],
+        "checkedItem": "last remaining account delete explains why it is disabled",
+        "sourceCheckCount": 3,
         "reportCount": 2
       },
       {

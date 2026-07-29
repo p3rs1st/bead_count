@@ -3372,6 +3372,9 @@ export default function App() {
                               : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`}
                           </Text>
                         ) : null}
+                        {isOnlyAccount ? (
+                          <Text style={styles.accountGuardText}>至少保留一个账号，当前账号不能删除。</Text>
+                        ) : null}
                       </Pressable>
                       <View style={styles.accountActions}>
                         <Pressable
@@ -4445,6 +4448,12 @@ const styles = StyleSheet.create({
     color: '#8A4A00',
     fontSize: 12,
     fontWeight: '700',
+  },
+  accountGuardText: {
+    marginTop: 5,
+    color: '#687684',
+    fontSize: 12,
+    fontWeight: '600',
   },
   accountSearchMatchText: {
     marginTop: 5,

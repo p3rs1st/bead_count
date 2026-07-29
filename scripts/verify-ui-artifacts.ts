@@ -234,6 +234,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "active account delete notice names the next active account",
     "deleted account inventory is no longer visible",
     "last remaining account delete button is disabled",
+    "last remaining account delete explains why it is disabled",
     "account rename completion summarizes old and new names",
     "account delete completion summarizes removed account impact",
     "visible completion notices after account rename and delete",
@@ -1037,6 +1038,8 @@ const busyProtectedActionCoverage = [
       "已扣减 ${accountDeductedPatternCount} 张",
       "accessibilityState={{ selected: isActiveAccount, disabled: isBusy, busy: isBusy }}",
       "aria-selected={isActiveAccount}",
+      "至少保留一个账号，当前账号不能删除。",
+      "styles.accountGuardText",
       "style={[styles.smallButton, isBusy && styles.disabledButton]}",
       "style={[styles.dangerSmallButton, (isOnlyAccount || isBusy) && styles.disabledButton]}",
       "style={[styles.primaryButtonWide, isBusy && styles.disabledButton]}",
@@ -1297,6 +1300,18 @@ const accountSearchMatchCoverage = {
     "return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';",
     "const accountSearchMatchText = hasAccountSearch",
     "styles.accountSearchMatchText",
+  ],
+} as const;
+
+const accountDeleteGuardCoverage = {
+  id: "account-delete-guard-copy",
+  requirement: "last remaining account delete controls explain why deletion is disabled",
+  reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+  checkedItem: "last remaining account delete explains why it is disabled",
+  sourceChecks: [
+    "至少保留一个账号，当前账号不能删除。",
+    "styles.accountGuardText",
+    "disabled={isOnlyAccount || isBusy}",
   ],
 } as const;
 
@@ -2071,6 +2086,29 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   checkedItem: accountSearchMatchCoverage.checkedItem,
   sourceCheckCount: accountSearchMatchCoverage.sourceChecks.length,
   reportCount: accountSearchMatchCoverage.reports.length,
+});
+
+for (const sourceCheck of accountDeleteGuardCoverage.sourceChecks) {
+  assert(
+    appSource.includes(sourceCheck),
+    `${accountDeleteGuardCoverage.id} source check is missing: ${sourceCheck}`,
+  );
+}
+for (const reportFileName of accountDeleteGuardCoverage.reports) {
+  const report = reportByFileName.get(reportFileName);
+  assert(report, `${accountDeleteGuardCoverage.id} report is missing: ${reportFileName}`);
+  assert(
+    report.checked?.includes(accountDeleteGuardCoverage.checkedItem),
+    `${reportFileName} does not include account delete guard copy coverage`,
+  );
+}
+summary.interactionEvidence.lowStockTargetValidation.push({
+  id: accountDeleteGuardCoverage.id,
+  requirement: accountDeleteGuardCoverage.requirement,
+  reports: [...accountDeleteGuardCoverage.reports],
+  checkedItem: accountDeleteGuardCoverage.checkedItem,
+  sourceCheckCount: accountDeleteGuardCoverage.sourceChecks.length,
+  reportCount: accountDeleteGuardCoverage.reports.length,
 });
 
 for (const sourceCheck of inventorySearchMatchCoverage.sourceChecks) {

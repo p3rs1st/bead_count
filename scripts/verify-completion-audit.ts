@@ -803,7 +803,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 45,
+    sourceCheckCount: 47,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -993,6 +993,14 @@ const expectedLowStockTargetValidationEvidence = [
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account search result cards show the matched account, inventory, or pattern source",
     sourceCheckCount: 7,
+    reportCount: 2,
+  },
+  {
+    id: "account-delete-guard-copy",
+    requirement: "last remaining account delete controls explain why deletion is disabled",
+    reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+    checkedItem: "last remaining account delete explains why it is disabled",
+    sourceCheckCount: 3,
     reportCount: 2,
   },
   {
@@ -5605,7 +5613,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "tests/web-ui.spec.ts verifies ergonomic shortcuts including inventory-list search, query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill, and batch reset",
       "docs/test-cases/ui/desktop-direct-actions-report.json and mobile counterpart preserve direct-action usability checks for suggestions, clears, previews, shortcuts, and notices",
-      "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list search, summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls",
+      "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list search, summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls with visible reason copy",
       "docs/test-cases/interaction-feedback-report.json verifies long-action labels, disabled conflicting controls, non-mutating cancellation, and completion or failure notices across common workflows",
       "docs/test-cases/web-ui-run-report.json records the desktop/mobile Playwright run covering inventory, query, account, backup, pattern, busy, and persistence flows",
     ],
@@ -5723,7 +5731,7 @@ const checklist: ChecklistItem[] = [
   {
     requirement: "支持切换账号、重命名和安全删除账号",
     evidence: [
-      "tests/web-ui.spec.ts verifies account switching, account creation, blank-name create rejection, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename with explicit cancel and save labels, account-delete impact summaries, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling",
+      "tests/web-ui.spec.ts verifies account switching, account creation, blank-name create rejection, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename with explicit cancel and save labels, account-delete impact summaries, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling with visible reason copy",
       "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
       "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method",
     ],

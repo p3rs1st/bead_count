@@ -2007,6 +2007,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveCount(0);
 
   await expect(page.getByLabel("临时账号 删除")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByText("至少保留一个账号，当前账号不能删除。")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("C5", { exact: true })).toBeVisible();
   await expect(page.getByText("F3", { exact: true })).toBeVisible();
@@ -2058,6 +2059,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "active account delete notice names the next active account",
         "deleted account inventory is no longer visible",
         "last remaining account delete button is disabled",
+        "last remaining account delete explains why it is disabled",
         "account rename completion summarizes old and new names",
         "account delete completion summarizes removed account impact",
         "visible completion notices after account rename and delete",

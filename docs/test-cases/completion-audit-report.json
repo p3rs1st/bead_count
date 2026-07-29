@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-29T13:49:23.611Z",
+  "generatedAt": "2026-07-29T13:56:14.736Z",
   "completionAchieved": false,
   "objective": {
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
@@ -75,7 +75,7 @@
       "evidence": [
         "tests/web-ui.spec.ts verifies ergonomic shortcuts including inventory-list search, query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill, and batch reset",
         "docs/test-cases/ui/desktop-direct-actions-report.json and mobile counterpart preserve direct-action usability checks for suggestions, clears, previews, shortcuts, and notices",
-        "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list search, summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls",
+        "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list search, summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls with visible reason copy",
         "docs/test-cases/interaction-feedback-report.json verifies long-action labels, disabled conflicting controls, non-mutating cancellation, and completion or failure notices across common workflows",
         "docs/test-cases/web-ui-run-report.json records the desktop/mobile Playwright run covering inventory, query, account, backup, pattern, busy, and persistence flows"
       ],
@@ -212,7 +212,7 @@
     {
       "requirement": "支持切换账号、重命名和安全删除账号",
       "evidence": [
-        "tests/web-ui.spec.ts verifies account switching, account creation, blank-name create rejection, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename with explicit cancel and save labels, account-delete impact summaries, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling",
+        "tests/web-ui.spec.ts verifies account switching, account creation, blank-name create rejection, account-list inventory, pattern bead totals, low-stock replenishment needs, transient input and filter reset after switching, inline rename with explicit cancel and save labels, account-delete impact summaries, account-save busy states for rename and delete, non-active delete, active delete fallback, and last-account delete disabling with visible reason copy",
         "docs/test-cases/web-ui-run-report.json records fresh account switching and account management Playwright tests",
         "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve the account-management test method"
       ],
@@ -1155,7 +1155,7 @@
         },
         {
           "file": "App.tsx",
-          "sha256": "9bba65ff1012f8c163ea5a9593b0e6122683fd92e7387a987e82e59a6ec804d9"
+          "sha256": "90aede2a800c10c84dd03d8daed088c8d4a64ec7ed7ec6377873f3ce3048601b"
         },
         {
           "file": "docs/test-cases/core-report.json",
@@ -1169,7 +1169,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "7b5bf6b579a95df78a3f2d8b1fec8d199c3ad2ab218386d20f360986758d6bcd"
+          "sha256": "cba66bce72a973419f035b95ea8ce8977adab243ee379c49f9eb992ae8aeb419"
         },
         {
           "file": "playwright.config.ts",
@@ -1183,15 +1183,15 @@
       "uiArtifacts": [
         {
           "file": "scripts/verify-ui-artifacts.ts",
-          "sha256": "48b07e134e405bf743e13f2bfe7e372da03eadaa6b249044faaf0e36f1ee76a8"
+          "sha256": "d40cbe75b8123930357f135a970f19d8190f3674331b5e0784d4a6388c8504ef"
         },
         {
           "file": "App.tsx",
-          "sha256": "9bba65ff1012f8c163ea5a9593b0e6122683fd92e7387a987e82e59a6ec804d9"
+          "sha256": "90aede2a800c10c84dd03d8daed088c8d4a64ec7ed7ec6377873f3ce3048601b"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "7b5bf6b579a95df78a3f2d8b1fec8d199c3ad2ab218386d20f360986758d6bcd"
+          "sha256": "cba66bce72a973419f035b95ea8ce8977adab243ee379c49f9eb992ae8aeb419"
         },
         {
           "file": "src/lib/files.ts",
@@ -1209,7 +1209,7 @@
         },
         {
           "file": "App.tsx",
-          "sha256": "9bba65ff1012f8c163ea5a9593b0e6122683fd92e7387a987e82e59a6ec804d9"
+          "sha256": "90aede2a800c10c84dd03d8daed088c8d4a64ec7ed7ec6377873f3ce3048601b"
         },
         {
           "file": "src/lib/files.ts",
@@ -1221,7 +1221,7 @@
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "7b5bf6b579a95df78a3f2d8b1fec8d199c3ad2ab218386d20f360986758d6bcd"
+          "sha256": "cba66bce72a973419f035b95ea8ce8977adab243ee379c49f9eb992ae8aeb419"
         }
       ],
       "designSystem": [
@@ -1231,11 +1231,11 @@
         },
         {
           "file": "App.tsx",
-          "sha256": "9bba65ff1012f8c163ea5a9593b0e6122683fd92e7387a987e82e59a6ec804d9"
+          "sha256": "90aede2a800c10c84dd03d8daed088c8d4a64ec7ed7ec6377873f3ce3048601b"
         },
         {
           "file": "tests/web-ui.spec.ts",
-          "sha256": "7b5bf6b579a95df78a3f2d8b1fec8d199c3ad2ab218386d20f360986758d6bcd"
+          "sha256": "cba66bce72a973419f035b95ea8ce8977adab243ee379c49f9eb992ae8aeb419"
         }
       ],
       "manualPlan": [
@@ -1309,7 +1309,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "5f9d61d237311ab2e103d5fda7ccc41a8c91d24f0a48409266d1767935d42abf"
+          "sha256": "c1e2445fbc2c281b2ce2fc35169e827bb88d1beb3212e29821888a08bd582b17"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -1335,7 +1335,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "4c75b6e3f90bb642ee4e9f1d0cc272b07a9f79b9d193c75158e5571860347e41"
+          "sha256": "49ae715c26e9d7d18db9c7b4fbb74afdda1884f71f5684ecb0f2b8ffb55ed0da"
         },
         {
           "file": "scripts/verify-manual-plan.ts",
@@ -1363,7 +1363,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-runbook-report.json",
-          "sha256": "b27e20f9c1f9b97a7fcb525d1d12bd7b6fbc5e7615882f1a8e2651ddc9196915"
+          "sha256": "bafb3e5a1878c26bd5d2d84a708e996fd30b0989b0f475c7477b0647b657950a"
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -1383,7 +1383,7 @@
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "5f9d61d237311ab2e103d5fda7ccc41a8c91d24f0a48409266d1767935d42abf"
+          "sha256": "c1e2445fbc2c281b2ce2fc35169e827bb88d1beb3212e29821888a08bd582b17"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
@@ -2020,7 +2020,7 @@
         "max": 8
       },
       "typography": {
-        "count": 83,
+        "count": 84,
         "max": 28,
         "viewportScaledFontSize": false,
         "letterSpacingUsed": false
