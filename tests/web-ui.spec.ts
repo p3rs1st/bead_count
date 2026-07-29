@@ -973,6 +973,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleMardInput, "");
   await replaceInputValue(singleCocoInput, "F08");
   await replaceInputValue(singleDeltaInput, "5");
+  const beforeSingleInventorySaveFailure = await snapshotActiveAccountData(page);
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
     let failNextStateSave = true;
@@ -994,6 +995,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(singleDeltaInput).toHaveValue("5");
   await expect(singleDeltaInput).toBeEditable();
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeSingleInventorySaveFailure);
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
@@ -1013,6 +1015,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await batchCodesInput(page).fill("B2 F08\nC5 H07");
   await batchDeltaInput(page).fill("10");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +20");
+  const beforeBatchInventorySaveFailure = await snapshotActiveAccountData(page);
   await page.evaluate((storageKey: string) => {
     const originalSetItem = Storage.prototype.setItem;
     let failNextStateSave = true;
@@ -1035,6 +1038,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("10");
   await expect(batchCodesInput(page)).toBeEditable();
   await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBatchInventorySaveFailure);
   await page.evaluate(() => {
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
@@ -1434,12 +1438,14 @@ test("single and batch inventory edits plus account creation work from UI contro
         "operation notice can be dismissed after feedback is read",
         "visible completion notice after inventory edit",
         "single inventory save failure keeps typed amount and restores inventory",
+        "single inventory save failure preserves active account data snapshot",
         "single inventory unmatched MARD clears stale COCO code",
         "single inventory unmatched COCO clears stale MARD code",
         "COCO-only single inventory add through UI",
         "negative inventory edit clamps through UI",
         "batch inventory add through UI",
         "batch inventory save failure keeps rows and restores inventory",
+        "batch inventory save failure preserves active account data snapshot",
         "successful batch inventory apply clears rows and shared amount",
         "batch preview summarizes valid rows before applying",
         "batch preview shows ignored invalid rows before applying",

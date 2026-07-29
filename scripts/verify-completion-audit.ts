@@ -369,14 +369,20 @@ const expectedCompletionNoticeEvidence = [
     id: "single-inventory-save-failure",
     action: "single inventory save failure",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "single inventory save failure keeps typed amount and restores inventory",
+    checkedItems: [
+      "single inventory save failure keeps typed amount and restores inventory",
+      "single inventory save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {
     id: "batch-inventory-save-failure",
     action: "batch inventory save failure",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "batch inventory save failure keeps rows and restores inventory",
+    checkedItems: [
+      "batch inventory save failure keeps rows and restores inventory",
+      "batch inventory save failure preserves active account data snapshot",
+    ],
     reportCount: 2,
   },
   {

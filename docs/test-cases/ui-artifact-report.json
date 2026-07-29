@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T06:05:21.265Z",
+  "generatedAt": "2026-07-29T06:10:17.267Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "424cd5a8d4903a9877c47cf61b73a73d3697b7b2b7092ce19280abd62c9bde1b"
+      "sha256": "4249e9bc318f54e460e782aa31f038b87e195162461b63d14ec0b5e021eb9f82"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "91e346525303e0d4784af45994904941019964e9fa0efd6443c985ecb91a0167"
+      "sha256": "af1e15543e466e87b1fced51197f7c08834bb682eebe5475cfb665862d92a09e"
     },
     {
       "file": "src/lib/files.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 24518,
+      "bytes": 24553,
       "width": 1280,
       "height": 900
     },
@@ -163,7 +163,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 50455,
+      "bytes": 49876,
       "width": 1081,
       "height": 1999
     }
@@ -182,7 +182,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 77,
+      "checkedCount": 79,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -281,7 +281,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 77,
+      "checkedCount": 79,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -448,7 +448,10 @@
           "mobile-direct-actions-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "single inventory save failure keeps typed amount and restores inventory"
+        "checkedItems": [
+          "single inventory save failure keeps typed amount and restores inventory",
+          "single inventory save failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "batch-inventory-save-failure",
@@ -458,7 +461,10 @@
           "mobile-direct-actions-report.json"
         ],
         "reportCount": 2,
-        "checkedItem": "batch inventory save failure keeps rows and restores inventory"
+        "checkedItems": [
+          "batch inventory save failure keeps rows and restores inventory",
+          "batch inventory save failure preserves active account data snapshot"
+        ]
       },
       {
         "id": "invalid-single-inventory-edit-input-preservation",
