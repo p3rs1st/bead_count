@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T11:44:10.744Z",
+  "generatedAt": "2026-07-29T11:51:04.182Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "14438338fc89de0c3153da5d82b57985921679b9056f8c0f167761bcb51e41e7"
+      "sha256": "7978210d046664248eabe391f336529b8a012511bd4e37c84c4279b2a0c45f5c"
     },
     {
       "file": "App.tsx",
-      "sha256": "1022c80d8a49eff6a08f0d4b9bb366e23058334b2282f56f664559ce1a9af2f3"
+      "sha256": "cf86443af7c7d9f54f4437d5d6811b6a4dc38e2505f37384a873c49b4614f305"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "28b5c538241bbad023070615570a58f0790e1f6307d3c5c79ec95a00e5149019"
+      "sha256": "53df0d4ea5e4a7d6a65fab0cababff6c94eee8e77698b57fa569bfac275d83d9"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34597,
+      "bytes": 31947,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31269,
+      "bytes": 30421,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34246,
+      "bytes": 33925,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 33244,
+      "bytes": 32927,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 25570,
+      "bytes": 27893,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76001,
+      "bytes": 67708,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 76984,
+      "bytes": 73780,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 83525,
+      "bytes": 78024,
       "width": 1081,
       "height": 1999
     },
@@ -147,7 +147,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 59380,
+      "bytes": 68324,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 65642,
+      "bytes": 67089,
       "width": 1081,
       "height": 1999
     }
@@ -225,7 +225,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 71,
+      "checkedCount": 74,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -333,7 +333,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 71,
+      "checkedCount": 74,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1370,6 +1370,9 @@
           "pattern list shows total missing bead count before opening the action dialog",
           "pattern readiness filters show all, ready, shortage, deducted, and empty states",
           "pattern filter summary shows filtered pattern count and total bead usage",
+          "pattern filter summary shows combined shortage for currently visible patterns",
+          "pattern filter summary shows combined readiness when visible patterns can be made together",
+          "pattern filter summary excludes deducted and unavailable patterns from combined shortage",
           "pattern list search narrows cards by pattern name",
           "pattern list search narrows cards by recognized COCO code",
           "pattern list search combines with readiness filters",

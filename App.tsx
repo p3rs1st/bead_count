@@ -761,6 +761,39 @@ export default function App() {
     () => filteredPatterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0),
     [filteredPatterns],
   );
+  const filteredPatternCombinedShortage = useMemo(() => {
+    const demand = new Map<string, { mard: string; coco: string; required: number }>();
+    filteredPatterns
+      .filter(canDeductPattern)
+      .forEach((pattern) => {
+        pattern.beads.forEach((bead) => {
+          const key = `${normalizeMardCode(bead.mard)}::${normalizeCocoCode(bead.coco)}`;
+          const current = demand.get(key);
+          demand.set(key, {
+            mard: bead.mard,
+            coco: bead.coco,
+            required: (current?.required ?? 0) + bead.count,
+          });
+        });
+      });
+    const rows = Array.from(demand.values())
+      .map((item) => {
+        const available = getInventoryCount(activeData.inventory, item);
+        return {
+          ...item,
+          available,
+          missing: Math.max(0, item.required - available),
+        };
+      })
+      .filter((item) => item.missing > 0)
+      .sort((left, right) => right.missing - left.missing || compareInventoryByMard(left, right));
+    return {
+      activePatternCount: filteredPatterns.filter(canDeductPattern).length,
+      colorCount: rows.length,
+      missingTotal: rows.reduce((sum, item) => sum + item.missing, 0),
+      first: rows[0],
+    };
+  }, [activeData.inventory, filteredPatterns]);
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
   const matchingPatternCoco = filteredPatterns
     .flatMap((pattern) => pattern.beads)
@@ -772,7 +805,14 @@ export default function App() {
     ? matchingPatternCoco ?? matchingPatternMard ?? patternSearchTerm
     : '';
   const patternSummaryText = activeData.patterns.length
-    ? `当前筛选：${activePatternFilterLabel}${hasPatternSearch ? ` · 搜索：${patternSearchLabel}` : ''} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`
+    ? [
+      `当前筛选：${activePatternFilterLabel}${hasPatternSearch ? ` · 搜索：${patternSearchLabel}` : ''} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`,
+      filteredPatternCombinedShortage.activePatternCount
+        ? filteredPatternCombinedShortage.colorCount
+          ? `合并制作缺 ${filteredPatternCombinedShortage.colorCount} 色 / ${filteredPatternCombinedShortage.missingTotal} 个 · ${displayCode(filteredPatternCombinedShortage.first.mard, filteredPatternCombinedShortage.first.coco)} 缺 ${filteredPatternCombinedShortage.first.missing}`
+          : '合并制作库存充足'
+        : '当前筛选无可制作图纸',
+    ].join(' · ')
     : '还没有图纸记录';
   const mardOptions = useMemo(
     () => uniqueSorted(ALL_PALETTE_COLORS.map((item) => item.mard), compareMardCode),
