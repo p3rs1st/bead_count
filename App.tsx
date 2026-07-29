@@ -1375,7 +1375,7 @@ export default function App() {
     setBatchDelta('');
     setPatternActionId(null);
     setTab('inventory');
-    notify('已填入缺口', `已生成 ${shortage.length} 种缺少拼豆的批量补库存记录。`, 'info');
+    notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${totalMissingBeads(shortage)} 个缺少拼豆的批量补库存记录。`, 'info');
   };
 
   const openSelectedPattern = (pattern: Pattern) => {
