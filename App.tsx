@@ -3717,7 +3717,16 @@ export default function App() {
       <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={closeZoomedPattern}>
         <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸对话框">
           <View style={styles.zoomHeader}>
-            <Text style={styles.zoomTitle}>{zoomedPattern?.name}</Text>
+            <View style={styles.zoomTitleGroup}>
+              <Text style={styles.zoomTitle}>{zoomedPattern?.name}</Text>
+              {zoomedPattern ? (
+                <Text style={styles.zoomSubtitle}>
+                  {recognitionStatusLabel(zoomedPattern.recognitionStatus)}
+                  {zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''}
+                  {` · ${zoomedPattern.beads.length} 色 / ${totalPatternBeads(zoomedPattern)} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
+                </Text>
+              ) : null}
+            </View>
             <Pressable
               style={[styles.smallButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
@@ -4842,7 +4851,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#111820',
   },
   zoomHeader: {
-    minHeight: 56,
+    minHeight: 64,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -4852,11 +4861,20 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#263442',
   },
-  zoomTitle: {
+  zoomTitleGroup: {
     flex: 1,
+    minWidth: 0,
+    gap: 3,
+  },
+  zoomTitle: {
     color: '#FFFFFF',
     fontSize: 17,
     fontWeight: '700',
+  },
+  zoomSubtitle: {
+    color: '#B8C4D1',
+    fontSize: 12,
+    lineHeight: 16,
   },
   zoomCanvas: {
     flex: 1,

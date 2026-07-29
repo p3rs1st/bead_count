@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T13:31:07.393Z",
+  "generatedAt": "2026-07-29T13:35:50.757Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "cf84043b1ce05b989f663cca88c165d9a220d1f771c41a7e79251e4fa60bbd86"
+      "sha256": "e8833d97fb337598b5ddd157bd338f0eda567564f1222b2c5c1f121c9089c756"
     },
     {
       "file": "App.tsx",
-      "sha256": "7b3a160722fe15473ba24c322c524c2aaec9895424ca29967ca4482ce673a736"
+      "sha256": "e3026d15325be39b6d3751831ae78096dd86952632097d0b9e69f857b8d0d27f"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d1ff135a3ab1b9f09d25b8c8798707733845b15c7e5a3f27b524f1c6e054c002"
+      "sha256": "4e7ece3004303395c4807a3a3fc1acebd6bc7518c4852fe99e3d3fdb3ad5002d"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 32153,
+      "bytes": 34809,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68577,
+      "bytes": 76966,
       "width": 1081,
       "height": 1999
     },
@@ -189,7 +189,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 34,
+      "checkedCount": 35,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -297,7 +297,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 34,
+      "checkedCount": 35,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -1006,7 +1006,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 42
+        "sourceCheckCount": 46
       },
       {
         "id": "account-mutating-actions",
@@ -1404,6 +1404,7 @@
         "checkedItems": [
           "pattern list and detail modal",
           "pattern full-screen zoom modal",
+          "pattern full-screen zoom header keeps recognition method and usage context visible",
           "pattern detail and full-screen modals expose stable labels",
           "pattern detail action entry through UI",
           "pattern list shows recognition method labels",
