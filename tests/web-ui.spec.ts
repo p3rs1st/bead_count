@@ -791,6 +791,10 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("3 色 · 195 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
   await expect(page.getByText("可开工 0 张 · 需补货 1 张", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveAttribute(
+    "aria-label",
+    /3 色，195 个库存，1 张图纸，图纸用量 20 个，可开工 0 张，需补货 1 张/,
+  );
   await expect(page.getByText("1 色 · 7 个 · 0 张图纸", { exact: true })).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await page.getByRole("button", { name: "显示缺货颜色" }).click();
@@ -833,6 +837,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "account list shows inventory totals before switching",
         "account list shows pattern bead totals before switching",
         "account list shows pattern readiness totals before switching",
+        "account switch controls expose inventory and pattern summaries to assistive technology",
         "account switching",
         "account switch resets inventory filter to all",
       ],
@@ -1431,6 +1436,10 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("达标账号", { exact: true })).toBeVisible();
   await expect(page.getByText("2 色 · 180 个 · 1 张图纸 · 图纸用量 20 个", { exact: true })).toBeVisible();
   await expect(page.getByText("可开工 1 张 · 需补货 0 张", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveAttribute(
+    "aria-label",
+    /2 色，180 个库存，1 张图纸，图纸用量 20 个，可开工 1 张，需补货 0 张/,
+  );
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("1 色 · 10 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 1 色 · 补到 10 个还需 3 个", { exact: true })).toBeVisible();
@@ -1589,6 +1598,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account list shows inventory totals before account management",
         "account list shows pattern bead totals before account management",
         "account list shows pattern readiness totals before account management",
+        "account management controls expose inventory and pattern summaries to assistive technology",
         "account list shows low-stock replenishment needs before account management",
         "account list shows target-reached low-stock accounts without zero replenishment copy",
         "blank account creation shows failure notice and does not create a fallback account",

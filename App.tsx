@@ -2444,6 +2444,7 @@ export default function App() {
               const accountReadyPatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready', accountData.inventory)).length;
               const accountShortagePatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage', accountData.inventory)).length;
               const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);
+              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternBeads} 个，可开工 ${accountReadyPatternCount} 张，需补货 ${accountShortagePatternCount} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
               const isActiveAccount = account.id === state.activeAccountId;
               return (
                 <View
@@ -2502,7 +2503,8 @@ export default function App() {
                     <>
                       <Pressable
                         style={[styles.accountMain, isBusy && styles.disabledButton]}
-                        accessibilityLabel={isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}
+                        accessibilityLabel={`${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`}
+                        accessibilityHint={accountSummaryHint}
                         disabled={isBusy}
                         accessibilityRole="button"
                         accessibilityState={{ selected: isActiveAccount, disabled: isBusy, busy: isBusy }}
