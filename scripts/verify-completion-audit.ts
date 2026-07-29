@@ -1114,6 +1114,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list search empty state is explicit",
       "pattern list search can be cleared",
       "pattern detail rows show current stock and shortage",
+      "pattern detail summary shows total usage and stock readiness",
       "pattern detail rows can fill inventory edit inputs",
       "pattern detail inventory edit notice includes current stock",
       "pattern detail inventory edit also updates the query result",

@@ -887,6 +887,18 @@ export default function App() {
   const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
+  const selectedPatternSummary = useMemo(() => {
+    if (!selectedPattern || !canInspectPattern(selectedPattern)) {
+      return null;
+    }
+    const shortage = getPatternShortage(activeData.inventory, selectedPattern.beads);
+    return {
+      colorCount: selectedPattern.beads.length,
+      total: totalPatternBeads(selectedPattern),
+      shortageCount: shortage.length,
+      missingTotal: totalMissingBeads(shortage),
+    };
+  }, [activeData.inventory, selectedPattern]);
   const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
   const patternActionPreview = useMemo(() => {
     if (!patternAction) {
@@ -3122,6 +3134,22 @@ export default function App() {
                 {recognitionStatusLabel(selectedPattern.recognitionStatus)} · {selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}
               </Text>
             ) : null}
+            {selectedPatternSummary ? (
+              <View style={styles.patternDetailSummaryPanel} accessibilityLabel="图纸明细用量摘要">
+                <View style={styles.dataSummaryItem}>
+                  <Text style={styles.dataSummaryLabel}>总用量</Text>
+                  <Text style={styles.dataSummaryValue}>{selectedPatternSummary.colorCount} 色 / {selectedPatternSummary.total} 个</Text>
+                </View>
+                <View style={styles.dataSummaryItem}>
+                  <Text style={styles.dataSummaryLabel}>库存状态</Text>
+                  <Text style={selectedPatternSummary.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}>
+                    {selectedPatternSummary.shortageCount
+                      ? `缺 ${selectedPatternSummary.shortageCount} 色 / ${selectedPatternSummary.missingTotal} 个`
+                      : '库存充足'}
+                  </Text>
+                </View>
+              </View>
+            ) : null}
             <Text style={styles.note}>{selectedPattern?.recognition.note}</Text>
             {selectedPattern?.imageUri ? (
               <View style={styles.detailImageWrap}>
@@ -3848,6 +3876,24 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 17,
+  },
+  patternDetailSummaryPanel: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  patternDetailSummaryOkValue: {
+    marginTop: 3,
+    color: '#1B5E20',
+    fontSize: 14,
+    fontWeight: '800',
+    lineHeight: 20,
+  },
+  patternDetailSummaryWarningValue: {
+    marginTop: 3,
+    color: '#8A4B00',
+    fontSize: 14,
+    fontWeight: '800',
+    lineHeight: 20,
   },
   inventoryGrid: {
     flexDirection: 'row',
