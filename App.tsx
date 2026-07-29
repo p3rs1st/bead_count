@@ -2799,14 +2799,14 @@ export default function App() {
                 keyboardType={numericKeyboard}
               />
               <Pressable
-                style={[styles.primaryButton, isBusy && styles.disabledButton]}
-                disabled={isBusy}
+                style={[styles.primaryButton, (!hasBatchInput || isBusy) && styles.disabledButton]}
+                disabled={!hasBatchInput || isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="应用批量库存"
-                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: !hasBatchInput || isBusy, busy: isBusy }}
                 onPress={onBatchApply}
               >
-                <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>批量应用</Text>
+                <Text style={[styles.primaryButtonText, (!hasBatchInput || isBusy) && styles.disabledButtonText]}>批量应用</Text>
               </Pressable>
               <Pressable
                 style={[styles.compactSecondaryButton, (!hasBatchInput || isBusy) && styles.disabledButton]}

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T17:41:43.155Z",
+  "generatedAt": "2026-07-29T17:47:04.642Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "894c93edce0ae097444bb7d71e39bd56669abd286ea632f2100ccfb5bf5f4b29"
+      "sha256": "03a7293caa6f3ac9eb4032056ce94e8c5e1f298b08e94ac99a0afb76804aebb5"
     },
     {
       "file": "App.tsx",
-      "sha256": "b8e481ef7db4efa0be9ff56472e4a06015bb2f0a3caae37f75e69959c7784eb5"
+      "sha256": "0aa033803bef697fdddf763c72caaced3f283162fb2a3a10f3205bf1f62ac88a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a3d66aec36d71ef67e3289521dea9ffa6586edd4bd34fca05c287ce32ada217b"
+      "sha256": "7e2048c3d2be61f3dc5e74816aa571684a64bac6171c63680b5442900b08e328"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34681,
+      "bytes": 33949,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 34073,
+      "bytes": 32587,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35227,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35235,
+      "bytes": 35091,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31192,
+      "bytes": 31185,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29754,
+      "bytes": 29740,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76369,
+      "bytes": 73285,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 81096,
+      "bytes": 77613,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79458,
+      "bytes": 79414,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import.png",
       "project": "mobile",
       "view": "excel-import",
-      "bytes": 85623,
+      "bytes": 85329,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 60959,
+      "bytes": 62910,
       "width": 1081,
       "height": 1999
     }
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 114,
+      "checkedCount": 115,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 114,
+      "checkedCount": 115,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1350,6 +1350,7 @@
           "batch reset notice confirms cleared rows and amount",
           "batch reset closes pending color suggestions",
           "batch reset is disabled until batch rows or amount are entered",
+          "blank batch inventory edit keeps apply action disabled",
           "batch preview shows merged per-color current delta and next counts",
           "batch preview shows actual clamped impact when a deduction exceeds stock",
           "batch preview summary shows actual clamped total when deductions exceed stock",

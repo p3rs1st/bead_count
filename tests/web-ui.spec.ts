@@ -1223,6 +1223,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(batchCodesInput(page)).toHaveValue("");
   await expect(batchDeltaInput(page)).toHaveValue("");
+  await expect(page.getByLabel("应用批量库存")).toHaveAttribute("aria-disabled", "true");
   const lowStockPanel = page.getByLabel("低库存预警");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await expect(lowStockPanel).toContainText("阈值内颜色均已达到补货目标。");
@@ -1518,6 +1519,7 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   await batchCodesInput(page).fill("bad line");
   await batchDeltaInput(page).fill("abc");
+  await expect(page.getByLabel("应用批量库存")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("批量预览")).toContainText("共享数量需填写非 0 整数");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · bad line");
   await page.getByLabel("应用批量库存").click();
@@ -1865,6 +1867,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch reset notice confirms cleared rows and amount",
         "batch reset closes pending color suggestions",
         "batch reset is disabled until batch rows or amount are entered",
+        "blank batch inventory edit keeps apply action disabled",
         "batch preview shows merged per-color current delta and next counts",
         "batch preview shows actual clamped impact when a deduction exceeds stock",
         "batch preview summary shows actual clamped total when deductions exceed stock",
