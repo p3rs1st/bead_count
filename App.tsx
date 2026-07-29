@@ -1460,6 +1460,7 @@ export default function App() {
       notify('库存已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前不需要补货。`, 'info');
       return;
     }
+    closeColorSuggestionMenu();
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${queryReplenishAmount}`);
     setBatchDelta('');
     notify('已填入查询颜色', `${displayCode(queryColor.mard, queryColor.coco)} 需补 ${queryReplenishAmount} 个。`, 'info');
@@ -1478,6 +1479,7 @@ export default function App() {
       notify('图纸缺口已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前未扣减图纸不需要补货。`, 'info');
       return;
     }
+    closeColorSuggestionMenu();
     setBatchCodes(`${queryColor.mard} ${queryColor.coco} ${combinedMissing}`);
     setBatchDelta('');
     notify('已填入图纸缺口', `${displayCode(queryColor.mard, queryColor.coco)} 按当前未扣减图纸还缺 ${combinedMissing} 个。`, 'info');
@@ -1513,6 +1515,7 @@ export default function App() {
       return;
     }
     const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);
+    closeColorSuggestionMenu();
     setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\n'));
     setBatchDelta('');
     notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${totalReplenish} 个。`, 'info');

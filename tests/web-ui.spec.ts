@@ -1354,9 +1354,22 @@ test("single and batch inventory edits plus account creation work from UI contro
   await lowStockTargetInput.fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
   const fillLowStockToBatchButton = page.getByRole("button", { name: "填入低库存补货到批量输入" });
+  await page.getByPlaceholder("mard").nth(1).fill("");
+  await page.getByPlaceholder("coco").nth(1).fill("");
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
+  await page.waitForTimeout(150);
+  const queryMardForLowStockFill = page.getByRole("textbox", { name: "查询 MARD 色号", exact: true });
+  await queryMardForLowStockFill.click();
+  await queryMardForLowStockFill.fill("C");
+  await expect(page.getByText("mard 色号")).toBeVisible();
   await fillLowStockToBatchButton.click();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
   await expect(operationNotice(page)).toContainText("已填入 2 种低库存颜色，补到 12 个共需 7 个。");
+  await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5\nB2 F08 2");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 2 种，合计 +7");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M B2 / C F08 当前 10 · +2 → 12");
@@ -1367,8 +1380,18 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByPlaceholder("mard").nth(1).fill("C5");
   await expect(queryResult).toContainText("低库存 · 建议补到 12 个 · 需补 5");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
+  await page.waitForTimeout(150);
+  const queryCocoForReplenishFill = page.getByRole("textbox", { name: "查询 COCO 色号", exact: true });
+  await queryCocoForReplenishFill.click();
+  await expect(page.getByText("coco 色号")).toBeVisible();
   await page.getByLabel("补齐查询颜色").click();
   await expect(operationNotice(page)).toContainText("M C5 / C H07 需补 5 个。");
+  await expect(page.getByText("coco 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 5");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +5");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M C5 / C H07 当前 7 · +5 → 12");
@@ -1731,9 +1754,19 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(longQueryPatternDemand).toContainText("查询需求图纸1 需 12 个 · 单张缺 10");
   await expect(longQueryPatternDemand).toContainText("查询需求图纸2 需 10 个 · 单张缺 8");
   await expect(longQueryPatternDemand).toContainText("还有 2 张相关图纸未展开，补图纸会按全部需求填入。");
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  });
+  await page.waitForTimeout(150);
+  const queryCocoForPatternShortageFill = page.getByRole("textbox", { name: "查询 COCO 色号", exact: true });
+  await queryCocoForPatternShortageFill.click();
+  await expect(page.getByText("coco 色号")).toBeVisible();
   await page.getByLabel("填入查询颜色图纸缺口到批量输入").click();
   await expect(operationNotice(page)).toContainText("已填入图纸缺口");
   await expect(operationNotice(page)).toContainText("M C5 / C H07 按当前未扣减图纸还缺 34 个。");
+  await expect(page.getByText("coco 色号")).toHaveCount(0);
   await expect(batchCodesInput(page)).toHaveValue("C5 H07 34");
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +34");
@@ -1791,6 +1824,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning can generate replenishment batch rows",
         "low stock replenishment notice summarizes target and total amount",
         "low stock replenishment action exposes an explicit batch-fill label",
+        "low stock replenishment action closes pending color suggestions",
         "inventory filters expose natural labels for all, empty, low-stock, enough, and empty states",
         "inventory filter summary shows filtered color and bead totals",
         "inventory list search narrows swatches by COCO code",
@@ -1830,6 +1864,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "query result shows when no active pattern needs the color",
         "query result shows exact replenishment amount",
         "query result can fill replenishment batch row",
+        "query replenishment action closes pending color suggestions",
         "query result caps long pattern demand lists and summarizes hidden related patterns",
         "query result fills single-edit inputs",
         "query inputs can be cleared from the result card",
@@ -3559,6 +3594,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "query result excludes deducted patterns from active demand",
         "query result pattern shortage fill is disabled when the selected color has no active pattern shortage",
         "query result pattern shortage can be copied into batch inventory input",
+        "query result pattern shortage fill closes pending color suggestions",
         "query result pattern shortage copy notice summarizes the selected color and missing bead total",
         "pattern detail modal exposes a stable label",
         "pattern deduct action and dialog are labelled as deduct instead of select",
