@@ -515,19 +515,31 @@ const contracts: FeedbackContract[] = [
   },
   {
     id: "notice-dismiss-feedback",
-    requirement: "Operation notices can be dismissed after the user reads feedback so stale messages do not obscure the next action.",
+    requirement: "Operation notices can be dismissed after the user reads feedback, while long-running actions keep the current notice visible until the action finishes.",
     sourceChecks: [
       { file: "App.tsx", snippet: 'accessibilityLabel="操作通知"' },
       { file: "App.tsx", snippet: 'accessibilityRole="alert"' },
       { file: "App.tsx", snippet: 'accessibilityLabel="关闭操作通知"' },
-      { file: "App.tsx", snippet: "onPress={() => setNotice(null)}" },
+      { file: "App.tsx", snippet: "const dismissNotice = () => {\n    if (isActionBusy())" },
+      { file: "App.tsx", snippet: "disabled={isBusy}" },
+      { file: "App.tsx", snippet: "accessibilityState={{ disabled: isBusy, busy: isBusy }}" },
+      { file: "App.tsx", snippet: "onPress={dismissNotice}" },
       { file: "tests/web-ui.spec.ts", snippet: 'await page.getByLabel("关闭操作通知").click();' },
       { file: "tests/web-ui.spec.ts", snippet: "operation notice can be dismissed after feedback is read" },
+      { file: "tests/web-ui.spec.ts", snippet: "notice dismissal is disabled while a long action is pending" },
+      { file: "tests/web-ui.spec.ts", snippet: "busy notice dismissal does not hide the existing operation notice" },
     ],
     reportEvidence: [
       {
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
         checkedItems: ["operation notice can be dismissed after feedback is read"],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: [
+          "notice dismissal is disabled while a long action is pending",
+          "busy notice dismissal does not hide the existing operation notice",
+        ],
       },
     ],
   },

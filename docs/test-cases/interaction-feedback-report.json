@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T16:51:11.518Z",
+  "generatedAt": "2026-07-29T17:01:55.766Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "44caf0d7664dd491536cfef70dd05c2d23291e0f540e92c4e90171c68edcedc7"
+      "sha256": "2db3a7d0fe9706d5ea6f81b631cdf0aa3271d986fce09281ad6ff4856f4a246e"
     },
     {
       "file": "App.tsx",
-      "sha256": "441eb1a7d4da10426e51f064a31975857e8979c4153cfd6c2b69cb7ec3045ceb"
+      "sha256": "21e87ac629ab3906a126d6b134e693d1d66b1fcd993fac7b14d58980ef08ff87"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "badb40ec88b77d9371a531a01de8cc4b94ef67babb8aadf29c9ae690fdfe8fe2"
+      "sha256": "555ca78b80267b163e025d64b31c50ca3b4147aec1677d1943f866076420f929"
     }
   ],
   "contracts": [
@@ -64,8 +64,8 @@
     },
     {
       "id": "notice-dismiss-feedback",
-      "requirement": "Operation notices can be dismissed after the user reads feedback so stale messages do not obscure the next action.",
-      "sourceCheckCount": 6,
+      "requirement": "Operation notices can be dismissed after the user reads feedback, while long-running actions keep the current notice visible until the action finishes.",
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [
@@ -74,6 +74,17 @@
           ],
           "checkedItems": [
             "operation notice can be dismissed after feedback is read"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "notice dismissal is disabled while a long action is pending",
+            "busy notice dismissal does not hide the existing operation notice"
           ],
           "reportCount": 2
         }

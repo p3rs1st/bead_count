@@ -2907,6 +2907,9 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(page.getByRole("textbox", { name: "图纸名称" })).not.toBeEditable();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("关闭操作通知")).toHaveAttribute("aria-disabled", "true");
+  await page.getByLabel("关闭操作通知").click({ force: true });
+  await expect(operationNotice(page)).toBeVisible();
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "显示识别异常图纸" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有图纸。")).toHaveCount(0);
@@ -2962,6 +2965,8 @@ test("busy states disable long-action controls before file selection completes",
         "pattern import busy state is checked through the explicit image-recognition action label",
         "pattern filters are disabled while image selection is pending",
         "busy pattern filters do not change the active pattern list",
+        "notice dismissal is disabled while a long action is pending",
+        "busy notice dismissal does not hide the existing operation notice",
         "pattern import shows an in-list recognition progress row while image recognition is pending",
         "file picker cancellation shows a completion notice and clears busy state",
         "Excel picker cancellation preserves active account data snapshot",

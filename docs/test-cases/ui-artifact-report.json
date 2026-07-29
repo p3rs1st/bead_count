@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T16:51:09.848Z",
+  "generatedAt": "2026-07-29T17:01:54.092Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e5a19382067a8f70a911339810043c46e3ec989c8f6bdc751ef011c182768847"
+      "sha256": "4b32e7876b47e4ba46ab9a840b192944ded08bf2f00bb00273fd51aa51222b9c"
     },
     {
       "file": "App.tsx",
-      "sha256": "441eb1a7d4da10426e51f064a31975857e8979c4153cfd6c2b69cb7ec3045ceb"
+      "sha256": "21e87ac629ab3906a126d6b134e693d1d66b1fcd993fac7b14d58980ef08ff87"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "badb40ec88b77d9371a531a01de8cc4b94ef67babb8aadf29c9ae690fdfe8fe2"
+      "sha256": "555ca78b80267b163e025d64b31c50ca3b4147aec1677d1943f866076420f929"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33255,
+      "bytes": 34098,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31829,
+      "bytes": 32654,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34789,
+      "bytes": 35355,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29741,
+      "bytes": 29743,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68577,
+      "bytes": 76443,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 77874,
+      "bytes": 81085,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79424,
+      "bytes": 78861,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 51632,
+      "bytes": 59831,
       "width": 1081,
       "height": 1999
     },
@@ -270,7 +270,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 36,
+      "checkedCount": 38,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -378,7 +378,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 36,
+      "checkedCount": 38,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1059,6 +1059,8 @@
           "pattern import busy state is checked through the explicit image-recognition action label",
           "pattern filters are disabled while image selection is pending",
           "busy pattern filters do not change the active pattern list",
+          "notice dismissal is disabled while a long action is pending",
+          "busy notice dismissal does not hide the existing operation notice",
           "pattern import shows an in-list recognition progress row while image recognition is pending",
           "file picker cancellation shows a completion notice and clears busy state",
           "Excel picker cancellation preserves active account data snapshot",

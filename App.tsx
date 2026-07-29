@@ -649,6 +649,12 @@ export default function App() {
     const label = busyRef.current || busy || '当前操作';
     notify('正在处理', `${label}进行中，请稍后再试。`, 'info');
   };
+  const dismissNotice = () => {
+    if (isActionBusy()) {
+      return;
+    }
+    setNotice(null);
+  };
   const isActionBlockedByBusy = () => {
     if (!isActionBusy()) {
       return false;
@@ -2505,11 +2511,13 @@ export default function App() {
           </View>
           <Pressable
             accessibilityRole="button"
-            style={styles.noticeCloseButton}
+            style={[styles.noticeCloseButton, isBusy && styles.disabledButton]}
             accessibilityLabel="关闭操作通知"
-            onPress={() => setNotice(null)}
+            disabled={isBusy}
+            accessibilityState={{ disabled: isBusy, busy: isBusy }}
+            onPress={dismissNotice}
           >
-            <Text style={styles.noticeCloseText}>关闭</Text>
+            <Text style={[styles.noticeCloseText, isBusy && styles.disabledButtonText]}>关闭</Text>
           </Pressable>
         </View>
       ) : null}

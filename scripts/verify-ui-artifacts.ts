@@ -457,6 +457,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern import busy state is checked through the explicit image-recognition action label",
     "pattern filters are disabled while image selection is pending",
     "busy pattern filters do not change the active pattern list",
+    "notice dismissal is disabled while a long action is pending",
+    "busy notice dismissal does not hide the existing operation notice",
     "pattern import shows an in-list recognition progress row while image recognition is pending",
     "file picker cancellation shows a completion notice and clears busy state",
     "Excel picker cancellation preserves active account data snapshot",
