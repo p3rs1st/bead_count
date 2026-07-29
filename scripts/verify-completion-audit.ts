@@ -2732,6 +2732,7 @@ const manualPlanNegativeReport = JSON.parse(readText("docs/test-cases/manual-nat
 const pixelbeadsPatternMetadata = JSON.parse(
   readText("docs/test-cases/patterns/pixelbeads-cute-cat.json"),
 ) as PixelbeadsPatternMetadata;
+const webUiRunMatrixEvidence = `docs/test-cases/web-ui-run-report.json records a fresh ${webUiRunReport.testCount}-test desktop/mobile Playwright Web UI run`;
 
 const expectedPixelbeadsCounts = [
   { mard: "H1", hex: "#FFFFFF", count: 209 },
@@ -6286,7 +6287,7 @@ const checklist: ChecklistItem[] = [
     requirement: "多次测试并保证功能正确性",
     evidence: [
       localAuditStepEvidence,
-      "docs/test-cases/web-ui-run-report.json records a fresh 22-test desktop/mobile Playwright Web UI run",
+      webUiRunMatrixEvidence,
       "docs/test-cases/core-report.json records generated inventory, file, backup, and recognition fixtures",
       "docs/test-cases/ui-artifact-report.json records desktop and mobile saved UI evidence plus checked report items",
       "docs/test-cases/manual-native-plan-report.json records the remaining native/manual cases that still block correctness claims",
@@ -6352,7 +6353,7 @@ const checklist: ChecklistItem[] = [
     requirement: "测试用例尽可能覆盖",
     evidence: [
       "docs/test-cases/local-audit-report.json records the locally executable sweep",
-      "docs/test-cases/web-ui-run-report.json records the fresh 22-test Playwright Web UI matrix",
+      `docs/test-cases/web-ui-run-report.json records the fresh ${webUiRunReport.testCount}-test Playwright Web UI matrix`,
       "docs/test-cases/manual-native-plan.json covers native/manual cases that Web automation cannot prove",
       "docs/test-cases/native-manual-evidence-gaps-report.json lists which native/manual evidence files still need real-device capture",
       "docs/test-cases/native-manual-handoff-report.json verifies native/manual evidence naming, fixture staging, draft, safe apply, and audit integration before device results are applied",
