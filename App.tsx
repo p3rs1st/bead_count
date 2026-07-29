@@ -2786,7 +2786,9 @@ export default function App() {
               </View>
             ) : (
               <Text style={styles.emptyText}>
-                {activeData.inventory.length ? '当前筛选下没有库存。' : '还没有库存记录。'}
+                {activeData.inventory.length
+                  ? hasInventorySearch ? '当前筛选或搜索下没有库存。' : '当前筛选下没有库存。'
+                  : '还没有库存记录。'}
               </Text>
             )}
           </View>

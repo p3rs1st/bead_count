@@ -1245,7 +1245,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(currentInventoryList.getByText("C5", { exact: true })).toBeVisible();
   await inventorySearchInput.fill("ZZ");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：ZZ · 0 色 · 0 个");
-  await expect(page.getByText("当前筛选下没有库存。")).toBeVisible();
+  await expect(page.getByText("当前筛选或搜索下没有库存。")).toBeVisible();
   await inventorySearchInput.fill("");
   await page.getByRole("button", { name: "显示低库存颜色" }).click();
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 2 色 · 20 个");
@@ -1718,7 +1718,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "inventory filter summary shows filtered color and bead totals",
         "inventory list search narrows swatches by COCO code",
         "inventory list search combines with stock filters",
-        "inventory list search empty state is explicit",
+        "inventory list search empty state distinguishes search from filter-only empty states",
         "inventory list search can be cleared",
         "batch palette shortcut fills all MARD/COCO rows",
         "batch palette shortcut clears stale shared amount",

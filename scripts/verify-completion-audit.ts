@@ -1037,7 +1037,7 @@ const expectedFeatureEntryEvidence = [
       "inventory filter summary shows filtered color and bead totals",
       "inventory list search narrows swatches by COCO code",
       "inventory list search combines with stock filters",
-      "inventory list search empty state is explicit",
+      "inventory list search empty state distinguishes search from filter-only empty states",
       "inventory list search can be cleared",
       "batch palette shortcut clears stale shared amount",
       "batch palette shortcut notice summarizes inserted rows",
