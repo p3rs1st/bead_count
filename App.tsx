@@ -2708,6 +2708,9 @@ export default function App() {
             >
               <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>从 Excel 导入增删记录</Text>
             </Pressable>
+            <Text style={styles.note} accessibilityLabel="Excel导入格式说明">
+              Excel 列：mard / coco / 数量；正数增加库存，负数扣减库存。
+            </Text>
 
             {activeData.inventory.length ? (
               <View style={styles.lowStockPanel} accessibilityLabel="低库存预警">

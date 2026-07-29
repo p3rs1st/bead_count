@@ -2083,6 +2083,9 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
 
   await page.goto("/");
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
+  const excelFormatHint = page.getByLabel("Excel导入格式说明");
+  await expect(excelFormatHint).toContainText("Excel 列：mard / coco / 数量");
+  await expect(excelFormatHint).toContainText("正数增加库存，负数扣减库存");
   await batchCodesInput(page).fill("F2 C02\nB2 F08\nC5 H07");
   await batchDeltaInput(page).fill("10");
   await page.getByLabel("应用批量库存").click();
@@ -2174,6 +2177,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
       checked: [
         "web file picker opens from the Excel import button",
         "Excel import button exposes an explicit inventory-delta action label",
+        "Excel import format hint explains required columns and signed quantities",
         "xlsx fixture imports three inventory deltas",
         "positive imported deltas merge into existing inventory",
         "negative imported delta decrements existing inventory",

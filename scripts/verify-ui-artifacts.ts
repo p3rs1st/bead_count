@@ -243,6 +243,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   "excel-import-report": [
     "web file picker opens from the Excel import button",
     "Excel import button exposes an explicit inventory-delta action label",
+    "Excel import format hint explains required columns and signed quantities",
     "xlsx fixture imports three inventory deltas",
     "positive imported deltas merge into existing inventory",
     "negative imported delta decrements existing inventory",
@@ -1572,6 +1573,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "pattern export download failure shows error notice and clears busy state",
       "web file picker opens from the Excel import button",
       "Excel import button exposes an explicit inventory-delta action label",
+      "Excel import format hint explains required columns and signed quantities",
       "Excel import save failure restores inventory and clears busy state",
       "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
