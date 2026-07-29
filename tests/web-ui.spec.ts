@@ -5,6 +5,7 @@ import type { Locator, Page } from "@playwright/test";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
 import { createBackupZipBase64 } from "../src/lib/files";
+import { MARD_COCO_221_COLORS } from "../src/lib/palette";
 
 const STORAGE_KEY = "bead-count/state/v1";
 const UI_ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases", "ui");
@@ -218,6 +219,40 @@ const patternActionState = {
             method: "grid-color-count",
             confidence: "medium",
             note: "库存不足图纸识别成功。",
+          },
+        },
+      ],
+    },
+  },
+};
+
+const longPatternShortageState = {
+  activeAccountId: "acct_long_pattern",
+  accounts: [
+    { id: "acct_long_pattern", name: "长缺口账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_long_pattern: {
+      inventory: [],
+      patterns: [
+        {
+          id: "pattern_long_shortage",
+          name: "长缺口图纸",
+          imageUri: TEST_GRID_PATTERN_IMAGE_URI,
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: MARD_COCO_221_COLORS.slice(0, 8).map((color) => ({
+            key: `${color.mard}::${color.coco}`,
+            mard: color.mard,
+            coco: color.coco,
+            count: 6,
+            colorHex: color.hex ?? "#AAB5C0",
+          })),
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "grid-color-count",
+            confidence: "medium",
+            note: "长缺口图纸测试。",
           },
         },
       ],
@@ -3182,6 +3217,33 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存不足图纸 删除")).toHaveCount(0);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
 
+  await page.evaluate(({ storageKey, state }) => {
+    window.localStorage.setItem(storageKey, JSON.stringify(state));
+  }, { storageKey: STORAGE_KEY, state: longPatternShortageState });
+  await page.goto("/");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("长缺口图纸")).toBeVisible();
+  await expect(page.getByText("库存不足 8 种 · 共缺 48 个 · M A1 / C E02 缺 6", { exact: true })).toBeVisible();
+  await page.getByLabel("长缺口图纸 扣减").click();
+  await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
+  await expect(page.getByText("库存不足 8 种 · 共缺 48 个，可强制扣减到 0。")).toBeVisible();
+  await expect(page.getByText("M A1 / C E02 缺 6", { exact: true })).toBeVisible();
+  await expect(page.getByText("M A5 / C D03 缺 6", { exact: true })).toBeVisible();
+  await expect(page.getByText("还有 3 种缺口未展开，补齐缺口按钮会一并填入。")).toBeVisible();
+  await page.getByRole("button", { name: "填入图纸缺口到批量输入" }).click();
+  await expect(operationNotice(page)).toContainText("已填入缺口");
+  await expect(operationNotice(page)).toContainText("长缺口图纸 · 已生成 8 种、共 48 个缺少拼豆的批量补库存记录。");
+  await expect(batchCodesInput(page)).toHaveValue([
+    "A1 E02 6",
+    "A2 E01 6",
+    "A3 E05 6",
+    "A4 E07 6",
+    "A5 D03 6",
+    "A6 D05 6",
+    "A7 D08 6",
+    "A8 E08 6",
+  ].join("\n"));
+
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-actions.png`),
     fullPage: true,
@@ -3252,6 +3314,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern action dialog rows use natural MARD sorting",
         "pattern workbook rows use natural MARD sorting",
         "shortage dialog shows total missing bead count",
+        "shortage dialog caps long lists and summarizes hidden missing colors",
         "shortage can be copied into batch inventory input",
         "shortage copy closes dialog and returns to inventory batch input",
         "shortage copy notice summarizes pattern name and total missing bead count",

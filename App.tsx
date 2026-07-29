@@ -68,6 +68,7 @@ const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.curren
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
 const bottomTabsHeight = 72 + bottomSafeInset;
 const defaultLowStockTarget = 10;
+const patternActionShortagePreviewLimit = 5;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   if (status === 'success') {
@@ -974,6 +975,7 @@ export default function App() {
     };
   }, [activeData.inventory, selectedPattern]);
   const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
+  const hiddenPatternActionShortageCount = Math.max(0, patternActionShortage.length - patternActionShortagePreviewLimit);
   const patternActionPreview = useMemo(() => {
     if (!patternAction) {
       return null;
@@ -3435,11 +3437,16 @@ export default function App() {
                 <Text style={styles.warningText}>
                   库存不足 {patternActionShortage.length} 种 · 共缺 {totalMissingBeads(patternActionShortage)} 个，可强制扣减到 0。
                 </Text>
-                {patternActionShortage.slice(0, 5).map((item) => (
+                {patternActionShortage.slice(0, patternActionShortagePreviewLimit).map((item) => (
                   <Text key={item.bead.key} style={styles.shortageText}>
                     {displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}
                   </Text>
                 ))}
+                {hiddenPatternActionShortageCount ? (
+                  <Text style={styles.shortageMoreText}>
+                    还有 {hiddenPatternActionShortageCount} 种缺口未展开，补齐缺口按钮会一并填入。
+                  </Text>
+                ) : null}
               </View>
             ) : (
               <Text style={styles.note}>当前库存满足该图纸。</Text>
@@ -4471,6 +4478,11 @@ const styles = StyleSheet.create({
     color: '#7A4B00',
     fontSize: 13,
     lineHeight: 18,
+  },
+  shortageMoreText: {
+    color: '#7A4B00',
+    fontSize: 12,
+    lineHeight: 17,
   },
   deductPreviewPanel: {
     gap: 4,
