@@ -911,7 +911,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "input-purpose-labels",
     requirement: "form inputs expose stable labels that describe their exact purpose instead of relying only on placeholders",
-    sourceCheckCount: 10,
+    sourceCheckCount: 11,
   },
   {
     id: "inventory-filter-labels",
@@ -5536,7 +5536,7 @@ const checklist: ChecklistItem[] = [
     evidence: [
       "tests/web-ui.spec.ts verifies ergonomic shortcuts including inventory-list search, query-to-edit handoff, query-to-replenishment batch fill, low-stock replenishment, MARD/COCO paired suggestions, batch palette fill, and batch reset",
       "docs/test-cases/ui/desktop-direct-actions-report.json and mobile counterpart preserve direct-action usability checks for suggestions, clears, previews, shortcuts, and notices",
-      "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls",
+      "docs/test-cases/ui/desktop-account-management-report.json and mobile counterpart preserve account-list search, summaries, inline rename cancel/save labels, delete impact summaries, and disabled last-account delete controls",
       "docs/test-cases/interaction-feedback-report.json verifies long-action labels, disabled conflicting controls, non-mutating cancellation, and completion or failure notices across common workflows",
       "docs/test-cases/web-ui-run-report.json records the desktop/mobile Playwright run covering inventory, query, account, backup, pattern, busy, and persistence flows",
     ],

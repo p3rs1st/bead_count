@@ -1593,6 +1593,11 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
 
   await page.goto("/");
   await page.getByText("账号", { exact: true }).click();
+  const accountSearchInput = page.getByRole("textbox", { name: "搜索账号、库存或图纸" });
+  const clearAccountSearchButton = page.getByLabel("清空账号搜索");
+  const currentAccountList = page.getByLabel("当前账号列表");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
+  await expect(clearAccountSearchButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
@@ -1608,6 +1613,28 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("低库存 1 色 · 补到 10 个还需 3 个", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 2 色 · 补到 10 个还需 9 个", { exact: true })).toBeVisible();
   await expect(page.getByText("低库存 1 色 · 均已达到补货目标", { exact: true })).toBeVisible();
+  await accountSearchInput.fill("备用");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：备用 · 1 / 4 个账号");
+  await expect(currentAccountList.getByText("备用账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("主账号", { exact: true })).toHaveCount(0);
+  await expect(clearAccountSearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await accountSearchInput.fill("B2");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：B2 · 2 / 4 个账号");
+  await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("达标账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("备用账号", { exact: true })).toHaveCount(0);
+  await accountSearchInput.fill("账号图纸");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：账号图纸 · 1 / 4 个账号");
+  await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("临时账号", { exact: true })).toHaveCount(0);
+  await accountSearchInput.fill("不存在账号");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：不存在账号 · 0 / 4 个账号");
+  await expect(page.getByText("当前搜索下没有账号。")).toBeVisible();
+  await clearAccountSearchButton.click();
+  await expect(operationNotice(page)).toContainText("账号搜索已清空");
+  await expect(operationNotice(page)).toContainText("已恢复账号列表。");
+  await expect(accountSearchInput).toHaveValue("");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await page.getByPlaceholder("新账号名称").fill("   ");
   await page.getByRole("button", { name: "创建账号并切换" }).click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
@@ -1792,6 +1819,11 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account management controls expose inventory and pattern summaries to assistive technology",
         "account list shows low-stock replenishment needs before account management",
         "account list shows target-reached low-stock accounts without zero replenishment copy",
+        "account search narrows list by account name",
+        "account search narrows list by inventory color",
+        "account search narrows list by pattern name",
+        "account search empty state is explicit",
+        "account search can be cleared",
         "blank account creation shows failure notice and does not create a fallback account",
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account rename shows failure notice and preserves account name",

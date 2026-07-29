@@ -524,6 +524,7 @@ export default function App() {
   const [patternSearch, setPatternSearch] = useState('');
   const [patternError, setPatternError] = useState('');
   const [accountName, setAccountName] = useState('');
+  const [accountSearch, setAccountSearch] = useState('');
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
@@ -883,6 +884,39 @@ export default function App() {
   const deleteAccountImpactText = deleteAccountData
     ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountInventoryTotal} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountPatternTotal} 个图纸用量。`
     : '';
+  const accountSearchTerm = accountSearch.trim();
+  const normalizedAccountNameSearch = accountSearchTerm.toLowerCase();
+  const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
+  const normalizedAccountCocoSearch = normalizeCocoCode(accountSearchTerm);
+  const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
+  const filteredAccounts = useMemo(
+    () => state?.accounts.filter((account) => {
+      if (!hasAccountSearch) {
+        return true;
+      }
+      const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
+      return (
+        account.name.toLowerCase().includes(normalizedAccountNameSearch) ||
+        accountData.inventory.some((item) => (
+          normalizeMardCode(item.mard).includes(normalizedAccountMardSearch) ||
+          normalizeCocoCode(item.coco).includes(normalizedAccountCocoSearch)
+        )) ||
+        accountData.patterns.some((pattern) => (
+          pattern.name.toLowerCase().includes(normalizedAccountNameSearch) ||
+          pattern.beads.some((bead) => (
+            normalizeMardCode(bead.mard).includes(normalizedAccountMardSearch) ||
+            normalizeCocoCode(bead.coco).includes(normalizedAccountCocoSearch)
+          ))
+        ))
+      );
+    }) ?? [],
+    [state, hasAccountSearch, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch],
+  );
+  const accountSummaryText = state
+    ? hasAccountSearch
+      ? `当前搜索：${accountSearchTerm} · ${filteredAccounts.length} / ${state.accounts.length} 个账号`
+      : `共 ${state.accounts.length} 个账号`
+    : '';
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
     const current = stateRef.current;
@@ -1067,6 +1101,14 @@ export default function App() {
     notify('图纸搜索已清空', '已恢复当前图纸列表。', 'info');
   };
 
+  const clearAccountSearch = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setAccountSearch('');
+    notify('账号搜索已清空', '已恢复账号列表。', 'info');
+  };
+
   const resetTransientInputs = () => {
     setSingleMard('');
     setSingleCoco('');
@@ -1081,6 +1123,7 @@ export default function App() {
     setPatternFilter('all');
     setPatternSearch('');
     setPatternError('');
+    setAccountSearch('');
     setSelectedPattern(null);
     setZoomedPattern(null);
     setPatternActionId(null);
@@ -2793,7 +2836,36 @@ export default function App() {
         {tab === 'accounts' ? (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>账号切换</Text>
-            {state.accounts.map((account) => {
+            <View style={styles.row}>
+              <TextInput
+                style={[styles.input, styles.inventorySearchInput, isBusy && styles.disabledInput]}
+                placeholder="搜索账号、库存或图纸"
+                value={accountSearch}
+                onChangeText={setAccountSearch}
+                editable={!isBusy}
+                onFocus={closeColorSuggestionMenu}
+                accessibilityLabel="搜索账号、库存或图纸"
+                accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                autoCapitalize="characters"
+                autoCorrect={false}
+              />
+              <Pressable
+                style={[styles.compactSecondaryButton, (!hasAccountSearch || isBusy) && styles.disabledButton]}
+                disabled={!hasAccountSearch || isBusy}
+                accessibilityRole="button"
+                accessibilityLabel="清空账号搜索"
+                accessibilityState={{ disabled: !hasAccountSearch || isBusy, busy: isBusy }}
+                onPress={clearAccountSearch}
+              >
+                <Text style={[styles.compactSecondaryButtonText, (!hasAccountSearch || isBusy) && styles.disabledButtonText]}>清空</Text>
+              </Pressable>
+            </View>
+            <Text style={styles.inventorySummaryText} accessibilityLabel="当前账号搜索摘要">
+              {accountSummaryText}
+            </Text>
+            {filteredAccounts.length ? (
+              <View style={styles.accountList} accessibilityLabel="当前账号列表">
+                {filteredAccounts.map((account) => {
               const isEditing = editingAccountId === account.id;
               const isOnlyAccount = state.accounts.length <= 1;
               const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
@@ -2916,7 +2988,11 @@ export default function App() {
                   )}
                 </View>
               );
-            })}
+                })}
+              </View>
+            ) : (
+              <Text style={styles.emptyText}>当前搜索下没有账号。</Text>
+            )}
             <View style={styles.row}>
               <TextInput
                 style={[styles.inputFull, styles.accountNameInput, isBusy && styles.disabledInput]}
@@ -4064,6 +4140,9 @@ const styles = StyleSheet.create({
     borderColor: '#E1E5EA',
     backgroundColor: '#FFFFFF',
     padding: 12,
+  },
+  accountList: {
+    gap: 12,
   },
   accountRowActive: {
     borderColor: '#1565C0',

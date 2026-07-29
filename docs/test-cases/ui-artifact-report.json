@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T10:45:41.042Z",
+  "generatedAt": "2026-07-29T10:53:25.046Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "60d538600e6060b25789d656d92cd4ed3083702c4c27618a3adb03c7e8bc90c6"
+      "sha256": "5e729d9b6773b2791341270f94388093869bc0eb4046149a7d711efa3c85ec8e"
     },
     {
       "file": "App.tsx",
-      "sha256": "b9c2d904622239635bf0acfaaaffa71c6a88267e92c34dc482b72799d71fb67f"
+      "sha256": "a479c138657e531278fed2bb5779fa07f50ccc379eee8d8967547ef007b43d81"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c8554765e48f1a2d67377aac4eda27d9cc43b41d44a0e31167b2bab4423cb28b"
+      "sha256": "d162dbc9219bd582f033b4224982042c15e3af9ae5a1a16efd556571bb73f179"
     },
     {
       "file": "src/lib/files.ts",
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 121744,
+      "bytes": 124173,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 67152,
+      "bytes": 70506,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464372,
+      "bytes": 464823,
       "width": 1081,
       "height": 1999
     },
@@ -207,7 +207,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 33,
+      "checkedCount": 38,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -315,7 +315,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 33,
+      "checkedCount": 38,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1137,7 +1137,7 @@
       {
         "id": "input-purpose-labels",
         "requirement": "form inputs expose stable labels that describe their exact purpose instead of relying only on placeholders",
-        "sourceCheckCount": 10
+        "sourceCheckCount": 11
       },
       {
         "id": "inventory-filter-labels",
