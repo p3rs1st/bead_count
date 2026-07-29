@@ -157,35 +157,35 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-design-system.ts",
   "scripts/verify-native-manual-handoff.ts",
 ] as const;
-const expectedLocalAuditStepIds = [
-  "typecheck",
-  "core",
-  "ui-artifacts",
-  "visual-review",
-  "web-visual-review",
-  "interaction-feedback",
-  "design-system",
-  "native-contracts",
-  "native-file-helpers",
-  "native-bundles",
-  "native-launch-attempt",
-  "native-unblocker",
-  "native-device-evidence",
-  "native-fixture-staging",
-  "native-direct-build-attempt",
-  "native-app-launch-prep",
-  "native-case-evidence",
-  "native-result-draft",
-  "native-result-apply-noop",
-  "native-result-apply-negative",
-  "native-manual-runbook",
-  "native-manual-handoff",
-  "android-emulator-probe",
-  "native-readiness",
-  "manual-plan",
-  "manual-plan-negative",
+const expectedLocalAuditSteps = [
+  { id: "typecheck", command: "npm run typecheck" },
+  { id: "core", command: "npm run test:core" },
+  { id: "ui-artifacts", command: "npm run test:ui-artifacts" },
+  { id: "visual-review", command: "npm run test:visual-review" },
+  { id: "web-visual-review", command: "npm run test:web-visual-review" },
+  { id: "interaction-feedback", command: "npm run test:interaction-feedback" },
+  { id: "design-system", command: "npm run test:design-system" },
+  { id: "native-contracts", command: "npm run test:native-contracts" },
+  { id: "native-file-helpers", command: "npm run test:native-file-helpers" },
+  { id: "native-bundles", command: "npm run test:native-bundles" },
+  { id: "native-launch-attempt", command: "npm run test:native-launch-attempt" },
+  { id: "native-unblocker", command: "npm run test:native-unblocker" },
+  { id: "native-device-evidence", command: "npm run test:native-device-evidence" },
+  { id: "native-fixture-staging", command: "npm run test:native-fixture-staging" },
+  { id: "native-direct-build-attempt", command: "npm run test:native-direct-build-attempt" },
+  { id: "native-app-launch-prep", command: "npm run test:native-app-launch-prep" },
+  { id: "native-case-evidence", command: "npm run test:native-case-evidence" },
+  { id: "native-result-draft", command: "npm run test:native-result-draft" },
+  { id: "native-result-apply-noop", command: "npm run test:native-result-apply" },
+  { id: "native-result-apply-negative", command: "npm run test:native-result-apply-negative" },
+  { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
+  { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
+  { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
+  { id: "native-readiness", command: "npm run test:native-readiness" },
+  { id: "manual-plan", command: "npm run test:manual-plan" },
+  { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
 ] as const;
-const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditStepIds.length} prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
+const localAuditStepEvidence = `docs/test-cases/local-audit-report.json records ${expectedLocalAuditSteps.length} prerequisite verification steps across typecheck, core logic, UI artifacts, native contracts, native readiness, manual plan, and negative result validation`;
 const expectedInteractionFeedbackSourceSnapshotFiles = [
   "scripts/verify-interaction-feedback.ts",
   "App.tsx",
@@ -2439,9 +2439,9 @@ assertSourceSnapshotsCurrent(
   expectedLocalAuditSourceSnapshotFiles,
 );
 assert.deepEqual(
-  localAuditReport.steps.map((step) => step.id),
-  [...expectedLocalAuditStepIds],
-  "local audit step list changed unexpectedly",
+  localAuditReport.steps.map((step) => ({ id: step.id, command: step.command })),
+  [...expectedLocalAuditSteps],
+  "local audit step command matrix changed unexpectedly",
 );
 assert.deepEqual(
   localAuditReport.steps.filter((step) => !step.passed),
@@ -2470,19 +2470,12 @@ assert(localNativeResultApplyNegativeStep, "local audit must include native resu
 assert.equal(localNativeResultApplyNegativeStep.passed, true, "local audit native result apply negative verification must pass");
 const localInteractionFeedbackStep = localAuditReport.steps.find((step) => step.id === "interaction-feedback");
 assert(localInteractionFeedbackStep, "local audit must include interaction feedback verification");
-assert.equal(localInteractionFeedbackStep.command, "npm run test:interaction-feedback", "interaction feedback command changed unexpectedly");
 assert.equal(localInteractionFeedbackStep.passed, true, "local audit interaction feedback verification must pass");
 const localDesignSystemStep = localAuditReport.steps.find((step) => step.id === "design-system");
 assert(localDesignSystemStep, "local audit must include design system verification");
-assert.equal(localDesignSystemStep.command, "npm run test:design-system", "design system command changed unexpectedly");
 assert.equal(localDesignSystemStep.passed, true, "local audit design system verification must pass");
 const localNativeManualHandoffStep = localAuditReport.steps.find((step) => step.id === "native-manual-handoff");
 assert(localNativeManualHandoffStep, "local audit must include native manual handoff verification");
-assert.equal(
-  localNativeManualHandoffStep.command,
-  "npm run test:native-manual-handoff",
-  "native manual handoff command changed unexpectedly",
-);
 assert.equal(localNativeManualHandoffStep.passed, true, "local audit native manual handoff verification must pass");
 const localNativeCaseEvidenceStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence");
 assert(localNativeCaseEvidenceStep, "local audit must include native case evidence capture");
