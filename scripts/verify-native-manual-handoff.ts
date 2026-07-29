@@ -103,6 +103,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-completion-audit.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/generate-native-manual-result-draft.ts",
+  "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -110,6 +111,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-result-apply-negative-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
@@ -167,6 +169,14 @@ const runbookReport = readJson<{
     capturedArtifacts: Record<string, string>;
   };
   draft: { evidenceCoverage: Array<{ id: string; evidenceCount: number; baseEvidencePresent: boolean; caseSpecificEvidenceCount: number }> };
+  evidenceGaps: {
+    file: string;
+    status: string;
+    missingEvidence: number;
+    caseCount: number;
+    nextCommands: string[];
+    manualCasesStillRequired: boolean;
+  };
   apply: { file: string; negativeReport: string; negativeCaseCount: number; status: string; applied: boolean; target: string };
   limitation: string;
 }>("docs/test-cases/native-manual-runbook-report.json");
@@ -196,6 +206,30 @@ const draftReport = readJson<{
   observations: Record<string, string>;
   limitation: string;
 }>("docs/test-cases/native-manual-result-draft-report.json");
+const evidenceGapsReport = readJson<{
+  passed: boolean;
+  status: string;
+  plan: string;
+  draft: string;
+  caseCount: number;
+  totals: { draftEvidence: number; presentEvidence: number; missingEvidence: number; localFixtureFilesReady: number };
+  fixtureStaging: { result: string };
+  appLaunchPrep: { result: string };
+  caseEvidenceCapture: { result: string; commandExamples: Record<string, string>; notesTemplates: Record<string, string> };
+  caseGaps: Array<{
+    id: string;
+    requiredEvidenceCount: number;
+    draftEvidenceCount: number;
+    missingEvidenceCount: number;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    resultDraftStatus: string;
+    readyForResultEntry: string;
+  }>;
+  nextCommands: string[];
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>("docs/test-cases/native-manual-evidence-gaps-report.json");
 const applyReport = readJson<{
   passed: boolean;
   status: "not_requested" | "rejected" | "applied";
@@ -247,13 +281,24 @@ assert.equal(
   "tsx scripts/verify-native-manual-handoff.ts",
   "package.json must expose the native/manual handoff verifier",
 );
+assert.equal(
+  packageJson.scripts["test:native-manual-evidence-gaps"],
+  "tsx scripts/verify-native-manual-evidence-gaps.ts",
+  "package.json must expose the native/manual evidence gap verifier",
+);
+assert(localAuditSource.includes("test:native-manual-evidence-gaps"), "local audit must run the native/manual evidence gap verifier");
 assert(localAuditSource.includes("test:native-manual-handoff"), "local audit must run the native/manual handoff verifier");
+assert(
+  completionAuditSource.includes("docs/test-cases/native-manual-evidence-gaps-report.json"),
+  "completion audit must require the native/manual evidence gap report",
+);
 assert(
   completionAuditSource.includes("docs/test-cases/native-manual-handoff-report.json"),
   "completion audit must require the native/manual handoff report",
 );
 assert(
-  completionAuditSource.includes("nativeManualHandoff") &&
+  completionAuditSource.includes("nativeManualEvidenceGaps") &&
+    completionAuditSource.includes("nativeManualHandoff") &&
     completionAuditSource.includes("expectedNativeManualHandoffSourceSnapshotFiles"),
   "completion audit must validate native/manual handoff evidence and source snapshots",
 );
@@ -605,6 +650,65 @@ for (const result of draft.results) {
   }
 }
 
+assert.equal(evidenceGapsReport.passed, true, "native manual evidence gap report must pass");
+assert.equal(evidenceGapsReport.plan, "docs/test-cases/manual-native-plan.json", "evidence gap report must point at plan");
+assert.equal(
+  evidenceGapsReport.draft,
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "evidence gap report must point at generated draft",
+);
+assert.equal(evidenceGapsReport.caseCount, REQUIRED_CASE_IDS.length, "evidence gap report case count changed");
+assert.equal(evidenceGapsReport.manualCasesStillRequired, true, "evidence gap report must keep manual cases required");
+assert(evidenceGapsReport.totals.draftEvidence > 0, "evidence gap report must count draft evidence");
+assert(evidenceGapsReport.totals.missingEvidence > 0, "evidence gap report must expose missing evidence before native execution");
+assert.equal(
+  evidenceGapsReport.fixtureStaging.result,
+  fixtureStagingReport.assessment.result,
+  "evidence gap report fixture staging result mismatch",
+);
+assert.equal(
+  evidenceGapsReport.appLaunchPrep.result,
+  appLaunchPrepReport.assessment.result,
+  "evidence gap report app launch prep result mismatch",
+);
+assert.equal(
+  evidenceGapsReport.caseEvidenceCapture.result,
+  caseEvidenceCaptureReport.assessment.result,
+  "evidence gap report case capture result mismatch",
+);
+assertSameOrderedIds("evidence gap report cases", evidenceGapsReport.caseGaps.map((caseGap) => caseGap.id));
+for (const caseGap of evidenceGapsReport.caseGaps) {
+  const manualCase = plan.cases.find((candidate) => candidate.id === caseGap.id);
+  assert(manualCase, `${caseGap.id} evidence gap entry must be in the plan`);
+  assert.equal(caseGap.requiredEvidenceCount, manualCase.requiredEvidence.length, `${caseGap.id} gap required evidence count mismatch`);
+  assert(caseGap.draftEvidenceCount >= caseGap.requiredEvidenceCount, `${caseGap.id} gap draft evidence count is too low`);
+  assert(caseGap.missingEvidenceCount > 0, `${caseGap.id} gap report must show missing device evidence`);
+  assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} gap report must keep draft status pending`);
+  assert(
+    caseGap.nextCaptureCommand.includes(`CASE_ID=${caseGap.id}`) &&
+      caseGap.nextCaptureCommand.includes("npm run test:native-case-evidence"),
+    `${caseGap.id} gap report must include next capture command`,
+  );
+  assert.equal(
+    caseGap.notesTemplate,
+    `${DEVICE_EVIDENCE_DIR}/${caseGap.id}-notes.template.txt`,
+    `${caseGap.id} gap report notes template mismatch`,
+  );
+}
+assert(
+  evidenceGapsReport.nextCommands.includes("npm run test:native-manual-evidence-gaps") &&
+    evidenceGapsReport.nextCommands.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+    ),
+  "evidence gap report must expose rerun and safe apply commands",
+);
+assert(
+  /does not execute native picker/.test(evidenceGapsReport.limitation) &&
+    /does not edit manual-native-results\.json/.test(evidenceGapsReport.limitation) &&
+    /must not be treated as completion evidence/.test(evidenceGapsReport.limitation),
+  "evidence gap report limitation must keep completion boundary explicit",
+);
+
 assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before handoff verification");
 assert.equal(caseEvidenceCaptureReport.plan, "docs/test-cases/manual-native-plan.json", "case evidence capture must use the manual/native plan");
 assert.equal(caseEvidenceCaptureReport.caseCount, REQUIRED_CASE_IDS.length, "case evidence capture case count changed");
@@ -682,6 +786,7 @@ const requiredRunbookCommands = [
   "npm run test:native-fixture-staging",
   "npm run test:native-app-launch-prep",
   "npm run test:native-case-evidence",
+  "npm run test:native-manual-evidence-gaps",
   "npm run test:native-result-draft",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run test:native-result-apply-negative",
@@ -724,7 +829,9 @@ for (const literal of boundaryLiterals) {
 
 const handoffReportReferences = [
   "scripts/verify-native-manual-handoff.ts",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
+  "npm run test:native-manual-evidence-gaps",
   "npm run test:native-manual-handoff",
 ] as const;
 for (const reference of handoffReportReferences) {
@@ -792,6 +899,14 @@ const report = {
     blocked: draftReport.resultStatus.blocked,
     failed: draftReport.resultStatus.failed,
   },
+  evidenceGaps: {
+    file: "docs/test-cases/native-manual-evidence-gaps-report.json",
+    status: evidenceGapsReport.status,
+    missingEvidence: evidenceGapsReport.totals.missingEvidence,
+    caseCount: evidenceGapsReport.caseCount,
+    nextCommands: evidenceGapsReport.nextCommands,
+    manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
+  },
   apply: {
     file: "docs/test-cases/native-manual-result-apply-report.json",
     negativeReport: "docs/test-cases/native-manual-result-apply-negative-report.json",
@@ -802,8 +917,12 @@ const report = {
   },
   auditIntegration: {
     packageScript: "test:native-manual-handoff",
+    evidenceGapScript: "test:native-manual-evidence-gaps",
+    localAuditGapStep: "native-manual-evidence-gaps",
     localAuditStep: "native-manual-handoff",
+    completionAuditGapArtifact: "docs/test-cases/native-manual-evidence-gaps-report.json",
     completionAuditArtifact: "docs/test-cases/native-manual-handoff-report.json",
+    completionAuditGapSnapshotKey: "nativeManualEvidenceGaps",
     completionAuditSnapshotKey: "nativeManualHandoff",
   },
   caseHandoff: planCases,

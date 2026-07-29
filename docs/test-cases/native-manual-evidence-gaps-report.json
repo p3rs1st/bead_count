@@ -1,0 +1,1216 @@
+{
+  "generatedAt": "2026-07-29T16:52:28.361Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-evidence-gaps.ts",
+      "sha256": "a6f762b77f401fd7a6daaf11c5d3f0d15cc5e670618400b34ca3350750477569"
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.device-draft.json",
+      "sha256": "0aad965d9642aa1af89e7e2fe9c56351340ca2b8aa307ee26457f6a5111b9afb"
+    },
+    {
+      "file": "docs/test-cases/native-case-evidence-capture-report.json",
+      "sha256": "ab9bb0f1104ccba7259d3fc02254699aff9030ee7fd91b7cf6ea0f3b6fe61092"
+    },
+    {
+      "file": "docs/test-cases/native-fixture-staging-report.json",
+      "sha256": "ebdf789d10db70dcc0cbe56c1bbe991339a92ad2d6e64deb8df1d06c4eb16f66"
+    },
+    {
+      "file": "docs/test-cases/native-app-launch-prep-report.json",
+      "sha256": "13be39de7b61f8d31c4ce1d25691e8a582feee76363009894fc11beabada0999"
+    }
+  ],
+  "passed": true,
+  "status": "missing_native_manual_evidence",
+  "plan": "docs/test-cases/manual-native-plan.json",
+  "draft": "docs/test-cases/manual-native-results.device-draft.json",
+  "caseCount": 8,
+  "totals": {
+    "draftEvidence": 185,
+    "presentEvidence": 10,
+    "missingEvidence": 175,
+    "localFixtureFilesReady": 13
+  },
+  "fixtureStaging": {
+    "file": "docs/test-cases/native-fixture-staging-report.json",
+    "status": "blocked",
+    "result": "no_adb_device_online_for_native_fixture_staging",
+    "deviceDirectory": "/sdcard/Download/bead-count-test-fixtures",
+    "fixturesReadyOnDevice": false,
+    "localFixtureFilesReady": 13
+  },
+  "appLaunchPrep": {
+    "file": "docs/test-cases/native-app-launch-prep-report.json",
+    "status": "blocked",
+    "result": "no_adb_device_online_for_native_app_launch",
+    "packageName": "com.anonymous.bead_count",
+    "mainActivity": "com.anonymous.bead_count/.MainActivity",
+    "launchReady": false
+  },
+  "caseEvidenceCapture": {
+    "file": "docs/test-cases/native-case-evidence-capture-report.json",
+    "result": "no_adb_device_online_for_native_case_capture",
+    "commandExamples": {
+      "native-pattern-generated-grid": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
+      "native-pattern-downloaded-webp": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=detail npm run test:native-case-evidence",
+      "native-excel-import": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+      "native-backup-import": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
+      "native-export-share-sheets": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+      "native-runtime-responsiveness": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+      "native-zoom-gesture": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+      "human-visual-review": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+    },
+    "notesTemplates": {
+      "native-pattern-generated-grid": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "native-pattern-downloaded-webp": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "native-excel-import": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "native-backup-import": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "native-export-share-sheets": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "native-runtime-responsiveness": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "native-zoom-gesture": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "human-visual-review": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt"
+    }
+  },
+  "caseGaps": [
+    {
+      "id": "native-pattern-generated-grid",
+      "category": "native-pattern-import",
+      "title": "Native import of generated grid JPEG",
+      "requiredEvidenceCount": 4,
+      "draftEvidenceCount": 15,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 14,
+      "presentEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
+          "kind": "supporting",
+          "bytes": 133
+        }
+      ],
+      "missingEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/device-props.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-screen.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
+          "kind": "notes"
+        }
+      ],
+      "missingRequiredEvidence": [
+        {
+          "checklistItem": "E1: Device or simulator platform and OS version",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E3: Screenshot and UI hierarchy of pattern detail counts",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E4: Tester notes on responsiveness",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "category": "native-pattern-import",
+      "title": "Native import of downloaded Pixelbeads WebP",
+      "requiredEvidenceCount": 5,
+      "draftEvidenceCount": 15,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 14,
+      "presentEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
+          "kind": "supporting",
+          "bytes": 133
+        }
+      ],
+      "missingEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/device-props.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-screen.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
+          "kind": "notes"
+        }
+      ],
+      "missingRequiredEvidence": [
+        {
+          "checklistItem": "E1: Device or simulator platform and OS version",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E2: Screenshot and UI hierarchy of picker WebP state",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E3: Screenshot and UI hierarchy of success or user-visible failure",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E4: Notes on picker WebP behavior",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E5: Tester notes on responsiveness",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-excel-import",
+      "category": "native-inventory-import",
+      "title": "Native inventory Excel import through DocumentPicker",
+      "requiredEvidenceCount": 6,
+      "draftEvidenceCount": 23,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 22,
+      "presentEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
+          "kind": "supporting",
+          "bytes": 133
+        }
+      ],
+      "missingEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/device-props.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-screen.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-before.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
+          "kind": "notes"
+        }
+      ],
+      "missingRequiredEvidence": [
+        {
+          "checklistItem": "E1: Device or simulator platform and OS version",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E2: Screenshot and UI hierarchy before Excel import showing target inventory",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E3: Screenshot and UI hierarchy after main Excel import showing updated inventory",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E4: Screenshot and UI hierarchy showing missing, zero, and fractional rows ignored",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E5: Screenshot and UI hierarchy of empty Excel failure notice and unchanged inventory",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E6: Tester notes on DocumentPicker behavior and responsiveness",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-backup-import",
+      "category": "native-backup",
+      "title": "Native backup ZIP import into another account",
+      "requiredEvidenceCount": 11,
+      "draftEvidenceCount": 43,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 42,
+      "presentEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
+          "kind": "supporting",
+          "bytes": 133
+        }
+      ],
+      "missingEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/device-props.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-screen.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-before.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-after.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
+          "kind": "notes"
+        }
+      ],
+      "missingRequiredEvidence": [
+        {
+          "checklistItem": "E1: Device or simulator platform and OS version",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E2: Screenshot and UI hierarchy before import showing target account",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E3: Screenshot and UI hierarchy after import showing inventory or pattern merge",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E4: Screenshot and UI hierarchy of missing-pattern-image warning and retained pattern detail",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E5: Screenshot and UI hierarchy showing dirty backup sanitization results",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E6: Screenshot and UI hierarchy showing invalid non-ZIP backup failure result",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E7: Screenshot and UI hierarchy showing corrupt-manifest backup failure result",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E8: Screenshot and UI hierarchy showing missing-manifest backup failure result",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E9: Screenshot and UI hierarchy showing incompatible-version backup failure result",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E10: Screenshot and UI hierarchy of incomplete-backup failure notice",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E11: Tester notes on picker and responsiveness",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-export-share-sheets",
+      "category": "native-export",
+      "title": "Native inventory, backup, and pattern export share sheets",
+      "requiredEvidenceCount": 6,
+      "draftEvidenceCount": 23,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 22,
+      "presentEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
+          "kind": "supporting",
+          "bytes": 133
+        }
+      ],
+      "missingEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/device-props.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-screen.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
+          "kind": "notes"
+        }
+      ],
+      "missingRequiredEvidence": [
+        {
+          "checklistItem": "E1: Device or simulator platform and OS version",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E2: Screenshot and UI hierarchy of inventory export native share sheet",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E3: Screenshot and UI hierarchy of backup export native share sheet",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E4: Screenshot and UI hierarchy of pattern export native share sheet",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E5: Screenshot and UI hierarchy of app completion notice after export",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E6: Notes listing all three export actions and return behavior",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "category": "native-responsiveness",
+      "title": "Native long-action responsiveness",
+      "requiredEvidenceCount": 8,
+      "draftEvidenceCount": 22,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 21,
+      "presentEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
+          "kind": "supporting",
+          "bytes": 133
+        }
+      ],
+      "missingEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/device-props.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-screen.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt",
+          "kind": "performance"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt",
+          "kind": "performance"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4",
+          "kind": "video"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt",
+          "kind": "performance"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
+          "kind": "notes"
+        }
+      ],
+      "missingRequiredEvidence": [
+        {
+          "checklistItem": "E1: Device or simulator platform and OS version",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E2: Screenshot or video and UI hierarchy of recognition responsiveness busy state",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E3: Gfxinfo artifact captured during recognition responsiveness",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E4: Screenshot or video and UI hierarchy of backup import responsiveness busy state",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E5: Gfxinfo artifact captured during backup import responsiveness",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E6: Video and UI hierarchy of backup export responsiveness busy state",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E7: Screenrecord status and gfxinfo artifact captured during backup export responsiveness",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E8: Notes for recognition, backup import, and backup export observed delay or duration, disabled conflicting buttons, and completion or failure feedback",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "native-zoom-gesture",
+      "category": "native-gesture",
+      "title": "Native full-screen pattern image pinch zoom and drag",
+      "requiredEvidenceCount": 6,
+      "draftEvidenceCount": 23,
+      "presentEvidenceCount": 1,
+      "missingEvidenceCount": 22,
+      "presentEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
+          "kind": "supporting",
+          "bytes": 133
+        }
+      ],
+      "missingEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/device-props.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-screen.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
+          "kind": "notes"
+        }
+      ],
+      "missingRequiredEvidence": [
+        {
+          "checklistItem": "E1: Device or simulator platform and OS version",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E2: Screenshot and UI hierarchy of full-screen viewer opened",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E3: Screenshot and UI hierarchy after pinch zoom changes image scale",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E4: Screenshot and UI hierarchy after dragging while zoomed",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E5: Screenshot and UI hierarchy after closing the viewer",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E6: Tester notes confirming pinch, drag, close-control behavior, and clipping or overlap observations",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    },
+    {
+      "id": "human-visual-review",
+      "category": "manual-visual-review",
+      "title": "Human review of saved Web screenshots and native screens",
+      "requiredEvidenceCount": 8,
+      "draftEvidenceCount": 21,
+      "presentEvidenceCount": 3,
+      "missingEvidenceCount": 18,
+      "presentEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
+          "kind": "supporting",
+          "bytes": 133
+        },
+        {
+          "path": "docs/test-cases/visual-review-report.json",
+          "kind": "supporting",
+          "bytes": 8027
+        },
+        {
+          "path": "docs/test-cases/web-visual-review-report.json",
+          "kind": "supporting",
+          "bytes": 669
+        }
+      ],
+      "missingEvidence": [
+        {
+          "path": "docs/test-cases/native-device-evidence/device-props.txt",
+          "kind": "supporting"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-screen.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/current-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
+          "kind": "notes"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export.png",
+          "kind": "screenshot"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml",
+          "kind": "uiHierarchy"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt",
+          "kind": "status"
+        }
+      ],
+      "missingRequiredEvidence": [
+        {
+          "checklistItem": "E1: Reviewer name",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E2: Review date",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E3: List of screenshot groups reviewed",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E4: Saved Web visual review reports",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E5: Native inventory screen screenshot or video and UI hierarchy",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E6: Native pattern detail screen screenshot or video and UI hierarchy",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E7: Native account/export screen screenshot or video and UI hierarchy",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "resultDraftStatus": "pending",
+      "readyForResultEntry": "missing_evidence_files"
+    }
+  ],
+  "nextCommands": [
+    "npm run test:native-fixture-staging",
+    "npm run test:native-app-launch-prep",
+    "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+    "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+    "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+    "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+    "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+    "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+    "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+    "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+    "npm run test:native-manual-evidence-gaps",
+    "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"
+  ],
+  "manualCasesStillRequired": true,
+  "limitation": "This read-only gap report compares the native/manual plan and generated draft with files currently present in docs/test-cases/native-device-evidence. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
+}

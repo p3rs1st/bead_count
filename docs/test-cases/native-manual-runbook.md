@@ -18,6 +18,7 @@ Generated draft for result entry:
 
 - `docs/test-cases/manual-native-results.device-draft.json`
 - `docs/test-cases/native-manual-result-draft-report.json`
+- `docs/test-cases/native-manual-evidence-gaps-report.json`
 - `docs/test-cases/native-manual-result-apply-report.json`
 - `docs/test-cases/native-manual-result-apply-negative-report.json`
 
@@ -86,7 +87,15 @@ npm run test:native-result-draft
 
 The draft pre-fills case ids, suggested evidence paths, and TODO fields in `manual-native-results.device-draft.json`. It is not the live result file and must not be treated as execution evidence.
 
-8. When a manual case reaches a relevant screen, capture case-specific device artifacts:
+8. Generate the native/manual evidence gap report:
+
+```bash
+npm run test:native-manual-evidence-gaps
+```
+
+This read-only report compares `manual-native-plan.json` and `manual-native-results.device-draft.json` with the files currently present under `docs/test-cases/native-device-evidence/`, then writes `docs/test-cases/native-manual-evidence-gaps-report.json`. It lists present evidence, missing evidence, required `E*:` checklist items still needing human observations, and next capture commands for each case. It does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, does not edit `manual-native-results.json`, and must not be treated as completion evidence.
+
+9. When a manual case reaches a relevant screen, capture case-specific device artifacts:
 
 ```bash
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
@@ -265,10 +274,11 @@ Run `npm run test:native-result-apply-negative` before relying on this write pat
 Before finalizing a handoff or relying on a completed candidate, run:
 
 ```bash
+npm run test:native-manual-evidence-gaps
 npm run test:native-manual-handoff
 ```
 
-This verifies that the plan, runbook, generated draft, capture helper, fixture staging, app launch prep, safe apply helper, apply-negative guardrails, local audit, and completion audit all agree on required cases, evidence names, fixture staging, command flow, and completion boundaries. It does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it must not be treated as completion evidence.
+The gap report verifies what evidence is still missing before result entry. The handoff verifier checks that the plan, runbook, generated draft, gap report, capture helper, fixture staging, app launch prep, safe apply helper, apply-negative guardrails, local audit, and completion audit all agree on required cases, evidence names, fixture staging, command flow, and completion boundaries. Neither command executes picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, and neither command must be treated as completion evidence.
 
 For every executed case:
 
@@ -298,6 +308,7 @@ npm run typecheck
 npm run test:native-app-launch-prep
 npm run test:native-device-evidence
 npm run test:native-result-draft
+npm run test:native-manual-evidence-gaps
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
 npm run test:native-result-apply-negative
 npm run test:native-case-evidence

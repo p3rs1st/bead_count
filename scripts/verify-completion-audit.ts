@@ -164,6 +164,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "package.json",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-design-system.ts",
+  "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-handoff.ts",
 ] as const;
 const expectedLocalAuditSteps = [
@@ -186,6 +187,7 @@ const expectedLocalAuditSteps = [
   { id: "native-app-launch-prep", command: "npm run test:native-app-launch-prep" },
   { id: "native-case-evidence", command: "npm run test:native-case-evidence" },
   { id: "native-result-draft", command: "npm run test:native-result-draft" },
+  { id: "native-manual-evidence-gaps", command: "npm run test:native-manual-evidence-gaps" },
   { id: "manual-plan", command: "npm run test:manual-plan" },
   { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
   { id: "native-result-apply-noop", command: "npm run test:native-result-apply" },
@@ -222,6 +224,7 @@ const expectedNativeManualRunbookSourceSnapshotFiles = [
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-result-apply-negative-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
@@ -235,6 +238,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/verify-completion-audit.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/generate-native-manual-result-draft.ts",
+  "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-plan-report.json",
@@ -242,6 +246,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-result-apply-negative-report.json",
   "docs/test-cases/native-fixture-staging-report.json",
@@ -251,6 +256,14 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
 const expectedNativeManualDraftSourceSnapshotFiles = [
   "scripts/generate-native-manual-result-draft.ts",
   "docs/test-cases/manual-native-plan.json",
+] as const;
+const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
+  "scripts/verify-native-manual-evidence-gaps.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-case-evidence-capture-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
 ] as const;
 const expectedNativeManualApplySourceSnapshotFiles = [
   "scripts/apply-native-manual-results.ts",
@@ -1346,6 +1359,7 @@ const requiredFiles = [
   "scripts/capture-native-case-evidence.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
+  "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
@@ -1377,6 +1391,7 @@ const requiredFiles = [
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
@@ -2282,6 +2297,14 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
       caseSpecificEvidenceCount: number;
     }>;
   };
+  evidenceGaps: {
+    file: string;
+    status: string;
+    missingEvidence: number;
+    caseCount: number;
+    nextCommands: string[];
+    manualCasesStillRequired: boolean;
+  };
   apply: {
     file: string;
     negativeReport: string;
@@ -2332,6 +2355,14 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     blocked: number;
     failed: number;
   };
+  evidenceGaps: {
+    file: string;
+    status: string;
+    missingEvidence: number;
+    caseCount: number;
+    nextCommands: string[];
+    manualCasesStillRequired: boolean;
+  };
   apply: {
     status: "not_requested" | "rejected" | "applied";
     applied: boolean;
@@ -2340,8 +2371,12 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
   };
   auditIntegration: {
     packageScript: string;
+    evidenceGapScript: string;
+    localAuditGapStep: string;
     localAuditStep: string;
+    completionAuditGapArtifact: string;
     completionAuditArtifact: string;
+    completionAuditGapSnapshotKey: string;
     completionAuditSnapshotKey: string;
   };
   caseHandoff: Array<{
@@ -2355,6 +2390,57 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     draftCaptureCommands: string[];
     notesTemplate: string;
   }>;
+  limitation: string;
+};
+const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/native-manual-evidence-gaps-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  plan: string;
+  draft: string;
+  caseCount: number;
+  totals: {
+    draftEvidence: number;
+    presentEvidence: number;
+    missingEvidence: number;
+    localFixtureFilesReady: number;
+  };
+  fixtureStaging: {
+    file: string;
+    status: string;
+    result: string;
+    deviceDirectory: string;
+    fixturesReadyOnDevice: boolean;
+  };
+  appLaunchPrep: {
+    file: string;
+    status: string;
+    result: string;
+    packageName: string;
+    mainActivity: string;
+    launchReady: boolean;
+  };
+  caseEvidenceCapture: {
+    file: string;
+    result: string;
+    commandExamples: Record<string, string>;
+    notesTemplates: Record<string, string>;
+  };
+  caseGaps: Array<{
+    id: string;
+    category: string;
+    requiredEvidenceCount: number;
+    draftEvidenceCount: number;
+    presentEvidenceCount: number;
+    missingEvidenceCount: number;
+    missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    resultDraftStatus: string;
+    readyForResultEntry: string;
+  }>;
+  nextCommands: string[];
+  manualCasesStillRequired: boolean;
   limitation: string;
 };
 const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/native-manual-result-apply-report.json")) as {
@@ -2678,6 +2764,9 @@ assert.equal(localDesignSystemStep.passed, true, "local audit design system veri
 const localNativeManualHandoffStep = localAuditReport.steps.find((step) => step.id === "native-manual-handoff");
 assert(localNativeManualHandoffStep, "local audit must include native manual handoff verification");
 assert.equal(localNativeManualHandoffStep.passed, true, "local audit native manual handoff verification must pass");
+const localNativeManualEvidenceGapsStep = localAuditReport.steps.find((step) => step.id === "native-manual-evidence-gaps");
+assert(localNativeManualEvidenceGapsStep, "local audit must include native manual evidence gap verification");
+assert.equal(localNativeManualEvidenceGapsStep.passed, true, "local audit native manual evidence gap verification must pass");
 const localNativeCaseEvidenceStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence");
 assert(localNativeCaseEvidenceStep, "local audit must include native case evidence capture");
 assert.deepEqual(
@@ -4679,6 +4768,7 @@ assert(
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-fixture-staging") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-app-launch-prep") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-case-evidence") &&
+    nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-manual-evidence-gaps") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes(
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
     ) &&
@@ -4695,7 +4785,8 @@ assert(
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-device-evidence/") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-fixture-staging-report.json") &&
     nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-app-launch-prep-report.json") &&
-    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-case-evidence-capture-report.json"),
+    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-case-evidence-capture-report.json") &&
+    nativeManualRunbookReport.verifiedReferences.files.includes("docs/test-cases/native-manual-evidence-gaps-report.json"),
   "native manual runbook must reference result and evidence locations",
 );
 assert.equal(
@@ -4727,6 +4818,26 @@ assert.equal(
   nativeManualRunbookReport.caseEvidenceCapture.result,
   nativeCaseEvidenceCaptureReport.assessment.result,
   "native manual runbook case evidence capture result mismatch",
+);
+assert.equal(
+  nativeManualRunbookReport.evidenceGaps.file,
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
+  "native manual runbook must expose evidence gap report",
+);
+assert.equal(
+  nativeManualRunbookReport.evidenceGaps.status,
+  nativeManualEvidenceGapsReport.status,
+  "native manual runbook evidence gap status mismatch",
+);
+assert.equal(
+  nativeManualRunbookReport.evidenceGaps.missingEvidence,
+  nativeManualEvidenceGapsReport.totals.missingEvidence,
+  "native manual runbook evidence gap missing evidence count mismatch",
+);
+assert.equal(
+  nativeManualRunbookReport.evidenceGaps.manualCasesStillRequired,
+  true,
+  "native manual runbook evidence gap summary must keep manual cases required",
 );
 assert.equal(
   nativeManualRunbookReport.apply.file,
@@ -4788,6 +4899,97 @@ assert(
     nativeManualRunbookReport.limitation,
   ),
   "native manual runbook limitation must keep manual execution gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native manual evidence gap report",
+  nativeManualEvidenceGapsReport.sourceSnapshots,
+  expectedNativeManualEvidenceGapsSourceSnapshotFiles,
+);
+assert.equal(nativeManualEvidenceGapsReport.passed, true, "native manual evidence gap report must pass");
+assert.equal(
+  nativeManualEvidenceGapsReport.plan,
+  "docs/test-cases/manual-native-plan.json",
+  "native manual evidence gap report plan path changed unexpectedly",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.draft,
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "native manual evidence gap report draft path changed unexpectedly",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.caseCount,
+  manualPlanReport.plan.requiredCaseCount,
+  "native manual evidence gap report case count must match manual plan",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.manualCasesStillRequired,
+  true,
+  "native manual evidence gap report must keep manual cases required",
+);
+assert(nativeManualEvidenceGapsReport.totals.draftEvidence > 0, "native manual evidence gap report must inspect draft evidence");
+assert(
+  nativeManualEvidenceGapsReport.totals.missingEvidence > 0,
+  "native manual evidence gap report must expose missing evidence until native/manual execution completes",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.fixtureStaging.result,
+  nativeFixtureStagingReport.assessment.result,
+  "native manual evidence gap fixture staging result mismatch",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.appLaunchPrep.result,
+  nativeAppLaunchPrepReport.assessment.result,
+  "native manual evidence gap app launch prep result mismatch",
+);
+assert.equal(
+  nativeManualEvidenceGapsReport.caseEvidenceCapture.result,
+  nativeCaseEvidenceCaptureReport.assessment.result,
+  "native manual evidence gap case capture result mismatch",
+);
+assert.deepEqual(
+  nativeManualEvidenceGapsReport.caseGaps.map((caseGap) => caseGap.id),
+  [...expectedNativeDeviceCaseIds],
+  "native manual evidence gap report must preserve required case order",
+);
+for (const caseGap of nativeManualEvidenceGapsReport.caseGaps) {
+  const requiredCase = nativeManualRunbookReport.caseCoverage.find((manualCase) => manualCase.id === caseGap.id);
+  assert(requiredCase, `${caseGap.id} evidence gap entry must match manual plan`);
+  assert.equal(
+    caseGap.requiredEvidenceCount,
+    requiredCase.requiredEvidenceCount,
+    `${caseGap.id} evidence gap required evidence count mismatch`,
+  );
+  assert(caseGap.draftEvidenceCount >= caseGap.requiredEvidenceCount, `${caseGap.id} evidence gap draft evidence count is too low`);
+  assert(caseGap.missingEvidenceCount > 0, `${caseGap.id} evidence gap must show missing native/manual evidence`);
+  assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} evidence gap draft status must remain pending`);
+  assert(
+    caseGap.nextCaptureCommand.includes(`CASE_ID=${caseGap.id}`) &&
+      caseGap.nextCaptureCommand.includes("npm run test:native-case-evidence"),
+    `${caseGap.id} evidence gap must expose a next capture command`,
+  );
+  assert.equal(
+    caseGap.notesTemplate,
+    `docs/test-cases/native-device-evidence/${caseGap.id}-notes.template.txt`,
+    `${caseGap.id} evidence gap notes template mismatch`,
+  );
+  assert.equal(
+    caseGap.missingRequiredEvidence.length,
+    requiredCase.requiredEvidenceCount,
+    `${caseGap.id} evidence gap must expose every required evidence prompt`,
+  );
+}
+assert(
+  nativeManualEvidenceGapsReport.nextCommands.includes("npm run test:native-manual-evidence-gaps") &&
+    nativeManualEvidenceGapsReport.nextCommands.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+    ),
+  "native manual evidence gap report must expose rerun and safe apply commands",
+);
+assert(
+  /does not execute native picker/.test(nativeManualEvidenceGapsReport.limitation) &&
+    /does not edit manual-native-results\.json/.test(nativeManualEvidenceGapsReport.limitation) &&
+    /must not be treated as completion evidence/.test(nativeManualEvidenceGapsReport.limitation),
+  "native manual evidence gap limitation must keep completion boundary explicit",
 );
 assertSourceSnapshotsCurrent(
   "native manual result draft report",
@@ -5051,6 +5253,7 @@ for (const command of [
   "npm run test:native-fixture-staging",
   "npm run test:native-app-launch-prep",
   "npm run test:native-case-evidence",
+  "npm run test:native-manual-evidence-gaps",
   "npm run test:native-result-draft",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run test:native-result-apply-negative",
@@ -5123,6 +5326,31 @@ assert.equal(
 assert.equal(nativeManualHandoffReport.draft.passed, 0, "native manual handoff draft must not pass cases");
 assert.equal(nativeManualHandoffReport.draft.blocked, 0, "native manual handoff draft must not block cases");
 assert.equal(nativeManualHandoffReport.draft.failed, 0, "native manual handoff draft must not fail cases");
+assert.equal(
+  nativeManualHandoffReport.evidenceGaps.file,
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
+  "native manual handoff evidence gap file changed unexpectedly",
+);
+assert.equal(
+  nativeManualHandoffReport.evidenceGaps.status,
+  nativeManualEvidenceGapsReport.status,
+  "native manual handoff evidence gap status mismatch",
+);
+assert.equal(
+  nativeManualHandoffReport.evidenceGaps.missingEvidence,
+  nativeManualEvidenceGapsReport.totals.missingEvidence,
+  "native manual handoff evidence gap missing evidence mismatch",
+);
+assert.equal(
+  nativeManualHandoffReport.evidenceGaps.caseCount,
+  nativeManualEvidenceGapsReport.caseCount,
+  "native manual handoff evidence gap case count mismatch",
+);
+assert.equal(
+  nativeManualHandoffReport.evidenceGaps.manualCasesStillRequired,
+  true,
+  "native manual handoff evidence gap summary must keep manual cases required",
+);
 assert.equal(nativeManualHandoffReport.apply.status, nativeManualResultApplyReport.status, "native manual handoff apply status mismatch");
 assert.equal(nativeManualHandoffReport.apply.applied, nativeManualResultApplyReport.applied, "native manual handoff apply result mismatch");
 assert.equal(
@@ -5142,14 +5370,34 @@ assert.equal(
   "native manual handoff must expose its package script",
 );
 assert.equal(
+  nativeManualHandoffReport.auditIntegration.evidenceGapScript,
+  "test:native-manual-evidence-gaps",
+  "native manual handoff must expose evidence gap package script",
+);
+assert.equal(
+  nativeManualHandoffReport.auditIntegration.localAuditGapStep,
+  "native-manual-evidence-gaps",
+  "native manual handoff must expose evidence gap local audit step",
+);
+assert.equal(
   nativeManualHandoffReport.auditIntegration.localAuditStep,
   "native-manual-handoff",
   "native manual handoff must expose its local audit step",
 );
 assert.equal(
+  nativeManualHandoffReport.auditIntegration.completionAuditGapArtifact,
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
+  "native manual handoff must expose completion audit evidence gap artifact",
+);
+assert.equal(
   nativeManualHandoffReport.auditIntegration.completionAuditArtifact,
   "docs/test-cases/native-manual-handoff-report.json",
   "native manual handoff must expose completion audit artifact",
+);
+assert.equal(
+  nativeManualHandoffReport.auditIntegration.completionAuditGapSnapshotKey,
+  "nativeManualEvidenceGaps",
+  "native manual handoff must expose completion audit evidence gap snapshot key",
 );
 assert.equal(
   nativeManualHandoffReport.auditIntegration.completionAuditSnapshotKey,
@@ -5933,6 +6181,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-device-evidence-report.json stores the current connected-device evidence collection result",
       "docs/test-cases/native-app-launch-prep-report.json stores APK install and foreground-launch readiness for a connected adb target",
       "docs/test-cases/native-case-evidence-capture-report.json stores per-case native screenshot/focus/logcat capture readiness and command examples",
+      "docs/test-cases/native-manual-evidence-gaps-report.json lists present and missing native/manual evidence before result entry",
       "docs/test-cases/native-manual-handoff-report.json verifies native/manual handoff consistency across the plan, runbook, draft, apply helpers, and audits",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
       "docs/verification.md lists commands, generated cases, manual plan, and environment notes",
@@ -5942,13 +6191,20 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/manual-native-plan.json",
       "docs/test-cases/native-manual-runbook.md",
+      "docs/test-cases/native-manual-evidence-gaps-report.json",
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/native-app-launch-prep-report.json",
       "docs/test-cases/native-case-evidence-capture-report.json",
       "docs/test-cases/native-direct-build-attempt-report.json",
       "docs/verification.md",
     ],
-    commands: ["npm run test:web-run-report", "npm run test:native-manual-handoff", "npm run test:local-audit", "npm run test:completion-audit"],
+    commands: [
+      "npm run test:web-run-report",
+      "npm run test:native-manual-evidence-gaps",
+      "npm run test:native-manual-handoff",
+      "npm run test:local-audit",
+      "npm run test:completion-audit",
+    ],
     status: "covered",
   },
   {
@@ -6023,6 +6279,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/local-audit-report.json records the locally executable sweep",
       "docs/test-cases/web-ui-run-report.json records the fresh 22-test Playwright Web UI matrix",
       "docs/test-cases/manual-native-plan.json covers native/manual cases that Web automation cannot prove",
+      "docs/test-cases/native-manual-evidence-gaps-report.json lists which native/manual evidence files still need real-device capture",
       "docs/test-cases/native-manual-handoff-report.json verifies native/manual evidence naming, fixture staging, draft, safe apply, and audit integration before device results are applied",
       "docs/test-cases/manual-native-plan-negative-report.json records invalid native/manual result shapes rejected by the verifier",
       "docs/test-cases/completion-audit-report.json maps objective requirements to concrete artifacts, commands, and blocker gaps",
@@ -6031,12 +6288,14 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/local-audit-report.json",
       "docs/test-cases/web-ui-run-report.json",
       "docs/test-cases/manual-native-plan.json",
+      "docs/test-cases/native-manual-evidence-gaps-report.json",
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/manual-native-plan-negative-report.json",
       "docs/test-cases/completion-audit-report.json",
     ],
     commands: [
       "npm run test:web-run-report",
+      "npm run test:native-manual-evidence-gaps",
       "npm run test:native-manual-handoff",
       "npm run test:local-audit",
       "npm run test:manual-plan-negative",
@@ -6297,6 +6556,7 @@ const report = {
       manualPlanNegative: manualPlanNegativeReport.sourceSnapshots,
       nativeManualRunbook: nativeManualRunbookReport.sourceSnapshots,
       nativeManualHandoff: nativeManualHandoffReport.sourceSnapshots,
+      nativeManualEvidenceGaps: nativeManualEvidenceGapsReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultApply: nativeManualResultApplyReport.sourceSnapshots,
       nativeManualResultApplyNegative: nativeManualResultApplyNegativeReport.sourceSnapshots,
@@ -6399,6 +6659,13 @@ const report = {
     nativeAppLaunchPrepLimitation: nativeAppLaunchPrepReport.limitation,
     nativeCaseEvidenceCaptureResult: nativeCaseEvidenceCaptureReport.assessment.result,
     nativeCaseEvidenceCaptureLimitation: nativeCaseEvidenceCaptureReport.limitation,
+    nativeManualEvidenceGapsStatus: {
+      status: nativeManualEvidenceGapsReport.status,
+      caseCount: nativeManualEvidenceGapsReport.caseCount,
+      missingEvidence: nativeManualEvidenceGapsReport.totals.missingEvidence,
+      manualCasesStillRequired: nativeManualEvidenceGapsReport.manualCasesStillRequired,
+    },
+    nativeManualEvidenceGapsLimitation: nativeManualEvidenceGapsReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
     nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
     nativeManualResultApplyStatus: {

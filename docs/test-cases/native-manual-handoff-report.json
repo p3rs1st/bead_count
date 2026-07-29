@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-07-29T16:37:42.398Z",
+  "generatedAt": "2026-07-29T16:52:28.929Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "076e5ade662d796b25164305f835149d438c4c6592542baf9a4615ec5d2095e5"
+      "sha256": "332b9930329edcf877ca9d3c3edbfa2f0d07f864dc9332a1b53543f9c7ed6177"
     },
     {
       "file": "package.json",
-      "sha256": "255772d3f889d3fdcab4b92da053f2c990f7e1e988683e2d0e5c5f07d67c598b"
+      "sha256": "151c732128c8e2b82e1cd25a7300fd415352ae2cd061fe60984a7f7a22c56645"
     },
     {
       "file": "scripts/verify-local-audit.ts",
-      "sha256": "c01f4951dddd6528e1b2ad4ee91641a002f6d5f02e5dc4065fb1d085bae9b6c6"
+      "sha256": "e15e10c3cd457ee37cabfa1422a9fc07c361ed12678f774325ae762a94691792"
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "f093834a8983a26401c4ef72fe043c56f56a6bc5876ea6e5a423aeadd2b3fd8b"
+      "sha256": "983780b95687013b78c6e0ab49dae0d9c271607da7c13407e4c12b3b85555294"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -24,6 +24,10 @@
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
       "sha256": "da8d9cecd1315e7129241bda4fad788b492dd88ff6324d59286be1933dc781a5"
+    },
+    {
+      "file": "scripts/verify-native-manual-evidence-gaps.ts",
+      "sha256": "a6f762b77f401fd7a6daaf11c5d3f0d15cc5e670618400b34ca3350750477569"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -35,15 +39,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "107963541e669626ce77e2b408d09ce0a458ae5368b850a27420683c4d51001e"
+      "sha256": "b858335f953e0b60733c1c440b3a8a0ee7440ff95f5553460fccbc04bb0927ca"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "80ba9cac9c23855be8d35c3dc690273fca9afe6e54644cba9641e7f6e0e83f3f"
+      "sha256": "4a450f7e8141c0f26aafd040b19f903a28fed40a1daf1c17235bcd701c0064b2"
     },
     {
       "file": "docs/test-cases/native-manual-runbook-report.json",
-      "sha256": "952ad7ccf3cd4385ac05d18f0af962670497da5356b54bfcd037ccdb8941583d"
+      "sha256": "4a3121798eb256d0d6aa08b9d8252e2fe61f7b0c9a25f27d5976247dc21aa7ef"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -51,27 +55,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "4835d8562b42ffa3f824528d65866fc084af3113dbb6b4f4b49e9c6a6f93c73b"
+      "sha256": "dfbe2c3f6e36c1c75b8f75b1fb00a748ec43a03963a0102da0f7e89baeaa9254"
+    },
+    {
+      "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "sha256": "fe11368edc94cd7a96982dda0031f25c954f3f94082fd9e37e75c69ce71c464b"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "ee1948d563b83e68166e08b9c62e133ce07fb4c6d575be05943b03c42533e453"
+      "sha256": "7f2c7b56e9889e35e08444d9c2d3c71b02c146677964aa1ca0f7ca9c4eb1778c"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "616c64f14cfe7846406955f2de455d7f465b8f473ee3e545820cff142160067e"
+      "sha256": "048cce8c5cb00d28358fc7bad114042fc7e682cedc74614d68cc29cce5449c89"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "a3d2c6ab311d8bb5ea0c6d5f9b10833407ed01c686c11db938c863c361b5df33"
+      "sha256": "ebdf789d10db70dcc0cbe56c1bbe991339a92ad2d6e64deb8df1d06c4eb16f66"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "8d12fd26e7b899159d712494b848501deba6ab0aefb7b6925299963d3f9a462d"
+      "sha256": "13be39de7b61f8d31c4ce1d25691e8a582feee76363009894fc11beabada0999"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "ebcfd6ed03ac509f94493770a27d6865a220708325e0bc77f71cf3499fac9ee3"
+      "sha256": "ab9bb0f1104ccba7259d3fc02254699aff9030ee7fd91b7cf6ea0f3b6fe61092"
     }
   ],
   "passed": true,
@@ -110,12 +118,13 @@
   "runbook": {
     "file": "docs/test-cases/native-manual-runbook.md",
     "report": "docs/test-cases/native-manual-runbook-report.json",
-    "commandCount": 11,
+    "commandCount": 12,
     "requiredCommands": [
       "npm run test:native-device-evidence",
       "npm run test:native-fixture-staging",
       "npm run test:native-app-launch-prep",
       "npm run test:native-case-evidence",
+      "npm run test:native-manual-evidence-gaps",
       "npm run test:native-result-draft",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
       "npm run test:native-result-apply-negative",
@@ -176,6 +185,27 @@
     "blocked": 0,
     "failed": 0
   },
+  "evidenceGaps": {
+    "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
+    "status": "missing_native_manual_evidence",
+    "missingEvidence": 175,
+    "caseCount": 8,
+    "nextCommands": [
+      "npm run test:native-fixture-staging",
+      "npm run test:native-app-launch-prep",
+      "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+      "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+      "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+      "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+      "npm run test:native-manual-evidence-gaps",
+      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"
+    ],
+    "manualCasesStillRequired": true
+  },
   "apply": {
     "file": "docs/test-cases/native-manual-result-apply-report.json",
     "negativeReport": "docs/test-cases/native-manual-result-apply-negative-report.json",
@@ -199,8 +229,12 @@
   },
   "auditIntegration": {
     "packageScript": "test:native-manual-handoff",
+    "evidenceGapScript": "test:native-manual-evidence-gaps",
+    "localAuditGapStep": "native-manual-evidence-gaps",
     "localAuditStep": "native-manual-handoff",
+    "completionAuditGapArtifact": "docs/test-cases/native-manual-evidence-gaps-report.json",
     "completionAuditArtifact": "docs/test-cases/native-manual-handoff-report.json",
+    "completionAuditGapSnapshotKey": "nativeManualEvidenceGaps",
     "completionAuditSnapshotKey": "nativeManualHandoff"
   },
   "caseHandoff": [

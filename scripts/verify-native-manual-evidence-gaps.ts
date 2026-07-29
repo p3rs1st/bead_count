@@ -1,0 +1,245 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type ManualCase = {
+  id: string;
+  category: string;
+  title: string;
+  required: boolean;
+  fixtures: string[];
+  requiredEvidence: string[];
+};
+
+type ManualPlan = {
+  schemaVersion: number;
+  fixtures: Array<{ id: string; path: string; required: boolean }>;
+  cases: ManualCase[];
+};
+
+type DraftResult = {
+  caseId: string;
+  status: string;
+  evidence: string[];
+  captureCommands: string[];
+  requiredEvidenceChecklist: string[];
+  requiredOutcomeNotes: string[];
+  observations: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
+const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-evidence-gaps.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/native-case-evidence-capture-report.json",
+  "docs/test-cases/native-fixture-staging-report.json",
+  "docs/test-cases/native-app-launch-prep-report.json",
+] as const;
+
+const repoPath = (relativePath: string) => path.join(process.cwd(), relativePath);
+const readText = (relativePath: string) => readFileSync(repoPath(relativePath), "utf8");
+const readJson = <T>(relativePath: string) => JSON.parse(readText(relativePath)) as T;
+const sha256File = (relativePath: string) => createHash("sha256").update(readFileSync(repoPath(relativePath))).digest("hex");
+const existsInRepo = (relativePath: string) => existsSync(repoPath(relativePath));
+const fileBytes = (relativePath: string) => (existsInRepo(relativePath) ? statSync(repoPath(relativePath)).size : 0);
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+const evidenceKind = (relativePath: string) => {
+  if (relativePath.endsWith(".png")) {
+    return "screenshot";
+  }
+  if (relativePath.endsWith(".mp4")) {
+    return "video";
+  }
+  if (relativePath.endsWith("-ui.xml") || relativePath.endsWith("current-ui.xml")) {
+    return "uiHierarchy";
+  }
+  if (relativePath.endsWith("-gfxinfo.txt")) {
+    return "performance";
+  }
+  if (relativePath.endsWith("-notes.txt")) {
+    return "notes";
+  }
+  if (relativePath.endsWith("-status.txt") || relativePath.endsWith("screenshot-status.txt") || relativePath.endsWith("ui-hierarchy-status.txt")) {
+    return "status";
+  }
+  return "supporting";
+};
+const firstMissingCaptureCommand = (draftResult: DraftResult) =>
+  draftResult.captureCommands.find((command) => command.includes("npm run test:native-case-evidence")) ?? "";
+
+const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const draft = readJson<{
+  schemaVersion: number;
+  summary: { overallStatus: string; completionClaim: string };
+  results: DraftResult[];
+}>("docs/test-cases/manual-native-results.device-draft.json");
+const caseEvidenceCaptureReport = readJson<{
+  passed: boolean;
+  commandExamples: Record<string, string>;
+  notesTemplates: Record<string, string>;
+  assessment: { result: string };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>("docs/test-cases/native-case-evidence-capture-report.json");
+const fixtureStagingReport = readJson<{
+  passed: boolean;
+  status: "blocked" | "staged";
+  deviceDirectory: string;
+  localFixtures: Array<{ id: string; localPath: string; devicePath: string; present: boolean; bytes: number }>;
+  assessment: { fixturesReadyOnDevice: boolean; result: string };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>("docs/test-cases/native-fixture-staging-report.json");
+const appLaunchPrepReport = readJson<{
+  passed: boolean;
+  status: "blocked" | "launched";
+  app: { packageName: string; mainActivity: string };
+  assessment: { launchReady: boolean; result: string };
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>("docs/test-cases/native-app-launch-prep-report.json");
+
+assert.equal(plan.schemaVersion, 1, "manual native plan schema version changed unexpectedly");
+assert.equal(draft.schemaVersion, 1, "manual native draft schema version changed unexpectedly");
+assert.equal(draft.summary.overallStatus, "pending", "manual native draft must remain pending");
+assert(/Draft only/.test(draft.summary.completionClaim), "manual native draft must not claim execution");
+assert.equal(caseEvidenceCaptureReport.passed, true, "case evidence capture report must pass before gap analysis");
+assert.equal(fixtureStagingReport.passed, true, "fixture staging report must pass before gap analysis");
+assert.equal(appLaunchPrepReport.passed, true, "app launch prep report must pass before gap analysis");
+assert.equal(caseEvidenceCaptureReport.manualCasesStillRequired, true, "case evidence capture must not replace manual cases");
+assert.equal(fixtureStagingReport.manualCasesStillRequired, true, "fixture staging must not replace manual cases");
+assert.equal(appLaunchPrepReport.manualCasesStillRequired, true, "app launch prep must not replace manual cases");
+
+const draftByCase = new Map(draft.results.map((result) => [result.caseId, result]));
+const requiredCases = plan.cases.filter((manualCase) => manualCase.required);
+const localFixtures = fixtureStagingReport.localFixtures.filter((fixture) => fixture.present && fixture.bytes > 0);
+const caseGaps = requiredCases.map((manualCase) => {
+  const draftResult = draftByCase.get(manualCase.id);
+  assert(draftResult, `${manualCase.id} is missing from the generated manual native draft`);
+  assert.equal(draftResult.status, "pending", `${manualCase.id} generated draft result must remain pending`);
+  assert.equal(
+    draftResult.requiredEvidenceChecklist.length,
+    manualCase.requiredEvidence.length,
+    `${manualCase.id} draft required evidence checklist must match the plan`,
+  );
+  assert(
+    draftResult.requiredEvidenceChecklist.every((item, index) => item === `E${index + 1}: ${manualCase.requiredEvidence[index]}`),
+    `${manualCase.id} draft required evidence checklist must mirror plan evidence`,
+  );
+  assert(
+    caseEvidenceCaptureReport.commandExamples[manualCase.id]?.includes(`CASE_ID=${manualCase.id}`),
+    `${manualCase.id} must have a case capture command example`,
+  );
+  assert(
+    caseEvidenceCaptureReport.notesTemplates[manualCase.id]?.endsWith(`${manualCase.id}-notes.template.txt`),
+    `${manualCase.id} must have a notes template`,
+  );
+
+  const presentEvidence = draftResult.evidence
+    .filter((relativePath) => existsInRepo(relativePath) && fileBytes(relativePath) > 0)
+    .map((relativePath) => ({
+      path: relativePath,
+      kind: evidenceKind(relativePath),
+      bytes: fileBytes(relativePath),
+    }));
+  const missingEvidence = draftResult.evidence
+    .filter((relativePath) => !existsInRepo(relativePath) || fileBytes(relativePath) <= 0)
+    .map((relativePath) => ({
+      path: relativePath,
+      kind: evidenceKind(relativePath),
+    }));
+  const missingRequiredEvidence = manualCase.requiredEvidence.map((requiredEvidence, index) => ({
+    checklistItem: `E${index + 1}: ${requiredEvidence}`,
+    status: "needs_manual_observation",
+  }));
+  const nextCaptureCommand = firstMissingCaptureCommand(draftResult);
+  assert(nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} next capture command must target the case`);
+
+  return {
+    id: manualCase.id,
+    category: manualCase.category,
+    title: manualCase.title,
+    requiredEvidenceCount: manualCase.requiredEvidence.length,
+    draftEvidenceCount: draftResult.evidence.length,
+    presentEvidenceCount: presentEvidence.length,
+    missingEvidenceCount: missingEvidence.length,
+    presentEvidence,
+    missingEvidence,
+    missingRequiredEvidence,
+    nextCaptureCommand,
+    notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],
+    resultDraftStatus: draftResult.status,
+    readyForResultEntry: missingEvidence.length === 0 ? "needs_manual_observations_and_candidate_apply" : "missing_evidence_files",
+  };
+});
+
+const totalDraftEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCase.draftEvidenceCount, 0);
+const totalPresentEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCase.presentEvidenceCount, 0);
+const totalMissingEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingEvidenceCount, 0);
+const executableCaptureCommands = caseGaps.map((manualCase) => manualCase.nextCaptureCommand);
+
+assert.equal(caseGaps.length, requiredCases.length, "gap report must include every required case");
+assert(totalDraftEvidence > 0, "gap report must inspect generated draft evidence paths");
+assert(totalMissingEvidence > 0, "native/manual gap report must keep missing evidence explicit until device execution completes");
+assert(executableCaptureCommands.every((command) => command.includes("npm run test:native-case-evidence")), "gap report must expose capture commands");
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  status: totalMissingEvidence === 0 ? "evidence_files_present_manual_result_still_required" : "missing_native_manual_evidence",
+  plan: "docs/test-cases/manual-native-plan.json",
+  draft: "docs/test-cases/manual-native-results.device-draft.json",
+  caseCount: requiredCases.length,
+  totals: {
+    draftEvidence: totalDraftEvidence,
+    presentEvidence: totalPresentEvidence,
+    missingEvidence: totalMissingEvidence,
+    localFixtureFilesReady: localFixtures.length,
+  },
+  fixtureStaging: {
+    file: "docs/test-cases/native-fixture-staging-report.json",
+    status: fixtureStagingReport.status,
+    result: fixtureStagingReport.assessment.result,
+    deviceDirectory: fixtureStagingReport.deviceDirectory,
+    fixturesReadyOnDevice: fixtureStagingReport.assessment.fixturesReadyOnDevice,
+    localFixtureFilesReady: localFixtures.length,
+  },
+  appLaunchPrep: {
+    file: "docs/test-cases/native-app-launch-prep-report.json",
+    status: appLaunchPrepReport.status,
+    result: appLaunchPrepReport.assessment.result,
+    packageName: appLaunchPrepReport.app.packageName,
+    mainActivity: appLaunchPrepReport.app.mainActivity,
+    launchReady: appLaunchPrepReport.assessment.launchReady,
+  },
+  caseEvidenceCapture: {
+    file: "docs/test-cases/native-case-evidence-capture-report.json",
+    result: caseEvidenceCaptureReport.assessment.result,
+    commandExamples: caseEvidenceCaptureReport.commandExamples,
+    notesTemplates: caseEvidenceCaptureReport.notesTemplates,
+  },
+  caseGaps,
+  nextCommands: [
+    "npm run test:native-fixture-staging",
+    "npm run test:native-app-launch-prep",
+    ...executableCaptureCommands,
+    "npm run test:native-manual-evidence-gaps",
+    "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+  ],
+  manualCasesStillRequired: true,
+  limitation:
+    "This read-only gap report compares the native/manual plan and generated draft with files currently present in docs/test-cases/native-device-evidence. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native manual evidence gap report generated: ${totalMissingEvidence} missing evidence entries.`);

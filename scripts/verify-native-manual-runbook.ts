@@ -22,6 +22,7 @@ const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
+const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const APPLY_NEGATIVE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-negative-report.json");
 const FIXTURE_STAGING_REPORT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
@@ -138,6 +139,7 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-plan-report.json",
     "docs/test-cases/manual-native-results.device-draft.json",
     "docs/test-cases/native-manual-result-draft-report.json",
+    "docs/test-cases/native-manual-evidence-gaps-report.json",
     "docs/test-cases/native-manual-result-apply-report.json",
     "docs/test-cases/native-manual-result-apply-negative-report.json",
     "docs/test-cases/native-fixture-staging-report.json",
@@ -152,6 +154,7 @@ assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(RUNBOOK_PATH), "native-manual-runbook.md is missing");
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
+assert(existsSync(EVIDENCE_GAPS_REPORT_PATH), "native-manual-evidence-gaps-report.json is missing");
 assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
 assert(existsSync(APPLY_NEGATIVE_REPORT_PATH), "native-manual-result-apply-negative-report.json is missing");
 assert(existsSync(FIXTURE_STAGING_REPORT_PATH), "native-fixture-staging-report.json is missing");
@@ -192,6 +195,57 @@ const draftReport = readJson<{
   observations: Record<string, string>;
   limitation: string;
 }>(DRAFT_REPORT_PATH);
+const evidenceGapsReport = readJson<{
+  sourceSnapshots: Array<{ file: string; sha256: string }>;
+  passed: boolean;
+  status: string;
+  plan: string;
+  draft: string;
+  caseCount: number;
+  totals: {
+    draftEvidence: number;
+    presentEvidence: number;
+    missingEvidence: number;
+    localFixtureFilesReady: number;
+  };
+  fixtureStaging: {
+    file: string;
+    status: string;
+    result: string;
+    deviceDirectory: string;
+    fixturesReadyOnDevice: boolean;
+  };
+  appLaunchPrep: {
+    file: string;
+    status: string;
+    result: string;
+    packageName: string;
+    mainActivity: string;
+    launchReady: boolean;
+  };
+  caseEvidenceCapture: {
+    file: string;
+    result: string;
+    commandExamples: Record<string, string>;
+    notesTemplates: Record<string, string>;
+  };
+  caseGaps: Array<{
+    id: string;
+    category: string;
+    requiredEvidenceCount: number;
+    draftEvidenceCount: number;
+    presentEvidenceCount: number;
+    missingEvidenceCount: number;
+    missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
+    nextCaptureCommand: string;
+    notesTemplate: string;
+    resultDraftStatus: string;
+    readyForResultEntry: string;
+  }>;
+  nextCommands: string[];
+  manualCasesStillRequired: boolean;
+  limitation: string;
+}>(EVIDENCE_GAPS_REPORT_PATH);
 const applyReport = readJson<{
   passed: boolean;
   status: "not_requested" | "rejected" | "applied";
@@ -280,6 +334,7 @@ const requiredFiles = [
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/completion-audit-report.json",
 ];
@@ -303,6 +358,7 @@ const requiredCommands = [
   "npm run test:native-fixture-staging",
   "npm run test:native-app-launch-prep",
   "npm run test:native-case-evidence",
+  "npm run test:native-manual-evidence-gaps",
   "npm run test:native-result-draft",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run test:native-result-apply-negative",
@@ -409,6 +465,8 @@ const requiredLiterals = [
   "A `passed` summary must not retain blocked-runtime language",
   "requiredEvidenceChecklist",
   "manual-native-results.device-draft.json",
+  "native-manual-evidence-gaps-report.json",
+  "npm run test:native-manual-evidence-gaps",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "rejects symlink candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, the live `manual-native-results.json`, report-shaped files, and malformed manual result objects as direct sources",
   "report-shaped",
@@ -851,6 +909,89 @@ assert(
     /must not be treated as completion evidence/.test(draftReport.limitation),
   "native manual result draft report limitation must keep completion boundary explicit",
 );
+assert.equal(evidenceGapsReport.passed, true, "native manual evidence gap report must pass");
+assert.equal(evidenceGapsReport.plan, "docs/test-cases/manual-native-plan.json", "evidence gap report plan path changed");
+assert.equal(
+  evidenceGapsReport.draft,
+  "docs/test-cases/manual-native-results.device-draft.json",
+  "evidence gap report draft path changed",
+);
+assert.equal(evidenceGapsReport.caseCount, plan.cases.length, "evidence gap report case count mismatch");
+assert.equal(evidenceGapsReport.manualCasesStillRequired, true, "evidence gap report must keep manual cases required");
+assert.equal(
+  evidenceGapsReport.fixtureStaging.result,
+  fixtureStagingReport.assessment.result,
+  "evidence gap report fixture staging result mismatch",
+);
+assert.equal(
+  evidenceGapsReport.appLaunchPrep.result,
+  appLaunchPrepReport.assessment.result,
+  "evidence gap report app launch prep result mismatch",
+);
+assert.equal(
+  evidenceGapsReport.caseEvidenceCapture.result,
+  caseEvidenceCaptureReport.assessment.result,
+  "evidence gap report case capture result mismatch",
+);
+assert(evidenceGapsReport.totals.draftEvidence > 0, "evidence gap report must inspect draft evidence");
+assert(
+  evidenceGapsReport.totals.missingEvidence > 0,
+  "evidence gap report must keep missing native/manual evidence explicit until device execution completes",
+);
+assert.deepEqual(
+  evidenceGapsReport.caseGaps.map((manualCase) => manualCase.id),
+  plan.cases.map((manualCase) => manualCase.id),
+  "evidence gap report must preserve case order",
+);
+for (const caseGap of evidenceGapsReport.caseGaps) {
+  const manualCase = plan.cases.find((candidate) => candidate.id === caseGap.id);
+  assert(manualCase, `${caseGap.id} evidence gap case is not in the plan`);
+  assert.equal(
+    caseGap.requiredEvidenceCount,
+    manualCase.requiredEvidence.length,
+    `${caseGap.id} evidence gap required evidence count mismatch`,
+  );
+  assert(caseGap.draftEvidenceCount >= caseGap.requiredEvidenceCount, `${caseGap.id} gap report draft evidence is too thin`);
+  assert(caseGap.missingEvidenceCount > 0, `${caseGap.id} gap report must show missing evidence before device execution`);
+  assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} gap report must keep draft result pending`);
+  assert(
+    caseGap.readyForResultEntry === "missing_evidence_files" ||
+      caseGap.readyForResultEntry === "needs_manual_observations_and_candidate_apply",
+    `${caseGap.id} gap report result-entry readiness is unexpected`,
+  );
+  assert(
+    caseGap.nextCaptureCommand.includes(`CASE_ID=${caseGap.id}`) &&
+      caseGap.nextCaptureCommand.includes("npm run test:native-case-evidence"),
+    `${caseGap.id} gap report must expose a next capture command`,
+  );
+  assert.equal(
+    caseGap.notesTemplate,
+    `${DEVICE_EVIDENCE_DIR}/${caseGap.id}-notes.template.txt`,
+    `${caseGap.id} gap report notes template mismatch`,
+  );
+  assert.equal(
+    caseGap.missingRequiredEvidence.length,
+    manualCase.requiredEvidence.length,
+    `${caseGap.id} gap report must expose every required evidence prompt`,
+  );
+  assert(
+    caseGap.missingRequiredEvidence.every((item, index) => item.checklistItem.startsWith(`E${index + 1}: `)),
+    `${caseGap.id} gap report required evidence prompts must keep E-number prefixes`,
+  );
+}
+assert(
+  evidenceGapsReport.nextCommands.includes("npm run test:native-manual-evidence-gaps") &&
+    evidenceGapsReport.nextCommands.includes(
+      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
+    ),
+  "evidence gap report must expose rerun and safe apply commands",
+);
+assert(
+  /does not execute native picker/.test(evidenceGapsReport.limitation) &&
+    /does not edit manual-native-results\.json/.test(evidenceGapsReport.limitation) &&
+    /must not be treated as completion evidence/.test(evidenceGapsReport.limitation),
+  "evidence gap report limitation must keep completion boundary explicit",
+);
 assert.equal(applyReport.passed, true, "native manual result apply report must pass");
 assert.equal(applyReport.status, "not_requested", "native manual result apply report must stay no-op without a candidate");
 assert.equal(applyReport.applied, false, "native manual result apply report must not apply without a candidate");
@@ -1049,6 +1190,14 @@ const report = {
     requiredOutcomeNotes: draftReport.requiredOutcomeNotes,
     observations: draftReport.observations,
     evidenceCoverage: draftEvidenceCoverage,
+  },
+  evidenceGaps: {
+    file: path.relative(process.cwd(), EVIDENCE_GAPS_REPORT_PATH),
+    status: evidenceGapsReport.status,
+    missingEvidence: evidenceGapsReport.totals.missingEvidence,
+    caseCount: evidenceGapsReport.caseCount,
+    nextCommands: evidenceGapsReport.nextCommands,
+    manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
   },
   apply: {
     file: path.relative(process.cwd(), APPLY_REPORT_PATH),

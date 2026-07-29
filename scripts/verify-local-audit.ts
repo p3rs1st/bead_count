@@ -22,6 +22,7 @@ const sourceSnapshotPaths = [
   "package.json",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-design-system.ts",
+  "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-handoff.ts",
 ] as const;
 
@@ -163,6 +164,13 @@ const steps: Step[] = [
       "docs/test-cases/manual-native-results.device-draft.json",
       "docs/test-cases/native-manual-result-draft-report.json",
     ],
+  },
+  {
+    id: "native-manual-evidence-gaps",
+    command: "npm run test:native-manual-evidence-gaps",
+    purpose:
+      "Compare the native/manual result draft with currently saved device evidence and list missing evidence before result entry.",
+    requiredArtifacts: ["docs/test-cases/native-manual-evidence-gaps-report.json"],
   },
   {
     id: "manual-plan",

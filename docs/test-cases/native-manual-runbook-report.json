@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T16:37:42.110Z",
+  "generatedAt": "2026-07-29T16:52:28.645Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "cc82940c3981a3b130a13c8271741a24638c09db8db38db7bf7fcd169b7dbe55"
+      "sha256": "917568677ea4741d36ee5c2d2c667ba13c4bc62277e5a37847401096ff8e3aba"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "80ba9cac9c23855be8d35c3dc690273fca9afe6e54644cba9641e7f6e0e83f3f"
+      "sha256": "4a450f7e8141c0f26aafd040b19f903a28fed40a1daf1c17235bcd701c0064b2"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "107963541e669626ce77e2b408d09ce0a458ae5368b850a27420683c4d51001e"
+      "sha256": "b858335f953e0b60733c1c440b3a8a0ee7440ff95f5553460fccbc04bb0927ca"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -27,27 +27,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "4835d8562b42ffa3f824528d65866fc084af3113dbb6b4f4b49e9c6a6f93c73b"
+      "sha256": "dfbe2c3f6e36c1c75b8f75b1fb00a748ec43a03963a0102da0f7e89baeaa9254"
+    },
+    {
+      "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "sha256": "fe11368edc94cd7a96982dda0031f25c954f3f94082fd9e37e75c69ce71c464b"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "ee1948d563b83e68166e08b9c62e133ce07fb4c6d575be05943b03c42533e453"
+      "sha256": "7f2c7b56e9889e35e08444d9c2d3c71b02c146677964aa1ca0f7ca9c4eb1778c"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "616c64f14cfe7846406955f2de455d7f465b8f473ee3e545820cff142160067e"
+      "sha256": "048cce8c5cb00d28358fc7bad114042fc7e682cedc74614d68cc29cce5449c89"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "a3d2c6ab311d8bb5ea0c6d5f9b10833407ed01c686c11db938c863c361b5df33"
+      "sha256": "ebdf789d10db70dcc0cbe56c1bbe991339a92ad2d6e64deb8df1d06c4eb16f66"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "8d12fd26e7b899159d712494b848501deba6ab0aefb7b6925299963d3f9a462d"
+      "sha256": "13be39de7b61f8d31c4ce1d25691e8a582feee76363009894fc11beabada0999"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "ebcfd6ed03ac509f94493770a27d6865a220708325e0bc77f71cf3499fac9ee3"
+      "sha256": "ab9bb0f1104ccba7259d3fc02254699aff9030ee7fd91b7cf6ea0f3b6fe61092"
     }
   ],
   "passed": true,
@@ -137,6 +141,7 @@
       "docs/test-cases/native-fixture-staging-report.json",
       "docs/test-cases/native-app-launch-prep-report.json",
       "docs/test-cases/native-case-evidence-capture-report.json",
+      "docs/test-cases/native-manual-evidence-gaps-report.json",
       "docs/test-cases/manual-native-plan-report.json",
       "docs/test-cases/completion-audit-report.json"
     ],
@@ -162,6 +167,7 @@
       "npm run test:native-fixture-staging",
       "npm run test:native-app-launch-prep",
       "npm run test:native-case-evidence",
+      "npm run test:native-manual-evidence-gaps",
       "npm run test:native-result-draft",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
       "npm run test:native-result-apply-negative",
@@ -470,6 +476,27 @@
         "caseSpecificEvidenceCount": 1
       }
     ]
+  },
+  "evidenceGaps": {
+    "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
+    "status": "missing_native_manual_evidence",
+    "missingEvidence": 175,
+    "caseCount": 8,
+    "nextCommands": [
+      "npm run test:native-fixture-staging",
+      "npm run test:native-app-launch-prep",
+      "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+      "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+      "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+      "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+      "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+      "npm run test:native-manual-evidence-gaps",
+      "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"
+    ],
+    "manualCasesStillRequired": true
   },
   "apply": {
     "file": "docs/test-cases/native-manual-result-apply-report.json",
