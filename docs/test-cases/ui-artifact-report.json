@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-29T12:09:10.311Z",
+  "generatedAt": "2026-07-29T12:13:39.681Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5a70bfbbbb7e3b18d99f1e432fde8ebc5228697851be12be885bcb5ea7d8bbcf"
+      "sha256": "88654b05c1fd633475f4250f2ea870f36ed622e86e0988234c10349add843c70"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "433b7e233d3efb25407324c0f43294ed8e43e7ae4647f0151d0a4e1ae54c3ba3"
+      "sha256": "604fbce931daa0b85b7623c2bf873db150e2a8793ecdb46bd01323277c11d1f5"
     },
     {
       "file": "src/lib/files.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31580,
+      "bytes": 30731,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions.png",
       "project": "desktop",
       "view": "direct-actions",
-      "bytes": 35439,
+      "bytes": 33353,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34140,
+      "bytes": 34430,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 77318,
+      "bytes": 74113,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions.png",
       "project": "mobile",
       "view": "direct-actions",
-      "bytes": 67218,
+      "bytes": 63935,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 75749,
+      "bytes": 76648,
       "width": 1081,
       "height": 1999
     },
@@ -198,7 +198,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 90,
+      "checkedCount": 91,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -306,7 +306,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 90,
+      "checkedCount": 91,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1285,6 +1285,7 @@
           "batch reset notice confirms cleared rows and amount",
           "batch reset is disabled until batch rows or amount are entered",
           "batch preview shows merged per-color current delta and next counts",
+          "batch preview caps long impact lists and summarizes remaining colors",
           "batch preview hides impact rows when there are no valid deltas",
           "inventory swatch fills single-edit inputs",
           "inventory swatch selection notice includes current stock",
