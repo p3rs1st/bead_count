@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-29T14:30:17.555Z",
+  "generatedAt": "2026-07-29T14:35:08.109Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3a08dfb0dc9fab5f0e14bb1dc36b40aef1da93d342f8fa267f0c0b5ee739a2ff"
+      "sha256": "6f086186f176b314651c4c486b5636ae514adea39218dd0ab338a20ff1dc7f80"
     },
     {
       "file": "App.tsx",
-      "sha256": "cfbfb0fb1c99a5f3dccf6f2f9a19b30b2c83ed88a1594269f46a49b3b800c322"
+      "sha256": "4c2f1156d9d7b2c4840e2af468a65150a496e46914966b06fb5a42ef6554e264"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "850328157e08a16110d8f45a2d2373d4ace48ceabc581babb68291aa1ceb3b8c"
+      "sha256": "7919c4cf23bf5de26b3b064ea134fdfb84c3b7ff8e0345aca4c13548ea377cbb"
     },
     {
       "file": "src/lib/files.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33255,
+      "bytes": 35441,
       "width": 1280,
       "height": 900
     },
@@ -51,7 +51,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35355,
+      "bytes": 35067,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31191,
+      "bytes": 31195,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29741,
+      "bytes": 28948,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68577,
+      "bytes": 76143,
       "width": 1081,
       "height": 1999
     },
@@ -131,7 +131,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79787,
+      "bytes": 78861,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import.png",
       "project": "mobile",
       "view": "pattern-import",
-      "bytes": 59831,
+      "bytes": 51632,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 466482,
+      "bytes": 472017,
       "width": 1081,
       "height": 1999
     },
@@ -1006,7 +1006,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 46
+        "sourceCheckCount": 48
       },
       {
         "id": "account-mutating-actions",
@@ -1475,7 +1475,7 @@
           "shortage copy notice summarizes pattern name and total missing bead count",
           "pattern list shows forced deduct impact summary",
           "forced pattern rollback restores only the actually deducted inventory",
-          "pattern delete confirmation explains inventory will not be changed",
+          "pattern delete confirmation previews removed usage and unchanged inventory",
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",

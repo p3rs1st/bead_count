@@ -1059,6 +1059,12 @@ export default function App() {
   const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
+  const deletePatternImpactText = useMemo(() => {
+    if (!deletePatternTarget) {
+      return "";
+    }
+    return `将删除 ${deletePatternTarget.beads.length} 色、${totalPatternBeads(deletePatternTarget)} 个图纸用量；库存数量不会扣减或回退。`;
+  }, [deletePatternTarget]);
   const selectedPatternSummary = useMemo(() => {
     if (!selectedPattern || !canInspectPattern(selectedPattern)) {
       return null;
@@ -3682,7 +3688,7 @@ export default function App() {
           <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框">
             <Text style={styles.dialogTitle}>删除图纸</Text>
             <Text style={styles.dialogBody}>确认删除「{deletePatternTarget?.name}」？</Text>
-            <Text style={styles.note}>只会删除图纸记录，不会自动扣减或回退库存。</Text>
+            {deletePatternImpactText ? <Text style={styles.note}>{deletePatternImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
                 style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}

@@ -795,7 +795,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 46,
+    sourceCheckCount: 48,
   },
   {
     id: "account-mutating-actions",
@@ -1205,7 +1205,7 @@ const expectedFeatureEntryEvidence = [
       "shortage copy notice summarizes pattern name and total missing bead count",
       "pattern list shows forced deduct impact summary",
       "forced pattern rollback restores only the actually deducted inventory",
-      "pattern delete confirmation explains inventory will not be changed",
+      "pattern delete confirmation previews removed usage and unchanged inventory",
       "available pattern exposes a re-recognition action",
       "pattern re-recognition reuses the saved image without opening the file picker",
       "pattern re-recognition shows busy progress and an in-list recognition progress row",
