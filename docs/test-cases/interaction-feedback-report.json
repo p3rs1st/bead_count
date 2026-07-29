@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-29T22:16:15.068Z",
+  "generatedAt": "2026-07-29T22:23:24.683Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "94281d265344788228ac9b69dff0fe7e414f1534624168f89f892bf198b67ded"
+      "sha256": "2be7001489895d0f2a8f9e433179b54f086fa62f255ec0df55a25fd150d94103"
     },
     {
       "file": "App.tsx",
-      "sha256": "5238c70d3017aca6846338c0bd6927d4d8e7a19011937511aa06e1d1cda1f8c2"
+      "sha256": "b0c2fb7686fe37b3d271f9df7cc8b06643cf6dd5ec8dfa9755f4c95c944713a1"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "0fdcdea52c8cc4c087706f9cd5cb6357e8cca63bfb1bb2f9dcc65cc132c066c8"
+      "sha256": "9264b9803340765385caabc36e619c6bb73bba8fe8085b37726f37d46f905b58"
     }
   ],
   "contracts": [
@@ -211,6 +211,7 @@
           ],
           "checkedItems": [
             "visible completion notice after pattern image import",
+            "pattern import completion notice shows recognition method",
             "pattern import completion notice summarizes recognized color and bead totals",
             "pattern name input can be cleared before import",
             "pattern name clear also clears stale failure panel",
@@ -228,6 +229,7 @@
           ],
           "checkedItems": [
             "visible completion notice after real WebP pattern import",
+            "real WebP import completion notice shows recognition method",
             "real WebP import completion notice summarizes recognized color and bead totals"
           ],
           "reportCount": 2
@@ -525,6 +527,7 @@
           "checkedItems": [
             "pattern re-recognition shows busy progress and an in-list recognition progress row",
             "pattern re-recognition completion notice summarizes recognized color count",
+            "pattern re-recognition completion notice shows recognition method",
             "pattern re-recognition updates the method label, bead count, and detail note",
             "deducted pattern disables re-recognition until rollback"
           ],

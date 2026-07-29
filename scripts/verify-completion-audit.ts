@@ -696,6 +696,7 @@ const expectedCompletionNoticeEvidence = [
       "pattern re-recognition reuses the saved image without opening the file picker",
       "pattern re-recognition shows busy progress and an in-list recognition progress row",
       "pattern re-recognition completion notice summarizes recognized color count",
+      "pattern re-recognition completion notice shows recognition method",
       "pattern re-recognition completion notice summarizes recognized bead total",
       "pattern re-recognition updates the method label, bead count, and detail note",
       "deducted pattern disables re-recognition until rollback",
@@ -708,6 +709,7 @@ const expectedCompletionNoticeEvidence = [
     reports: ["desktop-pattern-import-report.json", "mobile-pattern-import-report.json"],
     checkedItems: [
       "visible completion notice after pattern image import",
+      "pattern import completion notice shows recognition method",
       "pattern import completion notice summarizes recognized color and bead totals",
     ],
     reportCount: 2,
@@ -738,6 +740,7 @@ const expectedCompletionNoticeEvidence = [
     reports: ["desktop-real-pattern-import-report.json", "mobile-real-pattern-import-report.json"],
     checkedItems: [
       "visible completion notice after real WebP pattern import",
+      "real WebP import completion notice shows recognition method",
       "real WebP import completion notice summarizes recognized color and bead totals",
     ],
     reportCount: 2,
@@ -845,7 +848,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 23,
+    sourceCheckCount: 24,
   },
   {
     id: "inventory-export",
@@ -1400,6 +1403,7 @@ const expectedFeatureEntryEvidence = [
       "pattern re-recognition reuses the saved image without opening the file picker",
       "pattern re-recognition shows busy progress and an in-list recognition progress row",
       "pattern re-recognition completion notice summarizes recognized color count",
+      "pattern re-recognition completion notice shows recognition method",
       "pattern re-recognition completion notice summarizes recognized bead total",
       "pattern re-recognition updates the method label, bead count, and detail note",
       "deducted pattern disables re-recognition until rollback",

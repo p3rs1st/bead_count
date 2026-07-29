@@ -1718,6 +1718,7 @@ export default function App() {
       const recognition = recognitionBase64
         ? await recognizePatternImageBase64(recognitionBase64)
         : await recognizePatternImage(imageUri);
+      const recognitionMethod = recognitionMethodLabel(recognition.method);
       const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
       await updateState((current) => {
         const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
@@ -1745,7 +1746,7 @@ export default function App() {
           },
         };
       });
-      notify(`${patternDisplayName} 识别成功`, `识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+      notify(`${patternDisplayName} 识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setPatternError(message);
@@ -1987,6 +1988,7 @@ export default function App() {
       await waitForUiPaint();
       await waitForFileStageDelayForTesting();
       const recognition = await recognizeStoredPatternImage(pattern.imageUri);
+      const recognitionMethod = recognitionMethodLabel(recognition.method);
       const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
       await updateState((current) => {
         const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
@@ -2014,7 +2016,7 @@ export default function App() {
           },
         };
       });
-      notify(`${pattern.name} 重新识别成功`, `识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
+      notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setPatternError(message);
