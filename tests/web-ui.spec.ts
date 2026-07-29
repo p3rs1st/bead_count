@@ -313,30 +313,35 @@ const restoreBrowserDownload = async (page: Page) => {
   });
 };
 
-const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
-  const snapshotActiveAccount = async () => page.evaluate((storageKey: string) => {
-    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
-      activeAccountId?: string;
-      accounts?: Array<{ id?: string; name?: string }>;
-      dataByAccount?: Record<string, {
-        inventory?: Array<{ mard?: string; coco?: string; count?: number }>;
-        patterns?: Array<{ name?: string; status?: string; beads?: Array<{ count?: number }> }>;
-      }>;
-    };
-    const activeAccount = saved.accounts?.find((account) => account.id === saved.activeAccountId);
-    const data = activeAccount?.id ? saved.dataByAccount?.[activeAccount.id] : undefined;
-    return {
-      activeAccountId: saved.activeAccountId,
-      activeAccountName: activeAccount?.name,
-      inventory: data?.inventory?.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })) ?? [],
-      patterns: data?.patterns?.map((pattern) => ({
+const snapshotActiveAccountData = async (page: Page) => page.evaluate((storageKey: string) => {
+  const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+    activeAccountId?: string;
+    accounts?: Array<{ id?: string; name?: string }>;
+    dataByAccount?: Record<string, {
+      inventory?: Array<{ mard?: string; coco?: string; count?: number }>;
+      patterns?: Array<{ name?: string; status?: string; beads?: Array<{ count?: number }> }>;
+    }>;
+  };
+  const activeAccount = saved.accounts?.find((account) => account.id === saved.activeAccountId);
+  const data = activeAccount?.id ? saved.dataByAccount?.[activeAccount.id] : undefined;
+  return {
+    activeAccountId: saved.activeAccountId,
+    activeAccountName: activeAccount?.name,
+    inventory: (data?.inventory ?? [])
+      .map((item) => ({ mard: item.mard, coco: item.coco, count: item.count }))
+      .sort((left, right) => String(left.mard).localeCompare(String(right.mard))),
+    patterns: (data?.patterns ?? [])
+      .map((pattern) => ({
         name: pattern.name,
         status: pattern.status,
         beadTotal: pattern.beads?.reduce((sum, bead) => sum + (bead.count ?? 0), 0) ?? 0,
-      })) ?? [],
-    };
-  }, STORAGE_KEY);
-  const beforeImport = await snapshotActiveAccount();
+      }))
+      .sort((left, right) => String(left.name).localeCompare(String(right.name))),
+  };
+}, STORAGE_KEY);
+
+const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePath: string, expectedMessage: string) => {
+  const beforeImport = await snapshotActiveAccountData(page);
 
   await page.getByText("数据", { exact: true }).click();
   const fileChooserPromise = page.waitForEvent("filechooser");
@@ -345,7 +350,7 @@ const importInvalidBackupAndExpectUnchangedInventory = async (page: Page, filePa
   await expect(operationNotice(page)).toContainText("解析备份");
   await expect(operationNotice(page)).toContainText(expectedMessage);
   await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
-  await expect(snapshotActiveAccount()).resolves.toEqual(beforeImport);
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeImport);
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("主账号 · 3 色 · 195 个")).toBeVisible();
   await page.getByText("图纸", { exact: true }).click();
@@ -774,12 +779,14 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(dataSummary).toContainText("0 色 / 需补 0 个");
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
   const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
+  const beforeInventoryExportFailure = await snapshotActiveAccountData(page);
   await failNextBrowserDownload(page, "模拟库存导出下载失败");
   await inventoryExportButton.click();
   await expect(operationNotice(page)).toContainText("准备库存文件");
   await expect(operationNotice(page)).toContainText("模拟库存导出下载失败");
   await expect(page.getByLabel("正在处理：准备库存文件")).toHaveCount(0);
   await expect(inventoryExportButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeInventoryExportFailure);
   await restoreBrowserDownload(page);
   const inventoryDownloadPromise = page.waitForEvent("download");
   await inventoryExportButton.click();
@@ -816,12 +823,14 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   expect(backupZip.file("patterns/pattern_legend.jpg")).toBeTruthy();
   await expect(operationNotice(page)).toContainText("导出完整数据备份完成");
   await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆、1 张图纸、20 个图纸用量。");
+  const beforeBackupExportFailure = await snapshotActiveAccountData(page);
   await failNextBrowserDownload(page, "模拟备份导出下载失败");
   await backupExportButton.click();
   await expect(operationNotice(page)).toContainText("准备备份文件");
   await expect(operationNotice(page)).toContainText("模拟备份导出下载失败");
   await expect(page.getByLabel("正在处理：准备备份文件")).toHaveCount(0);
   await expect(backupExportButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBackupExportFailure);
   await restoreBrowserDownload(page);
 
   await page.getByText("账号", { exact: true }).click();
@@ -873,10 +882,12 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "inventory workbook downloaded content matches active account",
         "inventory export completion summarizes exported colors and bead totals",
         "inventory export download failure shows error notice and clears busy state",
+        "inventory export download failure preserves active account data snapshot",
         "full backup download through UI",
         "full backup downloaded content contains account, inventory, pattern, and image",
         "full backup export completion summarizes inventory and pattern totals",
         "full backup export download failure shows error notice and clears busy state",
+        "full backup export download failure preserves active account data snapshot",
         "account list shows inventory totals before switching",
         "account list shows pattern bead totals before switching",
         "account list shows pattern readiness totals before switching",
