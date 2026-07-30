@@ -105,6 +105,7 @@ const scriptLines = [
   'cd "$REPO_ROOT"',
   "",
   "MATCHED_COMMAND_COUNT=0",
+  "MATCHED_COMMANDS=()",
   "",
   "matches_filter() {",
   "  local command=\"$1\"",
@@ -123,16 +124,32 @@ const scriptLines = [
   "    return 0",
   "  fi",
   "  MATCHED_COMMAND_COUNT=$((MATCHED_COMMAND_COUNT + 1))",
+  "  MATCHED_COMMANDS+=(\"$command\")",
   "  if [[ \"${RUN_NATIVE_CAPTURE_COMMANDS:-0}\" != \"1\" ]]; then",
   "    printf '%s\\n' \"$command\"",
-  "    return 0",
   "  fi",
-  "  bash -lc \"$command\"",
+  "  return 0",
+  "}",
+  "",
+  "preflight_matched_commands() {",
+  "  echo \"Preflighting matched native/manual capture commands before adb-backed execution.\"",
+  "  local command",
+  "  for command in \"${MATCHED_COMMANDS[@]}\"; do",
+  "    CAPTURE_VALIDATE_ONLY=1 bash -lc \"$command\"",
+  "  done",
+  "}",
+  "",
+  "execute_matched_commands() {",
+  "  local command",
+  "  for command in \"${MATCHED_COMMANDS[@]}\"; do",
+  "    bash -lc \"$command\"",
+  "  done",
   "}",
   "",
   'if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then',
   '  echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."',
   '  echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"',
+  '  echo "Execution preflight only: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"',
   `  echo "Command count: ${queueReport.allCaptureCommands.length}"`,
   "fi",
   "",
@@ -155,6 +172,14 @@ const scriptLines = [
   '  echo "No native/manual capture commands matched filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}" >&2',
   "  exit 1",
   "fi",
+  'if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" == "1" ]]; then',
+  "  preflight_matched_commands",
+  '  if [[ "${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-0}" == "1" ]]; then',
+  '    echo "Native/manual capture preflight finished without executing adb capture."',
+  "    exit 0",
+  "  fi",
+  "  execute_matched_commands",
+  "fi",
   "echo \"Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results.\"",
   "",
 ];
@@ -170,8 +195,11 @@ assert(
     scriptText.includes("CAPTURE_LABEL_FILTER") &&
     scriptText.includes("matches_filter") &&
     scriptText.includes("run_or_print") &&
+    scriptText.includes("MATCHED_COMMANDS") &&
+    scriptText.includes("CAPTURE_VALIDATE_ONLY=1") &&
+    scriptText.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     scriptText.includes("No native/manual capture commands matched filters"),
-  "capture command script must expose case and label filters, and reject zero-match filters",
+  "capture command script must expose case and label filters, preflight execution, and reject zero-match filters",
 );
 assert.equal(
   queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
@@ -242,6 +270,59 @@ assert(
   zeroMatchDryRun.stderr.includes("No native/manual capture commands matched filters"),
   "zero-match dry run must explain the filter mismatch",
 );
+const runExecutionPreflightOnly = (env: Record<string, string>) =>
+  runDryRun({
+    RUN_NATIVE_CAPTURE_COMMANDS: "1",
+    RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "1",
+    ...env,
+  });
+const executionPreflightOnlyCheckInputs: Array<{
+  name: string;
+  env: Record<string, string>;
+  expectedMatchedCommandCount: number;
+}> = [
+  {
+    name: "case filter execution preflight only",
+    env: { CAPTURE_CASE_ID: "native-backup-import" },
+    expectedMatchedCommandCount: countMatchingCommands("native-backup-import"),
+  },
+  {
+    name: "case and label execution preflight only",
+    env: { CAPTURE_CASE_ID: "native-runtime-responsiveness", CAPTURE_LABEL_FILTER: "backup-export" },
+    expectedMatchedCommandCount: countMatchingCommands("native-runtime-responsiveness", "backup-export"),
+  },
+];
+const executionPreflightOnlyChecks = executionPreflightOnlyCheckInputs.map((check) => {
+  const result = runExecutionPreflightOnly(check.env);
+  assert.equal(result.status, 0, `${check.name} must pass parameter preflight without executing adb capture`);
+  assert(
+    result.stdout.includes(`Matched command count: ${check.expectedMatchedCommandCount}`),
+    `${check.name} must report matched command count ${check.expectedMatchedCommandCount}`,
+  );
+  assert(
+    result.stdout.includes("Preflighting matched native/manual capture commands before adb-backed execution."),
+    `${check.name} must run execution preflight`,
+  );
+  assert(
+    result.stdout.includes("Native/manual capture preflight finished without executing adb capture."),
+    `${check.name} must stop before adb capture`,
+  );
+  assert.equal(result.stderr.trim(), "", `${check.name} must not write stderr`);
+  return {
+    ...check,
+    env: {
+      RUN_NATIVE_CAPTURE_COMMANDS: "1",
+      RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "1",
+      ...check.env,
+    },
+    exitCode: result.status,
+    matchedCommandCountReported: result.stdout.includes(`Matched command count: ${check.expectedMatchedCommandCount}`),
+    preflightStarted: result.stdout.includes("Preflighting matched native/manual capture commands before adb-backed execution."),
+    stoppedBeforeAdbCapture: result.stdout.includes("Native/manual capture preflight finished without executing adb capture."),
+    stdoutTail: outputTail(result.stdout),
+    stderrTail: outputTail(result.stderr),
+  };
+});
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -254,6 +335,7 @@ const report = {
     lineCount: scriptText.trimEnd().split(/\r?\n/).length,
     defaultMode: "dry-run",
     executionGate: "RUN_NATIVE_CAPTURE_COMMANDS=1",
+    executionPreflightOnlyGate: "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
   },
   caseCount: queueReport.totals.caseCount,
@@ -275,6 +357,7 @@ const report = {
     },
   ],
   dryRunChecks,
+  executionPreflightOnlyChecks,
   zeroMatchDryRun: {
     env: { CAPTURE_CASE_ID: "not-a-native-manual-case" },
     exitCode: zeroMatchDryRun.status,
@@ -287,6 +370,8 @@ const report = {
     "generated shell script preserves every native/manual capture command in queue order",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
+    "generated shell script preflights every matched command before adb-backed execution",
+    "generated shell script can run execution preflight without adb capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",

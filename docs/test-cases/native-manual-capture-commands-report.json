@@ -1,23 +1,24 @@
 {
-  "generatedAt": "2026-07-30T21:18:59.985Z",
+  "generatedAt": "2026-07-30T21:28:48.299Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "b98449516eb53da451fc79f6c812972582921f0f4030a8581924322f1a706c86"
+      "sha256": "4a4cb76b0f4e66f1626274d07765002639567d36f3574d268e96a32d234e7d0e"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "86709ce1912726564277fdbe939754658a15707fa2453dd3e11f3eac7fbab54a"
+      "sha256": "c94849163c9543369ec391ee9ed130a28f4ab884e95fea797a8f3da51822218c"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "6770c7e3071f233d161c334d45b0bc35c89209f14de10a970cd16050de47d7f9",
-    "lineCount": 223,
+    "sha256": "f3a418241d5e1ecc22a72c8d1c10df237c8efaed5f26cf86799e19bed4e45031",
+    "lineCount": 248,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
+    "executionPreflightOnlyGate": "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
     "filters": [
       "CAPTURE_CASE_ID",
       "CAPTURE_LABEL_FILTER"
@@ -167,6 +168,65 @@
       "stderrTail": []
     }
   ],
+  "executionPreflightOnlyChecks": [
+    {
+      "name": "case filter execution preflight only",
+      "env": {
+        "RUN_NATIVE_CAPTURE_COMMANDS": "1",
+        "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY": "1",
+        "CAPTURE_CASE_ID": "native-backup-import"
+      },
+      "expectedMatchedCommandCount": 9,
+      "exitCode": 0,
+      "matchedCommandCountReported": true,
+      "preflightStarted": true,
+      "stoppedBeforeAdbCapture": true,
+      "stdoutTail": [
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/corrupt-manifest.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/missing-manifest.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/incompatible-version.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/incomplete-failure.",
+        "Native/manual capture preflight finished without executing adb capture."
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "case and label execution preflight only",
+      "env": {
+        "RUN_NATIVE_CAPTURE_COMMANDS": "1",
+        "RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY": "1",
+        "CAPTURE_CASE_ID": "native-runtime-responsiveness",
+        "CAPTURE_LABEL_FILTER": "backup-export"
+      },
+      "expectedMatchedCommandCount": 1,
+      "exitCode": 0,
+      "matchedCommandCountReported": true,
+      "preflightStarted": true,
+      "stoppedBeforeAdbCapture": true,
+      "stdoutTail": [
+        "Case: native-backup-import (9 commands)",
+        "Case: native-export-share-sheets (4 commands)",
+        "Case: native-runtime-responsiveness (3 commands)",
+        "Capture: native-runtime-responsiveness / backup-export",
+        "Case: native-zoom-gesture (4 commands)",
+        "Case: human-visual-review (3 commands)",
+        "Matched command count: 1",
+        "Preflighting matched native/manual capture commands before adb-backed execution.",
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-export.",
+        "Native/manual capture preflight finished without executing adb capture."
+      ],
+      "stderrTail": []
+    }
+  ],
   "zeroMatchDryRun": {
     "env": {
       "CAPTURE_CASE_ID": "not-a-native-manual-case"
@@ -196,6 +256,8 @@
     "generated shell script preserves every native/manual capture command in queue order",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
+    "generated shell script preflights every matched command before adb-backed execution",
+    "generated shell script can run execution preflight without adb capture",
     "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"

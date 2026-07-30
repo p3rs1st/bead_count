@@ -3205,6 +3205,7 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     lineCount: number;
     defaultMode: string;
     executionGate: string;
+    executionPreflightOnlyGate: string;
     filters: string[];
   };
   caseCount: number;
@@ -3217,6 +3218,17 @@ const nativeManualCaptureCommandsReport = JSON.parse(
     env: Record<string, string>;
     expectedMatchedCommandCount: number;
     exitCode: number;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  executionPreflightOnlyChecks: Array<{
+    name: string;
+    env: Record<string, string>;
+    expectedMatchedCommandCount: number;
+    exitCode: number;
+    matchedCommandCountReported: boolean;
+    preflightStarted: boolean;
+    stoppedBeforeAdbCapture: boolean;
     stdoutTail: string[];
     stderrTail: string[];
   }>;
@@ -7720,6 +7732,11 @@ assert.equal(
   "RUN_NATIVE_CAPTURE_COMMANDS=1",
   "native manual capture script execution gate changed unexpectedly",
 );
+assert.equal(
+  nativeManualCaptureCommandsReport.script.executionPreflightOnlyGate,
+  "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1",
+  "native manual capture script execution preflight-only gate changed unexpectedly",
+);
 assert.deepEqual(
   nativeManualCaptureCommandsReport.script.filters,
   ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
@@ -7803,6 +7820,44 @@ for (const check of nativeManualCaptureCommandsReport.dryRunChecks) {
   assert.deepEqual(check.stderrTail, [], `${check.name} must not write stderr`);
 }
 assert.deepEqual(
+  nativeManualCaptureCommandsReport.executionPreflightOnlyChecks.map((check) => ({
+    name: check.name,
+    env: check.env,
+    expectedMatchedCommandCount: check.expectedMatchedCommandCount,
+    exitCode: check.exitCode,
+  })),
+  [
+    {
+      name: "case filter execution preflight only",
+      env: {
+        RUN_NATIVE_CAPTURE_COMMANDS: "1",
+        RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "1",
+        CAPTURE_CASE_ID: "native-backup-import",
+      },
+      expectedMatchedCommandCount: 9,
+      exitCode: 0,
+    },
+    {
+      name: "case and label execution preflight only",
+      env: {
+        RUN_NATIVE_CAPTURE_COMMANDS: "1",
+        RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY: "1",
+        CAPTURE_CASE_ID: "native-runtime-responsiveness",
+        CAPTURE_LABEL_FILTER: "backup-export",
+      },
+      expectedMatchedCommandCount: 1,
+      exitCode: 0,
+    },
+  ],
+  "native manual capture command execution preflight-only checks changed unexpectedly",
+);
+for (const check of nativeManualCaptureCommandsReport.executionPreflightOnlyChecks) {
+  assert.equal(check.matchedCommandCountReported, true, `${check.name} must report matched command count`);
+  assert.equal(check.preflightStarted, true, `${check.name} must preflight matched commands before adb-backed execution`);
+  assert.equal(check.stoppedBeforeAdbCapture, true, `${check.name} must stop before adb capture in preflight-only mode`);
+  assert.deepEqual(check.stderrTail, [], `${check.name} must not write stderr`);
+}
+assert.deepEqual(
   nativeManualCaptureCommandsReport.zeroMatchDryRun.env,
   { CAPTURE_CASE_ID: "not-a-native-manual-case" },
   "native manual capture zero-match dry-run filter changed unexpectedly",
@@ -7833,10 +7888,15 @@ assert(
     nativeManualCaptureCommandScript.includes("run_or_print") &&
     nativeManualCaptureCommandScript.includes("Matched command count: $MATCHED_COMMAND_COUNT") &&
     nativeManualCaptureCommandScript.includes("MATCHED_COMMAND_COUNT=$((MATCHED_COMMAND_COUNT + 1))") &&
+    nativeManualCaptureCommandScript.includes("MATCHED_COMMANDS") &&
+    nativeManualCaptureCommandScript.includes("preflight_matched_commands") &&
+    nativeManualCaptureCommandScript.includes("execute_matched_commands") &&
+    nativeManualCaptureCommandScript.includes("CAPTURE_VALIDATE_ONLY=1") &&
+    nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY") &&
     nativeManualCaptureCommandScript.includes("No native/manual capture commands matched filters") &&
     nativeManualCaptureCommandScript.includes("manual-native-results.json") &&
     nativeManualCaptureCommandScript.includes("must not be treated as completion evidence"),
-  "native manual capture command script must be dry-run gated, filterable, zero-match guarded, and keep completion boundary explicit",
+  "native manual capture command script must be dry-run gated, filterable, preflighted, zero-match guarded, and keep completion boundary explicit",
 );
 for (const command of nativeManualExecutionQueueReport.allCaptureCommands) {
   assert(nativeManualCaptureCommandScript.includes(command), `native manual capture command script is missing queue command: ${command}`);
@@ -7852,12 +7912,18 @@ assert(
       "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     ) &&
     nativeManualCaptureCommandsReport.assertions.includes(
+      "generated shell script preflights every matched command before adb-backed execution",
+    ) &&
+    nativeManualCaptureCommandsReport.assertions.includes(
+      "generated shell script can run execution preflight without adb capture",
+    ) &&
+    nativeManualCaptureCommandsReport.assertions.includes(
       "generated shell script fails fast when filters match zero capture commands",
     ) &&
     nativeManualCaptureCommandsReport.assertions.includes(
       "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     ),
-  "native manual capture command report must keep command-order, dry-run, filtering, zero-match, and completion-boundary assertions",
+  "native manual capture command report must keep command-order, dry-run, filtering, preflight, zero-match, and completion-boundary assertions",
 );
 assert(
   /does not execute adb capture/.test(nativeManualCaptureCommandsReport.limitation) &&
@@ -10693,6 +10759,14 @@ const report = {
         name: check.name,
         expectedMatchedCommandCount: check.expectedMatchedCommandCount,
         exitCode: check.exitCode,
+      })),
+      executionPreflightOnlyChecks: nativeManualCaptureCommandsReport.executionPreflightOnlyChecks.map((check) => ({
+        name: check.name,
+        expectedMatchedCommandCount: check.expectedMatchedCommandCount,
+        exitCode: check.exitCode,
+        matchedCommandCountReported: check.matchedCommandCountReported,
+        preflightStarted: check.preflightStarted,
+        stoppedBeforeAdbCapture: check.stoppedBeforeAdbCapture,
       })),
       zeroMatchDryRun: {
         env: nativeManualCaptureCommandsReport.zeroMatchDryRun.env,

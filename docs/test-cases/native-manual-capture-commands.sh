@@ -10,6 +10,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
 
 MATCHED_COMMAND_COUNT=0
+MATCHED_COMMANDS=()
 
 matches_filter() {
   local command="$1"
@@ -28,16 +29,32 @@ run_or_print() {
     return 0
   fi
   MATCHED_COMMAND_COUNT=$((MATCHED_COMMAND_COUNT + 1))
+  MATCHED_COMMANDS+=("$command")
   if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
     printf '%s\n' "$command"
-    return 0
   fi
-  bash -lc "$command"
+  return 0
+}
+
+preflight_matched_commands() {
+  echo "Preflighting matched native/manual capture commands before adb-backed execution."
+  local command
+  for command in "${MATCHED_COMMANDS[@]}"; do
+    CAPTURE_VALIDATE_ONLY=1 bash -lc "$command"
+  done
+}
+
+execute_matched_commands() {
+  local command
+  for command in "${MATCHED_COMMANDS[@]}"; do
+    bash -lc "$command"
+  done
 }
 
 if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."
   echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"
+  echo "Execution preflight only: RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1"
   echo "Command count: 31"
 fi
 
@@ -219,5 +236,13 @@ echo "Matched command count: $MATCHED_COMMAND_COUNT"
 if [[ "$MATCHED_COMMAND_COUNT" -eq 0 ]]; then
   echo "No native/manual capture commands matched filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}" >&2
   exit 1
+fi
+if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" == "1" ]]; then
+  preflight_matched_commands
+  if [[ "${RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY:-0}" == "1" ]]; then
+    echo "Native/manual capture preflight finished without executing adb capture."
+    exit 0
+  fi
+  execute_matched_commands
 fi
 echo "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
