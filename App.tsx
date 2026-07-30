@@ -122,6 +122,27 @@ const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
   shortage.reduce((sum, item) => sum + item.missing, 0);
 
 type PatternShortageRows = ReturnType<typeof getPatternShortage>;
+type PatternActionPreview = {
+  rows: Array<{
+    key: string;
+    label: string;
+    current: number;
+    required: number;
+    next: number;
+    missing: number;
+  }>;
+  requestedTotal: number;
+  actualDeductTotal: number;
+  remainingTotal: number;
+};
+type PatternActionDialogData = {
+  patternId: string;
+  shortage: PatternShortageRows;
+  shortageTotal: number;
+  afterRefillTotal: number;
+  hiddenShortageCount: number;
+  preview: PatternActionPreview;
+};
 
 const totalPatternBeadRows = (beads: Pattern['beads']) =>
   beads.reduce((sum, bead) => sum + bead.count, 0);
@@ -182,6 +203,56 @@ const getPatternShortageFromMap = (inventoryMap: Map<string, number>, beads: Pat
       };
     })
     .filter((item) => item.missing > 0);
+
+const buildPatternActionDialogDataResponsive = async (
+  pattern: Pattern,
+  inventoryMap: Map<string, number>,
+  totalBeads: number,
+): Promise<PatternActionDialogData> => {
+  const sortedBeads = sortPatternBeadsByMard(pattern.beads);
+  const rows: PatternActionPreview['rows'] = [];
+  const shortage: PatternShortageRows = [];
+  let requestedTotal = 0;
+  let actualDeductTotal = 0;
+  let shortageTotal = 0;
+  for (let index = 0; index < sortedBeads.length; index += 1) {
+    if (index > 0 && index % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const bead = sortedBeads[index];
+    const current = getMappedInventoryCount(inventoryMap, bead);
+    const next = Math.max(0, current - bead.count);
+    const missing = Math.max(0, bead.count - current);
+    rows.push({
+      key: bead.key,
+      label: displayCode(bead.mard, bead.coco),
+      current,
+      required: bead.count,
+      next,
+      missing,
+    });
+    requestedTotal += bead.count;
+    actualDeductTotal += current - next;
+    if (missing > 0) {
+      shortage.push({ bead, available: current, missing });
+      shortageTotal += missing;
+    }
+  }
+  await waitForPatternListTaskYield();
+  return {
+    patternId: pattern.id,
+    shortage,
+    shortageTotal,
+    afterRefillTotal: totalBeads + shortageTotal,
+    hiddenShortageCount: Math.max(0, shortage.length - patternActionShortagePreviewLimit),
+    preview: {
+      rows,
+      requestedTotal,
+      actualDeductTotal,
+      remainingTotal: Math.max(0, totalBeads - actualDeductTotal),
+    },
+  };
+};
 
 const summarizePatternsFromMap = (patterns: Pattern[], inventoryMap: Map<string, number>) =>
   patterns.reduce(
@@ -929,6 +1000,7 @@ export default function App() {
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
+  const [patternActionDialogData, setPatternActionDialogData] = useState<PatternActionDialogData | null>(null);
   const [rollbackPatternId, setRollbackPatternId] = useState<string | null>(null);
   const [deletePatternId, setDeletePatternId] = useState<string | null>(null);
   const [editingAccountId, setEditingAccountId] = useState<string | null>(null);
@@ -1394,6 +1466,7 @@ export default function App() {
   }, [activeInventoryCountMap, singleMard, singleCoco, singleDelta, totalBeads]);
   const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
+  const patternActionData = patternActionDialogData?.patternId === patternActionId ? patternActionDialogData : null;
   const rollbackPatternTarget = activeData.patterns.find((pattern) => pattern.id === rollbackPatternId) ?? null;
   const rollbackPatternImpactText = useMemo(() => {
     if (!rollbackPatternTarget) {
@@ -1423,35 +1496,11 @@ export default function App() {
       afterRefillTotal: totalBeads + totalMissingBeads(shortage),
     };
   }, [activeInventoryCountMap, selectedPattern, totalBeads]);
-  const patternActionShortage = patternAction ? getPatternShortageFromMap(activeInventoryCountMap, patternAction.beads) : [];
-  const patternActionShortageTotal = totalMissingBeads(patternActionShortage);
-  const patternActionAfterRefillTotal = totalBeads + patternActionShortageTotal;
-  const hiddenPatternActionShortageCount = Math.max(0, patternActionShortage.length - patternActionShortagePreviewLimit);
-  const patternActionPreview = useMemo(() => {
-    if (!patternAction) {
-      return null;
-    }
-    const rows = sortPatternBeadsByMard(patternAction.beads).map((bead) => {
-      const current = getMappedInventoryCount(activeInventoryCountMap, bead);
-      const next = Math.max(0, current - bead.count);
-      return {
-        key: bead.key,
-        label: displayCode(bead.mard, bead.coco),
-        current,
-        required: bead.count,
-        next,
-        missing: Math.max(0, bead.count - current),
-      };
-    });
-    const requestedTotal = rows.reduce((sum, item) => sum + item.required, 0);
-    const actualDeductTotal = rows.reduce((sum, item) => sum + item.current - item.next, 0);
-    return {
-      rows,
-      requestedTotal,
-      actualDeductTotal,
-      remainingTotal: Math.max(0, totalBeads - actualDeductTotal),
-    };
-  }, [activeInventoryCountMap, patternAction, totalBeads]);
+  const patternActionShortage = patternActionData?.shortage ?? [];
+  const patternActionShortageTotal = patternActionData?.shortageTotal ?? 0;
+  const patternActionAfterRefillTotal = patternActionData?.afterRefillTotal ?? totalBeads;
+  const hiddenPatternActionShortageCount = patternActionData?.hiddenShortageCount ?? 0;
+  const patternActionPreview = patternActionData?.preview ?? null;
   const isPatternShortageFillDisabled = !patternAction || isBusy;
   const isPatternDeductConfirmDisabled = patternActionShortage.length > 0 || !patternAction || isBusy;
   const isPatternForceDeductDisabled = !patternAction || isBusy;
@@ -1755,6 +1804,7 @@ export default function App() {
     setSelectedPattern(null);
     setZoomedPattern(null);
     setPatternActionId(null);
+    setPatternActionDialogData(null);
     setRollbackPatternId(null);
     setDeletePatternId(null);
     setDeleteAccountId(null);
@@ -2132,12 +2182,13 @@ export default function App() {
       });
       setSelectedPattern(null);
       setPatternActionId(null);
+      setPatternActionDialogData(null);
       const deductSummary = await describeDeltaImpactResponsive(deductedDeltas);
       notify(force ? '已强制扣减' : '已扣减', `已扣减 ${deductSummary}。`);
     });
   };
 
-  const onPatternUsePress = (pattern: Pattern) => {
+  const onPatternUsePress = async (pattern: Pattern) => {
     if (isActionBlockedByBusy()) {
       return;
     }
@@ -2149,7 +2200,11 @@ export default function App() {
       );
       return;
     }
-    setPatternActionId(pattern.id);
+    await runBusy('准备扣减', async () => {
+      const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);
+      setPatternActionDialogData(dialogData);
+      setPatternActionId(pattern.id);
+    });
   };
 
   const requestRollbackPattern = (pattern: Pattern) => {
@@ -2193,6 +2248,7 @@ export default function App() {
         patterns: nextPatterns,
       }));
       setPatternActionId(null);
+      setPatternActionDialogData(null);
       setRollbackPatternId(null);
       const rollbackSummary = await describeDeltaImpactResponsive(rollbackDeltas);
       notify('已回退图纸', `已回退 ${rollbackSummary}。`);
@@ -2220,6 +2276,7 @@ export default function App() {
       setBatchCodes(batchCodes);
       setBatchDelta('');
       setPatternActionId(null);
+      setPatternActionDialogData(null);
       setSelectedPattern(null);
       setTab('inventory');
       notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageTotal} 个。`, 'info');
@@ -2404,6 +2461,7 @@ export default function App() {
       return;
     }
     setPatternActionId(null);
+    setPatternActionDialogData(null);
   };
 
   const confirmDeletePattern = async (pattern: Pattern) => {

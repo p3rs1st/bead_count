@@ -77,7 +77,8 @@ const checks: Check[] = [
     evidence: [
       "patternMatchesFilterFromMap takes the shared inventory map",
       "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
-      "combined shortage, selected-pattern detail, deduct confirmation, and card previews call mapped shortage helpers",
+      "combined shortage, selected-pattern detail, deduct dialog preparation, and card previews call mapped shortage helpers",
+      "deduct dialog preparation builds preview and shortage rows through a yielding helper after busy state is visible",
       "combined shortage fill builds batch text through a yielding helper after busy state is visible",
       "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
       "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths",
@@ -143,8 +144,13 @@ assertIncludes(appSource, "await runBusy('生成筛选缺口', async () =>", "re
 assertIncludes(appSource, "const batchCodes = await buildCombinedPatternShortageBatchInputResponsive(filteredPatternCombinedShortage.rows);", "responsive combined shortage action");
 assertIncludes(appSource, "const shortage = getPatternShortageFromMap(activeInventoryCountMap, selectedPattern.beads);", "selected pattern summary");
 assertIncludes(appSource, "shortage,", "selected pattern summary keeps reusable shortage rows");
-assertIncludes(appSource, "const patternActionShortage = patternAction ? getPatternShortageFromMap(activeInventoryCountMap, patternAction.beads) : [];", "pattern action shortage");
-assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, bead);", "pattern action preview");
+assertIncludes(appSource, "const buildPatternActionDialogDataResponsive = async (", "responsive pattern action dialog helper");
+assertIncludes(appSource, "const current = getMappedInventoryCount(inventoryMap, bead);", "pattern action dialog helper");
+assertIncludes(appSource, "shortage.push({ bead, available: current, missing });", "pattern action dialog helper");
+assertIncludes(appSource, "const patternActionShortage = patternActionData?.shortage ?? [];", "precomputed pattern action shortage");
+assertIncludes(appSource, "const patternActionPreview = patternActionData?.preview ?? null;", "precomputed pattern action preview");
+assertIncludes(appSource, "await runBusy('准备扣减', async () =>", "responsive pattern action dialog preparation");
+assertIncludes(appSource, "const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive pattern action dialog preparation");
 assertIncludes(appSource, "const buildPatternShortageBatchInputResponsive = async (shortage: PatternShortageRows) =>", "responsive fill-shortage helper");
 assertIncludes(appSource, "await runBusy('生成缺口', async () =>", "responsive fill-shortage action");
 assertIncludes(appSource, "const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);", "responsive fill-shortage action");
@@ -159,6 +165,8 @@ assertExcludes(appSource, "getPatternShortage(activeData.inventory, selectedPatt
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, patternAction.beads)", "pattern action shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, item)", "combined shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, bead)", "pattern action preview");
+assertExcludes(appSource, "const patternActionShortage = patternAction ? getPatternShortageFromMap(activeInventoryCountMap, patternAction.beads) : [];", "synchronous pattern action shortage");
+assertExcludes(appSource, "const patternActionPreview = useMemo(() => {\n    if (!patternAction)", "synchronous pattern action preview");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, pattern.beads)", "pattern card and action shortage");
 assertIncludes(appSource, "const accountCardSummaries = useMemo(() => {", "account list summary");
 assertIncludes(appSource, "summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));", "account list summary");

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-30T11:08:25.332Z",
+  "generatedAt": "2026-07-30T11:19:29.882Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "20adbdb3eb50da7b3f21450e2ab2269396eab469e93f5acb1c64bc1a2bd87960"
+      "sha256": "e241c76de111e1549454faaea83f9fdecda86f46ee0fdb63bf8efbdfdbce8264"
     },
     {
       "file": "App.tsx",
-      "sha256": "74f013eaa3669602c8f619c7da972da27db506220715d2a416a05094d0603a44"
+      "sha256": "ccc23c8ffa09b58df545508ad7a5bedeaba6bf8379b9a0135ae574ffb6faf3de"
     },
     {
       "file": "src/lib/files.ts",
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 72,
+      "sourceCheckCount": 74,
       "reportEvidence": [
         {
           "reports": [
@@ -499,7 +499,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 7,
+      "sourceCheckCount": 9,
       "reportEvidence": [
         {
           "reports": [

@@ -999,10 +999,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "pattern-mutating-actions",
     action: "pattern deduct, rollback, and delete",
-    busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 92,
+    sourceCheckCount: 99,
   },
   {
     id: "account-mutating-actions",

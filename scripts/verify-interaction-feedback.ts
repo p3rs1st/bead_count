@@ -183,7 +183,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     anchorSnippet: "accessibilityLabel={`${pattern.name} 扣减`}",
     onPressSnippet: "onPress={() => onPatternUsePress(pattern)}",
     handlerSnippets: [
-      "const onPatternUsePress = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "const onPatternUsePress = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('准备扣减', async () =>",
+      "const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);",
       "const deductPattern = async (pattern: Pattern, force: boolean) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
     ],

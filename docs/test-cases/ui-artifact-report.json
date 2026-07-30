@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T11:08:23.661Z",
+  "generatedAt": "2026-07-30T11:19:28.169Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a52aae2ddacdabd04a39b039d6111c1c2ede857985f6b51cc8e710e485d6d87a"
+      "sha256": "f28c5781438e0a0a57298bbfd47d065f2b30614c6125714d261b294e9156749d"
     },
     {
       "file": "App.tsx",
-      "sha256": "74f013eaa3669602c8f619c7da972da27db506220715d2a416a05094d0603a44"
+      "sha256": "ccc23c8ffa09b58df545508ad7a5bedeaba6bf8379b9a0135ae574ffb6faf3de"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33112,
+      "bytes": 35203,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31579,
+      "bytes": 32395,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31569,
+      "bytes": 31099,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 30554,
+      "bytes": 31311,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 35687,
+      "bytes": 35791,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76555,
+      "bytes": 76369,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 77613,
+      "bytes": 80845,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 468328,
+      "bytes": 456387,
       "width": 1081,
       "height": 1999
     },
@@ -1019,6 +1019,7 @@
         "id": "pattern-mutating-actions",
         "action": "pattern deduct, rollback, and delete",
         "busyLabels": [
+          "准备扣减",
           "保存图纸",
           "选择 Excel",
           "选择备份",
@@ -1027,7 +1028,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 92
+        "sourceCheckCount": 99
       },
       {
         "id": "account-mutating-actions",

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T11:08:22.812Z",
+  "generatedAt": "2026-07-30T11:19:27.311Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "a7bd3499c44f73ec770d107d76b0b5bdbbf5472827a35ce79388126794e0a57f"
+      "sha256": "dc5560ef5c3b4bee5851987a9e2b1e83ee91d7cc456cbcb8cd57c2ae052ad6ef"
     },
     {
       "file": "App.tsx",
-      "sha256": "74f013eaa3669602c8f619c7da972da27db506220715d2a416a05094d0603a44"
+      "sha256": "ccc23c8ffa09b58df545508ad7a5bedeaba6bf8379b9a0135ae574ffb6faf3de"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -51,7 +51,8 @@
       "evidence": [
         "patternMatchesFilterFromMap takes the shared inventory map",
         "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
-        "combined shortage, selected-pattern detail, deduct confirmation, and card previews call mapped shortage helpers",
+        "combined shortage, selected-pattern detail, deduct dialog preparation, and card previews call mapped shortage helpers",
+        "deduct dialog preparation builds preview and shortage rows through a yielding helper after busy state is visible",
         "combined shortage fill builds batch text through a yielding helper after busy state is visible",
         "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
         "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths"
