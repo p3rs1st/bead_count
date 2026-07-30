@@ -96,6 +96,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
   "reject-symlink-candidate",
+  "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
@@ -120,6 +121,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
   "reject-symlink-candidate",
+  "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
@@ -1035,7 +1037,7 @@ assert(
   "apply report must expose validation and apply commands",
 );
 assert(
-  /rejects symlink candidates/.test(applyReport.limitation) &&
+  /rejects symlink or directory candidates/.test(applyReport.limitation) &&
     /generated template, device draft, candidate skeleton/.test(applyReport.limitation) &&
     /queue-incomplete candidates/.test(applyReport.limitation),
   "apply report limitation must document rejected candidate sources",
@@ -1061,6 +1063,7 @@ assert.equal(
 assert(
   /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /candidate-skeleton/.test(applyNegativeReport.limitation) &&
+    /directory/.test(applyNegativeReport.limitation) &&
     /incomplete/.test(applyNegativeReport.limitation) &&
     /queue-incomplete/.test(applyNegativeReport.limitation) &&
     /capture-manifest-incomplete/.test(applyNegativeReport.limitation) &&
@@ -1089,6 +1092,7 @@ assert.equal(
 assert(
   /apply\/queue\/readiness report path/.test(readinessNegativeReport.limitation) &&
     /candidate-skeleton/.test(readinessNegativeReport.limitation) &&
+    /directory/.test(readinessNegativeReport.limitation) &&
     /capture-manifest-incomplete/.test(readinessNegativeReport.limitation) &&
     /capture-artifact-file-missing/.test(readinessNegativeReport.limitation) &&
     /passed evidence missing required native\/manual execution queue artifacts/.test(readinessNegativeReport.limitation) &&

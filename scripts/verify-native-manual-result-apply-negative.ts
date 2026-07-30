@@ -73,6 +73,7 @@ const passedMissingQueueEvidenceCandidatePath = path.join(TEMP_DIR, "passed-miss
 const passedWithOutsideEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-outside-evidence-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
+const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
 const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
 
 const queueReportTextBefore = readFileSync(QUEUE_REPORT_PATH, "utf8");
@@ -343,6 +344,14 @@ const negativeCases: NegativeCase[] = [
     expectedError: /manual native result candidate must be a regular file, not a symlink/,
     prepare: () => {
       symlinkSync(LIVE_RESULTS_PATH, symlinkCandidatePath);
+    },
+  },
+  {
+    id: "reject-directory-candidate",
+    candidatePath: directoryCandidatePath,
+    expectedError: /manual native result candidate must be a file/,
+    prepare: () => {
+      mkdirSync(directoryCandidatePath, { recursive: true });
     },
   },
   {
@@ -656,7 +665,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

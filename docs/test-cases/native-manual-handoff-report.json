@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T21:34:32.067Z",
+  "generatedAt": "2026-07-30T21:48:12.502Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "4602686a709f1e4d9e3741fc07ae5b18c47524d67c53c5e6d4fbbe21183783e4"
+      "sha256": "d780115738b760de89c28ef33debd80ea340b50943af86075b169b88e4e2bf47"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "3cf84ad542a835e52dd1fe0014a7251fb30d2c3c7785642d07cf53bc2709590e"
+      "sha256": "e84a095149045362fdc82c013859ff4eb925d3374d14f7c12a66df5182484633"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -59,7 +59,7 @@
     },
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "7713bba08596cacf59fe4c118fa981ce3cf02d5eefd4d2e64b6534eee7a17737"
+      "sha256": "035bdc5aa553dd7f16c1b4a0a68eb4eb29dc41b253b3cf9e7062712ffa344cf7"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
@@ -71,7 +71,7 @@
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "94be90e1cc2e2fdfda604909a5dbdd306ae8d3d579fb64e3509c7a81f6ffefbe"
+      "sha256": "358c4f9c94ddbeefa628088a72bf026f68c9273e90785ead63c0c6d63535e657"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -79,7 +79,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "e011f93c4563169bfebbef4204ecab604dc7b949c68f8919d4897b2fe7253710"
+      "sha256": "60803a1868285df361b1b67185a61f22ada824ce049b718cdc90bc3dc4a00a61"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -290,6 +290,7 @@
       "reject-copied-template-placeholder",
       "reject-invalid-json-candidate",
       "reject-symlink-candidate",
+      "reject-directory-candidate",
       "reject-report-shape-candidate",
       "reject-malformed-result-object",
       "reject-pending-only-candidate",

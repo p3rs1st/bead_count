@@ -98,6 +98,7 @@ const passedMissingQueueEvidenceCandidatePath = path.join(TEMP_DIR, "passed-miss
 const passedWithOutsideEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-outside-evidence-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
+const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
 const writePlaceholderCaptureArtifact = (artifactPath: string) => {
   const absolutePath = path.join(process.cwd(), artifactPath);
   assert(!existsSync(absolutePath), `readiness negative placeholder must not overwrite existing evidence: ${artifactPath}`);
@@ -365,6 +366,14 @@ const negativeCases: NegativeCase[] = [
     expectedError: /manual native result candidate must be a regular file, not a symlink/,
     prepare: () => {
       symlinkSync(LIVE_RESULTS_PATH, symlinkCandidatePath);
+    },
+  },
+  {
+    id: "reject-directory-candidate",
+    candidatePath: directoryCandidatePath,
+    expectedError: /manual native result candidate must be a file/,
+    prepare: () => {
+      mkdirSync(directoryCandidatePath, { recursive: true });
     },
   },
   {
@@ -675,7 +684,7 @@ const report = {
   cases: caseResults,
   finalReadinessReport: repoRelative(READINESS_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

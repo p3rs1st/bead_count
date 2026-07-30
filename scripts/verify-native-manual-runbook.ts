@@ -534,8 +534,9 @@ const requiredLiterals = [
   "native-manual-result-candidate-init-report.json",
   "refuses to overwrite files",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
-  "rejects symlink candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, readiness/apply/queue report-shaped files, and malformed manual result objects as direct sources",
+  "rejects symlink or directory candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, readiness/apply/queue report-shaped files, and malformed manual result objects as direct sources",
   "rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path",
+  "invalid-JSON, symlink, directory, report-shaped",
   "report-shaped",
   "malformed-result",
   "verifies post-apply verification failures roll back",
@@ -1206,7 +1207,7 @@ assert(
 assert(
   /only applies a tester-supplied candidate result file/.test(applyReport.limitation) &&
     /queue has no missing evidence/.test(applyReport.limitation) &&
-    /rejects symlink candidates, the generated template, device draft, candidate skeleton, readiness\/apply\/queue report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
+    /rejects symlink or directory candidates, the generated template, device draft, candidate skeleton, readiness\/apply\/queue report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
       applyReport.limitation,
     ),
   "native manual result apply report limitation must keep the result write boundary explicit",
@@ -1229,6 +1230,7 @@ const requiredApplyNegativeCases = [
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
   "reject-symlink-candidate",
+  "reject-directory-candidate",
   "reject-report-shape-candidate",
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
@@ -1256,7 +1258,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
+  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",

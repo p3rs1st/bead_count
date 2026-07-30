@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T21:34:41.727Z",
+  "generatedAt": "2026-07-30T21:48:22.479Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "7713bba08596cacf59fe4c118fa981ce3cf02d5eefd4d2e64b6534eee7a17737"
+      "sha256": "035bdc5aa553dd7f16c1b4a0a68eb4eb29dc41b253b3cf9e7062712ffa344cf7"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -33,7 +33,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 21,
+  "caseCount": 22,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -289,6 +289,29 @@
       "passed": true
     },
     {
+      "id": "reject-directory-candidate",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/directory-candidate",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "manual native result candidate must be a file",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "reject-report-shape-candidate",
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/report-shape-candidate.json",
       "exitCode": 1,
@@ -520,5 +543,5 @@
     }
   ],
   "finalReadinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
-  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
+  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
 }
