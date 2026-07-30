@@ -17,7 +17,7 @@ import {
   type KeyboardTypeOptions,
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltasResponsive, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternRollbackDeltas, sortPatternBeadsByMard } from './src/lib/inventory';
+import { applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltasResponsive, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternRollbackDeltasResponsive, sortPatternBeadsByMard } from './src/lib/inventory';
 import { createAccount, createEntityId, createInitialState, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
@@ -534,6 +534,16 @@ const buildImportedInventoryDeltasResponsive = async (inventory: AccountData['in
     total += item.count;
   }
   return { deltas, total };
+};
+const describeDeltaImpactResponsive = async (deltas: BeadDelta[]) => {
+  let total = 0;
+  for (let index = 0; index < deltas.length; index += 1) {
+    if (index > 0 && index % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    total += Math.abs(deltas[index].delta);
+  }
+  return `${deltas.length} 色、${total} 个拼豆`;
 };
 const totalInventoryBeadsResponsive = async (inventory: AccountData['inventory']) => {
   let total = 0;
@@ -1344,8 +1354,8 @@ export default function App() {
     if (!rollbackPatternTarget) {
       return "";
     }
-    const rollbackDeltas = patternRollbackDeltas(rollbackPatternTarget);
-    return `将恢复 ${describeDeltaImpact(rollbackDeltas)}；只回退该图纸上次实际扣减的库存。`;
+    const rollbackColorCount = rollbackPatternTarget.deductedDeltas?.length || rollbackPatternTarget.beads.length;
+    return `将恢复该图纸上次实际扣减的库存，预计涉及 ${rollbackColorCount} 色。`;
   }, [rollbackPatternTarget]);
   const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
   const deletePatternImpactText = useMemo(() => {
@@ -2075,7 +2085,8 @@ export default function App() {
       });
       setSelectedPattern(null);
       setPatternActionId(null);
-      notify(force ? '已强制扣减' : '已扣减', `已扣减 ${describeDeltaImpact(deductedDeltas)}。`);
+      const deductSummary = await describeDeltaImpactResponsive(deductedDeltas);
+      notify(force ? '已强制扣减' : '已扣减', `已扣减 ${deductSummary}。`);
     });
   };
 
@@ -2122,7 +2133,7 @@ export default function App() {
       return;
     }
     await runBusy('保存图纸', async () => {
-      const rollbackDeltas = patternRollbackDeltas(pattern);
+      const rollbackDeltas = await patternRollbackDeltasResponsive(pattern);
       const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
       const nextInventory = await applyDeltasResponsive(currentData.inventory, rollbackDeltas);
       const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, pattern.id, (item) => ({
@@ -2136,7 +2147,8 @@ export default function App() {
       }));
       setPatternActionId(null);
       setRollbackPatternId(null);
-      notify('已回退图纸', `已回退 ${describeDeltaImpact(rollbackDeltas)}。`);
+      const rollbackSummary = await describeDeltaImpactResponsive(rollbackDeltas);
+      notify('已回退图纸', `已回退 ${rollbackSummary}。`);
     });
   };
 

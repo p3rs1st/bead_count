@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T10:02:34.687Z",
+  "generatedAt": "2026-07-30T10:11:00.741Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "559b3b9945b893211892f0b1fb69e2cfeb8152ccc859503aec7dbb3acf20ae4f"
+      "sha256": "23749ce5d4fff405b094b330cb92045ca0a9805a3c93754cdb67d5ad89060ad1"
     },
     {
       "file": "App.tsx",
-      "sha256": "4a061a290f61452d435e9696330f399b278a4bf5ca91fe03ea0375c228d30b17"
+      "sha256": "6ce67972ba42b6e25fe33aeb442b66a5bef9e8d6e09fb522a5b776d9a93d4377"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "26f962b33f3440b0a4bada0ca0debfdd47e4d150e1e97c3e4504bc9f7f0f2307"
+      "sha256": "a17813fbc409b1380ed88840c105d0d36c92ee3c34f4dffcd758bd716f76863b"
     },
     {
       "file": "src/lib/files.ts",
@@ -1027,7 +1027,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 83
+        "sourceCheckCount": 86
       },
       {
         "id": "account-mutating-actions",
@@ -1227,7 +1227,7 @@
         "id": "inventory-delta-apply",
         "operation": "inventory edits, pattern deducts, rollbacks, and backup saves apply large delta lists through yielding responsive inventory helpers",
         "sourceFile": "src/lib/inventory.ts",
-        "sourceCheckCount": 10
+        "sourceCheckCount": 12
       },
       {
         "id": "pattern-list-update",

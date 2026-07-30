@@ -5,7 +5,7 @@ import path from "node:path";
 import jpeg from "jpeg-js";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltas, buildPatternDeductDeltasResponsive, compareInventoryByMard, compareMardCode, getPatternShortage, patternRollbackDeltas, patternToDeltas } from "../src/lib/inventory";
+import { applyDeltas, applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltas, buildPatternDeductDeltasResponsive, compareInventoryByMard, compareMardCode, getPatternShortage, patternRollbackDeltas, patternRollbackDeltasResponsive, patternToDeltas } from "../src/lib/inventory";
 import { findPaletteColorByMard } from "../src/lib/palette";
 import {
   createBackupZipBase64,
@@ -852,6 +852,11 @@ const runFileChecks = async () => {
     patternRollbackDeltas({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas }),
     [{ mard: "C5", coco: "H07", delta: 6 }],
     "forced pattern rollback restores only the actual deducted inventory",
+  );
+  assert.deepEqual(
+    await patternRollbackDeltasResponsive({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas }),
+    patternRollbackDeltas({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas }),
+    "responsive forced pattern rollback preserves the synchronous result",
   );
 
   const importWorkbook = XLSX.utils.book_new();

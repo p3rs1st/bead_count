@@ -489,6 +489,33 @@ export const patternRollbackDeltas = (pattern: Pattern) => {
     : patternToDeltas(sanitizePatternBeads(pattern.beads), 1);
 };
 
+export const patternRollbackDeltasResponsive = async (pattern: Pattern) => {
+  const deductedDeltas = await sanitizeDeductedDeltasResponsive(pattern.deductedDeltas, pattern.beads);
+  if (deductedDeltas.length) {
+    const rollbackDeltas: BeadDelta[] = [];
+    for (let index = 0; index < deductedDeltas.length; index += 1) {
+      if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+        await waitForInventoryTaskYield();
+      }
+      const delta = deductedDeltas[index];
+      rollbackDeltas.push({ ...delta, delta: -delta.delta });
+    }
+    await waitForInventoryTaskYield();
+    return rollbackDeltas;
+  }
+  const beads = await sanitizePatternBeadsResponsive(pattern.beads);
+  const rollbackDeltas: BeadDelta[] = [];
+  for (let index = 0; index < beads.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    const bead = beads[index];
+    rollbackDeltas.push({ mard: bead.mard, coco: bead.coco, delta: bead.count });
+  }
+  await waitForInventoryTaskYield();
+  return rollbackDeltas;
+};
+
 export const getInventoryCount = (
   inventory: BeadItem[],
   bead: Pick<BeadItem, "mard" | "coco">,

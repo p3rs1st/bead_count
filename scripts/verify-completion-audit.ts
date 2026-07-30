@@ -1002,7 +1002,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 83,
+    sourceCheckCount: 86,
   },
   {
     id: "account-mutating-actions",
@@ -1186,7 +1186,7 @@ const expectedFileTaskResponsivenessEvidence = [
     id: "inventory-delta-apply",
     operation: "inventory edits, pattern deducts, rollbacks, and backup saves apply large delta lists through yielding responsive inventory helpers",
     sourceFile: "src/lib/inventory.ts",
-    sourceCheckCount: 10,
+    sourceCheckCount: 12,
   },
   {
     id: "pattern-list-update",

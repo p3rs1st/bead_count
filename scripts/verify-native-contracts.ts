@@ -120,9 +120,10 @@ const checks = [
       /const waitForInventoryTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(inventorySource) &&
       /applyDeltasResponsive[\s\S]*?sanitizeInventoryResponsive\(inventory\)[\s\S]*?deltas\.length[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
       /buildPatternDeductDeltasResponsive[\s\S]*?sortPatternBeadsByMard\(pattern\.beads\)[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
+      /patternRollbackDeltasResponsive[\s\S]*?await sanitizeDeductedDeltasResponsive\(pattern\.deductedDeltas, pattern\.beads\)[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
       /applyInventoryDeltas[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, deltas\)/.test(appSource) &&
       /deductPattern[\s\S]*?await buildPatternDeductDeltasResponsive\(pattern, currentData\.inventory, force\)[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, deductedDeltas\)/.test(appSource) &&
-      /rollbackPattern[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, rollbackDeltas\)/.test(appSource) &&
+      /rollbackPattern[\s\S]*?await patternRollbackDeltasResponsive\(pattern\)[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, rollbackDeltas\)/.test(appSource) &&
       /onImportBackup[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, importedInventoryDeltas\)/.test(appSource) &&
       /const waitForBackupImportMergeYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(appSource) &&
       /buildImportedInventoryDeltasResponsive[\s\S]*?backupImportMergeYieldInterval[\s\S]*?await waitForBackupImportMergeYield\(\)/.test(appSource) &&
