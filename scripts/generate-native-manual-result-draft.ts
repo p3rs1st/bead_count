@@ -51,6 +51,29 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 
 const suggestedEvidenceByCase: Record<string, string[]> = {
   "native-pattern-generated-grid": [
@@ -325,7 +348,7 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
     tester: "TODO: tester name after real-device execution",
     executedAt: "TODO: ISO timestamp after real-device execution",
     environment:
-      "TODO: Android device or stable simulator model, Android OS/SDK version, app package com.anonymous.bead_count, and app build or source revision",
+      `TODO: Android device or stable simulator model, Android OS/SDK version, app package com.anonymous.bead_count, app build or source revision, and App source fingerprint: ${currentAppSourceFingerprint}`,
     evidence,
     captureCommands: suggestedCaptureCommandsByCase[manualCase.id],
     requiredEvidenceChecklist: buildRequiredEvidenceChecklist(manualCase),
@@ -345,7 +368,7 @@ const draft = {
     executionWindow: "TODO: execution window after real-device execution",
     environments: [
       "TODO: real Android device or stable emulator model plus Android OS/SDK version",
-      "TODO: app package com.anonymous.bead_count plus app build/source revision",
+      `TODO: app package com.anonymous.bead_count plus app build/source revision and App source fingerprint: ${currentAppSourceFingerprint}`,
     ],
   },
   results,
@@ -370,6 +393,11 @@ assert(
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(),
+  appSourceFingerprint: {
+    algorithm: "sha256",
+    value: currentAppSourceFingerprint,
+    files: APP_SOURCE_FINGERPRINT_FILES,
+  },
   passed: true,
   draft: path.relative(process.cwd(), DRAFT_PATH),
   plan: path.relative(process.cwd(), PLAN_PATH),

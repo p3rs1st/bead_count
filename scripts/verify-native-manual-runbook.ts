@@ -398,6 +398,7 @@ const requiredLiterals = [
   "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
   "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
   "Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations",
+  "current `App source fingerprint` value from `docs/test-cases/manual-native-plan-report.json`",
   "For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`",
   "For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256",
   "For `native-runtime-responsiveness`, keep the case-specific `-gfxinfo.txt` artifact from the capture helper",
@@ -1163,6 +1164,10 @@ for (const manualCase of plan.cases) {
   assert(
     templateText.includes("App build/source revision:"),
     `${manualCase.id} native case notes template must request app build/source revision`,
+  );
+  assert(
+    templateText.includes("App source fingerprint:"),
+    `${manualCase.id} native case notes template must request app source fingerprint`,
   );
 }
 

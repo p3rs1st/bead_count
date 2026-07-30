@@ -780,6 +780,7 @@ for (const caseId of REQUIRED_CASE_IDS) {
     `${caseId} notes template must request the app package name`,
   );
   assert(templateText.includes("App build/source revision:"), `${caseId} notes template must request app build/source revision`);
+  assert(templateText.includes("App source fingerprint:"), `${caseId} notes template must request app source fingerprint`);
   assert(runbook.includes(`${caseId}-notes.txt`), `${caseId} runbook must name the passed notes evidence file`);
 }
 assert(

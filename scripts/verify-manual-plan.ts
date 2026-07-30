@@ -69,12 +69,37 @@ const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`,
   `${DEVICE_EVIDENCE_DIR}/current-ui.xml`,
 ];
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const unique = (values: string[]) => Array.from(new Set(values));
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    const absolutePath = path.join(process.cwd(), relativePath);
+    assert(existsSync(absolutePath), `app source fingerprint file is missing: ${relativePath}`);
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(absolutePath));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const buildSourceSnapshots = (resultSourcePath: string) =>
   [
     "scripts/verify-manual-plan.ts",
@@ -1048,6 +1073,10 @@ const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   assert(/\d{4}-\d{2}-\d{2}T/.test(notesText), `${result.caseId} passed notes must include an ISO-like execution timestamp`);
   assert(/environment|Android|device|simulator|emulator|环境/i.test(notesText), `${result.caseId} passed notes must record native environment`);
   assert(/com\.anonymous\.bead_count/.test(notesText), `${result.caseId} passed notes must include app package com.anonymous.bead_count`);
+  assert(
+    notesText.includes(`App source fingerprint: ${currentAppSourceFingerprint}`),
+    `${result.caseId} passed notes must include current app source fingerprint ${currentAppSourceFingerprint}`,
+  );
   assert.equal(evidenceReviewedLines.length, 1, `${result.caseId} passed notes must include exactly one Evidence reviewed summary`);
   assert(
     evidenceReviewedLines[0].replace(/^\s*Evidence reviewed\s*:/i, "").trim().length >= 24,
@@ -1126,6 +1155,10 @@ const assertPassedEnvironmentCoverage = ({ caseId, environment }: EnvironmentCon
   assert(
     /build|source|commit|revision|sha/i.test(environment),
     `${caseId} passed environment must include app build or source revision`,
+  );
+  assert(
+    environment.includes(`App source fingerprint: ${currentAppSourceFingerprint}`),
+    `${caseId} passed environment must include current app source fingerprint ${currentAppSourceFingerprint}`,
   );
 };
 
@@ -1326,6 +1359,11 @@ if (manualCompletionAchieved) {
 const report = {
   generatedAt: new Date().toISOString(),
   sourceSnapshots: buildSourceSnapshots(resultSource),
+  appSourceFingerprint: {
+    algorithm: "sha256",
+    value: currentAppSourceFingerprint,
+    files: APP_SOURCE_FINGERPRINT_FILES,
+  },
   resultSource: path.relative(process.cwd(), resultSource),
   resultKind,
   manualCompletionAchieved,

@@ -109,6 +109,29 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readFileSync(path.join(process.cwd(), relativePath)));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 
 const baseResults = readJson<ManualResults>(LIVE_RESULTS_PATH);
 const manualPlan = readJson<ManualPlan>(PLAN_PATH);
@@ -379,7 +402,8 @@ const ensureTemporaryBaseDeviceEvidence = () => {
   writeFileSync(BASE_DEVICE_EVIDENCE_ABSOLUTE.uiHierarchyStatus, wrappedUiHierarchyStatusEvidence());
 };
 const PASSED_ENVIRONMENT =
-  "Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture";
+  `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture, App source fingerprint: ${currentAppSourceFingerprint}`;
+const STALE_APP_SOURCE_FINGERPRINT = "0".repeat(64);
 const passedNotesByCase: Record<string, string> = {
   "native-pattern-generated-grid":
     `Tester: negative verifier
@@ -899,6 +923,68 @@ const negativeCases: NegativeCase[] = [
         result.observations = "Passed with real-device evidence.";
         result.evidence = makeCleanPassedEvidenceFor(result.caseId);
       }
+    },
+  },
+  {
+    id: "passed-environment-missing-current-app-source-fingerprint",
+    expectedError: /passed environment must include current app source fingerprint/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment =
+          "Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture";
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
+    id: "passed-environment-stale-app-source-fingerprint",
+    expectedError: /passed environment must include current app source fingerprint/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment =
+          `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture, App source fingerprint: ${STALE_APP_SOURCE_FINGERPRINT}`;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+    },
+  },
+  {
+    id: "passed-notes-missing-current-app-source-fingerprint",
+    expectedError: /passed notes must include current app source fingerprint/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid negative fixture target is missing");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:30:00Z",
+            "Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture",
+            "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+            "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible and the detail screen matched expected totals.",
+          ].join("\n"),
+          true,
+          true,
+          caseSpecificEvidence,
+        ),
+        ...caseSpecificEvidence,
+      ];
     },
   },
   {

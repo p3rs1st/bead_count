@@ -1,15 +1,32 @@
 {
-  "generatedAt": "2026-07-30T00:36:27.533Z",
+  "generatedAt": "2026-07-30T00:45:34.954Z",
   "sourceSnapshots": [
     {
       "file": "scripts/generate-native-manual-result-draft.ts",
-      "sha256": "da8d9cecd1315e7129241bda4fad788b492dd88ff6324d59286be1933dc781a5"
+      "sha256": "58f9ab9674f5f3543156715a44b1bebb42ef993c76c0fe445b6e8dd4f4905cd6"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
       "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
     }
   ],
+  "appSourceFingerprint": {
+    "algorithm": "sha256",
+    "value": "100d13574f06ea3e8bfd40a5d4ff9a9d83bb1f6516b39211f1a6ff2d73ce9f23",
+    "files": [
+      "App.tsx",
+      "app.json",
+      "package.json",
+      "package-lock.json",
+      "tsconfig.json",
+      "src/lib/files.ts",
+      "src/lib/inventory.ts",
+      "src/lib/palette.ts",
+      "src/lib/patternRecognition.ts",
+      "src/lib/storage.ts",
+      "src/lib/types.ts"
+    ]
+  },
   "passed": true,
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
   "plan": "docs/test-cases/manual-native-plan.json",

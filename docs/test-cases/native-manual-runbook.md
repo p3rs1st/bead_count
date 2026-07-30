@@ -301,7 +301,7 @@ The gap report verifies what evidence is still missing before result entry. The 
 For every executed case:
 
 - Set `status` to `passed`, `failed`, or `blocked`.
-- Fill `tester`, `executedAt`, and `environment`. For `passed` results, `environment` must identify the Android device or stable simulator model, Android OS or SDK version, app package `com.anonymous.bead_count`, and the app build or source revision under test.
+- Fill `tester`, `executedAt`, and `environment`. For `passed` results, `environment` must identify the Android device or stable simulator model, Android OS or SDK version, app package `com.anonymous.bead_count`, the app build or source revision under test, and the current `App source fingerprint` value from `docs/test-cases/manual-native-plan-report.json`.
 - Use an ISO-like timestamp for `executedAt`, for example `2026-07-28T09:30:00+08:00`.
 - Add repo-relative evidence paths.
 - Write concrete observations. For `passed`, do not leave blocked-runtime language such as no-device, FallbackHome, ANR, pending, or cannot execute.
@@ -311,7 +311,7 @@ When every required case has passed, update:
 
 - `summary.overallStatus` to `passed`
 - `summary.completionClaim` to a short claim tied to the recorded device/manual evidence
-- `summary.testedBy`, `summary.executionWindow`, and `summary.environments`. For a `passed` summary, each `summary.environments` entry must identify the Android device or stable simulator model, Android OS or SDK version, app package `com.anonymous.bead_count`, and the app build or source revision under test.
+- `summary.testedBy`, `summary.executionWindow`, and `summary.environments`. For a `passed` summary, each `summary.environments` entry must identify the Android device or stable simulator model, Android OS or SDK version, app package `com.anonymous.bead_count`, the app build or source revision under test, and the current `App source fingerprint` value from `docs/test-cases/manual-native-plan-report.json`.
 
 `summary.overallStatus` must match the recorded case statuses: any `blocked` case means `blocked`; otherwise any `failed` case means `failed`; otherwise any `pending` case means `pending`; only all `passed` cases can make it `passed`. A `passed` summary must not retain blocked-runtime language such as no-device, FallbackHome, ANR, pending, or cannot execute. For executed results, `summary.executionWindow` must be a start/end ISO-like timestamp range such as `2026-07-28T09:30:00+08:00/2026-07-28T10:15:00+08:00`; the start must not be after the end, and every executed case `executedAt` must fall inside that window.
 

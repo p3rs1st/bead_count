@@ -65,6 +65,29 @@ const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd()
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readBytes(relativePath)).digest("hex");
+const APP_SOURCE_FINGERPRINT_FILES = [
+  "App.tsx",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
+const buildAppSourceFingerprint = () => {
+  const hash = createHash("sha256");
+  for (const relativePath of APP_SOURCE_FINGERPRINT_FILES) {
+    hash.update(`${relativePath}\0`);
+    hash.update(readBytes(relativePath));
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+};
+const currentAppSourceFingerprint = buildAppSourceFingerprint();
 const assertNativeNotesTemplateGuidance = (label: string, templateText: string) => {
   assert(templateText.includes("Do not list this template as passed evidence"), `${label} must keep evidence boundary explicit`);
   assert(templateText.includes("Evidence reviewed:"), `${label} must include evidence reviewed summary`);
@@ -76,6 +99,7 @@ const assertNativeNotesTemplateGuidance = (label: string, templateText: string) 
   assert(templateText.includes("adb serial"), `${label} must request adb serial`);
   assert(templateText.includes("app package com.anonymous.bead_count"), `${label} must request the app package name`);
   assert(templateText.includes("App build/source revision:"), `${label} must request app build/source revision`);
+  assert(templateText.includes("App source fingerprint:"), `${label} must request app source fingerprint`);
 };
 const assertSourceSnapshotsCurrent = (
   reportName: string,
@@ -2952,6 +2976,11 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
 };
 const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
   passed: boolean;
   draft: string;
   plan: string;
@@ -3093,6 +3122,11 @@ const assertNativeNotesTemplateFixtures = (caseId: string, label: string, templa
 };
 const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
+  appSourceFingerprint: {
+    algorithm: "sha256";
+    value: string;
+    files: string[];
+  };
   manualCompletionAchieved: boolean;
   plan: {
     caseCount: number;
@@ -5934,6 +5968,17 @@ assertSourceSnapshotsCurrent(
   nativeManualDraftReport.sourceSnapshots,
   expectedNativeManualDraftSourceSnapshotFiles,
 );
+assert.equal(nativeManualDraftReport.appSourceFingerprint.algorithm, "sha256", "native manual result draft must use sha256 app source fingerprint");
+assert.equal(
+  nativeManualDraftReport.appSourceFingerprint.value,
+  currentAppSourceFingerprint,
+  "native manual result draft app source fingerprint is stale",
+);
+assert.deepEqual(
+  nativeManualDraftReport.appSourceFingerprint.files,
+  [...APP_SOURCE_FINGERPRINT_FILES],
+  "native manual result draft app source fingerprint files changed unexpectedly",
+);
 assert.equal(nativeManualDraftReport.passed, true, "native manual result draft report must pass");
 assert.equal(
   nativeManualDraftReport.draft,
@@ -6636,6 +6681,17 @@ assertSourceSnapshotsCurrent(
   manualPlanNegativeReport.sourceSnapshots,
   expectedManualPlanNegativeSourceSnapshotFiles,
 );
+assert.equal(manualPlanReport.appSourceFingerprint.algorithm, "sha256", "manual/native plan report must use sha256 app source fingerprint");
+assert.equal(
+  manualPlanReport.appSourceFingerprint.value,
+  currentAppSourceFingerprint,
+  "manual/native plan report app source fingerprint is stale",
+);
+assert.deepEqual(
+  manualPlanReport.appSourceFingerprint.files,
+  [...APP_SOURCE_FINGERPRINT_FILES],
+  "manual/native plan report app source fingerprint files changed unexpectedly",
+);
 assert(manualPlanReport.plan.caseCount >= 7, "manual/native plan must include all required cases");
 assert.equal(
   manualPlanReport.plan.caseCount,
@@ -6728,6 +6784,9 @@ const requiredManualNegativeCases = [
   "passed-environment-missing-device-model",
   "passed-environment-missing-android-version",
   "passed-environment-missing-build-source",
+  "passed-environment-missing-current-app-source-fingerprint",
+  "passed-environment-stale-app-source-fingerprint",
+  "passed-notes-missing-current-app-source-fingerprint",
   "passed-flat-png-evidence",
   "passed-missing-base-device-evidence",
   "passed-base-adb-without-online-device",
