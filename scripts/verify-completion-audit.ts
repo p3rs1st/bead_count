@@ -2101,6 +2101,12 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
     label: string;
     disabledCondition: string;
   }>;
+  checkedEnabledPressableExceptionCount: number;
+  checkedEnabledPressableExceptions: Array<{
+    line: number;
+    label: string;
+    reason: string;
+  }>;
   assertions: string[];
   limitation: string;
 };
@@ -4423,6 +4429,22 @@ assert(
   interactiveAccessibilityReport.checkedDisabledPressableCount >= 60,
   "interactive accessibility report must cover disabled Pressable accessibility state",
 );
+assert.equal(
+  interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
+  1,
+  "interactive accessibility report must keep the enabled-only Pressable exception explicit",
+);
+assert.equal(
+  interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
+  interactiveAccessibilityReport.checkedEnabledPressableExceptions.length,
+  "interactive accessibility report enabled-only exception count must match checked exceptions",
+);
+assert(
+  interactiveAccessibilityReport.checkedEnabledPressableExceptions.every((exception) =>
+    /ColorCodeInput suggestion options/.test(exception.reason),
+  ),
+  "interactive accessibility report enabled-only exception must stay limited to ColorCodeInput suggestions",
+);
 assert((interactiveAccessibilityReport.counts.TextInput ?? 0) >= 12, "interactive accessibility report must cover TextInput controls");
 assert(
   (interactiveAccessibilityReport.counts.ActivityIndicator ?? 0) >= 2,
@@ -4432,6 +4454,9 @@ assert((interactiveAccessibilityReport.counts.progressbar ?? 0) >= 2, "interacti
 assert(
   interactiveAccessibilityReport.assertions.includes("all Pressable controls expose accessibility labels and button roles") &&
     interactiveAccessibilityReport.assertions.includes("all disabled Pressable controls expose accessibility disabled state") &&
+    interactiveAccessibilityReport.assertions.includes(
+      "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
+    ) &&
     interactiveAccessibilityReport.assertions.includes("all TextInput controls expose accessibility labels and state") &&
     interactiveAccessibilityReport.assertions.includes("all visible progress indicators expose accessibility labels") &&
     interactiveAccessibilityReport.assertions.includes(
@@ -10234,6 +10259,7 @@ const report = {
       checkedElementCount: interactiveAccessibilityReport.checkedElementCount,
       counts: interactiveAccessibilityReport.counts,
       checkedDisabledPressableCount: interactiveAccessibilityReport.checkedDisabledPressableCount,
+      checkedEnabledPressableExceptionCount: interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
       assertions: interactiveAccessibilityReport.assertions,
       limitation: interactiveAccessibilityReport.limitation,
     },

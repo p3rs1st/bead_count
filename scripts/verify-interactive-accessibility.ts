@@ -15,6 +15,12 @@ type CheckedDisabledPressable = {
   disabledCondition: string;
 };
 
+type CheckedEnabledPressableException = {
+  line: number;
+  label: string;
+  reason: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interactive-accessibility-report.json");
 const sourceSnapshotPaths = [
@@ -70,6 +76,7 @@ const blocks = (regex: RegExp) =>
 
 const checkedElements: CheckedElement[] = [];
 const checkedDisabledPressables: CheckedDisabledPressable[] = [];
+const checkedEnabledPressableExceptions: CheckedEnabledPressableException[] = [];
 const issues: string[] = [];
 
 for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
@@ -89,6 +96,21 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
     });
     if (!/accessibilityState=\{\{[\s\S]*?disabled:/u.test(block)) {
       issues.push(`${line} Pressable with disabled={${disabledCondition}} is missing accessibilityState.disabled`);
+    }
+  } else {
+    const isColorSuggestionOption =
+      block.includes("style={styles.suggestionItem}") &&
+      block.includes('accessibilityLabel={`${label} 色号 ${option}`}') &&
+      block.includes("onChangeText(option);") &&
+      appSource.includes("{focused && !disabled ? (");
+    if (isColorSuggestionOption) {
+      checkedEnabledPressableExceptions.push({
+        line,
+        label,
+        reason: "ColorCodeInput suggestion options are only rendered inside the parent focused && !disabled gate.",
+      });
+    } else {
+      issues.push(`${line} Pressable without disabled state is not an allowed enabled-only control`);
     }
   }
   checkedElements.push({ line, kind: "Pressable", label });
@@ -134,6 +156,7 @@ assert(counts.TextInput >= 12, "interactive accessibility check must cover the m
 assert(counts.ActivityIndicator >= 2, "interactive accessibility check must cover visible progress indicators");
 assert(counts.progressbar >= 2, "interactive accessibility check must cover startup and busy progressbar containers");
 assert(checkedDisabledPressables.length >= 60, "interactive accessibility check must cover disabled Pressable state exposure");
+assert.equal(checkedEnabledPressableExceptions.length, 1, "only the ColorCodeInput suggestion option may omit its own disabled prop");
 assert.deepEqual(issues, [], "interactive accessibility issues were found");
 
 const report = {
@@ -145,9 +168,12 @@ const report = {
   checkedElements,
   checkedDisabledPressableCount: checkedDisabledPressables.length,
   checkedDisabledPressables,
+  checkedEnabledPressableExceptionCount: checkedEnabledPressableExceptions.length,
+  checkedEnabledPressableExceptions,
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
     "all disabled Pressable controls expose accessibility disabled state",
+    "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     "all TextInput controls expose accessibility labels and state",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
