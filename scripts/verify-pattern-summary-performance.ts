@@ -97,7 +97,7 @@ const checks: Check[] = [
     requirement: "Visible account cards use memoized summaries for their visible and accessibility summaries.",
     evidence: [
       "visibleAccountCards precomputes one card row per visible account",
-      "accountPatternSummary, lowStock, totalBeads, and accountSummaryHint read from visibleAccountCards",
+      "accountPatternSummary, lowStock, totalBeads, accountSummaryHint, and visible copy read from visibleAccountCards",
       "account visible metadata reads beadTotal, ready, shortage, and deducted from the precomputed card row",
       "delete-account impact summary is computed separately for the selected target",
       "old per-account summarizePatterns and summarizeLowStock calls are absent",
@@ -289,9 +289,11 @@ assertIncludes(appSource, "accountTotalBeads,", "account list summary");
 assertIncludes(appSource, "accountPatternSummary,", "account list summary");
 assertIncludes(appSource, "accountLowStock,", "account list summary");
 assertIncludes(appSource, "accountSummaryHint,", "account list summary");
+assertIncludes(appSource, "accountPatternMetaText,", "account list summary");
 assertIncludes(appSource, "图纸用量 ${accountPatternSummary.beadTotal} 个", "account list summary");
 assertIncludes(appSource, "可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张", "account accessibility summary");
-assertIncludes(appSource, "可开工 {accountPatternSummary.ready} 张 · 需补货 {accountPatternSummary.shortage} 张 · 已扣减 {accountPatternSummary.deducted} 张", "account visible summary");
+assertIncludes(appSource, "const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;", "account visible summary");
+assertIncludes(appSource, "{accountPatternMetaText}", "account visible summary");
 assertExcludes(appSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "account list summary");
 assertExcludes(appSource, "const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);", "account list summary");
 assertExcludes(appSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "account list summary");
@@ -310,7 +312,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 151,
+  checkedSnippetCount: 153,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

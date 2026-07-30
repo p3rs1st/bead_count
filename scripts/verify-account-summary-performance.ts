@@ -42,6 +42,7 @@ const assertIncludes = (source: string, snippet: string, label: string) => {
 const assertExcludes = (source: string, snippet: string, label: string) => {
   assert(!source.includes(snippet), `${label} must not contain snippet: ${snippet}`);
 };
+const accountCardRenderSource = appSource.slice(appSource.indexOf("{visibleAccountCards.map(({"));
 
 const checks: Check[] = [
   {
@@ -107,8 +108,16 @@ assertIncludes(appSource, "const visibleAccountCards = useMemo(() => {", "memoiz
 assertIncludes(appSource, "return visibleAccounts.map(({ account, searchMatchText }) => {", "memoized account card rows");
 assertIncludes(appSource, "const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);", "memoized account card rows");
 assertIncludes(appSource, "const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "memoized account card rows");
+assertIncludes(appSource, "const accountMainAccessibilityLabel = `${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`;", "memoized account card rows");
+assertIncludes(appSource, "const accountMetaText = `${accountData.inventory.length} 色 · ${accountTotalBeads} 个 · ${accountData.patterns.length} 张图纸", "memoized account card rows");
+assertIncludes(appSource, "const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;", "memoized account card rows");
+assertIncludes(appSource, "const accountLowStockText = accountLowStock.count", "memoized account card rows");
 assertIncludes(appSource, "searchMatchText,", "memoized account card rows");
-assertIncludes(appSource, "isActiveAccount: account.id === state.activeAccountId,", "memoized account card rows");
+assertIncludes(appSource, "accountMainAccessibilityLabel,", "memoized account card rows");
+assertIncludes(appSource, "accountMetaText,", "memoized account card rows");
+assertIncludes(appSource, "accountPatternMetaText,", "memoized account card rows");
+assertIncludes(appSource, "accountLowStockText,", "memoized account card rows");
+assertIncludes(appSource, "isActiveAccount,", "memoized account card rows");
 assertIncludes(appSource, "isOnlyAccount,", "memoized account card rows");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget]);", "memoized account card rows");
 assertIncludes(appSource, "const accountById = useMemo(", "memoized account id map");
@@ -144,12 +153,22 @@ assertIncludes(appSource, "accountTotalBeads,", "account row summary reuse");
 assertIncludes(appSource, "accountPatternSummary,", "account row summary reuse");
 assertIncludes(appSource, "accountLowStock,", "account row summary reuse");
 assertIncludes(appSource, "accountSummaryHint,", "account row summary reuse");
+assertIncludes(appSource, "accountMainAccessibilityLabel,", "account row summary reuse");
+assertIncludes(appSource, "accountMetaText,", "account row summary reuse");
+assertIncludes(appSource, "accountPatternMetaText,", "account row summary reuse");
+assertIncludes(appSource, "accountLowStockText,", "account row summary reuse");
+assertIncludes(appSource, "accessibilityLabel={accountMainAccessibilityLabel}", "account row summary reuse");
+assertIncludes(appSource, "{accountMetaText}", "account row summary reuse");
+assertIncludes(appSource, "{accountPatternMetaText}", "account row summary reuse");
+assertIncludes(appSource, "{accountLowStockText}", "account row summary reuse");
 assertExcludes(appSource, "const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: number)", "old low-stock helper");
 assertExcludes(appSource, "const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);", "account render inventory total scan");
 assertExcludes(appSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "account render pattern summary scan");
 assertExcludes(appSource, "const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);", "account render low-stock scan");
 assertExcludes(appSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "account render summary map lookup");
 assertExcludes(appSource, "const accountLowStock = accountCardSummary.lowStock;\n              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "account render hint build");
+assertExcludes(appSource, "accessibilityLabel={`${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`}", "account render accessibility label build");
+assertExcludes(accountCardRenderSource, "低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个", "account render low-stock text build");
 assertExcludes(appSource, "const activeAccount = state?.accounts.find((account) => account.id === activeAccountId);", "old active account lookup");
 assertExcludes(appSource, "const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;", "old delete account lookup");
 assertExcludes(appSource, "state.accounts.forEach((account) => {\n      summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));\n    });", "all account summary precompute");
@@ -175,7 +194,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 70,
+  checkedSnippetCount: 86,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

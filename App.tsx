@@ -2074,6 +2074,15 @@ export default function App() {
       const accountPatternSummary = accountCardSummary.patternSummary;
       const accountLowStock = accountCardSummary.lowStock;
       const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
+      const isActiveAccount = account.id === state.activeAccountId;
+      const accountMainAccessibilityLabel = `${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`;
+      const accountMetaText = `${accountData.inventory.length} 色 · ${accountTotalBeads} 个 · ${accountData.patterns.length} 张图纸${accountData.patterns.length ? ` · 图纸用量 ${accountPatternSummary.beadTotal} 个` : ''}`;
+      const accountPatternMetaText = `可开工 ${accountPatternSummary.ready} 张 · 需补货 ${accountPatternSummary.shortage} 张 · 已扣减 ${accountPatternSummary.deducted} 张`;
+      const accountLowStockText = accountLowStock.count
+        ? accountLowStock.replenish > 0
+          ? `低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个`
+          : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`
+        : '';
       return {
         account,
         accountData,
@@ -2081,8 +2090,12 @@ export default function App() {
         accountPatternSummary,
         accountLowStock,
         accountSummaryHint,
+        accountMainAccessibilityLabel,
+        accountMetaText,
+        accountPatternMetaText,
+        accountLowStockText,
         searchMatchText,
-        isActiveAccount: account.id === state.activeAccountId,
+        isActiveAccount,
         isOnlyAccount,
       };
     });
@@ -4485,6 +4498,10 @@ export default function App() {
               accountPatternSummary,
               accountLowStock,
               accountSummaryHint,
+              accountMainAccessibilityLabel,
+              accountMetaText,
+              accountPatternMetaText,
+              accountLowStockText,
               searchMatchText: accountSearchMatchText,
               isActiveAccount,
               isOnlyAccount,
@@ -4548,7 +4565,7 @@ export default function App() {
                     <>
                       <Pressable
                         style={[styles.accountMain, isBusy && styles.disabledButton]}
-                        accessibilityLabel={`${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`}
+                        accessibilityLabel={accountMainAccessibilityLabel}
                         accessibilityHint={accountSummaryHint}
                         disabled={isBusy}
                         accessibilityRole="button"
@@ -4560,13 +4577,10 @@ export default function App() {
                           <Text style={styles.itemTitle}>{account.name}</Text>
                           {isActiveAccount ? <Text style={styles.activeBadge}>当前</Text> : null}
                         </View>
-                        <Text style={styles.itemMeta}>
-                          {accountData.inventory.length} 色 · {accountTotalBeads} 个 · {accountData.patterns.length} 张图纸
-                          {accountData.patterns.length ? ` · 图纸用量 ${accountPatternSummary.beadTotal} 个` : ''}
-                        </Text>
+                        <Text style={styles.itemMeta}>{accountMetaText}</Text>
                         {accountData.patterns.length ? (
                           <Text style={styles.itemMeta}>
-                            可开工 {accountPatternSummary.ready} 张 · 需补货 {accountPatternSummary.shortage} 张 · 已扣减 {accountPatternSummary.deducted} 张
+                            {accountPatternMetaText}
                           </Text>
                         ) : null}
                         {accountSearchMatchText ? (
@@ -4574,9 +4588,7 @@ export default function App() {
                         ) : null}
                         {accountLowStock.count ? (
                           <Text style={styles.accountStockAlert}>
-                            {accountLowStock.replenish > 0
-                              ? `低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个`
-                              : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`}
+                            {accountLowStockText}
                           </Text>
                         ) : null}
                         {isOnlyAccount ? (
