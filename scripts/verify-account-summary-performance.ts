@@ -145,8 +145,10 @@ assertIncludes(appSource, "setVisibleAccountCount((current) => Math.min(filtered
 assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");
 assertIncludes(appSource, "{visibleAccountCards.map(({", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel=\"当前账号列表显示控制\"", "account list windowing");
-assertIncludes(appSource, "已显示 {visibleAccounts.length} / {filteredAccounts.length} 个账号", "account list windowing");
-assertIncludes(appSource, "显示更多账号，剩余 ${hiddenFilteredAccountCount} 个", "account list windowing");
+assertIncludes(appSource, "const accountWindowSummaryText = formatWindowedListSummaryText(", "account list windowing");
+assertIncludes(appSource, "const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;", "account list windowing");
+assertIncludes(appSource, "{accountWindowSummaryText}", "account list windowing");
+assertIncludes(appSource, "accessibilityLabel={showMoreAccountsAccessibilityLabel}", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel=\"收起账号列表\"", "account list windowing");
 assertIncludes(appSource, "searchMatchText: accountSearchMatchText,", "precomputed account search rows");
 assertIncludes(appSource, "accountTotalBeads,", "account row summary reuse");
@@ -194,7 +196,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 86,
+  checkedSnippetCount: 88,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

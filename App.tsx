@@ -230,6 +230,9 @@ const describeDeductedDeltas = (deltas: BeadDelta[] = []) => {
   return `已扣 ${total} 个 · ${topRows.join('、')}${more}`;
 };
 
+const formatWindowedListSummaryText = (visibleCount: number, totalCount: number, hiddenCount: number, unit: string) =>
+  `已显示 ${visibleCount} / ${totalCount} ${unit}${hiddenCount ? `，还有 ${hiddenCount} ${unit}未挂载` : ''}`;
+
 const describeAccountData = (data: AccountData) =>
   `${data.inventory.length} 色、${data.inventory.reduce((sum, item) => sum + item.count, 0)} 个拼豆、${data.patterns.length} 张图纸、${totalPatternsBeads(data.patterns)} 个图纸用量`;
 
@@ -1765,6 +1768,13 @@ export default function App() {
   const hiddenFilteredInventoryCount = Math.max(0, filteredInventory.length - visibleInventory.length);
   const canShowMoreInventory = hiddenFilteredInventoryCount > 0;
   const canCollapseInventory = visibleInventory.length > inventoryListInitialVisibleCount;
+  const inventoryWindowSummaryText = formatWindowedListSummaryText(
+    visibleInventory.length,
+    filteredInventory.length,
+    hiddenFilteredInventoryCount,
+    '色',
+  );
+  const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
   const inventorySummaryText = activeData.inventory.length
     ? `当前筛选：${activeInventoryFilterLabel}${hasInventorySearch ? ` · 搜索：${inventorySearchLabel}` : ''} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
@@ -1848,6 +1858,13 @@ export default function App() {
   const hiddenFilteredPatternCount = Math.max(0, filteredPatterns.length - visiblePatterns.length);
   const canShowMorePatterns = hiddenFilteredPatternCount > 0;
   const canCollapsePatterns = visiblePatterns.length > patternListInitialVisibleCount;
+  const patternWindowSummaryText = formatWindowedListSummaryText(
+    visiblePatterns.length,
+    filteredPatterns.length,
+    hiddenFilteredPatternCount,
+    '张',
+  );
+  const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const filteredPatternCombinedShortage = useMemo(() => {
     return buildFilteredPatternCombinedShortage(filteredPatterns, activeInventoryCountMap, totalBeads);
   }, [activeInventoryCountMap, filteredPatterns, totalBeads]);
@@ -2072,6 +2089,15 @@ export default function App() {
     : 0;
   const canShowMorePatternDetailRows = hiddenSelectedPatternRowCount > 0;
   const canCollapsePatternDetailRows = visibleSelectedPatternRows.length > patternDetailInitialVisibleCount;
+  const patternDetailWindowSummaryText = selectedPatternDetail
+    ? formatWindowedListSummaryText(
+      visibleSelectedPatternRows.length,
+      selectedPatternDetail.rows.length,
+      hiddenSelectedPatternRowCount,
+      '色',
+    )
+    : '';
+  const showMorePatternDetailText = `显示更多 ${Math.min(patternDetailVisibleBatchSize, hiddenSelectedPatternRowCount)} 色`;
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -2166,6 +2192,13 @@ export default function App() {
       ? `当前搜索：${accountSearchTerm} · ${filteredAccounts.length} / ${state.accounts.length} 个账号`
       : `共 ${state.accounts.length} 个账号`
     : '';
+  const accountWindowSummaryText = formatWindowedListSummaryText(
+    visibleAccounts.length,
+    filteredAccounts.length,
+    hiddenFilteredAccountCount,
+    '个账号',
+  );
+  const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
     const current = stateRef.current;
@@ -4081,8 +4114,7 @@ export default function App() {
                 </View>
                 <View style={styles.windowedListControls} accessibilityLabel="当前库存列表显示控制">
                   <Text style={styles.windowedListSummaryText}>
-                    已显示 {visibleInventory.length} / {filteredInventory.length} 色
-                    {hiddenFilteredInventoryCount ? `，还有 ${hiddenFilteredInventoryCount} 色未挂载` : ''}
+                    {inventoryWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
                     {canShowMoreInventory ? (
@@ -4090,7 +4122,7 @@ export default function App() {
                         style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
                         disabled={isBusy}
                         accessibilityRole="button"
-                        accessibilityLabel={`显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`}
+                        accessibilityLabel={showMoreInventoryAccessibilityLabel}
                         accessibilityState={{ disabled: isBusy, busy: isBusy }}
                         onPress={showMoreInventory}
                       >
@@ -4365,8 +4397,7 @@ export default function App() {
                 </View>
                 <View style={styles.windowedListControls} accessibilityLabel="当前图纸列表显示控制">
                   <Text style={styles.windowedListSummaryText}>
-                    已显示 {visiblePatterns.length} / {filteredPatterns.length} 张
-                    {hiddenFilteredPatternCount ? `，还有 ${hiddenFilteredPatternCount} 张未挂载` : ''}
+                    {patternWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
                     {canShowMorePatterns ? (
@@ -4374,7 +4405,7 @@ export default function App() {
                         style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
                         disabled={isBusy}
                         accessibilityRole="button"
-                        accessibilityLabel={`显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`}
+                        accessibilityLabel={showMorePatternsAccessibilityLabel}
                         accessibilityState={{ disabled: isBusy, busy: isBusy }}
                         onPress={showMorePatterns}
                       >
@@ -4692,8 +4723,7 @@ export default function App() {
                 </View>
                 <View style={styles.windowedListControls} accessibilityLabel="当前账号列表显示控制">
                   <Text style={styles.windowedListSummaryText}>
-                    已显示 {visibleAccounts.length} / {filteredAccounts.length} 个账号
-                    {hiddenFilteredAccountCount ? `，还有 ${hiddenFilteredAccountCount} 个账号未挂载` : ''}
+                    {accountWindowSummaryText}
                   </Text>
                   <View style={styles.windowedListButtons}>
                     {canShowMoreAccounts ? (
@@ -4701,7 +4731,7 @@ export default function App() {
                         style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
                         disabled={isBusy}
                         accessibilityRole="button"
-                        accessibilityLabel={`显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`}
+                        accessibilityLabel={showMoreAccountsAccessibilityLabel}
                         accessibilityState={{ disabled: isBusy, busy: isBusy }}
                         onPress={showMoreAccounts}
                       >
@@ -4893,8 +4923,7 @@ export default function App() {
             {selectedPatternDetail && (canShowMorePatternDetailRows || canCollapsePatternDetailRows) ? (
               <View style={styles.windowedListControls} accessibilityLabel="图纸明细显示控制">
                 <Text style={styles.windowedListSummaryText}>
-                  已显示 {visibleSelectedPatternRows.length} / {selectedPatternDetail.rows.length} 色
-                  {hiddenSelectedPatternRowCount ? `，还有 ${hiddenSelectedPatternRowCount} 色未挂载` : ''}
+                  {patternDetailWindowSummaryText}
                 </Text>
                 <View style={styles.windowedListButtons}>
                   {canShowMorePatternDetailRows ? (
@@ -4911,7 +4940,7 @@ export default function App() {
                       }
                     >
                       <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>
-                        显示更多 {Math.min(patternDetailVisibleBatchSize, hiddenSelectedPatternRowCount)} 色
+                        {showMorePatternDetailText}
                       </Text>
                     </Pressable>
                   ) : null}
