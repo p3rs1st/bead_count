@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T05:33:00.303Z",
+  "generatedAt": "2026-07-30T05:43:54.115Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "c5b03f3c6b4548000a79648eb5e497f7a6c537fc57c0d31579578628fb776d31"
+      "sha256": "d7700195661cb399d5a6f26d12451e9d988186a8f8e04d07d3b85bd348c7f609"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "0f7a70d5c4df3f9b41e52b3555e985d1cfb0af26630dfd421f52bef7ffd0c533"
+      "sha256": "c9072a6deceabfb1d003918ef631d5e9471e11f855d8075f9934b98df146c213"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -27,17 +27,17 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "68765e158931d3525d5724a5a63e3376db4d5ec5664ec1cfd150e423afd28b2e"
+      "sha256": "1f0f773c80b057a2c4ec481e2044d187b6c26ff3d61910b58411992364f35648"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "53c283fcee30a4c9a28502c56f439d8c19438d911bc0b53ca3bade3844d5dd02"
+      "sha256": "4802fc9a913c1e7c3e884f092761ce90bb21f479a7fed6311a2459a9859d96aa"
     }
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 19,
+  "caseCount": 20,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -408,6 +408,29 @@
       "passed": true
     },
     {
+      "id": "reject-passed-candidate-missing-execution-queue-evidence",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-missing-queue-evidence-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate passed result evidence must include every required native\\/manual execution queue artifact",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "reject-passed-candidate-with-evidence-outside-execution-queue",
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-outside-evidence-candidate.json",
       "exitCode": 1,
@@ -478,5 +501,5 @@
     }
   ],
   "finalReadinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
-  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
+  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
 }

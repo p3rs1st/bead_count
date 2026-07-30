@@ -93,6 +93,7 @@ const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candid
 const blockedByCaptureManifestCandidatePath = path.join(TEMP_DIR, "blocked-by-capture-manifest-candidate.json");
 const blockedByMissingArtifactFilesCandidatePath = path.join(TEMP_DIR, "blocked-by-missing-artifact-files-candidate.json");
 const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete-with-complete-queue-candidate.json");
+const passedMissingQueueEvidenceCandidatePath = path.join(TEMP_DIR, "passed-missing-queue-evidence-candidate.json");
 const passedWithOutsideEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-outside-evidence-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
@@ -209,6 +210,58 @@ const writeQueueCompleteFixture = () => {
       }
     }
   }
+};
+
+const requiredEvidenceForCase = (queueReport: { captureEvidenceManifest: Record<string, Array<{ expectedArtifacts: string[] }>> }, caseId: string) => [
+  "docs/test-cases/native-device-evidence/adb-devices.txt",
+  "docs/test-cases/native-device-evidence/device-props.txt",
+  "docs/test-cases/native-device-evidence/screenshot-status.txt",
+  "docs/test-cases/native-device-evidence/current-screen.png",
+  "docs/test-cases/native-device-evidence/ui-hierarchy-status.txt",
+  "docs/test-cases/native-device-evidence/current-ui.xml",
+  `docs/test-cases/native-device-evidence/${caseId}-notes.txt`,
+  ...(queueReport.captureEvidenceManifest[caseId] ?? []).flatMap((entry) => entry.expectedArtifacts),
+];
+
+const writePassedMissingQueueEvidenceCandidate = (candidatePath: string) => {
+  writeQueueCompleteFixture();
+  const queueReport = JSON.parse(readFileSync(QUEUE_REPORT_PATH, "utf8")) as {
+    captureEvidenceManifest: Record<string, Array<{ expectedArtifacts: string[] }>>;
+  };
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
+    summary: {
+      overallStatus: string;
+      completionClaim: string;
+      testedBy: string;
+      executionWindow: string;
+      environments: string[];
+    };
+    results: Array<{
+      caseId: string;
+      status: string;
+      tester: string;
+      executedAt: string;
+      environment: string;
+      evidence: string[];
+      observations: string;
+    }>;
+  };
+  const caseId = liveResults.results[0].caseId;
+  liveResults.summary.overallStatus = "passed";
+  liveResults.summary.completionClaim = "Invalid passed candidate fixture missing one required queue evidence path.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
+  liveResults.summary.environments = [
+    "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture",
+  ];
+  liveResults.results[0].status = "passed";
+  liveResults.results[0].tester = "TRAE CLI";
+  liveResults.results[0].executedAt = "2026-07-30T00:00:00Z";
+  liveResults.results[0].environment =
+    "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture";
+  liveResults.results[0].evidence = requiredEvidenceForCase(queueReport, caseId).slice(1);
+  liveResults.results[0].observations = "Invalid passed candidate fixture missing one required native/manual execution queue artifact.";
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
 };
 
 const writeQueueCountsCompleteButCaptureManifestMissingFixture = () => {
@@ -414,6 +467,14 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "reject-passed-candidate-missing-execution-queue-evidence",
+    candidatePath: passedMissingQueueEvidenceCandidatePath,
+    expectedError: /candidate passed result evidence must include every required native\/manual execution queue artifact/,
+    prepare: () => {
+      writePassedMissingQueueEvidenceCandidate(passedMissingQueueEvidenceCandidatePath);
+    },
+  },
+  {
     id: "reject-passed-candidate-with-evidence-outside-execution-queue",
     candidatePath: passedWithOutsideEvidenceCandidatePath,
     expectedError: /candidate passed result evidence must be produced by the native\/manual execution queue/,
@@ -608,7 +669,7 @@ const report = {
   cases: caseResults,
   finalReadinessReport: repoRelative(READINESS_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

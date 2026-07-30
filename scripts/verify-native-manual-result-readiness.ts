@@ -225,10 +225,35 @@ const findPassedEvidenceOutsideExecutionQueue = (
       .filter((evidencePath) => !allowedEvidence.has(evidencePath))
       .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
   });
+const requiredPassedEvidenceByCase = (manualPlan: ManualPlan, executionQueueReport: ExecutionQueueReport) =>
+  new Map(
+    manualPlan.cases.map((manualCase) => [
+      manualCase.id,
+      [
+        ...BASE_DEVICE_EVIDENCE,
+        `${DEVICE_EVIDENCE_DIR}/${manualCase.id}-notes.txt`,
+        ...(executionQueueReport.captureEvidenceManifest[manualCase.id] ?? []).flatMap((entry) => entry.expectedArtifacts),
+      ],
+    ]),
+  );
+const findPassedResultsMissingExecutionQueueEvidence = (
+  candidateResults: ManualResultCandidate,
+  requiredEvidenceByCase: Map<string, string[]>,
+) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const evidence = new Set(result.evidence);
+    return (requiredEvidenceByCase.get(result.caseId) ?? [])
+      .filter((evidencePath) => !evidence.has(evidencePath))
+      .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
+  });
 
 const queueReport = readJson<ExecutionQueueReport>(QUEUE_REPORT_PATH);
 const manualPlan = readJson<ManualPlan>(MANUAL_PLAN_PATH);
 const allowedPassedEvidenceByCase = buildAllowedPassedEvidenceByCase(manualPlan, queueReport);
+const requiredEvidenceByCase = requiredPassedEvidenceByCase(manualPlan, queueReport);
 assert.equal(queueReport.passed, true, "native manual execution queue report must pass before readiness verification");
 assert(
   queueReport.finalizationCommands.includes(
@@ -328,6 +353,7 @@ const writeReport = (
       noPlaceholderText: null,
       hasExecutedResult: null,
       passedEvidenceMatchesExecutionQueue: null,
+      passedEvidenceCoversExecutionQueue: null,
       queueCaptureManifestComplete,
       queueCurrentCaptureArtifactsComplete,
       queueEvidenceComplete,
@@ -383,6 +409,7 @@ const candidateChecks: Record<string, boolean | null> = {
   noPlaceholderText: false,
   hasExecutedResult: false,
   passedEvidenceMatchesExecutionQueue: false,
+  passedEvidenceCoversExecutionQueue: false,
   queueCaptureManifestComplete,
   queueCurrentCaptureArtifactsComplete,
   queueEvidenceComplete,
@@ -448,6 +475,20 @@ if (passedEvidenceOutsideExecutionQueue.length > 0) {
   );
 }
 candidateChecks.passedEvidenceMatchesExecutionQueue = true;
+const passedEvidenceMissingExecutionQueueEvidence = findPassedResultsMissingExecutionQueueEvidence(
+  candidateRecord as ManualResultCandidate,
+  requiredEvidenceByCase,
+);
+if (passedEvidenceMissingExecutionQueueEvidence.length > 0) {
+  const firstMissing = passedEvidenceMissingExecutionQueueEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result evidence must include every required native/manual execution queue artifact: ${firstMissing.caseId} ${firstMissing.evidencePath}`,
+    candidateChecks,
+    candidateSha256,
+  );
+}
+candidateChecks.passedEvidenceCoversExecutionQueue = true;
 
 if (!queueEvidenceComplete) {
   const missingQueueReason =

@@ -318,6 +318,30 @@ const findPassedEvidenceOutsideExecutionQueue = (
       .filter((evidencePath) => !allowedEvidence.has(evidencePath))
       .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
   });
+const requiredPassedEvidenceByCase = (manualPlan: ManualPlan, executionQueueReport: ExecutionQueueReport) =>
+  new Map(
+    manualPlan.cases.map((manualCase) => [
+      manualCase.id,
+      [
+        ...BASE_DEVICE_EVIDENCE,
+        `${DEVICE_EVIDENCE_DIR}/${manualCase.id}-notes.txt`,
+        ...(executionQueueReport.captureEvidenceManifest[manualCase.id] ?? []).flatMap((entry) => entry.expectedArtifacts),
+      ],
+    ]),
+  );
+const findPassedResultsMissingExecutionQueueEvidence = (
+  candidateResults: ManualResultCandidate,
+  requiredEvidenceByCase: Map<string, string[]>,
+) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const evidence = new Set(result.evidence);
+    return (requiredEvidenceByCase.get(result.caseId) ?? [])
+      .filter((evidencePath) => !evidence.has(evidencePath))
+      .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -382,6 +406,17 @@ if (passedEvidenceOutsideExecutionQueue.length > 0) {
   rejectCandidate(
     candidate,
     `candidate passed result evidence must be produced by the native/manual execution queue: ${firstMismatch.caseId} ${firstMismatch.evidencePath}`,
+  );
+}
+const passedEvidenceMissingExecutionQueueEvidence = findPassedResultsMissingExecutionQueueEvidence(
+  candidateRecord as ManualResultCandidate,
+  requiredPassedEvidenceByCase(manualPlan, queueReport),
+);
+if (passedEvidenceMissingExecutionQueueEvidence.length > 0) {
+  const firstMissing = passedEvidenceMissingExecutionQueueEvidence[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result evidence must include every required native/manual execution queue artifact: ${firstMissing.caseId} ${firstMissing.evidencePath}`,
   );
 }
 if (!queueEvidenceComplete) {

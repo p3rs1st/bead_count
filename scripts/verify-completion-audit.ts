@@ -7143,6 +7143,11 @@ assert.equal(
   false,
   "native manual result readiness candidate checks must reflect missing current capture artifact files",
 );
+assert.equal(
+  nativeManualResultReadinessReport.candidateChecks.passedEvidenceCoversExecutionQueue,
+  null,
+  "native manual result readiness no-op candidate checks must not claim passed evidence coverage without a candidate",
+);
 assert(
   nativeManualResultReadinessReport.commands.readinessCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&
     nativeManualResultReadinessReport.commands.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
@@ -7186,6 +7191,7 @@ const requiredReadinessNegativeCases = [
   "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
   "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
   "reject-incomplete-candidate-with-complete-queue",
+  "reject-passed-candidate-missing-execution-queue-evidence",
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-missing-candidate",
 ];
@@ -7201,6 +7207,16 @@ for (const requiredCase of requiredReadinessNegativeCases) {
     `native manual result readiness negative report must include ${requiredCase}`,
   );
 }
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-candidate-missing-execution-queue-evidence" &&
+      /candidate passed result evidence must include every required native\\\/manual execution queue artifact/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result readiness negative report must cover passed evidence missing required execution queue artifacts",
+);
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
@@ -7244,6 +7260,7 @@ assert(
     /queue-incomplete/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /capture-manifest-incomplete/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /capture-artifact-file-missing/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed evidence missing required native\/manual execution queue artifacts/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed evidence outside the native\/manual execution queue/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /resets the readiness report to no-op/.test(nativeManualResultReadinessNegativeReport.limitation),
@@ -7596,6 +7613,7 @@ const requiredApplyNegativeCases = [
   "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
   "rollback-incomplete-candidate-with-complete-queue",
   "rollback-after-postcheck-failure",
+  "reject-passed-candidate-missing-execution-queue-evidence",
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-missing-candidate",
 ];
@@ -7614,6 +7632,16 @@ for (const requiredCase of requiredApplyNegativeCases) {
 assert(
   nativeManualResultApplyNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-missing-execution-queue-evidence" &&
+      /candidate passed result evidence must include every required native\\\/manual execution queue artifact/.test(
+        caseResult.expectedError,
+      ),
+  ),
+  "native manual result apply negative report must cover passed evidence missing required execution queue artifacts",
+);
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "reject-passed-candidate-with-evidence-outside-execution-queue" &&
       /candidate passed result evidence must be produced by the native\\\/manual execution queue/.test(caseResult.expectedError),
   ),
@@ -7625,7 +7653,7 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence outside the native\/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
+  /rejects live, template, generated-draft, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&
