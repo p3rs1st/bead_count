@@ -520,6 +520,67 @@ const removePatternByIdResponsive = async (patterns: Pattern[], patternId: strin
   }
   return nextPatterns;
 };
+const backupImportMergeYieldInterval = 200;
+const waitForBackupImportMergeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const buildImportedInventoryDeltasResponsive = async (inventory: AccountData['inventory']) => {
+  const deltas: BeadDelta[] = [];
+  let total = 0;
+  for (let index = 0; index < inventory.length; index += 1) {
+    if (index > 0 && index % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    const item = inventory[index];
+    deltas.push({ mard: item.mard, coco: item.coco, delta: item.count });
+    total += item.count;
+  }
+  return { deltas, total };
+};
+const totalInventoryBeadsResponsive = async (inventory: AccountData['inventory']) => {
+  let total = 0;
+  for (let index = 0; index < inventory.length; index += 1) {
+    if (index > 0 && index % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    total += inventory[index].count;
+  }
+  return total;
+};
+const mergeBackupImportPatternsResponsive = async (restoredPatterns: Pattern[], currentPatterns: Pattern[]) => {
+  const mergedPatterns: Pattern[] = [];
+  let importedPatternTotal = 0;
+  let mergedPatternTotal = 0;
+  let processedRows = 0;
+  for (const pattern of restoredPatterns) {
+    if (processedRows > 0 && processedRows % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    mergedPatterns.push(pattern);
+    processedRows += 1;
+    for (const bead of pattern.beads) {
+      if (processedRows > 0 && processedRows % backupImportMergeYieldInterval === 0) {
+        await waitForBackupImportMergeYield();
+      }
+      importedPatternTotal += bead.count;
+      mergedPatternTotal += bead.count;
+      processedRows += 1;
+    }
+  }
+  for (const pattern of currentPatterns) {
+    if (processedRows > 0 && processedRows % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    mergedPatterns.push(pattern);
+    processedRows += 1;
+    for (const bead of pattern.beads) {
+      if (processedRows > 0 && processedRows % backupImportMergeYieldInterval === 0) {
+        await waitForBackupImportMergeYield();
+      }
+      mergedPatternTotal += bead.count;
+      processedRows += 1;
+    }
+  }
+  return { mergedPatterns, importedPatternTotal, mergedPatternTotal };
+};
 const getSaveDelayForTesting = () => {
   if (!isWeb || typeof window === 'undefined') {
     return 0;
@@ -2451,17 +2512,19 @@ export default function App() {
       let mergedInventory: AccountData['inventory'] = [];
       let mergedPatterns: Pattern[] = [];
       const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
-      const importedInventoryDeltas = imported.inventory.map((item) => ({ mard: item.mard, coco: item.coco, delta: item.count }));
+      const { deltas: importedInventoryDeltas, total: importedInventoryTotal } =
+        await buildImportedInventoryDeltasResponsive(imported.inventory);
       const nextInventory = await applyDeltasResponsive(currentData.inventory, importedInventoryDeltas);
+      const patternMerge = await mergeBackupImportPatternsResponsive(restoredPatterns, currentData.patterns);
       await updateActiveData((data) => ({
         inventory: mergedInventory = nextInventory,
-        patterns: mergedPatterns = [...restoredPatterns, ...data.patterns],
+        patterns: mergedPatterns = patternMerge.mergedPatterns,
       }));
-      const importedInventoryTotal = imported.inventory.reduce((sum, item) => sum + item.count, 0);
-      const importedPatternTotal = totalPatternsBeads(restoredPatterns);
+      const mergedInventoryTotal = await totalInventoryBeadsResponsive(mergedInventory);
+      const importedPatternTotal = patternMerge.importedPatternTotal;
       const backupImportSummary = `导入 ${imported.inventory.length} 色、${importedInventoryTotal} 个拼豆、${restoredPatterns.length} 张图纸、${importedPatternTotal} 个图纸用量。`;
       const backupImportTargetName = activeAccount?.name ?? '当前账号';
-      const backupImportMergedSummary = `已合并到 ${backupImportTargetName}，当前账号共 ${mergedInventory.length} 色、${totalInventoryBeads(mergedInventory)} 个拼豆、${mergedPatterns.length} 张图纸、${totalPatternsBeads(mergedPatterns)} 个图纸用量。`;
+      const backupImportMergedSummary = `已合并到 ${backupImportTargetName}，当前账号共 ${mergedInventory.length} 色、${mergedInventoryTotal} 个拼豆、${mergedPatterns.length} 张图纸、${patternMerge.mergedPatternTotal} 个图纸用量。`;
       const backupImportDetail = skippedPatternImageCount
         ? `${backupImportSummary}${backupImportMergedSummary}${skippedPatternImageCount} 张图纸图片未恢复，可重新导入图片。`
         : `${backupImportSummary}${backupImportMergedSummary}`;

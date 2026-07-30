@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T09:31:18.571Z",
+  "generatedAt": "2026-07-30T09:42:48.229Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,168 +8,168 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "03ecb397df8494d569bd9a5b88256853a4b4f1a4e10d27153af3978e81d5cded"
+      "sha256": "3bc35466c68340a1366b8c6970915fb0dc55f8f8c13609d7fe05faa1fa1c07e8"
     }
   ],
   "checkedControlCount": 32,
   "checkedControls": [
     {
-      "line": 2788,
+      "line": 2851,
       "label": "应用单色库存",
       "disabledCondition": "!hasSingleEditInput || isBusy"
     },
     {
-      "line": 2798,
+      "line": 2861,
       "label": "清空单色编辑",
       "disabledCondition": "!hasSingleEditInput || isBusy"
     },
     {
-      "line": 2860,
+      "line": 2923,
       "label": "编辑查询颜色",
       "disabledCondition": "!queryColor || isBusy"
     },
     {
-      "line": 2870,
+      "line": 2933,
       "label": "补齐查询颜色",
       "disabledCondition": "!queryColor || queryReplenishAmount <= 0 || isBusy"
     },
     {
-      "line": 2880,
+      "line": 2943,
       "label": "填入查询颜色图纸缺口到批量输入",
       "disabledCondition": "!queryColor || !queryPatternDemand?.combinedMissing || isBusy"
     },
     {
-      "line": 2890,
+      "line": 2953,
       "label": "清空查询颜色",
       "disabledCondition": "!hasQueryInput || isBusy"
     },
     {
-      "line": 3011,
+      "line": 3074,
       "label": "应用批量库存",
       "disabledCondition": "!hasBatchInput || isBusy"
     },
     {
-      "line": 3021,
+      "line": 3084,
       "label": "重置批量输入",
       "disabledCondition": "!hasBatchInput || isBusy"
     },
     {
-      "line": 3066,
+      "line": 3129,
       "label": "重置补货目标",
       "disabledCondition": "!canResetLowStockTarget || isBusy"
     },
     {
-      "line": 3166,
+      "line": 3229,
       "label": "清空库存搜索",
       "disabledCondition": "!hasInventorySearch || isBusy"
     },
     {
-      "line": 3281,
+      "line": 3344,
       "label": "清空图纸名称",
       "disabledCondition": "!patternName.trim() || isBusy"
     },
     {
-      "line": 3355,
+      "line": 3418,
       "label": "清空图纸搜索",
       "disabledCondition": "!hasPatternSearch || isBusy"
     },
     {
-      "line": 3371,
+      "line": 3434,
       "label": "填入当前筛选图纸合并缺口到批量输入",
       "disabledCondition": "!filteredPatternCombinedShortage.rows.length || isBusy"
     },
     {
-      "line": 3445,
+      "line": 3508,
       "label": "`${pattern.name} 明细`",
       "disabledCondition": "!canInspect || isBusy"
     },
     {
-      "line": 3455,
+      "line": 3518,
       "label": "`${pattern.name} 放大`",
       "disabledCondition": "!pattern.imageUri || isBusy"
     },
     {
-      "line": 3465,
+      "line": 3528,
       "label": "`${pattern.name} 重新识别`",
       "disabledCondition": "!canRerunRecognition || isBusy"
     },
     {
-      "line": 3475,
+      "line": 3538,
       "label": "`${pattern.name} 扣减`",
       "disabledCondition": "!canDeduct || isBusy"
     },
     {
-      "line": 3485,
+      "line": 3548,
       "label": "`${pattern.name} 回退`",
       "disabledCondition": "!canRollback || isBusy"
     },
     {
-      "line": 3495,
+      "line": 3558,
       "label": "`${pattern.name} 导出`",
       "disabledCondition": "!canInspect || isBusy"
     },
     {
-      "line": 3596,
+      "line": 3659,
       "label": "从数据概览填入低库存补货到批量输入",
       "disabledCondition": "lowStockReplenishTotal <= 0 || isBusy"
     },
     {
-      "line": 3687,
+      "line": 3750,
       "label": "清空账号搜索",
       "disabledCondition": "!hasAccountSearch || isBusy"
     },
     {
-      "line": 3746,
+      "line": 3809,
       "label": "清空重命名账号名称",
       "disabledCondition": "!editingAccountName.trim() || isBusy"
     },
     {
-      "line": 3768,
+      "line": 3831,
       "label": "保存重命名账号",
       "disabledCondition": "isRenameSaveDisabled"
     },
     {
-      "line": 3842,
+      "line": 3905,
       "label": "`${account.name} 删除`",
       "disabledCondition": "isOnlyAccount || isBusy"
     },
     {
-      "line": 3873,
+      "line": 3936,
       "label": "清空新账号名称",
       "disabledCondition": "!accountName.trim() || isBusy"
     },
     {
-      "line": 3884,
+      "line": 3947,
       "label": "创建账号并切换",
       "disabledCondition": "isAccountCreateDisabled"
     },
     {
-      "line": 4096,
+      "line": 4159,
       "label": "填入图纸缺口到批量输入",
       "disabledCondition": "isPatternShortageFillDisabled"
     },
     {
-      "line": 4107,
+      "line": 4170,
       "label": "确认扣减图纸库存",
       "disabledCondition": "isPatternDeductConfirmDisabled"
     },
     {
-      "line": 4118,
+      "line": 4181,
       "label": "强制扣减图纸库存到零",
       "disabledCondition": "isPatternForceDeductDisabled"
     },
     {
-      "line": 4151,
+      "line": 4214,
       "label": "确认回退图纸库存",
       "disabledCondition": "isPatternRollbackConfirmDisabled"
     },
     {
-      "line": 4183,
+      "line": 4246,
       "label": "确认删除图纸",
       "disabledCondition": "isPatternDeleteConfirmDisabled"
     },
     {
-      "line": 4215,
+      "line": 4278,
       "label": "确认删除账号",
       "disabledCondition": "isAccountDeleteConfirmDisabled"
     }

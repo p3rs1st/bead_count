@@ -986,7 +986,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 13,
+    sourceCheckCount: 16,
   },
   {
     id: "pattern-export",
@@ -1193,6 +1193,12 @@ const expectedFileTaskResponsivenessEvidence = [
     operation: "pattern recognition, deduct, rollback, and delete saves update large pattern lists through yielding responsive helpers",
     sourceFile: "App.tsx",
     sourceCheckCount: 10,
+  },
+  {
+    id: "backup-import-merge",
+    operation: "backup import save preparation builds inventory deltas, merged pattern lists, and summary totals through yielding helpers",
+    sourceFile: "App.tsx",
+    sourceCheckCount: 11,
   },
   {
     id: "startup-state-normalize",

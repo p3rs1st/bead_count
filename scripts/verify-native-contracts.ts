@@ -102,7 +102,7 @@ const checks = [
   {
     name: "file operations yield during heavy import and export work",
     file: "src/lib/files.ts, src/lib/inventory.ts, App.tsx",
-    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, inventory delta application, and pattern-list saves include cooperative task yields",
+    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, backup import merge prep, inventory delta application, and pattern-list saves include cooperative task yields",
     pass: /const waitForFileTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(filesSource) &&
       /parseExcelDeltasBase64WithRowYield[\s\S]*?XLSX\.read[\s\S]*?sheet_to_json[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
       /parseExcelDeltasBase64Responsive[\s\S]*?return parseExcelDeltasBase64WithRowYield\(base64\)/.test(filesSource) &&
@@ -124,6 +124,11 @@ const checks = [
       /deductPattern[\s\S]*?await buildPatternDeductDeltasResponsive\(pattern, currentData\.inventory, force\)[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, deductedDeltas\)/.test(appSource) &&
       /rollbackPattern[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, rollbackDeltas\)/.test(appSource) &&
       /onImportBackup[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, importedInventoryDeltas\)/.test(appSource) &&
+      /const waitForBackupImportMergeYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(appSource) &&
+      /buildImportedInventoryDeltasResponsive[\s\S]*?backupImportMergeYieldInterval[\s\S]*?await waitForBackupImportMergeYield\(\)/.test(appSource) &&
+      /totalInventoryBeadsResponsive[\s\S]*?backupImportMergeYieldInterval[\s\S]*?await waitForBackupImportMergeYield\(\)/.test(appSource) &&
+      /mergeBackupImportPatternsResponsive[\s\S]*?backupImportMergeYieldInterval[\s\S]*?mergedPatternTotal[\s\S]*?await waitForBackupImportMergeYield\(\)/.test(appSource) &&
+      /onImportBackup[\s\S]*?await buildImportedInventoryDeltasResponsive\(imported\.inventory\)[\s\S]*?await mergeBackupImportPatternsResponsive\(restoredPatterns, currentData\.patterns\)[\s\S]*?await totalInventoryBeadsResponsive\(mergedInventory\)/.test(appSource) &&
       /const waitForPatternListTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(appSource) &&
       /replacePatternByIdResponsive[\s\S]*?patternListTaskYieldInterval[\s\S]*?await waitForPatternListTaskYield\(\)/.test(appSource) &&
       /removePatternByIdResponsive[\s\S]*?patternListTaskYieldInterval[\s\S]*?await waitForPatternListTaskYield\(\)/.test(appSource) &&
