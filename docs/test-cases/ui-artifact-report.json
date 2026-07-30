@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T17:49:35.273Z",
+  "generatedAt": "2026-07-30T17:57:44.525Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "08805734df3b037f4b3dcbc3801ed090b017fe5cf5c41379472272c4beb2f58e"
+      "sha256": "87fa1289c417cbb5061db5c0b52a52d12de86da21dc78848c03e8fba17cabd63"
     },
     {
       "file": "App.tsx",
-      "sha256": "9436c87cb5ba2fe71c20b3dc6dc16be4313ccd674c34e8b792479a60b0fc077f"
+      "sha256": "c44ae1bd2ceb616b71e3a25268f1a70140e58e64f5e69492addf146a6d29ac70"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -932,7 +932,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 21
+        "sourceCheckCount": 25
       },
       {
         "id": "pattern-import",
@@ -1155,7 +1155,7 @@
       {
         "id": "busy-live-region",
         "requirement": "busy state is announced with visible progress feedback while long actions are running",
-        "sourceCheckCount": 7
+        "sourceCheckCount": 9
       },
       {
         "id": "notice-live-region",

@@ -847,6 +847,10 @@ const busyProtectedActionCoverage = [
     sourceChecks: [
       "const busyRef = useRef('');",
       "const isActionBusy = () => Boolean(busyRef.current || busy);",
+      "const busyStatusText = busy ? `正在处理：${busy}` : '';",
+      "const busyProgressAccessibilityLabel = busyStatusText;",
+      "accessibilityLabel={busyProgressAccessibilityLabel}",
+      "{busyStatusText}",
       "const notifyActionBusy = () =>",
       "notify('正在处理', `${label}进行中，请稍后再试。`, 'info');",
       "const isActionBlockedByBusy = () =>",
@@ -1394,8 +1398,10 @@ const accessibilityStateCoverage = [
     id: "busy-live-region",
     requirement: "busy state is announced with visible progress feedback while long actions are running",
     sourceChecks: [
-      "accessibilityLabel={`正在处理：${busy}`}",
-      "{`正在处理：${busy}`}",
+      "const busyStatusText = busy ? `正在处理：${busy}` : '';",
+      "const busyProgressAccessibilityLabel = busyStatusText;",
+      "accessibilityLabel={busyProgressAccessibilityLabel}",
+      "{busyStatusText}",
       'accessibilityLiveRegion="polite"',
       'accessibilityRole="progressbar"',
       '<ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />',

@@ -1610,6 +1610,8 @@ export default function App() {
   const [deleteAccountId, setDeleteAccountId] = useState<string | null>(null);
   const busyRef = useRef('');
   const isBusy = Boolean(busy);
+  const busyStatusText = busy ? `正在处理：${busy}` : '';
+  const busyProgressAccessibilityLabel = busyStatusText;
   const isActionBusy = () => Boolean(busyRef.current || busy);
   const resetPatternDetailWindow = () => {
     setVisiblePatternDetailCount(patternDetailInitialVisibleCount);
@@ -3637,14 +3639,14 @@ export default function App() {
         </View>
         {busy ? (
           <View
-            accessibilityLabel={`正在处理：${busy}`}
+            accessibilityLabel={busyProgressAccessibilityLabel}
             accessibilityLiveRegion="polite"
             accessibilityRole="progressbar"
             style={styles.busyPill}
           >
             <ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />
             <Text style={styles.busy}>
-              {`正在处理：${busy}`}
+              {busyStatusText}
             </Text>
           </View>
         ) : null}
