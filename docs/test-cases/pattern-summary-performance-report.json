@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T11:52:14.487Z",
+  "generatedAt": "2026-07-30T11:59:14.944Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "9c81714b987117300cf42d9d74253129fee890ed318b1d435088b41a570000ff"
+      "sha256": "b7de0999f1289c38eb336221a3e414856e6b759ca47615342eda4dfe26edc001"
     },
     {
       "file": "App.tsx",
-      "sha256": "ba78d5fa68691904441d7eb73b3a7fbaa9692832a2c34d16f047c64067024055"
+      "sha256": "a1777eafb136b33f3680b6ed84385145e2fbc4e6412e6e94dd61d37f6d096b40"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -47,11 +47,12 @@
     },
     {
       "id": "active-pattern-filter-map-reuse",
-      "requirement": "Pattern filter counts, filtered lists, shortage previews, and pattern dialogs reuse the active inventory count map.",
+      "requirement": "Pattern filter counts, filtered lists, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped paths.",
       "evidence": [
         "patternMatchesFilterFromMap takes the shared inventory map",
         "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
-        "combined shortage, selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
+        "combined shortage uses buildFilteredPatternCombinedShortage instead of chained filter/map/reduce work while typing",
+        "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
         "pattern cards use a lightweight summary instead of building full shortage rows in render",
         "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
         "deduct dialog preparation builds preview and shortage rows through a yielding helper after busy state is visible",
@@ -80,6 +81,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 62,
+  "checkedSnippetCount": 67,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

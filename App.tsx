@@ -284,6 +284,59 @@ const buildQueryPatternDemand = (
   };
 };
 
+const buildFilteredPatternCombinedShortage = (
+  patterns: Pattern[],
+  inventoryMap: Map<string, number>,
+  totalBeads: number,
+) => {
+  const demand = new Map<string, { mard: string; coco: string; required: number }>();
+  let activePatternCount = 0;
+  for (const pattern of patterns) {
+    if (!canDeductPattern(pattern)) {
+      continue;
+    }
+    activePatternCount += 1;
+    for (const bead of pattern.beads) {
+      const key = `${normalizeMardCode(bead.mard)}::${normalizeCocoCode(bead.coco)}`;
+      const current = demand.get(key);
+      if (current) {
+        current.required += bead.count;
+        continue;
+      }
+      demand.set(key, {
+        mard: bead.mard,
+        coco: bead.coco,
+        required: bead.count,
+      });
+    }
+  }
+
+  const rows: Array<{ mard: string; coco: string; required: number; available: number; missing: number }> = [];
+  let missingTotal = 0;
+  for (const item of demand.values()) {
+    const available = getMappedInventoryCount(inventoryMap, item);
+    const missing = Math.max(0, item.required - available);
+    if (missing <= 0) {
+      continue;
+    }
+    missingTotal += missing;
+    rows.push({
+      ...item,
+      available,
+      missing,
+    });
+  }
+  rows.sort((left, right) => right.missing - left.missing || compareInventoryByMard(left, right));
+  return {
+    activePatternCount,
+    colorCount: rows.length,
+    missingTotal,
+    afterRefillTotal: totalBeads + missingTotal,
+    first: rows[0],
+    rows,
+  };
+};
+
 const buildPatternActionDialogDataResponsive = async (
   pattern: Pattern,
   inventoryMap: Map<string, number>,
@@ -1346,40 +1399,7 @@ export default function App() {
   const canShowMorePatterns = hiddenFilteredPatternCount > 0;
   const canCollapsePatterns = visiblePatterns.length > patternListInitialVisibleCount;
   const filteredPatternCombinedShortage = useMemo(() => {
-    const demand = new Map<string, { mard: string; coco: string; required: number }>();
-    filteredPatterns
-      .filter(canDeductPattern)
-      .forEach((pattern) => {
-        pattern.beads.forEach((bead) => {
-          const key = `${normalizeMardCode(bead.mard)}::${normalizeCocoCode(bead.coco)}`;
-          const current = demand.get(key);
-          demand.set(key, {
-            mard: bead.mard,
-            coco: bead.coco,
-            required: (current?.required ?? 0) + bead.count,
-          });
-        });
-      });
-    const rows = Array.from(demand.values())
-      .map((item) => {
-        const available = getMappedInventoryCount(activeInventoryCountMap, item);
-        return {
-          ...item,
-          available,
-          missing: Math.max(0, item.required - available),
-        };
-      })
-      .filter((item) => item.missing > 0)
-      .sort((left, right) => right.missing - left.missing || compareInventoryByMard(left, right));
-    const missingTotal = rows.reduce((sum, item) => sum + item.missing, 0);
-    return {
-      activePatternCount: filteredPatterns.filter(canDeductPattern).length,
-      colorCount: rows.length,
-      missingTotal,
-      afterRefillTotal: totalBeads + missingTotal,
-      first: rows[0],
-      rows,
-    };
+    return buildFilteredPatternCombinedShortage(filteredPatterns, activeInventoryCountMap, totalBeads);
   }, [activeInventoryCountMap, filteredPatterns, totalBeads]);
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
   const matchingPatternCoco = filteredPatterns
