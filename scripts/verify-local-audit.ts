@@ -224,6 +224,12 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-bundle-report.json"],
   },
   {
+    id: "native-direct-build-attempt",
+    command: "npm run test:native-direct-build-attempt",
+    purpose: "Record direct Android prebuild and APK build feasibility.",
+    requiredArtifacts: ["docs/test-cases/native-direct-build-attempt-report.json"],
+  },
+  {
     id: "native-launch-attempt",
     command: "npm run test:native-launch-attempt",
     purpose: "Record the bounded Android emulator app launch attempt and its blocker result.",
@@ -246,12 +252,6 @@ const steps: Step[] = [
     command: "npm run test:native-fixture-staging",
     purpose: "Stage native/manual test fixtures onto a connected Android target, or record the current no-device blocker.",
     requiredArtifacts: ["docs/test-cases/native-fixture-staging-report.json"],
-  },
-  {
-    id: "native-direct-build-attempt",
-    command: "npm run test:native-direct-build-attempt",
-    purpose: "Record direct Android prebuild and APK build feasibility.",
-    requiredArtifacts: ["docs/test-cases/native-direct-build-attempt-report.json"],
   },
   {
     id: "native-app-launch-prep",

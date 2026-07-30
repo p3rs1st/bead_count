@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -10,6 +11,11 @@ type RunResult = {
   signal: NodeJS.Signals | null;
   stdoutTail: string[];
   stderrTail: string[];
+};
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -240,8 +246,31 @@ const HEADLESS_QUICK_UI_CAPTURE_RUNTIME_FILES = {
   finalStatus: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-final-status.txt"),
   cleanup: headlessQuickUiCaptureRuntimeFile("android-api35-headless-quick-ui-capture-cleanup.txt"),
 };
+const sourceSnapshotPaths = [
+  "scripts/verify-native-launch-attempt.ts",
+  "App.tsx",
+  "index.ts",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+  "docs/test-cases/native-direct-build-attempt-report.json",
+] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 const localLibPath = () => {
   const result = spawnSync("bash", ["-lc", "find /data00/home/liucaiyu/Android/Sdk/local-libs -type d -path '*/usr/lib/x86_64-linux-gnu*' 2>/dev/null | paste -sd: -"], {
     cwd: process.cwd(),
@@ -1220,6 +1249,7 @@ const headlessQuickUiCaptureAttempt = {
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
+  sourceSnapshots: buildSourceSnapshots(),
   sdk: {
     root: SDK_ROOT,
     localLibsPresent: existsSync(path.join(SDK_ROOT, "local-libs")),

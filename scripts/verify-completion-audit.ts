@@ -267,6 +267,22 @@ const expectedNativeBundleSourceSnapshotFiles = [
   "src/lib/storage.ts",
   "src/lib/types.ts",
 ] as const;
+const expectedNativeLaunchAttemptSourceSnapshotFiles = [
+  "scripts/verify-native-launch-attempt.ts",
+  "App.tsx",
+  "index.ts",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+  "docs/test-cases/native-direct-build-attempt-report.json",
+] as const;
 const expectedWebVisualReviewSourceSnapshotFiles = [
   "scripts/verify-web-visual-review.ts",
   "docs/test-cases/web-visual-review.json",
@@ -344,11 +360,11 @@ const expectedLocalAuditSteps = [
   { id: "native-contracts", command: "npm run test:native-contracts" },
   { id: "native-file-helpers", command: "npm run test:native-file-helpers" },
   { id: "native-bundles", command: "npm run test:native-bundles" },
+  { id: "native-direct-build-attempt", command: "npm run test:native-direct-build-attempt" },
   { id: "native-launch-attempt", command: "npm run test:native-launch-attempt" },
   { id: "native-unblocker", command: "npm run test:native-unblocker" },
   { id: "native-device-evidence", command: "npm run test:native-device-evidence" },
   { id: "native-fixture-staging", command: "npm run test:native-fixture-staging" },
-  { id: "native-direct-build-attempt", command: "npm run test:native-direct-build-attempt" },
   { id: "native-app-launch-prep", command: "npm run test:native-app-launch-prep" },
   { id: "native-case-evidence", command: "npm run test:native-case-evidence" },
   { id: "native-case-evidence-negative", command: "npm run test:native-case-evidence-negative" },
@@ -2447,6 +2463,7 @@ const nativeBundleReport = JSON.parse(readText("docs/test-cases/native-bundle-re
   limitation: string;
 };
 const nativeLaunchAttemptReport = JSON.parse(readText("docs/test-cases/native-launch-attempt-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   sdk: {
     api30PlatformInstalled: boolean;
@@ -5331,6 +5348,11 @@ for (const exportedBundle of nativeBundleReport.exports) {
 assert(
   /does not install or launch the app/.test(nativeBundleReport.limitation),
   "native bundle limitation must keep runtime execution gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native launch attempt report",
+  nativeLaunchAttemptReport.sourceSnapshots,
+  expectedNativeLaunchAttemptSourceSnapshotFiles,
 );
 assert.equal(nativeLaunchAttemptReport.passed, true, "native launch attempt report must pass");
 assert.equal(nativeLaunchAttemptReport.sdk.api30PlatformInstalled, true, "native launch attempt must record API 30 platform");
@@ -10735,6 +10757,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeAppLaunchPrep",
   "nativeFileHelper",
   "nativeBundle",
+  "nativeLaunchAttempt",
   "nativeDirectBuildAttempt",
   "nativeCaseEvidenceCapture",
   "nativeCaseEvidenceNegative",
@@ -10821,6 +10844,7 @@ const report = {
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
       nativeFileHelper: nativeFileHelperReport.sourceSnapshots,
       nativeBundle: nativeBundleReport.sourceSnapshots,
+      nativeLaunchAttempt: nativeLaunchAttemptReport.sourceSnapshots,
       nativeDirectBuildAttempt: nativeDirectBuildAttemptReport.sourceSnapshots,
       nativeCaseEvidenceCapture: nativeCaseEvidenceCaptureReport.sourceSnapshots,
       nativeCaseEvidenceNegative: nativeCaseEvidenceNegativeReport.sourceSnapshots,
