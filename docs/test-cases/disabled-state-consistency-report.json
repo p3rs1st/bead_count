@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-30T20:35:01.488Z",
+  "generatedAt": "2026-07-30T20:44:41.788Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-disabled-state-consistency.ts",
-      "sha256": "c08aae2239b1b8f032cc94456ce977a0d721ee747416bdd69ba5954189eae545"
+      "sha256": "91a48354b8c2ffd499e30af7e5f55b247d4512058b390556ac65cb9644346358"
     },
     {
       "file": "App.tsx",
@@ -113,13 +113,13 @@
       "line": 4262,
       "label": "showMoreInventoryAccessibilityLabel",
       "disabledCondition": "isShowMoreInventoryDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4274,
       "label": "收起库存列表",
       "disabledCondition": "isCollapseInventoryDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4312,
@@ -197,13 +197,13 @@
       "line": 4559,
       "label": "showMorePatternsAccessibilityLabel",
       "disabledCondition": "isShowMorePatternsDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4571,
       "label": "收起图纸列表",
       "disabledCondition": "isCollapsePatternsDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4627,
@@ -257,19 +257,19 @@
       "line": 4812,
       "label": "accountMainAccessibilityLabel",
       "disabledCondition": "isAccountMainDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4846,
       "label": "`${account.name} 从账号卡片填入低库存补货到批量输入`",
       "disabledCondition": "isAccountLowStockFillDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4857,
       "label": "`${account.name} 重命名`",
       "disabledCondition": "isAccountRenameDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4867,
@@ -281,13 +281,13 @@
       "line": 4890,
       "label": "showMoreAccountsAccessibilityLabel",
       "disabledCondition": "isShowMoreAccountsDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4902,
       "label": "收起账号列表",
       "disabledCondition": "isCollapseAccountsDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 4930,
@@ -335,13 +335,13 @@
       "line": 5086,
       "label": "showMorePatternDetailAccessibilityLabel",
       "disabledCondition": "isShowMorePatternDetailRowsDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 5104,
       "label": "收起图纸明细",
       "disabledCondition": "isCollapsePatternDetailRowsDisabled",
-      "kind": "busy-only"
+      "kind": "complex"
     },
     {
       "line": 5173,
@@ -411,8 +411,8 @@
     }
   ],
   "checkedControlBreakdown": {
-    "complex": 33,
-    "busyOnly": 33,
+    "complex": 44,
+    "busyOnly": 22,
     "dynamicTextColorExceptions": 1
   },
   "dynamicTextColorExceptions": [

@@ -963,7 +963,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出库存", "生成库存表", "准备库存文件", "保存库存文件", "分享库存文件"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceCheckCount: 14,
+    sourceCheckCount: 17,
   },
   {
     id: "inventory-mutating-actions",
@@ -979,7 +979,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出数据", "打包备份", "准备备份文件", "保存备份", "分享备份"],
     disabledControl: "导出完整数据备份",
     completionFeedback: "导出完整数据备份完成",
-    sourceCheckCount: 18,
+    sourceCheckCount: 21,
   },
   {
     id: "backup-import",
@@ -987,7 +987,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 16,
+    sourceCheckCount: 19,
   },
   {
     id: "pattern-export",
@@ -1250,7 +1250,7 @@ const expectedLowStockTargetValidationEvidence = [
     ],
     checkedItem:
       "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
-    sourceCheckCount: 14,
+    sourceCheckCount: 17,
     absentSourceCheckCount: 5,
     reportCount: 4,
   },

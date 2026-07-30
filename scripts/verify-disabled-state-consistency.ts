@@ -40,6 +40,11 @@ const disabledStateAliases = new Map(
     normalizeExpression(match[2]),
   ]),
 );
+const busyOnlyAliasControls = new Set([
+  "isInventoryExportDisabled",
+  "isBackupExportDisabled",
+  "isBackupImportDisabled",
+]);
 
 const extractBracedExpression = (block: string, marker: string) => {
   const start = block.indexOf(marker);
@@ -90,7 +95,8 @@ for (const { block, line } of pressableBlocks) {
   const hasComplexCondition =
     /[!|&?:<>]/u.test(disabledCondition) || /^is[A-Z][A-Za-z0-9]*Disabled$/u.test(disabledCondition);
   const hasBusyOnlyCondition =
-    normalizedDisabled === "isBusy" || disabledStateAliases.get(normalizedDisabled) === "isBusy";
+    normalizedDisabled === "isBusy" ||
+    (busyOnlyAliasControls.has(normalizedDisabled) && disabledStateAliases.get(normalizedDisabled) === "isBusy");
   if (!hasComplexCondition && !hasBusyOnlyCondition) {
     continue;
   }
