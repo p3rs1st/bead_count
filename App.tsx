@@ -2098,6 +2098,15 @@ export default function App() {
     )
     : '';
   const showMorePatternDetailText = `显示更多 ${Math.min(patternDetailVisibleBatchSize, hiddenSelectedPatternRowCount)} 色`;
+  const patternDetailUsageText = selectedPatternDetail
+    ? `${selectedPatternDetail.colorCount} 色 / ${selectedPatternDetail.total} 个`
+    : '';
+  const patternDetailStockStatusText = selectedPatternDetail?.shortageCount
+    ? `缺 ${selectedPatternDetail.shortageCount} 色 / ${selectedPatternDetail.missingTotal} 个`
+    : '库存充足';
+  const patternDetailAfterRefillText = selectedPatternDetail?.shortageCount
+    ? `补齐后库存 ${selectedPatternDetail.afterRefillTotal} 个`
+    : '';
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -4842,18 +4851,16 @@ export default function App() {
                 <View style={styles.patternDetailSummaryPanel} accessibilityLabel="图纸明细用量摘要">
                   <View style={styles.dataSummaryItem}>
                     <Text style={styles.dataSummaryLabel}>总用量</Text>
-                    <Text style={styles.dataSummaryValue}>{selectedPatternDetail.colorCount} 色 / {selectedPatternDetail.total} 个</Text>
+                    <Text style={styles.dataSummaryValue}>{patternDetailUsageText}</Text>
                   </View>
                   <View style={styles.dataSummaryItem}>
                     <Text style={styles.dataSummaryLabel}>库存状态</Text>
                     <Text style={selectedPatternDetail.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}>
-                      {selectedPatternDetail.shortageCount
-                        ? `缺 ${selectedPatternDetail.shortageCount} 色 / ${selectedPatternDetail.missingTotal} 个`
-                        : '库存充足'}
+                      {patternDetailStockStatusText}
                     </Text>
                     {selectedPatternDetail.shortageCount ? (
                       <Text style={styles.itemMeta}>
-                        补齐后库存 {selectedPatternDetail.afterRefillTotal} 个
+                        {patternDetailAfterRefillText}
                       </Text>
                     ) : null}
                   </View>
