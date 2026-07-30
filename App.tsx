@@ -77,6 +77,8 @@ const inventoryListInitialVisibleCount = 48;
 const inventoryListVisibleBatchSize = 48;
 const patternListInitialVisibleCount = 10;
 const patternListVisibleBatchSize = 10;
+const accountListInitialVisibleCount = 12;
+const accountListVisibleBatchSize = 12;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   if (status === 'success') {
@@ -1318,6 +1320,7 @@ export default function App() {
   const [patternError, setPatternError] = useState('');
   const [accountName, setAccountName] = useState('');
   const [accountSearch, setAccountSearch] = useState('');
+  const [visibleAccountCount, setVisibleAccountCount] = useState(accountListInitialVisibleCount);
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
   const [selectedPatternDetailData, setSelectedPatternDetailData] = useState<PatternDetailData | null>(null);
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
@@ -1578,6 +1581,18 @@ export default function App() {
     }
     setVisiblePatternCount(patternListInitialVisibleCount);
   };
+  const showMoreAccounts = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));
+  };
+  const collapseAccountList = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setVisibleAccountCount(accountListInitialVisibleCount);
+  };
 
   const onSingleMardChange = (value: string) => {
     if (!value.trim()) {
@@ -1751,6 +1766,16 @@ export default function App() {
     ),
     [state, accountSearchTerm, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch],
   );
+  useEffect(() => {
+    setVisibleAccountCount(accountListInitialVisibleCount);
+  }, [activeAccountId, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch]);
+  const visibleAccounts = useMemo(
+    () => filteredAccounts.slice(0, visibleAccountCount),
+    [filteredAccounts, visibleAccountCount],
+  );
+  const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);
+  const canShowMoreAccounts = hiddenFilteredAccountCount > 0;
+  const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;
   const accountSummaryText = state
     ? hasAccountSearch
       ? `当前搜索：${accountSearchTerm} · ${filteredAccounts.length} / ${state.accounts.length} 个账号`
@@ -4122,8 +4147,9 @@ export default function App() {
               {accountSummaryText}
             </Text>
             {filteredAccounts.length ? (
-              <View style={styles.accountList} accessibilityLabel="当前账号列表">
-                {filteredAccounts.map((accountRow) => {
+              <View style={styles.windowedListWrap}>
+                <View style={styles.accountList} accessibilityLabel="当前账号列表">
+                  {visibleAccounts.map((accountRow) => {
               const { account, searchMatchText: accountSearchMatchText } = accountRow;
               const isEditing = editingAccountId === account.id;
               const isRenameSaveDisabled = !editingAccountName.trim() || isBusy;
@@ -4268,7 +4294,40 @@ export default function App() {
                   )}
                 </View>
               );
-                })}
+                  })}
+                </View>
+                <View style={styles.windowedListControls} accessibilityLabel="当前账号列表显示控制">
+                  <Text style={styles.windowedListSummaryText}>
+                    已显示 {visibleAccounts.length} / {filteredAccounts.length} 个账号
+                    {hiddenFilteredAccountCount ? `，还有 ${hiddenFilteredAccountCount} 个账号未挂载` : ''}
+                  </Text>
+                  <View style={styles.windowedListButtons}>
+                    {canShowMoreAccounts ? (
+                      <Pressable
+                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityLabel={`显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`}
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        onPress={showMoreAccounts}
+                      >
+                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>显示更多</Text>
+                      </Pressable>
+                    ) : null}
+                    {canCollapseAccounts ? (
+                      <Pressable
+                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityLabel="收起账号列表"
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        onPress={collapseAccountList}
+                      >
+                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>收起</Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                </View>
               </View>
             ) : (
               <Text style={styles.emptyText}>当前搜索下没有账号。</Text>

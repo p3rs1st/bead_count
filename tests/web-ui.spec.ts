@@ -350,6 +350,11 @@ const windowedListState = {
   activeAccountId: "acct_windowed_lists",
   accounts: [
     { id: "acct_windowed_lists", name: "长列表账号", createdAt: "2026-07-27T00:00:00.000Z" },
+    ...Array.from({ length: 13 }, (_, index) => ({
+      id: `acct_windowed_extra_${index + 1}`,
+      name: `窗口账号${String(index + 2).padStart(2, "0")}`,
+      createdAt: "2026-07-27T00:00:00.000Z",
+    })),
   ],
   dataByAccount: {
     acct_windowed_lists: {
@@ -382,6 +387,12 @@ const windowedListState = {
         },
       })),
     },
+    ...Object.fromEntries(
+      Array.from({ length: 13 }, (_, index) => [
+        `acct_windowed_extra_${index + 1}`,
+        { inventory: [], patterns: [] },
+      ]),
+    ),
   },
 };
 
@@ -1158,6 +1169,22 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await page.getByRole("button", { name: "收起图纸列表" }).click();
   await expect(patternDisplayControls).toContainText("已显示 10 / 12 张");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
+
+  await page.getByText("账号", { exact: true }).click();
+  const accountSearchSummary = page.getByLabel("当前账号搜索摘要");
+  const currentAccountList = page.getByLabel("当前账号列表");
+  const accountDisplayControls = page.getByLabel("当前账号列表显示控制");
+  await expect(accountSearchSummary).toContainText("共 14 个账号");
+  await expect(accountDisplayControls).toContainText("已显示 12 / 14 个账号");
+  await expect(accountDisplayControls).toContainText("还有 2 个账号未挂载");
+  await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "显示更多账号，剩余 2 个" }).click();
+  await expect(accountDisplayControls).toContainText("已显示 14 / 14 个账号");
+  await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "收起账号列表" }).click();
+  await expect(accountDisplayControls).toContainText("已显示 12 / 14 个账号");
+  await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);
 });
 
 test("single and batch inventory edits plus account creation work from UI controls", async ({ page }, testInfo) => {

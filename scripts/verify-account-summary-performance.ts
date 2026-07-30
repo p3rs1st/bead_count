@@ -20,6 +20,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-account-summary-performance.ts",
   "App.tsx",
   "scripts/verify-pattern-summary-performance.ts",
+  "tests/web-ui.spec.ts",
 ] as const;
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
@@ -33,6 +34,7 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
 
 const appSource = readText("App.tsx");
 const patternSummaryVerifierSource = readText("scripts/verify-pattern-summary-performance.ts");
+const webTestSource = readText("tests/web-ui.spec.ts");
 
 const assertIncludes = (source: string, snippet: string, label: string) => {
   assert(source.includes(snippet), `${label} is missing snippet: ${snippet}`);
@@ -73,6 +75,17 @@ const checks: Check[] = [
     ],
   },
   {
+    id: "account-list-windowing",
+    requirement: "Long account lists render in expandable windows instead of mounting every filtered account row at once.",
+    evidence: [
+      "account list has initial and incremental visible-count constants",
+      "visibleAccounts slices filteredAccounts by visibleAccountCount",
+      "account JSX renders visibleAccounts instead of filteredAccounts",
+      "show-more and collapse controls expose remaining account counts",
+      "Web UI tests cover account list expansion and collapse with more than the initial visible count",
+    ],
+  },
+  {
     id: "pattern-verifier-updated",
     requirement: "The existing pattern summary verifier now pins account cards to the memoized account summary path.",
     evidence: [
@@ -96,11 +109,27 @@ assertIncludes(appSource, "const accountById = useMemo(", "memoized account id m
 assertIncludes(appSource, "() => new Map((state?.accounts ?? []).map((account) => [account.id, account]))", "memoized account id map");
 assertIncludes(appSource, "const activeAccount = accountById.get(activeAccountId);", "memoized account id map");
 assertIncludes(appSource, "const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;", "memoized account id map");
+assertIncludes(appSource, "const accountListInitialVisibleCount = 12;", "account list windowing");
+assertIncludes(appSource, "const accountListVisibleBatchSize = 12;", "account list windowing");
+assertIncludes(appSource, "const [visibleAccountCount, setVisibleAccountCount] = useState(accountListInitialVisibleCount);", "account list windowing");
 assertIncludes(appSource, "const buildFilteredAccountRows = (", "precomputed account search rows");
 assertIncludes(appSource, "const searchMatchText = hasSearch", "precomputed account search rows");
 assertIncludes(appSource, "if (hasSearch && !searchMatchText) {", "precomputed account search rows");
 assertIncludes(appSource, "const filteredAccounts = useMemo(", "precomputed account search rows");
 assertIncludes(appSource, "() => buildFilteredAccountRows(", "precomputed account search rows");
+assertIncludes(appSource, "setVisibleAccountCount(accountListInitialVisibleCount);", "account list windowing");
+assertIncludes(appSource, "const visibleAccounts = useMemo(", "account list windowing");
+assertIncludes(appSource, "() => filteredAccounts.slice(0, visibleAccountCount)", "account list windowing");
+assertIncludes(appSource, "const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);", "account list windowing");
+assertIncludes(appSource, "const canShowMoreAccounts = hiddenFilteredAccountCount > 0;", "account list windowing");
+assertIncludes(appSource, "const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
+assertIncludes(appSource, "setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));", "account list windowing");
+assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");
+assertIncludes(appSource, "{visibleAccounts.map((accountRow) => {", "account list windowing");
+assertIncludes(appSource, "accessibilityLabel=\"当前账号列表显示控制\"", "account list windowing");
+assertIncludes(appSource, "已显示 {visibleAccounts.length} / {filteredAccounts.length} 个账号", "account list windowing");
+assertIncludes(appSource, "显示更多账号，剩余 ${hiddenFilteredAccountCount} 个", "account list windowing");
+assertIncludes(appSource, "accessibilityLabel=\"收起账号列表\"", "account list windowing");
 assertIncludes(appSource, "const { account, searchMatchText: accountSearchMatchText } = accountRow;", "precomputed account search rows");
 assertIncludes(appSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "account row summary reuse");
 assertIncludes(appSource, "if (!accountCardSummary) {\n                return null;\n              }", "account row summary reuse");
@@ -115,12 +144,17 @@ assertExcludes(appSource, "const activeAccount = state?.accounts.find((account) 
 assertExcludes(appSource, "const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;", "old delete account lookup");
 assertExcludes(appSource, "const filteredAccounts = useMemo(\n    () => state?.accounts.filter((account) => {", "old account filter scan");
 assertExcludes(appSource, "const accountSearchMatchText = hasAccountSearch\n                ? describeAccountSearchMatch(", "account render search scan");
+assertExcludes(appSource, "{filteredAccounts.map((accountRow) => {", "account list full render");
 assertIncludes(patternSummaryVerifierSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "pattern summary verifier account path");
 assertIncludes(patternSummaryVerifierSource, "const accountPatternSummary = accountCardSummary.patternSummary;", "pattern summary verifier account path");
 assertIncludes(patternSummaryVerifierSource, "const accountLowStock = accountCardSummary.lowStock;", "pattern summary verifier account path");
 assertIncludes(patternSummaryVerifierSource, "const accountTotalBeads = accountCardSummary.totalBeads;", "pattern summary verifier account path");
 assertIncludes(patternSummaryVerifierSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "pattern summary verifier old path guard");
 assertIncludes(patternSummaryVerifierSource, "const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);", "pattern summary verifier old path guard");
+assertIncludes(webTestSource, 'await expect(accountDisplayControls).toContainText("已显示 12 / 14 个账号");', "web account windowing coverage");
+assertIncludes(webTestSource, 'await page.getByRole("button", { name: "显示更多账号，剩余 2 个" }).click();', "web account windowing coverage");
+assertIncludes(webTestSource, 'await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toBeVisible();', "web account windowing coverage");
+assertIncludes(webTestSource, 'await page.getByRole("button", { name: "收起账号列表" }).click();', "web account windowing coverage");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 const report = {
@@ -128,7 +162,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 38,
+  checkedSnippetCount: 58,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

@@ -212,6 +212,7 @@ const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-account-summary-performance.ts",
   "App.tsx",
   "scripts/verify-pattern-summary-performance.ts",
+  "tests/web-ui.spec.ts",
 ] as const;
 const expectedUiArtifactSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
@@ -4248,6 +4249,7 @@ assert.deepEqual(
     "single-account-card-summary-helper",
     "memoized-account-card-summaries",
     "render-scan-regression-removed",
+    "account-list-windowing",
     "pattern-verifier-updated",
   ],
   "account summary performance check list changed unexpectedly",

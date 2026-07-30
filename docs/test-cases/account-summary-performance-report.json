@@ -1,17 +1,21 @@
 {
-  "generatedAt": "2026-07-30T12:34:38.486Z",
+  "generatedAt": "2026-07-30T12:55:49.887Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "da89e6a01b498803f141b37147bf1b2b5d30c6602c5cc79b7dfc8556f6d4e9e9"
+      "sha256": "6dd3cae8bcf55aedd32f695e2847cbf8c90d4c442c42ad43af3b8c092e50b422"
     },
     {
       "file": "App.tsx",
-      "sha256": "246e3a26ef167695dca90d29131d00af7e9561752d9486f59297f4bf786b262b"
+      "sha256": "8995414c2bade9794d5288f8ccbb0b791c79dd902fa28693bd8028ebb7198d14"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
       "sha256": "f34068272b576f544a903f7069c942aeb03ae8b35cda9b94ece640f9cde26df1"
+    },
+    {
+      "file": "tests/web-ui.spec.ts",
+      "sha256": "8336fcf52e7c060e204bcfe92063babf8258bcaca6f22583bb544354248acdfa"
     }
   ],
   "passed": true,
@@ -47,6 +51,17 @@
       ]
     },
     {
+      "id": "account-list-windowing",
+      "requirement": "Long account lists render in expandable windows instead of mounting every filtered account row at once.",
+      "evidence": [
+        "account list has initial and incremental visible-count constants",
+        "visibleAccounts slices filteredAccounts by visibleAccountCount",
+        "account JSX renders visibleAccounts instead of filteredAccounts",
+        "show-more and collapse controls expose remaining account counts",
+        "Web UI tests cover account list expansion and collapse with more than the initial visible count"
+      ]
+    },
+    {
       "id": "pattern-verifier-updated",
       "requirement": "The existing pattern summary verifier now pins account cards to the memoized account summary path.",
       "evidence": [
@@ -55,6 +70,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 38,
+  "checkedSnippetCount": 58,
   "limitation": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation."
 }
