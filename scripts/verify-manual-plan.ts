@@ -1066,11 +1066,18 @@ const reviewedEvidenceFileEntries = (notesText: string) => {
 const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
   const reviewedFiles = reviewedEvidenceFileEntries(notesText);
+  const notesEvidencePaths = result.evidence.filter((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath));
   const nativeEvidencePaths = result.evidence.filter(
     (evidencePath) =>
       evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && !isCaseNotesEvidencePath(result.caseId, evidencePath),
   );
   const declaredEvidence = new Set(result.evidence);
+  for (const notesPath of notesEvidencePaths) {
+    assert(
+      reviewedFiles.has(notesPath),
+      `${result.caseId} passed notes Reviewed evidence files must list notes evidence ${notesPath}`,
+    );
+  }
   for (const evidencePath of nativeEvidencePaths) {
     assert(
       reviewedFiles.has(evidencePath),

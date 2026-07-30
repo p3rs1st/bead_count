@@ -2126,6 +2126,44 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-notes-missing-reviewed-notes-evidence-path",
+    expectedError: /passed notes Reviewed evidence files must list notes evidence docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-notes\.txt/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      const notesEvidence = makeCaseNotesEvidence(
+        target.caseId,
+        [
+          "Tester: negative verifier",
+          "Executed at: 2026-07-28T00:30:00Z",
+          `Environment: ${PASSED_ENVIRONMENT}`,
+          "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence and case notes.",
+          "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          "Reviewed evidence files:",
+          ...BASE_DEVICE_EVIDENCE,
+          ...cleanPassedEvidence,
+          ...caseSpecificEvidence,
+        ].join("\n"),
+        true,
+        false,
+      );
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        notesEvidence,
+        ...caseSpecificEvidence,
+      ];
+    },
+  },
+  {
     id: "passed-notes-reviewed-undeclared-evidence",
     expectedError: /passed notes Reviewed evidence files must not list undeclared evidence docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-unlisted\.png/,
     mutate: (results) => {
