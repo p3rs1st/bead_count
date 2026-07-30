@@ -100,8 +100,10 @@ const checks = [
     pass: /const waitForFileTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(filesSource) &&
       /parseExcelDeltasBase64Responsive[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
       /downloadBase64InBrowser[\s\S]*?index % 65536 === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
-      /exportInventoryExcel[\s\S]*?await onProgress\?\.\("生成库存表"\)[\s\S]*?createInventoryWorkbook[\s\S]*?await onProgress\?\.\("准备库存文件"\)[\s\S]*?await onProgress\?\.\("保存库存文件"\)[\s\S]*?await onProgress\?\.\("分享库存文件"\)/.test(filesSource) &&
-      /exportPatternExcel[\s\S]*?await onProgress\?\.\("生成图纸表"\)[\s\S]*?createPatternWorkbook[\s\S]*?await onProgress\?\.\("准备图纸文件"\)[\s\S]*?await onProgress\?\.\("保存图纸文件"\)[\s\S]*?await onProgress\?\.\("分享图纸文件"\)/.test(filesSource) &&
+      /createInventoryWorkbookResponsive[\s\S]*?fileTaskRowYieldInterval[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?XLSX\.write/.test(filesSource) &&
+      /createPatternWorkbookResponsive[\s\S]*?fileTaskRowYieldInterval[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?XLSX\.write/.test(filesSource) &&
+      /exportInventoryExcel[\s\S]*?await onProgress\?\.\("生成库存表"\)[\s\S]*?await createInventoryWorkbookResponsive[\s\S]*?await onProgress\?\.\("准备库存文件"\)[\s\S]*?await onProgress\?\.\("保存库存文件"\)[\s\S]*?await onProgress\?\.\("分享库存文件"\)/.test(filesSource) &&
+      /exportPatternExcel[\s\S]*?await onProgress\?\.\("生成图纸表"\)[\s\S]*?await createPatternWorkbookResponsive[\s\S]*?await onProgress\?\.\("准备图纸文件"\)[\s\S]*?await onProgress\?\.\("保存图纸文件"\)[\s\S]*?await onProgress\?\.\("分享图纸文件"\)/.test(filesSource) &&
       /createBackupZipBase64[\s\S]*?for \(const pattern of data\.patterns\)[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?zip\.generateAsync/.test(filesSource) &&
       /buildBackupZip[\s\S]*?await onProgress\?\.\("打包备份"\)[\s\S]*?await onProgress\?\.\("准备备份文件"\)[\s\S]*?await onProgress\?\.\("保存备份"\)[\s\S]*?await onProgress\?\.\("分享备份"\)/.test(filesSource) &&
       /parseBackupZipBase64[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?JSZip\.loadAsync/.test(filesSource),

@@ -845,6 +845,7 @@ const contracts: FeedbackContract[] = [
     sourceChecks: [
       { file: "App.tsx", snippet: "await runBusy(\n      '导出库存'," },
       { file: "App.tsx", snippet: "await exportInventoryExcel(activeData, async (label) =>" },
+      { file: "src/lib/files.ts", snippet: "const base64 = await createInventoryWorkbookResponsive(data);" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"生成库存表\");" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"准备库存文件\");" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"保存库存文件\");" },
@@ -853,6 +854,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆。`," },
       { file: "App.tsx", snippet: "await runBusy(\n      '导出图纸'," },
       { file: "App.tsx", snippet: "await exportPatternExcel(pattern, async (label) =>" },
+      { file: "src/lib/files.ts", snippet: "const base64 = await createPatternWorkbookResponsive(pattern);" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"生成图纸表\");" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"准备图纸文件\");" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"保存图纸文件\");" },

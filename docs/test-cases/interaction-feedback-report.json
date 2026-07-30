@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-30T08:17:10.189Z",
+  "generatedAt": "2026-07-30T08:28:11.074Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "72db02a47d48393b5a2401f576bdac063ddc7b91c89d5dff492b401262dca054"
+      "sha256": "a39084da7be65ab3255b3136d36155e7ba45a0f0c95eacfabb9fba78d7bcc839"
     },
     {
       "file": "App.tsx",
@@ -12,7 +12,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "0a56cbb5894e379683de3444d3b1397bc8fe50c8bf18f93d9763293206f2a9fe"
+      "sha256": "4274e050b5f3fde56dc756c980ee27fac0a0d33c47e964f1d33f49d94ee0b978"
     },
     {
       "file": "src/lib/storage.ts",
@@ -304,7 +304,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 65,
+      "sourceCheckCount": 67,
       "reportEvidence": [
         {
           "reports": [

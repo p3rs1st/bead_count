@@ -1158,9 +1158,9 @@ const expectedFileTaskResponsivenessEvidence = [
   },
   {
     id: "workbook-export",
-    operation: "inventory and pattern workbook exports yield around synchronous XLSX generation",
+    operation: "inventory and pattern workbook exports build rows in yielding responsive helpers",
     sourceFile: "src/lib/files.ts",
-    sourceCheckCount: 6,
+    sourceCheckCount: 10,
   },
   {
     id: "backup-zip",

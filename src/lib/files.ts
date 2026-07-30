@@ -10,6 +10,7 @@ import type { Account, AccountData, BackupFile, BeadDelta, Pattern } from "./typ
 
 const loadStorage = () => import("./storage");
 const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const fileTaskRowYieldInterval = 200;
 type FileProgress = (label: string) => void | Promise<void>;
 
 const mimeTypeForFile = (fileName: string) => {
@@ -126,10 +127,29 @@ export const createInventoryWorkbook = (data: AccountData) => {
   return XLSX.write(workbook, { type: "base64", bookType: "xlsx" });
 };
 
+export const createInventoryWorkbookResponsive = async (data: AccountData) => {
+  const rows: Array<{ mard: string; coco: string; 数量: number }> = [];
+  for (let index = 0; index < data.inventory.length; index += 1) {
+    if (index > 0 && index % fileTaskRowYieldInterval === 0) {
+      await waitForFileTaskYield();
+    }
+    const item = data.inventory[index];
+    rows.push({
+      mard: item.mard,
+      coco: item.coco,
+      数量: item.count,
+    });
+  }
+  await waitForFileTaskYield();
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(rows), "库存");
+  return XLSX.write(workbook, { type: "base64", bookType: "xlsx" });
+};
+
 export const exportInventoryExcel = async (data: AccountData, onProgress?: FileProgress) => {
   await onProgress?.("生成库存表");
   await waitForFileTaskYield();
-  const base64 = createInventoryWorkbook(data);
+  const base64 = await createInventoryWorkbookResponsive(data);
   await waitForFileTaskYield();
   await onProgress?.("准备库存文件");
   const fileName = `bead_inventory_${Date.now()}.xlsx`;
@@ -157,11 +177,33 @@ export const createPatternWorkbook = (pattern: Pattern) => {
   return XLSX.write(workbook, { type: "base64", bookType: "xlsx" });
 };
 
+export const createPatternWorkbookResponsive = async (pattern: Pattern) => {
+  await waitForFileTaskYield();
+  const rows: Array<{ mard: string; coco: string; 数量: number; color: string }> = [];
+  const sortedBeads = sortPatternBeadsByMard(pattern.beads);
+  for (let index = 0; index < sortedBeads.length; index += 1) {
+    if (index > 0 && index % fileTaskRowYieldInterval === 0) {
+      await waitForFileTaskYield();
+    }
+    const item = sortedBeads[index];
+    rows.push({
+      mard: item.mard,
+      coco: item.coco,
+      数量: item.count,
+      color: item.colorHex,
+    });
+  }
+  await waitForFileTaskYield();
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(rows), "图纸用量");
+  return XLSX.write(workbook, { type: "base64", bookType: "xlsx" });
+};
+
 export const exportPatternExcel = async (pattern: Pattern, onProgress?: FileProgress) => {
   const safeName = pattern.name.replace(/[^a-zA-Z0-9_\-\u4e00-\u9fff]+/g, "_").slice(0, 30);
   await onProgress?.("生成图纸表");
   await waitForFileTaskYield();
-  const base64 = createPatternWorkbook(pattern);
+  const base64 = await createPatternWorkbookResponsive(pattern);
   await waitForFileTaskYield();
   await onProgress?.("准备图纸文件");
   const fileName = `pattern_${safeName || pattern.id}.xlsx`;
