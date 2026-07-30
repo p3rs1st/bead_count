@@ -38,6 +38,7 @@ type ManualResult = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
+const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
@@ -336,7 +337,7 @@ for (const fixture of plan.fixtures) {
   }
 }
 
-const results: ManualResult[] = plan.cases.map((manualCase) => {
+const buildPromptedResult = (manualCase: ManualCase, options: { includeSuggestedEvidence: boolean }): ManualResult => {
   assert.equal(manualCase.required, true, `${manualCase.id} must remain required until final completion`);
   assert(suggestedEvidenceByCase[manualCase.id], `${manualCase.id} is missing suggested draft evidence`);
   assert(suggestedCaptureCommandsByCase[manualCase.id], `${manualCase.id} is missing suggested capture commands`);
@@ -353,19 +354,27 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
   return {
     caseId: manualCase.id,
     status: "pending",
-    tester: "TODO: tester name after real-device execution",
-    executedAt: "TODO: ISO timestamp after real-device execution",
-    environment:
-      `TODO: Android device or stable simulator model, Android OS/SDK version, app package com.anonymous.bead_count, app build or source revision, and App source fingerprint: ${currentAppSourceFingerprint}`,
-    evidence,
+    tester: options.includeSuggestedEvidence ? "TODO: tester name after real-device execution" : "",
+    executedAt: options.includeSuggestedEvidence ? "TODO: ISO timestamp after real-device execution" : "",
+    environment: options.includeSuggestedEvidence
+      ? `TODO: Android device or stable simulator model, Android OS/SDK version, app package com.anonymous.bead_count, app build or source revision, and App source fingerprint: ${currentAppSourceFingerprint}`
+      : "",
+    evidence: options.includeSuggestedEvidence ? evidence : [],
     captureCommands: suggestedCaptureCommandsByCase[manualCase.id],
     requiredEvidenceChecklist: buildRequiredEvidenceChecklist(manualCase),
     requiredStepChecklist: buildRequiredStepChecklist(manualCase),
     expectedResultChecklist: buildExpectedResultChecklist(manualCase),
     requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
-    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.`,
+    observations: options.includeSuggestedEvidence
+      ? `TODO: execute '${manualCase.title}' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.`
+      : "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results.",
   };
-});
+};
+
+const results: ManualResult[] = plan.cases.map((manualCase) => buildPromptedResult(manualCase, { includeSuggestedEvidence: true }));
+const templateResults: ManualResult[] = plan.cases.map((manualCase) =>
+  buildPromptedResult(manualCase, { includeSuggestedEvidence: false }),
+);
 
 const draft = {
   schemaVersion: 1,
@@ -383,16 +392,39 @@ const draft = {
   },
   results,
 };
+const template = {
+  schemaVersion: 1,
+  updatedAt: new Date().toISOString().slice(0, 10),
+  summary: {
+    overallStatus: "pending",
+    completionClaim:
+      "Template only. No native/manual case has been executed yet. This file records the required result shape and keeps final completion blocked until real evidence is filled in.",
+    testedBy: "",
+    executionWindow: "",
+    environments: [],
+  },
+  results: templateResults,
+};
 
 assert.equal(draft.results.length, plan.cases.length, "draft result count must match plan case count");
+assert.equal(template.results.length, plan.cases.length, "template result count must match plan case count");
 assert.deepEqual(
   draft.results.map((result) => result.status),
   plan.cases.map(() => "pending"),
   "draft must keep every case pending",
 );
+assert.deepEqual(
+  template.results.map((result) => result.status),
+  plan.cases.map(() => "pending"),
+  "template must keep every case pending",
+);
 assert(
   /Draft only/.test(draft.summary.completionClaim),
   "draft summary must not look like completed execution evidence",
+);
+assert(
+  /Template only/.test(template.summary.completionClaim),
+  "template summary must not look like completed execution evidence",
 );
 assert(
   !existsSync(path.join(process.cwd(), "docs/test-cases/manual-native-results.device-draft.json")) ||
@@ -410,6 +442,7 @@ const report = {
   },
   passed: true,
   draft: path.relative(process.cwd(), DRAFT_PATH),
+  template: path.relative(process.cwd(), TEMPLATE_PATH),
   plan: path.relative(process.cwd(), PLAN_PATH),
   caseCount: plan.cases.length,
   resultStatus: {
@@ -437,6 +470,7 @@ const report = {
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(TEMPLATE_PATH, `${JSON.stringify(template, null, 2)}\n`);
 writeFileSync(DRAFT_PATH, `${JSON.stringify(draft, null, 2)}\n`);
 writeFileSync(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log(`Native manual result draft generated: ${draft.results.length} pending cases.`);
+console.log(`Native manual result draft generated: ${draft.results.length} pending cases and refreshed template.`);

@@ -22,6 +22,7 @@ type ManualPlan = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const RUNBOOK_PATH = path.join(ARTIFACT_DIR, "native-manual-runbook.md");
+const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
@@ -154,6 +155,7 @@ const buildSourceSnapshots = () =>
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(RUNBOOK_PATH), "native-manual-runbook.md is missing");
+assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
 assert(existsSync(EVIDENCE_GAPS_REPORT_PATH), "native-manual-evidence-gaps-report.json is missing");
@@ -165,6 +167,24 @@ assert(existsSync(CASE_EVIDENCE_CAPTURE_REPORT_PATH), "native-case-evidence-capt
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
 const runbook = readFileSync(RUNBOOK_PATH, "utf8");
+const template = readJson<{
+  schemaVersion: number;
+  summary: {
+    overallStatus: string;
+    completionClaim: string;
+  };
+  results: Array<{
+    caseId: string;
+    status: string;
+    evidence: string[];
+    captureCommands: string[];
+    requiredEvidenceChecklist: string[];
+    requiredStepChecklist: string[];
+    expectedResultChecklist: string[];
+    requiredOutcomeNotes: string[];
+    observations: string;
+  }>;
+}>(TEMPLATE_PATH);
 const draft = readJson<{
   schemaVersion: number;
   summary: {
@@ -186,6 +206,7 @@ const draft = readJson<{
 const draftReport = readJson<{
   passed: boolean;
   draft: string;
+  template: string;
   plan: string;
   caseCount: number;
   resultStatus: {
@@ -549,10 +570,51 @@ assert.deepEqual(
   plan.cases.map(() => "pending"),
   "native manual result draft must not mark any case passed, blocked, or failed",
 );
+assert.equal(template.schemaVersion, 1, "native manual result template schema version changed unexpectedly");
+assert.equal(template.summary.overallStatus, "pending", "native manual result template must stay pending");
+assert(
+  /Template only/.test(template.summary.completionClaim),
+  "native manual result template must clearly state it is not execution evidence",
+);
+assert.equal(template.results.length, plan.cases.length, "native manual result template must include every case");
+assert.deepEqual(
+  template.results.map((result) => result.status),
+  plan.cases.map(() => "pending"),
+  "native manual result template must not mark any case passed, blocked, or failed",
+);
 const draftResultByCase = new Map(draft.results.map((result) => [result.caseId, result]));
+const templateResultByCase = new Map(template.results.map((result) => [result.caseId, result]));
 const draftEvidenceCoverage = plan.cases.map((manualCase) => {
   const result = draftResultByCase.get(manualCase.id);
+  const templateResult = templateResultByCase.get(manualCase.id);
   assert(result, `${manualCase.id} is missing from native manual result draft`);
+  assert(templateResult, `${manualCase.id} is missing from native manual result template`);
+  assert.deepEqual(templateResult.evidence, [], `${manualCase.id} template must not predeclare execution evidence`);
+  assert.deepEqual(
+    templateResult.captureCommands,
+    result.captureCommands,
+    `${manualCase.id} template capture commands must match the generated device draft`,
+  );
+  assert.deepEqual(
+    templateResult.requiredEvidenceChecklist,
+    result.requiredEvidenceChecklist,
+    `${manualCase.id} template required evidence checklist must match the generated device draft`,
+  );
+  assert.deepEqual(
+    templateResult.requiredStepChecklist,
+    result.requiredStepChecklist,
+    `${manualCase.id} template required step checklist must match the generated device draft`,
+  );
+  assert.deepEqual(
+    templateResult.expectedResultChecklist,
+    result.expectedResultChecklist,
+    `${manualCase.id} template expected result checklist must match the generated device draft`,
+  );
+  assert.deepEqual(
+    templateResult.requiredOutcomeNotes,
+    result.requiredOutcomeNotes,
+    `${manualCase.id} template required outcome prompts must match the generated device draft`,
+  );
   assert.equal(new Set(result.evidence).size, result.evidence.length, `${manualCase.id} draft evidence has duplicates`);
   assert(
     result.evidence.every((evidencePath) => evidencePath.startsWith("docs/test-cases/")),
@@ -901,6 +963,11 @@ assert.equal(
   draftReport.draft,
   "docs/test-cases/manual-native-results.device-draft.json",
   "native manual result draft report path changed unexpectedly",
+);
+assert.equal(
+  draftReport.template,
+  "docs/test-cases/manual-native-results.template.json",
+  "native manual result draft report template path changed unexpectedly",
 );
 assert.equal(
   draftReport.plan,

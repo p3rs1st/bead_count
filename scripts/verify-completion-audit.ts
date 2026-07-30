@@ -3016,6 +3016,7 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
   };
   passed: boolean;
   draft: string;
+  template: string;
   plan: string;
   caseCount: number;
   resultStatus: {
@@ -6172,6 +6173,11 @@ assert.equal(
   nativeManualDraftReport.draft,
   "docs/test-cases/manual-native-results.device-draft.json",
   "native manual result draft path changed unexpectedly",
+);
+assert.equal(
+  nativeManualDraftReport.template,
+  "docs/test-cases/manual-native-results.template.json",
+  "native manual result draft template path changed unexpectedly",
 );
 assert.equal(
   nativeManualDraftReport.plan,

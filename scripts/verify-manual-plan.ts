@@ -32,6 +32,11 @@ type ManualResult = {
   executedAt: string;
   environment: string;
   evidence: string[];
+  captureCommands?: string[];
+  requiredEvidenceChecklist?: string[];
+  requiredStepChecklist?: string[];
+  expectedResultChecklist?: string[];
+  requiredOutcomeNotes?: string[];
   observations: string;
 };
 
@@ -1050,6 +1055,33 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
 const requiredEvidenceCheckId = (requiredEvidence: string, index: number) => `E${index + 1}: ${requiredEvidence}`;
 const requiredStepCheckId = (step: string, index: number) => `S${index + 1}: ${step}`;
 const expectedResultCheckId = (expectedResult: string, index: number) => `R${index + 1}: ${expectedResult}`;
+const assertPromptedTemplateResultShape = (result: ManualResult, plannedCase: ManualCase) => {
+  assert(result.captureCommands?.length, `${result.caseId} template result must include capture commands`);
+  for (const command of result.captureCommands) {
+    assert(command.includes(`CASE_ID=${result.caseId}`), `${result.caseId} template capture command must set CASE_ID`);
+    assert(command.includes("CAPTURE_LABEL="), `${result.caseId} template capture command must set CAPTURE_LABEL`);
+    assert(
+      command.includes("npm run test:native-case-evidence"),
+      `${result.caseId} template capture command must use the native case evidence helper`,
+    );
+  }
+  assert.deepEqual(
+    result.requiredEvidenceChecklist,
+    plannedCase.requiredEvidence.map((requiredEvidence, index) => requiredEvidenceCheckId(requiredEvidence, index)),
+    `${result.caseId} template required evidence checklist must mirror the plan`,
+  );
+  assert.deepEqual(
+    result.requiredStepChecklist,
+    plannedCase.steps.map((step, index) => requiredStepCheckId(step, index)),
+    `${result.caseId} template required step checklist must mirror the plan`,
+  );
+  assert.deepEqual(
+    result.expectedResultChecklist,
+    plannedCase.expectedResults.map((expectedResult, index) => expectedResultCheckId(expectedResult, index)),
+    `${result.caseId} template expected result checklist must mirror the plan`,
+  );
+  assert(result.requiredOutcomeNotes?.length, `${result.caseId} template must include required outcome note prompts`);
+};
 const assertPassedChecklistCoverage = (
   result: ManualResult,
   plannedCase: ManualCase,
@@ -1270,6 +1302,9 @@ for (const result of results.results) {
   const plannedCase = plannedCaseById.get(result.caseId) as ManualCase;
   assert(["pending", "blocked", "failed", "passed"].includes(result.status), `${result.caseId} has invalid status`);
   assert.equal(typeof result.observations, "string", `${result.caseId} observations must be a string`);
+  if (resultKind === "template") {
+    assertPromptedTemplateResultShape(result, plannedCase);
+  }
 
   if (["passed", "blocked", "failed"].includes(result.status)) {
     assert(result.tester.trim().length > 0, `${result.caseId} ${result.status} without tester`);
