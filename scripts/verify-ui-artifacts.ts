@@ -1269,6 +1269,8 @@ const busyProtectedActionCoverage = [
       "const accountSummary = await summarizeAccountDataResponsive(targetData);",
       "notify('账号已切换', `${account.name} · ${accountSummary.message}`);",
       "notify('账号已重命名', `${account.name} → ${nextName}`);",
+      "const buildAccountDeletePlanResponsive = async (accounts: AppState['accounts'], accountId: string, activeAccountId: string) =>",
+      "const { remainingAccounts, nextActiveAccountId, nextActiveAccount } =\n        await buildAccountDeletePlanResponsive(current.accounts, account.id, current.activeAccountId);",
       "notify('账号已删除', `${account.name} · ${deleteCompletionText}`);",
     ],
   },

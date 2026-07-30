@@ -921,6 +921,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('账号名称未改变', `${account.name} 已保持原名称。`, 'info');" },
       { file: "App.tsx", snippet: "notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');" },
       { file: "App.tsx", snippet: "notify('无法重命名', '目标账号不存在，请刷新账号列表后重试。', 'error');" },
+      { file: "App.tsx", snippet: "const buildAccountDeletePlanResponsive = async (accounts: AppState['accounts'], accountId: string, activeAccountId: string) =>" },
+      { file: "App.tsx", snippet: "const { remainingAccounts, nextActiveAccountId, nextActiveAccount } =\n        await buildAccountDeletePlanResponsive(current.accounts, account.id, current.activeAccountId);" },
       { file: "App.tsx", snippet: "const nextActiveAccount = remainingAccounts.find((item) => item.id === nextActiveAccountId);" },
       { file: "App.tsx", snippet: "已切换到 ${nextActiveAccount.name}。" },
       { file: "App.tsx", snippet: "notify('账号已删除', `${account.name} · ${deleteCompletionText}`);" },
@@ -1037,6 +1039,10 @@ const verifiedContracts = contracts.map((contract) => {
 assert(
   !appSource.includes("setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\\n'));"),
   "color collection fill must build batch input through the responsive helper",
+);
+assert(
+  !appSource.includes("const remainingAccounts = current.accounts.filter((item) => item.id !== account.id);"),
+  "account delete must build the remaining account list through the responsive helper",
 );
 
 const verifiedLongActionEntryPoints = longActionEntryPoints.map((entry) => {

@@ -1087,6 +1087,24 @@ const buildImportedInventoryDeltasResponsive = async (inventory: AccountData['in
   }
   return { deltas, total };
 };
+const buildAccountDeletePlanResponsive = async (accounts: AppState['accounts'], accountId: string, activeAccountId: string) => {
+  const remainingAccounts: AppState['accounts'] = [];
+  for (let index = 0; index < accounts.length; index += 1) {
+    if (index > 0 && index % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    const account = accounts[index];
+    if (account.id !== accountId) {
+      remainingAccounts.push(account);
+    }
+  }
+  await waitForBackupImportMergeYield();
+  const nextActiveAccountId = activeAccountId === accountId
+    ? remainingAccounts[0]?.id ?? activeAccountId
+    : activeAccountId;
+  const nextActiveAccount = remainingAccounts.find((item) => item.id === nextActiveAccountId);
+  return { remainingAccounts, nextActiveAccountId, nextActiveAccount };
+};
 const describeDeltaImpactResponsive = async (deltas: BeadDelta[]) => {
   let total = 0;
   for (let index = 0; index < deltas.length; index += 1) {
@@ -3258,15 +3276,12 @@ export default function App() {
       notify('无法删除账号', '至少需要保留一个账号。', 'error');
       return;
     }
-    const remainingAccounts = current.accounts.filter((item) => item.id !== account.id);
-    const nextActiveAccountId = current.activeAccountId === account.id
-      ? remainingAccounts[0].id
-      : current.activeAccountId;
-    const nextActiveAccount = remainingAccounts.find((item) => item.id === nextActiveAccountId);
-    const deleteCompletionText = current.activeAccountId === account.id && nextActiveAccount
-      ? `${deleteAccountImpactText} 已切换到 ${nextActiveAccount.name}。`
-      : deleteAccountImpactText;
     await runBusy('保存账号', async () => {
+      const { remainingAccounts, nextActiveAccountId, nextActiveAccount } =
+        await buildAccountDeletePlanResponsive(current.accounts, account.id, current.activeAccountId);
+      const deleteCompletionText = current.activeAccountId === account.id && nextActiveAccount
+        ? `${deleteAccountImpactText} 已切换到 ${nextActiveAccount.name}。`
+        : deleteAccountImpactText;
       await updateState((current) => {
         const nextDataByAccount = { ...current.dataByAccount };
         delete nextDataByAccount[account.id];
