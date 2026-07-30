@@ -2124,6 +2124,18 @@ const disabledStateConsistencyReport = JSON.parse(readText("docs/test-cases/disa
     line: number;
     label: string;
     disabledCondition: string;
+    kind: "complex" | "busy-only";
+  }>;
+  checkedControlBreakdown: {
+    complex: number;
+    busyOnly: number;
+    dynamicTextColorExceptions: number;
+  };
+  dynamicTextColorExceptions: Array<{
+    line: number;
+    label: string;
+    disabledCondition: string;
+    kind: "complex" | "busy-only";
   }>;
   assertions: string[];
   limitation: string;
@@ -4486,13 +4498,37 @@ assertSourceSnapshotsCurrent(
   expectedDisabledStateConsistencySourceSnapshotFiles,
 );
 assert(
-  disabledStateConsistencyReport.checkedControlCount >= 20,
-  "disabled-state consistency report must check enough complex Pressable controls",
+  disabledStateConsistencyReport.checkedControlCount >= 60,
+  "disabled-state consistency report must check enough complex and busy-only Pressable controls",
 );
 assert.equal(
   disabledStateConsistencyReport.checkedControlCount,
   disabledStateConsistencyReport.checkedControls.length,
   "disabled-state consistency report count must match checked controls",
+);
+assert.equal(
+  disabledStateConsistencyReport.checkedControlBreakdown.complex +
+    disabledStateConsistencyReport.checkedControlBreakdown.busyOnly,
+  disabledStateConsistencyReport.checkedControlCount,
+  "disabled-state consistency report breakdown must add up to checked controls",
+);
+assert(
+  disabledStateConsistencyReport.checkedControlBreakdown.complex >= 40,
+  "disabled-state consistency report must retain complex disabled-control coverage",
+);
+assert(
+  disabledStateConsistencyReport.checkedControlBreakdown.busyOnly >= 20,
+  "disabled-state consistency report must retain busy-only disabled-control coverage",
+);
+assert.equal(
+  disabledStateConsistencyReport.checkedControlBreakdown.dynamicTextColorExceptions,
+  disabledStateConsistencyReport.dynamicTextColorExceptions.length,
+  "disabled-state consistency report dynamic-text exception count must match exception list",
+);
+assert.equal(
+  disabledStateConsistencyReport.checkedControlBreakdown.dynamicTextColorExceptions,
+  1,
+  "disabled-state consistency report should only allow the inventory swatch dynamic text-color exception",
 );
 assert(
   disabledStateConsistencyReport.assertions.includes(
@@ -4503,8 +4539,14 @@ assert(
     ) &&
     disabledStateConsistencyReport.assertions.includes(
       "complex Pressable disabled conditions share the same accessibility disabled state",
+    ) &&
+    disabledStateConsistencyReport.assertions.includes(
+      "busy-only Pressable disabled conditions share the same visual, text, and accessibility disabled state",
+    ) &&
+    disabledStateConsistencyReport.assertions.includes(
+      "inventory swatch Pressable controls may keep dynamic readable text color while still sharing visual and accessibility disabled state",
     ),
-  "disabled-state consistency report must keep visual, text, and accessibility assertions",
+  "disabled-state consistency report must keep visual, text, accessibility, busy-only, and swatch-exception assertions",
 );
 assert(
   /does not execute native touch handling or replace device accessibility review/.test(
@@ -10188,6 +10230,7 @@ const report = {
     },
     disabledStateConsistency: {
       checkedControlCount: disabledStateConsistencyReport.checkedControlCount,
+      checkedControlBreakdown: disabledStateConsistencyReport.checkedControlBreakdown,
       assertions: disabledStateConsistencyReport.assertions,
       limitation: disabledStateConsistencyReport.limitation,
     },
