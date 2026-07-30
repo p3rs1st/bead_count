@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T01:03:41.108Z",
+  "generatedAt": "2026-07-30T01:08:24.764Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "af8edd82c4fe813f6f436bb510150e9b3b7541f95644ef1ff0f4bc6495c9e10e"
+      "sha256": "ac1d6426df5d427e8904dd1d89668a590b98cb9c899f1899bb41fac24c425c38"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "fe057c8e63298a8e32581a7f5ebf1d4ae9424b9aadca358d85323953a4dbec89"
+      "sha256": "672f601b9f19bc66bd4b5e28e9802d81628ab4cbb502b0b6e9db402cbe11ef72"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -31,11 +31,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "bc8f8db559375a23648172338ccfadf73823d335593fa29e98b2c86ec3588433"
+      "sha256": "a748751b8e5a01e3b3ac2bdd1435a0f85d7b8bb37ca01bf3d71b5611db760f48"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "0c8d4c2f2245365be737dfa0ee1a5d1d4f614a0bd8ff46ba9b684e188482f60e"
+      "sha256": "208e75ad8d9b65e558bccf8d6742a93f6a7efc01289596a2bdfb2d5542254005"
     }
   ],
   "passed": true,
@@ -47,6 +47,9 @@
     "status": "missing_native_manual_evidence",
     "caseCount": 8,
     "missingEvidence": 175,
+    "missingRequiredEvidence": 54,
+    "missingRequiredSteps": 46,
+    "missingExpectedResults": 38,
     "captureCommandCount": 31,
     "nextActionCount": 8,
     "queueEvidenceComplete": false,
@@ -55,48 +58,64 @@
         "id": "native-pattern-generated-grid",
         "missingEvidenceCount": 14,
         "missingRequiredEvidenceCount": 4,
+        "missingRequiredStepCount": 4,
+        "missingExpectedResultCount": 4,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
         "id": "native-pattern-downloaded-webp",
         "missingEvidenceCount": 14,
         "missingRequiredEvidenceCount": 5,
+        "missingRequiredStepCount": 4,
+        "missingExpectedResultCount": 3,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
         "id": "native-excel-import",
         "missingEvidenceCount": 22,
         "missingRequiredEvidenceCount": 6,
+        "missingRequiredStepCount": 8,
+        "missingExpectedResultCount": 6,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
         "id": "native-backup-import",
         "missingEvidenceCount": 42,
         "missingRequiredEvidenceCount": 11,
+        "missingRequiredStepCount": 12,
+        "missingExpectedResultCount": 12,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
         "id": "native-export-share-sheets",
         "missingEvidenceCount": 22,
         "missingRequiredEvidenceCount": 6,
+        "missingRequiredStepCount": 5,
+        "missingExpectedResultCount": 3,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
         "id": "native-runtime-responsiveness",
         "missingEvidenceCount": 21,
         "missingRequiredEvidenceCount": 8,
+        "missingRequiredStepCount": 4,
+        "missingExpectedResultCount": 4,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
         "id": "native-zoom-gesture",
         "missingEvidenceCount": 22,
         "missingRequiredEvidenceCount": 6,
+        "missingRequiredStepCount": 5,
+        "missingExpectedResultCount": 3,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
         "id": "human-visual-review",
         "missingEvidenceCount": 18,
         "missingRequiredEvidenceCount": 8,
+        "missingRequiredStepCount": 4,
+        "missingExpectedResultCount": 3,
         "readyForResultEntry": "missing_evidence_files"
       }
     ],

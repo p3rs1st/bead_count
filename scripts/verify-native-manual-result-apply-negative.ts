@@ -68,20 +68,32 @@ const queueReportTextBefore = readFileSync(QUEUE_REPORT_PATH, "utf8");
 const writeQueueCompleteFixture = () => {
   const queueReport = JSON.parse(queueReportTextBefore) as {
     status: string;
-    totals: { missingEvidence: number };
+    totals: {
+      missingEvidence: number;
+      missingRequiredEvidence: number;
+      missingRequiredSteps: number;
+      missingExpectedResults: number;
+    };
     nextActions: unknown[];
     caseQueue: Array<{
       missingEvidenceCount: number;
       missingRequiredEvidenceCount: number;
+      missingRequiredStepCount: number;
+      missingExpectedResultCount: number;
       readyForResultEntry: string;
     }>;
   };
   queueReport.status = "ready_for_result_entry";
   queueReport.totals.missingEvidence = 0;
+  queueReport.totals.missingRequiredEvidence = 0;
+  queueReport.totals.missingRequiredSteps = 0;
+  queueReport.totals.missingExpectedResults = 0;
   queueReport.nextActions = [];
   for (const queueCase of queueReport.caseQueue) {
     queueCase.missingEvidenceCount = 0;
     queueCase.missingRequiredEvidenceCount = 0;
+    queueCase.missingRequiredStepCount = 0;
+    queueCase.missingExpectedResultCount = 0;
     queueCase.readyForResultEntry = "ready";
   }
   writeFileSync(QUEUE_REPORT_PATH, `${JSON.stringify(queueReport, null, 2)}\n`);

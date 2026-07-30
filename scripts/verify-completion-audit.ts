@@ -2827,6 +2827,9 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
     status: string;
     caseCount: number;
     missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
     captureCommandCount: number;
     nextActionCount: number;
     queueEvidenceComplete: boolean;
@@ -2834,6 +2837,8 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
       id: string;
       missingEvidenceCount: number;
       missingRequiredEvidenceCount: number;
+      missingRequiredStepCount: number;
+      missingExpectedResultCount: number;
       readyForResultEntry: string;
     }>;
     manualCasesStillRequired: boolean;
@@ -2853,6 +2858,9 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
     status: string;
     caseCount: number;
     missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
     captureCommandCount: number;
     nextActionCount: number;
     queueEvidenceComplete: boolean;
@@ -2860,6 +2868,8 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
       id: string;
       missingEvidenceCount: number;
       missingRequiredEvidenceCount: number;
+      missingRequiredStepCount: number;
+      missingExpectedResultCount: number;
       readyForResultEntry: string;
     }>;
     manualCasesStillRequired: boolean;
@@ -5987,6 +5997,21 @@ assert.equal(
   "native manual result readiness missing evidence must match execution queue",
 );
 assert.equal(
+  nativeManualResultReadinessReport.queue.missingRequiredEvidence,
+  nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+  "native manual result readiness missing E prompts must match execution queue",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.missingRequiredSteps,
+  nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+  "native manual result readiness missing S prompts must match execution queue",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.missingExpectedResults,
+  nativeManualExecutionQueueReport.totals.missingExpectedResults,
+  "native manual result readiness missing R prompts must match execution queue",
+);
+assert.equal(
   nativeManualResultReadinessReport.queue.captureCommandCount,
   nativeManualExecutionQueueReport.totals.captureCommandCount,
   "native manual result readiness capture command count mismatch",
@@ -6005,6 +6030,18 @@ assert.deepEqual(
   nativeManualResultReadinessReport.queue.blockedCases.map((blockedCase) => blockedCase.id),
   [...expectedNativeDeviceCaseIds],
   "native manual result readiness must list blocked queue cases",
+);
+assert.deepEqual(
+  nativeManualResultReadinessReport.queue.blockedCases,
+  nativeManualExecutionQueueReport.caseQueue.map((queueCase) => ({
+    id: queueCase.id,
+    missingEvidenceCount: queueCase.missingEvidenceCount,
+    missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
+    missingRequiredStepCount: queueCase.missingRequiredStepCount,
+    missingExpectedResultCount: queueCase.missingExpectedResultCount,
+    readyForResultEntry: queueCase.readyForResultEntry,
+  })),
+  "native manual result readiness blocked queue cases must preserve E/S/R prompt counts",
 );
 assert.equal(
   nativeManualResultReadinessReport.queue.manualCasesStillRequired,
@@ -6287,6 +6324,21 @@ assert.equal(
   nativeManualResultApplyReport.queue.missingEvidence,
   nativeManualExecutionQueueReport.totals.missingEvidence,
   "native manual result apply report queue missing evidence must match execution queue",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.missingRequiredEvidence,
+  nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+  "native manual result apply report queue missing E prompts must match execution queue",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.missingRequiredSteps,
+  nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+  "native manual result apply report queue missing S prompts must match execution queue",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.missingExpectedResults,
+  nativeManualExecutionQueueReport.totals.missingExpectedResults,
+  "native manual result apply report queue missing R prompts must match execution queue",
 );
 assert.equal(
   nativeManualResultApplyReport.queue.queueEvidenceComplete,
