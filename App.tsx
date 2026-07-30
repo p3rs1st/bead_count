@@ -551,6 +551,20 @@ const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'],
   await waitForPatternListTaskYield();
   return lines.join('\n');
 };
+const buildCombinedPatternShortageBatchInputResponsive = async (
+  rows: Array<{ mard: string; coco: string; missing: number }>,
+) => {
+  const lines: string[] = [];
+  for (let index = 0; index < rows.length; index += 1) {
+    if (index > 0 && index % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const item = rows[index];
+    lines.push(`${item.mard} ${item.coco} ${item.missing}`);
+  }
+  await waitForPatternListTaskYield();
+  return lines.join('\n');
+};
 const backupImportMergeYieldInterval = 200;
 const waitForBackupImportMergeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const buildImportedInventoryDeltasResponsive = async (inventory: AccountData['inventory']) => {
@@ -2212,7 +2226,7 @@ export default function App() {
     });
   };
 
-  const fillFilteredPatternShortageToBatch = () => {
+  const fillFilteredPatternShortageToBatch = async () => {
     if (isActionBlockedByBusy()) {
       return;
     }
@@ -2220,14 +2234,17 @@ export default function App() {
       notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口。', 'info');
       return;
     }
-    setBatchCodes(filteredPatternCombinedShortage.rows.map((item) => `${item.mard} ${item.coco} ${item.missing}`).join('\n'));
-    setBatchDelta('');
-    setTab('inventory');
-    notify(
-      '已填入筛选缺口',
-      `${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${filteredPatternCombinedShortage.colorCount} 色、共 ${filteredPatternCombinedShortage.missingTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个。`,
-      'info',
-    );
+    await runBusy('生成筛选缺口', async () => {
+      const batchCodes = await buildCombinedPatternShortageBatchInputResponsive(filteredPatternCombinedShortage.rows);
+      setBatchCodes(batchCodes);
+      setBatchDelta('');
+      setTab('inventory');
+      notify(
+        '已填入筛选缺口',
+        `${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${filteredPatternCombinedShortage.colorCount} 色、共 ${filteredPatternCombinedShortage.missingTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个。`,
+        'info',
+      );
+    });
   };
 
   const recognizeStoredPatternImage = async (imageUri: string) => {

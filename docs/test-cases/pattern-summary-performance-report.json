@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T11:00:55.451Z",
+  "generatedAt": "2026-07-30T11:08:22.812Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "ed536a9507abe166d5825f01b7efa2989c9cd9fe904ccecf52803cb709dd1d44"
+      "sha256": "a7bd3499c44f73ec770d107d76b0b5bdbbf5472827a35ce79388126794e0a57f"
     },
     {
       "file": "App.tsx",
-      "sha256": "7282bf233f40485ab46d083fed63da906f7dd63fbad6ed22eff2b63ba67207e0"
+      "sha256": "74f013eaa3669602c8f619c7da972da27db506220715d2a416a05094d0603a44"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -52,6 +52,7 @@
         "patternMatchesFilterFromMap takes the shared inventory map",
         "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
         "combined shortage, selected-pattern detail, deduct confirmation, and card previews call mapped shortage helpers",
+        "combined shortage fill builds batch text through a yielding helper after busy state is visible",
         "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
         "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths"
       ]
@@ -76,6 +77,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 58,
+  "checkedSnippetCount": 62,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

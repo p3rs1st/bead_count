@@ -78,6 +78,7 @@ const checks: Check[] = [
       "patternMatchesFilterFromMap takes the shared inventory map",
       "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
       "combined shortage, selected-pattern detail, deduct confirmation, and card previews call mapped shortage helpers",
+      "combined shortage fill builds batch text through a yielding helper after busy state is visible",
       "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
       "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths",
     ],
@@ -137,6 +138,9 @@ assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'deducted', 
 assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'attention', activeInventoryCountMap))", "active pattern filter counts");
 assertIncludes(appSource, "if (!patternMatchesFilterFromMap(pattern, patternFilter, activeInventoryCountMap))", "filtered patterns");
 assertIncludes(appSource, "const available = getMappedInventoryCount(activeInventoryCountMap, item);", "combined shortage");
+assertIncludes(appSource, "const buildCombinedPatternShortageBatchInputResponsive = async (", "responsive combined shortage helper");
+assertIncludes(appSource, "await runBusy('生成筛选缺口', async () =>", "responsive combined shortage action");
+assertIncludes(appSource, "const batchCodes = await buildCombinedPatternShortageBatchInputResponsive(filteredPatternCombinedShortage.rows);", "responsive combined shortage action");
 assertIncludes(appSource, "const shortage = getPatternShortageFromMap(activeInventoryCountMap, selectedPattern.beads);", "selected pattern summary");
 assertIncludes(appSource, "shortage,", "selected pattern summary keeps reusable shortage rows");
 assertIncludes(appSource, "const patternActionShortage = patternAction ? getPatternShortageFromMap(activeInventoryCountMap, patternAction.beads) : [];", "pattern action shortage");
@@ -147,6 +151,7 @@ assertIncludes(appSource, "const { batchCodes, shortageTotal } = await buildPatt
 assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, selectedPatternSummary.shortage)}", "selected pattern shortage reuse");
 assertIncludes(appSource, "onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}", "pattern action shortage reuse");
 assertIncludes(appSource, "const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];", "pattern card shortage preview");
+assertExcludes(appSource, "setBatchCodes(filteredPatternCombinedShortage.rows.map((item) => `${item.mard} ${item.coco} ${item.missing}`).join('\\n'));", "synchronous combined shortage action");
 assertExcludes(appSource, "setBatchCodes(shortage.map((item) => `${item.bead.mard} ${item.bead.coco} ${item.missing}`).join('\\n'));", "synchronous fill-shortage action");
 assertExcludes(appSource, "patternMatchesFilter(pattern, 'ready', activeData.inventory)", "active pattern filter counts");
 assertExcludes(appSource, "patternMatchesFilter(pattern, patternFilter, activeData.inventory)", "filtered patterns");
@@ -180,7 +185,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 58,
+  checkedSnippetCount: 62,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
