@@ -55,9 +55,10 @@ const checks: Check[] = [
   },
   {
     id: "mapped-inventory-preview-counts",
-    requirement: "Query, single-edit preview, batch preview, selected-color notices, and pattern detail rows reuse the active inventory count map.",
+    requirement: "Query, single-edit preview, batch preview, selected-color notices, query pattern demand, and pattern detail rows reuse optimized mapped paths.",
     evidence: [
       "queryInventoryCount uses getMappedInventoryCount(activeInventoryCountMap, queryColor)",
+      "queryPatternDemand uses buildQueryPatternDemand to avoid chained full-list filter/map/reduce work while typing",
       "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
       "selected color and pattern detail rows read inventory count from activeInventoryCountMap",
     ],
@@ -107,6 +108,9 @@ assertIncludes(appSource, "const lowStockReplenishTotal = activeInventorySummary
 assertIncludes(appSource, "const lowStockReplenishRows = activeInventorySummary.lowStockReplenishRows;", "active inventory summary");
 assertIncludes(appSource, "const inventoryFilterCounts = activeInventorySummary.filterCounts;", "active inventory summary");
 assertIncludes(appSource, "const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;", "mapped inventory preview counts");
+assertIncludes(appSource, "const buildQueryPatternDemand = (", "query pattern demand helper");
+assertIncludes(appSource, "return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);", "query pattern demand helper");
+assertIncludes(appSource, "shortagePatternCount += 1;", "query pattern demand helper");
 assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, delta);", "mapped inventory preview counts");
 assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
 assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');", "mapped selected color notice");
@@ -131,6 +135,7 @@ assertExcludes(appSource, "getInventoryCount(activeData.inventory, delta)", "bat
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, { mard, coco })", "selected color inventory scan");
 assertExcludes(appSource, "totalInventoryBeads(activeData.inventory)", "preview total inventory scan");
 assertExcludes(appSource, "const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);", "synchronous mapped pattern detail counts");
+assertExcludes(appSource, ".filter(canDeductPattern)\n      .map((pattern) => {\n        const bead = pattern.beads.find((item) =>", "chained query pattern demand scan");
 assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
 assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "UI artifact verifier optimized snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
@@ -141,7 +146,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 42,
+  checkedSnippetCount: 46,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

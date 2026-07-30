@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T11:42:26.054Z",
+  "generatedAt": "2026-07-30T11:52:14.768Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "0ebbd6d7f2f23b4c7f5b146e78a9b704d79d06cf3ce9f6437e15d0c460c9b1bd"
+      "sha256": "d2802542af180467138d6043becc8465ba6e1ed673b9ae51f88707bce56cb134"
     },
     {
       "file": "App.tsx",
-      "sha256": "57d75d54544d86865c5b0788357c0ed01823a865a9a00bc59fa41d9288f1e362"
+      "sha256": "ba78d5fa68691904441d7eb73b3a7fbaa9692832a2c34d16f047c64067024055"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "47068993abf25ff5fade090498d686712930957c1cb52a0136007067016c4f30"
+      "sha256": "fe7f2e09e6095b1857002ad349400ce1562b56df06345d38dee8e0e13ea313d6"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -31,9 +31,10 @@
     },
     {
       "id": "mapped-inventory-preview-counts",
-      "requirement": "Query, single-edit preview, batch preview, selected-color notices, and pattern detail rows reuse the active inventory count map.",
+      "requirement": "Query, single-edit preview, batch preview, selected-color notices, query pattern demand, and pattern detail rows reuse optimized mapped paths.",
       "evidence": [
         "queryInventoryCount uses getMappedInventoryCount(activeInventoryCountMap, queryColor)",
+        "queryPatternDemand uses buildQueryPatternDemand to avoid chained full-list filter/map/reduce work while typing",
         "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
         "selected color and pattern detail rows read inventory count from activeInventoryCountMap"
       ]
@@ -66,6 +67,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 42,
+  "checkedSnippetCount": 46,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

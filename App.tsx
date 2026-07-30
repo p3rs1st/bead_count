@@ -242,6 +242,48 @@ const summarizePatternCardFromMap = (pattern: Pattern, inventoryMap: Map<string,
   return { beadTotal, shortageCount, missingTotal, firstShortage };
 };
 
+const buildQueryPatternDemand = (
+  patterns: Pattern[],
+  queryColor: { mard: string; coco: string },
+  queryInventoryCount: number,
+) => {
+  const rows: Array<{ id: string; name: string; required: number; missing: number }> = [];
+  let totalRequired = 0;
+  let shortagePatternCount = 0;
+  for (const pattern of patterns) {
+    if (!canDeductPattern(pattern)) {
+      continue;
+    }
+    const bead = pattern.beads.find((item) =>
+      normalizeMardCode(item.mard) === queryColor.mard ||
+      normalizeCocoCode(item.coco) === queryColor.coco,
+    );
+    if (!bead) {
+      continue;
+    }
+    const missing = Math.max(0, bead.count - queryInventoryCount);
+    totalRequired += bead.count;
+    if (missing > 0) {
+      shortagePatternCount += 1;
+    }
+    rows.push({
+      id: pattern.id,
+      name: pattern.name,
+      required: bead.count,
+      missing,
+    });
+  }
+  rows.sort((left, right) => right.missing - left.missing || right.required - left.required || left.name.localeCompare(right.name));
+  return {
+    rows,
+    patternCount: rows.length,
+    totalRequired,
+    combinedMissing: Math.max(0, totalRequired - queryInventoryCount),
+    shortagePatternCount,
+    hiddenPatternCount: Math.max(0, rows.length - queryPatternDemandPreviewLimit),
+  };
+};
+
 const buildPatternActionDialogDataResponsive = async (
   pattern: Pattern,
   inventoryMap: Map<string, number>,
@@ -1503,34 +1545,7 @@ export default function App() {
     if (!queryColor) {
       return null;
     }
-    const rows = activeData.patterns
-      .filter(canDeductPattern)
-      .map((pattern) => {
-        const bead = pattern.beads.find((item) =>
-          normalizeMardCode(item.mard) === queryColor.mard ||
-          normalizeCocoCode(item.coco) === queryColor.coco,
-        );
-        if (!bead) {
-          return null;
-        }
-        return {
-          id: pattern.id,
-          name: pattern.name,
-          required: bead.count,
-          missing: Math.max(0, bead.count - queryInventoryCount),
-        };
-      })
-      .filter((item): item is { id: string; name: string; required: number; missing: number } => Boolean(item))
-      .sort((left, right) => right.missing - left.missing || right.required - left.required || left.name.localeCompare(right.name));
-    const totalRequired = rows.reduce((sum, item) => sum + item.required, 0);
-    return {
-      rows,
-      patternCount: rows.length,
-      totalRequired,
-      combinedMissing: Math.max(0, totalRequired - queryInventoryCount),
-      shortagePatternCount: rows.filter((item) => item.missing > 0).length,
-      hiddenPatternCount: Math.max(0, rows.length - queryPatternDemandPreviewLimit),
-    };
+    return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);
   }, [activeData.patterns, queryColor, queryInventoryCount]);
   const singlePreview = useMemo(() => {
     const delta = buildBeadDelta(singleMard, singleCoco, singleDelta);

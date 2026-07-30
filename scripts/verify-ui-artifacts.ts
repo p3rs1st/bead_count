@@ -937,6 +937,8 @@ const busyProtectedActionCoverage = [
       "notify('无法补齐颜色', '请先选择或输入有效的 MARD/COCO 色号。', 'error');",
       "notify('库存已充足', `${displayCode(queryColor.mard, queryColor.coco)} 当前不需要补货。`, 'info');",
       "const queryPatternDemandPreviewLimit = 2;",
+      "const buildQueryPatternDemand = (",
+      "return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);",
       "hiddenPatternCount: Math.max(0, rows.length - queryPatternDemandPreviewLimit),",
       "还有 {queryPatternDemand.hiddenPatternCount} 张相关图纸未展开，补图纸会按全部需求填入。",
       "const buildSingleCodeDelta = (code: string, amount: number) =>",
