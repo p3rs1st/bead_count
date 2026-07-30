@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T18:53:11.159Z",
+  "generatedAt": "2026-07-30T18:59:34.365Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "a669607a608228a0924140cefdde2be82d17cfad32aea21514bff2f43b4d7378"
+      "sha256": "544f706d7cf5e50ad4a6677a578f81743b6c4bd201f89bc530021c8b5b47f0a1"
     },
     {
       "file": "App.tsx",
-      "sha256": "898e7048aac84ef21493fb0c0db4d2bfc8ebd7179faa78baf881a63150e2f632"
+      "sha256": "dd5f6f5589b9bb8f5cb006978d77bc2980d6c5e1ed667738f4a09a46fc0b75c3"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -89,14 +89,14 @@
     },
     {
       "id": "precomputed-pattern-disabled-states",
-      "requirement": "Pattern-page search, name-clear, and combined-shortage actions share named disabled states instead of rebuilding equivalent conditions in JSX.",
+      "requirement": "Pattern-page search, name-clear, combined-shortage, and window controls share named disabled states instead of rebuilding equivalent conditions in JSX.",
       "evidence": [
-        "pattern name clear, pattern search clear, and combined shortage fill expose named disabled state constants",
+        "pattern name clear, pattern search clear, combined shortage fill, and pattern window controls expose named disabled state constants",
         "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
         "verify-ui-artifacts pins the pattern search disabled state so source-contract coverage catches regressions"
       ]
     }
   ],
-  "checkedSnippetCount": 214,
+  "checkedSnippetCount": 224,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

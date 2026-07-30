@@ -84,7 +84,7 @@ const checks: Check[] = [
       "account JSX renders visibleAccountCards instead of filteredAccounts",
       "visibleAccountCards summarizes visibleAccounts instead of all state.accounts",
       "delete-account impact summary is computed only for the selected delete target",
-      "show-more and collapse controls expose remaining account counts",
+      "show-more and collapse controls expose remaining account counts and share named disabled states",
       "Web UI tests cover account list expansion and collapse with more than the initial visible count",
     ],
   },
@@ -145,6 +145,8 @@ assertIncludes(appSource, "() => filteredAccounts.slice(0, visibleAccountCount)"
 assertIncludes(appSource, "const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);", "account list windowing");
 assertIncludes(appSource, "const canShowMoreAccounts = hiddenFilteredAccountCount > 0;", "account list windowing");
 assertIncludes(appSource, "const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
+assertIncludes(appSource, "const isShowMoreAccountsDisabled = isBusy;", "account list windowing disabled states");
+assertIncludes(appSource, "const isCollapseAccountsDisabled = isBusy;", "account list windowing disabled states");
 assertIncludes(appSource, "setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));", "account list windowing");
 assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");
 assertIncludes(appSource, "{visibleAccountCards.map(({", "account list windowing");
@@ -154,6 +156,14 @@ assertIncludes(appSource, "const showMoreAccountsAccessibilityLabel = `显示更
 assertIncludes(appSource, "{accountWindowSummaryText}", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel={showMoreAccountsAccessibilityLabel}", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel=\"收起账号列表\"", "account list windowing");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMoreAccountsDisabled && styles.disabledButton]}", "account list windowing disabled states");
+assertIncludes(appSource, "disabled={isShowMoreAccountsDisabled}", "account list windowing disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isShowMoreAccountsDisabled, busy: isBusy }}", "account list windowing disabled states");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapseAccountsDisabled && styles.disabledButton]}", "account list windowing disabled states");
+assertIncludes(appSource, "disabled={isCollapseAccountsDisabled}", "account list windowing disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseAccountsDisabled, busy: isBusy }}", "account list windowing disabled states");
+assertIncludes(appSource, "isShowMoreAccountsDisabled && styles.disabledButtonText", "account list windowing disabled states");
+assertIncludes(appSource, "isCollapseAccountsDisabled && styles.disabledButtonText", "account list windowing disabled states");
 assertIncludes(appSource, "searchMatchText: accountSearchMatchText,", "precomputed account search rows");
 assertIncludes(appSource, "accountTotalBeads,", "account row summary reuse");
 assertIncludes(appSource, "accountPatternSummary,", "account row summary reuse");
@@ -204,7 +214,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 88,
+  checkedSnippetCount: 98,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

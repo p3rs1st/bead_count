@@ -105,7 +105,7 @@ const checks: Check[] = [
     id: "precomputed-inventory-disabled-states",
     requirement: "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
     evidence: [
-      "single edit, query actions, batch actions, low-stock target reset, and inventory search clear expose named disabled state constants",
+      "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
       "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
       "verify-ui-artifacts pins the named disabled states so source-contract coverage catches regressions",
     ],
@@ -200,6 +200,8 @@ assertIncludes(appSource, "const isQueryClearDisabled = !hasQueryInput || isBusy
 assertIncludes(appSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
+assertIncludes(appSource, "const isCollapseInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "style={[styles.primaryButton, isSingleEditActionDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
 assertIncludes(appSource, "disabled={isSingleEditActionDisabled}", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}", "precomputed inventory disabled states");
@@ -211,6 +213,14 @@ assertIncludes(appSource, "style={[styles.primaryButton, isBatchActionDisabled &
 assertIncludes(appSource, "accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "disabled={isLowStockTargetResetDisabled}", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}", "precomputed inventory disabled states");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMoreInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "disabled={isShowMoreInventoryDisabled}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapseInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "disabled={isCollapseInventoryDisabled}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "isShowMoreInventoryDisabled && styles.disabledButtonText", "precomputed inventory window disabled states");
+assertIncludes(appSource, "isCollapseInventoryDisabled && styles.disabledButtonText", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);", "full responsive batch apply parsing");
 assertIncludes(appSource, "const impactPreviewRows: BatchPreviewImpactRow[] = [];", "batch preview impact window");
 assertIncludes(appSource, "const insertIndex = impactPreviewRows.findIndex((item) => compareInventoryByMard(row, item) < 0);", "batch preview impact window");
@@ -311,7 +321,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 179,
+  checkedSnippetCount: 189,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

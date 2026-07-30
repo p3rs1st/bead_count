@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T18:53:11.448Z",
+  "generatedAt": "2026-07-30T18:59:34.653Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "36bbef069bb416cca594428bc4ca4b1c4612950a66196d5356a56a382602ec79"
+      "sha256": "05447931626c39eace665cb4166ff556c3b23f5b05a627e900d192b1bd230a1f"
     },
     {
       "file": "App.tsx",
-      "sha256": "898e7048aac84ef21493fb0c0db4d2bfc8ebd7179faa78baf881a63150e2f632"
+      "sha256": "dd5f6f5589b9bb8f5cb006978d77bc2980d6c5e1ed667738f4a09a46fc0b75c3"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
@@ -81,12 +81,12 @@
       "id": "precomputed-inventory-disabled-states",
       "requirement": "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
       "evidence": [
-        "single edit, query actions, batch actions, low-stock target reset, and inventory search clear expose named disabled state constants",
+        "single edit, query actions, batch actions, low-stock target reset, inventory search clear, and inventory window controls expose named disabled state constants",
         "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
         "verify-ui-artifacts pins the named disabled states so source-contract coverage catches regressions"
       ]
     }
   ],
-  "checkedSnippetCount": 179,
+  "checkedSnippetCount": 189,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

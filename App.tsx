@@ -1780,6 +1780,8 @@ export default function App() {
   const hiddenFilteredInventoryCount = Math.max(0, filteredInventory.length - visibleInventory.length);
   const canShowMoreInventory = hiddenFilteredInventoryCount > 0;
   const canCollapseInventory = visibleInventory.length > inventoryListInitialVisibleCount;
+  const isShowMoreInventoryDisabled = isBusy;
+  const isCollapseInventoryDisabled = isBusy;
   const inventoryWindowSummaryText = formatWindowedListSummaryText(
     visibleInventory.length,
     filteredInventory.length,
@@ -1882,6 +1884,8 @@ export default function App() {
   const hiddenFilteredPatternCount = Math.max(0, filteredPatterns.length - visiblePatterns.length);
   const canShowMorePatterns = hiddenFilteredPatternCount > 0;
   const canCollapsePatterns = visiblePatterns.length > patternListInitialVisibleCount;
+  const isShowMorePatternsDisabled = isBusy;
+  const isCollapsePatternsDisabled = isBusy;
   const patternWindowSummaryText = formatWindowedListSummaryText(
     visiblePatterns.length,
     filteredPatterns.length,
@@ -2208,6 +2212,8 @@ export default function App() {
   const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);
   const canShowMoreAccounts = hiddenFilteredAccountCount > 0;
   const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;
+  const isShowMoreAccountsDisabled = isBusy;
+  const isCollapseAccountsDisabled = isBusy;
   const visibleAccountCards = useMemo(() => {
     if (!state) {
       return [];
@@ -4194,26 +4200,26 @@ export default function App() {
                   <View style={styles.windowedListButtons}>
                     {canShowMoreInventory ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                        disabled={isBusy}
+                        style={[styles.compactSecondaryButton, isShowMoreInventoryDisabled && styles.disabledButton]}
+                        disabled={isShowMoreInventoryDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMoreInventoryAccessibilityLabel}
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}
                         onPress={showMoreInventory}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>显示更多</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isShowMoreInventoryDisabled && styles.disabledButtonText]}>显示更多</Text>
                       </Pressable>
                     ) : null}
                     {canCollapseInventory ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                        disabled={isBusy}
+                        style={[styles.compactSecondaryButton, isCollapseInventoryDisabled && styles.disabledButton]}
+                        disabled={isCollapseInventoryDisabled}
                         accessibilityRole="button"
                         accessibilityLabel="收起库存列表"
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}
                         onPress={collapseInventoryList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>收起</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isCollapseInventoryDisabled && styles.disabledButtonText]}>收起</Text>
                       </Pressable>
                     ) : null}
                   </View>
@@ -4484,26 +4490,26 @@ export default function App() {
                   <View style={styles.windowedListButtons}>
                     {canShowMorePatterns ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                        disabled={isBusy}
+                        style={[styles.compactSecondaryButton, isShowMorePatternsDisabled && styles.disabledButton]}
+                        disabled={isShowMorePatternsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMorePatternsAccessibilityLabel}
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        accessibilityState={{ disabled: isShowMorePatternsDisabled, busy: isBusy }}
                         onPress={showMorePatterns}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>显示更多</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isShowMorePatternsDisabled && styles.disabledButtonText]}>显示更多</Text>
                       </Pressable>
                     ) : null}
                     {canCollapsePatterns ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                        disabled={isBusy}
+                        style={[styles.compactSecondaryButton, isCollapsePatternsDisabled && styles.disabledButton]}
+                        disabled={isCollapsePatternsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel="收起图纸列表"
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        accessibilityState={{ disabled: isCollapsePatternsDisabled, busy: isBusy }}
                         onPress={collapsePatternList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>收起</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isCollapsePatternsDisabled && styles.disabledButtonText]}>收起</Text>
                       </Pressable>
                     ) : null}
                   </View>
@@ -4815,26 +4821,26 @@ export default function App() {
                   <View style={styles.windowedListButtons}>
                     {canShowMoreAccounts ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                        disabled={isBusy}
+                        style={[styles.compactSecondaryButton, isShowMoreAccountsDisabled && styles.disabledButton]}
+                        disabled={isShowMoreAccountsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel={showMoreAccountsAccessibilityLabel}
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        accessibilityState={{ disabled: isShowMoreAccountsDisabled, busy: isBusy }}
                         onPress={showMoreAccounts}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>显示更多</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isShowMoreAccountsDisabled && styles.disabledButtonText]}>显示更多</Text>
                       </Pressable>
                     ) : null}
                     {canCollapseAccounts ? (
                       <Pressable
-                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                        disabled={isBusy}
+                        style={[styles.compactSecondaryButton, isCollapseAccountsDisabled && styles.disabledButton]}
+                        disabled={isCollapseAccountsDisabled}
                         accessibilityRole="button"
                         accessibilityLabel="收起账号列表"
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        accessibilityState={{ disabled: isCollapseAccountsDisabled, busy: isBusy }}
                         onPress={collapseAccountList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>收起</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isCollapseAccountsDisabled && styles.disabledButtonText]}>收起</Text>
                       </Pressable>
                     ) : null}
                   </View>

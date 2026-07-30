@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T18:53:11.734Z",
+  "generatedAt": "2026-07-30T18:59:34.936Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "a4007495c89dd7a13b45f4e3f7eaf447628467bce3d0b48f208dfe3c429f7b85"
+      "sha256": "6306e2a47afcfc9c3503b702f87d4d98eadde31849bf275f727cadf2f66c1a61"
     },
     {
       "file": "App.tsx",
-      "sha256": "898e7048aac84ef21493fb0c0db4d2bfc8ebd7179faa78baf881a63150e2f632"
+      "sha256": "dd5f6f5589b9bb8f5cb006978d77bc2980d6c5e1ed667738f4a09a46fc0b75c3"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "a669607a608228a0924140cefdde2be82d17cfad32aea21514bff2f43b4d7378"
+      "sha256": "544f706d7cf5e50ad4a6677a578f81743b6c4bd201f89bc530021c8b5b47f0a1"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -59,7 +59,7 @@
         "account JSX renders visibleAccountCards instead of filteredAccounts",
         "visibleAccountCards summarizes visibleAccounts instead of all state.accounts",
         "delete-account impact summary is computed only for the selected delete target",
-        "show-more and collapse controls expose remaining account counts",
+        "show-more and collapse controls expose remaining account counts and share named disabled states",
         "Web UI tests cover account list expansion and collapse with more than the initial visible count"
       ]
     },
@@ -72,6 +72,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 88,
+  "checkedSnippetCount": 98,
   "limitation": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation."
 }
