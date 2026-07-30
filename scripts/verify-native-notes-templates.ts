@@ -56,6 +56,8 @@ type NativeManualExecutionQueueReport = {
     requiredStepChecklist: string[];
     expectedResultChecklist: string[];
     requiredOutcomeNotes: string[];
+    allCaptureCommands: string[];
+    nextCaptureCommand: string;
     notesTemplate: string;
   }>;
   limitation: string;
@@ -138,6 +140,8 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(templateText.includes(`${manualCase.id}-notes.txt`), `${manualCase.id} notes template must point to the canonical passed notes file`);
   assert(templateText.includes("Evidence reviewed:"), `${manualCase.id} notes template must include evidence reviewed guidance`);
   assert(templateText.includes("Reviewed evidence files:"), `${manualCase.id} notes template must include reviewed evidence guidance`);
+  assert(templateText.includes("Representative capture command:"), `${manualCase.id} notes template must include representative capture command guidance`);
+  assert(templateText.includes("All capture commands for this case:"), `${manualCase.id} notes template must include all capture command guidance`);
   assert(templateText.includes("Required fixtures from plan:"), `${manualCase.id} notes template must include fixture guidance`);
   assert(templateText.includes("Required execution steps from plan:"), `${manualCase.id} notes template must include step guidance`);
   assert(templateText.includes("Expected results from plan:"), `${manualCase.id} notes template must include expected-result guidance`);
@@ -151,6 +155,18 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(templateText.includes("app package com.anonymous.bead_count"), `${manualCase.id} notes template must request app package`);
   assert(templateText.includes("App build/source revision:"), `${manualCase.id} notes template must request build/source revision`);
   assert(templateText.includes("App source fingerprint:"), `${manualCase.id} notes template must request app fingerprint`);
+  assert(
+    templateText.includes(queueCase.nextCaptureCommand),
+    `${manualCase.id} notes template must include the next capture command from the execution queue`,
+  );
+  assert(
+    queueCase.allCaptureCommands.every((command) => templateText.includes(command)),
+    `${manualCase.id} notes template must include every capture command from the execution queue`,
+  );
+  assert(
+    queueCase.allCaptureCommands.includes(queueCase.nextCaptureCommand),
+    `${manualCase.id} queue next capture command must come from all capture commands`,
+  );
 
   const expectedFixtureDetails = manualCase.fixtures.map((fixtureId) => {
     const fixture = fixtureById.get(fixtureId);
@@ -191,6 +207,7 @@ const caseResults = requiredCases.map((manualCase) => {
     id: manualCase.id,
     notesTemplate,
     fixtureCount: expectedFixtureDetails.length,
+    captureCommandCount: queueCase.allCaptureCommands.length,
     requiredEvidenceCount: requiredEvidenceChecklist.length,
     requiredStepCount: requiredStepChecklist.length,
     expectedResultCount: expectedResultChecklist.length,
@@ -201,6 +218,7 @@ const caseResults = requiredCases.map((manualCase) => {
 const totals = {
   caseCount: caseResults.length,
   fixtureCount: caseResults.reduce((total, result) => total + result.fixtureCount, 0),
+  captureCommandCount: caseResults.reduce((total, result) => total + result.captureCommandCount, 0),
   requiredEvidenceCount: caseResults.reduce((total, result) => total + result.requiredEvidenceCount, 0),
   requiredStepCount: caseResults.reduce((total, result) => total + result.requiredStepCount, 0),
   expectedResultCount: caseResults.reduce((total, result) => total + result.expectedResultCount, 0),

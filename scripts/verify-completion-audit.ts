@@ -3250,6 +3250,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
   totals: {
     caseCount: number;
     fixtureCount: number;
+    captureCommandCount: number;
     requiredEvidenceCount: number;
     requiredStepCount: number;
     expectedResultCount: number;
@@ -3259,6 +3260,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     id: string;
     notesTemplate: string;
     fixtureCount: number;
+    captureCommandCount: number;
     requiredEvidenceCount: number;
     requiredStepCount: number;
     expectedResultCount: number;
@@ -5673,6 +5675,11 @@ assert.equal(
   "native notes template report required evidence total must match manual plan",
 );
 assert.equal(
+  nativeNotesTemplateReport.totals.captureCommandCount,
+  nativeManualExecutionQueueReport.allCaptureCommands.length,
+  "native notes template report capture command total must match execution queue",
+);
+assert.equal(
   nativeNotesTemplateReport.totals.requiredStepCount,
   manualNativePlan.cases.reduce((total, manualCase) => total + manualCase.steps.length, 0),
   "native notes template report step total must match manual plan",
@@ -5692,6 +5699,7 @@ assert.deepEqual(
     id: templateCase.id,
     notesTemplate: templateCase.notesTemplate,
     requiredEvidenceCount: templateCase.requiredEvidenceCount,
+    captureCommandCount: templateCase.captureCommandCount,
     requiredStepCount: templateCase.requiredStepCount,
     expectedResultCount: templateCase.expectedResultCount,
     requiredOutcomeNoteCount: templateCase.requiredOutcomeNoteCount,
@@ -5700,12 +5708,27 @@ assert.deepEqual(
     id: manualCase.id,
     notesTemplate: nativeCaseEvidenceCaptureReport.notesTemplates[manualCase.id],
     requiredEvidenceCount: manualCase.requiredEvidence.length,
+    captureCommandCount: nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.allCaptureCommands.length ?? 0,
     requiredStepCount: manualCase.steps.length,
     expectedResultCount: manualCase.expectedResults.length,
     requiredOutcomeNoteCount: nativeManualDraftReport.requiredOutcomeNotes[manualCase.id]?.length ?? 0,
   })),
   "native notes template report per-case prompt counts must match manual plan and draft prompts",
 );
+for (const templateCase of nativeNotesTemplateReport.cases) {
+  const queueCase = nativeManualExecutionQueueReport.caseQueue.find((item) => item.id === templateCase.id);
+  assert(queueCase, `${templateCase.id} native notes template report must match an execution queue case`);
+  const templateText = readText(templateCase.notesTemplate);
+  assert(
+    templateText.includes("Representative capture command:") &&
+      templateText.includes("All capture commands for this case:") &&
+      templateText.includes(queueCase.nextCaptureCommand),
+    `${templateCase.id} native notes template must include execution command guidance`,
+  );
+  for (const command of queueCase.allCaptureCommands) {
+    assert(templateText.includes(command), `${templateCase.id} native notes template is missing capture command: ${command}`);
+  }
+}
 assert(
   /notes template coverage/.test(nativeNotesTemplateReport.limitation) &&
     /does not execute native picker/.test(nativeNotesTemplateReport.limitation) &&

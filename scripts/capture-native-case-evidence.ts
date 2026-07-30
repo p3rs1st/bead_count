@@ -211,8 +211,13 @@ const buildFixtureLines = (manualCase: ManualCase, fixtureById: Map<string, Manu
   });
 };
 
-const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: Map<string, ManualFixture>) =>
-  [
+const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: Map<string, ManualFixture>) => {
+  const captureCommands = (captureLabelsByCase[manualCase.id] ?? []).map((captureLabel) =>
+    buildCaptureCommand(manualCase.id, captureLabel),
+  );
+  const representativeCommand = buildCaptureCommand(manualCase.id, label);
+
+  return [
     `Case: ${manualCase.id}`,
     `Title: ${manualCase.title}`,
     `Capture label: ${label}`,
@@ -226,6 +231,12 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     "App build/source revision: TODO APK variant or source commit used for this native/manual run",
     "App source fingerprint: TODO copy the current value from docs/test-cases/manual-native-plan-report.json",
     "Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result",
+    "",
+    "Representative capture command:",
+    `- ${representativeCommand}`,
+    "",
+    "All capture commands for this case:",
+    ...captureCommands.map((command) => `- ${command}`),
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
@@ -249,6 +260,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     "- TODO: replace this line with concrete native/manual observations before marking the case passed.",
     "",
   ].join("\n");
+};
 
 const parseCaseId = () => {
   const cliArg = process.argv.slice(2).find((arg) => arg.startsWith("--case-id="));
@@ -740,6 +752,15 @@ for (const caseId of manualCaseIds) {
   );
   assert(templateText.includes("App build/source revision:"), `${caseId} notes template must request app build/source revision`);
   assert(templateText.includes("App source fingerprint:"), `${caseId} notes template must request app source fingerprint`);
+  assert(templateText.includes("Representative capture command:"), `${caseId} notes template must include representative capture command guidance`);
+  assert(
+    templateText.includes(report.commandExamples[caseId]),
+    `${caseId} notes template must include the representative capture command`,
+  );
+  assert(templateText.includes("All capture commands for this case:"), `${caseId} notes template must include all capture command guidance`);
+  for (const command of report.captureCommands[caseId]) {
+    assert(templateText.includes(command), `${caseId} notes template must include capture command: ${command}`);
+  }
   assert(templateText.includes("E1:"), `${caseId} notes template must include E-numbered required evidence prompts`);
   assert(templateText.includes("S1:"), `${caseId} notes template must include S-numbered step prompts`);
   assert(templateText.includes("R1:"), `${caseId} notes template must include R-numbered expected result prompts`);

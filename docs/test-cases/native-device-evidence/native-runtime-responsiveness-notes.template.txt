@@ -12,6 +12,14 @@ App build/source revision: TODO APK variant or source commit used for this nativ
 App source fingerprint: TODO copy the current value from docs/test-cases/manual-native-plan-report.json
 Evidence reviewed: TODO summary of the screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs used for this result
 
+Representative capture command:
+- CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=busy npm run test:native-case-evidence
+
+All capture commands for this case:
+- CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence
+- CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence
+- CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
+
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 
