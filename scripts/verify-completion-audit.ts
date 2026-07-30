@@ -60,6 +60,8 @@ const isRepoRelativePath = (relativePath: string) =>
 const fileExists = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const fileIsRegularFile = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).isFile();
 const fileHasContent = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).size > 0;
+const artifactReadyInRepo = (relativePath: string) =>
+  isRepoRelativePath(relativePath) && fileExists(relativePath) && fileIsRegularFile(relativePath) && fileHasContent(relativePath);
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath));
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
@@ -221,6 +223,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/verify-native-manual-handoff.ts",
@@ -260,6 +263,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-execution-queue", command: "npm run test:native-manual-execution-queue" },
   { id: "native-result-readiness-negative", command: "npm run test:native-result-readiness-negative" },
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
+  { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
@@ -360,6 +364,14 @@ const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
+] as const;
+const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
+  "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/verify-native-manual-execution-queue.ts",
+  "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-evidence-gaps-report.json",
+  "docs/test-cases/native-manual-handoff-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
 ] as const;
 const expectedNativeManualResultReadinessSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-readiness.ts",
@@ -1588,6 +1600,7 @@ const requiredFiles = [
   "scripts/verify-native-manual-handoff.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/generate-native-manual-result-draft.ts",
@@ -1629,6 +1642,7 @@ const requiredFiles = [
   "docs/test-cases/native-manual-handoff-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-execution-queue-negative-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-readiness-negative-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
@@ -2909,6 +2923,25 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   limitation: string;
 };
 const nativeManualExecutionQueueChecklist = readText("docs/test-cases/native-manual-execution-queue.md");
+const nativeManualExecutionQueueNegativeReport = JSON.parse(
+  readText("docs/test-cases/native-manual-execution-queue-negative-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  caseId: string;
+  captureLabel: string;
+  emptyArtifact: string;
+  command: string;
+  queueRun: {
+    exitCode: number | null;
+    signal: string | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
+  preservedReports: Record<string, string>;
+  assertions: string[];
+  limitation: string;
+};
 const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/native-manual-result-apply-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -3465,6 +3498,13 @@ assert.equal(localNativeCaseEvidenceNegativeStep.passed, true, "local audit nati
 const localNativeCaseEvidenceQueuePreflightStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence-queue-preflight");
 assert(localNativeCaseEvidenceQueuePreflightStep, "local audit must include native case evidence queue preflight");
 assert.equal(localNativeCaseEvidenceQueuePreflightStep.passed, true, "local audit native case evidence queue preflight must pass");
+const localNativeManualExecutionQueueNegativeStep = localAuditReport.steps.find((step) => step.id === "native-manual-execution-queue-negative");
+assert(localNativeManualExecutionQueueNegativeStep, "local audit must include native manual execution queue negative verification");
+assert.equal(
+  localNativeManualExecutionQueueNegativeStep.passed,
+  true,
+  "local audit native manual execution queue negative verification must pass",
+);
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
     localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
@@ -6157,6 +6197,20 @@ assert.deepEqual(
   "native manual execution queue capture evidence manifest must cover every capture command in order",
 );
 const nativeManualCaptureManifestEntries = Object.values(nativeManualExecutionQueueReport.captureEvidenceManifest).flat();
+for (const entry of nativeManualCaptureManifestEntries) {
+  const currentPresentArtifacts = entry.expectedArtifacts.filter((artifact) => artifactReadyInRepo(artifact));
+  const currentMissingArtifacts = entry.expectedArtifacts.filter((artifact) => !artifactReadyInRepo(artifact));
+  assert.deepEqual(
+    entry.presentArtifacts,
+    currentPresentArtifacts,
+    "native manual execution queue top-level capture manifest present artifacts must match current non-empty files",
+  );
+  assert.deepEqual(
+    entry.missingArtifacts,
+    currentMissingArtifacts,
+    "native manual execution queue top-level capture manifest missing artifacts must include absent, non-file, or empty current artifacts",
+  );
+}
 assert.equal(
   nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
   nativeManualCaptureManifestEntries.length,
@@ -6536,6 +6590,8 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     assert(nativeManualExecutionQueueChecklist.includes(command), `${queueCase.id} execution queue checklist is missing capture command`);
   }
   for (const entry of queueCase.captureEvidenceManifest) {
+    const currentPresentArtifacts = entry.expectedArtifacts.filter((artifact) => artifactReadyInRepo(artifact));
+    const currentMissingArtifacts = entry.expectedArtifacts.filter((artifact) => !artifactReadyInRepo(artifact));
     assert(
       queueCase.allCaptureCommands.includes(entry.command),
       `${queueCase.id} execution queue capture manifest command must come from capture commands`,
@@ -6550,6 +6606,16 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       [...entry.presentArtifacts, ...entry.missingArtifacts],
       entry.expectedArtifacts,
       `${queueCase.id} execution queue capture manifest present and missing artifacts must partition expected artifacts`,
+    );
+    assert.deepEqual(
+      entry.presentArtifacts,
+      currentPresentArtifacts,
+      `${queueCase.id} execution queue capture manifest present artifacts must match current non-empty files`,
+    );
+    assert.deepEqual(
+      entry.missingArtifacts,
+      currentMissingArtifacts,
+      `${queueCase.id} execution queue capture manifest missing artifacts must include absent, non-file, or empty current artifacts`,
     );
     assert(
       entry.missingArtifacts.length > 0,
@@ -6599,6 +6665,52 @@ assert(
     /does not edit manual-native-results\.json/.test(nativeManualExecutionQueueReport.limitation) &&
     /must not be treated as completion evidence/.test(nativeManualExecutionQueueReport.limitation),
   "native manual execution queue limitation must keep completion boundary explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native manual execution queue negative report",
+  nativeManualExecutionQueueNegativeReport.sourceSnapshots,
+  expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles,
+);
+assert.equal(nativeManualExecutionQueueNegativeReport.passed, true, "native manual execution queue negative report must pass");
+assert(expectedNativeDeviceCaseIds.includes(nativeManualExecutionQueueNegativeReport.caseId as (typeof expectedNativeDeviceCaseIds)[number]), "native manual execution queue negative report case id must be a native/manual case");
+assert(
+  nativeManualExecutionQueueNegativeReport.command.includes(`CASE_ID=${nativeManualExecutionQueueNegativeReport.caseId}`) &&
+    nativeManualExecutionQueueNegativeReport.command.includes(`CAPTURE_LABEL=${nativeManualExecutionQueueNegativeReport.captureLabel}`) &&
+    nativeManualExecutionQueueNegativeReport.command.includes("npm run test:native-case-evidence"),
+  "native manual execution queue negative report command must target the selected case and capture label",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.emptyArtifact.startsWith("docs/test-cases/native-device-evidence/") &&
+    nativeManualExecutionQueueNegativeReport.emptyArtifact.endsWith("-empty-artifact-status.txt"),
+  "native manual execution queue negative report must use a scoped zero-byte artifact path",
+);
+assert(!fileExists(nativeManualExecutionQueueNegativeReport.emptyArtifact), "native manual execution queue negative report must remove its zero-byte fixture");
+assert.equal(nativeManualExecutionQueueNegativeReport.queueRun.exitCode, 0, "native manual execution queue negative report must successfully regenerate the temporary queue");
+assert(
+  nativeManualExecutionQueueNegativeReport.queueRun.stdoutTail.some((line) => /Native manual execution queue generated/.test(line)),
+  "native manual execution queue negative report must record the successful temporary queue generation",
+);
+assert.deepEqual(
+  nativeManualExecutionQueueNegativeReport.preservedReports,
+  {
+    queueReport: sha256File("docs/test-cases/native-manual-execution-queue-report.json"),
+    queueChecklist: sha256File("docs/test-cases/native-manual-execution-queue.md"),
+    draftReport: sha256File("docs/test-cases/native-manual-result-draft-report.json"),
+    evidenceGapsReport: sha256File("docs/test-cases/native-manual-evidence-gaps-report.json"),
+    handoffReport: sha256File("docs/test-cases/native-manual-handoff-report.json"),
+  },
+  "native manual execution queue negative report must prove temporary queue inputs and outputs were restored",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.assertions.includes("a zero-byte expected capture artifact remains in missingArtifacts") &&
+    nativeManualExecutionQueueNegativeReport.assertions.includes("a zero-byte expected capture artifact is not counted in presentArtifacts") &&
+    nativeManualExecutionQueueNegativeReport.assertions.includes("top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule"),
+  "native manual execution queue negative report must document the zero-byte artifact assertions",
+);
+assert(
+  /zero-byte capture artifacts are not accepted as present evidence/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
+    /does not execute native picker/.test(nativeManualExecutionQueueNegativeReport.limitation),
+  "native manual execution queue negative limitation must keep artifact and native-execution boundaries explicit",
 );
 assertSourceSnapshotsCurrent(
   "native manual result readiness report",
@@ -9002,6 +9114,7 @@ const report = {
       nativeManualHandoff: nativeManualHandoffReport.sourceSnapshots,
       nativeManualEvidenceGaps: nativeManualEvidenceGapsReport.sourceSnapshots,
       nativeManualExecutionQueue: nativeManualExecutionQueueReport.sourceSnapshots,
+      nativeManualExecutionQueueNegative: nativeManualExecutionQueueNegativeReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultApply: nativeManualResultApplyReport.sourceSnapshots,
       nativeManualResultReadiness: nativeManualResultReadinessReport.sourceSnapshots,
@@ -9168,6 +9281,13 @@ const report = {
       manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
     },
     nativeManualExecutionQueueLimitation: nativeManualExecutionQueueReport.limitation,
+    nativeManualExecutionQueueNegativeStatus: {
+      passed: nativeManualExecutionQueueNegativeReport.passed,
+      caseId: nativeManualExecutionQueueNegativeReport.caseId,
+      emptyArtifact: nativeManualExecutionQueueNegativeReport.emptyArtifact,
+      preservedReports: nativeManualExecutionQueueNegativeReport.preservedReports,
+    },
+    nativeManualExecutionQueueNegativeLimitation: nativeManualExecutionQueueNegativeReport.limitation,
     nativeManualResultDraftStatus: nativeManualDraftReport.resultStatus,
     nativeManualResultDraftLimitation: nativeManualDraftReport.limitation,
     nativeManualResultApplyStatus: {

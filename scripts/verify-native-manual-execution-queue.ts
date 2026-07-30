@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -65,6 +65,10 @@ const sourceSnapshotPaths = [
 const readJson = <T>(relativePath: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
+const artifactReadyInRepo = (relativePath: string) => {
+  const absolutePath = path.join(process.cwd(), relativePath);
+  return existsSync(absolutePath) && statSync(absolutePath).isFile() && statSync(absolutePath).size > 0;
+};
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = (): SourceSnapshot[] =>
@@ -245,8 +249,8 @@ const buildExpectedArtifactsForCapture = (caseId: string, command: string, evide
       `${caseId}/${label} video capture manifest must include screenrecord status evidence`,
     );
   }
-  const presentArtifacts = expectedArtifacts.filter((artifact) => existsInRepo(artifact));
-  const missingArtifacts = expectedArtifacts.filter((artifact) => !existsInRepo(artifact));
+  const presentArtifacts = expectedArtifacts.filter((artifact) => artifactReadyInRepo(artifact));
+  const missingArtifacts = expectedArtifacts.filter((artifact) => !artifactReadyInRepo(artifact));
   return { command, label, expectedArtifacts, presentArtifacts, missingArtifacts, ready: missingArtifacts.length === 0 };
 };
 const summarizeCaptureEvidenceManifest = (entries: readonly CaptureEvidenceManifestEntry[]): CaptureEvidenceManifestSummary => ({

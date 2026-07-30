@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-07-30T03:55:17.896Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-execution-queue-negative.ts",
+      "sha256": "b9fa5765f741ec1e28a992749826fb3355728e2273669660e8cb308354e3e83b"
+    },
+    {
+      "file": "scripts/verify-native-manual-execution-queue.ts",
+      "sha256": "5a055effcb21ea0fcc0185668e7a005ac77d193f3cde8d04123e3e934a386e31"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-draft-report.json",
+      "sha256": "c9c857a0225608da246e0449f4ff69e87fda6736f03a2869b54630510c8b52d1"
+    },
+    {
+      "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
+      "sha256": "3e2b3111dcffcbbe09f1545cfe0ba877bafed952e0e0da6e1619a8d281d8b516"
+    },
+    {
+      "file": "docs/test-cases/native-manual-handoff-report.json",
+      "sha256": "6e0d9ab5fc9f1fe24a1a36a1368f56c5c11a18cfee8990b2848679ab70cb55af"
+    },
+    {
+      "file": "docs/test-cases/native-manual-execution-queue-report.json",
+      "sha256": "ad9184a1a263d6b60d58260cebb0f0a646e7800b4e9758bbcc4385055c742694"
+    }
+  ],
+  "passed": true,
+  "caseId": "native-pattern-generated-grid",
+  "captureLabel": "busy",
+  "emptyArtifact": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-empty-artifact-status.txt",
+  "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+  "queueRun": {
+    "exitCode": 0,
+    "signal": null,
+    "stdoutTail": [
+      "> bead_count@1.0.0 test:native-manual-execution-queue",
+      "> tsx scripts/verify-native-manual-execution-queue.ts",
+      "Native manual execution queue generated: 8 cases, 31 capture commands, checklist docs/test-cases/native-manual-execution-queue.md."
+    ],
+    "stderrTail": []
+  },
+  "preservedReports": {
+    "queueReport": "ad9184a1a263d6b60d58260cebb0f0a646e7800b4e9758bbcc4385055c742694",
+    "queueChecklist": "70c84910c1eed51ed30541f43322c180539be5d7bc9dc88c988db9fc82b441a0",
+    "draftReport": "c9c857a0225608da246e0449f4ff69e87fda6736f03a2869b54630510c8b52d1",
+    "evidenceGapsReport": "3e2b3111dcffcbbe09f1545cfe0ba877bafed952e0e0da6e1619a8d281d8b516",
+    "handoffReport": "6e0d9ab5fc9f1fe24a1a36a1368f56c5c11a18cfee8990b2848679ab70cb55af"
+  },
+  "assertions": [
+    "a zero-byte expected capture artifact remains in missingArtifacts",
+    "a zero-byte expected capture artifact is not counted in presentArtifacts",
+    "top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule",
+    "temporary queue inputs, queue outputs, and the zero-byte fixture are restored before this report is written"
+  ],
+  "limitation": "This negative verifier mutates queue input reports only inside a temporary try/finally block to prove zero-byte capture artifacts are not accepted as present evidence. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."
+}

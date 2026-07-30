@@ -35,6 +35,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/verify-native-manual-handoff.ts",
@@ -297,6 +298,13 @@ const steps: Step[] = [
     command: "npm run test:native-result-readiness",
     purpose: "Verify the manual/native result readiness preflight stays a no-op unless a candidate file is supplied.",
     requiredArtifacts: ["docs/test-cases/native-manual-result-readiness-report.json"],
+  },
+  {
+    id: "native-manual-execution-queue-negative",
+    command: "npm run test:native-manual-execution-queue-negative",
+    purpose:
+      "Confirm zero-byte native/manual capture artifacts remain missing in the execution queue manifest and do not rewrite durable queue inputs.",
+    requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
   },
   {
     id: "native-case-evidence-queue-preflight",
