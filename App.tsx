@@ -481,6 +481,33 @@ const patternMatchesFilterFromMap = (pattern: Pattern, filter: PatternFilter, in
   return filter === 'shortage' ? hasShortage : !hasShortage;
 };
 
+const summarizePatternFilterCountsFromMap = (patterns: Pattern[], inventoryMap: Map<string, number>) => {
+  const counts: Record<PatternFilter, number> = {
+    all: patterns.length,
+    ready: 0,
+    shortage: 0,
+    deducted: 0,
+    attention: 0,
+  };
+  for (const pattern of patterns) {
+    if (pattern.status === 'deducted') {
+      counts.deducted += 1;
+    }
+    if (pattern.recognitionStatus !== 'success' || pattern.beads.length === 0) {
+      counts.attention += 1;
+    }
+    if (!canDeductPattern(pattern)) {
+      continue;
+    }
+    if (hasPatternShortageFromMap(inventoryMap, pattern)) {
+      counts.shortage += 1;
+    } else {
+      counts.ready += 1;
+    }
+  }
+  return counts;
+};
+
 const inventoryMatchesFilter = (count: number, filter: InventoryFilter, lowStockTarget = defaultLowStockTarget) => {
   if (filter === 'empty') {
     return count <= 0;
@@ -1329,30 +1356,10 @@ export default function App() {
   const inventorySummaryText = activeData.inventory.length
     ? `当前筛选：${activeInventoryFilterLabel}${hasInventorySearch ? ` · 搜索：${inventorySearchLabel}` : ''} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
     : '还没有库存记录';
-  const patternFilterCounts = useMemo(() => {
-    const counts: Record<PatternFilter, number> = {
-      all: activeData.patterns.length,
-      ready: 0,
-      shortage: 0,
-      deducted: 0,
-      attention: 0,
-    };
-    activeData.patterns.forEach((pattern) => {
-      if (patternMatchesFilterFromMap(pattern, 'ready', activeInventoryCountMap)) {
-        counts.ready += 1;
-      }
-      if (patternMatchesFilterFromMap(pattern, 'shortage', activeInventoryCountMap)) {
-        counts.shortage += 1;
-      }
-      if (patternMatchesFilterFromMap(pattern, 'deducted', activeInventoryCountMap)) {
-        counts.deducted += 1;
-      }
-      if (patternMatchesFilterFromMap(pattern, 'attention', activeInventoryCountMap)) {
-        counts.attention += 1;
-      }
-    });
-    return counts;
-  }, [activeData.patterns, activeInventoryCountMap]);
+  const patternFilterCounts = useMemo(
+    () => summarizePatternFilterCountsFromMap(activeData.patterns, activeInventoryCountMap),
+    [activeData.patterns, activeInventoryCountMap],
+  );
   const patternSearchTerm = patternSearch.trim();
   const normalizedPatternNameSearch = patternSearchTerm.toLowerCase();
   const normalizedPatternMardSearch = normalizeMardCode(patternSearchTerm);

@@ -76,7 +76,8 @@ const checks: Check[] = [
     requirement: "Pattern filter counts, filtered lists, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped paths.",
     evidence: [
       "patternMatchesFilterFromMap takes the shared inventory map",
-      "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
+      "patternFilterCounts uses summarizePatternFilterCountsFromMap to avoid repeated per-filter bead scans",
+      "filteredPatterns calls patternMatchesFilterFromMap",
       "combined shortage uses buildFilteredPatternCombinedShortage instead of chained filter/map/reduce work while typing",
       "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
       "pattern cards use a lightweight summary instead of building full shortage rows in render",
@@ -124,6 +125,11 @@ assertIncludes(appSource, "summary.shortage += 1;", "pattern summary helper");
 assertIncludes(appSource, "summary.ready += 1;", "pattern summary helper");
 assertIncludes(appSource, "const patternMatchesFilterFromMap = (pattern: Pattern, filter: PatternFilter, inventoryMap: Map<string, number>) =>", "mapped pattern filter");
 assertIncludes(appSource, "const hasShortage = hasPatternShortageFromMap(inventoryMap, pattern);", "mapped pattern filter");
+assertIncludes(appSource, "const summarizePatternFilterCountsFromMap = (patterns: Pattern[], inventoryMap: Map<string, number>) =>", "pattern filter counts helper");
+assertIncludes(appSource, "for (const pattern of patterns) {", "pattern filter counts helper");
+assertIncludes(appSource, "counts.deducted += 1;", "pattern filter counts helper");
+assertIncludes(appSource, "counts.attention += 1;", "pattern filter counts helper");
+assertIncludes(appSource, "if (hasPatternShortageFromMap(inventoryMap, pattern))", "pattern filter counts helper");
 assertExcludes(appSource, "const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory: AccountData['inventory'])", "active pattern filter");
 assertIncludes(appSource, "const activeInventoryCountMap = useMemo(", "active inventory count map");
 assertIncludes(appSource, "() => buildInventoryCountMap(activeData.inventory)", "active inventory count map");
@@ -136,10 +142,7 @@ assertIncludes(appSource, "const activeDeductedPatternCount = activePatternSumma
 assertExcludes(appSource, "const activeReadyPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready'", "active pattern summary");
 assertExcludes(appSource, "const activeShortagePatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage'", "active pattern summary");
 assertExcludes(appSource, "const activeDeductedPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted'", "active pattern summary");
-assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'ready', activeInventoryCountMap))", "active pattern filter counts");
-assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'shortage', activeInventoryCountMap))", "active pattern filter counts");
-assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'deducted', activeInventoryCountMap))", "active pattern filter counts");
-assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'attention', activeInventoryCountMap))", "active pattern filter counts");
+assertIncludes(appSource, "() => summarizePatternFilterCountsFromMap(activeData.patterns, activeInventoryCountMap)", "active pattern filter counts");
 assertIncludes(appSource, "if (!patternMatchesFilterFromMap(pattern, patternFilter, activeInventoryCountMap))", "filtered patterns");
 assertIncludes(appSource, "const buildFilteredPatternCombinedShortage = (", "combined shortage helper");
 assertIncludes(appSource, "activePatternCount += 1;", "combined shortage helper");
@@ -172,6 +175,10 @@ assertExcludes(appSource, "setBatchCodes(filteredPatternCombinedShortage.rows.ma
 assertExcludes(appSource, "setBatchCodes(shortage.map((item) => `${item.bead.mard} ${item.bead.coco} ${item.missing}`).join('\\n'));", "synchronous fill-shortage action");
 assertExcludes(appSource, "patternMatchesFilter(pattern, 'ready', activeData.inventory)", "active pattern filter counts");
 assertExcludes(appSource, "patternMatchesFilter(pattern, patternFilter, activeData.inventory)", "filtered patterns");
+assertExcludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'ready', activeInventoryCountMap))", "repeated active pattern filter counts");
+assertExcludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'shortage', activeInventoryCountMap))", "repeated active pattern filter counts");
+assertExcludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'deducted', activeInventoryCountMap))", "repeated active pattern filter counts");
+assertExcludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'attention', activeInventoryCountMap))", "repeated active pattern filter counts");
 assertExcludes(appSource, "filteredPatterns\n      .filter(canDeductPattern)\n      .forEach((pattern) => {", "chained combined shortage demand scan");
 assertExcludes(appSource, "activePatternCount: filteredPatterns.filter(canDeductPattern).length", "repeated combined shortage active count");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, selectedPattern.beads)", "selected pattern summary");
@@ -209,7 +216,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 67,
+  checkedSnippetCount: 72,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

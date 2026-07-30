@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T11:59:14.944Z",
+  "generatedAt": "2026-07-30T12:04:18.261Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "b7de0999f1289c38eb336221a3e414856e6b759ca47615342eda4dfe26edc001"
+      "sha256": "def4d32696cd30493fa094053cbe7afd148e519af638d20ffd4ecfb3552a2e7e"
     },
     {
       "file": "App.tsx",
-      "sha256": "a1777eafb136b33f3680b6ed84385145e2fbc4e6412e6e94dd61d37f6d096b40"
+      "sha256": "f60d43e7f0ec1de1f88f5a78d1ba2defa52e65a5d10c87be4944630c309f1715"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -50,7 +50,8 @@
       "requirement": "Pattern filter counts, filtered lists, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped paths.",
       "evidence": [
         "patternMatchesFilterFromMap takes the shared inventory map",
-        "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
+        "patternFilterCounts uses summarizePatternFilterCountsFromMap to avoid repeated per-filter bead scans",
+        "filteredPatterns calls patternMatchesFilterFromMap",
         "combined shortage uses buildFilteredPatternCombinedShortage instead of chained filter/map/reduce work while typing",
         "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
         "pattern cards use a lightweight summary instead of building full shortage rows in render",
@@ -81,6 +82,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 67,
+  "checkedSnippetCount": 72,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
