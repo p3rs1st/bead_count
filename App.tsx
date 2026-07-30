@@ -984,6 +984,18 @@ const buildPatternShortageBatchInputResponsive = async (shortage: PatternShortag
     shortageTotal,
   };
 };
+const buildCollectionBatchInputResponsive = async (colors: typeof COLOR_COLLECTIONS[number]['colors']) => {
+  const lines: string[] = [];
+  for (let index = 0; index < colors.length; index += 1) {
+    if (index > 0 && index % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const item = colors[index];
+    lines.push(`${item.mard} ${item.coco}`);
+  }
+  await waitForPatternListTaskYield();
+  return lines.join('\n');
+};
 const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) => {
   const lines: string[] = [];
   for (let index = 0; index < rows.length; index += 1) {
@@ -2177,7 +2189,7 @@ export default function App() {
     setEditingAccountName('');
   };
 
-  const fillCollectionToBatch = (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {
+  const fillCollectionToBatch = async (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {
     if (isActionBlockedByBusy()) {
       return;
     }
@@ -2186,10 +2198,13 @@ export default function App() {
       notify('无法填入色卡', '没有找到对应的色卡集合，请重新选择。', 'error');
       return;
     }
-    closeColorSuggestionMenu();
-    setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\n'));
-    setBatchDelta('');
-    notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');
+    await runBusy('填入色卡', async () => {
+      const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);
+      closeColorSuggestionMenu();
+      setBatchCodes(batchCodes);
+      setBatchDelta('');
+      notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');
+    });
   };
 
   const selectInventoryItemForEdit = (mard: string, coco: string) => {

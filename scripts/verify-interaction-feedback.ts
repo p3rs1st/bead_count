@@ -609,7 +609,10 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const totalInventoryBeads = (inventory: AccountData['inventory']) =>" },
       { file: "App.tsx", snippet: "const formatSignedCount = (value: number) =>" },
       { file: "App.tsx", snippet: "notify(title, `已处理 ${deltas.length} 种拼豆，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);" },
-      { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n    setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\\n'));" },
+      { file: "App.tsx", snippet: "const buildCollectionBatchInputResponsive = async (colors: typeof COLOR_COLLECTIONS[number]['colors']) =>" },
+      { file: "App.tsx", snippet: "await runBusy('填入色卡', async () =>" },
+      { file: "App.tsx", snippet: "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);" },
+      { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');" },
       { file: "App.tsx", snippet: "notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n    setBatchCodes('');\n    setBatchDelta('');" },
       { file: "App.tsx", snippet: "notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');" },
@@ -1030,6 +1033,11 @@ const verifiedContracts = contracts.map((contract) => {
     reportEvidence: verifiedReportEvidence,
   };
 });
+
+assert(
+  !appSource.includes("setBatchCodes(collection.colors.map((item) => `${item.mard} ${item.coco}`).join('\\n'));"),
+  "color collection fill must build batch input through the responsive helper",
+);
 
 const verifiedLongActionEntryPoints = longActionEntryPoints.map((entry) => {
   const block = findPressableBlock(entry.anchorSnippet);
