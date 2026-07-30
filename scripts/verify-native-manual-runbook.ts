@@ -1192,6 +1192,7 @@ const requiredApplyNegativeCases = [
   "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
   "rollback-incomplete-candidate-with-complete-queue",
   "rollback-after-postcheck-failure",
+  "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-missing-candidate",
 ];
 const actualApplyNegativeCases = new Set(applyNegativeReport.cases.map((caseResult) => caseResult.id));
@@ -1204,7 +1205,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
+  /rejects live, template, generated-draft, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence outside the native\/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",

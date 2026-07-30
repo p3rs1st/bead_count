@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T04:28:45.086Z",
+  "generatedAt": "2026-07-30T04:37:17.140Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "10eeef2d30c1f85e08d5fee774a82b0091b38d071cba704fe5b8c5767a0c2e3d"
+      "sha256": "99d9a4a229ad42b6a436ded0a1898854aab04ad05d83126adeef44a64b521b88"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -473,5 +473,5 @@
     }
   ],
   "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json",
-  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
+  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
 }

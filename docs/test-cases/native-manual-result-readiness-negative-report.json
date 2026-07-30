@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T04:28:54.301Z",
+  "generatedAt": "2026-07-30T04:37:26.328Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "f2dabea9fd3ed84e30dd34d47c448f873acfc9ee5ec1675619ae6c120de07fd2"
+      "sha256": "c5b03f3c6b4548000a79648eb5e497f7a6c537fc57c0d31579578628fb776d31"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "6867800d94ba1faa0c19b021f215a510c11c2db9593df6b27cd5eb451b635f59"
+      "sha256": "0cdd9d89343fd61b7af00966ae08e1b82e0f8b88b1841ea963f1008017c4a782"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "1b08d6be24878abb8fed2a781647dfd37683a2a5b386f78468455025d4f2ac90"
+      "sha256": "6340c8c94640b932da015646f119d5c7fd29fea1b22ceabe43912b11e5d89814"
     }
   ],
   "passed": true,
@@ -478,5 +478,5 @@
     }
   ],
   "finalReadinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
-  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
+  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence outside the native/manual execution queue, incomplete, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
 }

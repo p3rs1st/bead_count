@@ -103,6 +103,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
   "rollback-incomplete-candidate-with-complete-queue",
   "rollback-after-postcheck-failure",
+  "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-missing-candidate",
 ] as const;
 const sourceSnapshotPaths = [
@@ -951,6 +952,7 @@ assert(
     /queue-incomplete/.test(applyNegativeReport.limitation) &&
     /capture-manifest-incomplete/.test(applyNegativeReport.limitation) &&
     /capture-artifact-file-missing/.test(applyNegativeReport.limitation) &&
+    /passed evidence outside the native\/manual execution queue/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );
@@ -972,6 +974,7 @@ assert(
   /apply\/queue\/readiness report path/.test(readinessNegativeReport.limitation) &&
     /capture-manifest-incomplete/.test(readinessNegativeReport.limitation) &&
     /capture-artifact-file-missing/.test(readinessNegativeReport.limitation) &&
+    /passed evidence outside the native\/manual execution queue/.test(readinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
   "readiness negative report limitation must document rejected report-path candidates",
 );
