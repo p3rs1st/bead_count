@@ -85,6 +85,7 @@ const LIVE_RESULT_FILE = "docs/test-cases/manual-native-results.json";
 const DRAFT_RESULT_FILE = "docs/test-cases/manual-native-results.device-draft.json";
 const SUGGESTED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.completed-candidate.json";
 const CANDIDATE_SKELETON_FILE = "docs/test-cases/manual-native-results.completed-candidate.skeleton.json";
+const CAPTURE_COMMAND_SCRIPT_FILE = "docs/test-cases/native-manual-capture-commands.sh";
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -772,7 +773,7 @@ const checklistLines = [
   "",
   "## All Capture Commands",
   "",
-  "Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside `Next Actions` for execution without cross-referencing.",
+  `Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside \`Next Actions\` for execution without cross-referencing. To avoid copying commands one by one, run \`bash ${CAPTURE_COMMAND_SCRIPT_FILE}\` for a dry run or \`RUN_NATIVE_CAPTURE_COMMANDS=1 bash ${CAPTURE_COMMAND_SCRIPT_FILE}\` on a prepared device target.`,
   "",
   ...buildCommandBlock(allCaptureCommands),
   "",
@@ -930,6 +931,7 @@ const report = {
   preparationCommands,
   executionChecklist: {
     file: path.relative(process.cwd(), CHECKLIST_OUTPUT_PATH),
+    captureCommandScript: CAPTURE_COMMAND_SCRIPT_FILE,
     lineCount: checklistText.trimEnd().split(/\r?\n/).length,
     caseCount: caseQueue.length,
     missingEvidence: evidenceGapsReport.totals.missingEvidence,

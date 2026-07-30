@@ -40,6 +40,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
@@ -355,6 +356,16 @@ const steps: Step[] = [
     purpose:
       "Confirm zero-byte native/manual capture artifacts remain missing, incomplete capture manifests fail queue generation, and durable queue inputs are restored.",
     requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-negative-report.json"],
+  },
+  {
+    id: "native-manual-capture-commands",
+    command: "npm run test:native-manual-capture-commands",
+    purpose:
+      "Generate a dry-run-gated shell helper that preserves every native/manual capture command for later device execution.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-capture-commands-report.json",
+      "docs/test-cases/native-manual-capture-commands.sh",
+    ],
   },
   {
     id: "native-case-evidence-queue-preflight",

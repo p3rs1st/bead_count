@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-07-30T21:04:58.571Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-capture-commands.ts",
+      "sha256": "2d539d23df3222f46167518fa2f853a1d54684db6a61c2d98022c14265d6e65b"
+    },
+    {
+      "file": "docs/test-cases/native-manual-execution-queue-report.json",
+      "sha256": "4e9c1870889480ea1133ceba17ec9f0aae4d6e4fa60a1d87f3351db032c598c9"
+    }
+  ],
+  "passed": true,
+  "status": "missing_native_manual_evidence",
+  "script": {
+    "file": "docs/test-cases/native-manual-capture-commands.sh",
+    "sha256": "77c1b7c2b896679a4c4dedb98268c1abf01a6496c9177fb036f6d8186026004f",
+    "lineCount": 129,
+    "defaultMode": "dry-run",
+    "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1"
+  },
+  "caseCount": 8,
+  "commandCount": 31,
+  "videoCommandCount": 2,
+  "caseCommandCounts": [
+    {
+      "id": "native-pattern-generated-grid",
+      "commandCount": 2
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "commandCount": 2
+    },
+    {
+      "id": "native-excel-import",
+      "commandCount": 4
+    },
+    {
+      "id": "native-backup-import",
+      "commandCount": 9
+    },
+    {
+      "id": "native-export-share-sheets",
+      "commandCount": 4
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "commandCount": 3
+    },
+    {
+      "id": "native-zoom-gesture",
+      "commandCount": 4
+    },
+    {
+      "id": "human-visual-review",
+      "commandCount": 3
+    }
+  ],
+  "firstCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+  "lastCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+  "assertions": [
+    "generated shell script preserves every native/manual capture command in queue order",
+    "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
+    "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
+    "generated shell script preserves required CAPTURE_VIDEO=1 commands"
+  ],
+  "limitation": "This verifier writes a dry-run-gated shell helper for later device execution. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence."
+}

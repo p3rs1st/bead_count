@@ -77,7 +77,7 @@ const assertSignature = (relativePath: string, buffer: Buffer) => {
     );
   } else if (extension === ".zip" || extension === ".xlsx") {
     assert.equal(buffer.subarray(0, 2).toString("ascii"), "PK", `${relativePath} must be a ZIP container`);
-  } else if ([".txt", ".md", ".log", ".err", ".pid"].includes(extension)) {
+  } else if ([".txt", ".md", ".log", ".err", ".pid", ".sh"].includes(extension)) {
     assert.doesNotThrow(() => textDecoder.decode(buffer), `${relativePath} must be valid UTF-8 text`);
   } else {
     assert.fail(`${relativePath} has an unsupported evidence extension: ${extension}`);

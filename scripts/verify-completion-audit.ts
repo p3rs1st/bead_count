@@ -249,6 +249,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/init-native-manual-result-candidate.ts",
   "scripts/verify-native-manual-result-candidate-init.ts",
@@ -298,6 +299,7 @@ const expectedLocalAuditSteps = [
   { id: "native-result-readiness-negative", command: "npm run test:native-result-readiness-negative" },
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
+  { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
@@ -384,6 +386,10 @@ const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/manual-native-results.device-draft.json",
+] as const;
+const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
+  "scripts/verify-native-manual-capture-commands.ts",
+  "docs/test-cases/native-manual-execution-queue-report.json",
 ] as const;
 const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -1700,6 +1706,7 @@ const requiredFiles = [
   "scripts/verify-native-manual-handoff.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
+  "scripts/verify-native-manual-capture-commands.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
@@ -1745,6 +1752,8 @@ const requiredFiles = [
   "docs/test-cases/native-manual-handoff-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/native-manual-capture-commands-report.json",
+  "docs/test-cases/native-manual-capture-commands.sh",
   "docs/test-cases/native-manual-execution-queue-negative-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-readiness-negative-report.json",
@@ -3085,6 +3094,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   preparationCommands: string[];
   executionChecklist: {
     file: string;
+    captureCommandScript: string;
     lineCount: number;
     caseCount: number;
     missingEvidence: number;
@@ -3182,6 +3192,29 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   limitation: string;
 };
 const nativeManualExecutionQueueChecklist = readText("docs/test-cases/native-manual-execution-queue.md");
+const nativeManualCaptureCommandScript = readText("docs/test-cases/native-manual-capture-commands.sh");
+const nativeManualCaptureCommandsReport = JSON.parse(
+  readText("docs/test-cases/native-manual-capture-commands-report.json"),
+) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: string;
+  script: {
+    file: string;
+    sha256: string;
+    lineCount: number;
+    defaultMode: string;
+    executionGate: string;
+  };
+  caseCount: number;
+  commandCount: number;
+  videoCommandCount: number;
+  caseCommandCounts: Array<{ id: string; commandCount: number }>;
+  firstCommand: string;
+  lastCommand: string;
+  assertions: string[];
+  limitation: string;
+};
 const nativeManualCandidateSkeleton = JSON.parse(
   readText("docs/test-cases/manual-native-results.completed-candidate.skeleton.json"),
 ) as {
@@ -3837,6 +3870,13 @@ assert.equal(localDesignSystemStep.passed, true, "local audit design system veri
 const localNativeManualHandoffStep = localAuditReport.steps.find((step) => step.id === "native-manual-handoff");
 assert(localNativeManualHandoffStep, "local audit must include native manual handoff verification");
 assert.equal(localNativeManualHandoffStep.passed, true, "local audit native manual handoff verification must pass");
+const localNativeManualCaptureCommandsStep = localAuditReport.steps.find((step) => step.id === "native-manual-capture-commands");
+assert(localNativeManualCaptureCommandsStep, "local audit must include native manual capture command script generation");
+assert.equal(
+  localNativeManualCaptureCommandsStep.passed,
+  true,
+  "local audit native manual capture command script generation must pass",
+);
 const localNativeManualEvidenceGapsStep = localAuditReport.steps.find((step) => step.id === "native-manual-evidence-gaps");
 assert(localNativeManualEvidenceGapsStep, "local audit must include native manual evidence gap verification");
 assert.equal(localNativeManualEvidenceGapsStep.passed, true, "local audit native manual evidence gap verification must pass");
@@ -7057,6 +7097,11 @@ assert.equal(
   "native manual execution queue checklist path changed unexpectedly",
 );
 assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.captureCommandScript,
+  "docs/test-cases/native-manual-capture-commands.sh",
+  "native manual execution queue capture command script path changed unexpectedly",
+);
+assert.equal(
   nativeManualExecutionQueueReport.executionChecklist.caseCount,
   nativeManualExecutionQueueReport.caseQueue.length,
   "native manual execution queue checklist case count must match case queue",
@@ -7161,6 +7206,8 @@ assert(
     nativeManualExecutionQueueChecklist.includes("## All Capture Commands") &&
     nativeManualExecutionQueueChecklist.includes("Run this full command list after preparation") &&
     nativeManualExecutionQueueChecklist.includes("per-case commands are also repeated inside `Next Actions`") &&
+    nativeManualExecutionQueueChecklist.includes("bash docs/test-cases/native-manual-capture-commands.sh") &&
+    nativeManualExecutionQueueChecklist.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh") &&
     nativeManualExecutionQueueChecklist.includes("## Fixture Staging") &&
     nativeManualExecutionQueueChecklist.includes(`Fixture staging status: ${nativeFixtureStagingReport.status}`) &&
     nativeManualExecutionQueueChecklist.includes(`Device fixture directory: ${nativeFixtureStagingReport.deviceDirectory}`) &&
@@ -7624,6 +7671,99 @@ assert(
     /does not edit manual-native-results\.json/.test(nativeManualExecutionQueueReport.limitation) &&
     /must not be treated as completion evidence/.test(nativeManualExecutionQueueReport.limitation),
   "native manual execution queue limitation must keep completion boundary explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native manual capture commands report",
+  nativeManualCaptureCommandsReport.sourceSnapshots,
+  expectedNativeManualCaptureCommandsSourceSnapshotFiles,
+);
+assert.equal(nativeManualCaptureCommandsReport.passed, true, "native manual capture commands report must pass");
+assert.equal(
+  nativeManualCaptureCommandsReport.status,
+  nativeManualExecutionQueueReport.status,
+  "native manual capture commands status must match execution queue",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.script.file,
+  nativeManualExecutionQueueReport.executionChecklist.captureCommandScript,
+  "native manual capture command script path must match execution queue",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.script.sha256,
+  createHash("sha256").update(nativeManualCaptureCommandScript).digest("hex"),
+  "native manual capture command script hash is stale",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.script.lineCount,
+  nativeManualCaptureCommandScript.trimEnd().split(/\r?\n/).length,
+  "native manual capture command script line count is stale",
+);
+assert.equal(nativeManualCaptureCommandsReport.script.defaultMode, "dry-run", "native manual capture script must default to dry-run");
+assert.equal(
+  nativeManualCaptureCommandsReport.script.executionGate,
+  "RUN_NATIVE_CAPTURE_COMMANDS=1",
+  "native manual capture script execution gate changed unexpectedly",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.caseCount,
+  nativeManualExecutionQueueReport.totals.caseCount,
+  "native manual capture command case count must match execution queue",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.commandCount,
+  nativeManualExecutionQueueReport.totals.captureCommandCount,
+  "native manual capture command count must match execution queue",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.videoCommandCount,
+  nativeManualExecutionQueueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
+  "native manual capture command video count must match execution queue",
+);
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.caseCommandCounts,
+  nativeManualExecutionQueueReport.caseQueue.map((queueCase) => ({
+    id: queueCase.id,
+    commandCount: queueCase.allCaptureCommands.length,
+  })),
+  "native manual capture command per-case counts must match execution queue",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.firstCommand,
+  nativeManualExecutionQueueReport.allCaptureCommands[0],
+  "native manual capture command first command mismatch",
+);
+assert.equal(
+  nativeManualCaptureCommandsReport.lastCommand,
+  nativeManualExecutionQueueReport.allCaptureCommands[nativeManualExecutionQueueReport.allCaptureCommands.length - 1],
+  "native manual capture command last command mismatch",
+);
+assert(
+  nativeManualCaptureCommandScript.includes("RUN_NATIVE_CAPTURE_COMMANDS:-0") &&
+    nativeManualCaptureCommandScript.includes("Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1") &&
+    nativeManualCaptureCommandScript.includes("manual-native-results.json") &&
+    nativeManualCaptureCommandScript.includes("must not be treated as completion evidence"),
+  "native manual capture command script must be dry-run gated and keep completion boundary explicit",
+);
+for (const command of nativeManualExecutionQueueReport.allCaptureCommands) {
+  assert(nativeManualCaptureCommandScript.includes(command), `native manual capture command script is missing queue command: ${command}`);
+}
+assert(
+  nativeManualCaptureCommandsReport.assertions.includes(
+    "generated shell script preserves every native/manual capture command in queue order",
+  ) &&
+    nativeManualCaptureCommandsReport.assertions.includes(
+      "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
+    ) &&
+    nativeManualCaptureCommandsReport.assertions.includes(
+      "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
+    ),
+  "native manual capture command report must keep command-order, dry-run, and completion-boundary assertions",
+);
+assert(
+  /does not execute adb capture/.test(nativeManualCaptureCommandsReport.limitation) &&
+    /does not edit manual-native-results\.json/.test(nativeManualCaptureCommandsReport.limitation) &&
+    /must not be treated as completion evidence/.test(nativeManualCaptureCommandsReport.limitation),
+  "native manual capture commands limitation must keep completion boundary explicit",
 );
 assertSourceSnapshotsCurrent(
   "native manual execution queue negative report",
@@ -10251,6 +10391,7 @@ const report = {
       nativeManualHandoff: nativeManualHandoffReport.sourceSnapshots,
       nativeManualEvidenceGaps: nativeManualEvidenceGapsReport.sourceSnapshots,
       nativeManualExecutionQueue: nativeManualExecutionQueueReport.sourceSnapshots,
+      nativeManualCaptureCommands: nativeManualCaptureCommandsReport.sourceSnapshots,
       nativeManualExecutionQueueNegative: nativeManualExecutionQueueNegativeReport.sourceSnapshots,
       nativeManualResultDraft: nativeManualDraftReport.sourceSnapshots,
       nativeManualResultCandidateInit: nativeManualResultCandidateInitReport.sourceSnapshots,
@@ -10442,6 +10583,14 @@ const report = {
       manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
     },
     nativeManualExecutionQueueLimitation: nativeManualExecutionQueueReport.limitation,
+    nativeManualCaptureCommandsStatus: {
+      passed: nativeManualCaptureCommandsReport.passed,
+      script: nativeManualCaptureCommandsReport.script,
+      caseCount: nativeManualCaptureCommandsReport.caseCount,
+      commandCount: nativeManualCaptureCommandsReport.commandCount,
+      videoCommandCount: nativeManualCaptureCommandsReport.videoCommandCount,
+    },
+    nativeManualCaptureCommandsLimitation: nativeManualCaptureCommandsReport.limitation,
     nativeManualExecutionQueueNegativeStatus: {
       passed: nativeManualExecutionQueueNegativeReport.passed,
       caseId: nativeManualExecutionQueueNegativeReport.caseId,
