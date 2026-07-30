@@ -1374,7 +1374,11 @@ export default function App() {
   }, [state]);
 
   const activeAccountId = state?.activeAccountId ?? '';
-  const activeAccount = state?.accounts.find((account) => account.id === activeAccountId);
+  const accountById = useMemo(
+    () => new Map((state?.accounts ?? []).map((account) => [account.id, account])),
+    [state?.accounts],
+  );
+  const activeAccount = accountById.get(activeAccountId);
   const activeData = state ? state.dataByAccount[activeAccountId] ?? emptyAccountData() : emptyAccountData();
   const activeInventoryCountMap = useMemo(
     () => buildInventoryCountMap(activeData.inventory),
@@ -1722,7 +1726,7 @@ export default function App() {
     });
     return summaries;
   }, [state, lowStockTarget]);
-  const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;
+  const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
     : null;

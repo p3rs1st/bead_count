@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T12:28:57.467Z",
+  "generatedAt": "2026-07-30T12:34:38.486Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "498dacda6eac7ddaeca0e153b2587aa0bec66fd678d19d6cc7c4becf81f92930"
+      "sha256": "da89e6a01b498803f141b37147bf1b2b5d30c6602c5cc79b7dfc8556f6d4e9e9"
     },
     {
       "file": "App.tsx",
-      "sha256": "3079ac4fbc2d9f9953fe10948d47ba07182f4f2ee638d8b72eabc8f3cdaa2903"
+      "sha256": "246e3a26ef167695dca90d29131d00af7e9561752d9486f59297f4bf786b262b"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
@@ -31,6 +31,7 @@
       "evidence": [
         "accountCardSummaries is a useMemo keyed by state and lowStockTarget",
         "accountCardSummaries stores summarizeAccountCardData output by account id",
+        "active and delete account targets reuse accountById instead of repeated account array scans",
         "account rows read totalBeads, patternSummary, and lowStock from accountCardSummary",
         "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
         "account rows read searchMatchText from the precomputed account row"
@@ -54,6 +55,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 32,
+  "checkedSnippetCount": 38,
   "limitation": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation."
 }
