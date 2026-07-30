@@ -1086,7 +1086,7 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
   const searchableText = `${result.observations}\n${notesText}`
     .split(/\r?\n/)
-    .filter((line) => !/^\s*[ESR]\d+:\s/.test(line))
+    .filter((line) => !/^\s*[ESRQ]\d+:\s/.test(line))
     .filter((line) => !/^\s*docs\/test-cases\//.test(line))
     .join("\n");
   for (const requirement of requirements) {
@@ -1100,6 +1100,7 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
 const requiredEvidenceCheckId = (requiredEvidence: string, index: number) => `E${index + 1}: ${requiredEvidence}`;
 const requiredStepCheckId = (step: string, index: number) => `S${index + 1}: ${step}`;
 const expectedResultCheckId = (expectedResult: string, index: number) => `R${index + 1}: ${expectedResult}`;
+const requiredOutcomeNoteCheckId = (requiredOutcomeNote: string, index: number) => `Q${index + 1}: ${requiredOutcomeNote}`;
 const assertPromptedTemplateResultShape = (result: ManualResult, plannedCase: ManualCase) => {
   assert(result.captureCommands?.length, `${result.caseId} template result must include capture commands`);
   for (const command of result.captureCommands) {
@@ -1162,6 +1163,24 @@ const assertPassedExpectedResultChecklistCoverage = (result: ManualResult, plann
     expectedResultCheckId,
     "expected result",
   );
+const assertPassedRequiredOutcomeNotesCoverage = (result: ManualResult) => {
+  const requiredOutcomeNotes = outcomeNotesByCase.get(result.caseId);
+  assert(requiredOutcomeNotes?.length, `${result.caseId} passed case is missing required outcome note prompts`);
+  assert.deepEqual(
+    result.requiredOutcomeNotes,
+    requiredOutcomeNotes,
+    `${result.caseId} passed result must preserve required outcome note prompts from the template`,
+  );
+  const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
+  const searchableText = `${result.observations}\n${notesText}`;
+  for (const [index, requiredOutcomeNote] of requiredOutcomeNotes.entries()) {
+    const checkId = requiredOutcomeNoteCheckId(requiredOutcomeNote, index);
+    assert(
+      searchableText.includes(checkId),
+      `${result.caseId} passed observations or notes must explicitly answer required outcome note ${checkId}`,
+    );
+  }
+};
 
 const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
@@ -1269,6 +1288,7 @@ assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
 
 const plan = readJson<ManualPlan>(PLAN_PATH);
+const templateResults = readJson<ManualResults>(TEMPLATE_PATH);
 const resultSource = RESULTS_OVERRIDE_PATH
   ? path.resolve(process.cwd(), RESULTS_OVERRIDE_PATH)
   : existsSync(RESULTS_PATH)
@@ -1277,6 +1297,12 @@ const resultSource = RESULTS_OVERRIDE_PATH
 const resultKind = RESULTS_OVERRIDE_PATH ? "override-results" : existsSync(RESULTS_PATH) ? "actual-results" : "template";
 assert(existsSync(resultSource), `manual results source is missing: ${resultSource}`);
 const results = readJson<ManualResults>(resultSource);
+const outcomeNotesByCase = new Map(
+  templateResults.results.map((result) => [
+    result.caseId,
+    result.requiredOutcomeNotes ?? [],
+  ]),
+);
 
 assert.equal(plan.schemaVersion, 1, "manual plan schema version changed unexpectedly");
 assert(plan.objective.includes("native picker"), "manual plan objective must mention native picker validation");
@@ -1396,6 +1422,7 @@ for (const result of results.results) {
       assertPassedRequiredEvidenceChecklistCoverage(result, plannedCase);
       assertPassedRequiredStepChecklistCoverage(result, plannedCase);
       assertPassedExpectedResultChecklistCoverage(result, plannedCase);
+      assertPassedRequiredOutcomeNotesCoverage(result);
       assertPassedCaseOutcomeCoverage(result);
     }
   } else {
@@ -1506,6 +1533,14 @@ const report = {
       plan.cases.map((manualCase) => [
         manualCase.id,
         manualCase.expectedResults.map((expectedResult, index) => expectedResultCheckId(expectedResult, index)),
+      ]),
+    ),
+    requiredOutcomeNoteIds: Object.fromEntries(
+      plan.cases.map((manualCase) => [
+        manualCase.id,
+        (outcomeNotesByCase.get(manualCase.id) ?? []).map((requiredOutcomeNote, index) =>
+          requiredOutcomeNoteCheckId(requiredOutcomeNote, index),
+        ),
       ]),
     ),
   },

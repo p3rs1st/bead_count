@@ -13,6 +13,7 @@ type ManualResult = {
   environment: string;
   evidence: string[];
   captureCommands?: string[];
+  requiredOutcomeNotes?: string[];
   observations: string;
 };
 
@@ -47,6 +48,7 @@ type NegativeCase = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const TEMPLATE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-negative-report.json");
 const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-manual-negative");
 const DEVICE_EVIDENCE_DIR = path.join(ARTIFACT_DIR, "native-device-evidence");
@@ -163,6 +165,7 @@ const buildAppSourceFingerprint = () => {
 const currentAppSourceFingerprint = buildAppSourceFingerprint();
 
 const baseResults = readJson<ManualResults>(LIVE_RESULTS_PATH);
+const templateResults = readJson<ManualResults>(TEMPLATE_RESULTS_PATH);
 const manualPlan = readJson<ManualPlan>(PLAN_PATH);
 assert(baseResults.results[0], "manual native results must include at least one result");
 const requiredEvidenceChecklistByCase = new Map(
@@ -183,10 +186,17 @@ const expectedResultChecklistByCase = new Map(
     manualCase.expectedResults.map((expectedResult, index) => `R${index + 1}: ${expectedResult}`),
   ]),
 );
+const requiredOutcomeNotesByCase = new Map(
+  templateResults.results.map((result) => [
+    result.caseId,
+    (result.requiredOutcomeNotes ?? []).map((requiredOutcomeNote, index) => `Q${index + 1}: ${requiredOutcomeNote}`),
+  ]),
+);
 type ChecklistOptions = {
   evidence?: boolean;
   steps?: boolean;
   expectedResults?: boolean;
+  outcomeNotes?: boolean;
 };
 const requiredEvidenceChecklistText = (caseId: string) => {
   const checklist = requiredEvidenceChecklistByCase.get(caseId);
@@ -203,14 +213,21 @@ const expectedResultChecklistText = (caseId: string) => {
   assert(checklist, `${caseId} is missing expected result checklist`);
   return checklist.join("\n");
 };
+const requiredOutcomeNotesText = (caseId: string) => {
+  const checklist = requiredOutcomeNotesByCase.get(caseId);
+  assert(checklist?.length, `${caseId} is missing required outcome note checklist`);
+  return checklist.join("\n");
+};
 const appendRequiredEvidenceChecklist = (caseId: string, content: string, options: ChecklistOptions = {}) => {
   const includeEvidence = options.evidence ?? true;
   const includeSteps = options.steps ?? true;
   const includeExpectedResults = options.expectedResults ?? true;
+  const includeOutcomeNotes = options.outcomeNotes ?? true;
   const checklists = [
     includeEvidence ? requiredEvidenceChecklistText(caseId) : "",
     includeSteps ? requiredStepChecklistText(caseId) : "",
     includeExpectedResults ? expectedResultChecklistText(caseId) : "",
+    includeOutcomeNotes ? requiredOutcomeNotesText(caseId) : "",
   ].filter(Boolean);
   return `${content.trimEnd()}\n${checklists.join("\n")}\n`;
 };
@@ -829,6 +846,16 @@ const fillPassedCaptureCommands = (results: ManualResults) => {
     const commands = captureCommandsByCase[result.caseId];
     assert(commands, `${result.caseId} is missing negative fixture capture commands`);
     result.captureCommands ??= commands;
+  }
+};
+const fillPassedOutcomePrompts = (results: ManualResults) => {
+  for (const result of results.results) {
+    if (result.status !== "passed") {
+      continue;
+    }
+    const templateResult = templateResults.results.find((candidate) => candidate.caseId === result.caseId);
+    assert(templateResult?.requiredOutcomeNotes?.length, `${result.caseId} is missing template outcome prompts`);
+    result.requiredOutcomeNotes = templateResult.requiredOutcomeNotes;
   }
 };
 
@@ -2223,6 +2250,35 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-missing-required-outcome-note-item",
+    expectedError: /passed observations or notes must explicitly answer required outcome note Q1:/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          passedNotesByCase[target.caseId],
+          true,
+          true,
+          caseSpecificEvidence,
+          { outcomeNotes: false },
+        ),
+        ...caseSpecificEvidence,
+      ];
+    },
+  },
+  {
     id: "passed-missing-excel-import-outcome",
     expectedError: /native-excel-import passed outcome must mention main Excel deltas/,
     mutate: (results) => {
@@ -2690,6 +2746,7 @@ try {
     const mutatedResults = clone(baseResults);
     negativeCase.mutate(mutatedResults);
     fillPassedCaptureCommands(mutatedResults);
+    fillPassedOutcomePrompts(mutatedResults);
     const fixturePath = path.join(TEMP_DIR, `${negativeCase.id}.json`);
     writeFileSync(fixturePath, `${JSON.stringify(mutatedResults, null, 2)}\n`);
 

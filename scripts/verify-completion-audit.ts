@@ -3370,6 +3370,7 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
     blocked: number;
     failed: number;
     evidenceCounts: Record<string, number>;
+    requiredOutcomeNoteIds: Record<string, string[]>;
   };
   blockers: Array<{ caseId: string; status: string; evidenceCount: number; evidence: string[]; observations: string }>;
   limitation: string;
@@ -7986,6 +7987,7 @@ const requiredManualNegativeCases = [
   "passed-missing-required-evidence-checklist-item",
   "passed-missing-required-step-checklist-item",
   "passed-missing-expected-result-checklist-item",
+  "passed-missing-required-outcome-note-item",
   "passed-missing-excel-import-outcome",
   "passed-missing-backup-missing-image-outcome",
   "passed-missing-backup-dirty-sanitization-outcome",

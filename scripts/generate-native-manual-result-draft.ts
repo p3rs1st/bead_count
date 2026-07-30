@@ -367,7 +367,7 @@ const buildPromptedResult = (manualCase: ManualCase, options: { includeSuggested
     expectedResultChecklist: buildExpectedResultChecklist(manualCase),
     requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
     observations: options.includeSuggestedEvidence
-      ? `TODO: execute '${manualCase.title}' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.`
+      ? `TODO: execute '${manualCase.title}' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, every expectedResultChecklist item with the exact R-number prefix, and every requiredOutcomeNotes item with the exact Q-number prefix, replace this note with observed results, then change status only after the evidence files exist.`
       : "Pending native simulator or real-device execution. Use the E/S/R checklists and capture commands below when recording real results.",
   };
 };

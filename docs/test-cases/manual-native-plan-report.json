@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T03:55:05.719Z",
+  "generatedAt": "2026-07-30T04:06:01.859Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "c5e39b948d36730b7fe2d98c230408c4dad26b679a5ac9df1b5b07449d00e384"
+      "sha256": "ed65d48c804e5ca2eb61a9b6a3d7ed6e7047655b5e282cf122bf6942c5803a7e"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -260,6 +260,68 @@
         "R1: Saved Web screenshots look polished and readable.",
         "R2: Native screens remain readable on the tested device or simulator.",
         "R3: No material text clipping, overlap, hidden controls, or confusing long-action state is observed."
+      ]
+    },
+    "requiredOutcomeNoteIds": {
+      "native-pattern-generated-grid": [
+        "Q1: Record the observed recognition method, including grid-color-count if the case passed.",
+        "Q2: Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+        "Q3: Record the busy state, or explain why recognition completed too quickly to capture it.",
+        "Q4: Record responsiveness notes during recognition."
+      ],
+      "native-pattern-downloaded-webp": [
+        "Q1: Describe the native picker WebP behavior.",
+        "Q2: Record the user-visible success or failure state.",
+        "Q3: State that no silent hang occurred, or mark the case failed/blocked.",
+        "Q4: Record responsiveness notes during image normalization or recognition."
+      ],
+      "native-excel-import": [
+        "Q1: Record the target inventory before Excel import.",
+        "Q2: Record the main Excel import completion notice and the three processed bead colors.",
+        "Q3: Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.",
+        "Q4: Record that missing, zero, and fractional Excel rows were ignored.",
+        "Q5: Confirm the missing-amount workbook applied only the valid B2 +6 row.",
+        "Q6: Record the empty Excel import failure notice and unchanged inventory.",
+        "Q7: Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports."
+      ],
+      "native-backup-import": [
+        "Q1: Record the target account before import.",
+        "Q2: Record the backup import completion notice.",
+        "Q3: Describe the imported inventory or pattern merge result.",
+        "Q4: State whether other accounts remained isolated.",
+        "Q5: Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
+        "Q6: State whether the missing image zoom entry is disabled.",
+        "Q7: Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
+        "Q8: Confirm the valid dirty backup pattern remains available after sanitization.",
+        "Q9: Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
+        "Q10: Record the corrupt-manifest backup parse failure notice and unchanged account data.",
+        "Q11: Record the missing-manifest backup failure notice and unchanged account data.",
+        "Q12: Record the incompatible-version backup failure notice and unchanged account data.",
+        "Q13: Record the incomplete backup failure notice.",
+        "Q14: State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure."
+      ],
+      "native-export-share-sheets": [
+        "Q1: List inventory export, backup export, and pattern export outcomes.",
+        "Q2: Confirm the inventory export native share sheet opened and returned to the app.",
+        "Q3: Confirm the backup export native share sheet opened and returned to the app.",
+        "Q4: Confirm the pattern export native share sheet opened and returned to the app.",
+        "Q5: Record the app completion notice after returning from export."
+      ],
+      "native-runtime-responsiveness": [
+        "Q1: Record recognition, backup import, and backup export responsiveness.",
+        "Q2: Mention visible busy state and disabled conflicting buttons.",
+        "Q3: Record completion or failure feedback and observed delay or duration."
+      ],
+      "native-zoom-gesture": [
+        "Q1: Confirm pinch zoom changed image scale.",
+        "Q2: Confirm drag worked while zoomed.",
+        "Q3: Confirm the close control remained usable.",
+        "Q4: Record any native viewer clipping or overlap."
+      ],
+      "human-visual-review": [
+        "Q1: Record reviewer identity and review date.",
+        "Q2: List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
+        "Q3: State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity."
       ]
     }
   },
