@@ -1,13 +1,17 @@
 {
-  "generatedAt": "2026-07-30T05:10:44.705Z",
+  "generatedAt": "2026-07-30T05:21:38.142Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-negative.ts",
-      "sha256": "1feaf7702b4ba9da822087fadac37e3ac5b3e1eebde871a7b1bd547550f8d446"
+      "sha256": "71fbb1c5171c48ab790a801b9d4280d0bd5f5e6d0f0668b2a94d46ea95425e30"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
-      "sha256": "33a71747270c973b3a75e60010e720dc65e3c9f0d2e01fa2d43ce22f9864b368"
+      "sha256": "e08fc85816d9ee6d19242888f27304dec584f8293de756533961a291572b4514"
+    },
+    {
+      "file": "scripts/native-manual-prompts.ts",
+      "sha256": "d6351e4a851eb002f34fff963de45617bc7e28ca8efdd61c142c89313dd0bf02"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -15,7 +19,7 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "f95fe8c8abc80eec7416a4cce5745c9efc8c568090e46aacdaaa0a8abd8d2b07"
+      "sha256": "8fcc4c791b4e5452cd53850defd22d858052f34e0ec9982a928b5bab505bfd9f"
     }
   ],
   "passed": true,
@@ -39,8 +43,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: unknown CASE_ID: unknown-native-case",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:491:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:837:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:430:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:776:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -76,8 +80,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot. Valid labels: busy, detail",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:501:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:837:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:440:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:776:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -113,8 +117,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label. Valid labels: busy, detail",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:501:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:837:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:440:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:776:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -150,8 +154,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: CAPTURE_VIDEO=1 is required for native-runtime-responsiveness/backup-export",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:505:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:837:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:444:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:776:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -187,8 +191,8 @@
         "    triggerUncaughtException(",
         "    ^",
         "AssertionError [ERR_ASSERTION]: CAPTURE_VIDEO=1 is required for human-visual-review/native-visual-review-account-export",
-        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:505:3)",
-        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:837:73)",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:444:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:776:73)",
         "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
@@ -209,7 +213,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "f95fe8c8abc80eec7416a4cce5745c9efc8c568090e46aacdaaa0a8abd8d2b07"
+    "sha256": "8fcc4c791b4e5452cd53850defd22d858052f34e0ec9982a928b5bab505bfd9f"
   },
   "limitation": "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."
 }

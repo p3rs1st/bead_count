@@ -31,6 +31,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/native-manual-prompts.ts",
   "scripts/verify-native-notes-templates.ts",
   "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-case-evidence-queue-preflight.ts",

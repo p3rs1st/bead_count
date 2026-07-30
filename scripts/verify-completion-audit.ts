@@ -220,6 +220,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/native-manual-prompts.ts",
   "scripts/verify-native-notes-templates.ts",
   "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-case-evidence-queue-preflight.ts",
@@ -331,6 +332,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/generate-native-manual-result-draft.ts",
+  "scripts/native-manual-prompts.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -351,6 +353,7 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
 ] as const;
 const expectedNativeManualDraftSourceSnapshotFiles = [
   "scripts/generate-native-manual-result-draft.ts",
+  "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
 ] as const;
 const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
@@ -425,6 +428,7 @@ const expectedNativeUnblockerSourceSnapshotFiles = [
 ] as const;
 const expectedNativeDeviceEvidenceSourceSnapshotFiles = [
   "scripts/verify-native-device-evidence.ts",
+  "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
 ] as const;
 const expectedNativeFixtureStagingSourceSnapshotFiles = [
@@ -436,17 +440,20 @@ const expectedNativeAppLaunchPrepSourceSnapshotFiles = [
 ] as const;
 const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
   "scripts/capture-native-case-evidence.ts",
+  "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
 ] as const;
 const expectedNativeCaseEvidenceNegativeSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-negative.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
 ] as const;
 const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/native-manual-prompts.ts",
   "package.json",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
@@ -455,6 +462,7 @@ const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
 const expectedNativeNotesTemplateSourceSnapshotFiles = [
   "scripts/verify-native-notes-templates.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/native-manual-prompts.ts",
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-manual-result-draft-report.json",
@@ -1602,6 +1610,7 @@ const requiredFiles = [
   "scripts/verify-native-launch-attempt.ts",
   "scripts/verify-native-unblocker.ts",
   "scripts/verify-native-device-evidence.ts",
+  "scripts/native-manual-prompts.ts",
   "scripts/stage-native-fixtures.ts",
   "scripts/prepare-native-app-launch.ts",
   "scripts/capture-native-case-evidence.ts",

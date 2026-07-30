@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
 
 type ManualCase = {
   id: string;
@@ -51,6 +52,7 @@ const sha256File = (relativePath: string) =>
 const buildSourceSnapshots = () =>
   [
     "scripts/generate-native-manual-result-draft.ts",
+    "scripts/native-manual-prompts.ts",
     "docs/test-cases/manual-native-plan.json",
   ].map((relativePath) => ({
     file: relativePath,
@@ -234,69 +236,6 @@ const suggestedCaptureCommandsByCase: Record<string, string[]> = {
     captureCommand("human-visual-review", "native-visual-review-inventory"),
     captureCommand("human-visual-review", "native-visual-review-pattern-detail"),
     captureCommand("human-visual-review", "native-visual-review-account-export", true),
-  ],
-};
-
-const requiredOutcomeNotesByCase: Record<string, string[]> = {
-  "native-pattern-generated-grid": [
-    "Record the observed recognition method, including grid-color-count if the case passed.",
-    "Record the expected counts exactly as F2=40, B2=30, and C5=15.",
-    "Record the busy state, or explain why recognition completed too quickly to capture it.",
-    "Record responsiveness notes during recognition.",
-  ],
-  "native-pattern-downloaded-webp": [
-    "Describe the native picker WebP behavior.",
-    "Record the user-visible success or failure state.",
-    "State that no silent hang occurred, or mark the case failed/blocked.",
-    "Record responsiveness notes during image normalization or recognition.",
-  ],
-  "native-excel-import": [
-    "Record the target inventory before Excel import.",
-    "Record the main Excel import completion notice and the three processed bead colors.",
-    "Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.",
-    "Record that missing, zero, and fractional Excel rows were ignored.",
-    "Confirm the missing-amount workbook applied only the valid B2 +6 row.",
-    "Record the empty Excel import failure notice and unchanged inventory.",
-    "Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports.",
-  ],
-  "native-backup-import": [
-    "Record the target account before import.",
-    "Record the backup import completion notice.",
-    "Describe the imported inventory or pattern merge result.",
-    "State whether other accounts remained isolated.",
-    "Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
-    "State whether the missing image zoom entry is disabled.",
-    "Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
-    "Confirm the valid dirty backup pattern remains available after sanitization.",
-    "Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
-    "Record the corrupt-manifest backup parse failure notice and unchanged account data.",
-    "Record the missing-manifest backup failure notice and unchanged account data.",
-    "Record the incompatible-version backup failure notice and unchanged account data.",
-    "Record the incomplete backup failure notice.",
-    "State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure.",
-  ],
-  "native-export-share-sheets": [
-    "List inventory export, backup export, and pattern export outcomes.",
-    "Confirm the inventory export native share sheet opened and returned to the app.",
-    "Confirm the backup export native share sheet opened and returned to the app.",
-    "Confirm the pattern export native share sheet opened and returned to the app.",
-    "Record the app completion notice after returning from export.",
-  ],
-  "native-runtime-responsiveness": [
-    "Record recognition, backup import, and backup export responsiveness.",
-    "Mention visible busy state and disabled conflicting buttons.",
-    "Record completion or failure feedback and observed delay or duration.",
-  ],
-  "native-zoom-gesture": [
-    "Confirm pinch zoom changed image scale.",
-    "Confirm drag worked while zoomed.",
-    "Confirm the close control remained usable.",
-    "Record any native viewer clipping or overlap.",
-  ],
-  "human-visual-review": [
-    "Record reviewer identity and review date.",
-    "List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
-    "State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity.",
   ],
 };
 

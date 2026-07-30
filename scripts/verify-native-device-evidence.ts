@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { requiredOutcomeNotesByCase } from "./native-manual-prompts";
 
 type RunResult = {
   command: string;
@@ -104,72 +105,11 @@ const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const PACKAGE_NAME = "com.anonymous.bead_count";
 const MAIN_ACTIVITY = `${PACKAGE_NAME}/.MainActivity`;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-const sourceSnapshotPaths = ["scripts/verify-native-device-evidence.ts", "docs/test-cases/manual-native-plan.json"] as const;
-const requiredOutcomeNotesByCase: Record<string, string[]> = {
-  "native-pattern-generated-grid": [
-    "Recognition method observed, including grid-color-count if the case passed",
-    "Recognized counts observed: F2=40, B2=30, and C5=15",
-    "Busy state or reason it was too fast to capture",
-    "Responsiveness notes during recognition",
-  ],
-  "native-pattern-downloaded-webp": [
-    "Native picker WebP behavior",
-    "User-visible success or failure state",
-    "Whether any silent hang occurred",
-    "Responsiveness notes during image normalization or recognition",
-  ],
-  "native-excel-import": [
-    "Target inventory before Excel import",
-    "Main Excel import completion notice and three processed bead colors",
-    "Whether F2 +11, B2 +4, and C5 -2 were applied to the active account",
-    "Whether missing, zero, and fractional Excel rows were ignored",
-    "Whether the missing-amount workbook applied only the valid B2 +6 row",
-    "Empty Excel import failure notice and unchanged inventory",
-    "DocumentPicker behavior, busy labels, and responsiveness during Excel imports",
-  ],
-  "native-backup-import": [
-    "Target account before import",
-    "Backup import completion notice",
-    "Imported inventory or pattern merge result",
-    "Whether other accounts remained isolated",
-    "Missing-pattern-image backup warning",
-    "Whether the missing-image pattern detail remained available",
-    "Whether the missing image zoom entry was disabled",
-    "Dirty backup sanitization result",
-    "Whether fractional, negative, unknown, invalid, or empty rows were filtered",
-    "Whether the valid dirty backup pattern remained available",
-    "Invalid non-ZIP backup unreadable-file failure notice and unchanged account data",
-    "Corrupt-manifest backup parse failure notice and unchanged account data",
-    "Missing-manifest backup failure notice and unchanged account data",
-    "Incompatible-version backup failure notice and unchanged account data",
-    "Incomplete backup failure notice",
-    "Whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure",
-  ],
-  "native-export-share-sheets": [
-    "Inventory export result",
-    "Backup export result",
-    "Pattern export result",
-    "Native share sheet behavior and completion notice after returning",
-  ],
-  "native-runtime-responsiveness": [
-    "Recognition responsiveness",
-    "Backup import responsiveness",
-    "Backup export responsiveness",
-    "Busy state, disabled conflicting buttons, completion or failure feedback, and observed delay",
-  ],
-  "native-zoom-gesture": [
-    "Pinch zoom behavior",
-    "Drag behavior while zoomed",
-    "Close control usability",
-    "Any native viewer clipping or overlap",
-  ],
-  "human-visual-review": [
-    "Reviewer identity and review date",
-    "Saved Web screenshot groups reviewed",
-    "Native screens reviewed",
-    "Visual pass/fail criteria including clipping, overlap, hidden controls, and long-action state clarity",
-  ],
-};
+const sourceSnapshotPaths = [
+  "scripts/verify-native-device-evidence.ts",
+  "scripts/native-manual-prompts.ts",
+  "docs/test-cases/manual-native-plan.json",
+] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
 const sha256File = (relativePath: string) =>
@@ -304,7 +244,7 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     ...manualCase.requiredEvidence.map((item, index) => `- TODO: E${index + 1}: ${item}`),
     "",
     "Required outcome notes:",
-    ...notes.map((note) => `- TODO: ${note}`),
+    ...notes.map((note, index) => `- TODO: Q${index + 1}: ${note}`),
     "",
     "Observations:",
     "- TODO: replace this line with concrete native/manual observations before marking the case passed.",

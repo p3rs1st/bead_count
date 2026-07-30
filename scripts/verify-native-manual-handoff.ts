@@ -138,6 +138,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-manual-plan.ts",
   "scripts/generate-native-manual-result-draft.ts",
+  "scripts/native-manual-prompts.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-result-readiness.ts",
