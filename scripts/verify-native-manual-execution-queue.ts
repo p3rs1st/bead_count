@@ -51,9 +51,26 @@ type CaptureEvidenceManifestSummary = {
   allCommandsReady: boolean;
 };
 
+type ResultEntrySummary = {
+  liveResultFile: string;
+  draftSourceFile: string;
+  suggestedCandidateFile: string;
+  canonicalNotesFile: string;
+  notesTemplate: string;
+  statusWhenComplete: "passed";
+  requiredFieldsToUpdate: string[];
+  evidenceToList: string[];
+  queueArtifactEvidence: string[];
+  readinessCommand: string;
+  applyCommand: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const CHECKLIST_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
+const LIVE_RESULT_FILE = "docs/test-cases/manual-native-results.json";
+const DRAFT_RESULT_FILE = "docs/test-cases/manual-native-results.device-draft.json";
+const SUGGESTED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.completed-candidate.json";
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -76,6 +93,7 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const unique = <T>(values: readonly T[]) => Array.from(new Set(values));
 const assertUnique = (label: string, values: readonly string[]) => {
   const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
   assert.deepEqual([...new Set(duplicates)], [], `${label} must not contain duplicates`);
@@ -218,6 +236,10 @@ const captureLabelFromCommand = (command: string) => {
 };
 const artifactStemFor = (caseId: string, label: string) =>
   caseId === "human-visual-review" && label.startsWith("native-visual-review-") ? label : `${caseId}-${label}`;
+const canonicalNotesFileForTemplate = (notesTemplate: string) => {
+  assert(notesTemplate.endsWith("-notes.template.txt"), `notes template must use the canonical template suffix: ${notesTemplate}`);
+  return notesTemplate.replace("-notes.template.txt", "-notes.txt");
+};
 const buildExpectedArtifactsForCapture = (caseId: string, command: string, evidence: readonly string[]) => {
   const label = captureLabelFromCommand(command);
   const artifactStem = artifactStemFor(caseId, label);
@@ -264,6 +286,43 @@ const summarizeCaptureEvidenceManifest = (entries: readonly CaptureEvidenceManif
   missingArtifactCount: entries.reduce((total, entry) => total + entry.missingArtifacts.length, 0),
   allCommandsReady: entries.every((entry) => entry.ready),
 });
+const buildResultEntrySummary = (
+  notesTemplate: string,
+  evidence: readonly string[],
+  captureEvidenceManifest: readonly CaptureEvidenceManifestEntry[],
+): ResultEntrySummary => {
+  const canonicalNotesFile = canonicalNotesFileForTemplate(notesTemplate);
+  const queueArtifactEvidence = unique(captureEvidenceManifest.flatMap((entry) => entry.expectedArtifacts));
+  assert(evidence.includes(canonicalNotesFile), `result evidence must include canonical notes file: ${canonicalNotesFile}`);
+  for (const artifact of queueArtifactEvidence) {
+    assert(evidence.includes(artifact), `result evidence must include queue artifact: ${artifact}`);
+  }
+  return {
+    liveResultFile: LIVE_RESULT_FILE,
+    draftSourceFile: DRAFT_RESULT_FILE,
+    suggestedCandidateFile: SUGGESTED_CANDIDATE_FILE,
+    canonicalNotesFile,
+    notesTemplate,
+    statusWhenComplete: "passed",
+    requiredFieldsToUpdate: [
+      "status",
+      "tester",
+      "executedAt",
+      "environment",
+      "evidence",
+      "captureCommands",
+      "requiredEvidenceChecklist",
+      "requiredStepChecklist",
+      "expectedResultChecklist",
+      "requiredOutcomeNotes",
+      "observations",
+    ],
+    evidenceToList: [...evidence],
+    queueArtifactEvidence,
+    readinessCommand: `MANUAL_NATIVE_RESULTS_PATH=${SUGGESTED_CANDIDATE_FILE} npm run test:native-result-readiness`,
+    applyCommand: `MANUAL_NATIVE_RESULTS_PATH=${SUGGESTED_CANDIDATE_FILE} npm run test:native-result-apply`,
+  };
+};
 
 for (const command of [...preparationCommands, ...finalizationCommands]) {
   assert(
@@ -352,6 +411,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     assert(command.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} capture command must include CASE_ID`);
     assert(command.includes("npm run test:native-case-evidence"), `${manualCase.id} capture command must use native case evidence helper`);
   }
+  const resultEntry = buildResultEntrySummary(caseGap.notesTemplate, draftEvidence, captureEvidenceManifest);
   return {
     id: manualCase.id,
     title: manualCase.title,
@@ -378,6 +438,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     captureEvidenceManifestSummary,
     nextCaptureCommand: caseGap.nextCaptureCommand,
     notesTemplate: caseGap.notesTemplate,
+    resultEntry,
     resultDraftStatus: caseGap.resultDraftStatus,
     readyForResultEntry: caseGap.readyForResultEntry,
   };
@@ -405,6 +466,7 @@ const nextActions = caseQueue.map((manualCase) => ({
   captureEvidenceManifestSummary: manualCase.captureEvidenceManifestSummary,
   nextCaptureCommand: manualCase.nextCaptureCommand,
   notesTemplate: manualCase.notesTemplate,
+  resultEntry: manualCase.resultEntry,
   readyForResultEntry: manualCase.readyForResultEntry,
 }));
 assertUnique("native/manual capture commands", allCaptureCommands);
@@ -469,6 +531,21 @@ for (const action of nextActions) {
   assert(action.expectedResultChecklist.length > 0, `${action.id} next action must expose expected-result prompts`);
   assert(action.requiredOutcomeNotes.length > 0, `${action.id} next action must expose outcome-note prompts`);
   assert(action.allCaptureCommands.length > 0, `${action.id} next action must expose all capture commands`);
+  assert.equal(action.resultEntry.notesTemplate, action.notesTemplate, `${action.id} next action result entry notes template mismatch`);
+  assert.equal(
+    action.resultEntry.canonicalNotesFile,
+    canonicalNotesFileForTemplate(action.notesTemplate),
+    `${action.id} next action result entry canonical notes file mismatch`,
+  );
+  assert(action.resultEntry.evidenceToList.includes(action.resultEntry.canonicalNotesFile), `${action.id} result entry must list canonical notes evidence`);
+  assert.deepEqual(
+    action.resultEntry.queueArtifactEvidence,
+    unique(action.captureEvidenceManifest.flatMap((entry) => entry.expectedArtifacts)),
+    `${action.id} result entry queue artifacts must match capture manifest`,
+  );
+  for (const artifact of action.resultEntry.queueArtifactEvidence) {
+    assert(action.resultEntry.evidenceToList.includes(artifact), `${action.id} result entry evidence must include queue artifact: ${artifact}`);
+  }
   assert.equal(
     action.captureEvidenceManifest.length,
     action.allCaptureCommands.length,
@@ -528,6 +605,10 @@ const checklistLines = [
     ),
     `   - Notes: \`${action.notesTemplate}\``,
     `   - Result entry: ${action.readyForResultEntry}`,
+    `   - Result candidate: copy this case from \`${action.resultEntry.draftSourceFile}\` into \`${action.resultEntry.suggestedCandidateFile}\`; do not edit \`${action.resultEntry.liveResultFile}\` directly`,
+    `   - Canonical notes: \`${action.resultEntry.canonicalNotesFile}\``,
+    `   - Evidence to list in candidate: ${action.resultEntry.evidenceToList.length} files including ${action.resultEntry.queueArtifactEvidence.length} queue artifacts`,
+    `   - Candidate checks: \`${action.resultEntry.readinessCommand}\` then \`${action.resultEntry.applyCommand}\``,
     "   - Required evidence:",
     ...action.requiredEvidenceChecklist.map((item) => `     - ${item}`),
     "   - Steps to execute:",
@@ -547,6 +628,30 @@ const checklistLines = [
   "Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside `Next Actions` for execution without cross-referencing.",
   "",
   ...buildCommandBlock(allCaptureCommands),
+  "",
+  "## Result Entry Summary",
+  "",
+  "After a case is executed, fill a separate candidate JSON from the generated draft, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live `manual-native-results.json` file is only written by the apply helper after validation.",
+  "",
+  ...caseQueue.flatMap((manualCase) => [
+    `### ${manualCase.id}`,
+    "",
+    `- Draft source: \`${manualCase.resultEntry.draftSourceFile}\``,
+    `- Suggested candidate: \`${manualCase.resultEntry.suggestedCandidateFile}\``,
+    `- Live target: \`${manualCase.resultEntry.liveResultFile}\``,
+    `- Status when complete: \`${manualCase.resultEntry.statusWhenComplete}\``,
+    `- Canonical notes: \`${manualCase.resultEntry.canonicalNotesFile}\``,
+    `- Notes template: \`${manualCase.resultEntry.notesTemplate}\``,
+    `- Required fields to update: ${manualCase.resultEntry.requiredFieldsToUpdate.join(", ")}`,
+    `- Evidence entries to keep: ${manualCase.resultEntry.evidenceToList.length}`,
+    `- Queue artifact evidence entries: ${manualCase.resultEntry.queueArtifactEvidence.length}`,
+    "- Queue artifact evidence:",
+    ...manualCase.resultEntry.queueArtifactEvidence.map((artifact) => `  - ${artifact}`),
+    "- Candidate commands:",
+    `  - \`${manualCase.resultEntry.readinessCommand}\``,
+    `  - \`${manualCase.resultEntry.applyCommand}\``,
+    "",
+  ]),
   "",
   "## Capture Evidence Manifest",
   "",
@@ -584,6 +689,10 @@ const checklistLines = [
     `Capture manifest missing artifacts: ${manualCase.captureEvidenceManifestSummary.missingArtifactCount}`,
     `First capture command: \`${manualCase.nextCaptureCommand}\``,
     `Notes template: \`${manualCase.notesTemplate}\``,
+    `Canonical notes: \`${manualCase.resultEntry.canonicalNotesFile}\``,
+    `Result candidate: \`${manualCase.resultEntry.suggestedCandidateFile}\``,
+    `Evidence entries to list: ${manualCase.resultEntry.evidenceToList.length}`,
+    `Queue artifacts to list: ${manualCase.resultEntry.queueArtifactEvidence.length}`,
     "",
     "Code paths:",
     ...manualCase.codePaths.map((item) => `- ${item}`),

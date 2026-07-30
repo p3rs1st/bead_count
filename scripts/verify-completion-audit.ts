@@ -2882,6 +2882,19 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     };
     nextCaptureCommand: string;
     notesTemplate: string;
+    resultEntry: {
+      liveResultFile: string;
+      draftSourceFile: string;
+      suggestedCandidateFile: string;
+      canonicalNotesFile: string;
+      notesTemplate: string;
+      statusWhenComplete: string;
+      requiredFieldsToUpdate: string[];
+      evidenceToList: string[];
+      queueArtifactEvidence: string[];
+      readinessCommand: string;
+      applyCommand: string;
+    };
     readyForResultEntry: string;
   }>;
   preparationCommands: string[];
@@ -2941,6 +2954,19 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     };
     nextCaptureCommand: string;
     notesTemplate: string;
+    resultEntry: {
+      liveResultFile: string;
+      draftSourceFile: string;
+      suggestedCandidateFile: string;
+      canonicalNotesFile: string;
+      notesTemplate: string;
+      statusWhenComplete: string;
+      requiredFieldsToUpdate: string[];
+      evidenceToList: string[];
+      queueArtifactEvidence: string[];
+      readinessCommand: string;
+      applyCommand: string;
+    };
     resultDraftStatus: string;
     readyForResultEntry: string;
   }>;
@@ -6513,6 +6539,7 @@ assert.deepEqual(
       allCaptureCommands,
       captureEvidenceManifest,
       captureEvidenceManifestSummary,
+      resultEntry,
       ...action
     }) => action,
   ),
@@ -6587,6 +6614,9 @@ assert(
     nativeManualExecutionQueueChecklist.includes("## All Capture Commands") &&
     nativeManualExecutionQueueChecklist.includes("Run this full command list after preparation") &&
     nativeManualExecutionQueueChecklist.includes("per-case commands are also repeated inside `Next Actions`") &&
+    nativeManualExecutionQueueChecklist.includes("## Result Entry Summary") &&
+    nativeManualExecutionQueueChecklist.includes("fill a separate candidate JSON from the generated draft") &&
+    nativeManualExecutionQueueChecklist.includes("The live `manual-native-results.json` file is only written by the apply helper after validation") &&
     nativeManualExecutionQueueChecklist.includes("## Cases") &&
     nativeManualExecutionQueueChecklist.includes("## Finalization") &&
     nativeManualExecutionQueueChecklist.includes(`Missing evidence files: ${nativeManualExecutionQueueReport.totals.missingEvidence}`) &&
@@ -6801,6 +6831,56 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     `${queueCase.id} next action first missing command must come from all capture commands`,
   );
   assert.equal(nextAction.notesTemplate, queueCase.notesTemplate, `${queueCase.id} next action notes template must match queue case`);
+  assert.deepEqual(nextAction.resultEntry, queueCase.resultEntry, `${queueCase.id} next action result entry must match queue case`);
+  const expectedCanonicalNotesFile = queueCase.notesTemplate.replace("-notes.template.txt", "-notes.txt");
+  assert.equal(queueCase.resultEntry.liveResultFile, "docs/test-cases/manual-native-results.json", `${queueCase.id} result entry live target mismatch`);
+  assert.equal(
+    queueCase.resultEntry.draftSourceFile,
+    "docs/test-cases/manual-native-results.device-draft.json",
+    `${queueCase.id} result entry draft source mismatch`,
+  );
+  assert.equal(
+    queueCase.resultEntry.suggestedCandidateFile,
+    "docs/test-cases/manual-native-results.completed-candidate.json",
+    `${queueCase.id} result entry suggested candidate mismatch`,
+  );
+  assert.equal(queueCase.resultEntry.statusWhenComplete, "passed", `${queueCase.id} result entry completed status mismatch`);
+  assert.equal(queueCase.resultEntry.notesTemplate, queueCase.notesTemplate, `${queueCase.id} result entry notes template mismatch`);
+  assert.equal(queueCase.resultEntry.canonicalNotesFile, expectedCanonicalNotesFile, `${queueCase.id} result entry canonical notes mismatch`);
+  assert(queueCase.resultEntry.evidenceToList.includes(expectedCanonicalNotesFile), `${queueCase.id} result entry must list canonical notes evidence`);
+  assert.deepEqual(
+    queueCase.resultEntry.queueArtifactEvidence,
+    queueCase.captureEvidenceManifest.flatMap((entry) => entry.expectedArtifacts),
+    `${queueCase.id} result entry queue artifact evidence must match capture manifest artifacts`,
+  );
+  for (const artifact of queueCase.resultEntry.queueArtifactEvidence) {
+    assert(queueCase.resultEntry.evidenceToList.includes(artifact), `${queueCase.id} result entry evidence must include queue artifact: ${artifact}`);
+  }
+  for (const requiredField of [
+    "status",
+    "tester",
+    "executedAt",
+    "environment",
+    "evidence",
+    "captureCommands",
+    "requiredEvidenceChecklist",
+    "requiredStepChecklist",
+    "expectedResultChecklist",
+    "requiredOutcomeNotes",
+    "observations",
+  ]) {
+    assert(
+      queueCase.resultEntry.requiredFieldsToUpdate.includes(requiredField),
+      `${queueCase.id} result entry required fields must include ${requiredField}`,
+    );
+  }
+  assert(
+    queueCase.resultEntry.readinessCommand ===
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness" &&
+      queueCase.resultEntry.applyCommand ===
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+    `${queueCase.id} result entry candidate validation commands mismatch`,
+  );
   assert(
     nativeManualExecutionQueueChecklist.includes(`### ${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
       nativeManualExecutionQueueChecklist.includes(`${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
@@ -6818,6 +6898,10 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       ) &&
       nativeManualExecutionQueueChecklist.includes(`First capture command: \`${queueCase.nextCaptureCommand}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Notes template: \`${queueCase.notesTemplate}\``) &&
+      nativeManualExecutionQueueChecklist.includes(`Canonical notes: \`${queueCase.resultEntry.canonicalNotesFile}\``) &&
+      nativeManualExecutionQueueChecklist.includes(`Result candidate: \`${queueCase.resultEntry.suggestedCandidateFile}\``) &&
+      nativeManualExecutionQueueChecklist.includes(`Evidence entries to list: ${queueCase.resultEntry.evidenceToList.length}`) &&
+      nativeManualExecutionQueueChecklist.includes(`Queue artifacts to list: ${queueCase.resultEntry.queueArtifactEvidence.length}`) &&
       nativeManualExecutionQueueChecklist.includes("   - Required evidence:") &&
       nativeManualExecutionQueueChecklist.includes("   - Steps to execute:") &&
       nativeManualExecutionQueueChecklist.includes("   - Expected results:") &&

@@ -34,6 +34,10 @@ Capture manifest missing artifacts: 129
      - detail: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+   - Evidence to list in candidate: 15 files including 8 queue artifacts
+   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition
@@ -73,6 +77,10 @@ Capture manifest missing artifacts: 129
      - result: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+   - Evidence to list in candidate: 15 files including 8 queue artifacts
+   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of picker WebP state
@@ -118,6 +126,10 @@ Capture manifest missing artifacts: 129
      - empty-failure: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+   - Evidence to list in candidate: 23 files including 16 queue artifacts
+   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy before Excel import showing target inventory
@@ -189,6 +201,10 @@ Capture manifest missing artifacts: 129
      - incomplete-failure: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+   - Evidence to list in candidate: 43 files including 36 queue artifacts
+   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy before import showing target account
@@ -264,6 +280,10 @@ Capture manifest missing artifacts: 129
      - completion: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+   - Evidence to list in candidate: 23 files including 16 queue artifacts
+   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of inventory export native share sheet
@@ -309,6 +329,10 @@ Capture manifest missing artifacts: 129
      - backup-export: missing (5 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+   - Evidence to list in candidate: 22 files including 15 queue artifacts
+   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot or video and UI hierarchy of recognition responsiveness busy state
@@ -355,6 +379,10 @@ Capture manifest missing artifacts: 129
      - viewer-closed: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+   - Evidence to list in candidate: 23 files including 16 queue artifacts
+   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Device or simulator platform and OS version
      - E2: Screenshot and UI hierarchy of full-screen viewer opened
@@ -398,6 +426,10 @@ Capture manifest missing artifacts: 129
      - native-visual-review-account-export: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+   - Evidence to list in candidate: 23 files including 14 queue artifacts
+   - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
    - Required evidence:
      - E1: Reviewer name
      - E2: Review date
@@ -468,6 +500,268 @@ CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
 ```
+
+## Result Entry Summary
+
+After a case is executed, fill a separate candidate JSON from the generated draft, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live `manual-native-results.json` file is only written by the apply helper after validation.
+
+### native-pattern-generated-grid
+
+- Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+- Live target: `docs/test-cases/manual-native-results.json`
+- Status when complete: `passed`
+- Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+- Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
+- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Evidence entries to keep: 15
+- Queue artifact evidence entries: 8
+- Queue artifact evidence:
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
+- Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### native-pattern-downloaded-webp
+
+- Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+- Live target: `docs/test-cases/manual-native-results.json`
+- Status when complete: `passed`
+- Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+- Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
+- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Evidence entries to keep: 15
+- Queue artifact evidence entries: 8
+- Queue artifact evidence:
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
+  - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
+- Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### native-excel-import
+
+- Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+- Live target: `docs/test-cases/manual-native-results.json`
+- Status when complete: `passed`
+- Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+- Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
+- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Evidence entries to keep: 23
+- Queue artifact evidence entries: 16
+- Queue artifact evidence:
+  - docs/test-cases/native-device-evidence/native-excel-import-before.png
+  - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+- Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### native-backup-import
+
+- Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+- Live target: `docs/test-cases/manual-native-results.json`
+- Status when complete: `passed`
+- Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+- Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
+- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Evidence entries to keep: 43
+- Queue artifact evidence entries: 36
+- Queue artifact evidence:
+  - docs/test-cases/native-device-evidence/native-backup-import-before.png
+  - docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-after.png
+  - docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
+  - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
+- Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### native-export-share-sheets
+
+- Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+- Live target: `docs/test-cases/manual-native-results.json`
+- Status when complete: `passed`
+- Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+- Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
+- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Evidence entries to keep: 23
+- Queue artifact evidence entries: 16
+- Queue artifact evidence:
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
+  - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
+- Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### native-runtime-responsiveness
+
+- Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+- Live target: `docs/test-cases/manual-native-results.json`
+- Status when complete: `passed`
+- Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+- Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
+- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Evidence entries to keep: 22
+- Queue artifact evidence entries: 15
+- Queue artifact evidence:
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+- Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### native-zoom-gesture
+
+- Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+- Live target: `docs/test-cases/manual-native-results.json`
+- Status when complete: `passed`
+- Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+- Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
+- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Evidence entries to keep: 23
+- Queue artifact evidence entries: 16
+- Queue artifact evidence:
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
+  - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
+- Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
+### human-visual-review
+
+- Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+- Live target: `docs/test-cases/manual-native-results.json`
+- Status when complete: `passed`
+- Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+- Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
+- Required fields to update: status, tester, executedAt, environment, evidence, captureCommands, requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, requiredOutcomeNotes, observations
+- Evidence entries to keep: 23
+- Queue artifact evidence entries: 14
+- Queue artifact evidence:
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
+- Candidate commands:
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness`
+  - `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
+
 
 ## Capture Evidence Manifest
 
@@ -925,6 +1219,10 @@ Capture manifest ready: 0/2
 Capture manifest missing artifacts: 8
 First capture command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
+Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
+Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+Evidence entries to list: 15
+Queue artifacts to list: 8
 
 Code paths:
 - App.tsx:onImportPattern
@@ -973,6 +1271,10 @@ Capture manifest ready: 0/2
 Capture manifest missing artifacts: 8
 First capture command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
+Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
+Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+Evidence entries to list: 15
+Queue artifacts to list: 8
 
 Code paths:
 - App.tsx:onImportPattern
@@ -1024,6 +1326,10 @@ Capture manifest ready: 0/4
 Capture manifest missing artifacts: 16
 First capture command: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
+Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
+Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+Evidence entries to list: 23
+Queue artifacts to list: 16
 
 Code paths:
 - App.tsx:onImportExcel
@@ -1093,6 +1399,10 @@ Capture manifest ready: 0/9
 Capture manifest missing artifacts: 36
 First capture command: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
+Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
+Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+Evidence entries to list: 43
+Queue artifacts to list: 36
 
 Code paths:
 - App.tsx:onImportBackup
@@ -1180,6 +1490,10 @@ Capture manifest ready: 0/4
 Capture manifest missing artifacts: 16
 First capture command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
+Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
+Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+Evidence entries to list: 23
+Queue artifacts to list: 16
 
 Code paths:
 - App.tsx:onExportInventory
@@ -1235,6 +1549,10 @@ Capture manifest ready: 0/3
 Capture manifest missing artifacts: 15
 First capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
+Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
+Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+Evidence entries to list: 22
+Queue artifacts to list: 15
 
 Code paths:
 - App.tsx busy state
@@ -1287,6 +1605,10 @@ Capture manifest ready: 0/4
 Capture manifest missing artifacts: 16
 First capture command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
+Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
+Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+Evidence entries to list: 23
+Queue artifacts to list: 16
 
 Code paths:
 - App.tsx:ZoomableImage
@@ -1338,6 +1660,10 @@ Capture manifest ready: 0/3
 Capture manifest missing artifacts: 14
 First capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
+Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
+Result candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
+Evidence entries to list: 23
+Queue artifacts to list: 14
 
 Code paths:
 - docs/test-cases/ui/*.png
