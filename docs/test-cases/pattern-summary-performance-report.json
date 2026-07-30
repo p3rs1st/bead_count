@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T12:55:49.319Z",
+  "generatedAt": "2026-07-30T13:11:25.372Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "f34068272b576f544a903f7069c942aeb03ae8b35cda9b94ece640f9cde26df1"
+      "sha256": "6e8ba4fa129a5eb3ad0682c27e0c9ba3d7603bba014ba728a6b6a9a5ad218445"
     },
     {
       "file": "App.tsx",
-      "sha256": "8995414c2bade9794d5288f8ccbb0b791c79dd902fa28693bd8028ebb7198d14"
+      "sha256": "6ade872854072c81b03a4061acd0efa393819f946bc9c351af971efb03d9d875"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -65,11 +65,12 @@
     },
     {
       "id": "account-list-summary-reuse",
-      "requirement": "Account cards use memoized summaries for their visible and accessibility summaries.",
+      "requirement": "Visible account cards use memoized summaries for their visible and accessibility summaries.",
       "evidence": [
-        "accountCardSummaries precomputes one summary per account",
+        "accountCardSummaries precomputes one summary per visible account",
         "accountPatternSummary reads from accountCardSummary",
         "account visible metadata reads beadTotal, ready, shortage, and deducted from accountPatternSummary",
+        "delete-account impact summary is computed separately for the selected target",
         "old per-account summarizePatterns and summarizeLowStock calls are absent"
       ]
     },
@@ -83,6 +84,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 88,
+  "checkedSnippetCount": 94,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

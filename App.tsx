@@ -1731,21 +1731,14 @@ export default function App() {
   const isPatternForceDeductDisabled = !patternAction || isBusy;
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
-  const accountCardSummaries = useMemo(() => {
-    const summaries = new Map<string, ReturnType<typeof summarizeAccountCardData>>();
-    if (!state) {
-      return summaries;
-    }
-    state.accounts.forEach((account) => {
-      summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));
-    });
-    return summaries;
-  }, [state, lowStockTarget]);
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
     : null;
-  const deleteAccountSummary = deleteAccountTarget ? accountCardSummaries.get(deleteAccountTarget.id) : undefined;
+  const deleteAccountSummary = useMemo(
+    () => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,
+    [deleteAccountData, lowStockTarget],
+  );
   const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
   const deleteAccountImpactText = deleteAccountData && deleteAccountSummary
     ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountSummary.totalBeads} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountSummary.patternSummary.beadTotal} 个图纸用量。`
@@ -1776,6 +1769,16 @@ export default function App() {
   const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);
   const canShowMoreAccounts = hiddenFilteredAccountCount > 0;
   const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;
+  const accountCardSummaries = useMemo(() => {
+    const summaries = new Map<string, ReturnType<typeof summarizeAccountCardData>>();
+    if (!state) {
+      return summaries;
+    }
+    visibleAccounts.forEach(({ account }) => {
+      summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));
+    });
+    return summaries;
+  }, [state, visibleAccounts, lowStockTarget]);
   const accountSummaryText = state
     ? hasAccountSearch
       ? `当前搜索：${accountSearchTerm} · ${filteredAccounts.length} / ${state.accounts.length} 个账号`
