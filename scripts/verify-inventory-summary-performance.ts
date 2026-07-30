@@ -64,10 +64,11 @@ const checks: Check[] = [
   },
   {
     id: "low-stock-action-reuse",
-    requirement: "The low-stock refill action reuses precomputed low-stock rows instead of filtering and sorting the inventory on button press.",
+    requirement: "The low-stock refill action reuses precomputed low-stock rows and totals, then yields while building long batch input.",
     evidence: [
       "summarizeInventory stores lowStockReplenishRows",
-      "fillLowStockToBatch reads lowStockReplenishRows",
+      "fillLowStockToBatch reads lowStockReplenishRows and lowStockReplenishTotal",
+      "buildLowStockBatchInputResponsive yields while generating batch input rows",
       "old activeData.inventory.filter(item.count < lowStockTarget) action path is absent",
     ],
   },
@@ -110,6 +111,10 @@ assertIncludes(appSource, "const current = getMappedInventoryCount(activeInvento
 assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
 assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');", "mapped selected color notice");
 assertIncludes(appSource, "const lowStockRows = lowStockReplenishRows;", "low stock action reuse");
+assertIncludes(appSource, "const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) =>", "low stock responsive batch helper");
+assertIncludes(appSource, "await runBusy('生成补库存', async () =>", "low stock responsive batch action");
+assertIncludes(appSource, "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);", "low stock responsive batch action");
+assertIncludes(appSource, "共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。", "low stock precomputed total reuse");
 assertIncludes(appSource, "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆。`,", "export total reuse");
 assertIncludes(appSource, "const totalPatternsBeadsResponsive = async", "backup export yielding summary");
 assertIncludes(appSource, "const summarizeAccountDataResponsive = async", "backup export yielding summary");
@@ -119,6 +124,8 @@ assertIncludes(appSource, "const inventoryCount = getMappedInventoryCount(active
 assertExcludes(appSource, "activeData.inventory.reduce((sum, item) => sum + item.count, 0)", "repeated inventory total reductions");
 assertExcludes(appSource, "activeData.inventory.filter((item) => item.count <= lowStockTarget)", "repeated low-stock filter");
 assertExcludes(appSource, "activeData.inventory.filter((item) => item.count < lowStockTarget)", "repeated low-stock refill filter");
+assertExcludes(appSource, "const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);", "synchronous low-stock refill total");
+assertExcludes(appSource, "setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\\n'));", "synchronous low-stock batch generation");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, delta)", "batch preview inventory scan");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, { mard, coco })", "selected color inventory scan");
 assertExcludes(appSource, "totalInventoryBeads(activeData.inventory)", "preview total inventory scan");
@@ -132,7 +139,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 36,
+  checkedSnippetCount: 42,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

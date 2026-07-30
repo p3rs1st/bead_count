@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-07-30T10:44:59.213Z",
+  "generatedAt": "2026-07-30T11:00:55.734Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "0385c67b32180657d3defdd501a8cf0e0beaf0bdc8413368c1809c36cd164d85"
+      "sha256": "71146ee195f37c6b3cc0a20385faca248e04e5f0f7f3eb6cee98665196604642"
     },
     {
       "file": "App.tsx",
-      "sha256": "45680440ad37811bb30f04823a068997e9c30e0a6059de53593261fc5376fd33"
+      "sha256": "7282bf233f40485ab46d083fed63da906f7dd63fbad6ed22eff2b63ba67207e0"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1bf0af0afa5ef482e712e086cbed1938c757b7e2e3a45567a33a39af445e8940"
+      "sha256": "d466a24f3053f3d8d8db78d91d1bf639f1d759e24777073760d07e1e62b3fbf2"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "114c8fe09031b8510f837fe1b50cbacb4ab6420a0a66b25a2d92980600f0a9ea"
+      "sha256": "20adbdb3eb50da7b3f21450e2ab2269396eab469e93f5acb1c64bc1a2bd87960"
     }
   ],
   "passed": true,
@@ -40,10 +40,11 @@
     },
     {
       "id": "low-stock-action-reuse",
-      "requirement": "The low-stock refill action reuses precomputed low-stock rows instead of filtering and sorting the inventory on button press.",
+      "requirement": "The low-stock refill action reuses precomputed low-stock rows and totals, then yields while building long batch input.",
       "evidence": [
         "summarizeInventory stores lowStockReplenishRows",
-        "fillLowStockToBatch reads lowStockReplenishRows",
+        "fillLowStockToBatch reads lowStockReplenishRows and lowStockReplenishTotal",
+        "buildLowStockBatchInputResponsive yields while generating batch input rows",
         "old activeData.inventory.filter(item.count < lowStockTarget) action path is absent"
       ]
     },
@@ -65,6 +66,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 36,
+  "checkedSnippetCount": 42,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

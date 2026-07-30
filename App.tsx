@@ -539,6 +539,18 @@ const buildPatternShortageBatchInputResponsive = async (shortage: PatternShortag
     shortageTotal,
   };
 };
+const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) => {
+  const lines: string[] = [];
+  for (let index = 0; index < rows.length; index += 1) {
+    if (index > 0 && index % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const item = rows[index];
+    lines.push(`${item.mard} ${item.coco} ${target - item.count}`);
+  }
+  await waitForPatternListTaskYield();
+  return lines.join('\n');
+};
 const backupImportMergeYieldInterval = 200;
 const waitForBackupImportMergeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const buildImportedInventoryDeltasResponsive = async (inventory: AccountData['inventory']) => {
@@ -1837,7 +1849,7 @@ export default function App() {
     notify('补货目标已重置', `已恢复默认 ${defaultLowStockTarget} 个。`, 'info');
   };
 
-  const fillLowStockToBatch = () => {
+  const fillLowStockToBatch = async () => {
     if (isActionBlockedByBusy()) {
       return;
     }
@@ -1846,12 +1858,14 @@ export default function App() {
       notify('库存已充足', `没有低于 ${lowStockTarget} 个的颜色。`, 'info');
       return;
     }
-    const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);
-    closeColorSuggestionMenu();
-    setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\n'));
-    setBatchDelta('');
-    setTab('inventory');
-    notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${totalReplenish} 个。补齐后库存 ${totalBeads + totalReplenish} 个。`, 'info');
+    await runBusy('生成补库存', async () => {
+      const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);
+      closeColorSuggestionMenu();
+      setBatchCodes(batchCodes);
+      setBatchDelta('');
+      setTab('inventory');
+      notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`, 'info');
+    });
   };
 
   const onImportExcel = async () => {
