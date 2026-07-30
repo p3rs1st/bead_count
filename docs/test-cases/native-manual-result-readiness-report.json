@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T01:53:42.947Z",
+  "generatedAt": "2026-07-30T02:00:59.760Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -27,15 +27,15 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "3a13db4164301145556981fd768366a0c8e86f67db3b004540824383bdfecbc8"
+      "sha256": "72358777adfe2a97643588d0d9808827df31c5d28ecc3b5b415988442819bbc4"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7b46152ff03d86c977d3f8601f7407b974f9ae80bb059975998db15ca114659c"
+      "sha256": "d1532d28dfcd95dab9191398a6d92d52a5d65abe4495076ad360a1df1d5ff67a"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "f9af267af8b3a630b74277e2680ba1285cf371226ee540f89219d5726eefa6d9"
+      "sha256": "f70c4e2def3f33fd6ec75aed01ac7a1142ac71122f0482bee59ae13beea62bdc"
     }
   ],
   "passed": true,
@@ -46,7 +46,7 @@
   "queue": {
     "status": "missing_native_manual_evidence",
     "caseCount": 8,
-    "missingEvidence": 175,
+    "missingEvidence": 177,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -112,7 +112,7 @@
       },
       {
         "id": "human-visual-review",
-        "missingEvidenceCount": 18,
+        "missingEvidenceCount": 20,
         "missingRequiredEvidenceCount": 8,
         "missingRequiredStepCount": 4,
         "missingExpectedResultCount": 3,

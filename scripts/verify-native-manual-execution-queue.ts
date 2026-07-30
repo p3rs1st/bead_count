@@ -32,6 +32,12 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type CaptureEvidenceManifestEntry = {
+  command: string;
+  label: string;
+  expectedArtifacts: string[];
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const CHECKLIST_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
@@ -69,6 +75,7 @@ const draftReport = readJson<{
     failed: number;
   };
   evidenceCounts: Record<string, number>;
+  evidence: Record<string, string[]>;
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
   requiredStepChecklist: Record<string, string[]>;
@@ -184,6 +191,49 @@ const finalizationCommands = [
   "git diff --check",
 ] as const;
 
+const captureLabelFromCommand = (command: string) => {
+  const match = /\bCAPTURE_LABEL=([^\s]+)/.exec(command);
+  assert(match, `capture command must include CAPTURE_LABEL: ${command}`);
+  return match[1];
+};
+const artifactStemFor = (caseId: string, label: string) =>
+  caseId === "human-visual-review" && label.startsWith("native-visual-review-") ? label : `${caseId}-${label}`;
+const buildExpectedArtifactsForCapture = (caseId: string, command: string, evidence: readonly string[]) => {
+  const label = captureLabelFromCommand(command);
+  const artifactStem = artifactStemFor(caseId, label);
+  const expectedArtifacts = evidence.filter((evidencePath) =>
+    evidencePath.startsWith("docs/test-cases/native-device-evidence/") && evidencePath.includes(`/${artifactStem}`),
+  );
+  assert(expectedArtifacts.length >= 4, `${caseId}/${label} capture manifest must include media, status, UI XML, and UI status artifacts`);
+  assert(
+    expectedArtifacts.some((evidencePath) => evidencePath.endsWith(".png") || evidencePath.endsWith(".mp4")),
+    `${caseId}/${label} capture manifest must include screenshot or video evidence`,
+  );
+  assert(
+    expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-screenshot-status.txt") || evidencePath.endsWith("-screenrecord-status.txt")),
+    `${caseId}/${label} capture manifest must include capture status evidence`,
+  );
+  assert(
+    expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-ui.xml")),
+    `${caseId}/${label} capture manifest must include UI hierarchy XML evidence`,
+  );
+  assert(
+    expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-ui-hierarchy-status.txt")),
+    `${caseId}/${label} capture manifest must include UI hierarchy status evidence`,
+  );
+  if (command.includes("CAPTURE_VIDEO=1")) {
+    assert(
+      expectedArtifacts.some((evidencePath) => evidencePath.endsWith(".mp4")),
+      `${caseId}/${label} video capture manifest must include MP4 evidence`,
+    );
+    assert(
+      expectedArtifacts.some((evidencePath) => evidencePath.endsWith("-screenrecord-status.txt")),
+      `${caseId}/${label} video capture manifest must include screenrecord status evidence`,
+    );
+  }
+  return { command, label, expectedArtifacts };
+};
+
 for (const command of [...preparationCommands, ...finalizationCommands]) {
   assert(
     handoffReport.runbook.requiredCommands.includes(command) || evidenceGapsReport.nextCommands.includes(command),
@@ -195,6 +245,7 @@ const caseQueue = requiredCases.map((manualCase) => {
   const caseGap = evidenceGapsReport.caseGaps.find((gap) => gap.id === manualCase.id);
   const handoffCase = handoffReport.caseHandoff.find((handoff) => handoff.id === manualCase.id);
   const allCaptureCommands = draftReport.captureCommands[manualCase.id] ?? [];
+  const draftEvidence = draftReport.evidence[manualCase.id] ?? [];
   const requiredEvidenceChecklist = draftReport.requiredEvidenceChecklist[manualCase.id] ?? [];
   const requiredStepChecklist = draftReport.requiredStepChecklist[manualCase.id] ?? [];
   const expectedResultChecklist = draftReport.expectedResultChecklist[manualCase.id] ?? [];
@@ -211,7 +262,16 @@ const caseQueue = requiredCases.map((manualCase) => {
   assert(handoffCase, `${manualCase.id} must have a handoff entry`);
   assert.deepEqual(allCaptureCommands, handoffCase.draftCaptureCommands, `${manualCase.id} capture commands must match handoff`);
   assert(allCaptureCommands.length > 0, `${manualCase.id} must have capture commands`);
+  assert(draftEvidence.length > 0, `${manualCase.id} must have draft evidence paths`);
   assert(allCaptureCommands.includes(caseGap.nextCaptureCommand), `${manualCase.id} next capture command must come from draft commands`);
+  const captureEvidenceManifest = allCaptureCommands.map((command) =>
+    buildExpectedArtifactsForCapture(manualCase.id, command, draftEvidence),
+  );
+  assert.equal(
+    captureEvidenceManifest.length,
+    allCaptureCommands.length,
+    `${manualCase.id} capture manifest must cover every capture command`,
+  );
   assert.equal(caseGap.category, manualCase.category, `${manualCase.id} category mismatch`);
   assert.equal(caseGap.title, manualCase.title, `${manualCase.id} title mismatch`);
   assert(manualCase.codePaths.length > 0, `${manualCase.id} must document code paths`);
@@ -271,6 +331,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     missingRequiredStepCount: caseGap.missingRequiredSteps.length,
     missingExpectedResultCount: caseGap.missingExpectedResults.length,
     allCaptureCommands,
+    captureEvidenceManifest,
     nextCaptureCommand: caseGap.nextCaptureCommand,
     notesTemplate: caseGap.notesTemplate,
     resultDraftStatus: caseGap.resultDraftStatus,
@@ -279,6 +340,7 @@ const caseQueue = requiredCases.map((manualCase) => {
 });
 
 const allCaptureCommands = caseQueue.flatMap((manualCase) => manualCase.allCaptureCommands);
+const captureEvidenceManifest = Object.fromEntries(caseQueue.map((manualCase) => [manualCase.id, manualCase.captureEvidenceManifest]));
 const nextActions = caseQueue.map((manualCase) => ({
   id: manualCase.id,
   category: manualCase.category,
@@ -367,6 +429,22 @@ const checklistLines = [
   "",
   ...buildCommandBlock(allCaptureCommands),
   "",
+  "## Capture Evidence Manifest",
+  "",
+  "Each capture command below lists the evidence files the helper should create. Use this to check the device evidence directory before editing `manual-native-results.json`.",
+  "",
+  ...caseQueue.flatMap((manualCase) => [
+    `### ${manualCase.id}`,
+    "",
+    ...manualCase.captureEvidenceManifest.flatMap((entry) => [
+      `- Command: \`${entry.command}\``,
+      `  - Label: ${entry.label}`,
+      "  - Expected artifacts:",
+      ...entry.expectedArtifacts.map((artifact) => `    - ${artifact}`),
+    ]),
+    "",
+  ]),
+  "",
   "## Cases",
   "",
   ...caseQueue.flatMap((manualCase, index) => [
@@ -431,6 +509,7 @@ const report = {
     nextActionCount: nextActions.length,
   },
   allCaptureCommands,
+  captureEvidenceManifest,
   nextActions,
   preparationCommands,
   executionChecklist: {

@@ -214,6 +214,7 @@ const draftReport = readJson<{
     pending: number;
   };
   evidenceCounts: Record<string, number>;
+  evidence: Record<string, string[]>;
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
   requiredStepChecklist: Record<string, string[]>;
@@ -1016,6 +1017,16 @@ for (const manualCase of plan.cases) {
     draftReport.captureCommands[manualCase.id],
     draftResultByCase.get(manualCase.id)?.captureCommands,
     `${manualCase.id} draft report must expose the same capture commands as the draft`,
+  );
+  assert.deepEqual(
+    draftReport.evidence[manualCase.id],
+    draftResultByCase.get(manualCase.id)?.evidence,
+    `${manualCase.id} draft report must expose the same evidence paths as the draft`,
+  );
+  assert.equal(
+    draftReport.evidenceCounts[manualCase.id],
+    draftReport.evidence[manualCase.id]?.length,
+    `${manualCase.id} draft report evidence count must match exposed evidence paths`,
   );
   const promptText = draftReport.requiredOutcomeNotes[manualCase.id].join("\n");
   for (const pattern of draftOutcomePromptPatterns[manualCase.id] ?? []) {

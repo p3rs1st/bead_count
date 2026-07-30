@@ -170,6 +170,7 @@ const suggestedEvidenceByCase: Record<string, string[]> = {
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-pattern-detail.png`,
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-pattern-detail-ui.xml`,
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-account-export.png`,
+    `${DEVICE_EVIDENCE_DIR}/native-visual-review-account-export.mp4`,
     `${DEVICE_EVIDENCE_DIR}/native-visual-review-account-export-ui.xml`,
   ],
 };
@@ -453,6 +454,7 @@ const report = {
     failed: 0,
   },
   evidenceCounts: Object.fromEntries(draft.results.map((result) => [result.caseId, result.evidence.length])),
+  evidence: Object.fromEntries(draft.results.map((result) => [result.caseId, result.evidence])),
   captureCommands: Object.fromEntries(draft.results.map((result) => [result.caseId, result.captureCommands])),
   requiredEvidenceChecklist: Object.fromEntries(
     draft.results.map((result) => [result.caseId, result.requiredEvidenceChecklist]),

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T01:52:52.119Z",
+  "generatedAt": "2026-07-30T02:00:08.822Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "3a13db4164301145556981fd768366a0c8e86f67db3b004540824383bdfecbc8"
+      "sha256": "72358777adfe2a97643588d0d9808827df31c5d28ecc3b5b415988442819bbc4"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "2bcf26feb7f1c2d16647abcb6f0bcfd69c9c37388fc2525bd870d53b7e125b7c"
+      "sha256": "e75cba0faf567a89bf9d73c433f651a6ab62e78cf390a6ac694ab1569418ca9e"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "104f75ab14410af89bd437812709f5d6ef7eb0dde194ba482460dbc37adaeb60"
+      "sha256": "0e3ee501f43d5b320b174b1ef100fb49a7bf844c4834611d0e35f6b59d3ac689"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "312b05557128c04e33ed76dc0089be74d6c95045e5cecc3f85f1262024c1cf1c"
+      "sha256": "a85f657f47d7188af92becae217774d99a1284e3f04e9442b0a96ada7217271e"
     }
   ],
   "passed": true,
@@ -32,9 +32,9 @@
   "draft": "docs/test-cases/manual-native-results.device-draft.json",
   "caseCount": 8,
   "totals": {
-    "draftEvidence": 185,
+    "draftEvidence": 187,
     "presentEvidence": 10,
-    "missingEvidence": 175,
+    "missingEvidence": 177,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
@@ -1451,9 +1451,9 @@
       "category": "manual-visual-review",
       "title": "Human review of saved Web screenshots and native screens",
       "requiredEvidenceCount": 8,
-      "draftEvidenceCount": 21,
+      "draftEvidenceCount": 23,
       "presentEvidenceCount": 3,
-      "missingEvidenceCount": 18,
+      "missingEvidenceCount": 20,
       "presentEvidence": [
         {
           "path": "docs/test-cases/native-device-evidence/adb-devices.txt",
@@ -1534,6 +1534,14 @@
         },
         {
           "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt",
+          "kind": "status"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4",
+          "kind": "video"
+        },
+        {
+          "path": "docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt",
           "kind": "status"
         },
         {

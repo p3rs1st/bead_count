@@ -4,7 +4,7 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 
 Status: missing_native_manual_evidence
 Required cases: 8
-Missing evidence files: 175
+Missing evidence files: 177
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
@@ -102,7 +102,7 @@ Capture commands: 31
    - Category: manual-visual-review
    - Fixtures:
      - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
-   - Missing evidence: 18
+   - Missing evidence: 20
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 3
@@ -157,6 +157,257 @@ CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
 ```
+
+## Capture Evidence Manifest
+
+Each capture command below lists the evidence files the helper should create. Use this to check the device evidence directory before editing `manual-native-results.json`.
+
+### native-pattern-generated-grid
+
+- Command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+  - Label: busy
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
+  - Label: detail
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
+    - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
+
+### native-pattern-downloaded-webp
+
+- Command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+  - Label: picker
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker.png
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui.xml
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-picker-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
+  - Label: result
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result.png
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui.xml
+    - docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-result-ui-hierarchy-status.txt
+
+### native-excel-import
+
+- Command: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - Label: before
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-excel-import-before.png
+    - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
+    - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
+  - Label: after-main
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
+    - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
+  - Label: filtered-rows
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
+    - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
+  - Label: empty-failure
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
+    - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+
+### native-backup-import
+
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+  - Label: before
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-before.png
+    - docs/test-cases/native-device-evidence/native-backup-import-before-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-before-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-before-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`
+  - Label: after
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-after.png
+    - docs/test-cases/native-device-evidence/native-backup-import-after-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-after-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-after-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`
+  - Label: missing-image-warning
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning.png
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-image-warning-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence`
+  - Label: dirty-sanitized
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized.png
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-dirty-sanitized-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence`
+  - Label: invalid-nonzip
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip.png
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-invalid-nonzip-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence`
+  - Label: corrupt-manifest
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest.png
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-corrupt-manifest-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence`
+  - Label: missing-manifest
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest.png
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-missing-manifest-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence`
+  - Label: incompatible-version
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version.png
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-incompatible-version-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence`
+  - Label: incomplete-failure
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure.png
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui.xml
+    - docs/test-cases/native-device-evidence/native-backup-import-incomplete-failure-ui-hierarchy-status.txt
+
+### native-export-share-sheets
+
+- Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+  - Label: inventory-share-sheet
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet.png
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui.xml
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-inventory-share-sheet-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
+  - Label: backup-share-sheet
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet.png
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui.xml
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-backup-share-sheet-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
+  - Label: pattern-share-sheet
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet.png
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui.xml
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-pattern-share-sheet-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
+  - Label: completion
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion.png
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui.xml
+    - docs/test-cases/native-device-evidence/native-export-share-sheets-completion-ui-hierarchy-status.txt
+
+### native-runtime-responsiveness
+
+- Command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+  - Label: recognition
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
+- Command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`
+  - Label: backup-import
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
+- Command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
+  - Label: backup-export
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
+    - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+
+### native-zoom-gesture
+
+- Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+  - Label: viewer-open
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open.png
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui.xml
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-open-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`
+  - Label: pinch-zoomed
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed.png
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui.xml
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-pinch-zoomed-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`
+  - Label: dragged-zoomed
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed.png
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui.xml
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-dragged-zoomed-ui-hierarchy-status.txt
+- Command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`
+  - Label: viewer-closed
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed.png
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui.xml
+    - docs/test-cases/native-device-evidence/native-zoom-gesture-viewer-closed-ui-hierarchy-status.txt
+
+### human-visual-review
+
+- Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+  - Label: native-visual-review-inventory
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
+    - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
+- Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
+  - Label: native-visual-review-pattern-detail
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
+    - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
+- Command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
+  - Label: native-visual-review-account-export
+  - Expected artifacts:
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
+    - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
+
 
 ## Cases
 
@@ -566,7 +817,7 @@ Category: manual-visual-review
 Fixtures: saved-web-screenshots
 Fixture files:
 - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
-Missing evidence: 18
+Missing evidence: 20
 First capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 

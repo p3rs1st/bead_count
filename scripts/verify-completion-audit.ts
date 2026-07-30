@@ -2764,6 +2764,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     nextActionCount: number;
   };
   allCaptureCommands: string[];
+  captureEvidenceManifest: Record<string, Array<{ command: string; label: string; expectedArtifacts: string[] }>>;
   nextActions: Array<{
     id: string;
     category: string;
@@ -2815,6 +2816,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
     allCaptureCommands: string[];
+    captureEvidenceManifest: Array<{ command: string; label: string; expectedArtifacts: string[] }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -3033,6 +3035,7 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
     failed: number;
   };
   evidenceCounts: Record<string, number>;
+  evidence: Record<string, string[]>;
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
   requiredStepChecklist: Record<string, string[]>;
@@ -5859,6 +5862,12 @@ assert.deepEqual(
   nativeManualExecutionQueueReport.caseQueue.flatMap((queueCase) => queueCase.allCaptureCommands),
   "native manual execution queue all-capture command list must flatten case commands in order",
 );
+assert.deepEqual(
+  nativeManualExecutionQueueReport.allCaptureCommands,
+  Object.values(nativeManualExecutionQueueReport.captureEvidenceManifest)
+    .flatMap((entries) => entries.map((entry) => entry.command)),
+  "native manual execution queue capture evidence manifest must cover every capture command in order",
+);
 assert.equal(
   nativeManualExecutionQueueReport.nextActions.length,
   nativeManualExecutionQueueReport.caseQueue.length,
@@ -6004,6 +6013,16 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     `${queueCase.id} next action expected result prompt count must match queue case`,
   );
   assert.deepEqual(queueCase.allCaptureCommands, handoffCase.draftCaptureCommands, `${queueCase.id} execution queue capture commands mismatch`);
+  assert.deepEqual(
+    queueCase.captureEvidenceManifest,
+    nativeManualExecutionQueueReport.captureEvidenceManifest[queueCase.id],
+    `${queueCase.id} execution queue case manifest must match top-level manifest`,
+  );
+  assert.equal(
+    queueCase.captureEvidenceManifest.length,
+    queueCase.allCaptureCommands.length,
+    `${queueCase.id} execution queue capture manifest must cover every command`,
+  );
   assert.equal(queueCase.nextCaptureCommand, caseGap.nextCaptureCommand, `${queueCase.id} execution queue next command mismatch`);
   assert.equal(queueCase.notesTemplate, caseGap.notesTemplate, `${queueCase.id} execution queue notes template mismatch`);
   assert.equal(queueCase.readyForResultEntry, caseGap.readyForResultEntry, `${queueCase.id} execution queue readiness mismatch`);
@@ -6026,6 +6045,33 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   }
   for (const command of queueCase.allCaptureCommands) {
     assert(nativeManualExecutionQueueChecklist.includes(command), `${queueCase.id} execution queue checklist is missing capture command`);
+  }
+  for (const entry of queueCase.captureEvidenceManifest) {
+    assert(
+      queueCase.allCaptureCommands.includes(entry.command),
+      `${queueCase.id} execution queue capture manifest command must come from capture commands`,
+    );
+    assert(entry.expectedArtifacts.length >= 4, `${queueCase.id} execution queue capture manifest must list expected artifacts`);
+    assert(
+      entry.expectedArtifacts.some((artifact) => artifact.endsWith(".png") || artifact.endsWith(".mp4")),
+      `${queueCase.id} execution queue capture manifest must include media evidence`,
+    );
+    assert(
+      entry.expectedArtifacts.some((artifact) => artifact.endsWith("-screenshot-status.txt") || artifact.endsWith("-screenrecord-status.txt")),
+      `${queueCase.id} execution queue capture manifest must include media status evidence`,
+    );
+    assert(
+      entry.expectedArtifacts.some((artifact) => artifact.endsWith("-ui.xml")),
+      `${queueCase.id} execution queue capture manifest must include UI XML evidence`,
+    );
+    assert(
+      entry.expectedArtifacts.some((artifact) => artifact.endsWith("-ui-hierarchy-status.txt")),
+      `${queueCase.id} execution queue capture manifest must include UI hierarchy status evidence`,
+    );
+    assert(nativeManualExecutionQueueChecklist.includes(`- Command: \`${entry.command}\``), `${queueCase.id} checklist is missing manifest command`);
+    for (const artifact of entry.expectedArtifacts) {
+      assert(nativeManualExecutionQueueChecklist.includes(artifact), `${queueCase.id} checklist is missing manifest artifact: ${artifact}`);
+    }
   }
   for (const stepPrompt of queueCase.requiredStepChecklist) {
     assert(nativeManualExecutionQueueChecklist.includes(stepPrompt), `${queueCase.id} execution queue checklist is missing step prompt`);
@@ -6259,7 +6305,19 @@ assert.equal(
   manualPlanReport.plan.requiredCaseCount,
   "native manual result draft must include evidence counts for every required case",
 );
+assert.equal(
+  Object.keys(nativeManualDraftReport.evidence).length,
+  manualPlanReport.plan.requiredCaseCount,
+  "native manual result draft must expose evidence paths for every required case",
+);
 for (const caseId of expectedNativeDeviceCaseIds) {
+  const evidence = nativeManualDraftReport.evidence[caseId];
+  assert(evidence?.length > 0, `${caseId} native manual result draft must expose evidence paths`);
+  assert.equal(
+    nativeManualDraftReport.evidenceCounts[caseId],
+    evidence.length,
+    `${caseId} native manual result draft evidence count must match exposed evidence paths`,
+  );
   const commands = nativeManualDraftReport.captureCommands[caseId];
   assert(commands?.length > 0, `${caseId} native manual result draft must expose capture commands`);
   for (const command of commands) {
