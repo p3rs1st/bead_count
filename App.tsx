@@ -1728,6 +1728,16 @@ export default function App() {
       accessibilityLabel: `${state?.accounts.length ?? 0} 个账号`,
     },
   };
+  const tabItems = TABS.map((item) => {
+    const summary = tabSummaries[item.key];
+    const selected = tab === item.key;
+    return {
+      ...item,
+      selected,
+      metaLabel: summary.label,
+      accessibilityLabel: `切换到${item.label}页，${summary.accessibilityLabel}`,
+    };
+  });
   const inventorySearchTerm = inventorySearch.trim();
   const normalizedInventoryMardSearch = normalizeMardCode(inventorySearchTerm);
   const normalizedInventoryCocoSearch = normalizeCocoCode(inventorySearchTerm);
@@ -4824,21 +4834,21 @@ export default function App() {
       </ScrollView>
 
       <View style={styles.tabs}>
-        {TABS.map((item) => (
+        {tabItems.map((item) => (
           <Pressable
             key={item.key}
-            style={[styles.tab, tab === item.key && styles.tabActive, isBusy && styles.disabledButton]}
+            style={[styles.tab, item.selected && styles.tabActive, isBusy && styles.disabledButton]}
             disabled={isBusy}
             accessibilityRole="button"
-            accessibilityLabel={`切换到${item.label}页，${tabSummaries[item.key].accessibilityLabel}`}
-            accessibilityState={{ selected: tab === item.key, disabled: isBusy, busy: isBusy }}
+            accessibilityLabel={item.accessibilityLabel}
+            accessibilityState={{ selected: item.selected, disabled: isBusy, busy: isBusy }}
             onPress={() => switchTab(item.key)}
           >
-            <Text style={[styles.tabText, tab === item.key && styles.tabTextActive, isBusy && styles.disabledButtonText]}>
+            <Text style={[styles.tabText, item.selected && styles.tabTextActive, isBusy && styles.disabledButtonText]}>
               {item.label}
             </Text>
-            <Text style={[styles.tabMetaText, tab === item.key && styles.tabMetaTextActive, isBusy && styles.disabledButtonText]}>
-              {tabSummaries[item.key].label}
+            <Text style={[styles.tabMetaText, item.selected && styles.tabMetaTextActive, isBusy && styles.disabledButtonText]}>
+              {item.metaLabel}
             </Text>
           </Pressable>
         ))}
