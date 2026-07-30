@@ -216,6 +216,8 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
+  "scripts/capture-native-case-evidence.ts",
+  "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -245,6 +247,7 @@ const expectedLocalAuditSteps = [
   { id: "native-direct-build-attempt", command: "npm run test:native-direct-build-attempt" },
   { id: "native-app-launch-prep", command: "npm run test:native-app-launch-prep" },
   { id: "native-case-evidence", command: "npm run test:native-case-evidence" },
+  { id: "native-case-evidence-negative", command: "npm run test:native-case-evidence-negative" },
   { id: "native-result-draft", command: "npm run test:native-result-draft" },
   { id: "native-manual-evidence-gaps", command: "npm run test:native-manual-evidence-gaps" },
   { id: "manual-plan", command: "npm run test:manual-plan" },
@@ -417,6 +420,12 @@ const expectedNativeAppLaunchPrepSourceSnapshotFiles = [
 const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
   "scripts/capture-native-case-evidence.ts",
   "docs/test-cases/manual-native-plan.json",
+] as const;
+const expectedNativeCaseEvidenceNegativeSourceSnapshotFiles = [
+  "scripts/verify-native-case-evidence-negative.ts",
+  "scripts/capture-native-case-evidence.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-case-evidence-capture-report.json",
 ] as const;
 const expectedNativeDeviceCaseIds = [
   "native-pattern-generated-grid",
@@ -1563,6 +1572,7 @@ const requiredFiles = [
   "scripts/stage-native-fixtures.ts",
   "scripts/prepare-native-app-launch.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
@@ -1601,6 +1611,7 @@ const requiredFiles = [
   "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-app-launch-prep-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
+  "docs/test-cases/native-case-evidence-negative-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
@@ -3052,6 +3063,25 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
   manualCasesStillRequired: boolean;
   limitation: string;
 };
+const nativeCaseEvidenceNegativeReport = JSON.parse(readText("docs/test-cases/native-case-evidence-negative-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  caseCount: number;
+  results: Array<{
+    id: string;
+    env: Record<string, string>;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    expectedError: string;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  preservedReport: {
+    file: string;
+    sha256: string;
+  };
+  limitation: string;
+};
 const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: {
@@ -3345,9 +3375,12 @@ const localNativeCaseEvidenceStep = localAuditReport.steps.find((step) => step.i
 assert(localNativeCaseEvidenceStep, "local audit must include native case evidence capture");
 assert.deepEqual(
   localNativeCaseEvidenceStep.env,
-  { CASE_ID: "native-pattern-generated-grid", CAPTURE_LABEL: "snapshot" },
+  { CASE_ID: "native-pattern-generated-grid", CAPTURE_LABEL: "busy" },
   "local audit native case evidence env changed unexpectedly",
 );
+const localNativeCaseEvidenceNegativeStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence-negative");
+assert(localNativeCaseEvidenceNegativeStep, "local audit must include native case evidence negative verification");
+assert.equal(localNativeCaseEvidenceNegativeStep.passed, true, "local audit native case evidence negative verification must pass");
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
     localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
@@ -5346,6 +5379,12 @@ assert(
     nativeCaseEvidenceCaptureSource.includes("visual-review capture label must map to the draft evidence filename stem"),
   "native case evidence capture helper must write visual-review artifacts with the draft evidence filename stems",
 );
+assert(
+  nativeCaseEvidenceCaptureSource.includes("unknown CAPTURE_LABEL for") &&
+    nativeCaseEvidenceCaptureSource.includes("Valid labels:") &&
+    nativeCaseEvidenceCaptureSource.includes("validLabels.includes(captureLabel)"),
+  "native case evidence capture helper must reject capture labels outside the generated manual execution queue",
+);
 for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
     nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes(`CASE_ID=${caseId}`),
@@ -5443,6 +5482,56 @@ if (nativeCaseEvidenceCaptureReport.status === "captured") {
     "uncaptured native case evidence result changed unexpectedly",
   );
 }
+assertSourceSnapshotsCurrent(
+  "native case evidence negative report",
+  nativeCaseEvidenceNegativeReport.sourceSnapshots,
+  expectedNativeCaseEvidenceNegativeSourceSnapshotFiles,
+);
+assert.equal(nativeCaseEvidenceNegativeReport.passed, true, "native case evidence negative report must pass");
+assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 3, "native case evidence negative report must cover all invalid parameter cases");
+assert.deepEqual(
+  nativeCaseEvidenceNegativeReport.results.map((result) => result.id),
+  ["reject-unknown-case-id", "reject-unknown-label-for-known-case", "reject-sanitized-unknown-label-for-known-case"],
+  "native case evidence negative report case ids changed unexpectedly",
+);
+assert.deepEqual(
+  nativeCaseEvidenceNegativeReport.results.map((result) => result.exitCode === 0),
+  [false, false, false],
+  "native case evidence negative report must reject every invalid parameter case",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /unknown CASE_ID: unknown-native-case/.test(line)),
+  ),
+  "native case evidence negative report must prove unknown CASE_ID is rejected",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot/.test(line)),
+  ),
+  "native case evidence negative report must prove unknown CAPTURE_LABEL is rejected",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label/.test(line)),
+  ),
+  "native case evidence negative report must prove sanitized unknown CAPTURE_LABEL is rejected",
+);
+assert.equal(
+  nativeCaseEvidenceNegativeReport.preservedReport.file,
+  "docs/test-cases/native-case-evidence-capture-report.json",
+  "native case evidence negative report must preserve the capture report path",
+);
+assert.equal(
+  nativeCaseEvidenceNegativeReport.preservedReport.sha256,
+  sha256File("docs/test-cases/native-case-evidence-capture-report.json"),
+  "native case evidence negative report preserved report hash must match the current capture report",
+);
+assert(
+  /only checks native case evidence capture parameter validation/.test(nativeCaseEvidenceNegativeReport.limitation) &&
+    /does not execute native picker/.test(nativeCaseEvidenceNegativeReport.limitation),
+  "native case evidence negative report limitation must keep native execution boundary explicit",
+);
 assertSourceSnapshotsCurrent(
   "native manual runbook report",
   nativeManualRunbookReport.sourceSnapshots,
@@ -7862,6 +7951,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-device-evidence-report.json stores the current connected-device evidence collection result",
       "docs/test-cases/native-app-launch-prep-report.json stores APK install and foreground-launch readiness for a connected adb target",
       "docs/test-cases/native-case-evidence-capture-report.json stores per-case native screenshot/focus/logcat capture readiness and command examples",
+      "docs/test-cases/native-case-evidence-negative-report.json stores invalid CASE_ID and CAPTURE_LABEL rejection evidence for the native capture helper",
       "docs/test-cases/native-manual-evidence-gaps-report.json lists present and missing native/manual evidence before result entry",
       "docs/test-cases/native-manual-handoff-report.json verifies native/manual handoff consistency across the plan, runbook, draft, apply helpers, and audits",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
@@ -7878,6 +7968,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-manual-handoff-report.json",
       "docs/test-cases/native-app-launch-prep-report.json",
       "docs/test-cases/native-case-evidence-capture-report.json",
+      "docs/test-cases/native-case-evidence-negative-report.json",
       "docs/test-cases/native-direct-build-attempt-report.json",
       "docs/verification.md",
     ],
@@ -8634,6 +8725,13 @@ const report = {
     nativeAppLaunchPrepLimitation: nativeAppLaunchPrepReport.limitation,
     nativeCaseEvidenceCaptureResult: nativeCaseEvidenceCaptureReport.assessment.result,
     nativeCaseEvidenceCaptureLimitation: nativeCaseEvidenceCaptureReport.limitation,
+    nativeCaseEvidenceNegativeStatus: {
+      passed: nativeCaseEvidenceNegativeReport.passed,
+      caseCount: nativeCaseEvidenceNegativeReport.caseCount,
+      rejectedCases: nativeCaseEvidenceNegativeReport.results.map((result) => result.id),
+      preservedReport: nativeCaseEvidenceNegativeReport.preservedReport.file,
+    },
+    nativeCaseEvidenceNegativeLimitation: nativeCaseEvidenceNegativeReport.limitation,
     nativeManualEvidenceGapsStatus: {
       status: nativeManualEvidenceGapsReport.status,
       caseCount: nativeManualEvidenceGapsReport.caseCount,

@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-07-30T02:21:17.891Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-case-evidence-negative.ts",
+      "sha256": "2b98bcb779f44bd6d1eb272d90d600a41493694a98ee211258b3bf3a87e2137c"
+    },
+    {
+      "file": "scripts/capture-native-case-evidence.ts",
+      "sha256": "7b17df32f0d609090c77d250f691840c606f0d38fd4699ee33ee153347179182"
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+    },
+    {
+      "file": "docs/test-cases/native-case-evidence-capture-report.json",
+      "sha256": "c2cd9650544383ad110de734b0abb0fa7883c0edc4ccbb820b3f651deaac70aa"
+    }
+  ],
+  "passed": true,
+  "caseCount": 3,
+  "results": [
+    {
+      "id": "reject-unknown-case-id",
+      "env": {
+        "CASE_ID": "unknown-native-case",
+        "CAPTURE_LABEL": "busy"
+      },
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "/unknown CASE_ID: unknown-native-case/",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts"
+      ],
+      "stderrTail": [
+        "node:internal/modules/run_main:123",
+        "    triggerUncaughtException(",
+        "    ^",
+        "AssertionError [ERR_ASSERTION]: unknown CASE_ID: unknown-native-case",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:493:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:829:73)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ]
+    },
+    {
+      "id": "reject-unknown-label-for-known-case",
+      "env": {
+        "CASE_ID": "native-pattern-generated-grid",
+        "CAPTURE_LABEL": "snapshot"
+      },
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "/unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot\\. Valid labels: busy, detail/",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts"
+      ],
+      "stderrTail": [
+        "node:internal/modules/run_main:123",
+        "    triggerUncaughtException(",
+        "    ^",
+        "AssertionError [ERR_ASSERTION]: unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot. Valid labels: busy, detail",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:501:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:829:73)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ]
+    },
+    {
+      "id": "reject-sanitized-unknown-label-for-known-case",
+      "env": {
+        "CASE_ID": "native-pattern-generated-grid",
+        "CAPTURE_LABEL": "not a real label"
+      },
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "/unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label\\. Valid labels: busy, detail/",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts"
+      ],
+      "stderrTail": [
+        "node:internal/modules/run_main:123",
+        "    triggerUncaughtException(",
+        "    ^",
+        "AssertionError [ERR_ASSERTION]: unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label. Valid labels: busy, detail",
+        "    at assert (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:501:3)",
+        "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/capture-native-case-evidence.ts:829:73)",
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ]
+    }
+  ],
+  "preservedReport": {
+    "file": "docs/test-cases/native-case-evidence-capture-report.json",
+    "sha256": "c2cd9650544383ad110de734b0abb0fa7883c0edc4ccbb820b3f651deaac70aa"
+  },
+  "limitation": "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows."
+}

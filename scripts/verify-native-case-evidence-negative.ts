@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type NegativeCase = {
+  id: string;
+  env: Record<string, string>;
+  expectedError: RegExp;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-negative-report.json");
+const CAPTURE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-case-evidence-capture-report.json");
+
+const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
+const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-30);
+const buildSourceSnapshots = () =>
+  [
+    "scripts/verify-native-case-evidence-negative.ts",
+    "scripts/capture-native-case-evidence.ts",
+    "docs/test-cases/manual-native-plan.json",
+    "docs/test-cases/native-case-evidence-capture-report.json",
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+assert(existsSync(CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
+const captureReportBefore = readFileSync(CAPTURE_REPORT_PATH, "utf8");
+const captureReportBeforeSha256 = sha256Path(CAPTURE_REPORT_PATH);
+
+const negativeCases: NegativeCase[] = [
+  {
+    id: "reject-unknown-case-id",
+    env: {
+      CASE_ID: "unknown-native-case",
+      CAPTURE_LABEL: "busy",
+    },
+    expectedError: /unknown CASE_ID: unknown-native-case/,
+  },
+  {
+    id: "reject-unknown-label-for-known-case",
+    env: {
+      CASE_ID: "native-pattern-generated-grid",
+      CAPTURE_LABEL: "snapshot",
+    },
+    expectedError: /unknown CAPTURE_LABEL for native-pattern-generated-grid: snapshot\. Valid labels: busy, detail/,
+  },
+  {
+    id: "reject-sanitized-unknown-label-for-known-case",
+    env: {
+      CASE_ID: "native-pattern-generated-grid",
+      CAPTURE_LABEL: "not a real label",
+    },
+    expectedError: /unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label\. Valid labels: busy, detail/,
+  },
+];
+
+const results = negativeCases.map((testCase) => {
+  const result = spawnSync("npm", ["run", "test:native-case-evidence"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      ...testCase.env,
+    },
+    timeout: 30000,
+  });
+  const combinedOutput = `${result.stdout}\n${result.stderr}`;
+  assert.notEqual(result.status, 0, `${testCase.id} must reject invalid native capture parameters`);
+  assert(
+    testCase.expectedError.test(combinedOutput),
+    `${testCase.id} did not expose the expected error. stderr tail: ${commandTail(result.stderr).join("\n")}`,
+  );
+
+  return {
+    id: testCase.id,
+    env: testCase.env,
+    exitCode: result.status,
+    signal: result.signal,
+    expectedError: String(testCase.expectedError),
+    stdoutTail: commandTail(result.stdout),
+    stderrTail: commandTail(result.stderr),
+  };
+});
+
+assert.equal(
+  readFileSync(CAPTURE_REPORT_PATH, "utf8"),
+  captureReportBefore,
+  "invalid native case capture parameters must not rewrite the existing capture report",
+);
+assert.equal(
+  sha256Path(CAPTURE_REPORT_PATH),
+  captureReportBeforeSha256,
+  "invalid native case capture parameters must not change the capture report bytes",
+);
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  caseCount: results.length,
+  results,
+  preservedReport: {
+    file: path.relative(process.cwd(), CAPTURE_REPORT_PATH),
+    sha256: captureReportBeforeSha256,
+  },
+  limitation:
+    "This negative verifier only checks native case evidence capture parameter validation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Native case evidence negative verification passed: ${results.length} rejected parameter cases.`);

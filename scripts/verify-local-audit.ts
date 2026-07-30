@@ -30,6 +30,8 @@ const sourceSnapshotPaths = [
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
+  "scripts/capture-native-case-evidence.ts",
+  "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -203,9 +205,16 @@ const steps: Step[] = [
       "Attempt representative per-case native evidence capture, or record the current no-device blocker.",
     env: {
       CASE_ID: "native-pattern-generated-grid",
-      CAPTURE_LABEL: "snapshot",
+      CAPTURE_LABEL: "busy",
     },
     requiredArtifacts: ["docs/test-cases/native-case-evidence-capture-report.json"],
+  },
+  {
+    id: "native-case-evidence-negative",
+    command: "npm run test:native-case-evidence-negative",
+    purpose:
+      "Confirm invalid native case capture parameters are rejected before adb capture and do not rewrite the current capture report.",
+    requiredArtifacts: ["docs/test-cases/native-case-evidence-negative-report.json"],
   },
   {
     id: "native-result-draft",
