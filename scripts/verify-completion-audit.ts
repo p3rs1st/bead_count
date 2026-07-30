@@ -2094,6 +2094,12 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
     kind: string;
     label: string;
   }>;
+  checkedDisabledPressableCount: number;
+  checkedDisabledPressables: Array<{
+    line: number;
+    label: string;
+    disabledCondition: string;
+  }>;
   assertions: string[];
   limitation: string;
 };
@@ -4406,7 +4412,16 @@ assert(
   interactiveAccessibilityReport.checkedElementCount === interactiveAccessibilityReport.checkedElements.length,
   "interactive accessibility report count must match checked elements",
 );
+assert(
+  interactiveAccessibilityReport.checkedDisabledPressableCount ===
+    interactiveAccessibilityReport.checkedDisabledPressables.length,
+  "interactive accessibility report disabled Pressable count must match checked disabled controls",
+);
 assert((interactiveAccessibilityReport.counts.Pressable ?? 0) >= 50, "interactive accessibility report must cover Pressable controls");
+assert(
+  interactiveAccessibilityReport.checkedDisabledPressableCount >= 60,
+  "interactive accessibility report must cover disabled Pressable accessibility state",
+);
 assert((interactiveAccessibilityReport.counts.TextInput ?? 0) >= 12, "interactive accessibility report must cover TextInput controls");
 assert(
   (interactiveAccessibilityReport.counts.ActivityIndicator ?? 0) >= 2,
@@ -4415,6 +4430,7 @@ assert(
 assert((interactiveAccessibilityReport.counts.progressbar ?? 0) >= 2, "interactive accessibility report must cover progressbar containers");
 assert(
   interactiveAccessibilityReport.assertions.includes("all Pressable controls expose accessibility labels and button roles") &&
+    interactiveAccessibilityReport.assertions.includes("all disabled Pressable controls expose accessibility disabled state") &&
     interactiveAccessibilityReport.assertions.includes("all TextInput controls expose accessibility labels and state") &&
     interactiveAccessibilityReport.assertions.includes("all visible progress indicators expose accessibility labels") &&
     interactiveAccessibilityReport.assertions.includes(
@@ -10216,6 +10232,7 @@ const report = {
     interactiveAccessibility: {
       checkedElementCount: interactiveAccessibilityReport.checkedElementCount,
       counts: interactiveAccessibilityReport.counts,
+      checkedDisabledPressableCount: interactiveAccessibilityReport.checkedDisabledPressableCount,
       assertions: interactiveAccessibilityReport.assertions,
       limitation: interactiveAccessibilityReport.limitation,
     },

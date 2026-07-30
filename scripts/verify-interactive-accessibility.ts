@@ -9,6 +9,12 @@ type CheckedElement = {
   label: string;
 };
 
+type CheckedDisabledPressable = {
+  line: number;
+  label: string;
+  disabledCondition: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interactive-accessibility-report.json");
 const sourceSnapshotPaths = [
@@ -63,6 +69,7 @@ const blocks = (regex: RegExp) =>
   }));
 
 const checkedElements: CheckedElement[] = [];
+const checkedDisabledPressables: CheckedDisabledPressable[] = [];
 const issues: string[] = [];
 
 for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
@@ -72,6 +79,17 @@ for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
   }
   if (!block.includes('accessibilityRole="button"')) {
     issues.push(`${line} Pressable is missing accessibilityRole="button"`);
+  }
+  const disabledCondition = extractBracedExpression(block, "disabled={");
+  if (disabledCondition) {
+    checkedDisabledPressables.push({
+      line,
+      label,
+      disabledCondition: disabledCondition.replace(/\s+/g, " "),
+    });
+    if (!/accessibilityState=\{\{[\s\S]*?disabled:/u.test(block)) {
+      issues.push(`${line} Pressable with disabled={${disabledCondition}} is missing accessibilityState.disabled`);
+    }
   }
   checkedElements.push({ line, kind: "Pressable", label });
 }
@@ -115,6 +133,7 @@ assert(counts.Pressable >= 50, "interactive accessibility check must cover the m
 assert(counts.TextInput >= 12, "interactive accessibility check must cover the main input surface");
 assert(counts.ActivityIndicator >= 2, "interactive accessibility check must cover visible progress indicators");
 assert(counts.progressbar >= 2, "interactive accessibility check must cover startup and busy progressbar containers");
+assert(checkedDisabledPressables.length >= 60, "interactive accessibility check must cover disabled Pressable state exposure");
 assert.deepEqual(issues, [], "interactive accessibility issues were found");
 
 const report = {
@@ -124,8 +143,11 @@ const report = {
   checkedElementCount: checkedElements.length,
   counts,
   checkedElements,
+  checkedDisabledPressableCount: checkedDisabledPressables.length,
+  checkedDisabledPressables,
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
+    "all disabled Pressable controls expose accessibility disabled state",
     "all TextInput controls expose accessibility labels and state",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
