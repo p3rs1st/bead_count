@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-30T20:28:56.791Z",
+  "generatedAt": "2026-07-30T20:34:10.733Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "73b508b295f93412b59d613fd93dfc8c86b828b0b171fd6575cf4bd14a329a3e"
+      "sha256": "f45cf495a8218ed6fe7bb1622603e30e9c59942ccfb0a6901a4044759082b976"
     },
     {
       "file": "App.tsx",
-      "sha256": "af34d4bb76b6bce7d3c800a7011f9be5553f579002e9b256e76e30ca2635017f"
+      "sha256": "6f9e42789d91021133c0b8150abdd9f709400dcbd66e8943eb7dc5aaa805d96e"
     },
     {
       "file": "src/lib/files.ts",
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 98,
+      "sourceCheckCount": 107,
       "reportEvidence": [
         {
           "reports": [
@@ -738,7 +738,7 @@
     {
       "id": "inventory-export",
       "label": "导出当前账号库存 Excel",
-      "sourceCheckCount": 7,
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [
@@ -756,7 +756,7 @@
     {
       "id": "backup-export",
       "label": "导出当前账号完整数据备份",
-      "sourceCheckCount": 7,
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [
@@ -774,7 +774,7 @@
     {
       "id": "backup-import",
       "label": "导入完整数据备份到当前账号",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [

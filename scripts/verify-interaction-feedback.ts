@@ -429,6 +429,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onExportInventory = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '导出库存',",
       "await exportInventoryExcel(activeData, async (label) =>",
+      "const isInventoryExportDisabled = isBusy;",
+      "disabled={isInventoryExportDisabled}",
+      "accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}",
     ],
     reportEvidence: [
       {
@@ -449,6 +452,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const onExportBackup = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '导出数据',",
       "await buildBackupZip(activeAccount, activeData, async (label) =>",
+      "const isBackupExportDisabled = isBusy;",
+      "disabled={isBackupExportDisabled}",
+      "accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}",
     ],
     reportEvidence: [
       {
@@ -470,6 +476,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "await runBusy('选择备份', async () =>",
       "busyRef.current = '解析备份';\n        setBusy('解析备份');",
       "busyRef.current = '保存数据';\n      setBusy('保存数据');",
+      "const isBackupImportDisabled = isBusy;",
+      "disabled={isBackupImportDisabled}",
+      "accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}",
     ],
     reportEvidence: [
       {

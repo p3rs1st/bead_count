@@ -2212,6 +2212,9 @@ export default function App() {
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;
+  const isInventoryExportDisabled = isBusy;
+  const isBackupExportDisabled = isBusy;
+  const isBackupImportDisabled = isBusy;
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
@@ -4663,34 +4666,34 @@ export default function App() {
               </View>
             </View>
             <Pressable
-              style={[styles.secondaryButton, isBusy && styles.disabledButton]}
-              disabled={isBusy}
+              style={[styles.secondaryButton, isInventoryExportDisabled && styles.disabledButton]}
+              disabled={isInventoryExportDisabled}
               accessibilityRole="button"
               accessibilityLabel="导出当前账号库存 Excel"
-              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}
               onPress={onExportInventory}
             >
-              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导出库存 Excel</Text>
+              <Text style={[styles.secondaryButtonText, isInventoryExportDisabled && styles.disabledButtonText]}>导出库存 Excel</Text>
             </Pressable>
             <Pressable
-              style={[styles.secondaryButton, isBusy && styles.disabledButton]}
-              disabled={isBusy}
+              style={[styles.secondaryButton, isBackupExportDisabled && styles.disabledButton]}
+              disabled={isBackupExportDisabled}
               accessibilityRole="button"
               accessibilityLabel="导出当前账号完整数据备份"
-              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}
               onPress={onExportBackup}
             >
-              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导出完整数据备份</Text>
+              <Text style={[styles.secondaryButtonText, isBackupExportDisabled && styles.disabledButtonText]}>导出完整数据备份</Text>
             </Pressable>
             <Pressable
-              style={[styles.secondaryButton, isBusy && styles.disabledButton]}
-              disabled={isBusy}
+              style={[styles.secondaryButton, isBackupImportDisabled && styles.disabledButton]}
+              disabled={isBackupImportDisabled}
               accessibilityRole="button"
               accessibilityLabel="导入完整数据备份到当前账号"
-              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+              accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}
               onPress={onImportBackup}
             >
-              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>导入完整数据到当前账号</Text>
+              <Text style={[styles.secondaryButtonText, isBackupImportDisabled && styles.disabledButtonText]}>导入完整数据到当前账号</Text>
             </Pressable>
             <Text style={styles.note}>完整备份包含当前账号库存、图纸记录和图纸图片，导入时会合并到当前账号。</Text>
           </View>

@@ -34,6 +34,13 @@ const normalizeExpression = (value: string) =>
     .replace(/^\((.*)\)$/u, "$1")
     .replace(/[()]/g, "");
 
+const disabledStateAliases = new Map(
+  Array.from(appSource.matchAll(/\bconst\s+(is[A-Z][A-Za-z0-9]*Disabled)\s*=\s*([^;]+);/gu)).map((match) => [
+    match[1],
+    normalizeExpression(match[2]),
+  ]),
+);
+
 const extractBracedExpression = (block: string, marker: string) => {
   const start = block.indexOf(marker);
   if (start < 0) {
@@ -82,7 +89,8 @@ for (const { block, line } of pressableBlocks) {
   const normalizedDisabled = normalizeExpression(disabledCondition);
   const hasComplexCondition =
     /[!|&?:<>]/u.test(disabledCondition) || /^is[A-Z][A-Za-z0-9]*Disabled$/u.test(disabledCondition);
-  const hasBusyOnlyCondition = normalizedDisabled === "isBusy";
+  const hasBusyOnlyCondition =
+    normalizedDisabled === "isBusy" || disabledStateAliases.get(normalizedDisabled) === "isBusy";
   if (!hasComplexCondition && !hasBusyOnlyCondition) {
     continue;
   }
