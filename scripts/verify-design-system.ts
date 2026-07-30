@@ -86,7 +86,11 @@ const requiredStyleSnippets = [
   },
   {
     id: "compact-touch-target-floor",
-    snippets: ["smallButton: {\n    minHeight: 44", "dangerSmallButton: {\n    minHeight: 44"],
+    snippets: [
+      "smallButton: {\n    minHeight: 44",
+      "dangerSmallButton: {\n    minHeight: 44",
+      "patternActionDialogButton: {\n    minHeight: 44",
+    ],
   },
   {
     id: "stable-inventory-grid",

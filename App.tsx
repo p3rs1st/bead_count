@@ -6246,7 +6246,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   patternActionDialogButton: {
-    minHeight: 38,
+    minHeight: 44,
     paddingHorizontal: 10,
   },
   shortagePanel: {

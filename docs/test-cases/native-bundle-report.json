@@ -1,64 +1,68 @@
 {
-  "generatedAt": "2026-07-30T19:52:33.785Z",
+  "generatedAt": "2026-07-30T19:56:49.899Z",
   "passed": true,
   "exports": [
     {
       "platform": "android",
-      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-uMn6NZ",
-      "startedAt": "2026-07-30T19:52:19.753Z",
-      "finishedAt": "2026-07-30T19:52:26.771Z",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-dDOepq",
+      "startedAt": "2026-07-30T19:56:34.047Z",
+      "finishedAt": "2026-07-30T19:56:41.969Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-android-bundle-uMn6NZ",
+      "outputDir": "/tmp/bead-count-native-android-bundle-dDOepq",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/android/index-9b5973c48816eb470b93ad274035d52c.hbc",
+        "bundle": "_expo/static/js/android/index-c5c29c91d92b78f5c7c2cbe6769c546c.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/android/index-9b5973c48816eb470b93ad274035d52c.hbc",
+        "file": "_expo/static/js/android/index-c5c29c91d92b78f5c7c2cbe6769c546c.hbc",
         "bytes": 3331199
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "Android Bundled 5929ms index.ts (620 modules)",
+        "| (node:2823583) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "Android Bundled 6810ms index.ts (620 modules)",
         "› android bundles (1):",
-        "_expo/static/js/android/index-9b5973c48816eb470b93ad274035d52c.hbc (3.3MB)",
+        "_expo/static/js/android/index-c5c29c91d92b78f5c7c2cbe6769c546c.hbc (3.3MB)",
         "› Files (1):",
         "metadata.json (150B)",
-        "Exported: /tmp/bead-count-native-android-bundle-uMn6NZ"
+        "Exported: /tmp/bead-count-native-android-bundle-dDOepq"
       ],
       "stderrTail": []
     },
     {
       "platform": "ios",
-      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-azxs6O",
-      "startedAt": "2026-07-30T19:52:26.773Z",
-      "finishedAt": "2026-07-30T19:52:33.783Z",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-engnkI",
+      "startedAt": "2026-07-30T19:56:41.970Z",
+      "finishedAt": "2026-07-30T19:56:49.898Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-ios-bundle-azxs6O",
+      "outputDir": "/tmp/bead-count-native-ios-bundle-engnkI",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/ios/index-9075470203b06ddbc946151ef3f8ee74.hbc",
+        "bundle": "_expo/static/js/ios/index-0f4fbe90ad25f2eb9c1a23f6581a1558.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/ios/index-9075470203b06ddbc946151ef3f8ee74.hbc",
+        "file": "_expo/static/js/ios/index-0f4fbe90ad25f2eb9c1a23f6581a1558.hbc",
         "bytes": 3325399
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "iOS Bundled 5922ms index.ts (622 modules)",
+        "| (node:2823830) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+        "| (Use `node --trace-warnings ...` to show where the warning was created)",
+        "iOS Bundled 6835ms index.ts (622 modules)",
         "› ios bundles (1):",
-        "_expo/static/js/ios/index-9075470203b06ddbc946151ef3f8ee74.hbc (3.3MB)",
+        "_expo/static/js/ios/index-0f4fbe90ad25f2eb9c1a23f6581a1558.hbc (3.3MB)",
         "› Files (1):",
         "metadata.json (142B)",
-        "Exported: /tmp/bead-count-native-ios-bundle-azxs6O"
+        "Exported: /tmp/bead-count-native-ios-bundle-engnkI"
       ],
       "stderrTail": []
     }
