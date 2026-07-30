@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-30T22:01:01.320Z",
+  "generatedAt": "2026-07-30T22:08:00.495Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f45cf495a8218ed6fe7bb1622603e30e9c59942ccfb0a6901a4044759082b976"
+      "sha256": "99af4c99a054e07fd8520d6f66240336d416a3d4f2e7ea874fd8fabe64475a8e"
     },
     {
       "file": "App.tsx",
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 107,
+      "sourceCheckCount": 115,
       "reportEvidence": [
         {
           "reports": [
@@ -502,6 +502,43 @@
             "low stock replenishment notice summarizes target and total amount",
             "low stock replenishment notice shows inventory total after replenishment",
             "low stock replenishment action exposes an explicit batch-fill label"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "data-overview-low-stock-fill",
+      "label": "从数据概览填入低库存补货到批量输入",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "data overview low-stock fill returns to inventory batch input",
+            "low stock replenishment notice summarizes target and total amount",
+            "low stock replenishment notice shows inventory total after replenishment"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "account-card-low-stock-fill",
+      "label": "从账号卡片填入低库存补货到批量输入",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-account-management-report.json",
+            "mobile-account-management-report.json"
+          ],
+          "checkedItems": [
+            "account list shows low-stock replenishment needs before account management",
+            "active account card low-stock fill returns to inventory batch input"
           ],
           "reportCount": 2
         }

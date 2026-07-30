@@ -173,6 +173,49 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     ],
   },
   {
+    id: "data-overview-low-stock-fill",
+    label: "从数据概览填入低库存补货到批量输入",
+    anchorSnippet: 'accessibilityLabel="从数据概览填入低库存补货到批量输入"',
+    onPressSnippet: "onPress={fillLowStockToBatch}",
+    handlerSnippets: [
+      "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('生成补库存', async () =>",
+      "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
+      "notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`, 'info');",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "data overview low-stock fill returns to inventory batch input",
+          "low stock replenishment notice summarizes target and total amount",
+          "low stock replenishment notice shows inventory total after replenishment",
+        ],
+      },
+    ],
+  },
+  {
+    id: "account-card-low-stock-fill",
+    label: "从账号卡片填入低库存补货到批量输入",
+    anchorSnippet: "accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}",
+    onPressSnippet: "onPress={fillLowStockToBatch}",
+    handlerSnippets: [
+      "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('生成补库存', async () =>",
+      "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
+      "notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`, 'info');",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+        checkedItems: [
+          "account list shows low-stock replenishment needs before account management",
+          "active account card low-stock fill returns to inventory batch input",
+        ],
+      },
+    ],
+  },
+  {
     id: "excel-import",
     label: "导入 Excel 库存增删记录",
     anchorSnippet: 'accessibilityLabel="导入 Excel 库存增删记录"',

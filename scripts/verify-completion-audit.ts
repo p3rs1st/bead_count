@@ -1649,6 +1649,8 @@ const expectedLongActionEntryPointIds = [
   "batch-inventory-apply",
   "batch-palette-fill",
   "low-stock-replenishment-fill",
+  "data-overview-low-stock-fill",
+  "account-card-low-stock-fill",
   "excel-import",
   "pattern-import",
   "filtered-pattern-shortage-fill",
