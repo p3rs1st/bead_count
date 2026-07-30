@@ -2223,6 +2223,10 @@ export default function App() {
           ? `低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个`
           : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`
         : '';
+      const isAccountMainDisabled = isBusy;
+      const isAccountLowStockFillDisabled = isBusy;
+      const isAccountRenameDisabled = isBusy;
+      const isAccountDeleteDisabled = isOnlyAccount || isBusy;
       return {
         account,
         accountData,
@@ -2237,9 +2241,13 @@ export default function App() {
         searchMatchText,
         isActiveAccount,
         isOnlyAccount,
+        isAccountMainDisabled,
+        isAccountLowStockFillDisabled,
+        isAccountRenameDisabled,
+        isAccountDeleteDisabled,
       };
     });
-  }, [state, visibleAccounts, lowStockTarget]);
+  }, [state, visibleAccounts, lowStockTarget, isBusy]);
   const accountSummaryText = state
     ? hasAccountSearch
       ? `当前搜索：${accountSearchTerm} · ${filteredAccounts.length} / ${state.accounts.length} 个账号`
@@ -4651,6 +4659,10 @@ export default function App() {
               searchMatchText: accountSearchMatchText,
               isActiveAccount,
               isOnlyAccount,
+              isAccountMainDisabled,
+              isAccountLowStockFillDisabled,
+              isAccountRenameDisabled,
+              isAccountDeleteDisabled,
             }) => {
               const isEditing = editingAccountId === account.id;
               const isRenameSaveDisabled = !editingAccountName.trim() || isBusy;
@@ -4710,69 +4722,69 @@ export default function App() {
                   ) : (
                     <>
                       <Pressable
-                        style={[styles.accountMain, isBusy && styles.disabledButton]}
+                        style={[styles.accountMain, isAccountMainDisabled && styles.disabledButton]}
                         accessibilityLabel={accountMainAccessibilityLabel}
                         accessibilityHint={accountSummaryHint}
-                        disabled={isBusy}
+                        disabled={isAccountMainDisabled}
                         accessibilityRole="button"
-                        accessibilityState={{ selected: isActiveAccount, disabled: isBusy, busy: isBusy }}
+                        accessibilityState={{ selected: isActiveAccount, disabled: isAccountMainDisabled, busy: isBusy }}
                         aria-selected={isActiveAccount}
                         onPress={() => switchAccount(account.id)}
                       >
                         <View style={styles.accountTitleRow}>
-                          <Text style={styles.itemTitle}>{account.name}</Text>
-                          {isActiveAccount ? <Text style={styles.activeBadge}>当前</Text> : null}
+                          <Text style={[styles.itemTitle, isAccountMainDisabled && styles.disabledButtonText]}>{account.name}</Text>
+                          {isActiveAccount ? <Text style={[styles.activeBadge, isAccountMainDisabled && styles.disabledButtonText]}>当前</Text> : null}
                         </View>
-                        <Text style={styles.itemMeta}>{accountMetaText}</Text>
+                        <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]}>{accountMetaText}</Text>
                         {accountData.patterns.length ? (
-                          <Text style={styles.itemMeta}>
+                          <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]}>
                             {accountPatternMetaText}
                           </Text>
                         ) : null}
                         {accountSearchMatchText ? (
-                          <Text style={styles.accountSearchMatchText}>{accountSearchMatchText}</Text>
+                          <Text style={[styles.accountSearchMatchText, isAccountMainDisabled && styles.disabledButtonText]}>{accountSearchMatchText}</Text>
                         ) : null}
                         {accountLowStock.count ? (
-                          <Text style={styles.accountStockAlert}>
+                          <Text style={[styles.accountStockAlert, isAccountMainDisabled && styles.disabledButtonText]}>
                             {accountLowStockText}
                           </Text>
                         ) : null}
                         {isOnlyAccount ? (
-                          <Text style={styles.accountGuardText}>至少保留一个账号，当前账号不能删除。</Text>
+                          <Text style={[styles.accountGuardText, isAccountMainDisabled && styles.disabledButtonText]}>至少保留一个账号，当前账号不能删除。</Text>
                         ) : null}
                       </Pressable>
                       <View style={styles.accountActions}>
                         {isActiveAccount && accountLowStock.replenish > 0 ? (
                           <Pressable
-                            style={[styles.smallButton, isBusy && styles.disabledButton]}
+                            style={[styles.smallButton, isAccountLowStockFillDisabled && styles.disabledButton]}
                             accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}
-                            disabled={isBusy}
+                            disabled={isAccountLowStockFillDisabled}
                             accessibilityRole="button"
-                            accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                            accessibilityState={{ disabled: isAccountLowStockFillDisabled, busy: isBusy }}
                             onPress={fillLowStockToBatch}
                           >
-                            <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>补货</Text>
+                            <Text style={[styles.smallButtonText, isAccountLowStockFillDisabled && styles.disabledButtonText]}>补货</Text>
                           </Pressable>
                         ) : null}
                         <Pressable
-                          style={[styles.smallButton, isBusy && styles.disabledButton]}
+                          style={[styles.smallButton, isAccountRenameDisabled && styles.disabledButton]}
                           accessibilityLabel={`${account.name} 重命名`}
-                          disabled={isBusy}
+                          disabled={isAccountRenameDisabled}
                           accessibilityRole="button"
-                          accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                          accessibilityState={{ disabled: isAccountRenameDisabled, busy: isBusy }}
                           onPress={() => startRenameAccount(account.id, account.name)}
                         >
-                          <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>重命名</Text>
+                          <Text style={[styles.smallButtonText, isAccountRenameDisabled && styles.disabledButtonText]}>重命名</Text>
                         </Pressable>
                         <Pressable
-                          style={[styles.dangerSmallButton, (isOnlyAccount || isBusy) && styles.disabledButton]}
+                          style={[styles.dangerSmallButton, isAccountDeleteDisabled && styles.disabledButton]}
                           accessibilityLabel={`${account.name} 删除`}
-                          disabled={isOnlyAccount || isBusy}
+                          disabled={isAccountDeleteDisabled}
                           accessibilityRole="button"
-                          accessibilityState={{ disabled: isOnlyAccount || isBusy, busy: isBusy }}
+                          accessibilityState={{ disabled: isAccountDeleteDisabled, busy: isBusy }}
                           onPress={() => requestDeleteAccount(account.id)}
                         >
-                          <Text style={[styles.dangerSmallButtonText, (isOnlyAccount || isBusy) && styles.disabledButtonText]}>删除</Text>
+                          <Text style={[styles.dangerSmallButtonText, isAccountDeleteDisabled && styles.disabledButtonText]}>删除</Text>
                         </Pressable>
                       </View>
                     </>

@@ -119,7 +119,11 @@ assertIncludes(appSource, "accountPatternMetaText,", "memoized account card rows
 assertIncludes(appSource, "accountLowStockText,", "memoized account card rows");
 assertIncludes(appSource, "isActiveAccount,", "memoized account card rows");
 assertIncludes(appSource, "isOnlyAccount,", "memoized account card rows");
-assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget]);", "memoized account card rows");
+assertIncludes(appSource, "isAccountMainDisabled,", "memoized account card rows");
+assertIncludes(appSource, "isAccountLowStockFillDisabled,", "memoized account card rows");
+assertIncludes(appSource, "isAccountRenameDisabled,", "memoized account card rows");
+assertIncludes(appSource, "isAccountDeleteDisabled,", "memoized account card rows");
+assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, isBusy]);", "memoized account card rows");
 assertIncludes(appSource, "const accountById = useMemo(", "memoized account id map");
 assertIncludes(appSource, "() => new Map((state?.accounts ?? []).map((account) => [account.id, account]))", "memoized account id map");
 assertIncludes(appSource, "const activeAccount = accountById.get(activeAccountId);", "memoized account id map");
@@ -159,6 +163,10 @@ assertIncludes(appSource, "accountMainAccessibilityLabel,", "account row summary
 assertIncludes(appSource, "accountMetaText,", "account row summary reuse");
 assertIncludes(appSource, "accountPatternMetaText,", "account row summary reuse");
 assertIncludes(appSource, "accountLowStockText,", "account row summary reuse");
+assertIncludes(appSource, "isAccountMainDisabled,", "account row summary reuse");
+assertIncludes(appSource, "isAccountLowStockFillDisabled,", "account row summary reuse");
+assertIncludes(appSource, "isAccountRenameDisabled,", "account row summary reuse");
+assertIncludes(appSource, "isAccountDeleteDisabled,", "account row summary reuse");
 assertIncludes(appSource, "accessibilityLabel={accountMainAccessibilityLabel}", "account row summary reuse");
 assertIncludes(appSource, "{accountMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountPatternMetaText}", "account row summary reuse");

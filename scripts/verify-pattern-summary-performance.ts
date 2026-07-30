@@ -350,7 +350,7 @@ assertExcludes(appSource, "patternActionPreview.rows.length - patternActionPrevi
 assertExcludes(appSource, "patternActionShortage.slice(0, patternActionShortagePreviewLimit)", "full pattern action shortage preview rows");
 assertExcludes(appSource, "{patternActionShortage.length ? (", "render-time pattern action shortage length");
 assertExcludes(appSource, "{displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}", "render-time pattern action shortage label");
-assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget]);", "account list summary");
+assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget, isBusy]);", "account list summary");
 assertIncludes(appSource, "const deleteAccountSummary = useMemo(", "delete account target summary");
 assertIncludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary");
 assertIncludes(appSource, "{visibleAccountCards.map(({", "account list summary");
