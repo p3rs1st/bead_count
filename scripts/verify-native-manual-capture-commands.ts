@@ -57,6 +57,7 @@ const captureLabelFromCommand = (command: string) => {
 };
 const commandRunsNativeCapture = (command: string) =>
   command.includes("npm run test:native-case-evidence") && command.includes("CAPTURE_LABEL=");
+const scriptCommandVariable = (index: number) => `COMMAND_${index + 1}`;
 
 const queueReport = readJson<QueueReport>("docs/test-cases/native-manual-execution-queue-report.json");
 assert.equal(queueReport.passed, true, "native/manual capture command script requires a passing execution queue");
@@ -83,6 +84,12 @@ const caseCommandCounts = queueReport.caseQueue.map((manualCase) => ({
   id: manualCase.id,
   commandCount: manualCase.allCaptureCommands.length,
 }));
+const countMatchingCommands = (caseId?: string, label?: string) =>
+  queueReport.allCaptureCommands.filter((command) => {
+    const matchesCase = !caseId || command.includes(`CASE_ID=${caseId} `);
+    const matchesLabel = !label || command.includes(`CAPTURE_LABEL=${label} `);
+    return matchesCase && matchesLabel;
+  }).length;
 const scriptLines = [
   "#!/usr/bin/env bash",
   "set -euo pipefail",
@@ -95,23 +102,53 @@ const scriptLines = [
   'REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"',
   'cd "$REPO_ROOT"',
   "",
+  "MATCHED_COMMAND_COUNT=0",
+  "",
+  "matches_filter() {",
+  "  local command=\"$1\"",
+  "  if [[ -n \"${CAPTURE_CASE_ID:-}\" && \"$command\" != *\"CASE_ID=${CAPTURE_CASE_ID} \"* ]]; then",
+  "    return 1",
+  "  fi",
+  "  if [[ -n \"${CAPTURE_LABEL_FILTER:-}\" && \"$command\" != *\"CAPTURE_LABEL=${CAPTURE_LABEL_FILTER} \"* ]]; then",
+  "    return 1",
+  "  fi",
+  "  return 0",
+  "}",
+  "",
+  "run_or_print() {",
+  "  local command=\"$1\"",
+  "  if ! matches_filter \"$command\"; then",
+  "    return 0",
+  "  fi",
+  "  MATCHED_COMMAND_COUNT=$((MATCHED_COMMAND_COUNT + 1))",
+  "  if [[ \"${RUN_NATIVE_CAPTURE_COMMANDS:-0}\" != \"1\" ]]; then",
+  "    printf '%s\\n' \"$command\"",
+  "    return 0",
+  "  fi",
+  "  bash -lc \"$command\"",
+  "}",
+  "",
   'if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then',
   '  echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."',
+  '  echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"',
   `  echo "Command count: ${queueReport.allCaptureCommands.length}"`,
-  ...queueReport.allCaptureCommands.map((command) => `  printf '%s\\n' ${shellSingleQuote(command)}`),
-  "  exit 0",
   "fi",
   "",
-  `echo "Running ${queueReport.allCaptureCommands.length} native/manual capture commands from the generated queue."`,
+  `echo "Native/manual capture commands from the generated queue: ${queueReport.allCaptureCommands.length}"`,
+  'echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}"',
   ...queueReport.caseQueue.flatMap((manualCase) => [
     "",
     `echo "Case: ${manualCase.id} (${manualCase.allCaptureCommands.length} commands)"`,
     ...manualCase.allCaptureCommands.flatMap((command) => [
+      `${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}=${shellSingleQuote(command)}`,
+      `if matches_filter "$${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}"; then`,
       `echo "Capture: ${caseIdFromCommand(command)} / ${captureLabelFromCommand(command)}"`,
-      command,
+      `run_or_print "$${scriptCommandVariable(queueReport.allCaptureCommands.indexOf(command))}"`,
+      "fi",
     ]),
   ]),
   "",
+  'echo "Matched command count: $MATCHED_COMMAND_COUNT"',
   "echo \"Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results.\"",
   "",
 ];
@@ -121,6 +158,13 @@ assert(scriptText.includes('RUN_NATIVE_CAPTURE_COMMANDS:-0'), "capture command s
 assert(
   scriptText.includes("manual-native-results.json") && scriptText.includes("must not be treated as completion evidence"),
   "capture command script must keep completion boundary explicit",
+);
+assert(
+  scriptText.includes("CAPTURE_CASE_ID") &&
+    scriptText.includes("CAPTURE_LABEL_FILTER") &&
+    scriptText.includes("matches_filter") &&
+    scriptText.includes("run_or_print"),
+  "capture command script must expose case and label filters without duplicating execution logic",
 );
 assert.equal(
   queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
@@ -142,16 +186,32 @@ const report = {
     lineCount: scriptText.trimEnd().split(/\r?\n/).length,
     defaultMode: "dry-run",
     executionGate: "RUN_NATIVE_CAPTURE_COMMANDS=1",
+    filters: ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
   },
   caseCount: queueReport.totals.caseCount,
   commandCount: queueReport.allCaptureCommands.length,
   videoCommandCount: queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
   caseCommandCounts,
+  filterExamples: [
+    {
+      filter: "CAPTURE_CASE_ID=native-backup-import",
+      expectedCommandCount: countMatchingCommands("native-backup-import"),
+    },
+    {
+      filter: "CAPTURE_LABEL_FILTER=backup-export",
+      expectedCommandCount: countMatchingCommands(undefined, "backup-export"),
+    },
+    {
+      filter: "CAPTURE_CASE_ID=native-runtime-responsiveness CAPTURE_LABEL_FILTER=backup-export",
+      expectedCommandCount: countMatchingCommands("native-runtime-responsiveness", "backup-export"),
+    },
+  ],
   firstCommand: queueReport.allCaptureCommands[0],
   lastCommand: queueReport.allCaptureCommands[queueReport.allCaptureCommands.length - 1],
   assertions: [
     "generated shell script preserves every native/manual capture command in queue order",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
+    "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",
   ],

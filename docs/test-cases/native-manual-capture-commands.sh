@@ -9,121 +9,211 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"
 
+MATCHED_COMMAND_COUNT=0
+
+matches_filter() {
+  local command="$1"
+  if [[ -n "${CAPTURE_CASE_ID:-}" && "$command" != *"CASE_ID=${CAPTURE_CASE_ID} "* ]]; then
+    return 1
+  fi
+  if [[ -n "${CAPTURE_LABEL_FILTER:-}" && "$command" != *"CAPTURE_LABEL=${CAPTURE_LABEL_FILTER} "* ]]; then
+    return 1
+  fi
+  return 0
+}
+
+run_or_print() {
+  local command="$1"
+  if ! matches_filter "$command"; then
+    return 0
+  fi
+  MATCHED_COMMAND_COUNT=$((MATCHED_COMMAND_COUNT + 1))
+  if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
+    printf '%s\n' "$command"
+    return 0
+  fi
+  bash -lc "$command"
+}
+
 if [[ "${RUN_NATIVE_CAPTURE_COMMANDS:-0}" != "1" ]]; then
   echo "Dry run: set RUN_NATIVE_CAPTURE_COMMANDS=1 to execute these native capture commands."
+  echo "Optional filters: CAPTURE_CASE_ID=<case-id> CAPTURE_LABEL_FILTER=<label>"
   echo "Command count: 31"
-  printf '%s\n' 'CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence'
-  printf '%s\n' 'CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
-  exit 0
 fi
 
-echo "Running 31 native/manual capture commands from the generated queue."
+echo "Native/manual capture commands from the generated queue: 31"
+echo "Active filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}"
 
 echo "Case: native-pattern-generated-grid (2 commands)"
+COMMAND_1='CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence'
+if matches_filter "$COMMAND_1"; then
 echo "Capture: native-pattern-generated-grid / busy"
-CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence
+run_or_print "$COMMAND_1"
+fi
+COMMAND_2='CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence'
+if matches_filter "$COMMAND_2"; then
 echo "Capture: native-pattern-generated-grid / detail"
-CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
+run_or_print "$COMMAND_2"
+fi
 
 echo "Case: native-pattern-downloaded-webp (2 commands)"
+COMMAND_3='CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence'
+if matches_filter "$COMMAND_3"; then
 echo "Capture: native-pattern-downloaded-webp / picker"
-CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence
+run_or_print "$COMMAND_3"
+fi
+COMMAND_4='CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence'
+if matches_filter "$COMMAND_4"; then
 echo "Capture: native-pattern-downloaded-webp / result"
-CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence
+run_or_print "$COMMAND_4"
+fi
 
 echo "Case: native-excel-import (4 commands)"
+COMMAND_5='CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence'
+if matches_filter "$COMMAND_5"; then
 echo "Capture: native-excel-import / before"
-CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence
+run_or_print "$COMMAND_5"
+fi
+COMMAND_6='CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence'
+if matches_filter "$COMMAND_6"; then
 echo "Capture: native-excel-import / after-main"
-CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence
+run_or_print "$COMMAND_6"
+fi
+COMMAND_7='CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence'
+if matches_filter "$COMMAND_7"; then
 echo "Capture: native-excel-import / filtered-rows"
-CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence
+run_or_print "$COMMAND_7"
+fi
+COMMAND_8='CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence'
+if matches_filter "$COMMAND_8"; then
 echo "Capture: native-excel-import / empty-failure"
-CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence
+run_or_print "$COMMAND_8"
+fi
 
 echo "Case: native-backup-import (9 commands)"
+COMMAND_9='CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence'
+if matches_filter "$COMMAND_9"; then
 echo "Capture: native-backup-import / before"
-CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence
+run_or_print "$COMMAND_9"
+fi
+COMMAND_10='CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence'
+if matches_filter "$COMMAND_10"; then
 echo "Capture: native-backup-import / after"
-CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence
+run_or_print "$COMMAND_10"
+fi
+COMMAND_11='CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence'
+if matches_filter "$COMMAND_11"; then
 echo "Capture: native-backup-import / missing-image-warning"
-CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence
+run_or_print "$COMMAND_11"
+fi
+COMMAND_12='CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence'
+if matches_filter "$COMMAND_12"; then
 echo "Capture: native-backup-import / dirty-sanitized"
-CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence
+run_or_print "$COMMAND_12"
+fi
+COMMAND_13='CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence'
+if matches_filter "$COMMAND_13"; then
 echo "Capture: native-backup-import / invalid-nonzip"
-CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence
+run_or_print "$COMMAND_13"
+fi
+COMMAND_14='CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence'
+if matches_filter "$COMMAND_14"; then
 echo "Capture: native-backup-import / corrupt-manifest"
-CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence
+run_or_print "$COMMAND_14"
+fi
+COMMAND_15='CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence'
+if matches_filter "$COMMAND_15"; then
 echo "Capture: native-backup-import / missing-manifest"
-CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence
+run_or_print "$COMMAND_15"
+fi
+COMMAND_16='CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence'
+if matches_filter "$COMMAND_16"; then
 echo "Capture: native-backup-import / incompatible-version"
-CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence
+run_or_print "$COMMAND_16"
+fi
+COMMAND_17='CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence'
+if matches_filter "$COMMAND_17"; then
 echo "Capture: native-backup-import / incomplete-failure"
-CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence
+run_or_print "$COMMAND_17"
+fi
 
 echo "Case: native-export-share-sheets (4 commands)"
+COMMAND_18='CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence'
+if matches_filter "$COMMAND_18"; then
 echo "Capture: native-export-share-sheets / inventory-share-sheet"
-CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence
+run_or_print "$COMMAND_18"
+fi
+COMMAND_19='CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence'
+if matches_filter "$COMMAND_19"; then
 echo "Capture: native-export-share-sheets / backup-share-sheet"
-CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence
+run_or_print "$COMMAND_19"
+fi
+COMMAND_20='CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence'
+if matches_filter "$COMMAND_20"; then
 echo "Capture: native-export-share-sheets / pattern-share-sheet"
-CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence
+run_or_print "$COMMAND_20"
+fi
+COMMAND_21='CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence'
+if matches_filter "$COMMAND_21"; then
 echo "Capture: native-export-share-sheets / completion"
-CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence
+run_or_print "$COMMAND_21"
+fi
 
 echo "Case: native-runtime-responsiveness (3 commands)"
+COMMAND_22='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence'
+if matches_filter "$COMMAND_22"; then
 echo "Capture: native-runtime-responsiveness / recognition"
-CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence
+run_or_print "$COMMAND_22"
+fi
+COMMAND_23='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence'
+if matches_filter "$COMMAND_23"; then
 echo "Capture: native-runtime-responsiveness / backup-import"
-CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence
+run_or_print "$COMMAND_23"
+fi
+COMMAND_24='CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
+if matches_filter "$COMMAND_24"; then
 echo "Capture: native-runtime-responsiveness / backup-export"
-CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
+run_or_print "$COMMAND_24"
+fi
 
 echo "Case: native-zoom-gesture (4 commands)"
+COMMAND_25='CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence'
+if matches_filter "$COMMAND_25"; then
 echo "Capture: native-zoom-gesture / viewer-open"
-CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence
+run_or_print "$COMMAND_25"
+fi
+COMMAND_26='CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence'
+if matches_filter "$COMMAND_26"; then
 echo "Capture: native-zoom-gesture / pinch-zoomed"
-CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence
+run_or_print "$COMMAND_26"
+fi
+COMMAND_27='CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence'
+if matches_filter "$COMMAND_27"; then
 echo "Capture: native-zoom-gesture / dragged-zoomed"
-CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence
+run_or_print "$COMMAND_27"
+fi
+COMMAND_28='CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence'
+if matches_filter "$COMMAND_28"; then
 echo "Capture: native-zoom-gesture / viewer-closed"
-CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence
+run_or_print "$COMMAND_28"
+fi
 
 echo "Case: human-visual-review (3 commands)"
+COMMAND_29='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence'
+if matches_filter "$COMMAND_29"; then
 echo "Capture: human-visual-review / native-visual-review-inventory"
-CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence
+run_or_print "$COMMAND_29"
+fi
+COMMAND_30='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence'
+if matches_filter "$COMMAND_30"; then
 echo "Capture: human-visual-review / native-visual-review-pattern-detail"
-CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
+run_or_print "$COMMAND_30"
+fi
+COMMAND_31='CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence'
+if matches_filter "$COMMAND_31"; then
 echo "Capture: human-visual-review / native-visual-review-account-export"
-CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
+run_or_print "$COMMAND_31"
+fi
 
+echo "Matched command count: $MATCHED_COMMAND_COUNT"
 echo "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."

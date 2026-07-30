@@ -1,23 +1,27 @@
 {
-  "generatedAt": "2026-07-30T21:04:58.571Z",
+  "generatedAt": "2026-07-30T21:10:26.824Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "2d539d23df3222f46167518fa2f853a1d54684db6a61c2d98022c14265d6e65b"
+      "sha256": "3b63d61fb30cdc1724977e7ab5b9ca56e242d7e53df6e34ece50b0f5944b12ce"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "4e9c1870889480ea1133ceba17ec9f0aae4d6e4fa60a1d87f3351db032c598c9"
+      "sha256": "87136fd085c50b0c0fce9c27c445bf1a4fa02ed5dc014355c6d34cd630bfabf4"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "77c1b7c2b896679a4c4dedb98268c1abf01a6496c9177fb036f6d8186026004f",
-    "lineCount": 129,
+    "sha256": "72bcaeee87901cf294afe9b10eacc30254330f10e7e83097906dd1a1b06cd28a",
+    "lineCount": 219,
     "defaultMode": "dry-run",
-    "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1"
+    "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
+    "filters": [
+      "CAPTURE_CASE_ID",
+      "CAPTURE_LABEL_FILTER"
+    ]
   },
   "caseCount": 8,
   "commandCount": 31,
@@ -56,11 +60,26 @@
       "commandCount": 3
     }
   ],
+  "filterExamples": [
+    {
+      "filter": "CAPTURE_CASE_ID=native-backup-import",
+      "expectedCommandCount": 9
+    },
+    {
+      "filter": "CAPTURE_LABEL_FILTER=backup-export",
+      "expectedCommandCount": 1
+    },
+    {
+      "filter": "CAPTURE_CASE_ID=native-runtime-responsiveness CAPTURE_LABEL_FILTER=backup-export",
+      "expectedCommandCount": 1
+    }
+  ],
   "firstCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
   "lastCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
   "assertions": [
     "generated shell script preserves every native/manual capture command in queue order",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
+    "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"
   ],
