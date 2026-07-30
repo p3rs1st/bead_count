@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -51,7 +51,7 @@ const writeReport = (
       applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
     },
     limitation:
-      "This helper only initializes a separate completed-candidate JSON from the generated skeleton when the target file does not already exist. It refuses to overwrite files and rejects the live result, template, draft, and skeleton paths. It does not execute native workflows, remove TODO placeholders, validate manual completion, or edit manual-native-results.json.",
+      "This helper only initializes a separate completed-candidate JSON from the generated skeleton when the target file does not already exist. It refuses to overwrite files, symlinks, or directories, and rejects the live result, template, draft, and skeleton paths. It does not execute native workflows, remove TODO placeholders, validate manual completion, or edit manual-native-results.json.",
   };
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 };
@@ -78,6 +78,13 @@ for (const [disallowedPath, reason] of [
   }
 }
 if (existsSync(candidatePath)) {
+  const candidateStats = lstatSync(candidatePath);
+  if (candidateStats.isSymbolicLink()) {
+    reject(`candidate init target must not be a symlink: ${candidatePath}`);
+  }
+  if (candidateStats.isDirectory()) {
+    reject(`candidate init target must be a file path, not a directory: ${candidatePath}`);
+  }
   reject(`candidate init target already exists and will not be overwritten: ${candidatePath}`);
 }
 

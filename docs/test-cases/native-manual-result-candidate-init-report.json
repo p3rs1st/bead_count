@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T21:56:36.466Z",
+  "generatedAt": "2026-07-30T22:02:36.800Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "2023eface778d441401bdbce0a26259de0b9bcc9c3ca69dec0b80c2f1c291cce"
+      "sha256": "9a0452577f64503cd8bb14e6705d6f8e58d124d9b3cbace2355ee39cb1e7566e"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "7f3b94a5906aac049cddfcfffb0aa843a5a597670bbd33b07b94795574c2fb49"
+      "sha256": "e4b959c51ddd71906a6e4397deb900de6e84c0e209baa95679abe5cc225a2daf"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -21,6 +21,8 @@
   "createdTempCandidate": "docs/test-cases/.tmp-native-result-candidate-init/manual-native-results.completed-candidate.json",
   "createdTempCandidateSha256": "76c1a41a9734c68cac76fc6600a179d68fe73a6feb8ca1f34c5d20cbdc9ee286",
   "overwriteRejected": true,
+  "symlinkRejected": true,
+  "directoryRejected": true,
   "disallowedTargetCases": [
     {
       "id": "reject-live-target",
@@ -104,5 +106,5 @@
     "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
   },
-  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the skeleton, refuses to overwrite existing targets, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it."
+  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the skeleton, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it."
 }

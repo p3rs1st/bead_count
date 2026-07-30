@@ -295,7 +295,7 @@ For a safer write path, initialize a separate completed-candidate JSON from the 
 MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
 ```
 
-The initializer copies `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` only when the candidate target does not already exist. It refuses to overwrite files, refuses the live/template/draft/skeleton paths, writes `docs/test-cases/native-manual-result-candidate-init-report.json`, and does not edit `manual-native-results.json`.
+The initializer copies `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` only when the candidate target does not already exist. It refuses to overwrite files, symlinks, or directories, refuses the live/template/draft/skeleton paths, writes `docs/test-cases/native-manual-result-candidate-init-report.json`, and does not edit `manual-native-results.json`.
 
 After replacing every TODO in the candidate with observed native/manual results, run:
 

@@ -3307,6 +3307,8 @@ const nativeManualResultCandidateInitReport = JSON.parse(
   createdTempCandidate: string;
   createdTempCandidateSha256: string;
   overwriteRejected: boolean;
+  symlinkRejected: boolean;
+  directoryRejected: boolean;
   disallowedTargetCases: Array<{ id: string; candidate: string; exitCode: number | null }>;
   commands: {
     initCommand: string;
@@ -8029,6 +8031,16 @@ assert.equal(
   "native manual result candidate init verifier must reject overwrite attempts",
 );
 assert.equal(
+  nativeManualResultCandidateInitReport.symlinkRejected,
+  true,
+  "native manual result candidate init verifier must reject symlink targets",
+);
+assert.equal(
+  nativeManualResultCandidateInitReport.directoryRejected,
+  true,
+  "native manual result candidate init verifier must reject directory targets",
+);
+assert.equal(
   nativeManualResultCandidateInitReport.createdTempCandidateSha256,
   sha256File(nativeManualResultCandidateInitReport.skeleton),
   "native manual result candidate init temp candidate hash must match the skeleton",
@@ -8054,6 +8066,7 @@ assert(
 assert(
   /copies the skeleton/.test(nativeManualResultCandidateInitReport.limitation) &&
     /refuses to overwrite/.test(nativeManualResultCandidateInitReport.limitation) &&
+    /symlinks, or directories/.test(nativeManualResultCandidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(nativeManualResultCandidateInitReport.limitation),
   "native manual result candidate init limitation must keep safe initialization boundaries explicit",
 );
@@ -10455,6 +10468,7 @@ assert(
     /rejects the template, generated draft, candidate skeleton, live result file, symlink or directory candidates/.test(
       verificationDoc,
     ) &&
+    /initializer refuses to overwrite files, symlinks, or directories/.test(verificationDoc) &&
     /invalid apply candidates, including symlink or directory paths/.test(verificationDoc),
   "verification doc must describe current native manual result guardrail coverage",
 );

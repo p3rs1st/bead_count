@@ -319,6 +319,8 @@ const candidateInitReport = readJson<{
   createdTempCandidate: string;
   createdTempCandidateSha256: string;
   overwriteRejected: boolean;
+  symlinkRejected: boolean;
+  directoryRejected: boolean;
   disallowedTargetCases: Array<{ id: string; candidate: string; exitCode: number | null }>;
   commands: {
     initCommand: string;
@@ -996,6 +998,8 @@ assert.equal(
 );
 assert.equal(candidateInitReport.defaultCandidateExists, false, "candidate init verifier must not leave the suggested candidate in repo");
 assert.equal(candidateInitReport.overwriteRejected, true, "candidate init verifier must cover overwrite rejection");
+assert.equal(candidateInitReport.symlinkRejected, true, "candidate init verifier must cover symlink target rejection");
+assert.equal(candidateInitReport.directoryRejected, true, "candidate init verifier must cover directory target rejection");
 assert(
   candidateInitReport.createdTempCandidate.endsWith("manual-native-results.completed-candidate.json") &&
     candidateInitReport.createdTempCandidateSha256 === sha256File(candidateInitReport.skeleton),
@@ -1022,6 +1026,7 @@ assert(
 assert(
   /copies the skeleton/.test(candidateInitReport.limitation) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
+    /symlinks, or directories/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation),
   "candidate init report limitation must keep safe initialization boundaries explicit",
 );

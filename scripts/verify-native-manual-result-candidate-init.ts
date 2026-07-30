@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -77,6 +77,7 @@ assert(
 );
 assert(
   /refuses to overwrite files/.test(tempReport.limitation) &&
+    /symlinks, or directories/.test(tempReport.limitation) &&
     /does not execute native workflows/.test(tempReport.limitation) &&
     /does not.*edit manual-native-results\.json/.test(tempReport.limitation),
   "candidate init report limitation must keep execution and live-result boundaries explicit",
@@ -89,6 +90,28 @@ assert(
   "candidate init existing-target rejection reason mismatch",
 );
 assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init overwrite rejection must not alter the existing target");
+
+const symlinkTargetPath = path.join(TEMP_DIR, "symlink-target.json");
+const symlinkResult = runInit(symlinkTargetPath, path.join(TEMP_DIR, "symlink-report.json"));
+assert.equal(symlinkResult.status, 0, `candidate init must create a temp symlink target source: ${symlinkResult.stderr}`);
+const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-candidate.json");
+symlinkSync(symlinkTargetPath, symlinkCandidatePath);
+const symlinkRejectResult = runInit(symlinkCandidatePath, path.join(TEMP_DIR, "symlink-reject-report.json"));
+assert.notEqual(symlinkRejectResult.status, 0, "candidate init must reject a symlink target");
+assert(
+  /candidate init target must not be a symlink/.test(`${symlinkRejectResult.stdout}\n${symlinkRejectResult.stderr}`),
+  "candidate init symlink-target rejection reason mismatch",
+);
+assert.equal(sha256Path(symlinkTargetPath), sha256Path(SKELETON_PATH), "candidate init symlink rejection must not alter the link target");
+
+const directoryCandidatePath = path.join(TEMP_DIR, "directory-candidate");
+mkdirSync(directoryCandidatePath, { recursive: true });
+const directoryRejectResult = runInit(directoryCandidatePath, path.join(TEMP_DIR, "directory-reject-report.json"));
+assert.notEqual(directoryRejectResult.status, 0, "candidate init must reject a directory target");
+assert(
+  /candidate init target must be a file path, not a directory/.test(`${directoryRejectResult.stdout}\n${directoryRejectResult.stderr}`),
+  "candidate init directory-target rejection reason mismatch",
+);
 
 const disallowedCases = [
   {
@@ -137,6 +160,8 @@ const report = {
   createdTempCandidate: repoRelative(tempCandidatePath),
   createdTempCandidateSha256: sha256Path(SKELETON_PATH),
   overwriteRejected: overwriteResult.status !== 0,
+  symlinkRejected: symlinkRejectResult.status !== 0,
+  directoryRejected: directoryRejectResult.status !== 0,
   disallowedTargetCases: disallowedResults,
   commands: {
     initCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
@@ -144,7 +169,7 @@ const report = {
     applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   },
   limitation:
-    "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the skeleton, refuses to overwrite existing targets, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it.",
+    "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the skeleton, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

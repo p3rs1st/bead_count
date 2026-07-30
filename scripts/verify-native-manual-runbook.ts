@@ -533,6 +533,7 @@ const requiredLiterals = [
   "npm run test:native-manual-evidence-gaps",
   "native-manual-result-candidate-init-report.json",
   "refuses to overwrite files",
+  "refuses to overwrite files, symlinks, or directories",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "rejects symlink or directory candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, readiness/apply/queue report-shaped files, and malformed manual result objects as direct sources",
   "rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path",
@@ -1190,6 +1191,7 @@ assert(
 assert(
   /copies the skeleton/.test(candidateInitReport.limitation) &&
     /refuses to overwrite/.test(candidateInitReport.limitation) &&
+    /symlinks, or directories/.test(candidateInitReport.limitation) &&
     /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation),
   "candidate init limitation must keep initialization boundary explicit",
 );
