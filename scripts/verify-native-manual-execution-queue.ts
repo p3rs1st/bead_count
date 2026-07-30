@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -36,6 +36,9 @@ type CaptureEvidenceManifestEntry = {
   command: string;
   label: string;
   expectedArtifacts: string[];
+  presentArtifacts: string[];
+  missingArtifacts: string[];
+  ready: boolean;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -51,6 +54,7 @@ const sourceSnapshotPaths = [
 
 const readJson = <T>(relativePath: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = (): SourceSnapshot[] =>
@@ -231,7 +235,9 @@ const buildExpectedArtifactsForCapture = (caseId: string, command: string, evide
       `${caseId}/${label} video capture manifest must include screenrecord status evidence`,
     );
   }
-  return { command, label, expectedArtifacts };
+  const presentArtifacts = expectedArtifacts.filter((artifact) => existsInRepo(artifact));
+  const missingArtifacts = expectedArtifacts.filter((artifact) => !existsInRepo(artifact));
+  return { command, label, expectedArtifacts, presentArtifacts, missingArtifacts, ready: missingArtifacts.length === 0 };
 };
 
 for (const command of [...preparationCommands, ...finalizationCommands]) {
@@ -439,8 +445,12 @@ const checklistLines = [
     ...manualCase.captureEvidenceManifest.flatMap((entry) => [
       `- Command: \`${entry.command}\``,
       `  - Label: ${entry.label}`,
+      `  - Ready: ${entry.ready ? "yes" : "no"}`,
       "  - Expected artifacts:",
       ...entry.expectedArtifacts.map((artifact) => `    - ${artifact}`),
+      ...(entry.missingArtifacts.length
+        ? ["  - Missing artifacts:", ...entry.missingArtifacts.map((artifact) => `    - ${artifact}`)]
+        : ["  - Missing artifacts: none"]),
     ]),
     "",
   ]),

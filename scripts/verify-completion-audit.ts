@@ -2764,7 +2764,17 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     nextActionCount: number;
   };
   allCaptureCommands: string[];
-  captureEvidenceManifest: Record<string, Array<{ command: string; label: string; expectedArtifacts: string[] }>>;
+  captureEvidenceManifest: Record<
+    string,
+    Array<{
+      command: string;
+      label: string;
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      ready: boolean;
+    }>
+  >;
   nextActions: Array<{
     id: string;
     category: string;
@@ -2816,7 +2826,14 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
     allCaptureCommands: string[];
-    captureEvidenceManifest: Array<{ command: string; label: string; expectedArtifacts: string[] }>;
+    captureEvidenceManifest: Array<{
+      command: string;
+      label: string;
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      ready: boolean;
+    }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -6052,6 +6069,20 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       `${queueCase.id} execution queue capture manifest command must come from capture commands`,
     );
     assert(entry.expectedArtifacts.length >= 4, `${queueCase.id} execution queue capture manifest must list expected artifacts`);
+    assert.equal(
+      entry.ready,
+      entry.missingArtifacts.length === 0,
+      `${queueCase.id} execution queue capture manifest ready flag must match missing artifacts`,
+    );
+    assert.deepEqual(
+      [...entry.presentArtifacts, ...entry.missingArtifacts],
+      entry.expectedArtifacts,
+      `${queueCase.id} execution queue capture manifest present and missing artifacts must partition expected artifacts`,
+    );
+    assert(
+      entry.missingArtifacts.length > 0,
+      `${queueCase.id} execution queue capture manifest must keep missing artifacts explicit until native/manual execution completes`,
+    );
     assert(
       entry.expectedArtifacts.some((artifact) => artifact.endsWith(".png") || artifact.endsWith(".mp4")),
       `${queueCase.id} execution queue capture manifest must include media evidence`,
@@ -6069,6 +6100,8 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       `${queueCase.id} execution queue capture manifest must include UI hierarchy status evidence`,
     );
     assert(nativeManualExecutionQueueChecklist.includes(`- Command: \`${entry.command}\``), `${queueCase.id} checklist is missing manifest command`);
+    assert(nativeManualExecutionQueueChecklist.includes(`- Ready: ${entry.ready ? "yes" : "no"}`), `${queueCase.id} checklist is missing manifest readiness`);
+    assert(nativeManualExecutionQueueChecklist.includes("- Missing artifacts:"), `${queueCase.id} checklist is missing manifest missing-artifacts section`);
     for (const artifact of entry.expectedArtifacts) {
       assert(nativeManualExecutionQueueChecklist.includes(artifact), `${queueCase.id} checklist is missing manifest artifact: ${artifact}`);
     }
