@@ -1334,10 +1334,10 @@ const expectedLowStockTargetValidationEvidence = [
   },
   {
     id: "low-stock-threshold-copy",
-    requirement: "threshold colors that already meet the replenishment target do not show zero-replenishment copy or a no-op replenishment action",
+    requirement: "threshold colors that already meet the replenishment target keep the replenishment action visible but disabled with no zero-replenishment copy",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
-    checkedItem: "low stock warning hides replenishment action when every threshold color is already at target",
-    sourceCheckCount: 15,
+    checkedItem: "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
+    sourceCheckCount: 19,
     reportCount: 2,
   },
   {
@@ -1438,7 +1438,7 @@ const expectedFeatureEntryEvidence = [
       "low stock warning shows inventory total after replenishment",
       "low stock warning shows per-color replenishment amount",
       "low stock warning caps long lists and summarizes hidden low-stock colors",
-      "low stock warning hides replenishment action when every threshold color is already at target",
+      "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
       "low stock replenishment target can be adjusted",
       "low stock replenishment target can be reset to default",
       "low stock reset notice confirms default target",

@@ -2536,6 +2536,7 @@ export default function App() {
   const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;
   const isQueryClearDisabled = !hasQueryInput || isBusy;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
+  const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
 
@@ -4147,18 +4148,18 @@ export default function App() {
                         {hiddenLowStockText}
                       </Text>
                     ) : null}
-                    {lowStockReplenishTotal > 0 ? (
-                      <Pressable
-                        style={[styles.secondaryButton, isBusy && styles.disabledButton]}
-                        disabled={isBusy}
-                        accessibilityRole="button"
-                        accessibilityLabel="填入低库存补货到批量输入"
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                        onPress={fillLowStockToBatch}
-                      >
-                        <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>补到 {lowStockTarget} 个</Text>
-                      </Pressable>
-                    ) : null}
+                    <Pressable
+                      style={[styles.secondaryButton, isLowStockReplenishmentDisabled && styles.disabledButton]}
+                      disabled={isLowStockReplenishmentDisabled}
+                      accessibilityRole="button"
+                      accessibilityLabel="填入低库存补货到批量输入"
+                      accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}
+                      onPress={fillLowStockToBatch}
+                    >
+                      <Text style={[styles.secondaryButtonText, isLowStockReplenishmentDisabled && styles.disabledButtonText]}>
+                        {lowStockReplenishTotal > 0 ? `补到 ${lowStockTarget} 个` : '无需补货'}
+                      </Text>
+                    </Pressable>
                   </>
                 ) : (
                   <Text style={styles.lowStockOkText}>{lowStockEmptyText}</Text>

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T23:12:16.494Z",
+  "generatedAt": "2026-07-30T23:30:43.552Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "17f9cb342de90e4d4c3888028925ec1adc725221b783b37a2c78afa70736c761"
+      "sha256": "e58070b865b4807573e2538589faba1257e47206dce4d0c7effb0c9210067895"
     },
     {
       "file": "App.tsx",
-      "sha256": "6f9e42789d91021133c0b8150abdd9f709400dcbd66e8943eb7dc5aaa805d96e"
+      "sha256": "4bd8824281ba14668ac7bd57bea335f59de88eeae4344665018682c673a620c6"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f353a5cc2a99c34850bad2969ddb02a8bb47a9f21f93e7b55888db6affd8f353"
+      "sha256": "9fe62164dac574e95a3d40decd6a10b88ef0cf4146f69e9541e5d9ea201c4923"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33969,
+      "bytes": 33132,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 32498,
+      "bytes": 31677,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34149,
+      "bytes": 34129,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35096,
+      "bytes": 35091,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71149,
+      "bytes": 68112,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 81768,
+      "bytes": 78524,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81864,
+      "bytes": 82563,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -1270,13 +1270,13 @@
       },
       {
         "id": "low-stock-threshold-copy",
-        "requirement": "threshold colors that already meet the replenishment target do not show zero-replenishment copy or a no-op replenishment action",
+        "requirement": "threshold colors that already meet the replenishment target keep the replenishment action visible but disabled with no zero-replenishment copy",
         "reports": [
           "desktop-direct-actions-report.json",
           "mobile-direct-actions-report.json"
         ],
-        "checkedItem": "low stock warning hides replenishment action when every threshold color is already at target",
-        "sourceCheckCount": 15,
+        "checkedItem": "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
+        "sourceCheckCount": 19,
         "reportCount": 2
       },
       {
@@ -1399,7 +1399,7 @@
           "low stock warning shows inventory total after replenishment",
           "low stock warning shows per-color replenishment amount",
           "low stock warning caps long lists and summarizes hidden low-stock colors",
-          "low stock warning hides replenishment action when every threshold color is already at target",
+          "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
           "low stock replenishment target can be adjusted",
           "low stock replenishment target can be reset to default",
           "low stock reset notice confirms default target",

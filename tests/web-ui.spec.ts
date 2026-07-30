@@ -1377,7 +1377,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("M B2 / C F08");
   await expect(lowStockPanel).toContainText("当前 10 · 已达目标");
   await expect(lowStockPanel).toContainText("M C5 / C H07");
-  await expect(page.getByText("补到 10 个", { exact: true })).toHaveCount(0);
+  const fillLowStockToBatchButton = page.getByRole("button", { name: "填入低库存补货到批量输入" });
+  await expect(fillLowStockToBatchButton).toContainText("无需补货");
+  await expect(fillLowStockToBatchButton).toHaveAttribute("aria-disabled", "true");
 
   await page.getByLabel("清空查询颜色").click();
   await expect(operationNotice(page)).toContainText("查询颜色已清空");
@@ -1510,7 +1512,6 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await lowStockTargetInput.fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
-  const fillLowStockToBatchButton = page.getByRole("button", { name: "填入低库存补货到批量输入" });
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
   await page.evaluate(() => {
@@ -2009,7 +2010,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "low stock warning shows inventory total after replenishment",
         "low stock warning shows per-color replenishment amount",
         "low stock warning caps long lists and summarizes hidden low-stock colors",
-        "low stock warning hides replenishment action when every threshold color is already at target",
+        "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
         "low stock replenishment target can be adjusted",
         "low stock replenishment target can be reset to default",
         "low stock reset notice confirms default target",
