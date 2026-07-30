@@ -995,7 +995,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出图纸", "生成图纸表", "准备图纸文件", "保存图纸文件", "分享图纸文件"],
     disabledControl: "accessibilityLabel={`${pattern.name} 导出`}",
     completionFeedback: "导出图纸 Excel 完成",
-    sourceCheckCount: 13,
+    sourceCheckCount: 14,
   },
   {
     id: "pattern-mutating-actions",
@@ -1003,7 +1003,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 161,
+    sourceCheckCount: 170,
   },
   {
     id: "account-mutating-actions",
