@@ -102,7 +102,7 @@ const checks = [
   {
     name: "file operations yield during heavy import and export work",
     file: "src/lib/files.ts, src/lib/inventory.ts, App.tsx",
-    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, account and backup summary prep, inventory delta application, and pattern-list saves include cooperative task yields",
+    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, account, backup, and pattern-export summary prep, inventory delta application, and pattern-list saves include cooperative task yields",
     pass: /const waitForFileTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(filesSource) &&
       /parseExcelDeltasBase64WithRowYield[\s\S]*?XLSX\.read[\s\S]*?sheet_to_json[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
       /parseExcelDeltasBase64Responsive[\s\S]*?return parseExcelDeltasBase64WithRowYield\(base64\)/.test(filesSource) &&
@@ -132,6 +132,7 @@ const checks = [
       /summarizeAccountDataResponsive[\s\S]*?await totalInventoryBeadsResponsive\(data\.inventory\)[\s\S]*?await totalPatternsBeadsResponsive\(data\.patterns\)/.test(appSource) &&
       /mergeBackupImportPatternsResponsive[\s\S]*?backupImportMergeYieldInterval[\s\S]*?mergedPatternTotal[\s\S]*?await waitForBackupImportMergeYield\(\)/.test(appSource) &&
       /onExportBackup[\s\S]*?await buildBackupZip\(activeAccount, activeData[\s\S]*?await summarizeAccountDataResponsive\(activeData\)[\s\S]*?notify\('导出完整数据备份完成'/.test(appSource) &&
+      /onExportPattern[\s\S]*?await exportPatternExcel\(pattern, async \(label\) =>[\s\S]*?const patternTotal = await totalPatternsBeadsResponsive\(\[pattern\]\)[\s\S]*?notify\('导出图纸 Excel 完成'/.test(appSource) &&
       /switchAccount[\s\S]*?await runBusy\('整理账号'[\s\S]*?await summarizeAccountDataResponsive\(currentData\)[\s\S]*?await runBusy\('保存账号'[\s\S]*?await summarizeAccountDataResponsive\(targetData\)/.test(appSource) &&
       /onImportBackup[\s\S]*?await buildImportedInventoryDeltasResponsive\(imported\.inventory\)[\s\S]*?await mergeBackupImportPatternsResponsive\(restoredPatterns, currentData\.patterns\)[\s\S]*?await totalInventoryBeadsResponsive\(mergedInventory\)/.test(appSource) &&
       /const waitForPatternListTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(appSource) &&

@@ -2436,7 +2436,6 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    const patternTotal = totalPatternBeads(pattern);
     await runBusy(
       '导出图纸',
       async () => {
@@ -2446,11 +2445,8 @@ export default function App() {
           setBusy(label);
           await waitForUiPaint();
         });
-      },
-      {
-        kind: 'success',
-        title: '导出图纸 Excel 完成',
-        message: `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量。`,
+        const patternTotal = await totalPatternsBeadsResponsive([pattern]);
+        notify('导出图纸 Excel 完成', `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量。`);
       },
     );
   };
