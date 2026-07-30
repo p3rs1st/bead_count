@@ -164,6 +164,13 @@ type PatternDetailData = {
     missing: number;
   }>;
 };
+type CombinedPatternShortageRow = {
+  mard: string;
+  coco: string;
+  required: number;
+  available: number;
+  missing: number;
+};
 
 const totalPatternBeadRows = (beads: Pattern['beads']) =>
   beads.reduce((sum, bead) => sum + bead.count, 0);
@@ -313,29 +320,32 @@ const buildFilteredPatternCombinedShortage = (
     }
   }
 
-  const rows: Array<{ mard: string; coco: string; required: number; available: number; missing: number }> = [];
+  let colorCount = 0;
   let missingTotal = 0;
+  let first: CombinedPatternShortageRow | undefined;
   for (const item of demand.values()) {
     const available = getMappedInventoryCount(inventoryMap, item);
     const missing = Math.max(0, item.required - available);
     if (missing <= 0) {
       continue;
     }
-    missingTotal += missing;
-    rows.push({
+    const row = {
       ...item,
       available,
       missing,
-    });
+    };
+    colorCount += 1;
+    missingTotal += missing;
+    if (!first || row.missing > first.missing || (row.missing === first.missing && compareInventoryByMard(row, first) < 0)) {
+      first = row;
+    }
   }
-  rows.sort((left, right) => right.missing - left.missing || compareInventoryByMard(left, right));
   return {
     activePatternCount,
-    colorCount: rows.length,
+    colorCount,
     missingTotal,
     afterRefillTotal: totalBeads + missingTotal,
-    first: rows[0],
-    rows,
+    first,
   };
 };
 
@@ -946,8 +956,54 @@ const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'],
   return lines.join('\n');
 };
 const buildCombinedPatternShortageBatchInputResponsive = async (
-  rows: Array<{ mard: string; coco: string; missing: number }>,
+  patterns: Pattern[],
+  inventoryMap: Map<string, number>,
 ) => {
+  const demand = new Map<string, { mard: string; coco: string; required: number }>();
+  for (let patternIndex = 0; patternIndex < patterns.length; patternIndex += 1) {
+    if (patternIndex > 0 && patternIndex % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const pattern = patterns[patternIndex];
+    if (!canDeductPattern(pattern)) {
+      continue;
+    }
+    for (const bead of pattern.beads) {
+      const key = `${normalizeMardCode(bead.mard)}::${normalizeCocoCode(bead.coco)}`;
+      const current = demand.get(key);
+      if (current) {
+        current.required += bead.count;
+        continue;
+      }
+      demand.set(key, {
+        mard: bead.mard,
+        coco: bead.coco,
+        required: bead.count,
+      });
+    }
+  }
+
+  const rows: CombinedPatternShortageRow[] = [];
+  let shortageTotal = 0;
+  let rowIndex = 0;
+  for (const item of demand.values()) {
+    if (rowIndex > 0 && rowIndex % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    rowIndex += 1;
+    const available = getMappedInventoryCount(inventoryMap, item);
+    const missing = Math.max(0, item.required - available);
+    if (missing <= 0) {
+      continue;
+    }
+    shortageTotal += missing;
+    rows.push({
+      ...item,
+      available,
+      missing,
+    });
+  }
+  rows.sort((left, right) => right.missing - left.missing || compareInventoryByMard(left, right));
   const lines: string[] = [];
   for (let index = 0; index < rows.length; index += 1) {
     if (index > 0 && index % patternListTaskYieldInterval === 0) {
@@ -957,7 +1013,11 @@ const buildCombinedPatternShortageBatchInputResponsive = async (
     lines.push(`${item.mard} ${item.coco} ${item.missing}`);
   }
   await waitForPatternListTaskYield();
-  return lines.join('\n');
+  return {
+    batchCodes: lines.join('\n'),
+    shortageTotal,
+    colorCount: rows.length,
+  };
 };
 const backupImportMergeYieldInterval = 200;
 const waitForBackupImportMergeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -1513,12 +1573,13 @@ export default function App() {
   }, [activeInventoryCountMap, filteredPatterns, totalBeads]);
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
   const patternSearchLabel = filteredPatternSummary.searchLabel;
+  const firstFilteredPatternShortage = filteredPatternCombinedShortage.first;
   const patternSummaryText = activeData.patterns.length
     ? [
       `当前筛选：${activePatternFilterLabel}${hasPatternSearch ? ` · 搜索：${patternSearchLabel}` : ''} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`,
       filteredPatternCombinedShortage.activePatternCount
-        ? filteredPatternCombinedShortage.colorCount
-          ? `合并制作缺 ${filteredPatternCombinedShortage.colorCount} 色 / ${filteredPatternCombinedShortage.missingTotal} 个 · ${displayCode(filteredPatternCombinedShortage.first.mard, filteredPatternCombinedShortage.first.coco)} 缺 ${filteredPatternCombinedShortage.first.missing} · 补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个`
+        ? firstFilteredPatternShortage
+          ? `合并制作缺 ${filteredPatternCombinedShortage.colorCount} 色 / ${filteredPatternCombinedShortage.missingTotal} 个 · ${displayCode(firstFilteredPatternShortage.mard, firstFilteredPatternShortage.coco)} 缺 ${firstFilteredPatternShortage.missing} · 补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个`
           : '合并制作库存充足'
         : '当前筛选无可制作图纸',
     ].join(' · ')
@@ -2516,18 +2577,22 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    if (!filteredPatternCombinedShortage.rows.length) {
+    if (!filteredPatternCombinedShortage.colorCount) {
       notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口。', 'info');
       return;
     }
     await runBusy('生成筛选缺口', async () => {
-      const batchCodes = await buildCombinedPatternShortageBatchInputResponsive(filteredPatternCombinedShortage.rows);
-      setBatchCodes(batchCodes);
+      const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);
+      if (!shortageBatch.colorCount) {
+        notify('合并制作库存充足', '当前筛选下没有需要补齐的合并缺口。', 'info');
+        return;
+      }
+      setBatchCodes(shortageBatch.batchCodes);
       setBatchDelta('');
       setTab('inventory');
       notify(
         '已填入筛选缺口',
-        `${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${filteredPatternCombinedShortage.colorCount} 色、共 ${filteredPatternCombinedShortage.missingTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个。`,
+        `${activePatternFilterLabel}${hasPatternSearch ? ` · ${patternSearchLabel}` : ''} · ${filteredPatternCombinedShortage.activePatternCount} 张可制作图纸，已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageBatch.shortageTotal} 个。`,
         'info',
       );
     });
@@ -3822,14 +3887,14 @@ export default function App() {
             </Text>
             {activeData.patterns.length ? (
               <Pressable
-                style={[styles.secondaryButton, (!filteredPatternCombinedShortage.rows.length || isBusy) && styles.disabledButton]}
-                disabled={!filteredPatternCombinedShortage.rows.length || isBusy}
+                style={[styles.secondaryButton, (!filteredPatternCombinedShortage.colorCount || isBusy) && styles.disabledButton]}
+                disabled={!filteredPatternCombinedShortage.colorCount || isBusy}
                 accessibilityRole="button"
                 accessibilityLabel="填入当前筛选图纸合并缺口到批量输入"
-                accessibilityState={{ disabled: !filteredPatternCombinedShortage.rows.length || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: !filteredPatternCombinedShortage.colorCount || isBusy, busy: isBusy }}
                 onPress={fillFilteredPatternShortageToBatch}
               >
-                <Text style={[styles.secondaryButtonText, (!filteredPatternCombinedShortage.rows.length || isBusy) && styles.disabledButtonText]}>
+                <Text style={[styles.secondaryButtonText, (!filteredPatternCombinedShortage.colorCount || isBusy) && styles.disabledButtonText]}>
                   补齐当前筛选缺口
                 </Text>
               </Pressable>
