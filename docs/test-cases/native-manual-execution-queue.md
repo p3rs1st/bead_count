@@ -25,6 +25,26 @@ Capture manifest missing artifacts: 129
    - Capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Required evidence:
+     - E1: Device or simulator platform and OS version
+     - E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition
+     - E3: Screenshot and UI hierarchy of pattern detail counts
+     - E4: Tester notes on responsiveness
+   - Steps to execute:
+     - S1: Run the Expo app on a native simulator or real device.
+     - S2: Open Patterns and choose the generated grid JPEG from the image picker.
+     - S3: Watch the import while recognition is running.
+     - S4: Open the imported pattern detail after success.
+   - Expected results:
+     - R1: A visible busy label appears while selecting or recognizing the image.
+     - R2: Recognition completes without an app freeze or native crash.
+     - R3: The result shows success with method or note for grid-color-count.
+     - R4: Recognized counts include F2=40, B2=30, and C5=15.
+   - Outcome notes to fill:
+     - Record the observed recognition method, including grid-color-count if the case passed.
+     - Record the expected counts exactly as F2=40, B2=30, and C5=15.
+     - Record the busy state, or explain why recognition completed too quickly to capture it.
+     - Record responsiveness notes during recognition.
 2. native-pattern-downloaded-webp
    - Category: native-pattern-import
    - Fixtures:
@@ -36,6 +56,26 @@ Capture manifest missing artifacts: 129
    - Capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Required evidence:
+     - E1: Device or simulator platform and OS version
+     - E2: Screenshot and UI hierarchy of picker WebP state
+     - E3: Screenshot and UI hierarchy of success or user-visible failure
+     - E4: Notes on picker WebP behavior
+     - E5: Tester notes on responsiveness
+   - Steps to execute:
+     - S1: Run the Expo app on a native simulator or real device.
+     - S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.
+     - S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.
+     - S4: Open the imported pattern detail if recognition succeeds.
+   - Expected results:
+     - R1: The picker path either imports successfully or produces a documented, user-visible failure.
+     - R2: If imported, recognition completes and the detail view shows the recognition method or note.
+     - R3: No silent hang occurs during native image normalization.
+   - Outcome notes to fill:
+     - Describe the native picker WebP behavior.
+     - Record the user-visible success or failure state.
+     - State that no silent hang occurred, or mark the case failed/blocked.
+     - Record responsiveness notes during image normalization or recognition.
 3. native-excel-import
    - Category: native-inventory-import
    - Fixtures:
@@ -49,6 +89,37 @@ Capture manifest missing artifacts: 129
    - Capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Required evidence:
+     - E1: Device or simulator platform and OS version
+     - E2: Screenshot and UI hierarchy before Excel import showing target inventory
+     - E3: Screenshot and UI hierarchy after main Excel import showing updated inventory
+     - E4: Screenshot and UI hierarchy showing missing, zero, and fractional rows ignored
+     - E5: Screenshot and UI hierarchy of empty Excel failure notice and unchanged inventory
+     - E6: Tester notes on DocumentPicker behavior and responsiveness
+   - Steps to execute:
+     - S1: Run the Expo app on a native simulator or real device.
+     - S2: Seed or create an account with F2, B2, and C5 inventory so import deltas can be checked before and after.
+     - S3: Open Data and import the main Excel delta fixture through the native document picker.
+     - S4: Confirm positive and negative deltas are applied and the visible completion notice reports three processed bead colors.
+     - S5: Import the missing-amount Excel fixture through the native document picker.
+     - S6: Confirm missing, zero, and fractional quantity rows are ignored while the valid B2 delta is applied.
+     - S7: Import the empty Excel fixture through the native document picker.
+     - S8: Confirm the empty-import friendly failure notice appears and inventory remains unchanged.
+   - Expected results:
+     - R1: A visible busy label appears while selecting or parsing Excel.
+     - R2: The main Excel import applies F2 +11, B2 +4, and C5 -2 to the active account.
+     - R3: The missing-amount Excel import only applies the valid B2 +6 row.
+     - R4: The empty Excel import fails with a visible actionable error.
+     - R5: Failed or ignored Excel rows do not create no-op inventory records.
+     - R6: The app clears busy state and remains responsive after each import.
+   - Outcome notes to fill:
+     - Record the target inventory before Excel import.
+     - Record the main Excel import completion notice and the three processed bead colors.
+     - Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.
+     - Record that missing, zero, and fractional Excel rows were ignored.
+     - Confirm the missing-amount workbook applied only the valid B2 +6 row.
+     - Record the empty Excel import failure notice and unchanged inventory.
+     - Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports.
 4. native-backup-import
    - Category: native-backup
    - Fixtures:
@@ -67,6 +138,59 @@ Capture manifest missing artifacts: 129
    - Capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Required evidence:
+     - E1: Device or simulator platform and OS version
+     - E2: Screenshot and UI hierarchy before import showing target account
+     - E3: Screenshot and UI hierarchy after import showing inventory or pattern merge
+     - E4: Screenshot and UI hierarchy of missing-pattern-image warning and retained pattern detail
+     - E5: Screenshot and UI hierarchy showing dirty backup sanitization results
+     - E6: Screenshot and UI hierarchy showing invalid non-ZIP backup failure result
+     - E7: Screenshot and UI hierarchy showing corrupt-manifest backup failure result
+     - E8: Screenshot and UI hierarchy showing missing-manifest backup failure result
+     - E9: Screenshot and UI hierarchy showing incompatible-version backup failure result
+     - E10: Screenshot and UI hierarchy of incomplete-backup failure notice
+     - E11: Tester notes on picker and responsiveness
+   - Steps to execute:
+     - S1: Run the Expo app on a native simulator or real device.
+     - S2: Create or switch to an account that does not already contain the backup data.
+     - S3: Open Data and import the backup ZIP fixture through the document picker.
+     - S4: Inspect inventory and imported pattern detail after merge.
+     - S5: Import the missing-pattern-image backup ZIP fixture through the document picker.
+     - S6: Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.
+     - S7: Import the dirty backup ZIP fixture through the document picker.
+     - S8: Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.
+     - S9: Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.
+     - S10: Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.
+     - S11: Import the incomplete backup ZIP fixture through the document picker.
+     - S12: Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged.
+   - Expected results:
+     - R1: A visible busy label appears while importing.
+     - R2: The backup import completes with a visible completion notice.
+     - R3: Inventory and patterns from the ZIP merge into the active account.
+     - R4: Other accounts remain isolated.
+     - R5: The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.
+     - R6: The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.
+     - R7: The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.
+     - R8: The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.
+     - R9: The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.
+     - R10: The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.
+     - R11: The incomplete backup fails with a visible friendly error.
+     - R12: The failed incomplete backup import does not change inventory, patterns, or the active account.
+   - Outcome notes to fill:
+     - Record the target account before import.
+     - Record the backup import completion notice.
+     - Describe the imported inventory or pattern merge result.
+     - State whether other accounts remained isolated.
+     - Record the missing-pattern-image backup warning and confirm the pattern detail remains available.
+     - State whether the missing image zoom entry is disabled.
+     - Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.
+     - Confirm the valid dirty backup pattern remains available after sanitization.
+     - Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.
+     - Record the corrupt-manifest backup parse failure notice and unchanged account data.
+     - Record the missing-manifest backup failure notice and unchanged account data.
+     - Record the incompatible-version backup failure notice and unchanged account data.
+     - Record the incomplete backup failure notice.
+     - State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure.
 5. native-export-share-sheets
    - Category: native-export
    - Fixtures: none
@@ -77,6 +201,29 @@ Capture manifest missing artifacts: 129
    - Capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Required evidence:
+     - E1: Device or simulator platform and OS version
+     - E2: Screenshot and UI hierarchy of inventory export native share sheet
+     - E3: Screenshot and UI hierarchy of backup export native share sheet
+     - E4: Screenshot and UI hierarchy of pattern export native share sheet
+     - E5: Screenshot and UI hierarchy of app completion notice after export
+     - E6: Notes listing all three export actions and return behavior
+   - Steps to execute:
+     - S1: Run the Expo app on a native simulator or real device with at least one recognized pattern.
+     - S2: Export inventory Excel from Data.
+     - S3: Export full backup ZIP from Data.
+     - S4: Export a pattern workbook from the pattern action panel.
+     - S5: Dismiss or complete each native share sheet.
+   - Expected results:
+     - R1: Each export opens a native share sheet when sharing is available.
+     - R2: Each export returns to the app without a crash.
+     - R3: The app shows a visible completion notice after the export action.
+   - Outcome notes to fill:
+     - List inventory export, backup export, and pattern export outcomes.
+     - Confirm the inventory export native share sheet opened and returned to the app.
+     - Confirm the backup export native share sheet opened and returned to the app.
+     - Confirm the pattern export native share sheet opened and returned to the app.
+     - Record the app completion notice after returning from export.
 6. native-runtime-responsiveness
    - Category: native-responsiveness
    - Fixtures:
@@ -89,6 +236,29 @@ Capture manifest missing artifacts: 129
    - Capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Required evidence:
+     - E1: Device or simulator platform and OS version
+     - E2: Screenshot or video and UI hierarchy of recognition responsiveness busy state
+     - E3: Gfxinfo artifact captured during recognition responsiveness
+     - E4: Screenshot or video and UI hierarchy of backup import responsiveness busy state
+     - E5: Gfxinfo artifact captured during backup import responsiveness
+     - E6: Video and UI hierarchy of backup export responsiveness busy state
+     - E7: Screenrecord status and gfxinfo artifact captured during backup export responsiveness
+     - E8: Notes for recognition, backup import, and backup export observed delay or duration, disabled conflicting buttons, and completion or failure feedback
+   - Steps to execute:
+     - S1: Run pattern recognition using the generated grid fixture.
+     - S2: Run backup import using the ZIP fixture.
+     - S3: Run backup export on a populated account.
+     - S4: During each operation, try switching tabs or tapping a disabled long-action button only after observing the busy state.
+   - Expected results:
+     - R1: Long actions show clear busy text and do not appear silently stuck.
+     - R2: The UI remains observably alive while work is pending.
+     - R3: Buttons that would conflict with the running action are disabled.
+     - R4: Completion or failure is surfaced in the app.
+   - Outcome notes to fill:
+     - Record recognition, backup import, and backup export responsiveness.
+     - Mention visible busy state and disabled conflicting buttons.
+     - Record completion or failure feedback and observed delay or duration.
 7. native-zoom-gesture
    - Category: native-gesture
    - Fixtures:
@@ -100,6 +270,28 @@ Capture manifest missing artifacts: 129
    - Capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Required evidence:
+     - E1: Device or simulator platform and OS version
+     - E2: Screenshot and UI hierarchy of full-screen viewer opened
+     - E3: Screenshot and UI hierarchy after pinch zoom changes image scale
+     - E4: Screenshot and UI hierarchy after dragging while zoomed
+     - E5: Screenshot and UI hierarchy after closing the viewer
+     - E6: Tester notes confirming pinch, drag, close-control behavior, and clipping or overlap observations
+   - Steps to execute:
+     - S1: Run the Expo app on a touch-capable native device or simulator.
+     - S2: Open a recognized pattern detail.
+     - S3: Open the full-screen image viewer.
+     - S4: Pinch zoom in and out, then drag the zoomed image.
+     - S5: Close the viewer.
+   - Expected results:
+     - R1: Pinch zoom changes image scale.
+     - R2: Dragging works while zoomed.
+     - R3: The close control remains usable and text does not overlap it.
+   - Outcome notes to fill:
+     - Confirm pinch zoom changed image scale.
+     - Confirm drag worked while zoomed.
+     - Confirm the close control remained usable.
+     - Record any native viewer clipping or overlap.
 8. human-visual-review
    - Category: manual-visual-review
    - Fixtures:
@@ -111,6 +303,28 @@ Capture manifest missing artifacts: 129
    - Capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: missing_evidence_files
+   - Required evidence:
+     - E1: Reviewer name
+     - E2: Review date
+     - E3: List of screenshot groups reviewed
+     - E4: Saved Web visual review reports
+     - E5: Native inventory screen screenshot or video and UI hierarchy
+     - E6: Native pattern detail screen screenshot or video and UI hierarchy
+     - E7: Native account/export screen screenshot or video and UI hierarchy
+     - E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity
+   - Steps to execute:
+     - S1: Open saved desktop and mobile screenshots under docs/test-cases/ui.
+     - S2: Inspect native screens used in the cases above.
+     - S3: Check for modern visual polish, readable hierarchy, obvious controls, and no incoherent overlap.
+     - S4: Record any UI issues that automation would not catch.
+   - Expected results:
+     - R1: Saved Web screenshots look polished and readable.
+     - R2: Native screens remain readable on the tested device or simulator.
+     - R3: No material text clipping, overlap, hidden controls, or confusing long-action state is observed.
+   - Outcome notes to fill:
+     - Record reviewer identity and review date.
+     - List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.
+     - State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity.
 
 ## Preparation
 

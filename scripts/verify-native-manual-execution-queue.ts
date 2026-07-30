@@ -383,6 +383,10 @@ const nextActions = caseQueue.map((manualCase) => ({
   missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
   missingRequiredStepCount: manualCase.missingRequiredStepCount,
   missingExpectedResultCount: manualCase.missingExpectedResultCount,
+  requiredEvidenceChecklist: manualCase.requiredEvidenceChecklist,
+  requiredStepChecklist: manualCase.requiredStepChecklist,
+  expectedResultChecklist: manualCase.expectedResultChecklist,
+  requiredOutcomeNotes: manualCase.requiredOutcomeNotes,
   nextCaptureCommand: manualCase.nextCaptureCommand,
   notesTemplate: manualCase.notesTemplate,
   readyForResultEntry: manualCase.readyForResultEntry,
@@ -438,6 +442,10 @@ for (const action of nextActions) {
   assert(action.missingRequiredEvidenceCount > 0, `${action.id} next action must still show missing required evidence`);
   assert(action.missingRequiredStepCount > 0, `${action.id} next action must still show missing required steps`);
   assert(action.missingExpectedResultCount > 0, `${action.id} next action must still show missing expected results`);
+  assert(action.requiredEvidenceChecklist.length > 0, `${action.id} next action must expose required evidence prompts`);
+  assert(action.requiredStepChecklist.length > 0, `${action.id} next action must expose required step prompts`);
+  assert(action.expectedResultChecklist.length > 0, `${action.id} next action must expose expected-result prompts`);
+  assert(action.requiredOutcomeNotes.length > 0, `${action.id} next action must expose outcome-note prompts`);
   assert(action.nextCaptureCommand.includes(`CASE_ID=${action.id}`), `${action.id} next action command must include CASE_ID`);
   assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next action must remain blocked by missing files`);
 }
@@ -473,6 +481,14 @@ const checklistLines = [
     `   - Capture: \`${action.nextCaptureCommand}\``,
     `   - Notes: \`${action.notesTemplate}\``,
     `   - Result entry: ${action.readyForResultEntry}`,
+    "   - Required evidence:",
+    ...action.requiredEvidenceChecklist.map((item) => `     - ${item}`),
+    "   - Steps to execute:",
+    ...action.requiredStepChecklist.map((item) => `     - ${item}`),
+    "   - Expected results:",
+    ...action.expectedResultChecklist.map((item) => `     - ${item}`),
+    "   - Outcome notes to fill:",
+    ...action.requiredOutcomeNotes.map((item) => `     - ${item}`),
   ]),
   "",
   "## Preparation",

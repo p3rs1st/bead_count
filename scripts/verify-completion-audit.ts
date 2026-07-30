@@ -2820,6 +2820,10 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredEvidenceCount: number;
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
+    requiredEvidenceChecklist: string[];
+    requiredStepChecklist: string[];
+    expectedResultChecklist: string[];
+    requiredOutcomeNotes: string[];
     nextCaptureCommand: string;
     notesTemplate: string;
     readyForResultEntry: string;
@@ -6178,7 +6182,16 @@ assert.equal(
   "native manual execution queue next actions must cover every case",
 );
 assert.deepEqual(
-  nativeManualExecutionQueueReport.nextActions.map(({ fixtureDetails, ...action }) => action),
+  nativeManualExecutionQueueReport.nextActions.map(
+    ({
+      fixtureDetails,
+      requiredEvidenceChecklist,
+      requiredStepChecklist,
+      expectedResultChecklist,
+      requiredOutcomeNotes,
+      ...action
+    }) => action,
+  ),
   nativeManualNextCaseActions,
   "native manual execution queue next actions must match evidence gap next-case actions",
 );
@@ -6293,6 +6306,30 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   });
   assert.deepEqual(queueCase.fixtureDetails, expectedFixtureDetails, `${queueCase.id} execution queue fixture details must match manual plan`);
   assert.deepEqual(nextAction.fixtureDetails, expectedFixtureDetails, `${queueCase.id} next action fixture details must match manual plan`);
+  assert.deepEqual(
+    nextAction.requiredEvidenceChecklist,
+    queueCase.requiredEvidenceChecklist,
+    `${queueCase.id} next action required evidence checklist must match queue case`,
+  );
+  assert.deepEqual(
+    nextAction.requiredStepChecklist,
+    queueCase.requiredStepChecklist,
+    `${queueCase.id} next action required step checklist must match queue case`,
+  );
+  assert.deepEqual(
+    nextAction.expectedResultChecklist,
+    queueCase.expectedResultChecklist,
+    `${queueCase.id} next action expected result checklist must match queue case`,
+  );
+  assert.deepEqual(
+    nextAction.requiredOutcomeNotes,
+    queueCase.requiredOutcomeNotes,
+    `${queueCase.id} next action required outcome notes must match queue case`,
+  );
+  assert(nextAction.requiredEvidenceChecklist.length > 0, `${queueCase.id} next action must expose required evidence checklist`);
+  assert(nextAction.requiredStepChecklist.length > 0, `${queueCase.id} next action must expose required step checklist`);
+  assert(nextAction.expectedResultChecklist.length > 0, `${queueCase.id} next action must expose expected result checklist`);
+  assert(nextAction.requiredOutcomeNotes.length > 0, `${queueCase.id} next action must expose outcome notes`);
   assert.equal(queueCase.requiredEvidenceCount, caseGap.requiredEvidenceCount, `${queueCase.id} execution queue required evidence mismatch`);
   assert.equal(queueCase.draftEvidenceCount, caseGap.draftEvidenceCount, `${queueCase.id} execution queue draft evidence mismatch`);
   assert.equal(queueCase.presentEvidenceCount, caseGap.presentEvidenceCount, `${queueCase.id} execution queue present evidence mismatch`);
@@ -6404,7 +6441,11 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
         `Capture manifest missing artifacts: ${queueCase.captureEvidenceManifestSummary.missingArtifactCount}`,
       ) &&
       nativeManualExecutionQueueChecklist.includes(`First capture command: \`${queueCase.nextCaptureCommand}\``) &&
-      nativeManualExecutionQueueChecklist.includes(`Notes template: \`${queueCase.notesTemplate}\``),
+      nativeManualExecutionQueueChecklist.includes(`Notes template: \`${queueCase.notesTemplate}\``) &&
+      nativeManualExecutionQueueChecklist.includes("   - Required evidence:") &&
+      nativeManualExecutionQueueChecklist.includes("   - Steps to execute:") &&
+      nativeManualExecutionQueueChecklist.includes("   - Expected results:") &&
+      nativeManualExecutionQueueChecklist.includes("   - Outcome notes to fill:"),
     `${queueCase.id} execution queue checklist entry is missing or stale`,
   );
   for (const fixture of expectedFixtureDetails) {
@@ -6465,6 +6506,12 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   }
   for (const resultPrompt of queueCase.expectedResultChecklist) {
     assert(nativeManualExecutionQueueChecklist.includes(resultPrompt), `${queueCase.id} execution queue checklist is missing expected result prompt`);
+  }
+  for (const evidencePrompt of queueCase.requiredEvidenceChecklist) {
+    assert(nativeManualExecutionQueueChecklist.includes(evidencePrompt), `${queueCase.id} execution queue checklist is missing evidence prompt`);
+  }
+  for (const outcomeNote of queueCase.requiredOutcomeNotes) {
+    assert(nativeManualExecutionQueueChecklist.includes(outcomeNote), `${queueCase.id} execution queue checklist is missing outcome note`);
   }
 }
 for (const command of nativeManualExecutionQueueReport.allCaptureCommands) {
