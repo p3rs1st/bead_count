@@ -1411,22 +1411,6 @@ export default function App() {
   const isPatternForceDeductDisabled = !patternAction || isBusy;
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
-  const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;
-  const deleteAccountData = deleteAccountTarget && state
-    ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
-    : null;
-  const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
-  const deleteAccountInventoryTotal = deleteAccountData?.inventory.reduce((sum, item) => sum + item.count, 0) ?? 0;
-  const deleteAccountPatternTotal = deleteAccountData ? totalPatternsBeads(deleteAccountData.patterns) : 0;
-  const deleteAccountImpactText = deleteAccountData
-    ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountInventoryTotal} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountPatternTotal} 个图纸用量。`
-    : '';
-  const accountSearchTerm = accountSearch.trim();
-  const normalizedAccountNameSearch = accountSearchTerm.toLowerCase();
-  const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
-  const normalizedAccountCocoSearch = normalizeCocoCode(accountSearchTerm);
-  const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
-  const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const accountCardSummaries = useMemo(() => {
     const summaries = new Map<string, ReturnType<typeof summarizeAccountCardData>>();
     if (!state) {
@@ -1437,6 +1421,21 @@ export default function App() {
     });
     return summaries;
   }, [state, lowStockTarget]);
+  const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;
+  const deleteAccountData = deleteAccountTarget && state
+    ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
+    : null;
+  const deleteAccountSummary = deleteAccountTarget ? accountCardSummaries.get(deleteAccountTarget.id) : undefined;
+  const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
+  const deleteAccountImpactText = deleteAccountData && deleteAccountSummary
+    ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountSummary.totalBeads} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountSummary.patternSummary.beadTotal} 个图纸用量。`
+    : '';
+  const accountSearchTerm = accountSearch.trim();
+  const normalizedAccountNameSearch = accountSearchTerm.toLowerCase();
+  const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
+  const normalizedAccountCocoSearch = normalizeCocoCode(accountSearchTerm);
+  const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
+  const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const filteredAccounts = useMemo(
     () => state?.accounts.filter((account) => {
       if (!hasAccountSearch) {
