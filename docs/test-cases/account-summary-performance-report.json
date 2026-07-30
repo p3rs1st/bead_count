@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T12:09:50.773Z",
+  "generatedAt": "2026-07-30T12:15:41.463Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "63dbf917adecba5ee3d596bbf106385559e118708b65d26f4b6cd04b5fb6007c"
+      "sha256": "498dacda6eac7ddaeca0e153b2587aa0bec66fd678d19d6cc7c4becf81f92930"
     },
     {
       "file": "App.tsx",
-      "sha256": "ed6da848798572e040bf3166adcc4d8a8320d080fd0721b489d391972cc76015"
+      "sha256": "f5ae68e75f8b55c738786dabba2195939d40dc716d1f3602ca192a190b91e378"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
@@ -27,11 +27,13 @@
     },
     {
       "id": "memoized-account-card-summaries",
-      "requirement": "Account list rows reuse memoized per-account summaries instead of scanning each account during JSX rendering.",
+      "requirement": "Account list rows reuse memoized per-account summaries and precomputed search matches instead of scanning each account during JSX rendering.",
       "evidence": [
         "accountCardSummaries is a useMemo keyed by state and lowStockTarget",
         "accountCardSummaries stores summarizeAccountCardData output by account id",
-        "account rows read totalBeads, patternSummary, and lowStock from accountCardSummary"
+        "account rows read totalBeads, patternSummary, and lowStock from accountCardSummary",
+        "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
+        "account rows read searchMatchText from the precomputed account row"
       ]
     },
     {
@@ -52,6 +54,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 24,
+  "checkedSnippetCount": 32,
   "limitation": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation."
 }

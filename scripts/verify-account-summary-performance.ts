@@ -53,11 +53,13 @@ const checks: Check[] = [
   },
   {
     id: "memoized-account-card-summaries",
-    requirement: "Account list rows reuse memoized per-account summaries instead of scanning each account during JSX rendering.",
+    requirement: "Account list rows reuse memoized per-account summaries and precomputed search matches instead of scanning each account during JSX rendering.",
     evidence: [
       "accountCardSummaries is a useMemo keyed by state and lowStockTarget",
       "accountCardSummaries stores summarizeAccountCardData output by account id",
       "account rows read totalBeads, patternSummary, and lowStock from accountCardSummary",
+      "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
+      "account rows read searchMatchText from the precomputed account row",
     ],
   },
   {
@@ -89,6 +91,12 @@ assertIncludes(appSource, "const accountCardSummaries = useMemo(() => {", "memoi
 assertIncludes(appSource, "const summaries = new Map<string, ReturnType<typeof summarizeAccountCardData>>();", "memoized account summaries");
 assertIncludes(appSource, "summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));", "memoized account summaries");
 assertIncludes(appSource, "}, [state, lowStockTarget]);", "memoized account summaries");
+assertIncludes(appSource, "const buildFilteredAccountRows = (", "precomputed account search rows");
+assertIncludes(appSource, "const searchMatchText = hasSearch", "precomputed account search rows");
+assertIncludes(appSource, "if (hasSearch && !searchMatchText) {", "precomputed account search rows");
+assertIncludes(appSource, "const filteredAccounts = useMemo(", "precomputed account search rows");
+assertIncludes(appSource, "() => buildFilteredAccountRows(", "precomputed account search rows");
+assertIncludes(appSource, "const { account, searchMatchText: accountSearchMatchText } = accountRow;", "precomputed account search rows");
 assertIncludes(appSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "account row summary reuse");
 assertIncludes(appSource, "if (!accountCardSummary) {\n                return null;\n              }", "account row summary reuse");
 assertIncludes(appSource, "const accountTotalBeads = accountCardSummary.totalBeads;", "account row summary reuse");
@@ -98,6 +106,8 @@ assertExcludes(appSource, "const summarizeLowStock = (inventory: AccountData['in
 assertExcludes(appSource, "const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);", "account render inventory total scan");
 assertExcludes(appSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "account render pattern summary scan");
 assertExcludes(appSource, "const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);", "account render low-stock scan");
+assertExcludes(appSource, "const filteredAccounts = useMemo(\n    () => state?.accounts.filter((account) => {", "old account filter scan");
+assertExcludes(appSource, "const accountSearchMatchText = hasAccountSearch\n                ? describeAccountSearchMatch(", "account render search scan");
 assertIncludes(patternSummaryVerifierSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "pattern summary verifier account path");
 assertIncludes(patternSummaryVerifierSource, "const accountPatternSummary = accountCardSummary.patternSummary;", "pattern summary verifier account path");
 assertIncludes(patternSummaryVerifierSource, "const accountLowStock = accountCardSummary.lowStock;", "pattern summary verifier account path");
@@ -111,7 +121,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 24,
+  checkedSnippetCount: 32,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

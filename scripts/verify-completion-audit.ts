@@ -1243,7 +1243,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "account search result cards explain whether the match came from the account name, inventory color, or pattern",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account search result cards show the matched account, inventory, or pattern source",
-    sourceCheckCount: 7,
+    sourceCheckCount: 9,
     reportCount: 2,
   },
   {

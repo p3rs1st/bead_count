@@ -1606,7 +1606,9 @@ const accountSearchMatchCoverage = {
     "matches.push(`库存 ${displayCode(matchedInventory.mard, matchedInventory.coco)}`);",
     "matches.push(`图纸 ${matchedPattern.name}`);",
     "return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';",
-    "const accountSearchMatchText = hasAccountSearch",
+    "const buildFilteredAccountRows = (",
+    "const searchMatchText = hasSearch",
+    "const { account, searchMatchText: accountSearchMatchText } = accountRow;",
     "styles.accountSearchMatchText",
   ],
 } as const;

@@ -663,6 +663,38 @@ const describeAccountSearchMatch = (
   return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';
 };
 
+const buildFilteredAccountRows = (
+  state: AppState | null,
+  searchTerm: string,
+  normalizedNameSearch: string,
+  normalizedMardSearch: string,
+  normalizedCocoSearch: string,
+) => {
+  if (!state) {
+    return [];
+  }
+  const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);
+  return state.accounts
+    .map((account) => {
+      const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
+      const searchMatchText = hasSearch
+        ? describeAccountSearchMatch(
+          account.name,
+          accountData,
+          searchTerm,
+          normalizedNameSearch,
+          normalizedMardSearch,
+          normalizedCocoSearch,
+        )
+        : '';
+      if (hasSearch && !searchMatchText) {
+        return null;
+      }
+      return { account, searchMatchText };
+    })
+    .filter((item): item is { account: AppState['accounts'][number]; searchMatchText: string } => Boolean(item));
+};
+
 const describePatternSearchMatch = (
   pattern: Pattern,
   searchTerm: string,
@@ -1674,27 +1706,14 @@ export default function App() {
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const filteredAccounts = useMemo(
-    () => state?.accounts.filter((account) => {
-      if (!hasAccountSearch) {
-        return true;
-      }
-      const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
-      return (
-        account.name.toLowerCase().includes(normalizedAccountNameSearch) ||
-        accountData.inventory.some((item) => (
-          normalizeMardCode(item.mard).includes(normalizedAccountMardSearch) ||
-          normalizeCocoCode(item.coco).includes(normalizedAccountCocoSearch)
-        )) ||
-        accountData.patterns.some((pattern) => (
-          pattern.name.toLowerCase().includes(normalizedAccountNameSearch) ||
-          pattern.beads.some((bead) => (
-            normalizeMardCode(bead.mard).includes(normalizedAccountMardSearch) ||
-            normalizeCocoCode(bead.coco).includes(normalizedAccountCocoSearch)
-          ))
-        ))
-      );
-    }) ?? [],
-    [state, hasAccountSearch, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch],
+    () => buildFilteredAccountRows(
+      state,
+      accountSearchTerm,
+      normalizedAccountNameSearch,
+      normalizedAccountMardSearch,
+      normalizedAccountCocoSearch,
+    ),
+    [state, accountSearchTerm, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch],
   );
   const accountSummaryText = state
     ? hasAccountSearch
@@ -4068,7 +4087,8 @@ export default function App() {
             </Text>
             {filteredAccounts.length ? (
               <View style={styles.accountList} accessibilityLabel="当前账号列表">
-                {filteredAccounts.map((account) => {
+                {filteredAccounts.map((accountRow) => {
+              const { account, searchMatchText: accountSearchMatchText } = accountRow;
               const isEditing = editingAccountId === account.id;
               const isRenameSaveDisabled = !editingAccountName.trim() || isBusy;
               const isOnlyAccount = state.accounts.length <= 1;
@@ -4081,16 +4101,6 @@ export default function App() {
               const accountPatternSummary = accountCardSummary.patternSummary;
               const accountLowStock = accountCardSummary.lowStock;
               const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
-              const accountSearchMatchText = hasAccountSearch
-                ? describeAccountSearchMatch(
-                  account.name,
-                  accountData,
-                  accountSearchTerm,
-                  normalizedAccountNameSearch,
-                  normalizedAccountMardSearch,
-                  normalizedAccountCocoSearch,
-                )
-                : '';
               const isActiveAccount = account.id === state.activeAccountId;
               return (
                 <View
