@@ -361,6 +361,12 @@ const checklistLines = [
   "",
   ...buildCommandBlock(preparationCommands),
   "",
+  "## All Capture Commands",
+  "",
+  "Run this full command list after preparation to collect every required native/manual capture label. The `Next Actions` section only shows the first missing command per case.",
+  "",
+  ...buildCommandBlock(allCaptureCommands),
+  "",
   "## Cases",
   "",
   ...caseQueue.flatMap((manualCase, index) => [
@@ -424,6 +430,7 @@ const report = {
     captureCommandCount: allCaptureCommands.length,
     nextActionCount: nextActions.length,
   },
+  allCaptureCommands,
   nextActions,
   preparationCommands,
   executionChecklist: {

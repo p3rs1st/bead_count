@@ -120,6 +120,44 @@ npm run test:native-result-draft
 npm run test:native-manual-evidence-gaps
 ```
 
+## All Capture Commands
+
+Run this full command list after preparation to collect every required native/manual capture label. The `Next Actions` section only shows the first missing command per case.
+
+```bash
+CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence
+CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
+CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence
+CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence
+CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence
+CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence
+CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence
+CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence
+CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence
+CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence
+CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence
+CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence
+CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence
+CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence
+CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence
+CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
+CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence
+CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence
+CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence
+CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence
+CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence
+CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
+CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
+```
+
 ## Cases
 
 ### 1. native-pattern-generated-grid

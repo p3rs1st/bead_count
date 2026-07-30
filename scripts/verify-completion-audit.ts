@@ -2759,6 +2759,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     captureCommandCount: number;
     nextActionCount: number;
   };
+  allCaptureCommands: string[];
   nextActions: Array<{
     id: string;
     category: string;
@@ -5814,6 +5815,16 @@ assert.equal(
   "native manual execution queue next action count must match case queue",
 );
 assert.equal(
+  nativeManualExecutionQueueReport.allCaptureCommands.length,
+  nativeManualExecutionQueueReport.totals.captureCommandCount,
+  "native manual execution queue all-capture command list must match queue total",
+);
+assert.deepEqual(
+  nativeManualExecutionQueueReport.allCaptureCommands,
+  nativeManualExecutionQueueReport.caseQueue.flatMap((queueCase) => queueCase.allCaptureCommands),
+  "native manual execution queue all-capture command list must flatten case commands in order",
+);
+assert.equal(
   nativeManualExecutionQueueReport.nextActions.length,
   nativeManualExecutionQueueReport.caseQueue.length,
   "native manual execution queue next actions must cover every case",
@@ -5873,6 +5884,8 @@ assert(
   nativeManualExecutionQueueChecklist.includes("# Native Manual Execution Queue") &&
     nativeManualExecutionQueueChecklist.includes("## Next Actions") &&
     nativeManualExecutionQueueChecklist.includes("## Preparation") &&
+    nativeManualExecutionQueueChecklist.includes("## All Capture Commands") &&
+    nativeManualExecutionQueueChecklist.includes("Run this full command list after preparation") &&
     nativeManualExecutionQueueChecklist.includes("## Cases") &&
     nativeManualExecutionQueueChecklist.includes("## Finalization") &&
     nativeManualExecutionQueueChecklist.includes(`Missing evidence files: ${nativeManualExecutionQueueReport.totals.missingEvidence}`) &&
@@ -5985,6 +5998,9 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   for (const resultPrompt of queueCase.expectedResultChecklist) {
     assert(nativeManualExecutionQueueChecklist.includes(resultPrompt), `${queueCase.id} execution queue checklist is missing expected result prompt`);
   }
+}
+for (const command of nativeManualExecutionQueueReport.allCaptureCommands) {
+  assert(nativeManualExecutionQueueChecklist.includes(command), `execution queue all-capture section is missing command: ${command}`);
 }
 assert(
   /does not execute native picker/.test(nativeManualExecutionQueueReport.limitation) &&
