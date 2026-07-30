@@ -63,6 +63,7 @@ const checks: Check[] = [
       "queryPatternDemand uses buildQueryPatternDemand to avoid chained full-list filter/map/reduce work while typing",
       "queryPatternDemand keeps only preview rows instead of sorting and storing the full matched pattern list",
       "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
+      "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
       "selected color and pattern detail rows read inventory count from activeInventoryCountMap",
     ],
   },
@@ -132,6 +133,11 @@ assertIncludes(appSource, "hiddenPatternCount: Math.max(0, patternCount - previe
 assertIncludes(appSource, "{queryPatternDemand.previewRows.map((item) => (", "query pattern demand UI");
 assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, delta);", "mapped inventory preview counts");
 assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
+assertIncludes(appSource, "const impactPreviewRows: BatchPreviewImpactRow[] = [];", "batch preview impact window");
+assertIncludes(appSource, "const insertIndex = impactPreviewRows.findIndex((item) => compareInventoryByMard(row, item) < 0);", "batch preview impact window");
+assertIncludes(appSource, "if (impactPreviewRows.length > batchImpactPreviewLimit)", "batch preview impact window");
+assertIncludes(appSource, "hiddenImpactCount: Math.max(0, count - impactPreviewRows.length),", "batch preview impact window");
+assertIncludes(appSource, "{batchPreview.impactPreviewRows.map((item) => (", "batch preview impact UI");
 assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');", "mapped selected color notice");
 assertIncludes(appSource, "const lowStockRows = lowStockReplenishRows;", "low stock action reuse");
 assertIncludes(appSource, "const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) =>", "low stock responsive batch helper");
@@ -163,6 +169,11 @@ assertExcludes(appSource, "const rows: Array<{ id: string; name: string; require
 assertExcludes(appSource, "rows.sort((left, right) => right.missing - left.missing || right.required - left.required || left.name.localeCompare(right.name));", "full query pattern demand sort");
 assertExcludes(appSource, "hiddenPatternCount: Math.max(0, rows.length - queryPatternDemandPreviewLimit),", "full query pattern demand rows");
 assertExcludes(appSource, "queryPatternDemand.rows.slice(0, queryPatternDemandPreviewLimit)", "full query pattern demand rows");
+assertExcludes(appSource, "const impactRows = Array.from(", "full batch preview impact rows");
+assertExcludes(appSource, "const actualTotalDelta = impactRows.reduce((sum, item) => sum + item.next - item.current, 0);", "full batch preview impact rows");
+assertExcludes(appSource, "hiddenImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.delta, 0),", "full batch preview impact rows");
+assertExcludes(appSource, "hiddenActualImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.next - item.current, 0),", "full batch preview impact rows");
+assertExcludes(appSource, "batchPreview.impactRows.slice(0, batchImpactPreviewLimit)", "full batch preview impact rows");
 assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
 assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "UI artifact verifier optimized snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
@@ -173,7 +184,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 64,
+  checkedSnippetCount: 73,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

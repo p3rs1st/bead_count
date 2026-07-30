@@ -43,6 +43,10 @@ type BatchPreview = {
   firstIgnoredLine: string;
   invalidSharedAmount: boolean;
 };
+type BatchPreviewImpactRow = BeadDelta & {
+  current: number;
+  next: number;
+};
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'inventory', label: '库存' },
@@ -1989,37 +1993,58 @@ export default function App() {
 
   const batchPreview = useMemo(() => {
     const preview = buildBatchPreview(batchCodes, batchDelta);
-    const impactRows = Array.from(
-      preview.deltas.reduce<Map<string, BeadDelta>>((rows, delta) => {
-        const key = `${delta.mard}::${delta.coco}`;
-        const existing = rows.get(key);
-        rows.set(key, {
-          ...delta,
-          delta: (existing?.delta ?? 0) + delta.delta,
-        });
-        return rows;
-      }, new Map()).values(),
-    )
-      .filter((delta) => delta.delta !== 0)
-      .sort(compareInventoryByMard)
-      .map((delta) => {
-        const current = getMappedInventoryCount(activeInventoryCountMap, delta);
-        return {
-          ...delta,
-          current,
-          next: Math.max(0, current + delta.delta),
-        };
+    const mergedDeltas = preview.deltas.reduce<Map<string, BeadDelta>>((rows, delta) => {
+      const key = `${delta.mard}::${delta.coco}`;
+      const existing = rows.get(key);
+      rows.set(key, {
+        ...delta,
+        delta: (existing?.delta ?? 0) + delta.delta,
       });
+      return rows;
+    }, new Map());
+    const impactPreviewRows: BatchPreviewImpactRow[] = [];
+    let count = 0;
+    let totalDelta = 0;
+    let actualTotalDelta = 0;
+    let hiddenImpactDelta = 0;
+    let hiddenActualImpactDelta = 0;
+    for (const delta of mergedDeltas.values()) {
+      if (delta.delta === 0) {
+        continue;
+      }
+      const current = getMappedInventoryCount(activeInventoryCountMap, delta);
+      const row = {
+        ...delta,
+        current,
+        next: Math.max(0, current + delta.delta),
+      };
+      const actualDelta = row.next - row.current;
+      count += 1;
+      totalDelta += row.delta;
+      actualTotalDelta += actualDelta;
+      const insertIndex = impactPreviewRows.findIndex((item) => compareInventoryByMard(row, item) < 0);
+      if (insertIndex === -1) {
+        impactPreviewRows.push(row);
+      } else {
+        impactPreviewRows.splice(insertIndex, 0, row);
+      }
+      if (impactPreviewRows.length > batchImpactPreviewLimit) {
+        const hiddenRow = impactPreviewRows.pop();
+        if (hiddenRow) {
+          hiddenImpactDelta += hiddenRow.delta;
+          hiddenActualImpactDelta += hiddenRow.next - hiddenRow.current;
+        }
+      }
+    }
     const previousTotal = totalBeads;
-    const actualTotalDelta = impactRows.reduce((sum, item) => sum + item.next - item.current, 0);
     return {
       ...preview,
-      impactRows,
-      hiddenImpactCount: Math.max(0, impactRows.length - batchImpactPreviewLimit),
-      hiddenImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.delta, 0),
-      hiddenActualImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.next - item.current, 0),
-      count: impactRows.length,
-      totalDelta: preview.deltas.reduce((sum, item) => sum + item.delta, 0),
+      impactPreviewRows,
+      hiddenImpactCount: Math.max(0, count - impactPreviewRows.length),
+      hiddenImpactDelta,
+      hiddenActualImpactDelta,
+      count,
+      totalDelta,
       actualTotalDelta,
       previousTotal,
       nextTotal: previousTotal + actualTotalDelta,
@@ -3512,9 +3537,9 @@ export default function App() {
                     库存总数 {batchPreview.previousTotal} → {batchPreview.nextTotal}
                   </Text>
                 ) : null}
-                {batchPreview.impactRows.length ? (
+                {batchPreview.impactPreviewRows.length ? (
                   <View style={styles.batchPreviewImpactList} accessibilityLabel="批量库存影响明细">
-                    {batchPreview.impactRows.slice(0, batchImpactPreviewLimit).map((item) => (
+                    {batchPreview.impactPreviewRows.map((item) => (
                       <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText}>
                         {displayCode(item.mard, item.coco)} 当前 {item.current} · {describePreviewImpact(item.delta, item.current, item.next)}
                       </Text>
