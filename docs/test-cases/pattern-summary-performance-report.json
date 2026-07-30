@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T13:37:53.984Z",
+  "generatedAt": "2026-07-30T13:45:06.997Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "1c2cca6ae5146032636fc877572f9dbeded9fb7eeb44d075fc5d343751f6c201"
+      "sha256": "d866d8433895b8c3c15de1ed12f2967c37dce51a9115ad423f53e3382a3ea7a9"
     },
     {
       "file": "App.tsx",
-      "sha256": "dd92198465c07b6814394521c7276ac1ccf8a8731c6f92993f3d90c6c97a50dc"
+      "sha256": "da9250a8b67698a0321bd2f19cba6883df3763b085fa0f9f6a0d34323f57bf73"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -58,7 +58,7 @@
         "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
         "pattern cards use a lightweight summary instead of building full shortage rows in render",
         "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
-        "deduct dialog preparation builds preview and shortage rows through a yielding helper after busy state is visible",
+        "deduct dialog preparation builds visible preview rows and shortage rows through a yielding helper after busy state is visible",
         "combined shortage fill builds batch text through a yielding helper after busy state is visible",
         "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
         "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths"
@@ -85,6 +85,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 101,
+  "checkedSnippetCount": 107,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

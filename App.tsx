@@ -129,7 +129,7 @@ const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
 
 type PatternShortageRows = ReturnType<typeof getPatternShortage>;
 type PatternActionPreview = {
-  rows: Array<{
+  previewRows: Array<{
     key: string;
     label: string;
     current: number;
@@ -137,6 +137,7 @@ type PatternActionPreview = {
     next: number;
     missing: number;
   }>;
+  hiddenRowCount: number;
   requestedTotal: number;
   actualDeductTotal: number;
   remainingTotal: number;
@@ -417,7 +418,7 @@ const buildPatternActionDialogDataResponsive = async (
   totalBeads: number,
 ): Promise<PatternActionDialogData> => {
   const sortedBeads = sortPatternBeadsByMard(pattern.beads);
-  const rows: PatternActionPreview['rows'] = [];
+  const previewRows: PatternActionPreview['previewRows'] = [];
   const shortage: PatternShortageRows = [];
   let requestedTotal = 0;
   let actualDeductTotal = 0;
@@ -430,14 +431,16 @@ const buildPatternActionDialogDataResponsive = async (
     const current = getMappedInventoryCount(inventoryMap, bead);
     const next = Math.max(0, current - bead.count);
     const missing = Math.max(0, bead.count - current);
-    rows.push({
-      key: bead.key,
-      label: displayCode(bead.mard, bead.coco),
-      current,
-      required: bead.count,
-      next,
-      missing,
-    });
+    if (previewRows.length < patternActionPreviewLimit) {
+      previewRows.push({
+        key: bead.key,
+        label: displayCode(bead.mard, bead.coco),
+        current,
+        required: bead.count,
+        next,
+        missing,
+      });
+    }
     requestedTotal += bead.count;
     actualDeductTotal += current - next;
     if (missing > 0) {
@@ -453,7 +456,8 @@ const buildPatternActionDialogDataResponsive = async (
     afterRefillTotal: totalBeads + shortageTotal,
     hiddenShortageCount: Math.max(0, shortage.length - patternActionShortagePreviewLimit),
     preview: {
-      rows,
+      previewRows,
+      hiddenRowCount: Math.max(0, sortedBeads.length - previewRows.length),
       requestedTotal,
       actualDeductTotal,
       remainingTotal: Math.max(0, totalBeads - actualDeductTotal),
@@ -4623,14 +4627,14 @@ export default function App() {
                 <Text style={styles.deductPreviewText}>
                   确认后会更新库存，并将图纸标记为已扣减。
                 </Text>
-                {patternActionPreview.rows.slice(0, patternActionPreviewLimit).map((item) => (
+                {patternActionPreview.previewRows.map((item) => (
                   <Text key={item.key} style={item.missing ? styles.deductPreviewWarningText : styles.deductPreviewText}>
                     {item.label} 当前 {item.current} · 需 {item.required} · 扣后 {item.next}
                   </Text>
                 ))}
-                {patternActionPreview.rows.length > patternActionPreviewLimit ? (
+                {patternActionPreview.hiddenRowCount ? (
                   <Text style={styles.deductPreviewText}>
-                    还有 {patternActionPreview.rows.length - patternActionPreviewLimit} 种颜色未展开，确认后会一并扣减。
+                    还有 {patternActionPreview.hiddenRowCount} 种颜色未展开，确认后会一并扣减。
                   </Text>
                 ) : null}
               </View>
