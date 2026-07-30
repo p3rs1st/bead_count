@@ -487,7 +487,9 @@ npm run test:native-manual-evidence-gaps
 
 ## All Capture Commands
 
-Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside `Next Actions` for execution without cross-referencing. To avoid copying commands one by one, run `bash docs/test-cases/native-manual-capture-commands.sh` for a dry run or `RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh` on a prepared device target.
+Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside `Next Actions` for execution without cross-referencing. To avoid copying commands one by one, first run `bash docs/test-cases/native-manual-capture-commands.sh` for a dry run, then run `RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh` to validate every matched command without adb capture, and only then run `RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh` on a prepared device target.
+
+The generated capture helper supports `CAPTURE_CASE_ID=<case-id>` and `CAPTURE_LABEL_FILTER=<label>` filters. Keep the dry-run, preflight-only, and execution filters identical so the command set you preflight is the command set you capture.
 
 ```bash
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence

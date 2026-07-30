@@ -7235,6 +7235,12 @@ assert(
     nativeManualExecutionQueueChecklist.includes("Run this full command list after preparation") &&
     nativeManualExecutionQueueChecklist.includes("per-case commands are also repeated inside `Next Actions`") &&
     nativeManualExecutionQueueChecklist.includes("bash docs/test-cases/native-manual-capture-commands.sh") &&
+    nativeManualExecutionQueueChecklist.includes(
+      "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+    ) &&
+    nativeManualExecutionQueueChecklist.includes("CAPTURE_CASE_ID=<case-id>") &&
+    nativeManualExecutionQueueChecklist.includes("CAPTURE_LABEL_FILTER=<label>") &&
+    nativeManualExecutionQueueChecklist.includes("the command set you preflight is the command set you capture") &&
     nativeManualExecutionQueueChecklist.includes("RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh") &&
     nativeManualExecutionQueueChecklist.includes("## Fixture Staging") &&
     nativeManualExecutionQueueChecklist.includes(`Fixture staging status: ${nativeFixtureStagingReport.status}`) &&

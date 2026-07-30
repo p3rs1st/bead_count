@@ -105,7 +105,23 @@ npm run test:native-manual-execution-queue
 
 This read-only report writes `docs/test-cases/native-manual-execution-queue-report.json`. It derives the preparation commands, every case capture command, the current first missing capture command, notes template, missing evidence counts, and finalization commands from the plan, pending result draft, evidence gap report, and handoff report. It does not execute picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows, does not edit `manual-native-results.json`, and must not be treated as completion evidence.
 
-10. When a manual case reaches a relevant screen, capture case-specific device artifacts:
+10. Generate and preflight the batch capture helper before collecting native evidence:
+
+```bash
+npm run test:native-manual-capture-commands
+bash docs/test-cases/native-manual-capture-commands.sh
+RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh
+```
+
+The dry run prints the matched command set without adb capture. The preflight-only mode runs `CAPTURE_VALIDATE_ONLY=1` for every matched command and exits before adb capture, so invalid `CASE_ID`, `CAPTURE_LABEL`, or missing required `CAPTURE_VIDEO=1` settings fail before any partial device evidence is collected. The helper also supports `CAPTURE_CASE_ID=<case-id>` and `CAPTURE_LABEL_FILTER=<label>`; keep the same filters for dry run, preflight-only, and execution so the command set you validate is the command set you capture.
+
+When the target is prepared and the matching manual screens are ready, run the same helper with execution enabled:
+
+```bash
+RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh
+```
+
+11. When a manual case reaches a relevant screen, capture case-specific device artifacts:
 
 ```bash
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
@@ -343,6 +359,7 @@ npm run test:native-result-readiness
 npm run test:native-result-readiness-negative
 npm run test:native-result-apply-negative
 npm run test:native-case-evidence
+npm run test:native-manual-capture-commands
 npm run test:native-manual-runbook
 npm run test:native-manual-handoff
 npm run test:native-manual-execution-queue

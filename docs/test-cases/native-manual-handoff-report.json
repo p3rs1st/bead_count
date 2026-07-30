@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T21:28:34.318Z",
+  "generatedAt": "2026-07-30T21:34:32.067Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-handoff.ts",
-      "sha256": "57f7d5f49d9457ff8a6f3d8fd7b272cf083534560680bd4c00dd78d8c6e6d580"
+      "sha256": "4602686a709f1e4d9e3741fc07ae5b18c47524d67c53c5e6d4fbbe21183783e4"
     },
     {
       "file": "package.json",
@@ -15,7 +15,7 @@
     },
     {
       "file": "scripts/verify-completion-audit.ts",
-      "sha256": "859049db3d90bbdc4802f26563611795abf65071998cf38061e1c244d5d31ac5"
+      "sha256": "3cf84ad542a835e52dd1fe0014a7251fb30d2c3c7785642d07cf53bc2709590e"
     },
     {
       "file": "scripts/verify-interactive-accessibility.ts",
@@ -51,7 +51,7 @@
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "4fa2afc54d75ca36f4d8773d6318d6a6923b8ae8fd630b4f4e1abcd5687cf2d0"
+      "sha256": "e752cd585e3fd9489de037cb8ae27ed6c66367138f24ce52ac685c185d18a7e6"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -79,7 +79,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "791d3f66500981755732370e3c20641c87b41fb603edfc41b8f76c1fcfed9098"
+      "sha256": "e011f93c4563169bfebbef4204ecab604dc7b949c68f8919d4897b2fe7253710"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -122,13 +122,17 @@
   "runbook": {
     "file": "docs/test-cases/native-manual-runbook.md",
     "report": "docs/test-cases/native-manual-runbook-report.json",
-    "commandCount": 18,
+    "commandCount": 22,
     "requiredCommands": [
       "npm run test:native-device-evidence",
       "npm run test:native-fixture-staging",
       "npm run test:native-app-launch-prep",
       "npm run test:native-case-evidence",
       "npm run test:native-manual-evidence-gaps",
+      "npm run test:native-manual-capture-commands",
+      "bash docs/test-cases/native-manual-capture-commands.sh",
+      "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "npm run test:native-result-draft",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",

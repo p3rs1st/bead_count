@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T21:28:34.027Z",
+  "generatedAt": "2026-07-30T21:34:31.776Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "d927464da72892bf2e74c8cbc09e5a64862bbd2ad639717c64aa5a1d2b92d3e3"
+      "sha256": "c77a985a87cf737b3f7d8b35ebe2e9d4f7bbc917aad2a2e3f15afb476aaf1c2a"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "791d3f66500981755732370e3c20641c87b41fb603edfc41b8f76c1fcfed9098"
+      "sha256": "e011f93c4563169bfebbef4204ecab604dc7b949c68f8919d4897b2fe7253710"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -139,6 +139,10 @@
       "npm run test:native-app-launch-prep",
       "npm run test:native-case-evidence",
       "npm run test:native-manual-evidence-gaps",
+      "npm run test:native-manual-capture-commands",
+      "bash docs/test-cases/native-manual-capture-commands.sh",
+      "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1 bash docs/test-cases/native-manual-capture-commands.sh",
+      "RUN_NATIVE_CAPTURE_COMMANDS=1 bash docs/test-cases/native-manual-capture-commands.sh",
       "npm run test:native-result-draft",
       "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
