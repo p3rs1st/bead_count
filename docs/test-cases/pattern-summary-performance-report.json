@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T15:34:17.840Z",
+  "generatedAt": "2026-07-30T15:44:29.049Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "843f19678656ab72116d4f17c4af8e64c267668d761c0a847d45e536dc1ba2c1"
+      "sha256": "a7c0ac59c38f6c465a4d180b355239d9f4c69e13e972deeb409af5bd9b3eb74c"
     },
     {
       "file": "App.tsx",
-      "sha256": "3e325ac7f9588e8cf048c6a8cbcc58459a1e90958b58f562e48dd7442e6d9f6f"
+      "sha256": "a316948d203dbade739b7ec8b4baa2ae4c29d1c89a4c6ffaf0c1a4d0cd26d117"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -70,9 +70,9 @@
       "id": "account-list-summary-reuse",
       "requirement": "Visible account cards use memoized summaries for their visible and accessibility summaries.",
       "evidence": [
-        "accountCardSummaries precomputes one summary per visible account",
-        "accountPatternSummary reads from accountCardSummary",
-        "account visible metadata reads beadTotal, ready, shortage, and deducted from accountPatternSummary",
+        "visibleAccountCards precomputes one card row per visible account",
+        "accountPatternSummary, lowStock, totalBeads, and accountSummaryHint read from visibleAccountCards",
+        "account visible metadata reads beadTotal, ready, shortage, and deducted from the precomputed card row",
         "delete-account impact summary is computed separately for the selected target",
         "old per-account summarizePatterns and summarizeLowStock calls are absent"
       ]

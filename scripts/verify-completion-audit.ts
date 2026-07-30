@@ -1011,7 +1011,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 69,
+    sourceCheckCount: 71,
   },
 ];
 const expectedBusyInteractionReportEvidence = [
@@ -1244,7 +1244,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "account search result cards explain whether the match came from the account name, inventory color, or pattern",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
     checkedItem: "account search result cards show the matched account, inventory, or pattern source",
-    sourceCheckCount: 9,
+    sourceCheckCount: 11,
     reportCount: 2,
   },
   {

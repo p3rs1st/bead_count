@@ -2024,15 +2024,30 @@ export default function App() {
   const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);
   const canShowMoreAccounts = hiddenFilteredAccountCount > 0;
   const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;
-  const accountCardSummaries = useMemo(() => {
-    const summaries = new Map<string, ReturnType<typeof summarizeAccountCardData>>();
+  const visibleAccountCards = useMemo(() => {
     if (!state) {
-      return summaries;
+      return [];
     }
-    visibleAccounts.forEach(({ account }) => {
-      summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));
+    const isOnlyAccount = state.accounts.length <= 1;
+    return visibleAccounts.map(({ account, searchMatchText }) => {
+      const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
+      const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);
+      const accountTotalBeads = accountCardSummary.totalBeads;
+      const accountPatternSummary = accountCardSummary.patternSummary;
+      const accountLowStock = accountCardSummary.lowStock;
+      const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
+      return {
+        account,
+        accountData,
+        accountTotalBeads,
+        accountPatternSummary,
+        accountLowStock,
+        accountSummaryHint,
+        searchMatchText,
+        isActiveAccount: account.id === state.activeAccountId,
+        isOnlyAccount,
+      };
     });
-    return summaries;
   }, [state, visibleAccounts, lowStockTarget]);
   const accountSummaryText = state
     ? hasAccountSearch
@@ -4420,21 +4435,19 @@ export default function App() {
             {filteredAccounts.length ? (
               <View style={styles.windowedListWrap}>
                 <View style={styles.accountList} accessibilityLabel="当前账号列表">
-                  {visibleAccounts.map((accountRow) => {
-              const { account, searchMatchText: accountSearchMatchText } = accountRow;
+                  {visibleAccountCards.map(({
+              account,
+              accountData,
+              accountTotalBeads,
+              accountPatternSummary,
+              accountLowStock,
+              accountSummaryHint,
+              searchMatchText: accountSearchMatchText,
+              isActiveAccount,
+              isOnlyAccount,
+            }) => {
               const isEditing = editingAccountId === account.id;
               const isRenameSaveDisabled = !editingAccountName.trim() || isBusy;
-              const isOnlyAccount = state.accounts.length <= 1;
-              const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
-              const accountCardSummary = accountCardSummaries.get(account.id);
-              if (!accountCardSummary) {
-                return null;
-              }
-              const accountTotalBeads = accountCardSummary.totalBeads;
-              const accountPatternSummary = accountCardSummary.patternSummary;
-              const accountLowStock = accountCardSummary.lowStock;
-              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
-              const isActiveAccount = account.id === state.activeAccountId;
               return (
                 <View
                   key={account.id}

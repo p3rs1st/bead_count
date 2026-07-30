@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T15:34:18.405Z",
+  "generatedAt": "2026-07-30T15:44:29.614Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-account-summary-performance.ts",
-      "sha256": "c22a5b2c187431fa4501d801aa6f509c2434765be9f0fe796b19f05fd8662010"
+      "sha256": "2db11f0391b84fe14a6eb10630d5a78c46db1a1416de6d95d4612ee1fd8db87d"
     },
     {
       "file": "App.tsx",
-      "sha256": "3e325ac7f9588e8cf048c6a8cbcc58459a1e90958b58f562e48dd7442e6d9f6f"
+      "sha256": "a316948d203dbade739b7ec8b4baa2ae4c29d1c89a4c6ffaf0c1a4d0cd26d117"
     },
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "843f19678656ab72116d4f17c4af8e64c267668d761c0a847d45e536dc1ba2c1"
+      "sha256": "a7c0ac59c38f6c465a4d180b355239d9f4c69e13e972deeb409af5bd9b3eb74c"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -31,12 +31,12 @@
     },
     {
       "id": "memoized-account-card-summaries",
-      "requirement": "Visible account list rows reuse memoized per-account summaries and precomputed search matches instead of scanning hidden accounts during JSX rendering.",
+      "requirement": "Visible account list rows reuse memoized per-account card rows and precomputed search matches instead of scanning hidden accounts or rebuilding summaries during JSX rendering.",
       "evidence": [
-        "accountCardSummaries is a useMemo keyed by state, visibleAccounts, and lowStockTarget",
-        "accountCardSummaries stores summarizeAccountCardData output only for visible account ids",
+        "visibleAccountCards is a useMemo keyed by state, visibleAccounts, and lowStockTarget",
+        "visibleAccountCards stores summarizeAccountCardData output, account data, hints, and status only for visible account ids",
         "active and delete account targets reuse accountById instead of repeated account array scans",
-        "account rows read totalBeads, patternSummary, and lowStock from accountCardSummary",
+        "account rows read totalBeads, patternSummary, lowStock, and accountSummaryHint from precomputed visible account card rows",
         "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
         "account rows read searchMatchText from the precomputed account row"
       ]
@@ -56,8 +56,8 @@
       "evidence": [
         "account list has initial and incremental visible-count constants",
         "visibleAccounts slices filteredAccounts by visibleAccountCount",
-        "account JSX renders visibleAccounts instead of filteredAccounts",
-        "accountCardSummaries summarizes visibleAccounts instead of all state.accounts",
+        "account JSX renders visibleAccountCards instead of filteredAccounts",
+        "visibleAccountCards summarizes visibleAccounts instead of all state.accounts",
         "delete-account impact summary is computed only for the selected delete target",
         "show-more and collapse controls expose remaining account counts",
         "Web UI tests cover account list expansion and collapse with more than the initial visible count"
@@ -65,13 +65,13 @@
     },
     {
       "id": "pattern-verifier-updated",
-      "requirement": "The existing pattern summary verifier now pins account cards to the memoized account summary path.",
+      "requirement": "The existing pattern summary verifier now pins account cards to the memoized account card row path.",
       "evidence": [
-        "verify-pattern-summary-performance expects accountCardSummary fields",
+        "verify-pattern-summary-performance expects visibleAccountCards fields",
         "verify-pattern-summary-performance rejects old per-account summary calls"
       ]
     }
   ],
-  "checkedSnippetCount": 65,
+  "checkedSnippetCount": 70,
   "limitation": "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation."
 }

@@ -96,9 +96,9 @@ const checks: Check[] = [
     id: "account-list-summary-reuse",
     requirement: "Visible account cards use memoized summaries for their visible and accessibility summaries.",
     evidence: [
-      "accountCardSummaries precomputes one summary per visible account",
-      "accountPatternSummary reads from accountCardSummary",
-      "account visible metadata reads beadTotal, ready, shortage, and deducted from accountPatternSummary",
+      "visibleAccountCards precomputes one card row per visible account",
+      "accountPatternSummary, lowStock, totalBeads, and accountSummaryHint read from visibleAccountCards",
+      "account visible metadata reads beadTotal, ready, shortage, and deducted from the precomputed card row",
       "delete-account impact summary is computed separately for the selected target",
       "old per-account summarizePatterns and summarizeLowStock calls are absent",
     ],
@@ -253,27 +253,30 @@ assertExcludes(appSource, "getInventoryCount(activeData.inventory, bead)", "patt
 assertExcludes(appSource, "const patternActionShortage = patternAction ? getPatternShortageFromMap(activeInventoryCountMap, patternAction.beads) : [];", "synchronous pattern action shortage");
 assertExcludes(appSource, "const patternActionPreview = useMemo(() => {\n    if (!patternAction)", "synchronous pattern action preview");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, pattern.beads)", "pattern card and action shortage");
-assertIncludes(appSource, "const accountCardSummaries = useMemo(() => {", "account list summary");
+assertIncludes(appSource, "const visibleAccountCards = useMemo(() => {", "account list summary");
+assertIncludes(appSource, "return visibleAccounts.map(({ account, searchMatchText }) => {", "account list summary");
+assertIncludes(appSource, "const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);", "account list summary");
+assertIncludes(appSource, "const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "account list summary");
 assertExcludes(appSource, "const rows: PatternActionPreview['rows'] = [];", "full pattern action preview rows");
 assertExcludes(appSource, "patternActionPreview.rows.slice(0, patternActionPreviewLimit)", "full pattern action preview rows");
 assertExcludes(appSource, "patternActionPreview.rows.length - patternActionPreviewLimit", "full pattern action preview rows");
 assertExcludes(appSource, "patternActionShortage.slice(0, patternActionShortagePreviewLimit)", "full pattern action shortage preview rows");
 assertExcludes(appSource, "{patternActionShortage.length ? (", "render-time pattern action shortage length");
-assertIncludes(appSource, "visibleAccounts.forEach(({ account }) => {", "account list summary");
-assertIncludes(appSource, "summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));", "account list summary");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget]);", "account list summary");
 assertIncludes(appSource, "const deleteAccountSummary = useMemo(", "delete account target summary");
 assertIncludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary");
-assertIncludes(appSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "account list summary");
-assertIncludes(appSource, "if (!accountCardSummary) {\n                return null;\n              }", "account list summary");
-assertIncludes(appSource, "const accountTotalBeads = accountCardSummary.totalBeads;", "account list summary");
-assertIncludes(appSource, "const accountPatternSummary = accountCardSummary.patternSummary;", "account list summary");
-assertIncludes(appSource, "const accountLowStock = accountCardSummary.lowStock;", "account list summary");
+assertIncludes(appSource, "{visibleAccountCards.map(({", "account list summary");
+assertIncludes(appSource, "accountTotalBeads,", "account list summary");
+assertIncludes(appSource, "accountPatternSummary,", "account list summary");
+assertIncludes(appSource, "accountLowStock,", "account list summary");
+assertIncludes(appSource, "accountSummaryHint,", "account list summary");
 assertIncludes(appSource, "图纸用量 ${accountPatternSummary.beadTotal} 个", "account list summary");
 assertIncludes(appSource, "可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张", "account accessibility summary");
 assertIncludes(appSource, "可开工 {accountPatternSummary.ready} 张 · 需补货 {accountPatternSummary.shortage} 张 · 已扣减 {accountPatternSummary.deducted} 张", "account visible summary");
 assertExcludes(appSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "account list summary");
 assertExcludes(appSource, "const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);", "account list summary");
+assertExcludes(appSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "account list summary");
+assertExcludes(appSource, "const accountLowStock = accountCardSummary.lowStock;\n              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "account list summary");
 assertExcludes(appSource, "state.accounts.forEach((account) => {\n      summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));\n    });", "all account summary precompute");
 assertExcludes(appSource, "const accountReadyPatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready'", "account list summary");
 assertExcludes(appSource, "const accountShortagePatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage'", "account list summary");

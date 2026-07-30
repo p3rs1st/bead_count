@@ -55,12 +55,12 @@ const checks: Check[] = [
   },
   {
     id: "memoized-account-card-summaries",
-    requirement: "Visible account list rows reuse memoized per-account summaries and precomputed search matches instead of scanning hidden accounts during JSX rendering.",
+    requirement: "Visible account list rows reuse memoized per-account card rows and precomputed search matches instead of scanning hidden accounts or rebuilding summaries during JSX rendering.",
     evidence: [
-      "accountCardSummaries is a useMemo keyed by state, visibleAccounts, and lowStockTarget",
-      "accountCardSummaries stores summarizeAccountCardData output only for visible account ids",
+      "visibleAccountCards is a useMemo keyed by state, visibleAccounts, and lowStockTarget",
+      "visibleAccountCards stores summarizeAccountCardData output, account data, hints, and status only for visible account ids",
       "active and delete account targets reuse accountById instead of repeated account array scans",
-      "account rows read totalBeads, patternSummary, and lowStock from accountCardSummary",
+      "account rows read totalBeads, patternSummary, lowStock, and accountSummaryHint from precomputed visible account card rows",
       "buildFilteredAccountRows filters accounts and prepares searchMatchText before rendering",
       "account rows read searchMatchText from the precomputed account row",
     ],
@@ -80,8 +80,8 @@ const checks: Check[] = [
     evidence: [
       "account list has initial and incremental visible-count constants",
       "visibleAccounts slices filteredAccounts by visibleAccountCount",
-      "account JSX renders visibleAccounts instead of filteredAccounts",
-      "accountCardSummaries summarizes visibleAccounts instead of all state.accounts",
+      "account JSX renders visibleAccountCards instead of filteredAccounts",
+      "visibleAccountCards summarizes visibleAccounts instead of all state.accounts",
       "delete-account impact summary is computed only for the selected delete target",
       "show-more and collapse controls expose remaining account counts",
       "Web UI tests cover account list expansion and collapse with more than the initial visible count",
@@ -89,9 +89,9 @@ const checks: Check[] = [
   },
   {
     id: "pattern-verifier-updated",
-    requirement: "The existing pattern summary verifier now pins account cards to the memoized account summary path.",
+    requirement: "The existing pattern summary verifier now pins account cards to the memoized account card row path.",
     evidence: [
-      "verify-pattern-summary-performance expects accountCardSummary fields",
+      "verify-pattern-summary-performance expects visibleAccountCards fields",
       "verify-pattern-summary-performance rejects old per-account summary calls",
     ],
   },
@@ -103,11 +103,14 @@ assertIncludes(appSource, "summary.lowStockCount += 1;", "account summary helper
 assertIncludes(appSource, "summary.lowStockReplenish += Math.max(0, lowStockTarget - item.count);", "account summary helper");
 assertIncludes(appSource, "const inventoryCountMap = buildInventoryCountMap(data.inventory);", "account summary helper");
 assertIncludes(appSource, "const patternSummary = summarizePatternsFromMap(data.patterns, inventoryCountMap);", "account summary helper");
-assertIncludes(appSource, "const accountCardSummaries = useMemo(() => {", "memoized account summaries");
-assertIncludes(appSource, "const summaries = new Map<string, ReturnType<typeof summarizeAccountCardData>>();", "memoized account summaries");
-assertIncludes(appSource, "visibleAccounts.forEach(({ account }) => {", "visible account summaries");
-assertIncludes(appSource, "summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));", "visible account summaries");
-assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget]);", "visible account summaries");
+assertIncludes(appSource, "const visibleAccountCards = useMemo(() => {", "memoized account card rows");
+assertIncludes(appSource, "return visibleAccounts.map(({ account, searchMatchText }) => {", "memoized account card rows");
+assertIncludes(appSource, "const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);", "memoized account card rows");
+assertIncludes(appSource, "const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "memoized account card rows");
+assertIncludes(appSource, "searchMatchText,", "memoized account card rows");
+assertIncludes(appSource, "isActiveAccount: account.id === state.activeAccountId,", "memoized account card rows");
+assertIncludes(appSource, "isOnlyAccount,", "memoized account card rows");
+assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget]);", "memoized account card rows");
 assertIncludes(appSource, "const accountById = useMemo(", "memoized account id map");
 assertIncludes(appSource, "() => new Map((state?.accounts ?? []).map((account) => [account.id, account]))", "memoized account id map");
 assertIncludes(appSource, "const activeAccount = accountById.get(activeAccountId);", "memoized account id map");
@@ -131,31 +134,34 @@ assertIncludes(appSource, "const canShowMoreAccounts = hiddenFilteredAccountCoun
 assertIncludes(appSource, "const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
 assertIncludes(appSource, "setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));", "account list windowing");
 assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");
-assertIncludes(appSource, "{visibleAccounts.map((accountRow) => {", "account list windowing");
+assertIncludes(appSource, "{visibleAccountCards.map(({", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel=\"当前账号列表显示控制\"", "account list windowing");
 assertIncludes(appSource, "已显示 {visibleAccounts.length} / {filteredAccounts.length} 个账号", "account list windowing");
 assertIncludes(appSource, "显示更多账号，剩余 ${hiddenFilteredAccountCount} 个", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel=\"收起账号列表\"", "account list windowing");
-assertIncludes(appSource, "const { account, searchMatchText: accountSearchMatchText } = accountRow;", "precomputed account search rows");
-assertIncludes(appSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "account row summary reuse");
-assertIncludes(appSource, "if (!accountCardSummary) {\n                return null;\n              }", "account row summary reuse");
-assertIncludes(appSource, "const accountTotalBeads = accountCardSummary.totalBeads;", "account row summary reuse");
-assertIncludes(appSource, "const accountPatternSummary = accountCardSummary.patternSummary;", "account row summary reuse");
-assertIncludes(appSource, "const accountLowStock = accountCardSummary.lowStock;", "account row summary reuse");
+assertIncludes(appSource, "searchMatchText: accountSearchMatchText,", "precomputed account search rows");
+assertIncludes(appSource, "accountTotalBeads,", "account row summary reuse");
+assertIncludes(appSource, "accountPatternSummary,", "account row summary reuse");
+assertIncludes(appSource, "accountLowStock,", "account row summary reuse");
+assertIncludes(appSource, "accountSummaryHint,", "account row summary reuse");
 assertExcludes(appSource, "const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: number)", "old low-stock helper");
 assertExcludes(appSource, "const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);", "account render inventory total scan");
 assertExcludes(appSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "account render pattern summary scan");
 assertExcludes(appSource, "const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);", "account render low-stock scan");
+assertExcludes(appSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "account render summary map lookup");
+assertExcludes(appSource, "const accountLowStock = accountCardSummary.lowStock;\n              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "account render hint build");
 assertExcludes(appSource, "const activeAccount = state?.accounts.find((account) => account.id === activeAccountId);", "old active account lookup");
 assertExcludes(appSource, "const deleteAccountTarget = state?.accounts.find((account) => account.id === deleteAccountId) ?? null;", "old delete account lookup");
 assertExcludes(appSource, "state.accounts.forEach((account) => {\n      summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));\n    });", "all account summary precompute");
 assertExcludes(appSource, "const filteredAccounts = useMemo(\n    () => state?.accounts.filter((account) => {", "old account filter scan");
 assertExcludes(appSource, "const accountSearchMatchText = hasAccountSearch\n                ? describeAccountSearchMatch(", "account render search scan");
 assertExcludes(appSource, "{filteredAccounts.map((accountRow) => {", "account list full render");
-assertIncludes(patternSummaryVerifierSource, "const accountCardSummary = accountCardSummaries.get(account.id);", "pattern summary verifier account path");
-assertIncludes(patternSummaryVerifierSource, "const accountPatternSummary = accountCardSummary.patternSummary;", "pattern summary verifier account path");
-assertIncludes(patternSummaryVerifierSource, "const accountLowStock = accountCardSummary.lowStock;", "pattern summary verifier account path");
-assertIncludes(patternSummaryVerifierSource, "const accountTotalBeads = accountCardSummary.totalBeads;", "pattern summary verifier account path");
+assertIncludes(patternSummaryVerifierSource, "const visibleAccountCards = useMemo(() => {", "pattern summary verifier account path");
+assertIncludes(patternSummaryVerifierSource, "const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存", "pattern summary verifier account path");
+assertIncludes(patternSummaryVerifierSource, "{visibleAccountCards.map(({", "pattern summary verifier account path");
+assertIncludes(patternSummaryVerifierSource, "accountPatternSummary,", "pattern summary verifier account path");
+assertIncludes(patternSummaryVerifierSource, "accountLowStock,", "pattern summary verifier account path");
+assertIncludes(patternSummaryVerifierSource, "accountTotalBeads,", "pattern summary verifier account path");
 assertIncludes(patternSummaryVerifierSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "pattern summary verifier old path guard");
 assertIncludes(patternSummaryVerifierSource, "const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);", "pattern summary verifier old path guard");
 assertIncludes(webTestSource, 'await expect(accountDisplayControls).toContainText("已显示 12 / 14 个账号");', "web account windowing coverage");
@@ -169,7 +175,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 65,
+  checkedSnippetCount: 70,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
