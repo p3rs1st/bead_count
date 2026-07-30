@@ -139,6 +139,12 @@ assert(appSource.includes("editable={!disabled}"), "ColorCodeInput inputs must b
 assert(appSource.includes("accessibilityState={{ disabled: disabled, busy: disabled }}"), "ColorCodeInput inputs must expose disabled accessibility state");
 assert(appSource.includes("onFocus={disabled ? undefined : onFocus}"), "ColorCodeInput must suppress focus-open behavior while disabled");
 assert(appSource.includes("{focused && !disabled ? ("), "ColorCodeInput dropdown must stay closed while disabled");
+assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "ColorCodeInput must keep a dedicated color-code keyboard type");
+assert.equal(
+  (appSource.match(/keyboardType=\{colorCodeKeyboard\}/gu) ?? []).length,
+  2,
+  "ColorCodeInput main and dropdown inputs must use the color-code keyboard",
+);
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
 
 const report = {
@@ -149,12 +155,17 @@ const report = {
   checkedInputs,
   checkedColorCodeInputCount: checkedColorCodeInputs.length,
   checkedColorCodeInputs,
+  colorCodeKeyboard: {
+    type: "numbers-and-punctuation",
+    inputCount: 2,
+  },
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
     "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
     "ColorCodeInput call sites pass busy state through the disabled prop",
     "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
+    "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",

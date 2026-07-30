@@ -78,6 +78,7 @@ const INVENTORY_FILTERS: { key: InventoryFilter; label: string; accessibilityLab
 ];
 
 const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
+const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';
 const androidStatusBarInset = Platform.OS === 'android' ? NativeStatusBar.currentHeight ?? 0 : 0;
 const bottomSafeInset = Platform.OS === 'ios' ? 22 : 10;
 const bottomTabsHeight = 72 + bottomSafeInset;
@@ -1498,6 +1499,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
         onBlur={onBlur}
         autoCorrect={false}
         autoCapitalize="characters"
+        keyboardType={colorCodeKeyboard}
       />
       {focused && !disabled ? (
         <View style={styles.dropdownPanel}>
@@ -1512,6 +1514,7 @@ function ColorCodeInput({ label, accessibilityLabel, value, options, focused, di
             accessibilityState={{ disabled: disabled, busy: disabled }}
             autoCorrect={false}
             autoCapitalize="characters"
+            keyboardType={colorCodeKeyboard}
           />
           <ScrollView keyboardShouldPersistTaps="handled" style={styles.suggestionMenu}>
             {suggestions.length ? suggestions.map((option) => (

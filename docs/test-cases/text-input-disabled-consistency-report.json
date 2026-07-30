@@ -1,75 +1,75 @@
 {
-  "generatedAt": "2026-07-30T19:27:18.390Z",
+  "generatedAt": "2026-07-30T19:31:30.573Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "77738dce8675bab08f5afbd6e00891518012d2373a6c171a3efdf8027ee3c25d"
+      "sha256": "187acfaa011900fee12b5c976c81236146a6f9c43ea6235bbdde0714d5c182ec"
     },
     {
       "file": "App.tsx",
-      "sha256": "dd5f6f5589b9bb8f5cb006978d77bc2980d6c5e1ed667738f4a09a46fc0b75c3"
+      "sha256": "dac80492f94a7075fa19f0cb601fca8c0cfb8b5b0cf0dca53e92bdc0bc8ab65a"
     }
   ],
   "checkedInputCount": 12,
   "checkedInputs": [
     {
-      "line": 1489,
+      "line": 1490,
       "label": "accessibilityLabel",
       "disabledCondition": "disabled"
     },
     {
-      "line": 1505,
+      "line": 1507,
       "label": "`${accessibilityLabel}搜索`",
       "disabledCondition": "disabled"
     },
     {
-      "line": 3760,
+      "line": 3763,
       "label": "单色增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 3930,
+      "line": 3933,
       "label": "批量增删颜色列表",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 3984,
+      "line": 3987,
       "label": "批量同增删数量",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4040,
+      "line": 4043,
       "label": "低库存补货目标",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4134,
+      "line": 4137,
       "label": "搜索库存色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4242,
+      "line": 4245,
       "label": "图纸名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4314,
+      "line": 4317,
       "label": "搜索图纸或色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4639,
+      "line": 4642,
       "label": "搜索账号、库存或图纸",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4698,
+      "line": 4701,
       "label": "重命名账号名称",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 4853,
+      "line": 4856,
       "label": "新账号名称",
       "disabledCondition": "isBusy"
     }
@@ -77,32 +77,37 @@
   "checkedColorCodeInputCount": 4,
   "checkedColorCodeInputs": [
     {
-      "line": 3736,
+      "line": 3739,
       "label": "单色 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 3747,
+      "line": 3750,
       "label": "单色 COCO 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 3806,
+      "line": 3809,
       "label": "查询 MARD 色号",
       "disabledCondition": "isBusy"
     },
     {
-      "line": 3817,
+      "line": 3820,
       "label": "查询 COCO 色号",
       "disabledCondition": "isBusy"
     }
   ],
+  "colorCodeKeyboard": {
+    "type": "numbers-and-punctuation",
+    "inputCount": 2
+  },
   "assertions": [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
     "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
     "ColorCodeInput call sites pass busy state through the disabled prop",
-    "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned"
+    "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
+    "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes"
   ],
   "limitation": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
 }

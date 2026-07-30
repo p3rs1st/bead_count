@@ -2168,6 +2168,10 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     label: string;
     disabledCondition: string;
   }>;
+  colorCodeKeyboard: {
+    type: string;
+    inputCount: number;
+  };
   assertions: string[];
   limitation: string;
 };
@@ -4621,6 +4625,11 @@ assert.equal(
   textInputDisabledConsistencyReport.checkedColorCodeInputs.length,
   "TextInput disabled-state consistency report count must match checked ColorCodeInput call sites",
 );
+assert.deepEqual(
+  textInputDisabledConsistencyReport.colorCodeKeyboard,
+  { type: "numbers-and-punctuation", inputCount: 2 },
+  "TextInput disabled-state consistency report must pin ColorCodeInput keyboard ergonomics",
+);
 assert(
   textInputDisabledConsistencyReport.assertions.includes(
     "busy-disabled TextInput controls share the same visual disabled style",
@@ -4636,8 +4645,11 @@ assert(
     ) &&
     textInputDisabledConsistencyReport.assertions.includes(
       "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
+    ) &&
+    textInputDisabledConsistencyReport.assertions.includes(
+      "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
     ),
-  "TextInput disabled-state consistency report must keep visual, editable, accessibility, and ColorCodeInput assertions",
+  "TextInput disabled-state consistency report must keep visual, editable, accessibility, keyboard, and ColorCodeInput assertions",
 );
 assert(
   /does not execute native keyboard focus or device accessibility review/.test(
@@ -10281,6 +10293,7 @@ const report = {
     textInputDisabledConsistency: {
       checkedInputCount: textInputDisabledConsistencyReport.checkedInputCount,
       checkedColorCodeInputCount: textInputDisabledConsistencyReport.checkedColorCodeInputCount,
+      colorCodeKeyboard: textInputDisabledConsistencyReport.colorCodeKeyboard,
       assertions: textInputDisabledConsistencyReport.assertions,
       limitation: textInputDisabledConsistencyReport.limitation,
     },
