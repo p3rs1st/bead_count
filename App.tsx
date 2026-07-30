@@ -1633,6 +1633,10 @@ export default function App() {
 
   const queryColor = findPaletteColorByMard(queryMard) ?? findPaletteColorByCoco(queryCoco);
   const hasQueryInput = Boolean(queryMard.trim() || queryCoco.trim());
+  const activePatternById = useMemo(
+    () => new Map(activeData.patterns.map((pattern) => [pattern.id, pattern])),
+    [activeData.patterns],
+  );
   const queryResultLabel = queryColor
     ? `${queryColor.mard} / ${queryColor.coco}`
     : hasQueryInput
@@ -1680,9 +1684,9 @@ export default function App() {
     };
   }, [activeInventoryCountMap, singleMard, singleCoco, singleDelta, totalBeads]);
   const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
-  const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
+  const patternAction = patternActionId ? activePatternById.get(patternActionId) ?? null : null;
   const patternActionData = patternActionDialogData?.patternId === patternActionId ? patternActionDialogData : null;
-  const rollbackPatternTarget = activeData.patterns.find((pattern) => pattern.id === rollbackPatternId) ?? null;
+  const rollbackPatternTarget = rollbackPatternId ? activePatternById.get(rollbackPatternId) ?? null : null;
   const rollbackPatternImpactText = useMemo(() => {
     if (!rollbackPatternTarget) {
       return "";
@@ -1690,7 +1694,7 @@ export default function App() {
     const rollbackColorCount = rollbackPatternTarget.deductedDeltas?.length || rollbackPatternTarget.beads.length;
     return `将恢复该图纸上次实际扣减的库存，预计涉及 ${rollbackColorCount} 色。`;
   }, [rollbackPatternTarget]);
-  const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;
+  const deletePatternTarget = deletePatternId ? activePatternById.get(deletePatternId) ?? null : null;
   const deletePatternImpactText = useMemo(() => {
     if (!deletePatternTarget) {
       return "";

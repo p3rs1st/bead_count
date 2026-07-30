@@ -80,6 +80,7 @@ const checks: Check[] = [
       "filteredPatterns, filteredPatternBeadTotal, and patternSearchLabel come from buildFilteredPatternSummary",
       "combined shortage uses buildFilteredPatternCombinedShortage instead of chained filter/map/reduce work while typing",
       "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
+      "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
       "pattern cards use a lightweight summary instead of building full shortage rows in render",
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
       "deduct dialog preparation builds preview and shortage rows through a yielding helper after busy state is visible",
@@ -139,6 +140,11 @@ assertIncludes(appSource, "const activePatternBeadTotal = activePatternSummary.b
 assertIncludes(appSource, "const activeReadyPatternCount = activePatternSummary.ready;", "active pattern summary");
 assertIncludes(appSource, "const activeShortagePatternCount = activePatternSummary.shortage;", "active pattern summary");
 assertIncludes(appSource, "const activeDeductedPatternCount = activePatternSummary.deducted;", "active pattern summary");
+assertIncludes(appSource, "const activePatternById = useMemo(", "active pattern id map");
+assertIncludes(appSource, "() => new Map(activeData.patterns.map((pattern) => [pattern.id, pattern]))", "active pattern id map");
+assertIncludes(appSource, "const patternAction = patternActionId ? activePatternById.get(patternActionId) ?? null : null;", "active pattern id map");
+assertIncludes(appSource, "const rollbackPatternTarget = rollbackPatternId ? activePatternById.get(rollbackPatternId) ?? null : null;", "active pattern id map");
+assertIncludes(appSource, "const deletePatternTarget = deletePatternId ? activePatternById.get(deletePatternId) ?? null : null;", "active pattern id map");
 assertExcludes(appSource, "const activeReadyPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready'", "active pattern summary");
 assertExcludes(appSource, "const activeShortagePatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage'", "active pattern summary");
 assertExcludes(appSource, "const activeDeductedPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted'", "active pattern summary");
@@ -183,6 +189,9 @@ assertExcludes(appSource, "patternMatchesFilter(pattern, patternFilter, activeDa
 assertExcludes(appSource, "const filteredPatterns = useMemo(\n    () => activeData.patterns.filter((pattern) => {", "chained filtered pattern scan");
 assertExcludes(appSource, "filteredPatterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0)", "repeated filtered pattern total scan");
 assertExcludes(appSource, "filteredPatterns\n    .flatMap((pattern) => pattern.beads)", "repeated pattern search label scan");
+assertExcludes(appSource, "const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;", "repeated pattern target lookup");
+assertExcludes(appSource, "const rollbackPatternTarget = activeData.patterns.find((pattern) => pattern.id === rollbackPatternId) ?? null;", "repeated pattern target lookup");
+assertExcludes(appSource, "const deletePatternTarget = activeData.patterns.find((pattern) => pattern.id === deletePatternId) ?? null;", "repeated pattern target lookup");
 assertExcludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'ready', activeInventoryCountMap))", "repeated active pattern filter counts");
 assertExcludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'shortage', activeInventoryCountMap))", "repeated active pattern filter counts");
 assertExcludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'deducted', activeInventoryCountMap))", "repeated active pattern filter counts");
@@ -224,7 +233,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 80,
+  checkedSnippetCount: 88,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
