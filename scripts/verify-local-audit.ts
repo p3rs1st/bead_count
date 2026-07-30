@@ -31,6 +31,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/verify-native-notes-templates.ts",
   "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
@@ -312,6 +313,13 @@ const steps: Step[] = [
     purpose:
       "Validate every generated native/manual capture command against the capture helper parameter gate without invoking adb capture.",
     requiredArtifacts: ["docs/test-cases/native-case-evidence-queue-preflight-report.json"],
+  },
+  {
+    id: "native-notes-templates",
+    command: "npm run test:native-notes-templates",
+    purpose:
+      "Verify every native/manual notes template covers its plan evidence, execution steps, expected results, and outcome prompts.",
+    requiredArtifacts: ["docs/test-cases/native-notes-template-report.json"],
   },
   {
     id: "android-emulator-probe",

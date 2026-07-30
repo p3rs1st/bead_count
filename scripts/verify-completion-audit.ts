@@ -220,6 +220,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-text-input-disabled-consistency.ts",
   "scripts/verify-design-system.ts",
   "scripts/capture-native-case-evidence.ts",
+  "scripts/verify-native-notes-templates.ts",
   "scripts/verify-native-case-evidence-negative.ts",
   "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
@@ -266,6 +267,7 @@ const expectedLocalAuditSteps = [
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
+  { id: "native-notes-templates", command: "npm run test:native-notes-templates" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
 ] as const;
@@ -449,6 +451,14 @@ const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
+] as const;
+const expectedNativeNotesTemplateSourceSnapshotFiles = [
+  "scripts/verify-native-notes-templates.ts",
+  "scripts/capture-native-case-evidence.ts",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-case-evidence-capture-report.json",
+  "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
 ] as const;
 const expectedNativeDeviceCaseIds = [
   "native-pattern-generated-grid",
@@ -3221,6 +3231,32 @@ const nativeCaseEvidenceQueuePreflightReport = JSON.parse(readText("docs/test-ca
   };
   limitation: string;
 };
+const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-notes-template-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  plan: string;
+  templateSource: string;
+  draftSource: string;
+  queueSource: string;
+  totals: {
+    caseCount: number;
+    fixtureCount: number;
+    requiredEvidenceCount: number;
+    requiredStepCount: number;
+    expectedResultCount: number;
+    requiredOutcomeNoteCount: number;
+  };
+  cases: Array<{
+    id: string;
+    notesTemplate: string;
+    fixtureCount: number;
+    requiredEvidenceCount: number;
+    requiredStepCount: number;
+    expectedResultCount: number;
+    requiredOutcomeNoteCount: number;
+  }>;
+  limitation: string;
+};
 const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: {
@@ -3518,6 +3554,9 @@ assert.deepEqual(
   { CASE_ID: "native-pattern-generated-grid", CAPTURE_LABEL: "busy" },
   "local audit native case evidence env changed unexpectedly",
 );
+const localNativeNotesTemplateStep = localAuditReport.steps.find((step) => step.id === "native-notes-templates");
+assert(localNativeNotesTemplateStep, "local audit must include native notes template verification");
+assert.equal(localNativeNotesTemplateStep.passed, true, "local audit native notes template verification must pass");
 const localNativeCaseEvidenceNegativeStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence-negative");
 assert(localNativeCaseEvidenceNegativeStep, "local audit must include native case evidence negative verification");
 assert.equal(localNativeCaseEvidenceNegativeStep.passed, true, "local audit native case evidence negative verification must pass");
@@ -5592,6 +5631,78 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     `${caseId} native case capture notes template must point to passed notes evidence`,
   );
 }
+assertSourceSnapshotsCurrent(
+  "native notes template report",
+  nativeNotesTemplateReport.sourceSnapshots,
+  expectedNativeNotesTemplateSourceSnapshotFiles,
+);
+assert.equal(nativeNotesTemplateReport.passed, true, "native notes template report must pass");
+assert.equal(nativeNotesTemplateReport.plan, "docs/test-cases/manual-native-plan.json", "native notes template report plan path changed unexpectedly");
+assert.equal(
+  nativeNotesTemplateReport.templateSource,
+  "docs/test-cases/native-case-evidence-capture-report.json",
+  "native notes template report template source changed unexpectedly",
+);
+assert.equal(
+  nativeNotesTemplateReport.draftSource,
+  "docs/test-cases/native-manual-result-draft-report.json",
+  "native notes template report draft source changed unexpectedly",
+);
+assert.equal(
+  nativeNotesTemplateReport.queueSource,
+  "docs/test-cases/native-manual-execution-queue-report.json",
+  "native notes template report queue source changed unexpectedly",
+);
+assert.equal(
+  nativeNotesTemplateReport.totals.caseCount,
+  expectedNativeDeviceCaseIds.length,
+  "native notes template report must cover every native/manual case",
+);
+assert.equal(
+  nativeNotesTemplateReport.totals.requiredEvidenceCount,
+  manualNativePlan.cases.reduce((total, manualCase) => total + manualCase.requiredEvidence.length, 0),
+  "native notes template report required evidence total must match manual plan",
+);
+assert.equal(
+  nativeNotesTemplateReport.totals.requiredStepCount,
+  manualNativePlan.cases.reduce((total, manualCase) => total + manualCase.steps.length, 0),
+  "native notes template report step total must match manual plan",
+);
+assert.equal(
+  nativeNotesTemplateReport.totals.expectedResultCount,
+  manualNativePlan.cases.reduce((total, manualCase) => total + manualCase.expectedResults.length, 0),
+  "native notes template report expected-result total must match manual plan",
+);
+assert.equal(
+  nativeNotesTemplateReport.totals.requiredOutcomeNoteCount,
+  Object.values(nativeManualDraftReport.requiredOutcomeNotes).reduce((total, prompts) => total + prompts.length, 0),
+  "native notes template report outcome-note total must match native draft prompts",
+);
+assert.deepEqual(
+  nativeNotesTemplateReport.cases.map((templateCase) => ({
+    id: templateCase.id,
+    notesTemplate: templateCase.notesTemplate,
+    requiredEvidenceCount: templateCase.requiredEvidenceCount,
+    requiredStepCount: templateCase.requiredStepCount,
+    expectedResultCount: templateCase.expectedResultCount,
+    requiredOutcomeNoteCount: templateCase.requiredOutcomeNoteCount,
+  })),
+  manualNativePlan.cases.map((manualCase) => ({
+    id: manualCase.id,
+    notesTemplate: nativeCaseEvidenceCaptureReport.notesTemplates[manualCase.id],
+    requiredEvidenceCount: manualCase.requiredEvidence.length,
+    requiredStepCount: manualCase.steps.length,
+    expectedResultCount: manualCase.expectedResults.length,
+    requiredOutcomeNoteCount: nativeManualDraftReport.requiredOutcomeNotes[manualCase.id]?.length ?? 0,
+  })),
+  "native notes template report per-case prompt counts must match manual plan and draft prompts",
+);
+assert(
+  /notes template coverage/.test(nativeNotesTemplateReport.limitation) &&
+    /does not execute native picker/.test(nativeNotesTemplateReport.limitation) &&
+    /prompts rather than completion evidence/.test(nativeNotesTemplateReport.limitation),
+  "native notes template report limitation must keep prompt and native-execution boundaries explicit",
+);
 if (nativeCaseEvidenceCaptureReport.status === "captured") {
   assert(
     expectedNativeDeviceCaseIds.includes(nativeCaseEvidenceCaptureReport.selectedCaseId as (typeof expectedNativeDeviceCaseIds)[number]),
@@ -9265,6 +9376,7 @@ const report = {
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
       nativeCaseEvidenceCapture: nativeCaseEvidenceCaptureReport.sourceSnapshots,
+      nativeNotesTemplates: nativeNotesTemplateReport.sourceSnapshots,
       nativeReadiness: nativeReadinessReport.sourceSnapshots,
     },
     core: {

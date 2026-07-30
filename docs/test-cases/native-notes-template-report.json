@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-07-30T05:11:50.056Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-notes-templates.ts",
+      "sha256": "074c9fc33bc35542494744756dc20fff634cafb4082814b30df0b7f46ba504d3"
+    },
+    {
+      "file": "scripts/capture-native-case-evidence.ts",
+      "sha256": "33a71747270c973b3a75e60010e720dc65e3c9f0d2e01fa2d43ce22f9864b368"
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+    },
+    {
+      "file": "docs/test-cases/native-case-evidence-capture-report.json",
+      "sha256": "f95fe8c8abc80eec7416a4cce5745c9efc8c568090e46aacdaaa0a8abd8d2b07"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-draft-report.json",
+      "sha256": "f42c6c119b31932352e392e889c231b3c81835c826e298559bece7f35ac43f6c"
+    },
+    {
+      "file": "docs/test-cases/native-manual-execution-queue-report.json",
+      "sha256": "81602b660b6e5d0fa1372c6dc1ef42a638a67e9077aa16ed7f0d59a92326c0ae"
+    }
+  ],
+  "passed": true,
+  "plan": "docs/test-cases/manual-native-plan.json",
+  "templateSource": "docs/test-cases/native-case-evidence-capture-report.json",
+  "draftSource": "docs/test-cases/native-manual-result-draft-report.json",
+  "queueSource": "docs/test-cases/native-manual-execution-queue-report.json",
+  "totals": {
+    "caseCount": 8,
+    "fixtureCount": 17,
+    "requiredEvidenceCount": 54,
+    "requiredStepCount": 46,
+    "expectedResultCount": 38,
+    "requiredOutcomeNoteCount": 44
+  },
+  "cases": [
+    {
+      "id": "native-pattern-generated-grid",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 4,
+      "requiredStepCount": 4,
+      "expectedResultCount": 4,
+      "requiredOutcomeNoteCount": 4
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 5,
+      "requiredStepCount": 4,
+      "expectedResultCount": 3,
+      "requiredOutcomeNoteCount": 4
+    },
+    {
+      "id": "native-excel-import",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
+      "fixtureCount": 3,
+      "requiredEvidenceCount": 6,
+      "requiredStepCount": 8,
+      "expectedResultCount": 6,
+      "requiredOutcomeNoteCount": 7
+    },
+    {
+      "id": "native-backup-import",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
+      "fixtureCount": 8,
+      "requiredEvidenceCount": 11,
+      "requiredStepCount": 12,
+      "expectedResultCount": 12,
+      "requiredOutcomeNoteCount": 14
+    },
+    {
+      "id": "native-export-share-sheets",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
+      "fixtureCount": 0,
+      "requiredEvidenceCount": 6,
+      "requiredStepCount": 5,
+      "expectedResultCount": 3,
+      "requiredOutcomeNoteCount": 5
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
+      "fixtureCount": 2,
+      "requiredEvidenceCount": 8,
+      "requiredStepCount": 4,
+      "expectedResultCount": 4,
+      "requiredOutcomeNoteCount": 3
+    },
+    {
+      "id": "native-zoom-gesture",
+      "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 6,
+      "requiredStepCount": 5,
+      "expectedResultCount": 3,
+      "requiredOutcomeNoteCount": 4
+    },
+    {
+      "id": "human-visual-review",
+      "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
+      "fixtureCount": 1,
+      "requiredEvidenceCount": 8,
+      "requiredStepCount": 4,
+      "expectedResultCount": 3,
+      "requiredOutcomeNoteCount": 3
+    }
+  ],
+  "limitation": "This verifier checks native/manual notes template coverage against the plan, draft prompts, and execution queue. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows, and notes templates remain prompts rather than completion evidence."
+}
