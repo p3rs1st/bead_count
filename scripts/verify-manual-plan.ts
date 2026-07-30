@@ -760,9 +760,17 @@ const assertResponsivenessActionEvidence = (
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
+  const notesEvidencePaths = result.evidence.filter((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath));
+  const canonicalNotesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
   assert(
-    result.evidence.some((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath)),
+    notesEvidencePaths.length > 0,
     `${result.caseId} passed evidence must include case-specific notes under native-device-evidence`,
+  );
+  assert.equal(notesEvidencePaths.length, 1, `${result.caseId} passed evidence must include exactly one case-specific notes file`);
+  assert.equal(
+    notesEvidencePaths[0],
+    canonicalNotesPath,
+    `${result.caseId} passed evidence must use canonical notes path ${canonicalNotesPath}`,
   );
   const onlineSerials = assertPassedBaseDeviceEvidence(result.caseId);
   for (const evidencePath of BASE_DEVICE_EVIDENCE) {

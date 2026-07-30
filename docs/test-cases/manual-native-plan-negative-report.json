@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T00:05:31.751Z",
+  "generatedAt": "2026-07-30T00:10:28.866Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "4b88ea2caf54022df292fab443f592c1577acba5566ad6e66eb1d5da6534d88a"
+      "sha256": "a9e36fd404438adeb0d0887d6f37a405cbb23b77ebeb643370fd8c32126e1241"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "34422dcea6a5c31086ae5ea0703995bec8eb95d3935f35ef7df1382dc05d4b7b"
+      "sha256": "30a26729df8495718a4b09026303b70d6bddfbe9680aeefabfc8300f5f9c8b8a"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 74,
+  "caseCount": 75,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1351:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1359:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -827,6 +827,28 @@
         "  actual: false,",
         "  expected: true,",
         "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-duplicate-case-notes-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed evidence must include exactly one case-specific notes file",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: 2,",
+        "  expected: 1,",
+        "  operator: 'strictEqual'",
         "}",
         "Node.js v22.16.0"
       ],

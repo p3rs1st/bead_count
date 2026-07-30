@@ -1188,6 +1188,39 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-duplicate-case-notes-evidence",
+    expectedError: /passed evidence must include exactly one case-specific notes file/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const duplicateNotes = path.join(DEVICE_EVIDENCE_DIR, "duplicate", `${target.caseId}-notes.txt`);
+      mkdirSync(path.dirname(duplicateNotes), { recursive: true });
+      writeFileSync(
+        duplicateNotes,
+        [
+          "Tester: negative verifier",
+          "Executed at: 2026-07-28T00:30:00Z",
+          `Environment: ${PASSED_ENVIRONMENT}`,
+          "Evidence reviewed: duplicate notes fixture.",
+          "Reviewed evidence files:",
+          path.relative(process.cwd(), duplicateNotes),
+        ].join("\n"),
+      );
+      createdTemporaryDeviceEvidencePaths.push(duplicateNotes);
+      target.evidence = [
+        ...target.evidence,
+        path.relative(process.cwd(), duplicateNotes),
+      ];
+    },
+  },
+  {
     id: "passed-notes-missing-tester",
     expectedError: /passed notes must record tester or reviewer identity/,
     mutate: (results) => {

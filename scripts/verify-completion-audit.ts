@@ -6735,6 +6735,7 @@ const requiredManualNegativeCases = [
   "passed-base-device-props-placeholder",
   "passed-base-device-props-serial-mismatch",
   "passed-notes-outside-device-evidence",
+  "passed-duplicate-case-notes-evidence",
   "passed-notes-missing-tester",
   "passed-notes-missing-iso-time",
   "passed-notes-missing-package",
