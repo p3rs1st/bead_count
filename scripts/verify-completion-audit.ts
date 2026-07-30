@@ -1772,6 +1772,8 @@ const expectedLongActionEntryPointIds = [
 
 const requiredFiles = [
   "App.tsx",
+  "package.json",
+  "scripts/verify-completion-audit.ts",
   "src/lib/patternRecognition.ts",
   "src/lib/files.ts",
   "tests/web-ui.spec.ts",
@@ -1873,6 +1875,7 @@ const requiredFiles = [
   "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
   "docs/test-cases/patterns/pixelbeads-cute-cat.json",
 ];
+const auditInputSnapshotFiles = Array.from(new Set(requiredFiles));
 
 requiredFiles.forEach((relativePath) => {
   assert(fileExists(relativePath), `${relativePath} is missing`);
@@ -10768,6 +10771,10 @@ const requiredExportedSourceSnapshotKeys = [
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: auditInputSnapshotFiles.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  })),
   completionAchieved: blockerCount === 0,
   blockerCount,
   blockerGroups,
