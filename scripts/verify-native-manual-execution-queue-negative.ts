@@ -115,7 +115,7 @@ const sha256Path = (filePath: string) => createHash("sha256").update(readFileSyn
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const writeJson = (filePath: string, value: unknown) => writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
-const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-12);
+const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-24);
 const buildSourceSnapshots = (): SourceSnapshot[] =>
   sourceSnapshotPaths.map((relativePath) => ({
     file: relativePath,
@@ -142,6 +142,8 @@ const selectedEntry = selectedCase.captureEvidenceManifest[0];
 assert(selectedEntry, "native manual execution queue negative verifier requires at least one capture manifest entry");
 const mediaArtifact = selectedEntry.expectedArtifacts.find((artifact) => artifact.endsWith(".png") || artifact.endsWith(".mp4"));
 assert(mediaArtifact, "native manual execution queue negative verifier requires a media artifact stem");
+const uiHierarchyStatusArtifact = selectedEntry.expectedArtifacts.find((artifact) => artifact.endsWith("-ui-hierarchy-status.txt"));
+assert(uiHierarchyStatusArtifact, "native manual execution queue negative verifier requires a UI hierarchy status artifact");
 const emptyArtifact = mediaArtifact.replace(/\.(png|mp4)$/i, "-empty-artifact-status.txt");
 assert(emptyArtifact !== mediaArtifact, "empty artifact path must be distinct from the selected media artifact");
 const emptyArtifactPath = path.join(process.cwd(), emptyArtifact);
@@ -168,6 +170,7 @@ handoffCase.draftEvidenceCount += 1;
 handoffReport.evidenceGaps.missingEvidence += 1;
 
 let queueResult: QueueRunResult | undefined;
+let missingManifestResult: QueueRunResult | undefined;
 try {
   writeJson(DRAFT_REPORT_PATH, draftReport);
   writeJson(EVIDENCE_GAPS_REPORT_PATH, evidenceGapsReport);
@@ -235,6 +238,68 @@ try {
   rmSync(emptyArtifactPath, { force: true });
 }
 
+const missingManifestDraftReport = JSON.parse(originalDraftReportText) as DraftReport;
+const missingManifestEvidenceGapsReport = JSON.parse(originalEvidenceGapsReportText) as EvidenceGapsReport;
+const missingManifestHandoffReport = JSON.parse(originalHandoffReportText) as HandoffReport;
+const missingManifestDraftEvidence = missingManifestDraftReport.evidence[selectedCase.id];
+assert(missingManifestDraftEvidence, `${selectedCase.id} draft evidence is missing for manifest negative case`);
+const removedDraftEvidence = missingManifestDraftEvidence.filter((artifact) => artifact !== uiHierarchyStatusArtifact);
+assert.equal(
+  removedDraftEvidence.length,
+  missingManifestDraftEvidence.length - 1,
+  `${selectedCase.id} draft evidence must include ${uiHierarchyStatusArtifact}`,
+);
+missingManifestDraftReport.evidence[selectedCase.id] = removedDraftEvidence;
+missingManifestDraftReport.evidenceCounts[selectedCase.id] -= 1;
+
+const missingManifestCaseGap = missingManifestEvidenceGapsReport.caseGaps.find((gap) => gap.id === selectedCase.id);
+assert(missingManifestCaseGap, `${selectedCase.id} evidence gap is missing for manifest negative case`);
+missingManifestCaseGap.draftEvidenceCount -= 1;
+const removedMissingEvidence = missingManifestCaseGap.missingEvidence.filter((evidence) => evidence.path !== uiHierarchyStatusArtifact);
+const removedMissingEvidenceCount = missingManifestCaseGap.missingEvidence.length - removedMissingEvidence.length;
+if (removedMissingEvidenceCount > 0) {
+  missingManifestCaseGap.missingEvidence = removedMissingEvidence;
+  missingManifestCaseGap.missingEvidenceCount -= removedMissingEvidenceCount;
+  missingManifestEvidenceGapsReport.totals.missingEvidence -= removedMissingEvidenceCount;
+}
+missingManifestEvidenceGapsReport.totals.draftEvidence -= 1;
+
+const missingManifestHandoffCase = missingManifestHandoffReport.caseHandoff.find((handoff) => handoff.id === selectedCase.id);
+assert(missingManifestHandoffCase, `${selectedCase.id} handoff entry is missing for manifest negative case`);
+missingManifestHandoffCase.draftEvidenceCount -= 1;
+if (removedMissingEvidenceCount > 0) {
+  missingManifestHandoffReport.evidenceGaps.missingEvidence -= removedMissingEvidenceCount;
+}
+
+try {
+  writeJson(DRAFT_REPORT_PATH, missingManifestDraftReport);
+  writeJson(EVIDENCE_GAPS_REPORT_PATH, missingManifestEvidenceGapsReport);
+  writeJson(HANDOFF_REPORT_PATH, missingManifestHandoffReport);
+
+  missingManifestResult = spawnSync("npm", ["run", "test:native-manual-execution-queue"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    timeout: 30000,
+  });
+  assert.notEqual(
+    missingManifestResult.status,
+    0,
+    "native manual execution queue must fail when a capture manifest omits the UI hierarchy status artifact",
+  );
+  assert(
+    /capture manifest must include (media, status, UI XML, and UI status artifacts|UI hierarchy status evidence)/.test(
+      missingManifestResult.stderr,
+    ),
+    `missing-manifest negative case must fail on a capture manifest completeness assertion:\n${missingManifestResult.stderr}`,
+  );
+} finally {
+  writeFileSync(QUEUE_REPORT_PATH, originalQueueReportText);
+  writeFileSync(QUEUE_CHECKLIST_PATH, originalQueueChecklistText);
+  writeFileSync(DRAFT_REPORT_PATH, originalDraftReportText);
+  writeFileSync(EVIDENCE_GAPS_REPORT_PATH, originalEvidenceGapsReportText);
+  writeFileSync(HANDOFF_REPORT_PATH, originalHandoffReportText);
+}
+
 const restoredHashes = {
   queueReport: sha256Path(QUEUE_REPORT_PATH),
   queueChecklist: sha256Path(QUEUE_CHECKLIST_PATH),
@@ -252,6 +317,7 @@ const report = {
   caseId: selectedCase.id,
   captureLabel: selectedEntry.label,
   emptyArtifact,
+  missingManifestArtifact: uiHierarchyStatusArtifact,
   command: selectedEntry.command,
   queueRun: {
     exitCode: queueResult?.status ?? null,
@@ -259,15 +325,22 @@ const report = {
     stdoutTail: commandTail(queueResult?.stdout ?? ""),
     stderrTail: commandTail(queueResult?.stderr ?? ""),
   },
+  missingManifestRun: {
+    exitCode: missingManifestResult?.status ?? null,
+    signal: missingManifestResult?.signal ?? null,
+    stdoutTail: commandTail(missingManifestResult?.stdout ?? ""),
+    stderrTail: commandTail(missingManifestResult?.stderr ?? ""),
+  },
   preservedReports: restoredHashes,
   assertions: [
     "a zero-byte expected capture artifact remains in missingArtifacts",
     "a zero-byte expected capture artifact is not counted in presentArtifacts",
     "top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule",
+    "a capture manifest missing its UI hierarchy status artifact fails queue generation on manifest completeness",
     "temporary queue inputs, queue outputs, and the zero-byte fixture are restored before this report is written",
   ],
   limitation:
-    "This negative verifier mutates queue input reports only inside a temporary try/finally block to prove zero-byte capture artifacts are not accepted as present evidence. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
+    "This negative verifier mutates queue input reports only inside temporary try/finally blocks to prove zero-byte capture artifacts are not accepted as present evidence and incomplete capture manifests fail queue generation. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, visual-review, or adb capture workflows.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

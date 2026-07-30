@@ -2938,8 +2938,15 @@ const nativeManualExecutionQueueNegativeReport = JSON.parse(
   caseId: string;
   captureLabel: string;
   emptyArtifact: string;
+  missingManifestArtifact: string;
   command: string;
   queueRun: {
+    exitCode: number | null;
+    signal: string | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
+  missingManifestRun: {
     exitCode: number | null;
     signal: string | null;
     stdoutTail: string[];
@@ -6737,10 +6744,26 @@ assert(
   "native manual execution queue negative report must use a scoped zero-byte artifact path",
 );
 assert(!fileExists(nativeManualExecutionQueueNegativeReport.emptyArtifact), "native manual execution queue negative report must remove its zero-byte fixture");
+assert(
+  nativeManualExecutionQueueNegativeReport.missingManifestArtifact.startsWith("docs/test-cases/native-device-evidence/") &&
+    nativeManualExecutionQueueNegativeReport.missingManifestArtifact.endsWith("-ui-hierarchy-status.txt"),
+  "native manual execution queue negative report must remove a scoped UI hierarchy status artifact for manifest failure coverage",
+);
 assert.equal(nativeManualExecutionQueueNegativeReport.queueRun.exitCode, 0, "native manual execution queue negative report must successfully regenerate the temporary queue");
 assert(
   nativeManualExecutionQueueNegativeReport.queueRun.stdoutTail.some((line) => /Native manual execution queue generated/.test(line)),
   "native manual execution queue negative report must record the successful temporary queue generation",
+);
+assert.notEqual(
+  nativeManualExecutionQueueNegativeReport.missingManifestRun.exitCode,
+  0,
+  "native manual execution queue negative report must prove incomplete capture manifests fail queue generation",
+);
+assert(
+  nativeManualExecutionQueueNegativeReport.missingManifestRun.stderrTail.some((line) =>
+    /capture manifest must include (media, status, UI XML, and UI status artifacts|UI hierarchy status evidence)/.test(line),
+  ),
+  "native manual execution queue negative report must record the missing capture manifest completeness assertion",
 );
 assert.deepEqual(
   nativeManualExecutionQueueNegativeReport.preservedReports,
@@ -6756,11 +6779,13 @@ assert.deepEqual(
 assert(
   nativeManualExecutionQueueNegativeReport.assertions.includes("a zero-byte expected capture artifact remains in missingArtifacts") &&
     nativeManualExecutionQueueNegativeReport.assertions.includes("a zero-byte expected capture artifact is not counted in presentArtifacts") &&
-    nativeManualExecutionQueueNegativeReport.assertions.includes("top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule"),
+    nativeManualExecutionQueueNegativeReport.assertions.includes("top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule") &&
+    nativeManualExecutionQueueNegativeReport.assertions.includes("a capture manifest missing its UI hierarchy status artifact fails queue generation on manifest completeness"),
   "native manual execution queue negative report must document the zero-byte artifact assertions",
 );
 assert(
   /zero-byte capture artifacts are not accepted as present evidence/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
+    /incomplete capture manifests fail queue generation/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
     /does not execute native picker/.test(nativeManualExecutionQueueNegativeReport.limitation),
   "native manual execution queue negative limitation must keep artifact and native-execution boundaries explicit",
 );
