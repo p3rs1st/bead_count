@@ -2824,6 +2824,24 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     requiredStepChecklist: string[];
     expectedResultChecklist: string[];
     requiredOutcomeNotes: string[];
+    allCaptureCommands: string[];
+    captureEvidenceManifest: Array<{
+      command: string;
+      label: string;
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      ready: boolean;
+    }>;
+    captureEvidenceManifestSummary: {
+      commandCount: number;
+      readyCommandCount: number;
+      notReadyCommandCount: number;
+      expectedArtifactCount: number;
+      presentArtifactCount: number;
+      missingArtifactCount: number;
+      allCommandsReady: boolean;
+    };
     nextCaptureCommand: string;
     notesTemplate: string;
     readyForResultEntry: string;
@@ -6189,6 +6207,9 @@ assert.deepEqual(
       requiredStepChecklist,
       expectedResultChecklist,
       requiredOutcomeNotes,
+      allCaptureCommands,
+      captureEvidenceManifest,
+      captureEvidenceManifestSummary,
       ...action
     }) => action,
   ),
@@ -6257,6 +6278,7 @@ assert(
     nativeManualExecutionQueueChecklist.includes("## Preparation") &&
     nativeManualExecutionQueueChecklist.includes("## All Capture Commands") &&
     nativeManualExecutionQueueChecklist.includes("Run this full command list after preparation") &&
+    nativeManualExecutionQueueChecklist.includes("per-case commands are also repeated inside `Next Actions`") &&
     nativeManualExecutionQueueChecklist.includes("## Cases") &&
     nativeManualExecutionQueueChecklist.includes("## Finalization") &&
     nativeManualExecutionQueueChecklist.includes(`Missing evidence files: ${nativeManualExecutionQueueReport.totals.missingEvidence}`) &&
@@ -6326,10 +6348,36 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     queueCase.requiredOutcomeNotes,
     `${queueCase.id} next action required outcome notes must match queue case`,
   );
+  assert.deepEqual(
+    nextAction.allCaptureCommands,
+    queueCase.allCaptureCommands,
+    `${queueCase.id} next action all capture commands must match queue case`,
+  );
+  assert.deepEqual(
+    nextAction.captureEvidenceManifest,
+    queueCase.captureEvidenceManifest,
+    `${queueCase.id} next action capture evidence manifest must match queue case`,
+  );
+  assert.deepEqual(
+    nextAction.captureEvidenceManifestSummary,
+    queueCase.captureEvidenceManifestSummary,
+    `${queueCase.id} next action capture evidence manifest summary must match queue case`,
+  );
   assert(nextAction.requiredEvidenceChecklist.length > 0, `${queueCase.id} next action must expose required evidence checklist`);
   assert(nextAction.requiredStepChecklist.length > 0, `${queueCase.id} next action must expose required step checklist`);
   assert(nextAction.expectedResultChecklist.length > 0, `${queueCase.id} next action must expose expected result checklist`);
   assert(nextAction.requiredOutcomeNotes.length > 0, `${queueCase.id} next action must expose outcome notes`);
+  assert(nextAction.allCaptureCommands.length > 0, `${queueCase.id} next action must expose all capture commands`);
+  assert.equal(
+    nextAction.captureEvidenceManifest.length,
+    nextAction.allCaptureCommands.length,
+    `${queueCase.id} next action capture manifest must cover all commands`,
+  );
+  assert.equal(
+    nextAction.captureEvidenceManifestSummary.commandCount,
+    nextAction.allCaptureCommands.length,
+    `${queueCase.id} next action capture manifest summary must cover all commands`,
+  );
   assert.equal(queueCase.requiredEvidenceCount, caseGap.requiredEvidenceCount, `${queueCase.id} execution queue required evidence mismatch`);
   assert.equal(queueCase.draftEvidenceCount, caseGap.draftEvidenceCount, `${queueCase.id} execution queue draft evidence mismatch`);
   assert.equal(queueCase.presentEvidenceCount, caseGap.presentEvidenceCount, `${queueCase.id} execution queue present evidence mismatch`);
@@ -6429,11 +6477,20 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
   assert.equal(queueCase.notesTemplate, caseGap.notesTemplate, `${queueCase.id} execution queue notes template mismatch`);
   assert.equal(queueCase.readyForResultEntry, caseGap.readyForResultEntry, `${queueCase.id} execution queue readiness mismatch`);
   assert.equal(nextAction.nextCaptureCommand, queueCase.nextCaptureCommand, `${queueCase.id} next action command must match queue case`);
+  assert(
+    nextAction.allCaptureCommands.includes(nextAction.nextCaptureCommand),
+    `${queueCase.id} next action first missing command must come from all capture commands`,
+  );
   assert.equal(nextAction.notesTemplate, queueCase.notesTemplate, `${queueCase.id} next action notes template must match queue case`);
   assert(
     nativeManualExecutionQueueChecklist.includes(`### ${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
       nativeManualExecutionQueueChecklist.includes(`${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
-      nativeManualExecutionQueueChecklist.includes(`- Capture: \`${queueCase.nextCaptureCommand}\``) &&
+      nativeManualExecutionQueueChecklist.includes(`- First missing capture: \`${queueCase.nextCaptureCommand}\``) &&
+      nativeManualExecutionQueueChecklist.includes(
+        `- Capture manifest: ${queueCase.captureEvidenceManifestSummary.readyCommandCount}/${queueCase.captureEvidenceManifestSummary.commandCount} ready, ${queueCase.captureEvidenceManifestSummary.missingArtifactCount} missing artifacts`,
+      ) &&
+      nativeManualExecutionQueueChecklist.includes("   - Capture commands:") &&
+      nativeManualExecutionQueueChecklist.includes("   - Capture artifact status:") &&
       nativeManualExecutionQueueChecklist.includes(
         `Capture manifest ready: ${queueCase.captureEvidenceManifestSummary.readyCommandCount}/${queueCase.captureEvidenceManifestSummary.commandCount}`,
       ) &&

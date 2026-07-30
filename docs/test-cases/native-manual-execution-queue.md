@@ -22,7 +22,14 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 4
    - Missing S prompts: 4
    - Missing R prompts: 4
-   - Capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+   - First missing capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+   - Capture manifest: 0/2 ready, 8 missing artifacts
+   - Capture commands:
+     - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
+     - `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence`
+   - Capture artifact status:
+     - busy: missing (4 missing artifacts)
+     - detail: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: missing_evidence_files
    - Required evidence:
@@ -53,7 +60,14 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 5
    - Missing S prompts: 4
    - Missing R prompts: 3
-   - Capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+   - First missing capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+   - Capture manifest: 0/2 ready, 8 missing artifacts
+   - Capture commands:
+     - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
+     - `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence`
+   - Capture artifact status:
+     - picker: missing (4 missing artifacts)
+     - result: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
    - Result entry: missing_evidence_files
    - Required evidence:
@@ -86,7 +100,18 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 6
    - Missing S prompts: 8
    - Missing R prompts: 6
-   - Capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+   - First missing capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+   - Capture manifest: 0/4 ready, 16 missing artifacts
+   - Capture commands:
+     - `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+     - `CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence`
+     - `CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence`
+     - `CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence`
+   - Capture artifact status:
+     - before: missing (4 missing artifacts)
+     - after-main: missing (4 missing artifacts)
+     - filtered-rows: missing (4 missing artifacts)
+     - empty-failure: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
    - Result entry: missing_evidence_files
    - Required evidence:
@@ -135,7 +160,28 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 11
    - Missing S prompts: 12
    - Missing R prompts: 12
-   - Capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+   - First missing capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+   - Capture manifest: 0/9 ready, 36 missing artifacts
+   - Capture commands:
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence`
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence`
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence`
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence`
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence`
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence`
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence`
+     - `CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence`
+   - Capture artifact status:
+     - before: missing (4 missing artifacts)
+     - after: missing (4 missing artifacts)
+     - missing-image-warning: missing (4 missing artifacts)
+     - dirty-sanitized: missing (4 missing artifacts)
+     - invalid-nonzip: missing (4 missing artifacts)
+     - corrupt-manifest: missing (4 missing artifacts)
+     - missing-manifest: missing (4 missing artifacts)
+     - incompatible-version: missing (4 missing artifacts)
+     - incomplete-failure: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
    - Result entry: missing_evidence_files
    - Required evidence:
@@ -198,7 +244,18 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
-   - Capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+   - First missing capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+   - Capture manifest: 0/4 ready, 16 missing artifacts
+   - Capture commands:
+     - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
+     - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence`
+     - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence`
+     - `CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence`
+   - Capture artifact status:
+     - inventory-share-sheet: missing (4 missing artifacts)
+     - backup-share-sheet: missing (4 missing artifacts)
+     - pattern-share-sheet: missing (4 missing artifacts)
+     - completion: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
    - Result entry: missing_evidence_files
    - Required evidence:
@@ -233,7 +290,16 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 4
-   - Capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+   - First missing capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+   - Capture manifest: 0/3 ready, 15 missing artifacts
+   - Capture commands:
+     - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
+     - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence`
+     - `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
+   - Capture artifact status:
+     - recognition: missing (5 missing artifacts)
+     - backup-import: missing (5 missing artifacts)
+     - backup-export: missing (5 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: missing_evidence_files
    - Required evidence:
@@ -267,7 +333,18 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
-   - Capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+   - First missing capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+   - Capture manifest: 0/4 ready, 16 missing artifacts
+   - Capture commands:
+     - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
+     - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence`
+     - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence`
+     - `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence`
+   - Capture artifact status:
+     - viewer-open: missing (4 missing artifacts)
+     - pinch-zoomed: missing (4 missing artifacts)
+     - dragged-zoomed: missing (4 missing artifacts)
+     - viewer-closed: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
    - Result entry: missing_evidence_files
    - Required evidence:
@@ -300,7 +377,16 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 3
-   - Capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+   - First missing capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+   - Capture manifest: 0/3 ready, 14 missing artifacts
+   - Capture commands:
+     - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
+     - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence`
+     - `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence`
+   - Capture artifact status:
+     - native-visual-review-inventory: missing (4 missing artifacts)
+     - native-visual-review-pattern-detail: missing (4 missing artifacts)
+     - native-visual-review-account-export: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: missing_evidence_files
    - Required evidence:
@@ -338,7 +424,7 @@ npm run test:native-manual-evidence-gaps
 
 ## All Capture Commands
 
-Run this full command list after preparation to collect every required native/manual capture label. The `Next Actions` section only shows the first missing command per case.
+Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside `Next Actions` for execution without cross-referencing.
 
 ```bash
 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence

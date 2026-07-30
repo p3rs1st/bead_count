@@ -387,6 +387,9 @@ const nextActions = caseQueue.map((manualCase) => ({
   requiredStepChecklist: manualCase.requiredStepChecklist,
   expectedResultChecklist: manualCase.expectedResultChecklist,
   requiredOutcomeNotes: manualCase.requiredOutcomeNotes,
+  allCaptureCommands: manualCase.allCaptureCommands,
+  captureEvidenceManifest: manualCase.captureEvidenceManifest,
+  captureEvidenceManifestSummary: manualCase.captureEvidenceManifestSummary,
   nextCaptureCommand: manualCase.nextCaptureCommand,
   notesTemplate: manualCase.notesTemplate,
   readyForResultEntry: manualCase.readyForResultEntry,
@@ -446,7 +449,22 @@ for (const action of nextActions) {
   assert(action.requiredStepChecklist.length > 0, `${action.id} next action must expose required step prompts`);
   assert(action.expectedResultChecklist.length > 0, `${action.id} next action must expose expected-result prompts`);
   assert(action.requiredOutcomeNotes.length > 0, `${action.id} next action must expose outcome-note prompts`);
+  assert(action.allCaptureCommands.length > 0, `${action.id} next action must expose all capture commands`);
+  assert.equal(
+    action.captureEvidenceManifest.length,
+    action.allCaptureCommands.length,
+    `${action.id} next action capture manifest must cover every capture command`,
+  );
+  assert.equal(
+    action.captureEvidenceManifestSummary.commandCount,
+    action.allCaptureCommands.length,
+    `${action.id} next action capture manifest summary must cover every capture command`,
+  );
   assert(action.nextCaptureCommand.includes(`CASE_ID=${action.id}`), `${action.id} next action command must include CASE_ID`);
+  assert(
+    action.allCaptureCommands.includes(action.nextCaptureCommand),
+    `${action.id} next action next command must come from all capture commands`,
+  );
   assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next action must remain blocked by missing files`);
 }
 
@@ -478,7 +496,15 @@ const checklistLines = [
     `   - Missing E prompts: ${action.missingRequiredEvidenceCount}`,
     `   - Missing S prompts: ${action.missingRequiredStepCount}`,
     `   - Missing R prompts: ${action.missingExpectedResultCount}`,
-    `   - Capture: \`${action.nextCaptureCommand}\``,
+    `   - First missing capture: \`${action.nextCaptureCommand}\``,
+    `   - Capture manifest: ${action.captureEvidenceManifestSummary.readyCommandCount}/${action.captureEvidenceManifestSummary.commandCount} ready, ${action.captureEvidenceManifestSummary.missingArtifactCount} missing artifacts`,
+    "   - Capture commands:",
+    ...action.allCaptureCommands.map((command) => `     - \`${command}\``),
+    "   - Capture artifact status:",
+    ...action.captureEvidenceManifest.map(
+      (entry) =>
+        `     - ${entry.label}: ${entry.ready ? "ready" : "missing"} (${entry.missingArtifacts.length} missing artifacts)`,
+    ),
     `   - Notes: \`${action.notesTemplate}\``,
     `   - Result entry: ${action.readyForResultEntry}`,
     "   - Required evidence:",
@@ -497,7 +523,7 @@ const checklistLines = [
   "",
   "## All Capture Commands",
   "",
-  "Run this full command list after preparation to collect every required native/manual capture label. The `Next Actions` section only shows the first missing command per case.",
+  "Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside `Next Actions` for execution without cross-referencing.",
   "",
   ...buildCommandBlock(allCaptureCommands),
   "",
