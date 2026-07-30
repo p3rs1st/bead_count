@@ -496,14 +496,18 @@ if (selectedCaseId) {
 mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
 const captureLabel = sanitizeLabel(process.env.CAPTURE_LABEL || "snapshot");
+const captureVideo = parseCaptureVideo();
 if (selectedCaseId) {
   const validLabels = captureLabelsByCase[selectedCaseId] ?? [];
   assert(
     validLabels.includes(captureLabel),
     `unknown CAPTURE_LABEL for ${selectedCaseId}: ${captureLabel}. Valid labels: ${validLabels.join(", ")}`,
   );
+  assert(
+    !captureCommandNeedsVideo(selectedCaseId, captureLabel) || captureVideo,
+    `CAPTURE_VIDEO=1 is required for ${selectedCaseId}/${captureLabel}`,
+  );
 }
-const captureVideo = parseCaptureVideo();
 const captureVideoSeconds = parseCaptureVideoSeconds();
 const writeNotesTemplate = (manualCase: ManualCase) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${manualCase.id}-notes.template.txt`);

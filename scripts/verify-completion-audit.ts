@@ -5382,8 +5382,10 @@ assert(
 assert(
   nativeCaseEvidenceCaptureSource.includes("unknown CAPTURE_LABEL for") &&
     nativeCaseEvidenceCaptureSource.includes("Valid labels:") &&
-    nativeCaseEvidenceCaptureSource.includes("validLabels.includes(captureLabel)"),
-  "native case evidence capture helper must reject capture labels outside the generated manual execution queue",
+    nativeCaseEvidenceCaptureSource.includes("validLabels.includes(captureLabel)") &&
+    nativeCaseEvidenceCaptureSource.includes("CAPTURE_VIDEO=1 is required for") &&
+    nativeCaseEvidenceCaptureSource.includes("captureCommandNeedsVideo(selectedCaseId, captureLabel)"),
+  "native case evidence capture helper must reject capture labels outside the generated manual execution queue and required-video labels without video capture",
 );
 for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
@@ -5488,15 +5490,21 @@ assertSourceSnapshotsCurrent(
   expectedNativeCaseEvidenceNegativeSourceSnapshotFiles,
 );
 assert.equal(nativeCaseEvidenceNegativeReport.passed, true, "native case evidence negative report must pass");
-assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 3, "native case evidence negative report must cover all invalid parameter cases");
+assert.equal(nativeCaseEvidenceNegativeReport.caseCount, 5, "native case evidence negative report must cover all invalid parameter cases");
 assert.deepEqual(
   nativeCaseEvidenceNegativeReport.results.map((result) => result.id),
-  ["reject-unknown-case-id", "reject-unknown-label-for-known-case", "reject-sanitized-unknown-label-for-known-case"],
+  [
+    "reject-unknown-case-id",
+    "reject-unknown-label-for-known-case",
+    "reject-sanitized-unknown-label-for-known-case",
+    "reject-missing-video-flag-for-runtime-screenrecord",
+    "reject-missing-video-flag-for-visual-review-screenrecord",
+  ],
   "native case evidence negative report case ids changed unexpectedly",
 );
 assert.deepEqual(
   nativeCaseEvidenceNegativeReport.results.map((result) => result.exitCode === 0),
-  [false, false, false],
+  [false, false, false, false, false],
   "native case evidence negative report must reject every invalid parameter case",
 );
 assert(
@@ -5516,6 +5524,18 @@ assert(
     result.stderrTail.some((line) => /unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label/.test(line)),
   ),
   "native case evidence negative report must prove sanitized unknown CAPTURE_LABEL is rejected",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /CAPTURE_VIDEO=1 is required for native-runtime-responsiveness\/backup-export/.test(line)),
+  ),
+  "native case evidence negative report must prove runtime screenrecord labels require CAPTURE_VIDEO=1",
+);
+assert(
+  nativeCaseEvidenceNegativeReport.results.some((result) =>
+    result.stderrTail.some((line) => /CAPTURE_VIDEO=1 is required for human-visual-review\/native-visual-review-account-export/.test(line)),
+  ),
+  "native case evidence negative report must prove visual-review screenrecord labels require CAPTURE_VIDEO=1",
 );
 assert.equal(
   nativeCaseEvidenceNegativeReport.preservedReport.file,

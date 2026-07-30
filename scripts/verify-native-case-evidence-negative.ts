@@ -57,6 +57,22 @@ const negativeCases: NegativeCase[] = [
     },
     expectedError: /unknown CAPTURE_LABEL for native-pattern-generated-grid: not-a-real-label\. Valid labels: busy, detail/,
   },
+  {
+    id: "reject-missing-video-flag-for-runtime-screenrecord",
+    env: {
+      CASE_ID: "native-runtime-responsiveness",
+      CAPTURE_LABEL: "backup-export",
+    },
+    expectedError: /CAPTURE_VIDEO=1 is required for native-runtime-responsiveness\/backup-export/,
+  },
+  {
+    id: "reject-missing-video-flag-for-visual-review-screenrecord",
+    env: {
+      CASE_ID: "human-visual-review",
+      CAPTURE_LABEL: "native-visual-review-account-export",
+    },
+    expectedError: /CAPTURE_VIDEO=1 is required for human-visual-review\/native-visual-review-account-export/,
+  },
 ];
 
 const results = negativeCases.map((testCase) => {
