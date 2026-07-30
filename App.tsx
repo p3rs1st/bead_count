@@ -2174,6 +2174,7 @@ export default function App() {
     )
     : '';
   const showMorePatternDetailText = `显示更多 ${Math.min(patternDetailVisibleBatchSize, hiddenSelectedPatternRowCount)} 色`;
+  const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;
   const patternDetailUsageText = selectedPatternDetail
     ? `${selectedPatternDetail.colorCount} 色 / ${selectedPatternDetail.total} 个`
     : '';
@@ -5084,7 +5085,7 @@ export default function App() {
                       disabled={isShowMorePatternDetailRowsDisabled}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}
-                      accessibilityLabel="显示更多图纸明细"
+                      accessibilityLabel={showMorePatternDetailAccessibilityLabel}
                       onPress={() =>
                         setVisiblePatternDetailCount((count) =>
                           Math.min(selectedPatternDetail.rows.length, count + patternDetailVisibleBatchSize),

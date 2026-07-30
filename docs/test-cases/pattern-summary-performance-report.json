@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T20:15:26.918Z",
+  "generatedAt": "2026-07-30T20:19:22.921Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "e7d836839e08fc87b012ec8455088f8265a289f071b7e67d39ce838fa51ebdf2"
+      "sha256": "da325e11ce8d97d0595e5af33ec5067b45da8bcad25c9b5296c4e8886da3700c"
     },
     {
       "file": "App.tsx",
-      "sha256": "bee126ae7b5c1af5ad27153e8b7a18e354f70d4687b61e9b1d61e757ddeec4f5"
+      "sha256": "af34d4bb76b6bce7d3c800a7011f9be5553f579002e9b256e76e30ca2635017f"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -60,6 +60,7 @@
         "pattern cards reuse memoized card rows for visible pattern ids instead of recomputing summaries, search matches, or deducted summaries in JSX",
         "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
         "selected-pattern detail renders only a visible row window with show-more and collapse controls",
+        "selected-pattern detail show-more control exposes the remaining unmounted color count in its accessibility label",
         "selected-pattern detail window controls share named disabled states",
         "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
         "deduct dialog preparation precomputes preview, shortage, and hidden-row copy before the dialog renders",
@@ -108,6 +109,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 243,
+  "checkedSnippetCount": 245,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

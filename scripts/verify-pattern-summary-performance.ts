@@ -88,6 +88,7 @@ const checks: Check[] = [
       "pattern cards reuse memoized card rows for visible pattern ids instead of recomputing summaries, search matches, or deducted summaries in JSX",
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
       "selected-pattern detail renders only a visible row window with show-more and collapse controls",
+      "selected-pattern detail show-more control exposes the remaining unmounted color count in its accessibility label",
       "selected-pattern detail window controls share named disabled states",
       "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
       "deduct dialog preparation precomputes preview, shortage, and hidden-row copy before the dialog renders",
@@ -262,6 +263,7 @@ assertIncludes(appSource, "() => selectedPatternDetail ? selectedPatternDetail.r
 assertIncludes(appSource, "const hiddenSelectedPatternRowCount = selectedPatternDetail", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const isShowMorePatternDetailRowsDisabled = isBusy;", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "const isCollapsePatternDetailRowsDisabled = isBusy;", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;", "windowed selected pattern detail accessibility label");
 assertIncludes(appSource, "setVisiblePatternDetailCount((count) =>", "windowed selected pattern detail rows");
 assertIncludes(appSource, "onPress={resetPatternDetailWindow}", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive selected pattern detail preparation");
@@ -272,6 +274,7 @@ assertIncludes(appSource, "accessibilityLabel={bead.editAccessibilityLabel}", "s
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMorePatternDetailRowsDisabled && styles.disabledButton]}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "disabled={isShowMorePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "accessibilityLabel={showMorePatternDetailAccessibilityLabel}", "windowed selected pattern detail accessibility label");
 assertIncludes(appSource, "isShowMorePatternDetailRowsDisabled && styles.disabledButtonText", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapsePatternDetailRowsDisabled && styles.disabledButton]}", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "disabled={isCollapsePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
@@ -447,7 +450,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 243,
+  checkedSnippetCount: 245,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
