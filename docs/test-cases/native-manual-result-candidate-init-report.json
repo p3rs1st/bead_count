@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-07-30T06:43:21.752Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-result-candidate-init.ts",
+      "sha256": "2023eface778d441401bdbce0a26259de0b9bcc9c3ca69dec0b80c2f1c291cce"
+    },
+    {
+      "file": "scripts/init-native-manual-result-candidate.ts",
+      "sha256": "7f3b94a5906aac049cddfcfffb0aa843a5a597670bbd33b07b94795574c2fb49"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+      "sha256": "c5c075b7412a74debc25611d89437f80648093053a300f3c1a2599d4e3fca3c9"
+    }
+  ],
+  "passed": true,
+  "skeleton": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+  "defaultCandidateExists": false,
+  "createdTempCandidate": "docs/test-cases/.tmp-native-result-candidate-init/manual-native-results.completed-candidate.json",
+  "createdTempCandidateSha256": "c5c075b7412a74debc25611d89437f80648093053a300f3c1a2599d4e3fca3c9",
+  "overwriteRejected": true,
+  "disallowedTargetCases": [
+    {
+      "id": "reject-live-target",
+      "candidate": "docs/test-cases/manual-native-results.json",
+      "exitCode": 1,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-candidate-init",
+        "> tsx scripts/init-native-manual-result-candidate.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ]
+    },
+    {
+      "id": "reject-template-target",
+      "candidate": "docs/test-cases/manual-native-results.template.json",
+      "exitCode": 1,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-candidate-init",
+        "> tsx scripts/init-native-manual-result-candidate.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ]
+    },
+    {
+      "id": "reject-draft-target",
+      "candidate": "docs/test-cases/manual-native-results.device-draft.json",
+      "exitCode": 1,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-candidate-init",
+        "> tsx scripts/init-native-manual-result-candidate.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ]
+    },
+    {
+      "id": "reject-skeleton-target",
+      "candidate": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+      "exitCode": 1,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-candidate-init",
+        "> tsx scripts/init-native-manual-result-candidate.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ]
+    }
+  ],
+  "commands": {
+    "initCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
+  },
+  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the skeleton, refuses to overwrite existing targets, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it."
+}

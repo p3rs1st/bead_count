@@ -1,0 +1,152 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
+const SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
+const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
+const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-candidate-init");
+
+const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const sha256RepoFile = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
+const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
+const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  [
+    "scripts/verify-native-manual-result-candidate-init.ts",
+    "scripts/init-native-manual-result-candidate.ts",
+    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  ].map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256RepoFile(relativePath),
+  }));
+const runInit = (candidatePath: string, reportPath: string) =>
+  spawnSync("npm", ["run", "test:native-result-candidate-init"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      MANUAL_NATIVE_RESULTS_PATH: candidatePath,
+      MANUAL_NATIVE_RESULT_CANDIDATE_INIT_REPORT_PATH: reportPath,
+    },
+    timeout: 30000,
+  });
+
+assert(existsSync(SKELETON_PATH), "candidate skeleton is missing");
+assert(statSync(SKELETON_PATH).isFile(), "candidate skeleton must be a file");
+assert(statSync(SKELETON_PATH).size > 0, "candidate skeleton must not be empty");
+assert(!existsSync(DEFAULT_CANDIDATE_PATH), "default completed candidate must not already exist in the repository");
+
+rmSync(TEMP_DIR, { recursive: true, force: true });
+mkdirSync(TEMP_DIR, { recursive: true });
+const tempCandidatePath = path.join(TEMP_DIR, "manual-native-results.completed-candidate.json");
+const tempReportPath = path.join(TEMP_DIR, "candidate-init-report.json");
+const createResult = runInit(tempCandidatePath, tempReportPath);
+assert.equal(createResult.status, 0, `candidate init must create a temp candidate: ${createResult.stderr}`);
+assert(existsSync(tempCandidatePath), "candidate init must write the temp candidate");
+assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init output must match the skeleton");
+const tempReport = JSON.parse(readFileSync(tempReportPath, "utf8")) as {
+  passed: boolean;
+  status: string;
+  skeleton: string;
+  candidate: string;
+  candidateSha256: string;
+  commands: Record<string, string>;
+  limitation: string;
+};
+assert.equal(tempReport.passed, true, "temp candidate init report must pass");
+assert.equal(tempReport.status, "created", "temp candidate init report must record creation");
+assert.equal(tempReport.skeleton, repoRelative(SKELETON_PATH), "temp candidate init report skeleton path mismatch");
+assert.equal(tempReport.candidate, repoRelative(tempCandidatePath), "temp candidate init report candidate path mismatch");
+assert.equal(tempReport.candidateSha256, sha256Path(SKELETON_PATH), "temp candidate init report candidate hash mismatch");
+assert(
+  tempReport.commands.readinessCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&
+    tempReport.commands.applyCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply"),
+  "candidate init report must expose readiness and apply commands",
+);
+assert(
+  /refuses to overwrite files/.test(tempReport.limitation) &&
+    /does not execute native workflows/.test(tempReport.limitation) &&
+    /does not.*edit manual-native-results\.json/.test(tempReport.limitation),
+  "candidate init report limitation must keep execution and live-result boundaries explicit",
+);
+
+const overwriteResult = runInit(tempCandidatePath, path.join(TEMP_DIR, "overwrite-report.json"));
+assert.notEqual(overwriteResult.status, 0, "candidate init must reject an existing target");
+assert(
+  /already exists and will not be overwritten/.test(`${overwriteResult.stdout}\n${overwriteResult.stderr}`),
+  "candidate init existing-target rejection reason mismatch",
+);
+assert.equal(sha256Path(tempCandidatePath), sha256Path(SKELETON_PATH), "candidate init overwrite rejection must not alter the existing target");
+
+const disallowedCases = [
+  {
+    id: "reject-live-target",
+    candidatePath: LIVE_RESULTS_PATH,
+    expectedError: /candidate init target must not be the live manual-native-results\.json file/,
+  },
+  {
+    id: "reject-template-target",
+    candidatePath: TEMPLATE_PATH,
+    expectedError: /candidate init target must not be the manual-native-results\.template\.json file/,
+  },
+  {
+    id: "reject-draft-target",
+    candidatePath: DRAFT_PATH,
+    expectedError: /candidate init target must not be the generated manual-native-results\.device-draft\.json file/,
+  },
+  {
+    id: "reject-skeleton-target",
+    candidatePath: SKELETON_PATH,
+    expectedError: /candidate init target must not be the generated manual-native-results\.completed-candidate\.skeleton\.json file/,
+  },
+];
+const disallowedResults = disallowedCases.map((testCase) => {
+  const result = runInit(testCase.candidatePath, path.join(TEMP_DIR, `${testCase.id}-report.json`));
+  const output = `${result.stdout}\n${result.stderr}`;
+  assert.notEqual(result.status, 0, `${testCase.id} must fail`);
+  assert(testCase.expectedError.test(output), `${testCase.id} failed with unexpected output: ${output}`);
+  return {
+    id: testCase.id,
+    candidate: repoRelative(testCase.candidatePath),
+    exitCode: result.status,
+    stdoutTail: commandTail(result.stdout),
+    stderrTail: commandTail(result.stderr),
+  };
+});
+
+rmSync(TEMP_DIR, { recursive: true, force: true });
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  skeleton: repoRelative(SKELETON_PATH),
+  suggestedCandidate: repoRelative(DEFAULT_CANDIDATE_PATH),
+  defaultCandidateExists: existsSync(DEFAULT_CANDIDATE_PATH),
+  createdTempCandidate: repoRelative(tempCandidatePath),
+  createdTempCandidateSha256: sha256Path(SKELETON_PATH),
+  overwriteRejected: overwriteResult.status !== 0,
+  disallowedTargetCases: disallowedResults,
+  commands: {
+    initCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+    readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
+    applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
+  },
+  limitation:
+    "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the skeleton, refuses to overwrite existing targets, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log("Native manual result candidate init verification passed: temp candidate created and unsafe targets rejected.");

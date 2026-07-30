@@ -38,6 +38,8 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-execution-queue-negative.ts",
+  "scripts/init-native-manual-result-candidate.ts",
+  "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
   "scripts/verify-native-manual-handoff.ts",
@@ -265,6 +267,13 @@ const steps: Step[] = [
       "docs/test-cases/native-manual-result-apply-negative-report.json",
       "docs/test-cases/native-manual-result-apply-report.json",
     ],
+  },
+  {
+    id: "native-result-candidate-init-verify",
+    command: "npm run test:native-result-candidate-init-verify",
+    purpose:
+      "Verify the completed-candidate initializer copies the skeleton only to a safe missing target and rejects overwrite or live/template/draft/skeleton targets.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-candidate-init-report.json"],
   },
   {
     id: "native-manual-runbook",

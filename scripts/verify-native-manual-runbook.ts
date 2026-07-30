@@ -26,6 +26,7 @@ const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.js
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
+const CANDIDATE_INIT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const APPLY_NEGATIVE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-negative-report.json");
 const FIXTURE_STAGING_REPORT_PATH = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
@@ -143,6 +144,7 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-results.device-draft.json",
     "docs/test-cases/native-manual-result-draft-report.json",
     "docs/test-cases/native-manual-evidence-gaps-report.json",
+    "docs/test-cases/native-manual-result-candidate-init-report.json",
     "docs/test-cases/native-manual-result-apply-report.json",
     "docs/test-cases/native-manual-result-apply-negative-report.json",
     "docs/test-cases/native-fixture-staging-report.json",
@@ -159,6 +161,7 @@ assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missin
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
 assert(existsSync(DRAFT_REPORT_PATH), "native-manual-result-draft-report.json is missing");
 assert(existsSync(EVIDENCE_GAPS_REPORT_PATH), "native-manual-evidence-gaps-report.json is missing");
+assert(existsSync(CANDIDATE_INIT_REPORT_PATH), "native-manual-result-candidate-init-report.json is missing");
 assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
 assert(existsSync(APPLY_NEGATIVE_REPORT_PATH), "native-manual-result-apply-negative-report.json is missing");
 assert(existsSync(FIXTURE_STAGING_REPORT_PATH), "native-fixture-staging-report.json is missing");
@@ -290,6 +293,20 @@ const applyReport = readJson<{
   applyCommand: string;
   limitation: string;
 }>(APPLY_REPORT_PATH);
+const candidateInitReport = readJson<{
+  passed: boolean;
+  skeleton: string;
+  suggestedCandidate: string;
+  defaultCandidateExists: boolean;
+  overwriteRejected: boolean;
+  disallowedTargetCases: Array<{ id: string; candidate: string; exitCode: number | null }>;
+  commands: {
+    initCommand: string;
+    readinessCommand: string;
+    applyCommand: string;
+  };
+  limitation: string;
+}>(CANDIDATE_INIT_REPORT_PATH);
 const applyNegativeReport = readJson<{
   passed: boolean;
   caseCount: number;
@@ -361,6 +378,7 @@ const requiredFiles = [
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/native-manual-result-draft-report.json",
+  "docs/test-cases/native-manual-result-candidate-init-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-result-readiness-report.json",
   "docs/test-cases/native-manual-result-readiness-negative-report.json",
@@ -397,6 +415,7 @@ const requiredCommands = [
   "npm run test:native-case-evidence",
   "npm run test:native-manual-evidence-gaps",
   "npm run test:native-result-draft",
+  "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
   "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
   "npm run test:native-result-readiness",
@@ -512,6 +531,8 @@ const requiredLiterals = [
   "manual-native-results.device-draft.json",
   "native-manual-evidence-gaps-report.json",
   "npm run test:native-manual-evidence-gaps",
+  "native-manual-result-candidate-init-report.json",
+  "refuses to overwrite files",
   "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan",
   "rejects symlink candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, readiness/apply/queue report-shaped files, and malformed manual result objects as direct sources",
   "rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path",
@@ -1145,6 +1166,30 @@ assert(
     /must not be treated as completion evidence/.test(evidenceGapsReport.limitation),
   "evidence gap report limitation must keep completion boundary explicit",
 );
+assert.equal(candidateInitReport.passed, true, "native manual candidate init report must pass");
+assert.equal(
+  candidateInitReport.skeleton,
+  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  "native manual candidate init skeleton path changed unexpectedly",
+);
+assert.equal(
+  candidateInitReport.suggestedCandidate,
+  "docs/test-cases/manual-native-results.completed-candidate.json",
+  "native manual candidate init suggested candidate path changed unexpectedly",
+);
+assert.equal(candidateInitReport.defaultCandidateExists, false, "candidate init verifier must not leave the real suggested candidate behind");
+assert.equal(candidateInitReport.overwriteRejected, true, "candidate init verifier must cover overwrite rejection");
+assert(
+  candidateInitReport.disallowedTargetCases.length >= 4 &&
+    candidateInitReport.disallowedTargetCases.every((testCase) => testCase.exitCode !== 0),
+  "candidate init verifier must reject unsafe target paths",
+);
+assert(
+  /copies the skeleton/.test(candidateInitReport.limitation) &&
+    /refuses to overwrite/.test(candidateInitReport.limitation) &&
+    /leaves the real suggested completed-candidate file absent/.test(candidateInitReport.limitation),
+  "candidate init limitation must keep initialization boundary explicit",
+);
 assert.equal(applyReport.passed, true, "native manual result apply report must pass");
 assert.equal(applyReport.status, "not_requested", "native manual result apply report must stay no-op without a candidate");
 assert.equal(applyReport.applied, false, "native manual result apply report must not apply without a candidate");
@@ -1397,6 +1442,7 @@ const report = {
     manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
   },
   apply: {
+    candidateInitReport: path.relative(process.cwd(), CANDIDATE_INIT_REPORT_PATH),
     file: path.relative(process.cwd(), APPLY_REPORT_PATH),
     readinessReport: "docs/test-cases/native-manual-result-readiness-report.json",
     readinessNegativeReport: "docs/test-cases/native-manual-result-readiness-negative-report.json",

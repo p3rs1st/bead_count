@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T06:19:57.613Z",
+  "generatedAt": "2026-07-30T06:43:31.662Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "3abd3f40e5153e6abe5107f76d1d72c32afeed423e627f36bde6a4f820ddcf8c"
+      "sha256": "5764dcdd896f6f5113816c79b586953bdfb56eb7388fb307a530f1ab64b26579"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -23,19 +23,19 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "3e9325d4d79678cf0f6a7dc75ecd9005d82754b49e4cc96d076f6fa2ae439dfb"
+      "sha256": "c72e119cf0a912f1f19e13622256c74116c7852f0976a556cf3dec2ae68ec5ff"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "e0fdb0aad5001dc109074d328f06932a04208ac49e6ef903510534019387d3eb"
+      "sha256": "c5c075b7412a74debc25611d89437f80648093053a300f3c1a2599d4e3fca3c9"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "7fe13dcd5c026989584cbaa281a2adb678e202a39ba042956cf31fe34145cb20"
+      "sha256": "c11b986010e6ec4c10ae372ac806bd255ca88a89ebb82da83f1b1b917621717a"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "64c87019c7ea7681845822b8efb9060e13bb48139b50707e596a13c3f4f26ddf"
+      "sha256": "87039bb7944ff925af6f56cf283b6e8abdd1b7e71f098488db43428e8da5fb19"
     }
   ],
   "passed": true,
@@ -370,7 +370,7 @@
       "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/blocked-by-queue-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing evidence files",
+      "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing (evidence files|capture artifacts)",
       "readinessStatus": "blocked_missing_queue_evidence",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-readiness",

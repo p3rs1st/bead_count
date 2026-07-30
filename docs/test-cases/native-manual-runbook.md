@@ -273,7 +273,15 @@ The generated draft exposes `requiredEvidenceChecklist`, `requiredStepChecklist`
 
 The draft also includes `requiredEvidenceChecklist` and `requiredOutcomeNotes` for each case. These are prompts for what the real notes or observations must say; they are not execution evidence by themselves.
 
-For a safer write path, save the completed candidate result JSON outside the live file first, then run:
+For a safer write path, initialize a separate completed-candidate JSON from the generated skeleton, fill it outside the live file, then run:
+
+```bash
+MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init
+```
+
+The initializer copies `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` only when the candidate target does not already exist. It refuses to overwrite files, refuses the live/template/draft/skeleton paths, writes `docs/test-cases/native-manual-result-candidate-init-report.json`, and does not edit `manual-native-results.json`.
+
+After replacing every TODO in the candidate with observed native/manual results, run:
 
 ```bash
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply

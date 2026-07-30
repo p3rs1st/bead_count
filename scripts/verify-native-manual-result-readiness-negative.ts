@@ -448,7 +448,7 @@ const negativeCases: NegativeCase[] = [
   {
     id: "block-valid-shaped-candidate-while-queue-has-missing-evidence",
     candidatePath: blockedByQueueCandidatePath,
-    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing evidence files/,
+    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing (evidence files|capture artifacts)/,
     expectedReadinessStatus: "blocked_missing_queue_evidence",
     prepare: () => {
       writeFileSync(blockedByQueueCandidatePath, readFileSync(LIVE_RESULTS_PATH));

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T06:19:47.653Z",
+  "generatedAt": "2026-07-30T06:43:19.792Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "c811d4d2b0e34ca36c1d9afe39bcbcc5e586433804d9c51dc3250d60a344afa0"
+      "sha256": "2291ac2057bbde45ab76fac5e0957ad3ad591567a6fe59aafe6c821be5e5dbf9"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "3e9325d4d79678cf0f6a7dc75ecd9005d82754b49e4cc96d076f6fa2ae439dfb"
+      "sha256": "c72e119cf0a912f1f19e13622256c74116c7852f0976a556cf3dec2ae68ec5ff"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "e0fdb0aad5001dc109074d328f06932a04208ac49e6ef903510534019387d3eb"
+      "sha256": "c5c075b7412a74debc25611d89437f80648093053a300f3c1a2599d4e3fca3c9"
     }
   ],
   "passed": true,
@@ -348,7 +348,7 @@
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/blocked-by-queue-candidate.json",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing evidence files",
+      "expectedError": "candidate cannot be applied while the native\\/manual execution queue still has missing (evidence files|capture artifacts)",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"

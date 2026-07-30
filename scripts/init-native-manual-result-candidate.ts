@@ -1,0 +1,92 @@
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
+const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
+const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
+const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
+const requestedCandidatePath = process.env.MANUAL_NATIVE_RESULTS_PATH;
+const candidatePath = path.resolve(process.cwd(), requestedCandidatePath ?? DEFAULT_CANDIDATE_PATH);
+const reportPath = process.env.MANUAL_NATIVE_RESULT_CANDIDATE_INIT_REPORT_PATH
+  ? path.resolve(process.cwd(), process.env.MANUAL_NATIVE_RESULT_CANDIDATE_INIT_REPORT_PATH)
+  : REPORT_PATH;
+
+const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
+const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
+const writeReport = (
+  status: "created" | "rejected",
+  fields: {
+    passed: boolean;
+    candidate: string;
+    rejectionReason?: string;
+    candidateSha256?: string;
+  },
+) => {
+  mkdirSync(path.dirname(reportPath), { recursive: true });
+  const report = {
+    generatedAt: new Date().toISOString(),
+    sourceSnapshots: [
+      {
+        file: "scripts/init-native-manual-result-candidate.ts",
+        sha256: sha256Path(path.join(process.cwd(), "scripts/init-native-manual-result-candidate.ts")),
+      },
+      {
+        file: "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+        sha256: sha256Path(SKELETON_PATH),
+      },
+    ],
+    passed: fields.passed,
+    status,
+    skeleton: repoRelative(SKELETON_PATH),
+    candidate: fields.candidate,
+    candidateSha256: fields.candidateSha256,
+    rejectionReason: fields.rejectionReason,
+    commands: {
+      initCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-candidate-init",
+      readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
+      applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+    },
+    limitation:
+      "This helper only initializes a separate completed-candidate JSON from the generated skeleton when the target file does not already exist. It refuses to overwrite files and rejects the live result, template, draft, and skeleton paths. It does not execute native workflows, remove TODO placeholders, validate manual completion, or edit manual-native-results.json.",
+  };
+  writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+};
+const reject = (reason: string): never => {
+  writeReport("rejected", {
+    passed: false,
+    candidate: repoRelative(candidatePath),
+    rejectionReason: reason,
+  });
+  throw new Error(reason);
+};
+
+if (!existsSync(SKELETON_PATH) || !statSync(SKELETON_PATH).isFile() || statSync(SKELETON_PATH).size === 0) {
+  reject("candidate skeleton is missing or empty; run npm run test:native-manual-execution-queue first");
+}
+for (const [disallowedPath, reason] of [
+  [LIVE_RESULTS_PATH, "candidate init target must not be the live manual-native-results.json file"],
+  [TEMPLATE_PATH, "candidate init target must not be the manual-native-results.template.json file"],
+  [DRAFT_PATH, "candidate init target must not be the generated manual-native-results.device-draft.json file"],
+  [SKELETON_PATH, "candidate init target must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
+] as const) {
+  if (candidatePath === path.resolve(disallowedPath)) {
+    reject(reason);
+  }
+}
+if (existsSync(candidatePath)) {
+  reject(`candidate init target already exists and will not be overwritten: ${candidatePath}`);
+}
+
+mkdirSync(path.dirname(candidatePath), { recursive: true });
+copyFileSync(SKELETON_PATH, candidatePath);
+const candidateSha256 = sha256Path(candidatePath);
+writeReport("created", {
+  passed: true,
+  candidate: repoRelative(candidatePath),
+  candidateSha256,
+});
+console.log(`Native manual result candidate initialized: ${repoRelative(candidatePath)}`);

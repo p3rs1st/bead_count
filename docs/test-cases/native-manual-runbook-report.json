@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T06:19:47.951Z",
+  "generatedAt": "2026-07-30T06:43:22.044Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "0ea1aac7d768d54925bbb4be27d8a0814a5816e7b0d64c6affc5fa152228308d"
+      "sha256": "ea011551a5de1468525c460a56aa21a09472269182c65b1d03f90eb8f4475395"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "13e491d2c4efbc518ec70dc7975102ed05749399dfc87a5f55e1ce79768ee0cc"
+      "sha256": "791d3f66500981755732370e3c20641c87b41fb603edfc41b8f76c1fcfed9098"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,39 +19,43 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "307bc84fca402f8e89c1381249f3d6a2f1e25af4340e748426628cdb13620911"
+      "sha256": "cc10c9ac4f9c2f2357017c2b6f3bc3d43c48edac299f3387100383fb261f9dfe"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "3e9325d4d79678cf0f6a7dc75ecd9005d82754b49e4cc96d076f6fa2ae439dfb"
+      "sha256": "c72e119cf0a912f1f19e13622256c74116c7852f0976a556cf3dec2ae68ec5ff"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "63abe6cbfb7bce60f5d1d03dc350769c904a9834d5aa79545a9bbaeeb02dadc7"
+      "sha256": "4c811e4667e5d818accbed24c997bcc54871b658ccb205170fd60b0eb0231810"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "bc9ef19221bca737e42b16b890a292a4a3cff4dfddc8d06de9dbcfb0f84ad4e9"
+      "sha256": "467affebcef1050e5b937e91b3389ea345122dab466e8373fcec87d37f87e20a"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
+      "sha256": "eae3aa8040d176252dda69c6e96cf494f35329e204093ea875f41bd29e4d7353"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "64c87019c7ea7681845822b8efb9060e13bb48139b50707e596a13c3f4f26ddf"
+      "sha256": "87039bb7944ff925af6f56cf283b6e8abdd1b7e71f098488db43428e8da5fb19"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "395b933ce6fff6f04f30a4385bf3eb126abb01ff1fefa4b2783144d8e7c52bf0"
+      "sha256": "3803f15b90f376fd545961bfb42f3e5a401a03fcd0d5b34c447cc581e53ab80c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "5bb414489733a48196db3c14f3135c55bef839b6b17d171ab078e9c72be611ea"
+      "sha256": "ac7c886738e06473e3c83bed9bcc786d494432c71389e939129c9526147ec56a"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "abbbe9624a42274a5b6b443c298e0bd9d32417f3a016dd768b4c18e2c8ed44e3"
+      "sha256": "802832254a1e36aa07a4aad4c51136ef3a6437e4aa0c11e2d016339acea05edd"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "590ca7b4df7463edf324405869937c02744c2dbe71a9383c9598869228ee9ffa"
+      "sha256": "3705a5acf19901d1102fc43dea8c675bbf425a0e84a7f1eb5f860a4efcc177dd"
     }
   ],
   "passed": true,
@@ -133,6 +137,7 @@
       "docs/test-cases/manual-native-results.template.json",
       "docs/test-cases/manual-native-results.device-draft.json",
       "docs/test-cases/native-manual-result-draft-report.json",
+      "docs/test-cases/native-manual-result-candidate-init-report.json",
       "docs/test-cases/native-manual-result-apply-report.json",
       "docs/test-cases/native-manual-result-readiness-report.json",
       "docs/test-cases/native-manual-result-readiness-negative-report.json",
@@ -171,6 +176,7 @@
       "npm run test:native-case-evidence",
       "npm run test:native-manual-evidence-gaps",
       "npm run test:native-result-draft",
+      "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
       "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
       "npm run test:native-result-readiness",
@@ -675,6 +681,7 @@
     "manualCasesStillRequired": true
   },
   "apply": {
+    "candidateInitReport": "docs/test-cases/native-manual-result-candidate-init-report.json",
     "file": "docs/test-cases/native-manual-result-apply-report.json",
     "readinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
     "readinessNegativeReport": "docs/test-cases/native-manual-result-readiness-negative-report.json",
