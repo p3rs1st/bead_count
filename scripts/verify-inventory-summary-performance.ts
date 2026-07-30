@@ -61,6 +61,7 @@ const checks: Check[] = [
     evidence: [
       "queryInventoryCount uses getMappedInventoryCount(activeInventoryCountMap, queryColor)",
       "queryPatternDemand uses buildQueryPatternDemand to avoid chained full-list filter/map/reduce work while typing",
+      "queryPatternDemand keeps only preview rows instead of sorting and storing the full matched pattern list",
       "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
       "selected color and pattern detail rows read inventory count from activeInventoryCountMap",
     ],
@@ -122,7 +123,13 @@ assertIncludes(appSource, "const filteredInventoryTotal = filteredInventorySumma
 assertIncludes(appSource, "const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;", "mapped inventory preview counts");
 assertIncludes(appSource, "const buildQueryPatternDemand = (", "query pattern demand helper");
 assertIncludes(appSource, "return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);", "query pattern demand helper");
+assertIncludes(appSource, "const previewRows: Array<{ id: string; name: string; required: number; missing: number }> = [];", "query pattern demand helper");
+assertIncludes(appSource, "patternCount += 1;", "query pattern demand helper");
 assertIncludes(appSource, "shortagePatternCount += 1;", "query pattern demand helper");
+assertIncludes(appSource, "const insertIndex = previewRows.findIndex((item) =>", "query pattern demand helper");
+assertIncludes(appSource, "if (previewRows.length > queryPatternDemandPreviewLimit)", "query pattern demand helper");
+assertIncludes(appSource, "hiddenPatternCount: Math.max(0, patternCount - previewRows.length),", "query pattern demand helper");
+assertIncludes(appSource, "{queryPatternDemand.previewRows.map((item) => (", "query pattern demand UI");
 assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, delta);", "mapped inventory preview counts");
 assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
 assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');", "mapped selected color notice");
@@ -152,6 +159,10 @@ assertExcludes(appSource, "getInventoryCount(activeData.inventory, { mard, coco 
 assertExcludes(appSource, "totalInventoryBeads(activeData.inventory)", "preview total inventory scan");
 assertExcludes(appSource, "const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);", "synchronous mapped pattern detail counts");
 assertExcludes(appSource, ".filter(canDeductPattern)\n      .map((pattern) => {\n        const bead = pattern.beads.find((item) =>", "chained query pattern demand scan");
+assertExcludes(appSource, "const rows: Array<{ id: string; name: string; required: number; missing: number }> = [];", "full query pattern demand rows");
+assertExcludes(appSource, "rows.sort((left, right) => right.missing - left.missing || right.required - left.required || left.name.localeCompare(right.name));", "full query pattern demand sort");
+assertExcludes(appSource, "hiddenPatternCount: Math.max(0, rows.length - queryPatternDemandPreviewLimit),", "full query pattern demand rows");
+assertExcludes(appSource, "queryPatternDemand.rows.slice(0, queryPatternDemandPreviewLimit)", "full query pattern demand rows");
 assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
 assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "UI artifact verifier optimized snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
@@ -162,7 +173,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 56,
+  checkedSnippetCount: 64,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

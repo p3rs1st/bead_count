@@ -256,8 +256,9 @@ const buildQueryPatternDemand = (
   queryColor: { mard: string; coco: string },
   queryInventoryCount: number,
 ) => {
-  const rows: Array<{ id: string; name: string; required: number; missing: number }> = [];
+  const previewRows: Array<{ id: string; name: string; required: number; missing: number }> = [];
   let totalRequired = 0;
+  let patternCount = 0;
   let shortagePatternCount = 0;
   for (const pattern of patterns) {
     if (!canDeductPattern(pattern)) {
@@ -270,26 +271,39 @@ const buildQueryPatternDemand = (
     if (!bead) {
       continue;
     }
+    patternCount += 1;
     const missing = Math.max(0, bead.count - queryInventoryCount);
     totalRequired += bead.count;
     if (missing > 0) {
       shortagePatternCount += 1;
     }
-    rows.push({
+    const row = {
       id: pattern.id,
       name: pattern.name,
       required: bead.count,
       missing,
-    });
+    };
+    const insertIndex = previewRows.findIndex((item) =>
+      missing > item.missing ||
+      (missing === item.missing && bead.count > item.required) ||
+      (missing === item.missing && bead.count === item.required && pattern.name.localeCompare(item.name) < 0),
+    );
+    if (insertIndex === -1) {
+      previewRows.push(row);
+    } else {
+      previewRows.splice(insertIndex, 0, row);
+    }
+    if (previewRows.length > queryPatternDemandPreviewLimit) {
+      previewRows.length = queryPatternDemandPreviewLimit;
+    }
   }
-  rows.sort((left, right) => right.missing - left.missing || right.required - left.required || left.name.localeCompare(right.name));
   return {
-    rows,
-    patternCount: rows.length,
+    previewRows,
+    patternCount,
     totalRequired,
     combinedMissing: Math.max(0, totalRequired - queryInventoryCount),
     shortagePatternCount,
-    hiddenPatternCount: Math.max(0, rows.length - queryPatternDemandPreviewLimit),
+    hiddenPatternCount: Math.max(0, patternCount - previewRows.length),
   };
 };
 
@@ -3431,7 +3445,7 @@ export default function App() {
                           ? `按全部制作还缺 ${queryPatternDemand.combinedMissing} 个${queryPatternDemand.shortagePatternCount ? ` · ${queryPatternDemand.shortagePatternCount} 张单独制作会缺` : ''}`
                           : '按全部制作库存充足'}
                       </Text>
-                      {queryPatternDemand.rows.slice(0, queryPatternDemandPreviewLimit).map((item) => (
+                      {queryPatternDemand.previewRows.map((item) => (
                         <Text key={item.id} style={styles.queryPatternDemandMeta}>
                           {item.name} 需 {item.required} 个 · {item.missing ? `单张缺 ${item.missing}` : '单张充足'}
                         </Text>
