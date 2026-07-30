@@ -1,29 +1,33 @@
 {
-  "generatedAt": "2026-07-30T05:56:00.831Z",
+  "generatedAt": "2026-07-30T06:07:21.020Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
-      "sha256": "2cf810beaea558f27f48a006599288b4efe5e94b84c97860b273da7e3d134523"
+      "sha256": "5e97ab8bd120150e22f0e6def7c0b1e9e0bdfcf97f63adabc58ddf5862bed798"
     },
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "8d7f9f19bd6a1f2f09d3ba5e6aa092c040e5adda150f0337425ad6f2c5e8de6b"
+      "sha256": "50079507d86cb9d8fc63391a3a929dd3216e4c5ffc4481e86b0d387b878561a4"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "43548be01a29a5fc76c2c61f0809892343ebd31f39b98375438c5988c55f2f78"
+      "sha256": "9640841d98ea292618dee91c0a6eaf7842e0c2fd67c4fdff442e9925084dfc40"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "0b87e7940b8ecdaa43c90257cb4aa7fc0a19458791d16bf4b21b997813f0729f"
+      "sha256": "1bd8d8e11083227a25dac4e4bbc41d7df538ef5a1834b74b118b63ec1f674d6c"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "09fb2b2cf77a6096730ce8b4fe0a1cf7210c86ea95d31619c75b5dc35a20e298"
+      "sha256": "3ba686ee984c124fec11af66ce0897466f84285da52f227a1a142e263163c6e5"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "3c02f8849d308d5940ecf0af1ba67510f5f9d2891606fd33ce9c822cbed5399b"
+      "sha256": "bc8fffbc787f53ca7fb8b687360c9fa4856071c226df85772b1d84e63c7e54bf"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+      "sha256": "e0fdb0aad5001dc109074d328f06932a04208ac49e6ef903510534019387d3eb"
     }
   ],
   "passed": true,
@@ -54,13 +58,13 @@
       "    triggerUncaughtException(",
       "    ^",
       "AssertionError [ERR_ASSERTION]: native-pattern-generated-grid/busy capture manifest must include media, status, UI XML, and UI status artifacts",
-      "    at buildExpectedArtifactsForCapture (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:280:3)",
-      "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:404:5)",
+      "    at buildExpectedArtifactsForCapture (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:308:3)",
+      "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:433:5)",
       "    at Array.map (<anonymous>)",
-      "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:403:54)",
+      "    at <anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:432:54)",
       "    at Array.map (<anonymous>)",
-      "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:365:33)",
-      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:874:1)",
+      "    at path (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:394:33)",
+      "    at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-native-manual-execution-queue.ts:972:1)",
       "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
       "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
       "    at Module.load (node:internal/modules/cjs/loader:1465:32) {",
@@ -74,11 +78,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "3c02f8849d308d5940ecf0af1ba67510f5f9d2891606fd33ce9c822cbed5399b",
-    "queueChecklist": "98ecbbf3e9ef711c2f8e6aaa62321c78a2ccc4115a7708519315d41dfb452fc0",
-    "draftReport": "43548be01a29a5fc76c2c61f0809892343ebd31f39b98375438c5988c55f2f78",
-    "evidenceGapsReport": "0b87e7940b8ecdaa43c90257cb4aa7fc0a19458791d16bf4b21b997813f0729f",
-    "handoffReport": "09fb2b2cf77a6096730ce8b4fe0a1cf7210c86ea95d31619c75b5dc35a20e298"
+    "queueReport": "bc8fffbc787f53ca7fb8b687360c9fa4856071c226df85772b1d84e63c7e54bf",
+    "queueChecklist": "df1445157f3a9595700da5e1aea5d22cae6dd8ec76c5c5d665075b969adeb728",
+    "candidateSkeleton": "e0fdb0aad5001dc109074d328f06932a04208ac49e6ef903510534019387d3eb",
+    "draftReport": "9640841d98ea292618dee91c0a6eaf7842e0c2fd67c4fdff442e9925084dfc40",
+    "evidenceGapsReport": "1bd8d8e11083227a25dac4e4bbc41d7df538ef5a1834b74b118b63ec1f674d6c",
+    "handoffReport": "3ba686ee984c124fec11af66ce0897466f84285da52f227a1a142e263163c6e5"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

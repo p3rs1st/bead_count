@@ -379,6 +379,7 @@ const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
 ] as const;
 const expectedNativeManualResultReadinessSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-readiness.ts",
@@ -2896,6 +2897,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     resultEntry: {
       liveResultFile: string;
       draftSourceFile: string;
+      candidateSkeletonFile: string;
       suggestedCandidateFile: string;
       canonicalNotesFile: string;
       notesTemplate: string;
@@ -2921,6 +2923,17 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     captureCommandCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+  };
+  candidateSkeleton: {
+    file: string;
+    suggestedCandidateFile: string;
+    liveResultFile: string;
+    caseCount: number;
+    pendingCount: number;
+    evidenceCounts: Record<string, number>;
+    captureCommandCounts: Record<string, number>;
+    sha256: string;
+    completionBoundary: string;
   };
   caseQueue: Array<{
     id: string;
@@ -2978,6 +2991,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     resultEntry: {
       liveResultFile: string;
       draftSourceFile: string;
+      candidateSkeletonFile: string;
       suggestedCandidateFile: string;
       canonicalNotesFile: string;
       notesTemplate: string;
@@ -2996,6 +3010,33 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
   limitation: string;
 };
 const nativeManualExecutionQueueChecklist = readText("docs/test-cases/native-manual-execution-queue.md");
+const nativeManualCandidateSkeleton = JSON.parse(
+  readText("docs/test-cases/manual-native-results.completed-candidate.skeleton.json"),
+) as {
+  schemaVersion: number;
+  updatedAt: string;
+  summary: {
+    overallStatus: string;
+    completionClaim: string;
+    testedBy: string;
+    executionWindow: string;
+    environments: string[];
+  };
+  results: Array<{
+    caseId: string;
+    status: string;
+    tester: string;
+    executedAt: string;
+    environment: string;
+    evidence: string[];
+    captureCommands: string[];
+    requiredEvidenceChecklist: string[];
+    requiredStepChecklist: string[];
+    expectedResultChecklist: string[];
+    requiredOutcomeNotes: string[];
+    observations: string;
+  }>;
+};
 const nativeManualExecutionQueueNegativeReport = JSON.parse(
   readText("docs/test-cases/native-manual-execution-queue-negative-report.json"),
 ) as {
@@ -6631,6 +6672,54 @@ assert.equal(
   nativeManualExecutionQueueChecklist.trimEnd().split(/\r?\n/).length,
   "native manual execution queue checklist line count is stale",
 );
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.file,
+  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+  "native manual execution queue candidate skeleton path changed unexpectedly",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.suggestedCandidateFile,
+  "docs/test-cases/manual-native-results.completed-candidate.json",
+  "native manual execution queue candidate skeleton suggested target mismatch",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.liveResultFile,
+  "docs/test-cases/manual-native-results.json",
+  "native manual execution queue candidate skeleton live target mismatch",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.caseCount,
+  nativeManualExecutionQueueReport.caseQueue.length,
+  "native manual execution queue candidate skeleton case count must match queue",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.pendingCount,
+  nativeManualExecutionQueueReport.caseQueue.length,
+  "native manual execution queue candidate skeleton must keep every case pending",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.candidateSkeleton.sha256,
+  sha256File(nativeManualExecutionQueueReport.candidateSkeleton.file),
+  "native manual execution queue candidate skeleton hash is stale",
+);
+assert.equal(nativeManualCandidateSkeleton.schemaVersion, 1, "native manual candidate skeleton schema version mismatch");
+assert.equal(nativeManualCandidateSkeleton.summary.overallStatus, "pending", "native manual candidate skeleton summary must stay pending");
+assert(
+  /Candidate skeleton only/.test(nativeManualCandidateSkeleton.summary.completionClaim) &&
+    /not execution evidence/.test(nativeManualCandidateSkeleton.summary.completionClaim) &&
+    /must not be applied as-is/.test(nativeManualCandidateSkeleton.summary.completionClaim),
+  "native manual candidate skeleton must keep completion boundary explicit",
+);
+assert.deepEqual(
+  nativeManualCandidateSkeleton.results.map((result) => result.caseId),
+  nativeManualExecutionQueueReport.caseQueue.map((queueCase) => queueCase.id),
+  "native manual candidate skeleton case order must match queue",
+);
+assert.deepEqual(
+  nativeManualCandidateSkeleton.results.map((result) => result.status),
+  nativeManualExecutionQueueReport.caseQueue.map(() => "pending"),
+  "native manual candidate skeleton must not mark cases executed",
+);
 assert(
   nativeManualExecutionQueueChecklist.includes("# Native Manual Execution Queue") &&
     nativeManualExecutionQueueChecklist.includes("## Next Actions") &&
@@ -6642,7 +6731,8 @@ assert(
     nativeManualExecutionQueueChecklist.includes(`Fixture staging status: ${nativeFixtureStagingReport.status}`) &&
     nativeManualExecutionQueueChecklist.includes(`Device fixture directory: ${nativeFixtureStagingReport.deviceDirectory}`) &&
     nativeManualExecutionQueueChecklist.includes("## Result Entry Summary") &&
-    nativeManualExecutionQueueChecklist.includes("fill a separate candidate JSON from the generated draft") &&
+    nativeManualExecutionQueueChecklist.includes("copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`") &&
+    nativeManualExecutionQueueChecklist.includes("replace every TODO with observed results") &&
     nativeManualExecutionQueueChecklist.includes("The live `manual-native-results.json` file is only written by the apply helper after validation") &&
     nativeManualExecutionQueueChecklist.includes("## Cases") &&
     nativeManualExecutionQueueChecklist.includes("## Finalization") &&
@@ -6891,6 +6981,11 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     `${queueCase.id} result entry draft source mismatch`,
   );
   assert.equal(
+    queueCase.resultEntry.candidateSkeletonFile,
+    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+    `${queueCase.id} result entry candidate skeleton mismatch`,
+  );
+  assert.equal(
     queueCase.resultEntry.suggestedCandidateFile,
     "docs/test-cases/manual-native-results.completed-candidate.json",
     `${queueCase.id} result entry suggested candidate mismatch`,
@@ -6932,6 +7027,47 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
         "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
     `${queueCase.id} result entry candidate validation commands mismatch`,
   );
+  const skeletonResult = nativeManualCandidateSkeleton.results.find((result) => result.caseId === queueCase.id);
+  assert(skeletonResult, `${queueCase.id} candidate skeleton result is missing`);
+  assert.equal(skeletonResult.status, "pending", `${queueCase.id} candidate skeleton must remain pending`);
+  assert(/\bTODO\b/.test(skeletonResult.observations), `${queueCase.id} candidate skeleton observations must keep TODO placeholder`);
+  assert(
+    skeletonResult.observations.includes(queueCase.resultEntry.canonicalNotesFile) &&
+      skeletonResult.observations.includes(queueCase.resultEntry.suggestedCandidateFile),
+    `${queueCase.id} candidate skeleton observations must point to canonical notes and suggested candidate`,
+  );
+  assert.deepEqual(skeletonResult.evidence, queueCase.resultEntry.evidenceToList, `${queueCase.id} candidate skeleton evidence must match queue result entry`);
+  assert.deepEqual(skeletonResult.captureCommands, queueCase.allCaptureCommands, `${queueCase.id} candidate skeleton capture commands must match queue`);
+  assert.deepEqual(
+    skeletonResult.requiredEvidenceChecklist,
+    queueCase.requiredEvidenceChecklist,
+    `${queueCase.id} candidate skeleton evidence checklist must match queue`,
+  );
+  assert.deepEqual(
+    skeletonResult.requiredStepChecklist,
+    queueCase.requiredStepChecklist,
+    `${queueCase.id} candidate skeleton step checklist must match queue`,
+  );
+  assert.deepEqual(
+    skeletonResult.expectedResultChecklist,
+    queueCase.expectedResultChecklist,
+    `${queueCase.id} candidate skeleton expected-result checklist must match queue`,
+  );
+  assert.deepEqual(
+    skeletonResult.requiredOutcomeNotes,
+    queueCase.requiredOutcomeNotes,
+    `${queueCase.id} candidate skeleton outcome notes must match queue`,
+  );
+  assert.equal(
+    nativeManualExecutionQueueReport.candidateSkeleton.evidenceCounts[queueCase.id],
+    skeletonResult.evidence.length,
+    `${queueCase.id} candidate skeleton evidence count is stale`,
+  );
+  assert.equal(
+    nativeManualExecutionQueueReport.candidateSkeleton.captureCommandCounts[queueCase.id],
+    skeletonResult.captureCommands.length,
+    `${queueCase.id} candidate skeleton capture command count is stale`,
+  );
   assert(
     nativeManualExecutionQueueChecklist.includes(`### ${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
       nativeManualExecutionQueueChecklist.includes(`${nativeManualExecutionQueueReport.caseQueue.indexOf(queueCase) + 1}. ${queueCase.id}`) &&
@@ -6949,6 +7085,7 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       ) &&
       nativeManualExecutionQueueChecklist.includes(`First capture command: \`${queueCase.nextCaptureCommand}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Notes template: \`${queueCase.notesTemplate}\``) &&
+      nativeManualExecutionQueueChecklist.includes(`Candidate skeleton: \`${queueCase.resultEntry.candidateSkeletonFile}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Canonical notes: \`${queueCase.resultEntry.canonicalNotesFile}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Result candidate: \`${queueCase.resultEntry.suggestedCandidateFile}\``) &&
       nativeManualExecutionQueueChecklist.includes(`Evidence entries to list: ${queueCase.resultEntry.evidenceToList.length}`) &&
@@ -7099,6 +7236,7 @@ assert.deepEqual(
   {
     queueReport: sha256File("docs/test-cases/native-manual-execution-queue-report.json"),
     queueChecklist: sha256File("docs/test-cases/native-manual-execution-queue.md"),
+    candidateSkeleton: sha256File("docs/test-cases/manual-native-results.completed-candidate.skeleton.json"),
     draftReport: sha256File("docs/test-cases/native-manual-result-draft-report.json"),
     evidenceGapsReport: sha256File("docs/test-cases/native-manual-evidence-gaps-report.json"),
     handoffReport: sha256File("docs/test-cases/native-manual-handoff-report.json"),

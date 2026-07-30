@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T05:55:51.482Z",
+  "generatedAt": "2026-07-30T06:07:11.665Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "8d7f9f19bd6a1f2f09d3ba5e6aa092c040e5adda150f0337425ad6f2c5e8de6b"
+      "sha256": "50079507d86cb9d8fc63391a3a929dd3216e4c5ffc4481e86b0d387b878561a4"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,19 +11,19 @@
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "074b6fe64947720fa4fa9bab181dc23c29c5a093ee1e1b07402c81c20db669eb"
+      "sha256": "155a3cef997da62c5b07c519a96ba9e8726ae0abb2c6f8045bec75984b397933"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "43548be01a29a5fc76c2c61f0809892343ebd31f39b98375438c5988c55f2f78"
+      "sha256": "9640841d98ea292618dee91c0a6eaf7842e0c2fd67c4fdff442e9925084dfc40"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "0b87e7940b8ecdaa43c90257cb4aa7fc0a19458791d16bf4b21b997813f0729f"
+      "sha256": "1bd8d8e11083227a25dac4e4bbc41d7df538ef5a1834b74b118b63ec1f674d6c"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "09fb2b2cf77a6096730ce8b4fe0a1cf7210c86ea95d31619c75b5dc35a20e298"
+      "sha256": "3ba686ee984c124fec11af66ce0897466f84285da52f227a1a142e263163c6e5"
     }
   ],
   "passed": true,
@@ -790,6 +790,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
@@ -947,6 +948,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
@@ -1185,6 +1187,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
@@ -1636,6 +1639,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
@@ -1872,6 +1876,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
@@ -2089,6 +2094,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
@@ -2300,6 +2306,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
@@ -2487,6 +2494,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
@@ -2560,7 +2568,7 @@
   ],
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
-    "lineCount": 1877,
+    "lineCount": 1885,
     "caseCount": 8,
     "missingEvidence": 177,
     "missingRequiredEvidence": 54,
@@ -2570,6 +2578,35 @@
     "captureCommandCount": 31,
     "captureManifestReadyCommandCount": 0,
     "captureManifestMissingArtifactCount": 129
+  },
+  "candidateSkeleton": {
+    "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+    "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
+    "liveResultFile": "docs/test-cases/manual-native-results.json",
+    "caseCount": 8,
+    "pendingCount": 8,
+    "evidenceCounts": {
+      "native-pattern-generated-grid": 15,
+      "native-pattern-downloaded-webp": 15,
+      "native-excel-import": 23,
+      "native-backup-import": 43,
+      "native-export-share-sheets": 23,
+      "native-runtime-responsiveness": 22,
+      "native-zoom-gesture": 23,
+      "human-visual-review": 23
+    },
+    "captureCommandCounts": {
+      "native-pattern-generated-grid": 2,
+      "native-pattern-downloaded-webp": 2,
+      "native-excel-import": 4,
+      "native-backup-import": 9,
+      "native-export-share-sheets": 4,
+      "native-runtime-responsiveness": 3,
+      "native-zoom-gesture": 4,
+      "human-visual-review": 3
+    },
+    "sha256": "e0fdb0aad5001dc109074d328f06932a04208ac49e6ef903510534019387d3eb",
+    "completionBoundary": "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed."
   },
   "caseQueue": [
     {
@@ -2704,6 +2741,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
@@ -2886,6 +2924,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
@@ -3158,6 +3197,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-excel-import-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
@@ -3658,6 +3698,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-backup-import-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
@@ -3918,6 +3959,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
@@ -4161,6 +4203,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
@@ -4396,6 +4439,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
@@ -4607,6 +4651,7 @@
       "resultEntry": {
         "liveResultFile": "docs/test-cases/manual-native-results.json",
         "draftSourceFile": "docs/test-cases/manual-native-results.device-draft.json",
+        "candidateSkeletonFile": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
         "suggestedCandidateFile": "docs/test-cases/manual-native-results.completed-candidate.json",
         "canonicalNotesFile": "docs/test-cases/native-device-evidence/human-visual-review-notes.txt",
         "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",

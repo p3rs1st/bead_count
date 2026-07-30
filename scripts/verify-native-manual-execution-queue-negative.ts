@@ -99,6 +99,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-negative-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const QUEUE_CHECKLIST_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
+const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const DRAFT_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-draft-report.json");
 const EVIDENCE_GAPS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-evidence-gaps-report.json");
 const HANDOFF_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-handoff-report.json");
@@ -109,6 +110,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
+  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
 ] as const;
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
@@ -124,12 +126,14 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
 
 const originalQueueReportText = readFileSync(QUEUE_REPORT_PATH, "utf8");
 const originalQueueChecklistText = readFileSync(QUEUE_CHECKLIST_PATH, "utf8");
+const originalCandidateSkeletonText = readFileSync(CANDIDATE_SKELETON_PATH, "utf8");
 const originalDraftReportText = readFileSync(DRAFT_REPORT_PATH, "utf8");
 const originalEvidenceGapsReportText = readFileSync(EVIDENCE_GAPS_REPORT_PATH, "utf8");
 const originalHandoffReportText = readFileSync(HANDOFF_REPORT_PATH, "utf8");
 const originalHashes = {
   queueReport: sha256Path(QUEUE_REPORT_PATH),
   queueChecklist: sha256Path(QUEUE_CHECKLIST_PATH),
+  candidateSkeleton: sha256Path(CANDIDATE_SKELETON_PATH),
   draftReport: sha256Path(DRAFT_REPORT_PATH),
   evidenceGapsReport: sha256Path(EVIDENCE_GAPS_REPORT_PATH),
   handoffReport: sha256Path(HANDOFF_REPORT_PATH),
@@ -232,6 +236,7 @@ try {
 } finally {
   writeFileSync(QUEUE_REPORT_PATH, originalQueueReportText);
   writeFileSync(QUEUE_CHECKLIST_PATH, originalQueueChecklistText);
+  writeFileSync(CANDIDATE_SKELETON_PATH, originalCandidateSkeletonText);
   writeFileSync(DRAFT_REPORT_PATH, originalDraftReportText);
   writeFileSync(EVIDENCE_GAPS_REPORT_PATH, originalEvidenceGapsReportText);
   writeFileSync(HANDOFF_REPORT_PATH, originalHandoffReportText);
@@ -295,6 +300,7 @@ try {
 } finally {
   writeFileSync(QUEUE_REPORT_PATH, originalQueueReportText);
   writeFileSync(QUEUE_CHECKLIST_PATH, originalQueueChecklistText);
+  writeFileSync(CANDIDATE_SKELETON_PATH, originalCandidateSkeletonText);
   writeFileSync(DRAFT_REPORT_PATH, originalDraftReportText);
   writeFileSync(EVIDENCE_GAPS_REPORT_PATH, originalEvidenceGapsReportText);
   writeFileSync(HANDOFF_REPORT_PATH, originalHandoffReportText);
@@ -303,6 +309,7 @@ try {
 const restoredHashes = {
   queueReport: sha256Path(QUEUE_REPORT_PATH),
   queueChecklist: sha256Path(QUEUE_CHECKLIST_PATH),
+  candidateSkeleton: sha256Path(CANDIDATE_SKELETON_PATH),
   draftReport: sha256Path(DRAFT_REPORT_PATH),
   evidenceGapsReport: sha256Path(EVIDENCE_GAPS_REPORT_PATH),
   handoffReport: sha256Path(HANDOFF_REPORT_PATH),

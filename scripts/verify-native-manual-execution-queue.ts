@@ -65,6 +65,7 @@ type CaptureEvidenceManifestSummary = {
 type ResultEntrySummary = {
   liveResultFile: string;
   draftSourceFile: string;
+  candidateSkeletonFile: string;
   suggestedCandidateFile: string;
   canonicalNotesFile: string;
   notesTemplate: string;
@@ -79,9 +80,11 @@ type ResultEntrySummary = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const CHECKLIST_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
+const CANDIDATE_SKELETON_OUTPUT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const LIVE_RESULT_FILE = "docs/test-cases/manual-native-results.json";
 const DRAFT_RESULT_FILE = "docs/test-cases/manual-native-results.device-draft.json";
 const SUGGESTED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.completed-candidate.json";
+const CANDIDATE_SKELETON_FILE = "docs/test-cases/manual-native-results.completed-candidate.skeleton.json";
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
@@ -142,6 +145,31 @@ const draftReport = readJson<{
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>("docs/test-cases/native-manual-result-draft-report.json");
+const draftResultFile = readJson<{
+  schemaVersion: number;
+  updatedAt: string;
+  summary: {
+    overallStatus: string;
+    completionClaim: string;
+    testedBy: string;
+    executionWindow: string;
+    environments: string[];
+  };
+  results: Array<{
+    caseId: string;
+    status: string;
+    tester: string;
+    executedAt: string;
+    environment: string;
+    evidence: string[];
+    captureCommands: string[];
+    requiredEvidenceChecklist: string[];
+    requiredStepChecklist: string[];
+    expectedResultChecklist: string[];
+    requiredOutcomeNotes: string[];
+    observations: string;
+  }>;
+}>("docs/test-cases/manual-native-results.device-draft.json");
 const evidenceGapsReport = readJson<{
   passed: boolean;
   status: string;
@@ -331,6 +359,7 @@ const buildResultEntrySummary = (
   return {
     liveResultFile: LIVE_RESULT_FILE,
     draftSourceFile: DRAFT_RESULT_FILE,
+    candidateSkeletonFile: CANDIDATE_SKELETON_FILE,
     suggestedCandidateFile: SUGGESTED_CANDIDATE_FILE,
     canonicalNotesFile,
     notesTemplate,
@@ -622,6 +651,60 @@ for (const action of nextActions) {
   assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next action must remain blocked by missing files`);
 }
 
+assert.equal(draftResultFile.schemaVersion, 1, "candidate skeleton source draft schema version changed");
+assert.deepEqual(
+  draftResultFile.results.map((result) => result.caseId),
+  requiredCaseIds,
+  "candidate skeleton source draft case order must match execution queue",
+);
+const candidateSkeleton = {
+  ...draftResultFile,
+  updatedAt: new Date().toISOString().slice(0, 10),
+  summary: {
+    ...draftResultFile.summary,
+    completionClaim:
+      "Candidate skeleton only. Copy this file to manual-native-results.completed-candidate.json after real-device execution, replace every TODO with observed evidence, then run readiness and apply. It is not execution evidence and must not be applied as-is.",
+  },
+  results: draftResultFile.results.map((result) => {
+    const queueCase = caseQueue.find((manualCase) => manualCase.id === result.caseId);
+    assert(queueCase, `candidate skeleton result must match queue case: ${result.caseId}`);
+    for (const evidencePath of result.evidence) {
+      assert(
+        queueCase.resultEntry.evidenceToList.includes(evidencePath),
+        `${result.caseId} draft evidence must be included in queue result entry: ${evidencePath}`,
+      );
+    }
+    assert.deepEqual(result.captureCommands, queueCase.allCaptureCommands, `${result.caseId} candidate skeleton capture commands must match queue`);
+    return {
+      ...result,
+      evidence: queueCase.resultEntry.evidenceToList,
+      captureCommands: queueCase.allCaptureCommands,
+      observations: [
+        `TODO: execute ${queueCase.title} on a real device or stable simulator before copying this skeleton into ${SUGGESTED_CANDIDATE_FILE}.`,
+        `Use notes template ${queueCase.notesTemplate} and write canonical notes ${queueCase.resultEntry.canonicalNotesFile}.`,
+        `Keep ${queueCase.resultEntry.evidenceToList.length} evidence entries, including ${queueCase.resultEntry.queueArtifactEvidence.length} queue artifacts, after the files exist.`,
+        "Answer every E/S/R checklist item and every Q outcome note with observed results, then change status only after readiness accepts the completed candidate.",
+      ].join(" "),
+    };
+  }),
+};
+assert.deepEqual(
+  candidateSkeleton.results.map((result) => result.status),
+  requiredCaseIds.map(() => "pending"),
+  "candidate skeleton must keep every case pending",
+);
+for (const result of candidateSkeleton.results) {
+  const queueCase = caseQueue.find((manualCase) => manualCase.id === result.caseId);
+  assert(queueCase, `candidate skeleton result must match queue case after build: ${result.caseId}`);
+  assert.deepEqual(result.evidence, queueCase.resultEntry.evidenceToList, `${result.caseId} candidate skeleton evidence must match queue result entry`);
+  assert.deepEqual(result.captureCommands, queueCase.allCaptureCommands, `${result.caseId} candidate skeleton capture commands must match queue after build`);
+}
+assert(
+  /Candidate skeleton only/.test(candidateSkeleton.summary.completionClaim) &&
+    candidateSkeleton.results.every((result) => /\bTODO\b/.test(result.observations)),
+  "candidate skeleton must remain a non-executed TODO skeleton",
+);
+
 const buildCommandBlock = (commands: readonly string[]) => ["```bash", ...commands, "```"];
 const checklistLines = [
   "# Native Manual Execution Queue",
@@ -672,7 +755,7 @@ const checklistLines = [
     ),
     `   - Notes: \`${action.notesTemplate}\``,
     `   - Result entry: ${action.readyForResultEntry}`,
-    `   - Result candidate: copy this case from \`${action.resultEntry.draftSourceFile}\` into \`${action.resultEntry.suggestedCandidateFile}\`; do not edit \`${action.resultEntry.liveResultFile}\` directly`,
+    `   - Result candidate: copy \`${action.resultEntry.candidateSkeletonFile}\` to \`${action.resultEntry.suggestedCandidateFile}\`, replace every TODO, and do not edit \`${action.resultEntry.liveResultFile}\` directly`,
     `   - Canonical notes: \`${action.resultEntry.canonicalNotesFile}\``,
     `   - Evidence to list in candidate: ${action.resultEntry.evidenceToList.length} files including ${action.resultEntry.queueArtifactEvidence.length} queue artifacts`,
     `   - Candidate checks: \`${action.resultEntry.readinessCommand}\` then \`${action.resultEntry.applyCommand}\``,
@@ -720,12 +803,13 @@ const checklistLines = [
   "",
   "## Result Entry Summary",
   "",
-  "After a case is executed, fill a separate candidate JSON from the generated draft, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live `manual-native-results.json` file is only written by the apply helper after validation.",
+  `After a case is executed, copy \`${CANDIDATE_SKELETON_FILE}\` to \`${SUGGESTED_CANDIDATE_FILE}\`, replace every TODO with observed results, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live \`manual-native-results.json\` file is only written by the apply helper after validation.`,
   "",
   ...caseQueue.flatMap((manualCase) => [
     `### ${manualCase.id}`,
     "",
     `- Draft source: \`${manualCase.resultEntry.draftSourceFile}\``,
+    `- Candidate skeleton: \`${manualCase.resultEntry.candidateSkeletonFile}\``,
     `- Suggested candidate: \`${manualCase.resultEntry.suggestedCandidateFile}\``,
     `- Live target: \`${manualCase.resultEntry.liveResultFile}\``,
     `- Status when complete: \`${manualCase.resultEntry.statusWhenComplete}\``,
@@ -819,6 +903,7 @@ const checklistLines = [
   "",
 ];
 const checklistText = `${checklistLines.join("\n")}\n`;
+const candidateSkeletonText = `${JSON.stringify(candidateSkeleton, null, 2)}\n`;
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -859,6 +944,18 @@ const report = {
     captureManifestReadyCommandCount: captureEvidenceManifestSummary.readyCommandCount,
     captureManifestMissingArtifactCount: captureEvidenceManifestSummary.missingArtifactCount,
   },
+  candidateSkeleton: {
+    file: path.relative(process.cwd(), CANDIDATE_SKELETON_OUTPUT_PATH),
+    suggestedCandidateFile: SUGGESTED_CANDIDATE_FILE,
+    liveResultFile: LIVE_RESULT_FILE,
+    caseCount: candidateSkeleton.results.length,
+    pendingCount: candidateSkeleton.results.filter((result) => result.status === "pending").length,
+    evidenceCounts: Object.fromEntries(candidateSkeleton.results.map((result) => [result.caseId, result.evidence.length])),
+    captureCommandCounts: Object.fromEntries(candidateSkeleton.results.map((result) => [result.caseId, result.captureCommands.length])),
+    sha256: createHash("sha256").update(candidateSkeletonText).digest("hex"),
+    completionBoundary:
+      "This skeleton keeps every case pending with TODO placeholders. It must be copied to the suggested candidate file and completed with real native/manual evidence before readiness or apply can succeed.",
+  },
   caseQueue,
   finalizationCommands,
   manualCasesStillRequired: evidenceGapsReport.manualCasesStillRequired,
@@ -869,6 +966,7 @@ const report = {
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(CHECKLIST_OUTPUT_PATH, checklistText);
+writeFileSync(CANDIDATE_SKELETON_OUTPUT_PATH, candidateSkeletonText);
 console.log(
   `Native manual execution queue generated: ${caseQueue.length} cases, ${allCaptureCommands.length} capture commands, checklist ${path.relative(process.cwd(), CHECKLIST_OUTPUT_PATH)}.`,
 );

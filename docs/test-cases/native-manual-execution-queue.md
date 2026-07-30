@@ -36,7 +36,7 @@ Capture manifest missing artifacts: 129
      - detail: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.txt`
    - Evidence to list in candidate: 15 files including 8 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -81,7 +81,7 @@ Capture manifest missing artifacts: 129
      - result: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.txt`
    - Evidence to list in candidate: 15 files including 8 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -134,7 +134,7 @@ Capture manifest missing artifacts: 129
      - empty-failure: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.txt`
    - Evidence to list in candidate: 23 files including 16 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -218,7 +218,7 @@ Capture manifest missing artifacts: 129
      - incomplete-failure: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.txt`
    - Evidence to list in candidate: 43 files including 36 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -297,7 +297,7 @@ Capture manifest missing artifacts: 129
      - completion: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.txt`
    - Evidence to list in candidate: 23 files including 16 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -349,7 +349,7 @@ Capture manifest missing artifacts: 129
      - backup-export: missing (5 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.txt`
    - Evidence to list in candidate: 22 files including 15 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -401,7 +401,7 @@ Capture manifest missing artifacts: 129
      - viewer-closed: missing (4 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.txt`
    - Evidence to list in candidate: 23 files including 16 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -448,7 +448,7 @@ Capture manifest missing artifacts: 129
      - native-visual-review-account-export: missing (6 missing artifacts)
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: missing_evidence_files
-   - Result candidate: copy this case from `docs/test-cases/manual-native-results.device-draft.json` into `docs/test-cases/manual-native-results.completed-candidate.json`; do not edit `docs/test-cases/manual-native-results.json` directly
+   - Result candidate: copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO, and do not edit `docs/test-cases/manual-native-results.json` directly
    - Canonical notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.txt`
    - Evidence to list in candidate: 23 files including 14 queue artifacts
    - Candidate checks: `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness` then `MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply`
@@ -639,11 +639,12 @@ Fixtures ready on device: no
 
 ## Result Entry Summary
 
-After a case is executed, fill a separate candidate JSON from the generated draft, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live `manual-native-results.json` file is only written by the apply helper after validation.
+After a case is executed, copy `docs/test-cases/manual-native-results.completed-candidate.skeleton.json` to `docs/test-cases/manual-native-results.completed-candidate.json`, replace every TODO with observed results, list the canonical notes file plus every queue artifact below, then run readiness before applying. The live `manual-native-results.json` file is only written by the apply helper after validation.
 
 ### native-pattern-generated-grid
 
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live target: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
@@ -668,6 +669,7 @@ After a case is executed, fill a separate candidate JSON from the generated draf
 ### native-pattern-downloaded-webp
 
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live target: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
@@ -692,6 +694,7 @@ After a case is executed, fill a separate candidate JSON from the generated draf
 ### native-excel-import
 
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live target: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
@@ -724,6 +727,7 @@ After a case is executed, fill a separate candidate JSON from the generated draf
 ### native-backup-import
 
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live target: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
@@ -776,6 +780,7 @@ After a case is executed, fill a separate candidate JSON from the generated draf
 ### native-export-share-sheets
 
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live target: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
@@ -808,6 +813,7 @@ After a case is executed, fill a separate candidate JSON from the generated draf
 ### native-runtime-responsiveness
 
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live target: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
@@ -839,6 +845,7 @@ After a case is executed, fill a separate candidate JSON from the generated draf
 ### native-zoom-gesture
 
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live target: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
@@ -871,6 +878,7 @@ After a case is executed, fill a separate candidate JSON from the generated draf
 ### human-visual-review
 
 - Draft source: `docs/test-cases/manual-native-results.device-draft.json`
+- Candidate skeleton: `docs/test-cases/manual-native-results.completed-candidate.skeleton.json`
 - Suggested candidate: `docs/test-cases/manual-native-results.completed-candidate.json`
 - Live target: `docs/test-cases/manual-native-results.json`
 - Status when complete: `passed`
