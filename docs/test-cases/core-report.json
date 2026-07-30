@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T19:56:28.282Z",
+  "generatedAt": "2026-07-30T20:01:46.458Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "243cff2437658eae450647dc3082422aaeb2855241378f76928ff9a04a4cb92e"
+      "sha256": "57c12a061313f1068fd886e7543249854697f924095b6a8736ebf98ee8b906dc"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -81,7 +81,8 @@
       "extended-prefix legend counts A1=5, C5=4, ZG1=3, D4=2, ZG8=1",
       "generated complete legend usage labels",
       "legend-usage priority over conflicting grid counts",
-      "legend counts F2=12, F3=8, F4=6, G1=4, H7=2"
+      "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
+      "incomplete legend usage fails instead of falling back to grid counts"
     ]
   },
   "artifacts": {
@@ -90,7 +91,8 @@
     "generatedSingleColorGridPattern": "docs/test-cases/patterns/generated-single-color-grid-pattern.jpg",
     "generatedTwoColorLegendPattern": "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
     "generatedExtendedPrefixLegendPattern": "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
-    "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg"
+    "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
+    "generatedIncompleteLegendPattern": "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg"
   },
   "inventoryResults": {
     "acceptedDeltaCount": 3,
@@ -473,6 +475,9 @@
       "method": "legend-usage",
       "confidence": "high",
       "note": "已优先读取图纸色号用量栏；未使用豆子颜色估算。"
+    },
+    "incompleteLegend": {
+      "error": "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。"
     }
   }
 }

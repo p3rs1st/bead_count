@@ -632,6 +632,39 @@ const buildLegendPriorityPattern = () => {
   return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
 };
 
+const buildIncompleteLegendPattern = () => {
+  const width = 720;
+  const height = 720;
+  const frame = Buffer.alloc(width * height * 4);
+  const paper = { r: 255, g: 255, b: 255 };
+  const label = { r: 218, g: 224, b: 232 };
+  const ink = { r: 18, g: 24, b: 31 };
+  for (let index = 0; index < width * height; index += 1) {
+    const offset = index * 4;
+    frame[offset] = paper.r;
+    frame[offset + 1] = paper.g;
+    frame[offset + 2] = paper.b;
+    frame[offset + 3] = 255;
+  }
+
+  [
+    { mard: "F2", count: "12" },
+    { mard: "B2", count: "" },
+  ].forEach(({ mard, count }, index) => {
+    const left = 52;
+    const top = 52 + index * 44;
+    const labelWidth = 126;
+    const labelHeight = 32;
+    drawRect(frame, width, left, top, labelWidth, labelHeight, label);
+    drawText(frame, width, left + 8, top + 7, mard, 2, ink);
+    if (count) {
+      drawText(frame, width, left + 62, top + 7, count, 2, ink);
+    }
+  });
+
+  return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
+};
+
 const inventoryCount = (inventory: BeadItem[], mard: string) =>
   inventory.find((item) => item.mard === mard)?.count ?? 0;
 
@@ -1259,6 +1292,19 @@ const runRecognitionChecks = async () => {
   assert.equal(legendCounts.get("G1"), 4, `legend priority reads G1 count: ${JSON.stringify(legendResult.beads)}`);
   assert.equal(legendCounts.get("H7"), 2, `legend priority reads H7 count: ${JSON.stringify(legendResult.beads)}`);
 
+  const incompleteLegendPatternBase64 = buildIncompleteLegendPattern();
+  let incompleteLegendError = "";
+  try {
+    await recognizePatternImageBase64(incompleteLegendPatternBase64, gridPatternBase64);
+  } catch (error) {
+    incompleteLegendError = error instanceof Error ? error.message : String(error);
+  }
+  assert.equal(
+    incompleteLegendError,
+    "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。",
+    "incomplete legend usage must fail instead of falling back to conflicting grid counts",
+  );
+
   return {
     gridPatternBase64,
     gridResult,
@@ -1272,6 +1318,8 @@ const runRecognitionChecks = async () => {
     extendedPrefixLegendResult,
     legendPatternBase64,
     legendResult,
+    incompleteLegendPatternBase64,
+    incompleteLegendError,
   };
 };
 
@@ -1289,12 +1337,14 @@ const saveArtifacts = (
   const twoColorLegendImagePath = path.join(PATTERN_DIR, "generated-two-color-legend-pattern.jpg");
   const extendedPrefixLegendImagePath = path.join(PATTERN_DIR, "generated-extended-prefix-legend-pattern.jpg");
   const legendImagePath = path.join(PATTERN_DIR, "generated-legend-priority-pattern.jpg");
+  const incompleteLegendImagePath = path.join(PATTERN_DIR, "generated-incomplete-legend-pattern.jpg");
   writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
   writeFileSync(variableCellGridImagePath, Buffer.from(recognition.variableCellGridPatternBase64, "base64"));
   writeFileSync(singleColorGridImagePath, Buffer.from(recognition.singleColorGridPatternBase64, "base64"));
   writeFileSync(twoColorLegendImagePath, Buffer.from(recognition.twoColorLegendPatternBase64, "base64"));
   writeFileSync(extendedPrefixLegendImagePath, Buffer.from(recognition.extendedPrefixLegendPatternBase64, "base64"));
   writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
+  writeFileSync(incompleteLegendImagePath, Buffer.from(recognition.incompleteLegendPatternBase64, "base64"));
   writeFileSync(
     path.join(ARTIFACT_DIR, "core-report.json"),
     `${JSON.stringify({
@@ -1349,6 +1399,7 @@ const saveArtifacts = (
           "generated complete legend usage labels",
           "legend-usage priority over conflicting grid counts",
           "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
+          "incomplete legend usage fails instead of falling back to grid counts",
         ],
       },
       artifacts: {
@@ -1358,6 +1409,7 @@ const saveArtifacts = (
         generatedTwoColorLegendPattern: "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
         generatedExtendedPrefixLegendPattern: "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
         generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
+        generatedIncompleteLegendPattern: "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg",
       },
       inventoryResults: inventory,
       fileResults: files,
@@ -1369,6 +1421,9 @@ const saveArtifacts = (
         twoColorLegend: recognition.twoColorLegendResult,
         extendedPrefixLegend: recognition.extendedPrefixLegendResult,
         legendPriority: recognition.legendResult,
+        incompleteLegend: {
+          error: recognition.incompleteLegendError,
+        },
       },
     }, null, 2)}\n`,
   );
