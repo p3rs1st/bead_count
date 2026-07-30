@@ -140,10 +140,16 @@ assert(appSource.includes("accessibilityState={{ disabled: disabled, busy: disab
 assert(appSource.includes("onFocus={disabled ? undefined : onFocus}"), "ColorCodeInput must suppress focus-open behavior while disabled");
 assert(appSource.includes("{focused && !disabled ? ("), "ColorCodeInput dropdown must stay closed while disabled");
 assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "ColorCodeInput must keep a dedicated color-code keyboard type");
+assert(appSource.includes("const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "numeric inputs must keep a dedicated signed-number keyboard type");
 assert.equal(
   (appSource.match(/keyboardType=\{colorCodeKeyboard\}/gu) ?? []).length,
   2,
   "ColorCodeInput main and dropdown inputs must use the color-code keyboard",
+);
+assert.equal(
+  (appSource.match(/keyboardType=\{numericKeyboard\}/gu) ?? []).length,
+  3,
+  "single amount, batch shared amount, and low-stock target inputs must use the numeric keyboard",
 );
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
 
@@ -159,6 +165,11 @@ const report = {
     type: "numbers-and-punctuation",
     inputCount: 2,
   },
+  numericKeyboard: {
+    type: "numbers-and-punctuation",
+    inputCount: 3,
+    inputLabels: ["单色增删数量", "批量同增删数量", "低库存补货目标"],
+  },
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
@@ -166,6 +177,7 @@ const report = {
     "ColorCodeInput call sites pass busy state through the disabled prop",
     "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
     "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
+    "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
   ],
   limitation:
     "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",

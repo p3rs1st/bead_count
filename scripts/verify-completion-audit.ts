@@ -2202,6 +2202,11 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     type: string;
     inputCount: number;
   };
+  numericKeyboard: {
+    type: string;
+    inputCount: number;
+    inputLabels: string[];
+  };
   assertions: string[];
   limitation: string;
 };
@@ -4771,6 +4776,15 @@ assert.deepEqual(
   { type: "numbers-and-punctuation", inputCount: 2 },
   "TextInput disabled-state consistency report must pin ColorCodeInput keyboard ergonomics",
 );
+assert.deepEqual(
+  textInputDisabledConsistencyReport.numericKeyboard,
+  {
+    type: "numbers-and-punctuation",
+    inputCount: 3,
+    inputLabels: ["单色增删数量", "批量同增删数量", "低库存补货目标"],
+  },
+  "TextInput disabled-state consistency report must pin signed numeric input keyboard ergonomics",
+);
 assert(
   textInputDisabledConsistencyReport.assertions.includes(
     "busy-disabled TextInput controls share the same visual disabled style",
@@ -4789,6 +4803,9 @@ assert(
     ) &&
     textInputDisabledConsistencyReport.assertions.includes(
       "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
+    ) &&
+    textInputDisabledConsistencyReport.assertions.includes(
+      "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
     ),
   "TextInput disabled-state consistency report must keep visual, editable, accessibility, keyboard, and ColorCodeInput assertions",
 );
@@ -10712,6 +10729,7 @@ const report = {
       checkedInputCount: textInputDisabledConsistencyReport.checkedInputCount,
       checkedColorCodeInputCount: textInputDisabledConsistencyReport.checkedColorCodeInputCount,
       colorCodeKeyboard: textInputDisabledConsistencyReport.colorCodeKeyboard,
+      numericKeyboard: textInputDisabledConsistencyReport.numericKeyboard,
       assertions: textInputDisabledConsistencyReport.assertions,
       limitation: textInputDisabledConsistencyReport.limitation,
     },

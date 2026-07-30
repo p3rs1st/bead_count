@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-30T22:08:01.722Z",
+  "generatedAt": "2026-07-30T22:13:07.574Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "187acfaa011900fee12b5c976c81236146a6f9c43ea6235bbdde0714d5c182ec"
+      "sha256": "1cd15bcf7e28e63c25eac6b92b6c6f77e7a9778ca6c4e29b1fb8f7279039dc1f"
     },
     {
       "file": "App.tsx",
@@ -101,13 +101,23 @@
     "type": "numbers-and-punctuation",
     "inputCount": 2
   },
+  "numericKeyboard": {
+    "type": "numbers-and-punctuation",
+    "inputCount": 3,
+    "inputLabels": [
+      "单色增删数量",
+      "批量同增删数量",
+      "低库存补货目标"
+    ]
+  },
   "assertions": [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
     "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
     "ColorCodeInput call sites pass busy state through the disabled prop",
     "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
-    "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes"
+    "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
+    "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts"
   ],
   "limitation": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
 }
