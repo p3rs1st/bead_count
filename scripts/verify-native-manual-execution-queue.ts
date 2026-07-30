@@ -71,6 +71,8 @@ const draftReport = readJson<{
   evidenceCounts: Record<string, number>;
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
+  requiredStepChecklist: Record<string, string[]>;
+  expectedResultChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   limitation: string;
 }>("docs/test-cases/native-manual-result-draft-report.json");
@@ -80,6 +82,9 @@ const evidenceGapsReport = readJson<{
   caseCount: number;
   totals: {
     missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
   };
   caseGaps: Array<{
     id: string;
@@ -90,6 +95,8 @@ const evidenceGapsReport = readJson<{
     presentEvidenceCount: number;
     missingEvidenceCount: number;
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
+    missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
+    missingExpectedResults: Array<{ checklistItem: string; status: string }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -189,6 +196,8 @@ const caseQueue = requiredCases.map((manualCase) => {
   const handoffCase = handoffReport.caseHandoff.find((handoff) => handoff.id === manualCase.id);
   const allCaptureCommands = draftReport.captureCommands[manualCase.id] ?? [];
   const requiredEvidenceChecklist = draftReport.requiredEvidenceChecklist[manualCase.id] ?? [];
+  const requiredStepChecklist = draftReport.requiredStepChecklist[manualCase.id] ?? [];
+  const expectedResultChecklist = draftReport.expectedResultChecklist[manualCase.id] ?? [];
   const requiredOutcomeNotes = draftReport.requiredOutcomeNotes[manualCase.id] ?? [];
   const fixtureDetails = manualCase.fixtures.map((fixtureId) => {
     const fixture = fixtureById.get(fixtureId);
@@ -219,7 +228,23 @@ const caseQueue = requiredCases.map((manualCase) => {
     manualCase.requiredEvidence.length,
     `${manualCase.id} required evidence checklist count mismatch`,
   );
+  assert.deepEqual(
+    requiredStepChecklist,
+    manualCase.steps.map((step, index) => `S${index + 1}: ${step}`),
+    `${manualCase.id} required step checklist mismatch`,
+  );
+  assert.deepEqual(
+    expectedResultChecklist,
+    manualCase.expectedResults.map((expectedResult, index) => `R${index + 1}: ${expectedResult}`),
+    `${manualCase.id} expected result checklist mismatch`,
+  );
   assert.equal(caseGap.missingRequiredEvidence.length, manualCase.requiredEvidence.length, `${manualCase.id} missing prompt count mismatch`);
+  assert.equal(caseGap.missingRequiredSteps.length, manualCase.steps.length, `${manualCase.id} missing step prompt count mismatch`);
+  assert.equal(
+    caseGap.missingExpectedResults.length,
+    manualCase.expectedResults.length,
+    `${manualCase.id} missing expected-result prompt count mismatch`,
+  );
   assert.equal(caseGap.notesTemplate, handoffCase.notesTemplate, `${manualCase.id} notes template mismatch`);
   for (const command of allCaptureCommands) {
     assert(command.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} capture command must include CASE_ID`);
@@ -236,11 +261,15 @@ const caseQueue = requiredCases.map((manualCase) => {
     expectedResults: manualCase.expectedResults,
     requiredEvidenceCount: manualCase.requiredEvidence.length,
     requiredEvidenceChecklist,
+    requiredStepChecklist,
+    expectedResultChecklist,
     requiredOutcomeNotes,
     draftEvidenceCount: caseGap.draftEvidenceCount,
     presentEvidenceCount: caseGap.presentEvidenceCount,
     missingEvidenceCount: caseGap.missingEvidenceCount,
     missingRequiredEvidenceCount: caseGap.missingRequiredEvidence.length,
+    missingRequiredStepCount: caseGap.missingRequiredSteps.length,
+    missingExpectedResultCount: caseGap.missingExpectedResults.length,
     allCaptureCommands,
     nextCaptureCommand: caseGap.nextCaptureCommand,
     notesTemplate: caseGap.notesTemplate,
@@ -256,6 +285,8 @@ const nextActions = caseQueue.map((manualCase) => ({
   fixtureDetails: manualCase.fixtureDetails,
   missingEvidenceCount: manualCase.missingEvidenceCount,
   missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
+  missingRequiredStepCount: manualCase.missingRequiredStepCount,
+  missingExpectedResultCount: manualCase.missingExpectedResultCount,
   nextCaptureCommand: manualCase.nextCaptureCommand,
   notesTemplate: manualCase.notesTemplate,
   readyForResultEntry: manualCase.readyForResultEntry,
@@ -274,6 +305,8 @@ assert.deepEqual(
 for (const action of nextActions) {
   assert(action.missingEvidenceCount > 0, `${action.id} next action must still show missing evidence`);
   assert(action.missingRequiredEvidenceCount > 0, `${action.id} next action must still show missing required evidence`);
+  assert(action.missingRequiredStepCount > 0, `${action.id} next action must still show missing required steps`);
+  assert(action.missingExpectedResultCount > 0, `${action.id} next action must still show missing expected results`);
   assert(action.nextCaptureCommand.includes(`CASE_ID=${action.id}`), `${action.id} next action command must include CASE_ID`);
   assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next action must remain blocked by missing files`);
 }
@@ -298,7 +331,9 @@ const checklistLines = [
       ? ["   - Fixtures:", ...action.fixtureDetails.map((fixture) => `     - ${fixture.id}: ${fixture.path} (${fixture.purpose})`)]
       : ["   - Fixtures: none"]),
     `   - Missing evidence: ${action.missingEvidenceCount}`,
-    `   - Missing required prompts: ${action.missingRequiredEvidenceCount}`,
+    `   - Missing E prompts: ${action.missingRequiredEvidenceCount}`,
+    `   - Missing S prompts: ${action.missingRequiredStepCount}`,
+    `   - Missing R prompts: ${action.missingExpectedResultCount}`,
     `   - Capture: \`${action.nextCaptureCommand}\``,
     `   - Notes: \`${action.notesTemplate}\``,
     `   - Result entry: ${action.readyForResultEntry}`,
@@ -327,10 +362,10 @@ const checklistLines = [
     ...manualCase.codePaths.map((item) => `- ${item}`),
     "",
     "Execution steps:",
-    ...manualCase.steps.map((item, stepIndex) => `${stepIndex + 1}. ${item}`),
+    ...manualCase.requiredStepChecklist.map((item) => `- ${item}`),
     "",
     "Expected results:",
-    ...manualCase.expectedResults.map((item) => `- ${item}`),
+    ...manualCase.expectedResultChecklist.map((item) => `- ${item}`),
     "",
     "Required evidence checklist:",
     ...manualCase.requiredEvidenceChecklist.map((item) => `- ${item}`),
@@ -365,6 +400,9 @@ const report = {
   totals: {
     caseCount: caseQueue.length,
     missingEvidence: evidenceGapsReport.totals.missingEvidence,
+    missingRequiredEvidence: evidenceGapsReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: evidenceGapsReport.totals.missingRequiredSteps,
+    missingExpectedResults: evidenceGapsReport.totals.missingExpectedResults,
     captureCommandCount: allCaptureCommands.length,
     nextActionCount: nextActions.length,
   },

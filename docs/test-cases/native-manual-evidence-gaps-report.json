@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T00:57:41.108Z",
+  "generatedAt": "2026-07-30T01:02:51.185Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
-      "sha256": "a6f762b77f401fd7a6daaf11c5d3f0d15cc5e670618400b34ca3350750477569"
+      "sha256": "ad9438a1f21a0f3449891db96979e6d24f9482e0cb70b71e1ad6e0d17e81bce4"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -15,15 +15,15 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "64fa4c2968562d610160d163f1a9e5fa3a95aa7c0442ed8a7a3b7d720e7f6f16"
+      "sha256": "413bbee16d6cf08b7453fca0af6a13de41227c89a7e986ee6920ecb67aad136c"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "dd4d88dcfa4fb434b12b711359ce386ea1fb5ad5fcc96af54b8b9213294eabff"
+      "sha256": "2bdd8cbeb797bbbc32c4b933c2e0d1df1031b56b9c10394bebd866302ab2b48f"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "ad287dd34a1e050a6704b02e658b5832b8d82e5c8694058fdc376afc067b3f14"
+      "sha256": "40b0309b1fd8edc8cc7a640952ce2505bf60a3665c3525476ca264bfa6506a46"
     }
   ],
   "passed": true,
@@ -35,6 +35,9 @@
     "draftEvidence": 185,
     "presentEvidence": 10,
     "missingEvidence": 175,
+    "missingRequiredEvidence": 54,
+    "missingRequiredSteps": 46,
+    "missingExpectedResults": 38,
     "localFixtureFilesReady": 13
   },
   "fixtureStaging": {
@@ -169,6 +172,42 @@
           "status": "needs_manual_observation"
         }
       ],
+      "missingRequiredSteps": [
+        {
+          "checklistItem": "S1: Run the Expo app on a native simulator or real device.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S2: Open Patterns and choose the generated grid JPEG from the image picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S3: Watch the import while recognition is running.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S4: Open the imported pattern detail after success.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingExpectedResults": [
+        {
+          "checklistItem": "R1: A visible busy label appears while selecting or recognizing the image.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R2: Recognition completes without an app freeze or native crash.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R3: The result shows success with method or note for grid-color-count.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R4: Recognized counts include F2=40, B2=30, and C5=15.",
+          "status": "needs_manual_observation"
+        }
+      ],
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -266,6 +305,38 @@
         },
         {
           "checklistItem": "E5: Tester notes on responsiveness",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredSteps": [
+        {
+          "checklistItem": "S1: Run the Expo app on a native simulator or real device.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S4: Open the imported pattern detail if recognition succeeds.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingExpectedResults": [
+        {
+          "checklistItem": "R1: The picker path either imports successfully or produces a documented, user-visible failure.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R2: If imported, recognition completes and the detail view shows the recognition method or note.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R3: No silent hang occurs during native image normalization.",
           "status": "needs_manual_observation"
         }
       ],
@@ -402,6 +473,66 @@
         },
         {
           "checklistItem": "E6: Tester notes on DocumentPicker behavior and responsiveness",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredSteps": [
+        {
+          "checklistItem": "S1: Run the Expo app on a native simulator or real device.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S2: Seed or create an account with F2, B2, and C5 inventory so import deltas can be checked before and after.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S3: Open Data and import the main Excel delta fixture through the native document picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S4: Confirm positive and negative deltas are applied and the visible completion notice reports three processed bead colors.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S5: Import the missing-amount Excel fixture through the native document picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S6: Confirm missing, zero, and fractional quantity rows are ignored while the valid B2 delta is applied.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S7: Import the empty Excel fixture through the native document picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S8: Confirm the empty-import friendly failure notice appears and inventory remains unchanged.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingExpectedResults": [
+        {
+          "checklistItem": "R1: A visible busy label appears while selecting or parsing Excel.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R2: The main Excel import applies F2 +11, B2 +4, and C5 -2 to the active account.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R3: The missing-amount Excel import only applies the valid B2 +6 row.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R4: The empty Excel import fails with a visible actionable error.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R5: Failed or ignored Excel rows do not create no-op inventory records.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R6: The app clears busy state and remains responsive after each import.",
           "status": "needs_manual_observation"
         }
       ],
@@ -641,6 +772,106 @@
           "status": "needs_manual_observation"
         }
       ],
+      "missingRequiredSteps": [
+        {
+          "checklistItem": "S1: Run the Expo app on a native simulator or real device.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S2: Create or switch to an account that does not already contain the backup data.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S3: Open Data and import the backup ZIP fixture through the document picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S4: Inspect inventory and imported pattern detail after merge.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S5: Import the missing-pattern-image backup ZIP fixture through the document picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S6: Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S7: Import the dirty backup ZIP fixture through the document picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S8: Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S9: Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S10: Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S11: Import the incomplete backup ZIP fixture through the document picker.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S12: Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingExpectedResults": [
+        {
+          "checklistItem": "R1: A visible busy label appears while importing.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R2: The backup import completes with a visible completion notice.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R3: Inventory and patterns from the ZIP merge into the active account.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R4: Other accounts remain isolated.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R5: The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R6: The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R7: The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R8: The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R9: The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R10: The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R11: The incomplete backup fails with a visible friendly error.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R12: The failed incomplete backup import does not change inventory, patterns, or the active account.",
+          "status": "needs_manual_observation"
+        }
+      ],
       "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -774,6 +1005,42 @@
         },
         {
           "checklistItem": "E6: Notes listing all three export actions and return behavior",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredSteps": [
+        {
+          "checklistItem": "S1: Run the Expo app on a native simulator or real device with at least one recognized pattern.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S2: Export inventory Excel from Data.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S3: Export full backup ZIP from Data.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S4: Export a pattern workbook from the pattern action panel.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S5: Dismiss or complete each native share sheet.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingExpectedResults": [
+        {
+          "checklistItem": "R1: Each export opens a native share sheet when sharing is available.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R2: Each export returns to the app without a crash.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R3: The app shows a visible completion notice after the export action.",
           "status": "needs_manual_observation"
         }
       ],
@@ -917,6 +1184,42 @@
           "status": "needs_manual_observation"
         }
       ],
+      "missingRequiredSteps": [
+        {
+          "checklistItem": "S1: Run pattern recognition using the generated grid fixture.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S2: Run backup import using the ZIP fixture.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S3: Run backup export on a populated account.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S4: During each operation, try switching tabs or tapping a disabled long-action button only after observing the busy state.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingExpectedResults": [
+        {
+          "checklistItem": "R1: Long actions show clear busy text and do not appear silently stuck.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R2: The UI remains observably alive while work is pending.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R3: Buttons that would conflict with the running action are disabled.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R4: Completion or failure is surfaced in the app.",
+          "status": "needs_manual_observation"
+        }
+      ],
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -1050,6 +1353,42 @@
         },
         {
           "checklistItem": "E6: Tester notes confirming pinch, drag, close-control behavior, and clipping or overlap observations",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredSteps": [
+        {
+          "checklistItem": "S1: Run the Expo app on a touch-capable native device or simulator.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S2: Open a recognized pattern detail.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S3: Open the full-screen image viewer.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S4: Pinch zoom in and out, then drag the zoomed image.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S5: Close the viewer.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingExpectedResults": [
+        {
+          "checklistItem": "R1: Pinch zoom changes image scale.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R2: Dragging works while zoomed.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R3: The close control remains usable and text does not overlap it.",
           "status": "needs_manual_observation"
         }
       ],
@@ -1188,6 +1527,38 @@
         },
         {
           "checklistItem": "E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredSteps": [
+        {
+          "checklistItem": "S1: Open saved desktop and mobile screenshots under docs/test-cases/ui.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S2: Inspect native screens used in the cases above.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S3: Check for modern visual polish, readable hierarchy, obvious controls, and no incoherent overlap.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "S4: Record any UI issues that automation would not catch.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingExpectedResults": [
+        {
+          "checklistItem": "R1: Saved Web screenshots look polished and readable.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R2: Native screens remain readable on the tested device or simulator.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "R3: No material text clipping, overlap, hidden controls, or confusing long-action state is observed.",
           "status": "needs_manual_observation"
         }
       ],

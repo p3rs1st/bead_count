@@ -14,7 +14,9 @@ Capture commands: 31
    - Fixtures:
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
    - Missing evidence: 14
-   - Missing required prompts: 4
+   - Missing E prompts: 4
+   - Missing S prompts: 4
+   - Missing R prompts: 4
    - Capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
    - Result entry: missing_evidence_files
@@ -23,7 +25,9 @@ Capture commands: 31
    - Fixtures:
      - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
    - Missing evidence: 14
-   - Missing required prompts: 5
+   - Missing E prompts: 5
+   - Missing S prompts: 4
+   - Missing R prompts: 3
    - Capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
    - Result entry: missing_evidence_files
@@ -34,7 +38,9 @@ Capture commands: 31
      - web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)
      - web-empty-deltas: docs/test-cases/ui/web-empty-deltas.xlsx (Generated Excel workbook without importable bead deltas for native empty-import failure validation.)
    - Missing evidence: 22
-   - Missing required prompts: 6
+   - Missing E prompts: 6
+   - Missing S prompts: 8
+   - Missing R prompts: 6
    - Capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
    - Result entry: missing_evidence_files
@@ -50,7 +56,9 @@ Capture commands: 31
      - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
      - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
    - Missing evidence: 42
-   - Missing required prompts: 11
+   - Missing E prompts: 11
+   - Missing S prompts: 12
+   - Missing R prompts: 12
    - Capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
    - Result entry: missing_evidence_files
@@ -58,7 +66,9 @@ Capture commands: 31
    - Category: native-export
    - Fixtures: none
    - Missing evidence: 22
-   - Missing required prompts: 6
+   - Missing E prompts: 6
+   - Missing S prompts: 5
+   - Missing R prompts: 3
    - Capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
    - Result entry: missing_evidence_files
@@ -68,7 +78,9 @@ Capture commands: 31
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
      - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
    - Missing evidence: 21
-   - Missing required prompts: 8
+   - Missing E prompts: 8
+   - Missing S prompts: 4
+   - Missing R prompts: 4
    - Capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
    - Result entry: missing_evidence_files
@@ -77,7 +89,9 @@ Capture commands: 31
    - Fixtures:
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
    - Missing evidence: 22
-   - Missing required prompts: 6
+   - Missing E prompts: 6
+   - Missing S prompts: 5
+   - Missing R prompts: 3
    - Capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
    - Result entry: missing_evidence_files
@@ -86,7 +100,9 @@ Capture commands: 31
    - Fixtures:
      - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
    - Missing evidence: 18
-   - Missing required prompts: 8
+   - Missing E prompts: 8
+   - Missing S prompts: 4
+   - Missing R prompts: 3
    - Capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
    - Notes: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
    - Result entry: missing_evidence_files
@@ -120,16 +136,16 @@ Code paths:
 - src/lib/patternRecognition.ts:recognizePatternImageBase64
 
 Execution steps:
-1. Run the Expo app on a native simulator or real device.
-2. Open Patterns and choose the generated grid JPEG from the image picker.
-3. Watch the import while recognition is running.
-4. Open the imported pattern detail after success.
+- S1: Run the Expo app on a native simulator or real device.
+- S2: Open Patterns and choose the generated grid JPEG from the image picker.
+- S3: Watch the import while recognition is running.
+- S4: Open the imported pattern detail after success.
 
 Expected results:
-- A visible busy label appears while selecting or recognizing the image.
-- Recognition completes without an app freeze or native crash.
-- The result shows success with method or note for grid-color-count.
-- Recognized counts include F2=40, B2=30, and C5=15.
+- R1: A visible busy label appears while selecting or recognizing the image.
+- R2: Recognition completes without an app freeze or native crash.
+- R3: The result shows success with method or note for grid-color-count.
+- R4: Recognized counts include F2=40, B2=30, and C5=15.
 
 Required evidence checklist:
 - E1: Device or simulator platform and OS version
@@ -167,15 +183,15 @@ Code paths:
 - expo-image-manipulator
 
 Execution steps:
-1. Run the Expo app on a native simulator or real device.
-2. Open Patterns and choose the downloaded Pixelbeads WebP fixture.
-3. Record whether the platform picker accepts the WebP directly or exposes a normalized asset.
-4. Open the imported pattern detail if recognition succeeds.
+- S1: Run the Expo app on a native simulator or real device.
+- S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.
+- S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.
+- S4: Open the imported pattern detail if recognition succeeds.
 
 Expected results:
-- The picker path either imports successfully or produces a documented, user-visible failure.
-- If imported, recognition completes and the detail view shows the recognition method or note.
-- No silent hang occurs during native image normalization.
+- R1: The picker path either imports successfully or produces a documented, user-visible failure.
+- R2: If imported, recognition completes and the detail view shows the recognition method or note.
+- R3: No silent hang occurs during native image normalization.
 
 Required evidence checklist:
 - E1: Device or simulator platform and OS version
@@ -216,22 +232,22 @@ Code paths:
 - expo-document-picker
 
 Execution steps:
-1. Run the Expo app on a native simulator or real device.
-2. Seed or create an account with F2, B2, and C5 inventory so import deltas can be checked before and after.
-3. Open Data and import the main Excel delta fixture through the native document picker.
-4. Confirm positive and negative deltas are applied and the visible completion notice reports three processed bead colors.
-5. Import the missing-amount Excel fixture through the native document picker.
-6. Confirm missing, zero, and fractional quantity rows are ignored while the valid B2 delta is applied.
-7. Import the empty Excel fixture through the native document picker.
-8. Confirm the empty-import friendly failure notice appears and inventory remains unchanged.
+- S1: Run the Expo app on a native simulator or real device.
+- S2: Seed or create an account with F2, B2, and C5 inventory so import deltas can be checked before and after.
+- S3: Open Data and import the main Excel delta fixture through the native document picker.
+- S4: Confirm positive and negative deltas are applied and the visible completion notice reports three processed bead colors.
+- S5: Import the missing-amount Excel fixture through the native document picker.
+- S6: Confirm missing, zero, and fractional quantity rows are ignored while the valid B2 delta is applied.
+- S7: Import the empty Excel fixture through the native document picker.
+- S8: Confirm the empty-import friendly failure notice appears and inventory remains unchanged.
 
 Expected results:
-- A visible busy label appears while selecting or parsing Excel.
-- The main Excel import applies F2 +11, B2 +4, and C5 -2 to the active account.
-- The missing-amount Excel import only applies the valid B2 +6 row.
-- The empty Excel import fails with a visible actionable error.
-- Failed or ignored Excel rows do not create no-op inventory records.
-- The app clears busy state and remains responsive after each import.
+- R1: A visible busy label appears while selecting or parsing Excel.
+- R2: The main Excel import applies F2 +11, B2 +4, and C5 -2 to the active account.
+- R3: The missing-amount Excel import only applies the valid B2 +6 row.
+- R4: The empty Excel import fails with a visible actionable error.
+- R5: Failed or ignored Excel rows do not create no-op inventory records.
+- R6: The app clears busy state and remains responsive after each import.
 
 Required evidence checklist:
 - E1: Device or simulator platform and OS version
@@ -283,32 +299,32 @@ Code paths:
 - expo-document-picker
 
 Execution steps:
-1. Run the Expo app on a native simulator or real device.
-2. Create or switch to an account that does not already contain the backup data.
-3. Open Data and import the backup ZIP fixture through the document picker.
-4. Inspect inventory and imported pattern detail after merge.
-5. Import the missing-pattern-image backup ZIP fixture through the document picker.
-6. Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.
-7. Import the dirty backup ZIP fixture through the document picker.
-8. Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.
-9. Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.
-10. Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.
-11. Import the incomplete backup ZIP fixture through the document picker.
-12. Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged.
+- S1: Run the Expo app on a native simulator or real device.
+- S2: Create or switch to an account that does not already contain the backup data.
+- S3: Open Data and import the backup ZIP fixture through the document picker.
+- S4: Inspect inventory and imported pattern detail after merge.
+- S5: Import the missing-pattern-image backup ZIP fixture through the document picker.
+- S6: Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.
+- S7: Import the dirty backup ZIP fixture through the document picker.
+- S8: Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.
+- S9: Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.
+- S10: Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.
+- S11: Import the incomplete backup ZIP fixture through the document picker.
+- S12: Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged.
 
 Expected results:
-- A visible busy label appears while importing.
-- The backup import completes with a visible completion notice.
-- Inventory and patterns from the ZIP merge into the active account.
-- Other accounts remain isolated.
-- The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.
-- The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.
-- The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.
-- The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.
-- The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.
-- The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.
-- The incomplete backup fails with a visible friendly error.
-- The failed incomplete backup import does not change inventory, patterns, or the active account.
+- R1: A visible busy label appears while importing.
+- R2: The backup import completes with a visible completion notice.
+- R3: Inventory and patterns from the ZIP merge into the active account.
+- R4: Other accounts remain isolated.
+- R5: The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.
+- R6: The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.
+- R7: The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.
+- R8: The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.
+- R9: The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.
+- R10: The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.
+- R11: The incomplete backup fails with a visible friendly error.
+- R12: The failed incomplete backup import does not change inventory, patterns, or the active account.
 
 Required evidence checklist:
 - E1: Device or simulator platform and OS version
@@ -368,16 +384,16 @@ Code paths:
 - src/lib/files.ts:shareFile
 
 Execution steps:
-1. Run the Expo app on a native simulator or real device with at least one recognized pattern.
-2. Export inventory Excel from Data.
-3. Export full backup ZIP from Data.
-4. Export a pattern workbook from the pattern action panel.
-5. Dismiss or complete each native share sheet.
+- S1: Run the Expo app on a native simulator or real device with at least one recognized pattern.
+- S2: Export inventory Excel from Data.
+- S3: Export full backup ZIP from Data.
+- S4: Export a pattern workbook from the pattern action panel.
+- S5: Dismiss or complete each native share sheet.
 
 Expected results:
-- Each export opens a native share sheet when sharing is available.
-- Each export returns to the app without a crash.
-- The app shows a visible completion notice after the export action.
+- R1: Each export opens a native share sheet when sharing is available.
+- R2: Each export returns to the app without a crash.
+- R3: The app shows a visible completion notice after the export action.
 
 Required evidence checklist:
 - E1: Device or simulator platform and OS version
@@ -420,16 +436,16 @@ Code paths:
 - src/lib/files.ts backup import/export helpers
 
 Execution steps:
-1. Run pattern recognition using the generated grid fixture.
-2. Run backup import using the ZIP fixture.
-3. Run backup export on a populated account.
-4. During each operation, try switching tabs or tapping a disabled long-action button only after observing the busy state.
+- S1: Run pattern recognition using the generated grid fixture.
+- S2: Run backup import using the ZIP fixture.
+- S3: Run backup export on a populated account.
+- S4: During each operation, try switching tabs or tapping a disabled long-action button only after observing the busy state.
 
 Expected results:
-- Long actions show clear busy text and do not appear silently stuck.
-- The UI remains observably alive while work is pending.
-- Buttons that would conflict with the running action are disabled.
-- Completion or failure is surfaced in the app.
+- R1: Long actions show clear busy text and do not appear silently stuck.
+- R2: The UI remains observably alive while work is pending.
+- R3: Buttons that would conflict with the running action are disabled.
+- R4: Completion or failure is surfaced in the app.
 
 Required evidence checklist:
 - E1: Device or simulator platform and OS version
@@ -469,16 +485,16 @@ Code paths:
 - React Native ScrollView maximumZoomScale/minimumZoomScale
 
 Execution steps:
-1. Run the Expo app on a touch-capable native device or simulator.
-2. Open a recognized pattern detail.
-3. Open the full-screen image viewer.
-4. Pinch zoom in and out, then drag the zoomed image.
-5. Close the viewer.
+- S1: Run the Expo app on a touch-capable native device or simulator.
+- S2: Open a recognized pattern detail.
+- S3: Open the full-screen image viewer.
+- S4: Pinch zoom in and out, then drag the zoomed image.
+- S5: Close the viewer.
 
 Expected results:
-- Pinch zoom changes image scale.
-- Dragging works while zoomed.
-- The close control remains usable and text does not overlap it.
+- R1: Pinch zoom changes image scale.
+- R2: Dragging works while zoomed.
+- R3: The close control remains usable and text does not overlap it.
 
 Required evidence checklist:
 - E1: Device or simulator platform and OS version
@@ -519,15 +535,15 @@ Code paths:
 - docs/test-cases/ui/*layout-audit-report.json
 
 Execution steps:
-1. Open saved desktop and mobile screenshots under docs/test-cases/ui.
-2. Inspect native screens used in the cases above.
-3. Check for modern visual polish, readable hierarchy, obvious controls, and no incoherent overlap.
-4. Record any UI issues that automation would not catch.
+- S1: Open saved desktop and mobile screenshots under docs/test-cases/ui.
+- S2: Inspect native screens used in the cases above.
+- S3: Check for modern visual polish, readable hierarchy, obvious controls, and no incoherent overlap.
+- S4: Record any UI issues that automation would not catch.
 
 Expected results:
-- Saved Web screenshots look polished and readable.
-- Native screens remain readable on the tested device or simulator.
-- No material text clipping, overlap, hidden controls, or confusing long-action state is observed.
+- R1: Saved Web screenshots look polished and readable.
+- R2: Native screens remain readable on the tested device or simulator.
+- R3: No material text clipping, overlap, hidden controls, or confusing long-action state is observed.
 
 Required evidence checklist:
 - E1: Reviewer name

@@ -212,6 +212,9 @@ const evidenceGapsReport = readJson<{
     draftEvidence: number;
     presentEvidence: number;
     missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
     localFixtureFilesReady: number;
   };
   fixtureStaging: {
@@ -243,6 +246,8 @@ const evidenceGapsReport = readJson<{
     presentEvidenceCount: number;
     missingEvidenceCount: number;
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
+    missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
+    missingExpectedResults: Array<{ checklistItem: string; status: string }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -984,6 +989,9 @@ assert(
   evidenceGapsReport.totals.missingEvidence > 0,
   "evidence gap report must keep missing native/manual evidence explicit until device execution completes",
 );
+assert(evidenceGapsReport.totals.missingRequiredEvidence > 0, "evidence gap report must expose missing E prompts");
+assert(evidenceGapsReport.totals.missingRequiredSteps > 0, "evidence gap report must expose missing S prompts");
+assert(evidenceGapsReport.totals.missingExpectedResults > 0, "evidence gap report must expose missing R prompts");
 assert.deepEqual(
   evidenceGapsReport.caseGaps.map((manualCase) => manualCase.id),
   plan.cases.map((manualCase) => manualCase.id),
@@ -1023,6 +1031,24 @@ for (const caseGap of evidenceGapsReport.caseGaps) {
   assert(
     caseGap.missingRequiredEvidence.every((item, index) => item.checklistItem.startsWith(`E${index + 1}: `)),
     `${caseGap.id} gap report required evidence prompts must keep E-number prefixes`,
+  );
+  assert.equal(
+    caseGap.missingRequiredSteps.length,
+    manualCase.steps.length,
+    `${caseGap.id} gap report must expose every required step prompt`,
+  );
+  assert(
+    caseGap.missingRequiredSteps.every((item, index) => item.checklistItem.startsWith(`S${index + 1}: `)),
+    `${caseGap.id} gap report required step prompts must keep S-number prefixes`,
+  );
+  assert.equal(
+    caseGap.missingExpectedResults.length,
+    manualCase.expectedResults.length,
+    `${caseGap.id} gap report must expose every expected result prompt`,
+  );
+  assert(
+    caseGap.missingExpectedResults.every((item, index) => item.checklistItem.startsWith(`R${index + 1}: `)),
+    `${caseGap.id} gap report expected result prompts must keep R-number prefixes`,
   );
 }
 assert(

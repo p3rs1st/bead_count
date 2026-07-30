@@ -227,7 +227,15 @@ const evidenceGapsReport = readJson<{
   plan: string;
   draft: string;
   caseCount: number;
-  totals: { draftEvidence: number; presentEvidence: number; missingEvidence: number; localFixtureFilesReady: number };
+  totals: {
+    draftEvidence: number;
+    presentEvidence: number;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
+    localFixtureFilesReady: number;
+  };
   fixtureStaging: { result: string };
   appLaunchPrep: { result: string };
   caseEvidenceCapture: { result: string; commandExamples: Record<string, string>; notesTemplates: Record<string, string> };
@@ -236,6 +244,9 @@ const evidenceGapsReport = readJson<{
     requiredEvidenceCount: number;
     draftEvidenceCount: number;
     missingEvidenceCount: number;
+    missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
+    missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
+    missingExpectedResults: Array<{ checklistItem: string; status: string }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -737,6 +748,9 @@ assert.equal(evidenceGapsReport.caseCount, REQUIRED_CASE_IDS.length, "evidence g
 assert.equal(evidenceGapsReport.manualCasesStillRequired, true, "evidence gap report must keep manual cases required");
 assert(evidenceGapsReport.totals.draftEvidence > 0, "evidence gap report must count draft evidence");
 assert(evidenceGapsReport.totals.missingEvidence > 0, "evidence gap report must expose missing evidence before native execution");
+assert(evidenceGapsReport.totals.missingRequiredEvidence > 0, "evidence gap report must expose missing E prompts before native execution");
+assert(evidenceGapsReport.totals.missingRequiredSteps > 0, "evidence gap report must expose missing S prompts before native execution");
+assert(evidenceGapsReport.totals.missingExpectedResults > 0, "evidence gap report must expose missing R prompts before native execution");
 assert.equal(
   evidenceGapsReport.fixtureStaging.result,
   fixtureStagingReport.assessment.result,
@@ -758,6 +772,17 @@ for (const caseGap of evidenceGapsReport.caseGaps) {
   assert(manualCase, `${caseGap.id} evidence gap entry must be in the plan`);
   assert.equal(caseGap.requiredEvidenceCount, manualCase.requiredEvidence.length, `${caseGap.id} gap required evidence count mismatch`);
   assert(caseGap.draftEvidenceCount >= caseGap.requiredEvidenceCount, `${caseGap.id} gap draft evidence count is too low`);
+  assert.equal(
+    caseGap.missingRequiredEvidence.length,
+    manualCase.requiredEvidence.length,
+    `${caseGap.id} gap missing E prompt count mismatch`,
+  );
+  assert.equal(caseGap.missingRequiredSteps.length, manualCase.steps.length, `${caseGap.id} gap missing S prompt count mismatch`);
+  assert.equal(
+    caseGap.missingExpectedResults.length,
+    manualCase.expectedResults.length,
+    `${caseGap.id} gap missing R prompt count mismatch`,
+  );
   assert(caseGap.missingEvidenceCount > 0, `${caseGap.id} gap report must show missing device evidence`);
   assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} gap report must keep draft status pending`);
   assert(

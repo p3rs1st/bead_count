@@ -9,6 +9,8 @@ type ManualCase = {
   title: string;
   required: boolean;
   fixtures: string[];
+  steps: string[];
+  expectedResults: string[];
   requiredEvidence: string[];
 };
 
@@ -24,6 +26,8 @@ type DraftResult = {
   evidence: string[];
   captureCommands: string[];
   requiredEvidenceChecklist: string[];
+  requiredStepChecklist: string[];
+  expectedResultChecklist: string[];
   requiredOutcomeNotes: string[];
   observations: string;
 };
@@ -134,6 +138,24 @@ const caseGaps = requiredCases.map((manualCase) => {
     draftResult.requiredEvidenceChecklist.every((item, index) => item === `E${index + 1}: ${manualCase.requiredEvidence[index]}`),
     `${manualCase.id} draft required evidence checklist must mirror plan evidence`,
   );
+  assert.equal(
+    draftResult.requiredStepChecklist.length,
+    manualCase.steps.length,
+    `${manualCase.id} draft required step checklist must match the plan`,
+  );
+  assert(
+    draftResult.requiredStepChecklist.every((item, index) => item === `S${index + 1}: ${manualCase.steps[index]}`),
+    `${manualCase.id} draft required step checklist must mirror plan steps`,
+  );
+  assert.equal(
+    draftResult.expectedResultChecklist.length,
+    manualCase.expectedResults.length,
+    `${manualCase.id} draft expected result checklist must match the plan`,
+  );
+  assert(
+    draftResult.expectedResultChecklist.every((item, index) => item === `R${index + 1}: ${manualCase.expectedResults[index]}`),
+    `${manualCase.id} draft expected result checklist must mirror plan expected results`,
+  );
   assert(
     caseEvidenceCaptureReport.commandExamples[manualCase.id]?.includes(`CASE_ID=${manualCase.id}`),
     `${manualCase.id} must have a case capture command example`,
@@ -160,6 +182,14 @@ const caseGaps = requiredCases.map((manualCase) => {
     checklistItem: `E${index + 1}: ${requiredEvidence}`,
     status: "needs_manual_observation",
   }));
+  const missingRequiredSteps = manualCase.steps.map((step, index) => ({
+    checklistItem: `S${index + 1}: ${step}`,
+    status: "needs_manual_observation",
+  }));
+  const missingExpectedResults = manualCase.expectedResults.map((expectedResult, index) => ({
+    checklistItem: `R${index + 1}: ${expectedResult}`,
+    status: "needs_manual_observation",
+  }));
   const nextCaptureCommand = firstMissingCaptureCommand(draftResult);
   assert(nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} next capture command must target the case`);
 
@@ -174,6 +204,8 @@ const caseGaps = requiredCases.map((manualCase) => {
     presentEvidence,
     missingEvidence,
     missingRequiredEvidence,
+    missingRequiredSteps,
+    missingExpectedResults,
     nextCaptureCommand,
     notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],
     resultDraftStatus: draftResult.status,
@@ -184,6 +216,9 @@ const caseGaps = requiredCases.map((manualCase) => {
 const totalDraftEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCase.draftEvidenceCount, 0);
 const totalPresentEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCase.presentEvidenceCount, 0);
 const totalMissingEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingEvidenceCount, 0);
+const totalMissingRequiredEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingRequiredEvidence.length, 0);
+const totalMissingRequiredSteps = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingRequiredSteps.length, 0);
+const totalMissingExpectedResults = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingExpectedResults.length, 0);
 const executableCaptureCommands = caseGaps.map((manualCase) => manualCase.nextCaptureCommand);
 
 assert.equal(caseGaps.length, requiredCases.length, "gap report must include every required case");
@@ -203,6 +238,9 @@ const report = {
     draftEvidence: totalDraftEvidence,
     presentEvidence: totalPresentEvidence,
     missingEvidence: totalMissingEvidence,
+    missingRequiredEvidence: totalMissingRequiredEvidence,
+    missingRequiredSteps: totalMissingRequiredSteps,
+    missingExpectedResults: totalMissingExpectedResults,
     localFixtureFilesReady: localFixtures.length,
   },
   fixtureStaging: {
