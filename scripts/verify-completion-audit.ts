@@ -197,6 +197,11 @@ const expectedRecognitionResponsivenessSourceSnapshotFiles = [
   "App.tsx",
   "docs/test-cases/core-report.json",
 ] as const;
+const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
+  "scripts/verify-pattern-summary-performance.ts",
+  "App.tsx",
+  "tests/web-ui.spec.ts",
+] as const;
 const expectedUiArtifactSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
   "App.tsx",
@@ -214,6 +219,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
   "package.json",
+  "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
@@ -238,6 +244,7 @@ const expectedLocalAuditSteps = [
   { id: "typecheck", command: "npm run typecheck" },
   { id: "core", command: "npm run test:core" },
   { id: "recognition-responsiveness", command: "npm run test:recognition-responsiveness" },
+  { id: "pattern-summary-performance", command: "npm run test:pattern-summary-performance" },
   { id: "ui-artifacts", command: "npm run test:ui-artifacts" },
   { id: "visual-review", command: "npm run test:visual-review" },
   { id: "web-visual-review", command: "npm run test:web-visual-review" },
@@ -1613,6 +1620,7 @@ const requiredFiles = [
   "tests/web-ui.spec.ts",
   "scripts/verify-core.ts",
   "scripts/verify-recognition-responsiveness.ts",
+  "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-local-audit.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/verify-ui-artifacts.ts",
@@ -1653,6 +1661,7 @@ const requiredFiles = [
   "docs/verification.md",
   "docs/test-cases/core-report.json",
   "docs/test-cases/recognition-responsiveness-report.json",
+  "docs/test-cases/pattern-summary-performance-report.json",
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/ui-artifact-report.json",
@@ -1857,6 +1866,17 @@ const recognitionResponsivenessReport = JSON.parse(readText("docs/test-cases/rec
     snippetCount: number;
   }>;
   recognitionMethods: Record<string, string>;
+  limitation: string;
+};
+const patternSummaryPerformanceReport = JSON.parse(readText("docs/test-cases/pattern-summary-performance-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  checks: Array<{
+    id: string;
+    requirement: string;
+    evidence: string[];
+  }>;
+  checkedSnippetCount: number;
   limitation: string;
 };
 const uiArtifactReport = JSON.parse(readText("docs/test-cases/ui-artifact-report.json")) as {
@@ -4089,6 +4109,37 @@ assert(
     recognitionResponsivenessReport.limitation,
   ),
   "recognition responsiveness limitation must keep native runtime gap explicit",
+);
+assert.equal(patternSummaryPerformanceReport.passed, true, "pattern summary performance report must pass");
+assertSourceSnapshotsCurrent(
+  "pattern summary performance report",
+  patternSummaryPerformanceReport.sourceSnapshots,
+  expectedPatternSummaryPerformanceSourceSnapshotFiles,
+);
+assert.deepEqual(
+  patternSummaryPerformanceReport.checks.map((check) => check.id),
+  [
+    "inventory-count-map",
+    "single-pattern-summary-pass",
+    "active-account-summary-reuse",
+    "account-list-summary-reuse",
+    "behavior-pinned-by-web-tests",
+  ],
+  "pattern summary performance check list changed unexpectedly",
+);
+assert(
+  patternSummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
+  "pattern summary performance checks must include requirement text and evidence",
+);
+assert(
+  patternSummaryPerformanceReport.checkedSnippetCount >= 30,
+  "pattern summary performance report must pin the summary implementation with source snippets",
+);
+assert(
+  /does not measure native frame timing or replace real-device responsiveness observation/.test(
+    patternSummaryPerformanceReport.limitation,
+  ),
+  "pattern summary performance limitation must keep native runtime gap explicit",
 );
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
@@ -9852,6 +9903,7 @@ const report = {
       localAudit: localAuditReport.sourceSnapshots,
       core: coreReport.sourceSnapshots,
       recognitionResponsiveness: recognitionResponsivenessReport.sourceSnapshots,
+      patternSummaryPerformance: patternSummaryPerformanceReport.sourceSnapshots,
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,

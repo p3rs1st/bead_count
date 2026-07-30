@@ -24,6 +24,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
   "package.json",
+  "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
@@ -92,6 +93,12 @@ const steps: Step[] = [
     command: "npm run test:recognition-responsiveness",
     purpose: "Verify cooperative-yield and visible-phase contracts for local pattern recognition work.",
     requiredArtifacts: ["docs/test-cases/recognition-responsiveness-report.json"],
+  },
+  {
+    id: "pattern-summary-performance",
+    command: "npm run test:pattern-summary-performance",
+    purpose: "Verify always-visible pattern availability summaries avoid repeated inventory scans.",
+    requiredArtifacts: ["docs/test-cases/pattern-summary-performance-report.json"],
   },
   {
     id: "ui-artifacts",

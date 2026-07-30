@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-07-30T07:25:47.132Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-pattern-summary-performance.ts",
+      "sha256": "c54b4265ae16ae8d3e3894cf5eaf93ad30b4c38af7ce602f09f275eedff39269"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "48de4e2371184fe8c6e06bcd79ef75976ebc01aff8ce7ee64005958e48c59f1b"
+    },
+    {
+      "file": "tests/web-ui.spec.ts",
+      "sha256": "90f4bafa89ffad958242185eb721cab12235d44267a512e718b57031b526e10a"
+    }
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "id": "inventory-count-map",
+      "requirement": "Pattern availability summaries build one inventory count map instead of scanning inventory for every bead.",
+      "evidence": [
+        "buildInventoryCountMap uses inventory.reduce<Map<string, number>>",
+        "getMappedInventoryCount reads from the map by normalized MARD/COCO key",
+        "hasPatternShortageFromMap uses the mapped lookup for bead shortage checks"
+      ]
+    },
+    {
+      "id": "single-pattern-summary-pass",
+      "requirement": "Ready, shortage, deducted, and bead-total counts are derived in one pattern pass.",
+      "evidence": [
+        "summarizePatterns builds the inventory map once",
+        "summarizePatterns uses patterns.reduce",
+        "summarizePatterns increments ready, shortage, deducted, and beadTotal together"
+      ]
+    },
+    {
+      "id": "active-account-summary-reuse",
+      "requirement": "The always-visible header uses summarizePatterns instead of repeated patternMatchesFilter passes.",
+      "evidence": [
+        "activePatternSummary is memoized from summarizePatterns",
+        "active ready, shortage, deducted, and bead totals read from activePatternSummary",
+        "old active ready/shortage/deducted filter useMemo snippets are absent"
+      ]
+    },
+    {
+      "id": "account-list-summary-reuse",
+      "requirement": "Account cards use the same summary helper for their visible and accessibility summaries.",
+      "evidence": [
+        "accountPatternSummary is computed once per account card",
+        "account visible metadata reads beadTotal, ready, shortage, and deducted from accountPatternSummary",
+        "old per-account patternMatchesFilter count variables are absent"
+      ]
+    },
+    {
+      "id": "behavior-pinned-by-web-tests",
+      "requirement": "Existing Web UI tests still pin the affected visible account and pattern-count text.",
+      "evidence": [
+        "web tests assert current account overview ready/shortage/deducted counts",
+        "web tests assert account card ready/shortage/deducted counts",
+        "web tests assert post-deduct account card counts"
+      ]
+    }
+  ],
+  "checkedSnippetCount": 31,
+  "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
+}

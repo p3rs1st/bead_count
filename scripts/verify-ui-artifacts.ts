@@ -1165,7 +1165,7 @@ const busyProtectedActionCoverage = [
       "style={[styles.accountMain, isBusy && styles.disabledButton]}",
       "accessibilityLabel={`${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`}",
       "accessibilityHint={accountSummaryHint}",
-      "已扣减 ${accountDeductedPatternCount} 张",
+      "已扣减 ${accountPatternSummary.deducted} 张",
       "accessibilityState={{ selected: isActiveAccount, disabled: isBusy, busy: isBusy }}",
       "aria-selected={isActiveAccount}",
       "至少保留一个账号，当前账号不能删除。",

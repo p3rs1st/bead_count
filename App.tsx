@@ -154,6 +154,42 @@ const describeAccountData = (data: AccountData) =>
 const totalInventoryBeads = (inventory: AccountData['inventory']) =>
   inventory.reduce((sum, item) => sum + item.count, 0);
 
+const buildInventoryCountMap = (inventory: AccountData['inventory']) =>
+  inventory.reduce<Map<string, number>>((map, item) => {
+    const key = `${normalizeMardCode(item.mard)}::${normalizeCocoCode(item.coco)}`;
+    if (!map.has(key)) {
+      map.set(key, item.count);
+    }
+    return map;
+  }, new Map());
+
+const getMappedInventoryCount = (inventoryMap: Map<string, number>, bead: Pick<AccountData['inventory'][number], 'mard' | 'coco'>) =>
+  inventoryMap.get(`${normalizeMardCode(bead.mard)}::${normalizeCocoCode(bead.coco)}`) ?? 0;
+
+const hasPatternShortageFromMap = (inventoryMap: Map<string, number>, pattern: Pattern) =>
+  pattern.beads.some((bead) => getMappedInventoryCount(inventoryMap, bead) < bead.count);
+
+const summarizePatterns = (patterns: Pattern[], inventory: AccountData['inventory']) => {
+  const inventoryMap = buildInventoryCountMap(inventory);
+  return patterns.reduce(
+    (summary, pattern) => {
+      summary.beadTotal += totalPatternBeads(pattern);
+      if (pattern.status === 'deducted') {
+        summary.deducted += 1;
+      }
+      if (canDeductPattern(pattern)) {
+        if (hasPatternShortageFromMap(inventoryMap, pattern)) {
+          summary.shortage += 1;
+        } else {
+          summary.ready += 1;
+        }
+      }
+      return summary;
+    },
+    { beadTotal: 0, ready: 0, shortage: 0, deducted: 0 },
+  );
+};
+
 const formatSignedCount = (value: number) =>
   `${value >= 0 ? '+' : ''}${value}`;
 
@@ -710,22 +746,14 @@ export default function App() {
     () => activeData.inventory.reduce((sum, item) => sum + item.count, 0),
     [activeData.inventory],
   );
-  const activePatternBeadTotal = useMemo(
-    () => totalPatternsBeads(activeData.patterns),
-    [activeData.patterns],
-  );
-  const activeReadyPatternCount = useMemo(
-    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready', activeData.inventory)).length,
+  const activePatternSummary = useMemo(
+    () => summarizePatterns(activeData.patterns, activeData.inventory),
     [activeData.inventory, activeData.patterns],
   );
-  const activeShortagePatternCount = useMemo(
-    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage', activeData.inventory)).length,
-    [activeData.inventory, activeData.patterns],
-  );
-  const activeDeductedPatternCount = useMemo(
-    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted', activeData.inventory)).length,
-    [activeData.inventory, activeData.patterns],
-  );
+  const activePatternBeadTotal = activePatternSummary.beadTotal;
+  const activeReadyPatternCount = activePatternSummary.ready;
+  const activeShortagePatternCount = activePatternSummary.shortage;
+  const activeDeductedPatternCount = activePatternSummary.deducted;
   const headerSummaryPrimary = `${activeAccount?.name ?? '未选择账号'} · ${activeData.inventory.length} 色 · ${totalBeads} 个`;
   const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张 / 已扣减 ${activeDeductedPatternCount} 张`;
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
@@ -3584,12 +3612,9 @@ export default function App() {
               const isOnlyAccount = state.accounts.length <= 1;
               const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
               const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);
-              const accountPatternBeads = totalPatternsBeads(accountData.patterns);
-              const accountReadyPatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready', accountData.inventory)).length;
-              const accountShortagePatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage', accountData.inventory)).length;
-              const accountDeductedPatternCount = accountData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted', accountData.inventory)).length;
+              const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);
               const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);
-              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternBeads} 个，可开工 ${accountReadyPatternCount} 张，需补货 ${accountShortagePatternCount} 张，已扣减 ${accountDeductedPatternCount} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
+              const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
               const accountSearchMatchText = hasAccountSearch
                 ? describeAccountSearchMatch(
                   account.name,
@@ -3672,11 +3697,11 @@ export default function App() {
                         </View>
                         <Text style={styles.itemMeta}>
                           {accountData.inventory.length} 色 · {accountTotalBeads} 个 · {accountData.patterns.length} 张图纸
-                          {accountData.patterns.length ? ` · 图纸用量 ${accountPatternBeads} 个` : ''}
+                          {accountData.patterns.length ? ` · 图纸用量 ${accountPatternSummary.beadTotal} 个` : ''}
                         </Text>
                         {accountData.patterns.length ? (
                           <Text style={styles.itemMeta}>
-                            可开工 {accountReadyPatternCount} 张 · 需补货 {accountShortagePatternCount} 张 · 已扣减 {accountDeductedPatternCount} 张
+                            可开工 {accountPatternSummary.ready} 张 · 需补货 {accountPatternSummary.shortage} 张 · 已扣减 {accountPatternSummary.deducted} 张
                           </Text>
                         ) : null}
                         {accountSearchMatchText ? (
