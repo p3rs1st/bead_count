@@ -24,6 +24,7 @@ type ExecutionQueueReport = {
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
     captureCommandCount: number;
     nextActionCount: number;
   };
@@ -51,6 +52,7 @@ type ExecutionQueueReport = {
     missingRequiredEvidenceCount: number;
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
+    missingRequiredOutcomeNoteCount: number;
     readyForResultEntry: string;
   }>;
   finalizationCommands: string[];
@@ -178,6 +180,7 @@ const blockedQueueCases = queueReport.caseQueue
     missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
     missingRequiredStepCount: queueCase.missingRequiredStepCount,
     missingExpectedResultCount: queueCase.missingExpectedResultCount,
+    missingRequiredOutcomeNoteCount: queueCase.missingRequiredOutcomeNoteCount,
     readyForResultEntry: queueCase.readyForResultEntry,
   }));
 const queueCaptureManifestComplete =
@@ -236,6 +239,7 @@ const writeReport = (
       missingRequiredEvidence: queueReport.totals.missingRequiredEvidence,
       missingRequiredSteps: queueReport.totals.missingRequiredSteps,
       missingExpectedResults: queueReport.totals.missingExpectedResults,
+      missingRequiredOutcomeNotes: queueReport.totals.missingRequiredOutcomeNotes,
       captureCommandCount: queueReport.totals.captureCommandCount,
       nextActionCount: queueReport.totals.nextActionCount,
       captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,

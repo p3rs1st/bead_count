@@ -8,6 +8,7 @@ Missing evidence files: 177
 Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
+Missing Q prompts: 44
 Capture commands: 31
 Capture manifest ready commands: 0/31
 Capture manifest missing artifacts: 129
@@ -22,6 +23,7 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 4
    - Missing S prompts: 4
    - Missing R prompts: 4
+   - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
    - Capture manifest: 0/2 ready, 8 missing artifacts
    - Capture commands:
@@ -60,6 +62,7 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 5
    - Missing S prompts: 4
    - Missing R prompts: 3
+   - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
    - Capture manifest: 0/2 ready, 8 missing artifacts
    - Capture commands:
@@ -100,6 +103,7 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 6
    - Missing S prompts: 8
    - Missing R prompts: 6
+   - Missing Q prompts: 7
    - First missing capture: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
    - Capture manifest: 0/4 ready, 16 missing artifacts
    - Capture commands:
@@ -160,6 +164,7 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 11
    - Missing S prompts: 12
    - Missing R prompts: 12
+   - Missing Q prompts: 14
    - First missing capture: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
    - Capture manifest: 0/9 ready, 36 missing artifacts
    - Capture commands:
@@ -244,6 +249,7 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
+   - Missing Q prompts: 5
    - First missing capture: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
    - Capture manifest: 0/4 ready, 16 missing artifacts
    - Capture commands:
@@ -290,6 +296,7 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 4
+   - Missing Q prompts: 3
    - First missing capture: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
    - Capture manifest: 0/3 ready, 15 missing artifacts
    - Capture commands:
@@ -333,6 +340,7 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 6
    - Missing S prompts: 5
    - Missing R prompts: 3
+   - Missing Q prompts: 4
    - First missing capture: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
    - Capture manifest: 0/4 ready, 16 missing artifacts
    - Capture commands:
@@ -377,6 +385,7 @@ Capture manifest missing artifacts: 129
    - Missing E prompts: 8
    - Missing S prompts: 4
    - Missing R prompts: 3
+   - Missing Q prompts: 3
    - First missing capture: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
    - Capture manifest: 0/3 ready, 14 missing artifacts
    - Capture commands:

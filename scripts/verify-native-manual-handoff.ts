@@ -241,6 +241,7 @@ const evidenceGapsReport = readJson<{
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
     localFixtureFilesReady: number;
   };
   fixtureStaging: { result: string };
@@ -259,6 +260,7 @@ const evidenceGapsReport = readJson<{
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
     missingExpectedResults: Array<{ checklistItem: string; status: string }>;
+    missingRequiredOutcomeNotes: Array<{ checklistItem: string; status: string }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -781,6 +783,7 @@ assert(evidenceGapsReport.totals.missingEvidence > 0, "evidence gap report must 
 assert(evidenceGapsReport.totals.missingRequiredEvidence > 0, "evidence gap report must expose missing E prompts before native execution");
 assert(evidenceGapsReport.totals.missingRequiredSteps > 0, "evidence gap report must expose missing S prompts before native execution");
 assert(evidenceGapsReport.totals.missingExpectedResults > 0, "evidence gap report must expose missing R prompts before native execution");
+assert(evidenceGapsReport.totals.missingRequiredOutcomeNotes > 0, "evidence gap report must expose missing Q prompts before native execution");
 assert.equal(
   evidenceGapsReport.fixtureStaging.result,
   fixtureStagingReport.assessment.result,
@@ -812,6 +815,15 @@ for (const caseGap of evidenceGapsReport.caseGaps) {
     caseGap.missingExpectedResults.length,
     manualCase.expectedResults.length,
     `${caseGap.id} gap missing R prompt count mismatch`,
+  );
+  assert.equal(
+    caseGap.missingRequiredOutcomeNotes.length,
+    draftReport.requiredOutcomeNotes[caseGap.id]?.length,
+    `${caseGap.id} gap missing Q prompt count mismatch`,
+  );
+  assert(
+    caseGap.missingRequiredOutcomeNotes.every((item, index) => item.checklistItem.startsWith(`Q${index + 1}: `)),
+    `${caseGap.id} gap required outcome prompts must keep Q-number prefixes`,
   );
   assert(caseGap.missingEvidenceCount > 0, `${caseGap.id} gap report must show missing device evidence`);
   assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} gap report must keep draft status pending`);

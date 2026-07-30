@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T04:06:11.363Z",
+  "generatedAt": "2026-07-30T04:14:19.464Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "06213ca53fe18d69bd185665e0cefcae02a9ae9b1aa0855182918e0342499d76"
+      "sha256": "011ed62522a50b74bce4f14545addc163544eecb886e28c1dcd0203fce8773b2"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "c5b04c9ac23b7154c8dbf638c7f0d290f2488d36bb1dfb5566af0facdea7d088"
+      "sha256": "9d21b48cc04883a77d5828aef62d64f561d44888ea4001633a0fa2d89c1c9f80"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -31,11 +31,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "4036191727af9723d940f4aae12f534976a13e1012ade3ec8e95b7198964d138"
+      "sha256": "ce637a8251b176af4b871aaa786ab28380f15cdc55755682b54befaa185cc071"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "ccac6eeeaf9a114a476023f600c56d71f96a269bfef2a1d3a3bb01f0da1d3a43"
+      "sha256": "a52737560f63fa7a0bfd08d79bdbf3a8cecd6aaa17b8c7a50999b5b8674c0ae3"
     }
   ],
   "passed": true,
@@ -50,6 +50,7 @@
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
+    "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "nextActionCount": 8,
     "captureManifestReadyCommandCount": 0,
@@ -200,6 +201,7 @@
         "missingRequiredEvidenceCount": 4,
         "missingRequiredStepCount": 4,
         "missingExpectedResultCount": 4,
+        "missingRequiredOutcomeNoteCount": 4,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
@@ -208,6 +210,7 @@
         "missingRequiredEvidenceCount": 5,
         "missingRequiredStepCount": 4,
         "missingExpectedResultCount": 3,
+        "missingRequiredOutcomeNoteCount": 4,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
@@ -216,6 +219,7 @@
         "missingRequiredEvidenceCount": 6,
         "missingRequiredStepCount": 8,
         "missingExpectedResultCount": 6,
+        "missingRequiredOutcomeNoteCount": 7,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
@@ -224,6 +228,7 @@
         "missingRequiredEvidenceCount": 11,
         "missingRequiredStepCount": 12,
         "missingExpectedResultCount": 12,
+        "missingRequiredOutcomeNoteCount": 14,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
@@ -232,6 +237,7 @@
         "missingRequiredEvidenceCount": 6,
         "missingRequiredStepCount": 5,
         "missingExpectedResultCount": 3,
+        "missingRequiredOutcomeNoteCount": 5,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
@@ -240,6 +246,7 @@
         "missingRequiredEvidenceCount": 8,
         "missingRequiredStepCount": 4,
         "missingExpectedResultCount": 4,
+        "missingRequiredOutcomeNoteCount": 3,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
@@ -248,6 +255,7 @@
         "missingRequiredEvidenceCount": 6,
         "missingRequiredStepCount": 5,
         "missingExpectedResultCount": 3,
+        "missingRequiredOutcomeNoteCount": 4,
         "readyForResultEntry": "missing_evidence_files"
       },
       {
@@ -256,6 +264,7 @@
         "missingRequiredEvidenceCount": 8,
         "missingRequiredStepCount": 4,
         "missingExpectedResultCount": 3,
+        "missingRequiredOutcomeNoteCount": 3,
         "readyForResultEntry": "missing_evidence_files"
       }
     ],

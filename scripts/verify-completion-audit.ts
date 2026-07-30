@@ -2738,6 +2738,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
     localFixtureFilesReady: number;
   };
   fixtureStaging: {
@@ -2772,6 +2773,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
     missingExpectedResults: Array<{ checklistItem: string; status: string }>;
+    missingRequiredOutcomeNotes: Array<{ checklistItem: string; status: string }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -2797,6 +2799,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
     captureCommandCount: number;
     nextActionCount: number;
   };
@@ -2834,6 +2837,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredEvidenceCount: number;
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
+    missingRequiredOutcomeNoteCount: number;
     requiredEvidenceChecklist: string[];
     requiredStepChecklist: string[];
     expectedResultChecklist: string[];
@@ -2869,6 +2873,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
     captureCommandCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
@@ -2895,6 +2900,7 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredEvidenceCount: number;
     missingRequiredStepCount: number;
     missingExpectedResultCount: number;
+    missingRequiredOutcomeNoteCount: number;
     allCaptureCommands: string[];
     captureEvidenceManifest: Array<{
       command: string;
@@ -2956,6 +2962,7 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
     captureCommandCount: number;
     nextActionCount: number;
     captureManifestReadyCommandCount: number;
@@ -2975,6 +2982,7 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
       missingRequiredEvidenceCount: number;
       missingRequiredStepCount: number;
       missingExpectedResultCount: number;
+      missingRequiredOutcomeNoteCount: number;
       readyForResultEntry: string;
     }>;
     manualCasesStillRequired: boolean;
@@ -2997,6 +3005,7 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
     captureCommandCount: number;
     nextActionCount: number;
     captureManifestReadyCommandCount: number;
@@ -3016,6 +3025,7 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
       missingRequiredEvidenceCount: number;
       missingRequiredStepCount: number;
       missingExpectedResultCount: number;
+      missingRequiredOutcomeNoteCount: number;
       readyForResultEntry: string;
     }>;
     manualCasesStillRequired: boolean;
@@ -5993,6 +6003,10 @@ assert(
   nativeManualEvidenceGapsReport.totals.missingExpectedResults > 0,
   "native manual evidence gap report must expose missing R prompts until native/manual execution completes",
 );
+assert(
+  nativeManualEvidenceGapsReport.totals.missingRequiredOutcomeNotes > 0,
+  "native manual evidence gap report must expose missing Q prompts until native/manual execution completes",
+);
 assert.equal(
   nativeManualEvidenceGapsReport.fixtureStaging.result,
   nativeFixtureStagingReport.assessment.result,
@@ -6056,6 +6070,11 @@ for (const caseGap of nativeManualEvidenceGapsReport.caseGaps) {
     planCase.expectedResults.length,
     `${caseGap.id} evidence gap must expose every expected result prompt`,
   );
+  assert.equal(
+    caseGap.missingRequiredOutcomeNotes.length,
+    nativeManualDraftReport.requiredOutcomeNotes[caseGap.id]?.length,
+    `${caseGap.id} evidence gap must expose every required outcome-note prompt`,
+  );
   assert(
     caseGap.missingRequiredEvidence.every((item, index) => item.checklistItem.startsWith(`E${index + 1}: `)),
     `${caseGap.id} evidence gap required evidence prompts must keep E-number prefixes`,
@@ -6067,6 +6086,10 @@ for (const caseGap of nativeManualEvidenceGapsReport.caseGaps) {
   assert(
     caseGap.missingExpectedResults.every((item, index) => item.checklistItem.startsWith(`R${index + 1}: `)),
     `${caseGap.id} evidence gap expected result prompts must keep R-number prefixes`,
+  );
+  assert(
+    caseGap.missingRequiredOutcomeNotes.every((item, index) => item.checklistItem.startsWith(`Q${index + 1}: `)),
+    `${caseGap.id} evidence gap required outcome prompts must keep Q-number prefixes`,
   );
 }
 assert(
@@ -6083,6 +6106,7 @@ const nativeManualNextCaseActions = nativeManualEvidenceGapsReport.caseGaps.map(
   missingRequiredEvidenceCount: caseGap.missingRequiredEvidence.length,
   missingRequiredStepCount: caseGap.missingRequiredSteps.length,
   missingExpectedResultCount: caseGap.missingExpectedResults.length,
+  missingRequiredOutcomeNoteCount: caseGap.missingRequiredOutcomeNotes.length,
   nextCaptureCommand: caseGap.nextCaptureCommand,
   notesTemplate: caseGap.notesTemplate,
   readyForResultEntry: caseGap.readyForResultEntry,
@@ -6115,6 +6139,11 @@ for (const action of nativeManualNextCaseActions) {
     action.missingExpectedResultCount,
     caseGap.missingExpectedResults.length,
     `${action.id} next-case expected result mismatch`,
+  );
+  assert.equal(
+    action.missingRequiredOutcomeNoteCount,
+    caseGap.missingRequiredOutcomeNotes.length,
+    `${action.id} next-case outcome-note mismatch`,
   );
   assert(action.nextCaptureCommand.includes(`CASE_ID=${action.id}`), `${action.id} next-case command must include CASE_ID`);
   assert.equal(action.readyForResultEntry, "missing_evidence_files", `${action.id} next-case action must remain blocked by missing files`);
@@ -6175,6 +6204,11 @@ assert.equal(
   nativeManualExecutionQueueReport.totals.missingExpectedResults,
   nativeManualEvidenceGapsReport.totals.missingExpectedResults,
   "native manual execution queue missing R prompt total must match gap report",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+  nativeManualEvidenceGapsReport.totals.missingRequiredOutcomeNotes,
+  "native manual execution queue missing Q prompt total must match gap report",
 );
 assert.equal(
   nativeManualExecutionQueueReport.totals.nextActionCount,
@@ -6328,6 +6362,11 @@ assert.equal(
   "native manual execution queue checklist missing R prompt total must match queue total",
 );
 assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.missingRequiredOutcomeNotes,
+  nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+  "native manual execution queue checklist missing Q prompt total must match queue total",
+);
+assert.equal(
   nativeManualExecutionQueueReport.executionChecklist.captureCommandCount,
   nativeManualExecutionQueueReport.totals.captureCommandCount,
   "native manual execution queue checklist capture command count must match queue total",
@@ -6360,6 +6399,7 @@ assert(
     nativeManualExecutionQueueChecklist.includes(`Missing E prompts: ${nativeManualExecutionQueueReport.totals.missingRequiredEvidence}`) &&
     nativeManualExecutionQueueChecklist.includes(`Missing S prompts: ${nativeManualExecutionQueueReport.totals.missingRequiredSteps}`) &&
     nativeManualExecutionQueueChecklist.includes(`Missing R prompts: ${nativeManualExecutionQueueReport.totals.missingExpectedResults}`) &&
+    nativeManualExecutionQueueChecklist.includes(`Missing Q prompts: ${nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes}`) &&
     nativeManualExecutionQueueChecklist.includes(
       `Capture manifest ready commands: ${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount}/${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount}`,
     ) &&
@@ -6472,6 +6512,11 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     caseGap.missingExpectedResults.length,
     `${queueCase.id} execution queue expected result prompt mismatch`,
   );
+  assert.equal(
+    queueCase.missingRequiredOutcomeNoteCount,
+    caseGap.missingRequiredOutcomeNotes.length,
+    `${queueCase.id} execution queue required outcome-note prompt mismatch`,
+  );
   assert.deepEqual(
     queueCase.requiredStepChecklist,
     planCase.steps.map((step, index) => `S${index + 1}: ${step}`),
@@ -6491,6 +6536,11 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     nextAction.missingExpectedResultCount,
     queueCase.missingExpectedResultCount,
     `${queueCase.id} next action expected result prompt count must match queue case`,
+  );
+  assert.equal(
+    nextAction.missingRequiredOutcomeNoteCount,
+    queueCase.missingRequiredOutcomeNoteCount,
+    `${queueCase.id} next action outcome-note prompt count must match queue case`,
   );
   assert.deepEqual(queueCase.allCaptureCommands, handoffCase.draftCaptureCommands, `${queueCase.id} execution queue capture commands mismatch`);
   assert.deepEqual(
@@ -6762,6 +6812,11 @@ assert.equal(
   "native manual result readiness missing R prompts must match execution queue",
 );
 assert.equal(
+  nativeManualResultReadinessReport.queue.missingRequiredOutcomeNotes,
+  nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+  "native manual result readiness missing Q prompts must match execution queue",
+);
+assert.equal(
   nativeManualResultReadinessReport.queue.captureCommandCount,
   nativeManualExecutionQueueReport.totals.captureCommandCount,
   "native manual result readiness capture command count mismatch",
@@ -6851,9 +6906,10 @@ assert.deepEqual(
     missingRequiredEvidenceCount: queueCase.missingRequiredEvidenceCount,
     missingRequiredStepCount: queueCase.missingRequiredStepCount,
     missingExpectedResultCount: queueCase.missingExpectedResultCount,
+    missingRequiredOutcomeNoteCount: queueCase.missingRequiredOutcomeNoteCount,
     readyForResultEntry: queueCase.readyForResultEntry,
   })),
-  "native manual result readiness blocked queue cases must preserve E/S/R prompt counts",
+  "native manual result readiness blocked queue cases must preserve E/S/R/Q prompt counts",
 );
 assert.equal(
   nativeManualResultReadinessReport.queue.manualCasesStillRequired,
@@ -7200,6 +7256,11 @@ assert.equal(
   nativeManualResultApplyReport.queue.missingExpectedResults,
   nativeManualExecutionQueueReport.totals.missingExpectedResults,
   "native manual result apply report queue missing R prompts must match execution queue",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.missingRequiredOutcomeNotes,
+  nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
+  "native manual result apply report queue missing Q prompts must match execution queue",
 );
 assert.equal(
   nativeManualResultApplyReport.queue.captureManifestReadyCommandCount,
@@ -9277,6 +9338,7 @@ const report = {
       missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
       missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
       missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+      missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.totals.missingRequiredOutcomeNotes,
       captureManifestReadyCommands: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
       captureManifestNotReadyCommands: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
       captureManifestMissingArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,

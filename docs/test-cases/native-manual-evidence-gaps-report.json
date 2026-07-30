@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T04:05:17.978Z",
+  "generatedAt": "2026-07-30T04:13:26.120Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-evidence-gaps.ts",
-      "sha256": "9f562658491e03cc370360077924ed553825367cc2877aa3b0ffaa6965afe7e6"
+      "sha256": "97666edb2c9536d5ff9766e403301563f9c0bce8683ed0cefb6a64559c1ef0ab"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -15,15 +15,15 @@
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "9e3ca11e0d2b93d43e44e4fd30166022b5562a2a6e88b0483a4d85f4bcd7cac6"
+      "sha256": "fd5174a3f7f201b63c8afb0d0e92a9660825cc788c08ac6aa03be43963ac19c3"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "65d06b50fab41e3cd8491325517aa074ff4181a1436949fd11d7b9aea391e9b7"
+      "sha256": "e6ee06400b3c4ac3ccec5a208b89745f11191868a2c5768fc54b038369051097"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "bd7877744ed6e31db26100a6d537e477969b8b2f0ff8ba58046175dd552595b3"
+      "sha256": "91f6750b448588938bd18e262dd05d8071cde770b8e5144da59deaf95d231a91"
     }
   ],
   "passed": true,
@@ -38,6 +38,7 @@
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
+    "missingRequiredOutcomeNotes": 44,
     "localFixtureFilesReady": 13
   },
   "fixtureStaging": {
@@ -257,6 +258,24 @@
           "status": "needs_manual_observation"
         }
       ],
+      "missingRequiredOutcomeNotes": [
+        {
+          "checklistItem": "Q1: Record the observed recognition method, including grid-color-count if the case passed.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q2: Record the expected counts exactly as F2=40, B2=30, and C5=15.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q3: Record the busy state, or explain why recognition completed too quickly to capture it.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q4: Record responsiveness notes during recognition.",
+          "status": "needs_manual_observation"
+        }
+      ],
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -386,6 +405,24 @@
         },
         {
           "checklistItem": "R3: No silent hang occurs during native image normalization.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredOutcomeNotes": [
+        {
+          "checklistItem": "Q1: Describe the native picker WebP behavior.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q2: Record the user-visible success or failure state.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q3: State that no silent hang occurred, or mark the case failed/blocked.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q4: Record responsiveness notes during image normalization or recognition.",
           "status": "needs_manual_observation"
         }
       ],
@@ -582,6 +619,36 @@
         },
         {
           "checklistItem": "R6: The app clears busy state and remains responsive after each import.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredOutcomeNotes": [
+        {
+          "checklistItem": "Q1: Record the target inventory before Excel import.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q2: Record the main Excel import completion notice and the three processed bead colors.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q3: Confirm F2 +11, B2 +4, and C5 -2 were applied to the active account.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q4: Record that missing, zero, and fractional Excel rows were ignored.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q5: Confirm the missing-amount workbook applied only the valid B2 +6 row.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q6: Record the empty Excel import failure notice and unchanged inventory.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q7: Record DocumentPicker behavior, busy labels, and responsiveness during Excel imports.",
           "status": "needs_manual_observation"
         }
       ],
@@ -921,6 +988,64 @@
           "status": "needs_manual_observation"
         }
       ],
+      "missingRequiredOutcomeNotes": [
+        {
+          "checklistItem": "Q1: Record the target account before import.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q2: Record the backup import completion notice.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q3: Describe the imported inventory or pattern merge result.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q4: State whether other accounts remained isolated.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q5: Record the missing-pattern-image backup warning and confirm the pattern detail remains available.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q6: State whether the missing image zoom entry is disabled.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q7: Record the dirty backup sanitization result, including filtered fractional, negative, unknown, invalid, or empty rows.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q8: Confirm the valid dirty backup pattern remains available after sanitization.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q9: Record the invalid non-ZIP backup unreadable-file failure notice and unchanged account data.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q10: Record the corrupt-manifest backup parse failure notice and unchanged account data.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q11: Record the missing-manifest backup failure notice and unchanged account data.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q12: Record the incompatible-version backup failure notice and unchanged account data.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q13: Record the incomplete backup failure notice.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q14: State whether inventory, patterns, and active account stayed unchanged after the incomplete backup failure.",
+          "status": "needs_manual_observation"
+        }
+      ],
       "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -1090,6 +1215,28 @@
         },
         {
           "checklistItem": "R3: The app shows a visible completion notice after the export action.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredOutcomeNotes": [
+        {
+          "checklistItem": "Q1: List inventory export, backup export, and pattern export outcomes.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q2: Confirm the inventory export native share sheet opened and returned to the app.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q3: Confirm the backup export native share sheet opened and returned to the app.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q4: Confirm the pattern export native share sheet opened and returned to the app.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q5: Record the app completion notice after returning from export.",
           "status": "needs_manual_observation"
         }
       ],
@@ -1269,6 +1416,20 @@
           "status": "needs_manual_observation"
         }
       ],
+      "missingRequiredOutcomeNotes": [
+        {
+          "checklistItem": "Q1: Record recognition, backup import, and backup export responsiveness.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q2: Mention visible busy state and disabled conflicting buttons.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q3: Record completion or failure feedback and observed delay or duration.",
+          "status": "needs_manual_observation"
+        }
+      ],
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -1438,6 +1599,24 @@
         },
         {
           "checklistItem": "R3: The close control remains usable and text does not overlap it.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredOutcomeNotes": [
+        {
+          "checklistItem": "Q1: Confirm pinch zoom changed image scale.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q2: Confirm drag worked while zoomed.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q3: Confirm the close control remained usable.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q4: Record any native viewer clipping or overlap.",
           "status": "needs_manual_observation"
         }
       ],
@@ -1616,6 +1795,20 @@
         },
         {
           "checklistItem": "R3: No material text clipping, overlap, hidden controls, or confusing long-action state is observed.",
+          "status": "needs_manual_observation"
+        }
+      ],
+      "missingRequiredOutcomeNotes": [
+        {
+          "checklistItem": "Q1: Record reviewer identity and review date.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q2: List saved Web screenshots and native inventory, pattern detail, and account/export screens reviewed.",
+          "status": "needs_manual_observation"
+        },
+        {
+          "checklistItem": "Q3: State the pass/fail visual criteria, including clipping, overlap, hidden controls, and long-action state clarity.",
           "status": "needs_manual_observation"
         }
       ],

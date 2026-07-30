@@ -157,6 +157,7 @@ const caseGaps = requiredCases.map((manualCase) => {
     draftResult.expectedResultChecklist.every((item, index) => item === `R${index + 1}: ${manualCase.expectedResults[index]}`),
     `${manualCase.id} draft expected result checklist must mirror plan expected results`,
   );
+  assert(draftResult.requiredOutcomeNotes.length > 0, `${manualCase.id} draft must include required outcome note prompts`);
   assert(
     caseEvidenceCaptureReport.commandExamples[manualCase.id]?.includes(`CASE_ID=${manualCase.id}`),
     `${manualCase.id} must have a case capture command example`,
@@ -200,6 +201,10 @@ const caseGaps = requiredCases.map((manualCase) => {
     checklistItem: `R${index + 1}: ${expectedResult}`,
     status: "needs_manual_observation",
   }));
+  const missingRequiredOutcomeNotes = draftResult.requiredOutcomeNotes.map((requiredOutcomeNote, index) => ({
+    checklistItem: `Q${index + 1}: ${requiredOutcomeNote}`,
+    status: "needs_manual_observation",
+  }));
   const nextCaptureCommand = firstMissingCaptureCommand(draftResult);
   assert(nextCaptureCommand.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} next capture command must target the case`);
 
@@ -216,6 +221,7 @@ const caseGaps = requiredCases.map((manualCase) => {
     missingRequiredEvidence,
     missingRequiredSteps,
     missingExpectedResults,
+    missingRequiredOutcomeNotes,
     nextCaptureCommand,
     notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],
     resultDraftStatus: draftResult.status,
@@ -229,6 +235,7 @@ const totalMissingEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCa
 const totalMissingRequiredEvidence = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingRequiredEvidence.length, 0);
 const totalMissingRequiredSteps = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingRequiredSteps.length, 0);
 const totalMissingExpectedResults = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingExpectedResults.length, 0);
+const totalMissingRequiredOutcomeNotes = caseGaps.reduce((sum, manualCase) => sum + manualCase.missingRequiredOutcomeNotes.length, 0);
 const executableCaptureCommands = caseGaps.map((manualCase) => manualCase.nextCaptureCommand);
 
 assert.equal(caseGaps.length, requiredCases.length, "gap report must include every required case");
@@ -251,6 +258,7 @@ const report = {
     missingRequiredEvidence: totalMissingRequiredEvidence,
     missingRequiredSteps: totalMissingRequiredSteps,
     missingExpectedResults: totalMissingExpectedResults,
+    missingRequiredOutcomeNotes: totalMissingRequiredOutcomeNotes,
     localFixtureFilesReady: localFixtures.length,
   },
   fixtureStaging: {

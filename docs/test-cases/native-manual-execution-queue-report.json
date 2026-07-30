@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T04:06:03.641Z",
+  "generatedAt": "2026-07-30T04:14:11.741Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "5a055effcb21ea0fcc0185668e7a005ac77d193f3cde8d04123e3e934a386e31"
+      "sha256": "0d5159fff21ce305376309132729c6e7bb5da3d8f502cd5c89bd174e590982eb"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,15 +11,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "818b11bce6254d7065eb982f5d39774227f1ef2bce60a999344f82d2cbb00c56"
+      "sha256": "0723d5587c7a74526386eaf1463b2e086a356cc829c169918e4e6aa4c82c274f"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "cba19604298fa810d1e020b9d8aee30a21e654b1452b8267de07e275c7d06133"
+      "sha256": "2cbca0600f0af07cf51bd7abfd6f12e1dbd4806d0ab998bd10731918a4b56ab4"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "3daddb21ed2446c6a747846dab5a0224c184c966ed8b002ffc9565c7d0b5100b"
+      "sha256": "bcb38e6b2ce72d878e126b38083858daf118181f83bb702df92b9f9cb0536cc0"
     }
   ],
   "passed": true,
@@ -45,6 +45,7 @@
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
+    "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "nextActionCount": 8
   },
@@ -692,6 +693,7 @@
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
+      "missingRequiredOutcomeNoteCount": 4,
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
@@ -786,6 +788,7 @@
       "missingRequiredEvidenceCount": 5,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
+      "missingRequiredOutcomeNoteCount": 4,
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of picker WebP state",
@@ -892,6 +895,7 @@
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 8,
       "missingExpectedResultCount": 6,
+      "missingRequiredOutcomeNoteCount": 7,
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy before Excel import showing target inventory",
@@ -1077,6 +1081,7 @@
       "missingRequiredEvidenceCount": 11,
       "missingRequiredStepCount": 12,
       "missingExpectedResultCount": 12,
+      "missingRequiredOutcomeNoteCount": 14,
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy before import showing target account",
@@ -1330,6 +1335,7 @@
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
+      "missingRequiredOutcomeNoteCount": 5,
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of inventory export native share sheet",
@@ -1471,6 +1477,7 @@
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
+      "missingRequiredOutcomeNoteCount": 3,
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot or video and UI hierarchy of recognition responsiveness busy state",
@@ -1593,6 +1600,7 @@
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
+      "missingRequiredOutcomeNoteCount": 4,
       "requiredEvidenceChecklist": [
         "E1: Device or simulator platform and OS version",
         "E2: Screenshot and UI hierarchy of full-screen viewer opened",
@@ -1727,6 +1735,7 @@
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
+      "missingRequiredOutcomeNoteCount": 3,
       "requiredEvidenceChecklist": [
         "E1: Reviewer name",
         "E2: Review date",
@@ -1841,12 +1850,13 @@
   ],
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
-    "lineCount": 1384,
+    "lineCount": 1393,
     "caseCount": 8,
     "missingEvidence": 177,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
+    "missingRequiredOutcomeNotes": 44,
     "captureCommandCount": 31,
     "captureManifestReadyCommandCount": 0,
     "captureManifestMissingArtifactCount": 129
@@ -1915,6 +1925,7 @@
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
+      "missingRequiredOutcomeNoteCount": 4,
       "allCaptureCommands": [
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
         "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
@@ -2034,6 +2045,7 @@
       "missingRequiredEvidenceCount": 5,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
+      "missingRequiredOutcomeNoteCount": 4,
       "allCaptureCommands": [
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
         "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
@@ -2185,6 +2197,7 @@
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 8,
       "missingExpectedResultCount": 6,
+      "missingRequiredOutcomeNoteCount": 7,
       "allCaptureCommands": [
         "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
@@ -2441,6 +2454,7 @@
       "missingRequiredEvidenceCount": 11,
       "missingRequiredStepCount": 12,
       "missingExpectedResultCount": 12,
+      "missingRequiredOutcomeNoteCount": 14,
       "allCaptureCommands": [
         "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
         "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
@@ -2688,6 +2702,7 @@
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
+      "missingRequiredOutcomeNoteCount": 5,
       "allCaptureCommands": [
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
         "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
@@ -2855,6 +2870,7 @@
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 4,
+      "missingRequiredOutcomeNoteCount": 3,
       "allCaptureCommands": [
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
         "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
@@ -3000,6 +3016,7 @@
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
       "missingExpectedResultCount": 3,
+      "missingRequiredOutcomeNoteCount": 4,
       "allCaptureCommands": [
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
         "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
@@ -3158,6 +3175,7 @@
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
       "missingExpectedResultCount": 3,
+      "missingRequiredOutcomeNoteCount": 3,
       "allCaptureCommands": [
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
         "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",

@@ -110,6 +110,7 @@ const evidenceGapsReport = readJson<{
     missingRequiredEvidence: number;
     missingRequiredSteps: number;
     missingExpectedResults: number;
+    missingRequiredOutcomeNotes: number;
   };
   caseGaps: Array<{
     id: string;
@@ -122,6 +123,7 @@ const evidenceGapsReport = readJson<{
     missingRequiredEvidence: Array<{ checklistItem: string; status: string }>;
     missingRequiredSteps: Array<{ checklistItem: string; status: string }>;
     missingExpectedResults: Array<{ checklistItem: string; status: string }>;
+    missingRequiredOutcomeNotes: Array<{ checklistItem: string; status: string }>;
     nextCaptureCommand: string;
     notesTemplate: string;
     resultDraftStatus: string;
@@ -340,6 +342,11 @@ const caseQueue = requiredCases.map((manualCase) => {
     manualCase.expectedResults.length,
     `${manualCase.id} missing expected-result prompt count mismatch`,
   );
+  assert.equal(
+    caseGap.missingRequiredOutcomeNotes.length,
+    requiredOutcomeNotes.length,
+    `${manualCase.id} missing outcome-note prompt count mismatch`,
+  );
   assert.equal(caseGap.notesTemplate, handoffCase.notesTemplate, `${manualCase.id} notes template mismatch`);
   for (const command of allCaptureCommands) {
     assert(command.includes(`CASE_ID=${manualCase.id}`), `${manualCase.id} capture command must include CASE_ID`);
@@ -365,6 +372,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     missingRequiredEvidenceCount: caseGap.missingRequiredEvidence.length,
     missingRequiredStepCount: caseGap.missingRequiredSteps.length,
     missingExpectedResultCount: caseGap.missingExpectedResults.length,
+    missingRequiredOutcomeNoteCount: caseGap.missingRequiredOutcomeNotes.length,
     allCaptureCommands,
     captureEvidenceManifest,
     captureEvidenceManifestSummary,
@@ -387,6 +395,7 @@ const nextActions = caseQueue.map((manualCase) => ({
   missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
   missingRequiredStepCount: manualCase.missingRequiredStepCount,
   missingExpectedResultCount: manualCase.missingExpectedResultCount,
+  missingRequiredOutcomeNoteCount: manualCase.missingRequiredOutcomeNoteCount,
   requiredEvidenceChecklist: manualCase.requiredEvidenceChecklist,
   requiredStepChecklist: manualCase.requiredStepChecklist,
   expectedResultChecklist: manualCase.expectedResultChecklist,
@@ -439,6 +448,11 @@ assert.equal(
   evidenceGapsReport.totals.missingExpectedResults,
   "execution queue missing R prompt total must match gap report",
 );
+assert.equal(
+  caseQueue.reduce((total, manualCase) => total + manualCase.missingRequiredOutcomeNoteCount, 0),
+  evidenceGapsReport.totals.missingRequiredOutcomeNotes,
+  "execution queue missing Q prompt total must match gap report",
+);
 assert.deepEqual(
   nextActions.map((action) => action.id),
   requiredCaseIds,
@@ -449,6 +463,7 @@ for (const action of nextActions) {
   assert(action.missingRequiredEvidenceCount > 0, `${action.id} next action must still show missing required evidence`);
   assert(action.missingRequiredStepCount > 0, `${action.id} next action must still show missing required steps`);
   assert(action.missingExpectedResultCount > 0, `${action.id} next action must still show missing expected results`);
+  assert(action.missingRequiredOutcomeNoteCount > 0, `${action.id} next action must still show missing required outcome notes`);
   assert(action.requiredEvidenceChecklist.length > 0, `${action.id} next action must expose required evidence prompts`);
   assert(action.requiredStepChecklist.length > 0, `${action.id} next action must expose required step prompts`);
   assert(action.expectedResultChecklist.length > 0, `${action.id} next action must expose expected-result prompts`);
@@ -484,6 +499,7 @@ const checklistLines = [
   `Missing E prompts: ${evidenceGapsReport.totals.missingRequiredEvidence}`,
   `Missing S prompts: ${evidenceGapsReport.totals.missingRequiredSteps}`,
   `Missing R prompts: ${evidenceGapsReport.totals.missingExpectedResults}`,
+  `Missing Q prompts: ${evidenceGapsReport.totals.missingRequiredOutcomeNotes}`,
   `Capture commands: ${allCaptureCommands.length}`,
   `Capture manifest ready commands: ${captureEvidenceManifestSummary.readyCommandCount}/${captureEvidenceManifestSummary.commandCount}`,
   `Capture manifest missing artifacts: ${captureEvidenceManifestSummary.missingArtifactCount}`,
@@ -500,6 +516,7 @@ const checklistLines = [
     `   - Missing E prompts: ${action.missingRequiredEvidenceCount}`,
     `   - Missing S prompts: ${action.missingRequiredStepCount}`,
     `   - Missing R prompts: ${action.missingExpectedResultCount}`,
+    `   - Missing Q prompts: ${action.missingRequiredOutcomeNoteCount}`,
     `   - First missing capture: \`${action.nextCaptureCommand}\``,
     `   - Capture manifest: ${action.captureEvidenceManifestSummary.readyCommandCount}/${action.captureEvidenceManifestSummary.commandCount} ready, ${action.captureEvidenceManifestSummary.missingArtifactCount} missing artifacts`,
     "   - Capture commands:",
@@ -613,6 +630,7 @@ const report = {
     missingRequiredEvidence: evidenceGapsReport.totals.missingRequiredEvidence,
     missingRequiredSteps: evidenceGapsReport.totals.missingRequiredSteps,
     missingExpectedResults: evidenceGapsReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: evidenceGapsReport.totals.missingRequiredOutcomeNotes,
     captureCommandCount: allCaptureCommands.length,
     nextActionCount: nextActions.length,
   },
@@ -629,6 +647,7 @@ const report = {
     missingRequiredEvidence: evidenceGapsReport.totals.missingRequiredEvidence,
     missingRequiredSteps: evidenceGapsReport.totals.missingRequiredSteps,
     missingExpectedResults: evidenceGapsReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: evidenceGapsReport.totals.missingRequiredOutcomeNotes,
     captureCommandCount: allCaptureCommands.length,
     captureManifestReadyCommandCount: captureEvidenceManifestSummary.readyCommandCount,
     captureManifestMissingArtifactCount: captureEvidenceManifestSummary.missingArtifactCount,
