@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T04:20:24.114Z",
+  "generatedAt": "2026-07-30T04:28:54.301Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "f029a156dc77a50cb56d771acf9633600810a256193f24f49d33359a1d1ae3f1"
+      "sha256": "f2dabea9fd3ed84e30dd34d47c448f873acfc9ee5ec1675619ae6c120de07fd2"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
-      "sha256": "011ed62522a50b74bce4f14545addc163544eecb886e28c1dcd0203fce8773b2"
+      "sha256": "0f7a70d5c4df3f9b41e52b3555e985d1cfb0af26630dfd421f52bef7ffd0c533"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -27,17 +27,17 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "5492883b7a4bd2eea1fdabd68bba2ee6fdef866e0b9a792dbaf53b4dddeb8402"
+      "sha256": "6867800d94ba1faa0c19b021f215a510c11c2db9593df6b27cd5eb451b635f59"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "1a2ebb904f47ffaee6db498c1e0e9c0510f5bb673cd6b2c2ba5a964ea03336b3"
+      "sha256": "1b08d6be24878abb8fed2a781647dfd37683a2a5b386f78468455025d4f2ac90"
     }
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 18,
+  "caseCount": 19,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -403,6 +403,29 @@
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
         "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-passed-candidate-with-evidence-outside-execution-queue",
+      "candidate": "docs/test-cases/.tmp-native-result-readiness-negative/passed-with-outside-evidence-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate passed result evidence must be produced by the native\\/manual execution queue",
+      "readinessStatus": "candidate_rejected",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-readiness",
+        "> tsx scripts/verify-native-manual-result-readiness.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
         "Node.js v22.16.0"
       ],
       "passed": true

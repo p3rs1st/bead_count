@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T04:20:15.290Z",
+  "generatedAt": "2026-07-30T04:28:45.086Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "98ad41814586573f7e694696a2284c78643122571bf7b8c5fff5d2fb4a195438"
+      "sha256": "10eeef2d30c1f85e08d5fee774a82b0091b38d071cba704fe5b8c5767a0c2e3d"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "9d21b48cc04883a77d5828aef62d64f561d44888ea4001633a0fa2d89c1c9f80"
+      "sha256": "b350d65b7e743ecf8038c4ec24a7543caa46a2ce327a49ae1cc209c6c18706ea"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -29,7 +29,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 19,
+  "caseCount": 20,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -379,6 +379,28 @@
         "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
         "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
         "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-passed-candidate-with-evidence-outside-execution-queue",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/passed-with-outside-evidence-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate passed result evidence must be produced by the native\\/manual execution queue",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
         "Node.js v22.16.0"
       ],
       "passed": true

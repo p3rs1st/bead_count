@@ -49,6 +49,15 @@ type ExecutionQueueReport = {
   manualCasesStillRequired: boolean;
 };
 
+type ManualPlan = {
+  fixtures: Array<{ id: string; path: string }>;
+  cases: Array<{ id: string; fixtures: string[] }>;
+};
+
+type ManualResultCandidate = {
+  results: Array<{ caseId: string; status: string; evidence: string[] }>;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
@@ -56,11 +65,21 @@ const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.j
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
 const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
+const MANUAL_PLAN_PATH = path.join(ARTIFACT_DIR, "manual-native-plan.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const CANDIDATE_PATH = process.env.MANUAL_NATIVE_RESULTS_PATH;
 const FORCE_POSTCHECK_FAILURE = process.env.MANUAL_NATIVE_RESULT_APPLY_FORCE_POSTCHECK_FAILURE === "1";
 const validationCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan";
 const applyCommand = "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply";
+const DEVICE_EVIDENCE_DIR = "docs/test-cases/native-device-evidence";
+const BASE_DEVICE_EVIDENCE = [
+  `${DEVICE_EVIDENCE_DIR}/adb-devices.txt`,
+  `${DEVICE_EVIDENCE_DIR}/device-props.txt`,
+  `${DEVICE_EVIDENCE_DIR}/screenshot-status.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-screen.png`,
+  `${DEVICE_EVIDENCE_DIR}/ui-hierarchy-status.txt`,
+  `${DEVICE_EVIDENCE_DIR}/current-ui.xml`,
+] as const;
 const buildLiveManualPlanEnv = () => {
   const env = { ...process.env };
   delete env.MANUAL_NATIVE_RESULTS_PATH;
@@ -256,6 +275,49 @@ const assertManualResultsShape = (candidateResults: unknown): string | null => {
   }
   return null;
 };
+const buildAllowedPassedEvidenceByCase = (manualPlan: ManualPlan, executionQueueReport: ExecutionQueueReport) => {
+  const fixturePathById = new Map(manualPlan.fixtures.map((fixture) => [fixture.id, fixture.path]));
+  return new Map(
+    manualPlan.cases.map((manualCase) => {
+      const allowedEvidence = new Set<string>([
+        ...BASE_DEVICE_EVIDENCE,
+        `${DEVICE_EVIDENCE_DIR}/${manualCase.id}-notes.txt`,
+      ]);
+      for (const fixtureId of manualCase.fixtures) {
+        const fixturePath = fixturePathById.get(fixtureId);
+        if (fixturePath) {
+          allowedEvidence.add(fixturePath);
+        }
+      }
+      for (const entry of executionQueueReport.captureEvidenceManifest[manualCase.id] ?? []) {
+        for (const artifactPath of entry.expectedArtifacts) {
+          allowedEvidence.add(artifactPath);
+        }
+      }
+      if (manualCase.id === "human-visual-review") {
+        allowedEvidence.add("docs/test-cases/visual-review-report.json");
+        allowedEvidence.add("docs/test-cases/web-visual-review-report.json");
+      }
+      return [manualCase.id, allowedEvidence];
+    }),
+  );
+};
+const findPassedEvidenceOutsideExecutionQueue = (
+  candidateResults: ManualResultCandidate,
+  allowedPassedEvidenceByCase: Map<string, Set<string>>,
+) =>
+  candidateResults.results.flatMap((result) => {
+    if (result.status !== "passed") {
+      return [];
+    }
+    const allowedEvidence = allowedPassedEvidenceByCase.get(result.caseId);
+    if (!allowedEvidence) {
+      return result.evidence.map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
+    }
+    return result.evidence
+      .filter((evidencePath) => !allowedEvidence.has(evidencePath))
+      .map((evidencePath) => ({ caseId: result.caseId, evidencePath }));
+  });
 const rejectCandidate = (candidate: string, rejectionReason: string): never => {
   writeReport("rejected", {
     passed: false,
@@ -309,6 +371,18 @@ if (
   candidateRecord.results.every((result) => result.status === "pending")
 ) {
   rejectCandidate(candidate, "candidate must contain at least one executed manual/native result");
+}
+const manualPlan = readJson<ManualPlan>(MANUAL_PLAN_PATH);
+const passedEvidenceOutsideExecutionQueue = findPassedEvidenceOutsideExecutionQueue(
+  candidateRecord as ManualResultCandidate,
+  buildAllowedPassedEvidenceByCase(manualPlan, queueReport),
+);
+if (passedEvidenceOutsideExecutionQueue.length > 0) {
+  const firstMismatch = passedEvidenceOutsideExecutionQueue[0];
+  rejectCandidate(
+    candidate,
+    `candidate passed result evidence must be produced by the native/manual execution queue: ${firstMismatch.caseId} ${firstMismatch.evidencePath}`,
+  );
 }
 if (!queueEvidenceComplete) {
   rejectCandidate(

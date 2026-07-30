@@ -66,6 +66,7 @@ const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candid
 const blockedByCaptureManifestCandidatePath = path.join(TEMP_DIR, "blocked-by-capture-manifest-candidate.json");
 const blockedByMissingArtifactFilesCandidatePath = path.join(TEMP_DIR, "blocked-by-missing-artifact-files-candidate.json");
 const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete-with-complete-queue-candidate.json");
+const passedWithOutsideEvidenceCandidatePath = path.join(TEMP_DIR, "passed-with-outside-evidence-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
@@ -384,6 +385,46 @@ const negativeCases: NegativeCase[] = [
     prepare: () => {
       writeFileSync(incompleteWithCompleteQueueCandidatePath, readFileSync(LIVE_RESULTS_PATH));
       writeQueueCompleteFixture();
+    },
+  },
+  {
+    id: "reject-passed-candidate-with-evidence-outside-execution-queue",
+    candidatePath: passedWithOutsideEvidenceCandidatePath,
+    expectedError: /candidate passed result evidence must be produced by the native\/manual execution queue/,
+    prepare: () => {
+      const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as {
+        summary: {
+          overallStatus: string;
+          completionClaim: string;
+          testedBy: string;
+          executionWindow: string;
+          environments: string[];
+        };
+        results: Array<{
+          caseId: string;
+          status: string;
+          tester: string;
+          executedAt: string;
+          environment: string;
+          evidence: string[];
+          observations: string;
+        }>;
+      };
+      liveResults.summary.overallStatus = "passed";
+      liveResults.summary.completionClaim = "Invalid passed candidate fixture for apply negative verification.";
+      liveResults.summary.testedBy = "TRAE CLI";
+      liveResults.summary.executionWindow = "2026-07-30T00:00:00Z/2026-07-30T00:01:00Z";
+      liveResults.summary.environments = [
+        "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture",
+      ];
+      liveResults.results[0].status = "passed";
+      liveResults.results[0].tester = "TRAE CLI";
+      liveResults.results[0].executedAt = "2026-07-30T00:00:00Z";
+      liveResults.results[0].environment =
+        "Android device model Pixel, Android OS 35, app package com.anonymous.bead_count, source revision negative-fixture";
+      liveResults.results[0].evidence = ["docs/test-cases/native-readiness-report.json"];
+      liveResults.results[0].observations = "Invalid passed candidate fixture using evidence outside the native execution queue.";
+      writeFileSync(passedWithOutsideEvidenceCandidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
     },
   },
   {
