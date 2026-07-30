@@ -1324,7 +1324,8 @@ const busyProtectedActionCoverage = [
     completionFeedback: "账号已创建",
     sourceChecks: [
       "const isAccountMainDisabled = isBusy;",
-      "const isAccountLowStockFillDisabled = isBusy;",
+      "const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';",
+      "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
       "const isAccountRenameDisabled = isBusy;",
       "const isAccountDeleteDisabled = isOnlyAccount || isBusy;",
       "style={[styles.accountMain, isAccountMainDisabled && styles.disabledButton]}",
@@ -1336,6 +1337,7 @@ const busyProtectedActionCoverage = [
       "accountMetaText,",
       "accountPatternMetaText,",
       "accountLowStockText,",
+      "accountLowStockFillText,",
       "accessibilityLabel={accountMainAccessibilityLabel}",
       "accessibilityHint={accountSummaryHint}",
       "{accountMetaText}",
@@ -1772,8 +1774,11 @@ const accountLowStockSummaryCoverage = {
   sourceChecks: [
     "accountLowStock.replenish > 0",
     "const accountLowStockText = accountLowStock.count",
+    "const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';",
+    "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
     "{accountLowStockText}",
-    "isActiveAccount && accountLowStock.replenish > 0",
+    "{accountLowStockFillText}",
+    "isActiveAccount && accountLowStock.count",
     "从账号卡片填入低库存补货到批量输入",
   ],
 } as const;

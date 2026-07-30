@@ -2298,8 +2298,9 @@ export default function App() {
           ? `低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个`
           : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`
         : '';
+      const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';
       const isAccountMainDisabled = isBusy;
-      const isAccountLowStockFillDisabled = isBusy;
+      const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
       const isAccountRenameDisabled = isBusy;
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
       return {
@@ -2313,6 +2314,7 @@ export default function App() {
         accountMetaText,
         accountPatternMetaText,
         accountLowStockText,
+        accountLowStockFillText,
         searchMatchText,
         isActiveAccount,
         isOnlyAccount,
@@ -4747,6 +4749,7 @@ export default function App() {
               accountMetaText,
               accountPatternMetaText,
               accountLowStockText,
+              accountLowStockFillText,
               searchMatchText: accountSearchMatchText,
               isActiveAccount,
               isOnlyAccount,
@@ -4846,7 +4849,7 @@ export default function App() {
                         ) : null}
                       </Pressable>
                       <View style={styles.accountActions}>
-                        {isActiveAccount && accountLowStock.replenish > 0 ? (
+                        {isActiveAccount && accountLowStock.count ? (
                           <Pressable
                             style={[styles.smallButton, isAccountLowStockFillDisabled && styles.disabledButton]}
                             accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}
@@ -4855,7 +4858,7 @@ export default function App() {
                             accessibilityState={{ disabled: isAccountLowStockFillDisabled, busy: isBusy }}
                             onPress={fillLowStockToBatch}
                           >
-                            <Text style={[styles.smallButtonText, isAccountLowStockFillDisabled && styles.disabledButtonText]}>补货</Text>
+                            <Text style={[styles.smallButtonText, isAccountLowStockFillDisabled && styles.disabledButtonText]}>{accountLowStockFillText}</Text>
                           </Pressable>
                         ) : null}
                         <Pressable

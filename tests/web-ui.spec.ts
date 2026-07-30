@@ -2131,6 +2131,12 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("低库存 1 色 · 均已达到补货目标", { exact: true })).toBeVisible();
   await expect(page.getByLabel("主账号 从账号卡片填入低库存补货到批量输入")).toHaveCount(0);
   await expect(page.getByLabel("备用账号 从账号卡片填入低库存补货到批量输入")).toHaveCount(0);
+  await page.getByLabel("达标账号 切换账号").click();
+  await expect(operationNotice(page)).toContainText("账号已切换");
+  await expect(page.getByText("达标账号 · 1 色 · 10 个")).toBeVisible();
+  const targetAccountLowStockFillButton = page.getByLabel("达标账号 从账号卡片填入低库存补货到批量输入");
+  await expect(targetAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
+  await expect(targetAccountLowStockFillButton).toContainText("无需补货");
   await page.getByLabel("临时账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();

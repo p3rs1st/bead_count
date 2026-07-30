@@ -200,6 +200,10 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     anchorSnippet: "accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}",
     onPressSnippet: "onPress={fillLowStockToBatch}",
     handlerSnippets: [
+      "const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';",
+      "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
+      "isActiveAccount && accountLowStock.count",
+      "{accountLowStockFillText}",
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('生成补库存', async () =>",
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-30T23:43:31.495Z",
+  "generatedAt": "2026-07-30T23:53:23.595Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "36a4a9869c9f1d65e5d5a40d0fee637241ebf4f8819e556f3887fe4caeeff6cc"
+      "sha256": "a635ca50bef37c34bdc34d7c226325faadb39420380ecf4bc5130ffd3996b88e"
     },
     {
       "file": "App.tsx",
-      "sha256": "322097d941fc8e15e75bdb4ae1d4a6bc2607e9363bf3589726a600936939a93f"
+      "sha256": "80af4769c38f1b21eaf14ce31ee017d3e6885ad59f4c4d936edd8a181f4b1088"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a3d40883355e209411be114487ad2f75316c3cf1d2c617aeca8eeeadab1a2162"
+      "sha256": "42aaf8ea8aa5c79ebb0e0f35c79dd68ed84245d70790d04d5d432c7f3aceec95"
     }
   ],
   "contracts": [
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 118,
+      "sourceCheckCount": 122,
       "reportEvidence": [
         {
           "reports": [
@@ -530,7 +530,7 @@
     {
       "id": "account-card-low-stock-fill",
       "label": "从账号卡片填入低库存补货到批量输入",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
