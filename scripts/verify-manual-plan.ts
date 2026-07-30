@@ -656,6 +656,30 @@ const caseVideoStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -path.extname(evidencePath).length)}-screenrecord-status.txt`;
 const caseUiHierarchyStatusPath = (evidencePath: string) =>
   `${evidencePath.slice(0, -"-ui.xml".length)}-ui-hierarchy-status.txt`;
+const captureCommandCaseId = (command: string) => command.match(/\bCASE_ID=([^\s]+)/)?.[1] ?? "";
+const captureCommandLabel = (command: string) => command.match(/\bCAPTURE_LABEL=([^\s]+)/)?.[1] ?? "";
+const captureCommandNeedsVideo = (command: string) => /\bCAPTURE_VIDEO=1\b/.test(command);
+const captureArtifactStem = (caseId: string, label: string) =>
+  caseId === "human-visual-review" && label.startsWith("native-visual-review-") ? label : `${caseId}-${label}`;
+const captureCommandExpectedArtifacts = (command: string) => {
+  const caseId = captureCommandCaseId(command);
+  const label = captureCommandLabel(command);
+  assert(caseId, `capture command must include CASE_ID: ${command}`);
+  assert(label, `capture command must include CAPTURE_LABEL: ${command}`);
+  const stem = captureArtifactStem(caseId, label);
+  const mediaPath = captureCommandNeedsVideo(command)
+    ? `${DEVICE_EVIDENCE_DIR}/${stem}.mp4`
+    : `${DEVICE_EVIDENCE_DIR}/${stem}.png`;
+  return {
+    caseId,
+    label,
+    needsVideo: captureCommandNeedsVideo(command),
+    mediaPath,
+    mediaStatusPath: captureCommandNeedsVideo(command) ? caseVideoStatusPath(mediaPath) : caseScreenshotStatusPath(mediaPath),
+    uiHierarchyPath: `${DEVICE_EVIDENCE_DIR}/${stem}-ui.xml`,
+    uiHierarchyStatusPath: `${DEVICE_EVIDENCE_DIR}/${stem}-ui-hierarchy-status.txt`,
+  };
+};
 
 const assertCaseNativeScreenshotStatusEvidence = (caseId: string, mediaPath: string, onlineSerials: string[]) => {
   if (!mediaPath.endsWith(".png")) {
@@ -790,6 +814,7 @@ const assertResponsivenessActionEvidence = (
 };
 
 const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
+  assert(result.captureCommands?.length, `${result.caseId} passed result must keep capture commands used for evidence collection`);
   const notesEvidencePaths = result.evidence.filter((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath));
   const canonicalNotesPath = `${DEVICE_EVIDENCE_DIR}/${result.caseId}-notes.txt`;
   assert(
@@ -805,6 +830,26 @@ const assertPassedCaseEvidenceCoverage = (result: ManualResult) => {
   const onlineSerials = assertPassedBaseDeviceEvidence(result.caseId);
   for (const evidencePath of BASE_DEVICE_EVIDENCE) {
     assert(result.evidence.includes(evidencePath), `${result.caseId} passed evidence must include ${evidencePath}`);
+  }
+  for (const command of result.captureCommands) {
+    const expectedArtifacts = captureCommandExpectedArtifacts(command);
+    assert.equal(expectedArtifacts.caseId, result.caseId, `${result.caseId} passed capture command CASE_ID mismatch: ${command}`);
+    assert(
+      result.evidence.includes(expectedArtifacts.mediaPath),
+      `${result.caseId} passed evidence must include ${expectedArtifacts.label} ${expectedArtifacts.needsVideo ? "video" : "screenshot"} from capture command: ${expectedArtifacts.mediaPath}`,
+    );
+    assert(
+      result.evidence.includes(expectedArtifacts.mediaStatusPath),
+      `${result.caseId} passed evidence must include ${expectedArtifacts.label} media status from capture command: ${expectedArtifacts.mediaStatusPath}`,
+    );
+    assert(
+      result.evidence.includes(expectedArtifacts.uiHierarchyPath),
+      `${result.caseId} passed evidence must include ${expectedArtifacts.label} UI hierarchy from capture command: ${expectedArtifacts.uiHierarchyPath}`,
+    );
+    assert(
+      result.evidence.includes(expectedArtifacts.uiHierarchyStatusPath),
+      `${result.caseId} passed evidence must include ${expectedArtifacts.label} UI hierarchy status from capture command: ${expectedArtifacts.uiHierarchyStatusPath}`,
+    );
   }
   if (result.caseId === "human-visual-review") {
     assert(

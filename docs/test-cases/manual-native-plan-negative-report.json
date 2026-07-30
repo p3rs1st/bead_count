@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T02:49:43.844Z",
+  "generatedAt": "2026-07-30T03:04:17.012Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "bfb7aecf1bc223e625e561b4b37a46c30b37ad216ca4cf7f463e7c0995541bd9"
+      "sha256": "6daeef688b972eaef84cb200ca02447a3dcfe16c1cb792b2279e57d9bd747b4e"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "17dfd2c347150eacbdf76f4149c7ffed56cc701ae61366465d63317f4190323f"
+      "sha256": "c5e39b948d36730b7fe2d98c230408c4dad26b679a5ac9df1b5b07449d00e384"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 84,
+  "caseCount": 85,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1477:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1522:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -319,6 +319,28 @@
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-missing-capture-commands",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed result must keep capture commands used for evidence collection",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: 0,",
         "  expected: true,",
         "  operator: '=='",
         "}",
@@ -1079,7 +1101,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed evidence must include case-specific native image or video evidence",
+      "expectedError": "passed evidence must include busy screenshot from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1101,7 +1123,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed evidence must include case-specific native image or video evidence",
+      "expectedError": "passed evidence must include busy screenshot from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1123,13 +1145,13 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed native screenshot evidence must include docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-screenshot-status\\.txt",
+      "expectedError": "references missing evidence: docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-busy-screenshot-status\\.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
@@ -1233,13 +1255,13 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed native video evidence must include docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp-screenrecord-status\\.txt",
+      "expectedError": "references missing evidence: docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export-screenrecord-status\\.txt",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",
@@ -1255,7 +1277,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed native video evidence must pull screenrecord to docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp\\.mp4",
+      "expectedError": "passed native video evidence must pull screenrecord to docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1277,7 +1299,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed native video evidence must use the same online adb device serial for screenrecord docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp\\.mp4",
+      "expectedError": "passed native video evidence must use the same online adb device serial for screenrecord docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1299,7 +1321,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed native video evidence must use the same adb serial for screenrecord and pull docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp\\.mp4",
+      "expectedError": "passed native video evidence must use the same adb serial for screenrecord and pull docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1321,7 +1343,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed native video evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-negative-temp\\.mp4",
+      "expectedError": "passed native video evidence must record outputSha256 for docs\\/test-cases\\/native-device-evidence\\/native-runtime-responsiveness-backup-export\\.mp4",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1343,7 +1365,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed evidence must include visual-review native screen image or video evidence",
+      "expectedError": "human-visual-review passed evidence must include native-visual-review-inventory screenshot from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1365,7 +1387,7 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed evidence must include visual-review native screen image or video evidence",
+      "expectedError": "human-visual-review passed evidence must include native-visual-review-inventory screenshot from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
@@ -1409,13 +1431,13 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "human-visual-review passed native screenshot evidence must include docs\\/test-cases\\/native-device-evidence\\/native-visual-review-inventory-screenshot-status\\.txt",
+      "expectedError": "human-visual-review passed evidence must include native-visual-review-inventory media status from capture command",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
         "  generatedMessage: false,",
         "  code: 'ERR_ASSERTION',",
         "  actual: false,",

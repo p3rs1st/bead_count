@@ -12,6 +12,7 @@ type ManualResult = {
   executedAt: string;
   environment: string;
   evidence: string[];
+  captureCommands?: string[];
   observations: string;
 };
 
@@ -97,6 +98,32 @@ const ZOOM_GESTURE_EVIDENCE_LABELS = [
   "dragged-zoomed",
   "viewer-closed",
 ] as const;
+const captureCommand = (caseId: string, label: string, captureVideo = false) =>
+  `CASE_ID=${caseId} CAPTURE_LABEL=${label}${captureVideo ? " CAPTURE_VIDEO=1" : ""} npm run test:native-case-evidence`;
+const captureCommandsByCase: Record<string, string[]> = {
+  "native-pattern-generated-grid": GENERATED_GRID_EVIDENCE_LABELS.map((label) =>
+    captureCommand("native-pattern-generated-grid", label),
+  ),
+  "native-pattern-downloaded-webp": DOWNLOADED_WEBP_EVIDENCE_LABELS.map((label) =>
+    captureCommand("native-pattern-downloaded-webp", label),
+  ),
+  "native-excel-import": EXCEL_IMPORT_EVIDENCE_LABELS.map((label) => captureCommand("native-excel-import", label)),
+  "native-backup-import": BACKUP_IMPORT_EVIDENCE_LABELS.map((label) => captureCommand("native-backup-import", label)),
+  "native-export-share-sheets": EXPORT_SHARE_SHEET_EVIDENCE_LABELS.map((label) =>
+    captureCommand("native-export-share-sheets", label),
+  ),
+  "native-runtime-responsiveness": [
+    captureCommand("native-runtime-responsiveness", "recognition"),
+    captureCommand("native-runtime-responsiveness", "backup-import"),
+    captureCommand("native-runtime-responsiveness", "backup-export", true),
+  ],
+  "native-zoom-gesture": ZOOM_GESTURE_EVIDENCE_LABELS.map((label) => captureCommand("native-zoom-gesture", label)),
+  "human-visual-review": [
+    captureCommand("human-visual-review", "native-visual-review-inventory"),
+    captureCommand("human-visual-review", "native-visual-review-pattern-detail"),
+    captureCommand("human-visual-review", "native-visual-review-account-export", true),
+  ],
+};
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -587,13 +614,27 @@ const makeCaseSpecificUiHierarchyEvidence = (caseId: string, label = "negative-t
   return relativeUiPath;
 };
 const makeCaseSpecificVisualEvidence = (caseId: string) => [
-  makeCaseSpecificImageEvidence(caseId),
-  makeCaseSpecificUiHierarchyEvidence(caseId),
+  ...(() => {
+    const imagePath = makeCaseSpecificImageEvidence(caseId);
+    const uiPath = makeCaseSpecificUiHierarchyEvidence(caseId);
+    return [
+      imagePath,
+      path.relative(process.cwd(), screenshotStatusPathFor(imagePath)),
+      uiPath,
+      path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
+    ];
+  })(),
 ];
-const makeCaseSpecificLabeledVisualEvidence = (caseId: string, label: string) => [
-  makeCaseSpecificImageEvidence(caseId, label),
-  makeCaseSpecificUiHierarchyEvidence(caseId, label),
-];
+const makeCaseSpecificLabeledVisualEvidence = (caseId: string, label: string) => {
+  const imagePath = makeCaseSpecificImageEvidence(caseId, label);
+  const uiPath = makeCaseSpecificUiHierarchyEvidence(caseId, label);
+  return [
+    imagePath,
+    path.relative(process.cwd(), screenshotStatusPathFor(imagePath)),
+    uiPath,
+    path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
+  ];
+};
 const makeNativeDeviceImageEvidence = (caseId: string) => {
   mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
   const imagePath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp.png`);
@@ -607,13 +648,19 @@ const makeNativeDeviceImageEvidence = (caseId: string) => {
 };
 const makeVisualReviewScreenEvidence = () =>
   VISUAL_REVIEW_SCREEN_LABELS.flatMap((label) => {
-    const imagePath = path.join(DEVICE_EVIDENCE_DIR, `native-visual-review-${label}.png`);
-    writeSubstantivePng(imagePath);
-    createdTemporaryDeviceEvidencePaths.push(imagePath);
-    const relativeImagePath = path.relative(process.cwd(), imagePath);
-    const screenshotStatusPath = screenshotStatusPathFor(relativeImagePath);
-    writeFileSync(screenshotStatusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
-    createdTemporaryDeviceEvidencePaths.push(screenshotStatusPath);
+    const relativeMediaPath =
+      label === "account-export"
+        ? makeLabeledCaseSpecificMp4Evidence("native-visual-review", label)
+        : (() => {
+            const imagePath = path.join(DEVICE_EVIDENCE_DIR, `native-visual-review-${label}.png`);
+            writeSubstantivePng(imagePath);
+            createdTemporaryDeviceEvidencePaths.push(imagePath);
+            const relativeImagePath = path.relative(process.cwd(), imagePath);
+            const screenshotStatusPath = screenshotStatusPathFor(relativeImagePath);
+            writeFileSync(screenshotStatusPath, wrappedScreenshotStatusEvidence("emulator-5554", relativeImagePath));
+            createdTemporaryDeviceEvidencePaths.push(screenshotStatusPath);
+            return relativeImagePath;
+          })();
 
     const uiPath = path.join(DEVICE_EVIDENCE_DIR, `native-visual-review-${label}-ui.xml`);
     writeFileSync(uiPath, uiHierarchyEvidence(`native-visual-review-${label}`));
@@ -630,7 +677,8 @@ const makeVisualReviewScreenEvidence = () =>
     );
     createdTemporaryDeviceEvidencePaths.push(uiStatusPath);
 
-    return [relativeImagePath, path.relative(process.cwd(), screenshotStatusPath), relativeUiPath, path.relative(process.cwd(), uiStatusPath)];
+    const mediaStatusPath = label === "account-export" ? screenrecordStatusPathFor(relativeMediaPath) : screenshotStatusPathFor(relativeMediaPath);
+    return [relativeMediaPath, path.relative(process.cwd(), mediaStatusPath), relativeUiPath, path.relative(process.cwd(), uiStatusPath)];
   });
 const makeCaseSpecificTextEvidence = (caseId: string) => {
   const textPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-negative-temp-log.txt`);
@@ -660,6 +708,29 @@ const makeValidCaseSpecificMp4Evidence = (caseId: string) => {
   createdTemporaryDeviceEvidencePaths.push(statusPath);
   return relativeVideoPath;
 };
+const makeLabeledCaseSpecificMp4Evidence = (caseId: string, label: string) => {
+  const videoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-${label}.mp4`);
+  const ftypBox = Buffer.concat([
+    Buffer.from([0x00, 0x00, 0x00, 0x18]),
+    Buffer.from("ftypisom", "ascii"),
+    Buffer.from([0x00, 0x00, 0x02, 0x00]),
+    Buffer.from("isomiso2", "ascii"),
+  ]);
+  writeFileSync(videoPath, Buffer.concat([ftypBox, Buffer.alloc(2048, 1)]));
+  createdTemporaryDeviceEvidencePaths.push(videoPath);
+  const relativeVideoPath = path.relative(process.cwd(), videoPath);
+  const statusPath = screenrecordStatusPathFor(relativeVideoPath);
+  writeFileSync(
+    statusPath,
+    wrappedScreenrecordStatusEvidence(
+      "emulator-5554",
+      relativeVideoPath,
+      `/sdcard/Download/bead-count-test-fixtures/${caseId}-${label}.mp4`,
+    ),
+  );
+  createdTemporaryDeviceEvidencePaths.push(statusPath);
+  return relativeVideoPath;
+};
 const makeCaseSpecificGfxinfoEvidence = (caseId: string, label = "negative-temp-detail") => {
   const gfxinfoPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-${label}-gfxinfo.txt`);
   writeFileSync(gfxinfoPath, wrappedGfxinfoEvidence());
@@ -668,7 +739,18 @@ const makeCaseSpecificGfxinfoEvidence = (caseId: string, label = "negative-temp-
 };
 const makeResponsivenessActionEvidence = (caseId: string) =>
   ["recognition", "backup-import", "backup-export"].flatMap((label) => [
-    ...makeCaseSpecificLabeledVisualEvidence(caseId, label),
+    ...(label === "backup-export"
+      ? (() => {
+          const videoPath = makeLabeledCaseSpecificMp4Evidence(caseId, label);
+          const uiPath = makeCaseSpecificUiHierarchyEvidence(caseId, label);
+          return [
+            videoPath,
+            path.relative(process.cwd(), screenrecordStatusPathFor(videoPath)),
+            uiPath,
+            path.relative(process.cwd(), uiHierarchyStatusPathFor(uiPath)),
+          ];
+        })()
+      : makeCaseSpecificLabeledVisualEvidence(caseId, label)),
     makeCaseSpecificGfxinfoEvidence(caseId, label),
   ]);
 const makeGeneratedGridEvidence = (caseId: string) =>
@@ -738,6 +820,16 @@ const markSummaryPassed = (results: ManualResults) => {
   results.summary.testedBy = "TRAE CLI";
   results.summary.executionWindow = "2026-07-28T00:00:00Z/2026-07-28T01:00:00Z";
   results.summary.environments = [PASSED_ENVIRONMENT];
+};
+const fillPassedCaptureCommands = (results: ManualResults) => {
+  for (const result of results.results) {
+    if (result.status !== "passed") {
+      continue;
+    }
+    const commands = captureCommandsByCase[result.caseId];
+    assert(commands, `${result.caseId} is missing negative fixture capture commands`);
+    result.captureCommands ??= commands;
+  }
 };
 
 const ensureTemplateEvidence = () => {
@@ -870,6 +962,23 @@ const negativeCases: NegativeCase[] = [
         status: "passed",
         observations: "Still blocked because no real-device evidence was recorded.",
       };
+    },
+  },
+  {
+    id: "passed-missing-capture-commands",
+    expectedError: /passed result must keep capture commands used for evidence collection/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      fillPassedCaptureCommands(results);
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      target.captureCommands = [];
     },
   },
   {
@@ -1593,7 +1702,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-only-notes-case-specific-evidence",
-    expectedError: /passed evidence must include case-specific native image or video evidence/,
+    expectedError: /passed evidence must include busy screenshot from capture command/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1611,7 +1720,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-text-only-case-specific-evidence",
-    expectedError: /passed evidence must include case-specific native image or video evidence/,
+    expectedError: /passed evidence must include busy screenshot from capture command/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1634,7 +1743,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-case-screenshot-status-missing",
-    expectedError: /passed native screenshot evidence must include docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-screenshot-status\.txt/,
+    expectedError: /references missing evidence: docs\/test-cases\/native-device-evidence\/native-pattern-generated-grid-busy-screenshot-status\.txt/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1735,7 +1844,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-mp4-status-missing",
-    expectedError: /passed native video evidence must include docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp-screenrecord-status\.txt/,
+    expectedError: /references missing evidence: docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export-screenrecord-status\.txt/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1746,19 +1855,14 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
       assert(target, "native-runtime-responsiveness result must exist");
-      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
-      target.evidence = [
-        ...BASE_DEVICE_EVIDENCE,
-        ...cleanPassedEvidence,
-        makeCaseNotesEvidence(target.caseId),
-        videoPath,
-      ];
+      const videoPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-runtime-responsiveness-backup-export.mp4"));
+      assert(videoPath, "backup-export video evidence must exist in fixture");
       rmSync(screenrecordStatusPathFor(videoPath), { force: true });
     },
   },
   {
     id: "passed-mp4-status-wrong-output",
-    expectedError: /passed native video evidence must pull screenrecord to docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp\.mp4/,
+    expectedError: /passed native video evidence must pull screenrecord to docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1769,13 +1873,8 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
       assert(target, "native-runtime-responsiveness result must exist");
-      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
-      target.evidence = [
-        ...BASE_DEVICE_EVIDENCE,
-        ...cleanPassedEvidence,
-        makeCaseNotesEvidence(target.caseId),
-        videoPath,
-      ];
+      const videoPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-runtime-responsiveness-backup-export.mp4"));
+      assert(videoPath, "backup-export video evidence must exist in fixture");
       writeFileSync(
         screenrecordStatusPathFor(videoPath),
         wrappedScreenrecordStatusEvidence("emulator-5554", `${DEVICE_EVIDENCE_DIR}/wrong-video.mp4`),
@@ -1784,7 +1883,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-mp4-status-serial-mismatch",
-    expectedError: /passed native video evidence must use the same online adb device serial for screenrecord docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp\.mp4/,
+    expectedError: /passed native video evidence must use the same online adb device serial for screenrecord docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1795,19 +1894,14 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
       assert(target, "native-runtime-responsiveness result must exist");
-      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
-      target.evidence = [
-        ...BASE_DEVICE_EVIDENCE,
-        ...cleanPassedEvidence,
-        makeCaseNotesEvidence(target.caseId),
-        videoPath,
-      ];
+      const videoPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-runtime-responsiveness-backup-export.mp4"));
+      assert(videoPath, "backup-export video evidence must exist in fixture");
       writeFileSync(screenrecordStatusPathFor(videoPath), wrappedScreenrecordStatusEvidence("emulator-5580", videoPath));
     },
   },
   {
     id: "passed-mp4-status-pull-serial-mismatch",
-    expectedError: /passed native video evidence must use the same adb serial for screenrecord and pull docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp\.mp4/,
+    expectedError: /passed native video evidence must use the same adb serial for screenrecord and pull docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1818,13 +1912,8 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
       assert(target, "native-runtime-responsiveness result must exist");
-      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
-      target.evidence = [
-        ...BASE_DEVICE_EVIDENCE,
-        ...cleanPassedEvidence,
-        makeCaseNotesEvidence(target.caseId),
-        videoPath,
-      ];
+      const videoPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-runtime-responsiveness-backup-export.mp4"));
+      assert(videoPath, "backup-export video evidence must exist in fixture");
       writeFileSync(
         screenrecordStatusPathFor(videoPath),
         wrappedScreenrecordStatusEvidence("emulator-5554", videoPath).replace(
@@ -1836,7 +1925,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-mp4-status-stale-sha",
-    expectedError: /passed native video evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-negative-temp\.mp4/,
+    expectedError: /passed native video evidence must record outputSha256 for docs\/test-cases\/native-device-evidence\/native-runtime-responsiveness-backup-export\.mp4/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1847,13 +1936,8 @@ const negativeCases: NegativeCase[] = [
       }
       const target = results.results.find((result) => result.caseId === "native-runtime-responsiveness");
       assert(target, "native-runtime-responsiveness result must exist");
-      const videoPath = makeValidCaseSpecificMp4Evidence(target.caseId);
-      target.evidence = [
-        ...BASE_DEVICE_EVIDENCE,
-        ...cleanPassedEvidence,
-        makeCaseNotesEvidence(target.caseId),
-        videoPath,
-      ];
+      const videoPath = target.evidence.find((evidencePath) => evidencePath.endsWith("native-runtime-responsiveness-backup-export.mp4"));
+      assert(videoPath, "backup-export video evidence must exist in fixture");
       writeFileSync(
         screenrecordStatusPathFor(videoPath),
         wrappedScreenrecordStatusEvidence("emulator-5554", videoPath).replace(
@@ -1865,7 +1949,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-human-review-without-native-screen",
-    expectedError: /human-visual-review passed evidence must include visual-review native screen image or video evidence/,
+    expectedError: /human-visual-review passed evidence must include native-visual-review-inventory screenshot from capture command/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1891,7 +1975,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-human-review-with-unrelated-native-screen",
-    expectedError: /human-visual-review passed evidence must include visual-review native screen image or video evidence/,
+    expectedError: /human-visual-review passed evidence must include native-visual-review-inventory screenshot from capture command/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1945,7 +2029,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-human-review-screenshot-status-missing",
-    expectedError: /human-visual-review passed native screenshot evidence must include docs\/test-cases\/native-device-evidence\/native-visual-review-inventory-screenshot-status\.txt/,
+    expectedError: /human-visual-review passed evidence must include native-visual-review-inventory media status from capture command/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -2605,6 +2689,7 @@ try {
   caseResults = negativeCases.map((negativeCase) => {
     const mutatedResults = clone(baseResults);
     negativeCase.mutate(mutatedResults);
+    fillPassedCaptureCommands(mutatedResults);
     const fixturePath = path.join(TEMP_DIR, `${negativeCase.id}.json`);
     writeFileSync(fixturePath, `${JSON.stringify(mutatedResults, null, 2)}\n`);
 

@@ -7589,6 +7589,7 @@ const requiredManualNegativeCases = [
   "blocked-invalid-webp-evidence",
   "symlink-evidence",
   "passed-still-blocked",
+  "passed-missing-capture-commands",
   "passed-summary-still-blocked",
   "passed-summary-environment-missing-package",
   "passed-summary-environment-missing-build-source",
@@ -7680,6 +7681,16 @@ for (const requiredCase of requiredManualNegativeCases) {
 assert(
   /rejects inconsistent, placeholder, or semantically incomplete native\/manual results/.test(manualPlanNegativeReport.limitation),
   "manual negative verification limitation must describe rejected result shapes",
+);
+const manualPlanVerifierSource = readText("scripts/verify-manual-plan.ts");
+assert(
+  manualPlanVerifierSource.includes("captureCommandExpectedArtifacts") &&
+    manualPlanVerifierSource.includes("CAPTURE_VIDEO=1") &&
+    manualPlanVerifierSource.includes("caseVideoStatusPath") &&
+    manualPlanVerifierSource.includes("caseScreenshotStatusPath") &&
+    manualPlanVerifierSource.includes("passed capture command CASE_ID mismatch") &&
+    manualPlanVerifierSource.includes("passed evidence must include ${expectedArtifacts.label}"),
+  "manual plan verifier must derive required media, media-status, UI hierarchy, and UI-status evidence from each capture command before accepting passed native/manual results",
 );
 assert.equal(
   pixelbeadsPatternMetadata.name,
