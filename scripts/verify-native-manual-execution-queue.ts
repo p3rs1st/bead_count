@@ -41,6 +41,16 @@ type CaptureEvidenceManifestEntry = {
   ready: boolean;
 };
 
+type CaptureEvidenceManifestSummary = {
+  commandCount: number;
+  readyCommandCount: number;
+  notReadyCommandCount: number;
+  expectedArtifactCount: number;
+  presentArtifactCount: number;
+  missingArtifactCount: number;
+  allCommandsReady: boolean;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const CHECKLIST_OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue.md");
@@ -239,6 +249,15 @@ const buildExpectedArtifactsForCapture = (caseId: string, command: string, evide
   const missingArtifacts = expectedArtifacts.filter((artifact) => !existsInRepo(artifact));
   return { command, label, expectedArtifacts, presentArtifacts, missingArtifacts, ready: missingArtifacts.length === 0 };
 };
+const summarizeCaptureEvidenceManifest = (entries: readonly CaptureEvidenceManifestEntry[]): CaptureEvidenceManifestSummary => ({
+  commandCount: entries.length,
+  readyCommandCount: entries.filter((entry) => entry.ready).length,
+  notReadyCommandCount: entries.filter((entry) => !entry.ready).length,
+  expectedArtifactCount: entries.reduce((total, entry) => total + entry.expectedArtifacts.length, 0),
+  presentArtifactCount: entries.reduce((total, entry) => total + entry.presentArtifacts.length, 0),
+  missingArtifactCount: entries.reduce((total, entry) => total + entry.missingArtifacts.length, 0),
+  allCommandsReady: entries.every((entry) => entry.ready),
+});
 
 for (const command of [...preparationCommands, ...finalizationCommands]) {
   assert(
@@ -273,10 +292,16 @@ const caseQueue = requiredCases.map((manualCase) => {
   const captureEvidenceManifest = allCaptureCommands.map((command) =>
     buildExpectedArtifactsForCapture(manualCase.id, command, draftEvidence),
   );
+  const captureEvidenceManifestSummary = summarizeCaptureEvidenceManifest(captureEvidenceManifest);
   assert.equal(
     captureEvidenceManifest.length,
     allCaptureCommands.length,
     `${manualCase.id} capture manifest must cover every capture command`,
+  );
+  assert.equal(
+    captureEvidenceManifestSummary.commandCount,
+    allCaptureCommands.length,
+    `${manualCase.id} capture manifest summary must cover every capture command`,
   );
   assert.equal(caseGap.category, manualCase.category, `${manualCase.id} category mismatch`);
   assert.equal(caseGap.title, manualCase.title, `${manualCase.id} title mismatch`);
@@ -338,6 +363,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     missingExpectedResultCount: caseGap.missingExpectedResults.length,
     allCaptureCommands,
     captureEvidenceManifest,
+    captureEvidenceManifestSummary,
     nextCaptureCommand: caseGap.nextCaptureCommand,
     notesTemplate: caseGap.notesTemplate,
     resultDraftStatus: caseGap.resultDraftStatus,
@@ -348,15 +374,7 @@ const caseQueue = requiredCases.map((manualCase) => {
 const allCaptureCommands = caseQueue.flatMap((manualCase) => manualCase.allCaptureCommands);
 const captureEvidenceManifest = Object.fromEntries(caseQueue.map((manualCase) => [manualCase.id, manualCase.captureEvidenceManifest]));
 const captureEvidenceManifestEntries = caseQueue.flatMap((manualCase) => manualCase.captureEvidenceManifest);
-const captureEvidenceManifestSummary = {
-  commandCount: captureEvidenceManifestEntries.length,
-  readyCommandCount: captureEvidenceManifestEntries.filter((entry) => entry.ready).length,
-  notReadyCommandCount: captureEvidenceManifestEntries.filter((entry) => !entry.ready).length,
-  expectedArtifactCount: captureEvidenceManifestEntries.reduce((total, entry) => total + entry.expectedArtifacts.length, 0),
-  presentArtifactCount: captureEvidenceManifestEntries.reduce((total, entry) => total + entry.presentArtifacts.length, 0),
-  missingArtifactCount: captureEvidenceManifestEntries.reduce((total, entry) => total + entry.missingArtifacts.length, 0),
-  allCommandsReady: captureEvidenceManifestEntries.every((entry) => entry.ready),
-};
+const captureEvidenceManifestSummary = summarizeCaptureEvidenceManifest(captureEvidenceManifestEntries);
 const nextActions = caseQueue.map((manualCase) => ({
   id: manualCase.id,
   category: manualCase.category,
@@ -499,6 +517,8 @@ const checklistLines = [
       ? ["Fixture files:", ...manualCase.fixtureDetails.map((fixture) => `- ${fixture.id}: ${fixture.path} (${fixture.purpose})`)]
       : []),
     `Missing evidence: ${manualCase.missingEvidenceCount}`,
+    `Capture manifest ready: ${manualCase.captureEvidenceManifestSummary.readyCommandCount}/${manualCase.captureEvidenceManifestSummary.commandCount}`,
+    `Capture manifest missing artifacts: ${manualCase.captureEvidenceManifestSummary.missingArtifactCount}`,
     `First capture command: \`${manualCase.nextCaptureCommand}\``,
     `Notes template: \`${manualCase.notesTemplate}\``,
     "",

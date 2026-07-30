@@ -612,6 +612,8 @@ Fixtures: generated-grid-pattern
 Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 Missing evidence: 14
+Capture manifest ready: 0/2
+Capture manifest missing artifacts: 8
 First capture command: `CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt`
 
@@ -658,6 +660,8 @@ Fixtures: pixelbeads-cute-cat-webp
 Fixture files:
 - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
 Missing evidence: 14
+Capture manifest ready: 0/2
+Capture manifest missing artifacts: 8
 First capture command: `CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt`
 
@@ -707,6 +711,8 @@ Fixture files:
 - web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)
 - web-empty-deltas: docs/test-cases/ui/web-empty-deltas.xlsx (Generated Excel workbook without importable bead deltas for native empty-import failure validation.)
 Missing evidence: 22
+Capture manifest ready: 0/4
+Capture manifest missing artifacts: 16
 First capture command: `CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt`
 
@@ -774,6 +780,8 @@ Fixture files:
 - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
 - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
 Missing evidence: 42
+Capture manifest ready: 0/9
+Capture manifest missing artifacts: 36
 First capture command: `CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt`
 
@@ -859,6 +867,8 @@ Title: Native inventory, backup, and pattern export share sheets
 Category: native-export
 Fixtures: none
 Missing evidence: 22
+Capture manifest ready: 0/4
+Capture manifest missing artifacts: 16
 First capture command: `CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt`
 
@@ -912,6 +922,8 @@ Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
 Missing evidence: 21
+Capture manifest ready: 0/3
+Capture manifest missing artifacts: 15
 First capture command: `CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt`
 
@@ -962,6 +974,8 @@ Fixtures: generated-grid-pattern
 Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 Missing evidence: 22
+Capture manifest ready: 0/4
+Capture manifest missing artifacts: 16
 First capture command: `CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt`
 
@@ -1011,6 +1025,8 @@ Fixtures: saved-web-screenshots
 Fixture files:
 - saved-web-screenshots: docs/test-cases/ui (Saved desktop and mobile screenshots for human visual review.)
 Missing evidence: 20
+Capture manifest ready: 0/3
+Capture manifest missing artifacts: 14
 First capture command: `CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence`
 Notes template: `docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt`
 

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T02:08:16.190Z",
+  "generatedAt": "2026-07-30T02:11:44.010Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "d8cf7f22496eec5c16fd79dfd1ec6940bc836a3e10429be0c7f24b4a4301b319"
+      "sha256": "229765d59cbd9a29b0bce38d949703204e94e0d72d196b1c0cc43b38aee17a49"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,15 +11,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "9a4f936eeb10b683b27fb32e122f5296eecc73aec96f3f4b6889278c4b59002e"
+      "sha256": "eccf0166397a78fae1b6070a7c5fd2ad349236f6d6c1162f1a8b47235b23ad21"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "b64624146ba2a7ba3b211a5dc9a75ffc3d582341213dd084af2233b148bd3bbc"
+      "sha256": "9a405d938cd90739bb35eeeaaab4dd201eee211a2aafac40e3234ece7a0205a4"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "8b31a875266451e59d7dd8650254af5c3e84c0893466f449a59ff8f8e259a42a"
+      "sha256": "5a4a4e94c14b2703bcd9b934671a8d17c7d17d39789df68fcecbd9bfe5570f8c"
     }
   ],
   "passed": true,
@@ -892,7 +892,7 @@
   ],
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
-    "lineCount": 1068,
+    "lineCount": 1084,
     "caseCount": 8,
     "missingEvidence": 177,
     "missingRequiredEvidence": 54,
@@ -1008,6 +1008,15 @@
           "ready": false
         }
       ],
+      "captureEvidenceManifestSummary": {
+        "commandCount": 2,
+        "readyCommandCount": 0,
+        "notReadyCommandCount": 2,
+        "expectedArtifactCount": 8,
+        "presentArtifactCount": 0,
+        "missingArtifactCount": 8,
+        "allCommandsReady": false
+      },
       "nextCaptureCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-generated-grid-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -1118,6 +1127,15 @@
           "ready": false
         }
       ],
+      "captureEvidenceManifestSummary": {
+        "commandCount": 2,
+        "readyCommandCount": 0,
+        "notReadyCommandCount": 2,
+        "expectedArtifactCount": 8,
+        "presentArtifactCount": 0,
+        "missingArtifactCount": 8,
+        "allCommandsReady": false
+      },
       "nextCaptureCommand": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-pattern-downloaded-webp-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -1298,6 +1316,15 @@
           "ready": false
         }
       ],
+      "captureEvidenceManifestSummary": {
+        "commandCount": 4,
+        "readyCommandCount": 0,
+        "notReadyCommandCount": 4,
+        "expectedArtifactCount": 16,
+        "presentArtifactCount": 0,
+        "missingArtifactCount": 16,
+        "allCommandsReady": false
+      },
       "nextCaptureCommand": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-excel-import-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -1640,6 +1667,15 @@
           "ready": false
         }
       ],
+      "captureEvidenceManifestSummary": {
+        "commandCount": 9,
+        "readyCommandCount": 0,
+        "notReadyCommandCount": 9,
+        "expectedArtifactCount": 36,
+        "presentArtifactCount": 0,
+        "missingArtifactCount": 36,
+        "allCommandsReady": false
+      },
       "nextCaptureCommand": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-backup-import-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -1783,6 +1819,15 @@
           "ready": false
         }
       ],
+      "captureEvidenceManifestSummary": {
+        "commandCount": 4,
+        "readyCommandCount": 0,
+        "notReadyCommandCount": 4,
+        "expectedArtifactCount": 16,
+        "presentArtifactCount": 0,
+        "missingArtifactCount": 16,
+        "allCommandsReady": false
+      },
       "nextCaptureCommand": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-export-share-sheets-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -1928,6 +1973,15 @@
           "ready": false
         }
       ],
+      "captureEvidenceManifestSummary": {
+        "commandCount": 3,
+        "readyCommandCount": 0,
+        "notReadyCommandCount": 3,
+        "expectedArtifactCount": 15,
+        "presentArtifactCount": 0,
+        "missingArtifactCount": 15,
+        "allCommandsReady": false
+      },
       "nextCaptureCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-runtime-responsiveness-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -2077,6 +2131,15 @@
           "ready": false
         }
       ],
+      "captureEvidenceManifestSummary": {
+        "commandCount": 4,
+        "readyCommandCount": 0,
+        "notReadyCommandCount": 4,
+        "expectedArtifactCount": 16,
+        "presentArtifactCount": 0,
+        "missingArtifactCount": 16,
+        "allCommandsReady": false
+      },
       "nextCaptureCommand": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/native-zoom-gesture-notes.template.txt",
       "resultDraftStatus": "pending",
@@ -2211,6 +2274,15 @@
           "ready": false
         }
       ],
+      "captureEvidenceManifestSummary": {
+        "commandCount": 3,
+        "readyCommandCount": 0,
+        "notReadyCommandCount": 3,
+        "expectedArtifactCount": 14,
+        "presentArtifactCount": 0,
+        "missingArtifactCount": 14,
+        "allCommandsReady": false
+      },
       "nextCaptureCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
       "notesTemplate": "docs/test-cases/native-device-evidence/human-visual-review-notes.template.txt",
       "resultDraftStatus": "pending",
