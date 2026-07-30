@@ -88,6 +88,7 @@ const checks: Check[] = [
       "pattern cards reuse memoized card rows for visible pattern ids instead of recomputing summaries, search matches, or deducted summaries in JSX",
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
       "selected-pattern detail renders only a visible row window with show-more and collapse controls",
+      "selected-pattern detail window controls share named disabled states",
       "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
       "deduct dialog preparation precomputes preview, shortage, and hidden-row copy before the dialog renders",
       "combined shortage fill builds batch text through a yielding helper after busy state is visible",
@@ -259,6 +260,8 @@ assertIncludes(appSource, "const [visiblePatternDetailCount, setVisiblePatternDe
 assertIncludes(appSource, "const visibleSelectedPatternRows = useMemo(", "windowed selected pattern detail rows");
 assertIncludes(appSource, "() => selectedPatternDetail ? selectedPatternDetail.rows.slice(0, visiblePatternDetailCount) : [],", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const hiddenSelectedPatternRowCount = selectedPatternDetail", "windowed selected pattern detail rows");
+assertIncludes(appSource, "const isShowMorePatternDetailRowsDisabled = isBusy;", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "const isCollapsePatternDetailRowsDisabled = isBusy;", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "setVisiblePatternDetailCount((count) =>", "windowed selected pattern detail rows");
 assertIncludes(appSource, "onPress={resetPatternDetailWindow}", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive selected pattern detail preparation");
@@ -266,6 +269,14 @@ assertIncludes(appSource, "await runBusy('准备明细', async () =>", "responsi
 assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}", "selected pattern shortage reuse");
 assertIncludes(appSource, "{bead.stockText}", "selected pattern detail row UI");
 assertIncludes(appSource, "accessibilityLabel={bead.editAccessibilityLabel}", "selected pattern detail row UI");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMorePatternDetailRowsDisabled && styles.disabledButton]}", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "disabled={isShowMorePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "isShowMorePatternDetailRowsDisabled && styles.disabledButtonText", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapsePatternDetailRowsDisabled && styles.disabledButton]}", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "disabled={isCollapsePatternDetailRowsDisabled}", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}", "windowed selected pattern detail disabled states");
+assertIncludes(appSource, "isCollapsePatternDetailRowsDisabled && styles.disabledButtonText", "windowed selected pattern detail disabled states");
 assertIncludes(appSource, "const buildPatternActionDialogDataResponsive = async (", "responsive pattern action dialog helper");
 assertIncludes(appSource, "const current = getMappedInventoryCount(inventoryMap, bead);", "pattern action dialog helper");
 assertIncludes(appSource, "const previewRows: PatternActionPreview['previewRows'] = [];", "pattern action dialog helper");
@@ -436,7 +447,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 233,
+  checkedSnippetCount: 243,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

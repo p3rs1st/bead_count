@@ -2163,6 +2163,8 @@ export default function App() {
     : 0;
   const canShowMorePatternDetailRows = hiddenSelectedPatternRowCount > 0;
   const canCollapsePatternDetailRows = visibleSelectedPatternRows.length > patternDetailInitialVisibleCount;
+  const isShowMorePatternDetailRowsDisabled = isBusy;
+  const isCollapsePatternDetailRowsDisabled = isBusy;
   const patternDetailWindowSummaryText = selectedPatternDetail
     ? formatWindowedListSummaryText(
       visibleSelectedPatternRows.length,
@@ -5078,10 +5080,10 @@ export default function App() {
                 <View style={styles.windowedListButtons}>
                   {canShowMorePatternDetailRows ? (
                     <Pressable
-                      style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                      disabled={isBusy}
+                      style={[styles.compactSecondaryButton, isShowMorePatternDetailRowsDisabled && styles.disabledButton]}
+                      disabled={isShowMorePatternDetailRowsDisabled}
                       accessibilityRole="button"
-                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                      accessibilityState={{ disabled: isShowMorePatternDetailRowsDisabled, busy: isBusy }}
                       accessibilityLabel="显示更多图纸明细"
                       onPress={() =>
                         setVisiblePatternDetailCount((count) =>
@@ -5089,21 +5091,21 @@ export default function App() {
                         )
                       }
                     >
-                      <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>
+                      <Text style={[styles.compactSecondaryButtonText, isShowMorePatternDetailRowsDisabled && styles.disabledButtonText]}>
                         {showMorePatternDetailText}
                       </Text>
                     </Pressable>
                   ) : null}
                   {canCollapsePatternDetailRows ? (
                     <Pressable
-                      style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
-                      disabled={isBusy}
+                      style={[styles.compactSecondaryButton, isCollapsePatternDetailRowsDisabled && styles.disabledButton]}
+                      disabled={isCollapsePatternDetailRowsDisabled}
                       accessibilityRole="button"
-                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                      accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}
                       accessibilityLabel="收起图纸明细"
                       onPress={resetPatternDetailWindow}
                     >
-                      <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>收起</Text>
+                      <Text style={[styles.compactSecondaryButtonText, isCollapsePatternDetailRowsDisabled && styles.disabledButtonText]}>收起</Text>
                     </Pressable>
                   ) : null}
                 </View>
