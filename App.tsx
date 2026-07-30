@@ -48,6 +48,10 @@ type BatchPreviewImpactRow = BeadDelta & {
   current: number;
   next: number;
 };
+type BatchPreviewImpactDisplayRow = BatchPreviewImpactRow & {
+  label: string;
+  impactText: string;
+};
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'inventory', label: '库存' },
@@ -2229,12 +2233,22 @@ export default function App() {
       }
     }
     const previousTotal = totalBeads;
+    const impactPreviewDisplayRows: BatchPreviewImpactDisplayRow[] = impactPreviewRows.map((item) => ({
+      ...item,
+      label: displayCode(item.mard, item.coco),
+      impactText: describePreviewImpact(item.delta, item.current, item.next),
+    }));
+    const hiddenImpactSummaryText = hiddenImpactDelta
+      ? `还有 ${Math.max(0, count - impactPreviewRows.length)} 种将在应用后更新，合计 ${formatSignedCount(hiddenImpactDelta)}${hiddenActualImpactDelta === hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(hiddenActualImpactDelta)}`}`
+      : '';
     return {
       ...preview,
       impactPreviewRows,
+      impactPreviewDisplayRows,
       hiddenImpactCount: Math.max(0, count - impactPreviewRows.length),
       hiddenImpactDelta,
       hiddenActualImpactDelta,
+      hiddenImpactSummaryText,
       count,
       totalDelta,
       actualTotalDelta,
@@ -3735,14 +3749,14 @@ export default function App() {
                 ) : null}
                 {batchPreview.impactPreviewRows.length ? (
                   <View style={styles.batchPreviewImpactList} accessibilityLabel="批量库存影响明细">
-                    {batchPreview.impactPreviewRows.map((item) => (
+                    {batchPreview.impactPreviewDisplayRows.map((item) => (
                       <Text key={`${item.mard}-${item.coco}`} style={styles.batchPreviewImpactText}>
-                        {displayCode(item.mard, item.coco)} 当前 {item.current} · {describePreviewImpact(item.delta, item.current, item.next)}
+                        {item.label} 当前 {item.current} · {item.impactText}
                       </Text>
                     ))}
                     {batchPreview.hiddenImpactCount ? (
                       <Text style={styles.batchPreviewImpactMore}>
-                        {`还有 ${batchPreview.hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(batchPreview.hiddenImpactDelta)}${batchPreview.hiddenActualImpactDelta === batchPreview.hiddenImpactDelta ? '' : ` · 实际 ${formatSignedCount(batchPreview.hiddenActualImpactDelta)}`}`}
+                        {batchPreview.hiddenImpactSummaryText}
                       </Text>
                     ) : null}
                   </View>

@@ -66,6 +66,7 @@ const checks: Check[] = [
       "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
       "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
       "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
+      "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
       "visible inventory cells precompute swatch background, readable text color, and search-match copy before rendering",
       "selected color and pattern detail rows read inventory count from activeInventoryCountMap",
     ],
@@ -148,7 +149,15 @@ assertIncludes(appSource, "const impactPreviewRows: BatchPreviewImpactRow[] = []
 assertIncludes(appSource, "const insertIndex = impactPreviewRows.findIndex((item) => compareInventoryByMard(row, item) < 0);", "batch preview impact window");
 assertIncludes(appSource, "if (impactPreviewRows.length > batchImpactPreviewLimit)", "batch preview impact window");
 assertIncludes(appSource, "hiddenImpactCount: Math.max(0, count - impactPreviewRows.length),", "batch preview impact window");
-assertIncludes(appSource, "{batchPreview.impactPreviewRows.map((item) => (", "batch preview impact UI");
+assertIncludes(appSource, "type BatchPreviewImpactDisplayRow = BatchPreviewImpactRow & {", "batch preview impact display rows");
+assertIncludes(appSource, "const impactPreviewDisplayRows: BatchPreviewImpactDisplayRow[] = impactPreviewRows.map((item) => ({", "batch preview impact display rows");
+assertIncludes(appSource, "label: displayCode(item.mard, item.coco),", "batch preview impact display rows");
+assertIncludes(appSource, "impactText: describePreviewImpact(item.delta, item.current, item.next),", "batch preview impact display rows");
+assertIncludes(appSource, "const hiddenImpactSummaryText = hiddenImpactDelta", "batch preview hidden summary");
+assertIncludes(appSource, "impactPreviewDisplayRows,", "batch preview impact display rows");
+assertIncludes(appSource, "hiddenImpactSummaryText,", "batch preview hidden summary");
+assertIncludes(appSource, "{batchPreview.impactPreviewDisplayRows.map((item) => (", "batch preview impact UI");
+assertIncludes(appSource, "{item.label} 当前 {item.current} · {item.impactText}", "batch preview impact UI");
 assertIncludes(appSource, "const visibleInventoryCells = useMemo(() => {", "visible inventory cell memo");
 assertIncludes(appSource, "return visibleInventory.map((item) => {", "visible inventory cell memo");
 assertIncludes(appSource, "const backgroundColor = paletteColor?.hex ?? '#FFFFFF';", "visible inventory cell memo");
@@ -196,6 +205,9 @@ assertExcludes(appSource, "const actualTotalDelta = impactRows.reduce((sum, item
 assertExcludes(appSource, "hiddenImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.delta, 0),", "full batch preview impact rows");
 assertExcludes(appSource, "hiddenActualImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.next - item.current, 0),", "full batch preview impact rows");
 assertExcludes(appSource, "batchPreview.impactRows.slice(0, batchImpactPreviewLimit)", "full batch preview impact rows");
+assertExcludes(appSource, "{batchPreview.impactPreviewRows.map((item) => (", "render-time batch preview impact rows");
+assertExcludes(appSource, "{displayCode(item.mard, item.coco)} 当前 {item.current} · {describePreviewImpact(item.delta, item.current, item.next)}", "render-time batch preview impact text");
+assertExcludes(appSource, "{`还有 ${batchPreview.hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(batchPreview.hiddenImpactDelta)}", "render-time batch preview hidden summary");
 assertExcludes(appSource, "{visibleInventory.map((item) => {\n                    const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);", "inline visible inventory cell color lookup");
 assertExcludes(appSource, "{visibleInventory.map((item) => {\n                    const textColor = readableTextColor(backgroundColor);", "inline visible inventory cell text color");
 assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
@@ -208,7 +220,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 93,
+  checkedSnippetCount: 105,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T15:53:27.907Z",
+  "generatedAt": "2026-07-30T16:01:27.972Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "15db65a32ea53fd453f5cf3ccd6a44418c5b29d983851e0c565068806b376299"
+      "sha256": "3dfc4c17d38dcae277a76db0c5f981db43455dee174722c3da5a0f0c90307ec2"
     },
     {
       "file": "App.tsx",
-      "sha256": "6814358a806887a3e3c539869d246dc3c56860fc061dc42269de458b834af46d"
+      "sha256": "57ba590a388b61bdb1313e6d5bfbf441d79337ea21058b4ce9fd8f2ae2188561"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9eb8b1535029120c6698783b58803497afdb7b56bed50f074e8be40c764a1400"
+      "sha256": "023a00afc397738b6bd879f955be87b47c1febec05c334906739d4856d258eb4"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -42,6 +42,7 @@
         "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
         "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
         "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
+        "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
         "visible inventory cells precompute swatch background, readable text color, and search-match copy before rendering",
         "selected color and pattern detail rows read inventory count from activeInventoryCountMap"
       ]
@@ -74,6 +75,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 93,
+  "checkedSnippetCount": 105,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
