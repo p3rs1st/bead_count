@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T01:32:04.194Z",
+  "generatedAt": "2026-07-30T01:37:26.107Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-readiness-negative.ts",
-      "sha256": "306de4c1dd0e8c34297b820b320fe21bed34c6a24f57679d09697cb60756dffd"
+      "sha256": "39ae96d2a6fad1385ce6cae1cfa3a9c6026d9bbe28dfb589c316894e4df67d87"
     },
     {
       "file": "scripts/verify-native-manual-result-readiness.ts",
@@ -27,11 +27,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "87a67565b8ffd963df7d908adefa101be4072edc52fdb16bd860ae54bb96ea38"
+      "sha256": "337cf71fa16d372ee63ae2ca473202c760ed94a5b102bb5986b70cdd8ed4147b"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "fd4102b5b8f4f5f311f0d6ad2bcb5f4ab3e7c3184b527ebcc28d2e5a8b29c095"
+      "sha256": "1759dd8184619893cf1610b68ceb08c194d524b7cada956da5f19ea894e06a58"
     }
   ],
   "passed": true,
@@ -409,5 +409,5 @@
     }
   ],
   "finalReadinessReport": "docs/test-cases/native-manual-result-readiness-report.json",
-  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, report-shaped, copied-placeholder, invalid-JSON, symlink, malformed-result, pending-only, incomplete, missing, and queue-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
+  "limitation": "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, incomplete, missing, and queue-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op."
 }

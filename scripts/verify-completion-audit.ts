@@ -6146,7 +6146,8 @@ assert.equal(
   "native manual result readiness negative report must reset readiness report",
 );
 assert(
-  /incomplete/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+  /apply\/queue\/readiness report path/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /incomplete/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /queue-incomplete candidates/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /resets the readiness report to no-op/.test(nativeManualResultReadinessNegativeReport.limitation),

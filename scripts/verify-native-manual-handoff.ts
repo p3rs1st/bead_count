@@ -276,6 +276,13 @@ const applyNegativeReport = readJson<{
   finalApplyReport: string;
   limitation: string;
 }>("docs/test-cases/native-manual-result-apply-negative-report.json");
+const readinessNegativeReport = readJson<{
+  passed: boolean;
+  caseCount: number;
+  cases: Array<{ id: string; passed: boolean }>;
+  finalReadinessReport: string;
+  limitation: string;
+}>("docs/test-cases/native-manual-result-readiness-negative-report.json");
 const fixtureStagingReport = readJson<{
   passed: boolean;
   localFixtures: Array<{ id: string; localPath: string; devicePath: string; present: boolean; bytes: number }>;
@@ -897,6 +904,25 @@ assert(
     /queue-incomplete/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
+);
+assert.equal(readinessNegativeReport.passed, true, "native manual readiness negative report must pass");
+assert(readinessNegativeReport.caseCount >= 16, "readiness negative report must cover invalid and queue-incomplete candidates");
+assert.deepEqual(readinessNegativeReport.cases.filter((caseResult) => !caseResult.passed), [], "all readiness negative cases must pass");
+const readinessNegativeCaseIds = new Set(readinessNegativeReport.cases.map((caseResult) => caseResult.id));
+for (const requiredCase of REQUIRED_APPLY_NEGATIVE_CASES.filter(
+  (caseId) => caseId !== "rollback-incomplete-candidate-with-complete-queue" && caseId !== "rollback-after-postcheck-failure",
+)) {
+  assert(readinessNegativeCaseIds.has(requiredCase), `readiness negative report must include ${requiredCase}`);
+}
+assert.equal(
+  readinessNegativeReport.finalReadinessReport,
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "readiness negative report must reset the no-op readiness report",
+);
+assert(
+  /apply\/queue\/readiness report path/.test(readinessNegativeReport.limitation) &&
+    /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
+  "readiness negative report limitation must document rejected report-path candidates",
 );
 
 const requiredRunbookCommands = [
