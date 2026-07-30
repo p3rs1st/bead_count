@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-30T19:17:03.728Z",
+  "generatedAt": "2026-07-30T19:21:57.855Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d7677c2c5a70261dca97888f310b9e7141c16a6189ed4550fcc4ed0a305a7e43"
+      "sha256": "b010662bf30364d92f1d6b96c4fd7f8c8bd716495d78ed7940ae7b8651727c1f"
     },
     {
       "file": "App.tsx",
@@ -88,6 +88,35 @@
           "checkedItems": [
             "notice dismissal is disabled while a long action is pending",
             "busy notice dismissal does not hide the existing operation notice"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "modal-close-busy-guards",
+      "requirement": "All modal request-close handlers are routed through the same busy guard before clearing dialog or detail state, so native back/escape close requests cannot dismiss in-progress workflows.",
+      "sourceCheckCount": 12,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "pattern rollback shows busy state while local persistence is pending",
+            "pattern delete shows busy state while local persistence is pending"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-account-management-report.json",
+            "mobile-account-management-report.json"
+          ],
+          "checkedItems": [
+            "account delete shows busy state while local persistence is pending"
           ],
           "reportCount": 2
         }

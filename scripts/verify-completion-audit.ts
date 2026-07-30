@@ -1630,6 +1630,7 @@ const expectedInteractionFeedbackContractIds = [
   "startup-load-failure-feedback",
   "busy-runner-contract",
   "notice-dismiss-feedback",
+  "modal-close-busy-guards",
   "file-picker-cancel-feedback",
   "inventory-feedback",
   "excel-import-feedback",

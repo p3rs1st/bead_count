@@ -566,6 +566,56 @@ const contracts: FeedbackContract[] = [
     ],
   },
   {
+    id: "modal-close-busy-guards",
+    requirement: "All modal request-close handlers are routed through the same busy guard before clearing dialog or detail state, so native back/escape close requests cannot dismiss in-progress workflows.",
+    sourceChecks: [
+      { file: "App.tsx", snippet: '<Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={closeSelectedPattern}>' },
+      { file: "App.tsx", snippet: '<Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={closePatternActionDialog}>' },
+      { file: "App.tsx", snippet: '<Modal visible={Boolean(rollbackPatternTarget)} transparent animationType="fade" onRequestClose={closeRollbackPatternDialog}>' },
+      { file: "App.tsx", snippet: '<Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={closeDeletePatternDialog}>' },
+      { file: "App.tsx", snippet: '<Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={closeDeleteAccountDialog}>' },
+      { file: "App.tsx", snippet: '<Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={closeZoomedPattern}>' },
+      {
+        file: "App.tsx",
+        snippet: "const closeSelectedPattern = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setSelectedPattern(null);\n    setSelectedPatternDetailData(null);\n    resetPatternDetailWindow();\n  };",
+      },
+      {
+        file: "App.tsx",
+        snippet: "const closeZoomedPattern = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setZoomedPattern(null);\n  };",
+      },
+      {
+        file: "App.tsx",
+        snippet: "const closePatternActionDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setPatternActionId(null);\n    setPatternActionDialogData(null);\n  };",
+      },
+      {
+        file: "App.tsx",
+        snippet: "const closeRollbackPatternDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setRollbackPatternId(null);\n  };",
+      },
+      {
+        file: "App.tsx",
+        snippet: "const closeDeletePatternDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setDeletePatternId(null);\n  };",
+      },
+      {
+        file: "App.tsx",
+        snippet: "const closeDeleteAccountDialog = () => {\n    if (isActionBlockedByBusy()) {\n      return;\n    }\n    setDeleteAccountId(null);\n  };",
+      },
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "pattern detail and zoom entry points are disabled while local persistence is pending",
+          "pattern rollback shows busy state while local persistence is pending",
+          "pattern delete shows busy state while local persistence is pending",
+        ],
+      },
+      {
+        reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
+        checkedItems: ["account delete shows busy state while local persistence is pending"],
+      },
+    ],
+  },
+  {
     id: "file-picker-cancel-feedback",
     requirement: "File-picker cancellation produces a visible non-mutating notice, preserves active account data, and clears the busy state.",
     sourceChecks: [
