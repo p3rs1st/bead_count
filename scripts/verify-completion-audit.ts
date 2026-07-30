@@ -3899,8 +3899,9 @@ assert.equal(localNativeResultReadinessNegativeStep.passed, true, "local audit n
 assert(
   readText("scripts/verify-local-audit.ts").includes('assertUnique("local audit step ids"') &&
     readText("scripts/verify-local-audit.ts").includes("required artifacts`, step.requiredArtifacts") &&
-    readText("scripts/verify-local-audit.ts").includes("assertRunnableStepCommands(steps)"),
-  "local audit must reject duplicate step ids, duplicate per-step artifacts, and missing package scripts",
+    readText("scripts/verify-local-audit.ts").includes("assertRunnableStepCommands(steps)") &&
+    readText("scripts/verify-local-audit.ts").includes("assertStepCommandScriptsAreSnapshotted(steps)"),
+  "local audit must reject duplicate step ids, duplicate per-step artifacts, missing package scripts, and unsnapshotted step scripts",
 );
 const localInteractionFeedbackStep = localAuditReport.steps.find((step) => step.id === "interaction-feedback");
 assert(localInteractionFeedbackStep, "local audit must include interaction feedback verification");

@@ -95,6 +95,17 @@ const assertRunnableStepCommands = (auditSteps: readonly Step[]) => {
     assert(packageJson.scripts[scriptName], `${step.id} command is missing from package.json scripts: ${step.command}`);
   }
 };
+const tsxScriptPath = (scriptCommand: string) => /^tsx (scripts\/[^\s]+\.ts)\b/.exec(scriptCommand)?.[1];
+const assertStepCommandScriptsAreSnapshotted = (auditSteps: readonly Step[]) => {
+  const missingSnapshotScripts = auditSteps.flatMap((step) => {
+    const scriptName = npmRunScriptName(step.command);
+    const scriptPath = scriptName ? tsxScriptPath(packageJson.scripts[scriptName] ?? "") : undefined;
+    return scriptPath && !sourceSnapshotPaths.includes(scriptPath as (typeof sourceSnapshotPaths)[number])
+      ? [`${step.id}: ${scriptPath}`]
+      : [];
+  });
+  assert.deepEqual(missingSnapshotScripts, [], "local audit npm-run script targets must be source-snapshotted");
+};
 
 const steps: Step[] = [
   {
@@ -426,6 +437,7 @@ for (const step of steps) {
   assertUnique(`${step.id} required artifacts`, step.requiredArtifacts);
 }
 assertRunnableStepCommands(steps);
+assertStepCommandScriptsAreSnapshotted(steps);
 
 const runStep = (step: Step) => {
   const startedAt = new Date().toISOString();
