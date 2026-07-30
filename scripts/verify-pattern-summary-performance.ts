@@ -87,6 +87,7 @@ const checks: Check[] = [
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
       "selected-pattern detail renders only a visible row window with show-more and collapse controls",
       "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
+      "deduct dialog preparation precomputes preview, shortage, and hidden-row copy before the dialog renders",
       "combined shortage fill builds batch text through a yielding helper after busy state is visible",
       "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
       "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths",
@@ -199,11 +200,14 @@ assertIncludes(appSource, "type PatternShortagePreviewRow = PatternShortageRows[
 assertIncludes(appSource, "shortagePreviewRows: PatternShortagePreviewRow[];", "pattern action dialog helper");
 assertIncludes(appSource, "const shortagePreviewRows: PatternShortagePreviewRow[] = [];", "pattern action dialog helper");
 assertIncludes(appSource, "if (previewRows.length < patternActionPreviewLimit)", "pattern action dialog helper");
-assertIncludes(appSource, "hiddenRowCount: Math.max(0, sortedBeads.length - previewRows.length),", "pattern action dialog helper");
+assertIncludes(appSource, "const hiddenRowCount = Math.max(0, sortedBeads.length - previewRows.length);", "pattern action dialog helper");
+assertIncludes(appSource, "hiddenRowCount,", "pattern action dialog helper");
 assertIncludes(appSource, "if (shortagePreviewRows.length < patternActionShortagePreviewLimit)", "pattern action dialog helper");
-assertIncludes(appSource, "label: displayCode(bead.mard, bead.coco),", "pattern action shortage preview label");
+assertIncludes(appSource, "const label = displayCode(bead.mard, bead.coco);", "pattern action shortage preview label");
+assertIncludes(appSource, "label,", "pattern action shortage preview label");
 assertIncludes(appSource, "shortageCount: shortage.length,", "pattern action dialog helper");
-assertIncludes(appSource, "hiddenShortageCount: Math.max(0, shortage.length - shortagePreviewRows.length),", "pattern action dialog helper");
+assertIncludes(appSource, "const hiddenShortageCount = Math.max(0, shortage.length - shortagePreviewRows.length);", "pattern action dialog helper");
+assertIncludes(appSource, "hiddenShortageCount,", "pattern action dialog helper");
 assertIncludes(appSource, "const patternActionShortage = patternActionData?.shortage ?? [];", "precomputed pattern action shortage");
 assertIncludes(appSource, "const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];", "precomputed pattern action shortage preview");
 assertIncludes(appSource, "const patternActionShortageCount = patternActionData?.shortageCount ?? 0;", "precomputed pattern action shortage count");
@@ -271,6 +275,27 @@ assertExcludes(appSource, "getInventoryCount(activeData.inventory, bead)", "patt
 assertExcludes(appSource, "const patternActionShortage = patternAction ? getPatternShortageFromMap(activeInventoryCountMap, patternAction.beads) : [];", "synchronous pattern action shortage");
 assertExcludes(appSource, "const patternActionPreview = useMemo(() => {\n    if (!patternAction)", "synchronous pattern action preview");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, pattern.beads)", "pattern card and action shortage");
+assertIncludes(appSource, "previewText: `${label} 当前 ${current} · 需 ${bead.count} · 扣后 ${next}`", "pattern action dialog display copy");
+assertIncludes(appSource, "shortageText: `${label} 缺 ${missing}`", "pattern action dialog display copy");
+assertIncludes(appSource, "shortageSummaryText: `库存不足 ${shortage.length} 种 · 共缺 ${shortageTotal} 个，可强制扣减到 0。`", "pattern action dialog display copy");
+assertIncludes(appSource, "afterRefillText: `补齐后库存 ${totalBeads + shortageTotal} 个。`", "pattern action dialog display copy");
+assertIncludes(appSource, "hiddenShortageText: hiddenShortageCount", "pattern action dialog display copy");
+assertIncludes(appSource, "hiddenRowText: hiddenRowCount", "pattern action dialog display copy");
+assertIncludes(appSource, "summaryText: `将扣减 ${requestedTotal} 个 · 实扣 ${actualDeductTotal} 个 · 扣后库存 ${remainingTotal} 个`", "pattern action dialog display copy");
+assertIncludes(appSource, "{patternActionPreview.summaryText}", "pattern action dialog display copy");
+assertIncludes(appSource, "{item.previewText}", "pattern action dialog display copy");
+assertIncludes(appSource, "{patternActionPreview.hiddenRowText}", "pattern action dialog display copy");
+assertIncludes(appSource, "{patternActionShortageSummaryText}", "pattern action dialog display copy");
+assertIncludes(appSource, "{patternActionAfterRefillText}", "pattern action dialog display copy");
+assertIncludes(appSource, "{item.shortageText}", "pattern action dialog display copy");
+assertIncludes(appSource, "{hiddenPatternActionShortageText}", "pattern action dialog display copy");
+assertExcludes(appSource, "将扣减 {patternActionPreview.requestedTotal} 个 · 实扣 {patternActionPreview.actualDeductTotal} 个 · 扣后库存 {patternActionPreview.remainingTotal} 个", "render-time pattern action summary text");
+assertExcludes(appSource, "{item.label} 当前 {item.current} · 需 {item.required} · 扣后 {item.next}", "render-time pattern action preview row text");
+assertExcludes(appSource, "还有 {patternActionPreview.hiddenRowCount} 种颜色未展开，确认后会一并扣减。", "render-time pattern action hidden row text");
+assertExcludes(appSource, "库存不足 {patternActionShortageCount} 种 · 共缺 {patternActionShortageTotal} 个，可强制扣减到 0。", "render-time pattern action shortage text");
+assertExcludes(appSource, "补齐后库存 {patternActionAfterRefillTotal} 个。", "render-time pattern action shortage text");
+assertExcludes(appSource, "{item.label} 缺 {item.missing}", "render-time pattern action shortage row text");
+assertExcludes(appSource, "还有 {hiddenPatternActionShortageCount} 种缺口未展开，补齐缺口按钮会一并填入。", "render-time pattern action hidden shortage text");
 assertIncludes(appSource, "const visibleAccountCards = useMemo(() => {", "account list summary");
 assertIncludes(appSource, "return visibleAccounts.map(({ account, searchMatchText }) => {", "account list summary");
 assertIncludes(appSource, "const accountCardSummary = summarizeAccountCardData(accountData, lowStockTarget);", "account list summary");
@@ -312,7 +337,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 153,
+  checkedSnippetCount: 174,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

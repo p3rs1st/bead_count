@@ -142,6 +142,7 @@ const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
 type PatternShortageRows = ReturnType<typeof getPatternShortage>;
 type PatternShortagePreviewRow = PatternShortageRows[number] & {
   label: string;
+  shortageText: string;
 };
 type PatternActionPreview = {
   previewRows: Array<{
@@ -151,11 +152,14 @@ type PatternActionPreview = {
     required: number;
     next: number;
     missing: number;
+    previewText: string;
   }>;
   hiddenRowCount: number;
+  hiddenRowText: string;
   requestedTotal: number;
   actualDeductTotal: number;
   remainingTotal: number;
+  summaryText: string;
 };
 type PatternActionDialogData = {
   patternId: string;
@@ -163,8 +167,11 @@ type PatternActionDialogData = {
   shortagePreviewRows: PatternShortagePreviewRow[];
   shortageCount: number;
   shortageTotal: number;
+  shortageSummaryText: string;
+  afterRefillText: string;
   afterRefillTotal: number;
   hiddenShortageCount: number;
+  hiddenShortageText: string;
   preview: PatternActionPreview;
 };
 type PatternDetailData = {
@@ -454,13 +461,15 @@ const buildPatternActionDialogDataResponsive = async (
     const next = Math.max(0, current - bead.count);
     const missing = Math.max(0, bead.count - current);
     if (previewRows.length < patternActionPreviewLimit) {
+      const label = displayCode(bead.mard, bead.coco);
       previewRows.push({
         key: bead.key,
-        label: displayCode(bead.mard, bead.coco),
+        label,
         current,
         required: bead.count,
         next,
         missing,
+        previewText: `${label} 当前 ${current} · 需 ${bead.count} · 扣后 ${next}`,
       });
     }
     requestedTotal += bead.count;
@@ -469,29 +478,43 @@ const buildPatternActionDialogDataResponsive = async (
       const shortageRow = { bead, available: current, missing };
       shortage.push(shortageRow);
       if (shortagePreviewRows.length < patternActionShortagePreviewLimit) {
+        const label = displayCode(bead.mard, bead.coco);
         shortagePreviewRows.push({
           ...shortageRow,
-          label: displayCode(bead.mard, bead.coco),
+          label,
+          shortageText: `${label} 缺 ${missing}`,
         });
       }
       shortageTotal += missing;
     }
   }
   await waitForPatternListTaskYield();
+  const hiddenRowCount = Math.max(0, sortedBeads.length - previewRows.length);
+  const hiddenShortageCount = Math.max(0, shortage.length - shortagePreviewRows.length);
+  const remainingTotal = Math.max(0, totalBeads - actualDeductTotal);
   return {
     patternId: pattern.id,
     shortage,
     shortagePreviewRows,
     shortageCount: shortage.length,
     shortageTotal,
+    shortageSummaryText: `库存不足 ${shortage.length} 种 · 共缺 ${shortageTotal} 个，可强制扣减到 0。`,
+    afterRefillText: `补齐后库存 ${totalBeads + shortageTotal} 个。`,
     afterRefillTotal: totalBeads + shortageTotal,
-    hiddenShortageCount: Math.max(0, shortage.length - shortagePreviewRows.length),
+    hiddenShortageCount,
+    hiddenShortageText: hiddenShortageCount
+      ? `还有 ${hiddenShortageCount} 种缺口未展开，补齐缺口按钮会一并填入。`
+      : '',
     preview: {
       previewRows,
-      hiddenRowCount: Math.max(0, sortedBeads.length - previewRows.length),
+      hiddenRowCount,
+      hiddenRowText: hiddenRowCount
+        ? `还有 ${hiddenRowCount} 种颜色未展开，确认后会一并扣减。`
+        : '',
       requestedTotal,
       actualDeductTotal,
-      remainingTotal: Math.max(0, totalBeads - actualDeductTotal),
+      remainingTotal,
+      summaryText: `将扣减 ${requestedTotal} 个 · 实扣 ${actualDeductTotal} 个 · 扣后库存 ${remainingTotal} 个`,
     },
   };
 };
@@ -2015,9 +2038,10 @@ export default function App() {
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
-  const patternActionShortageTotal = patternActionData?.shortageTotal ?? 0;
-  const patternActionAfterRefillTotal = patternActionData?.afterRefillTotal ?? totalBeads;
   const hiddenPatternActionShortageCount = patternActionData?.hiddenShortageCount ?? 0;
+  const patternActionShortageSummaryText = patternActionData?.shortageSummaryText ?? "";
+  const patternActionAfterRefillText = patternActionData?.afterRefillText ?? "";
+  const hiddenPatternActionShortageText = patternActionData?.hiddenShortageText ?? "";
   const patternActionPreview = patternActionData?.preview ?? null;
   const isPatternShortageFillDisabled = !patternAction || isBusy;
   const isPatternDeductConfirmDisabled = patternActionShortageCount > 0 || !patternAction || isBusy;
@@ -4890,19 +4914,19 @@ export default function App() {
             {patternActionPreview ? (
               <View style={[styles.deductPreviewPanel, styles.patternActionPreviewPanel]} accessibilityLabel="图纸扣减预览">
                 <Text style={styles.deductPreviewTitle}>
-                  将扣减 {patternActionPreview.requestedTotal} 个 · 实扣 {patternActionPreview.actualDeductTotal} 个 · 扣后库存 {patternActionPreview.remainingTotal} 个
+                  {patternActionPreview.summaryText}
                 </Text>
                 <Text style={styles.deductPreviewText}>
                   确认后会更新库存，并将图纸标记为已扣减。
                 </Text>
                 {patternActionPreview.previewRows.map((item) => (
                   <Text key={item.key} style={item.missing ? styles.deductPreviewWarningText : styles.deductPreviewText}>
-                    {item.label} 当前 {item.current} · 需 {item.required} · 扣后 {item.next}
+                    {item.previewText}
                   </Text>
                 ))}
                 {patternActionPreview.hiddenRowCount ? (
                   <Text style={styles.deductPreviewText}>
-                    还有 {patternActionPreview.hiddenRowCount} 种颜色未展开，确认后会一并扣减。
+                    {patternActionPreview.hiddenRowText}
                   </Text>
                 ) : null}
               </View>
@@ -4910,19 +4934,19 @@ export default function App() {
             {patternActionShortageCount ? (
               <View style={[styles.shortagePanel, styles.patternActionShortagePanel]}>
                 <Text style={styles.warningText}>
-                  库存不足 {patternActionShortageCount} 种 · 共缺 {patternActionShortageTotal} 个，可强制扣减到 0。
+                  {patternActionShortageSummaryText}
                 </Text>
                 <Text style={styles.shortageText}>
-                  补齐后库存 {patternActionAfterRefillTotal} 个。
+                  {patternActionAfterRefillText}
                 </Text>
                 {patternActionShortagePreviewRows.map((item) => (
                   <Text key={item.bead.key} style={styles.shortageText}>
-                    {item.label} 缺 {item.missing}
+                    {item.shortageText}
                   </Text>
                 ))}
                 {hiddenPatternActionShortageCount ? (
                   <Text style={styles.shortageMoreText}>
-                    还有 {hiddenPatternActionShortageCount} 种缺口未展开，补齐缺口按钮会一并填入。
+                    {hiddenPatternActionShortageText}
                   </Text>
                 ) : null}
               </View>
