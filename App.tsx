@@ -52,6 +52,10 @@ type BatchPreviewImpactDisplayRow = BatchPreviewImpactRow & {
   label: string;
   impactText: string;
 };
+type LowStockPreviewRow = AccountData['inventory'][number] & {
+  codeLabel: string;
+  countText: string;
+};
 
 const TABS: { key: Tab; label: string }[] = [
   { key: 'inventory', label: '库存' },
@@ -623,7 +627,7 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
     totalBeads: 0,
     lowStockTotal: 0,
     lowStockReplenishTotal: 0,
-    lowStockItems: [] as AccountData['inventory'],
+    lowStockItems: [] as LowStockPreviewRow[],
     lowStockReplenishRows: [] as AccountData['inventory'],
     filterCounts: {
       all: inventory.length,
@@ -645,13 +649,20 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
     if (item.count <= lowStockTarget) {
       summary.lowStockTotal += 1;
       summary.lowStockReplenishTotal += Math.max(0, lowStockTarget - item.count);
+      const lowStockRow = {
+        ...item,
+        codeLabel: displayCode(item.mard, item.coco),
+        countText: item.count < lowStockTarget
+          ? `当前 ${item.count} · 需补 ${lowStockTarget - item.count}`
+          : `当前 ${item.count} · 已达目标`,
+      };
       const insertIndex = summary.lowStockItems.findIndex((current) =>
-        item.count < current.count || (item.count === current.count && compareInventoryByMard(item, current) < 0),
+        lowStockRow.count < current.count || (lowStockRow.count === current.count && compareInventoryByMard(lowStockRow, current) < 0),
       );
       if (insertIndex === -1) {
-        summary.lowStockItems.push(item);
+        summary.lowStockItems.push(lowStockRow);
       } else {
-        summary.lowStockItems.splice(insertIndex, 0, item);
+        summary.lowStockItems.splice(insertIndex, 0, lowStockRow);
       }
       if (summary.lowStockItems.length > lowStockPreviewLimit) {
         summary.lowStockItems.length = lowStockPreviewLimit;
@@ -3864,12 +3875,10 @@ export default function App() {
                       {lowStockItems.map((item) => (
                         <View key={item.id} style={styles.lowStockItem}>
                           <Text style={styles.lowStockCode} numberOfLines={1} adjustsFontSizeToFit>
-                            {displayCode(item.mard, item.coco)}
+                            {item.codeLabel}
                           </Text>
                           <Text style={styles.lowStockCount} numberOfLines={1} adjustsFontSizeToFit>
-                            {item.count < lowStockTarget
-                              ? `当前 ${item.count} · 需补 ${lowStockTarget - item.count}`
-                              : `当前 ${item.count} · 已达目标`}
+                            {item.countText}
                           </Text>
                         </View>
                       ))}

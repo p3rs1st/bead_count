@@ -51,7 +51,7 @@ const checks: Check[] = [
       "summarizeInventory uses one inventory.forEach pass",
       "activeInventorySummary is memoized by active inventory and low-stock target",
       "totalBeads, lowStockItems, lowStockTotal, lowStockReplenishTotal, and inventoryFilterCounts read from activeInventorySummary",
-      "lowStockItems keeps only the visible preview window while lowStockReplenishRows keeps the full refill list",
+      "lowStockItems keeps only precomputed visible preview rows while lowStockReplenishRows keeps the full refill list",
       "buildFilteredInventorySummary returns filtered items, total, and search label in one pass",
       "filteredInventory, inventorySearchLabel, and filteredInventoryTotal read from filteredInventorySummary",
     ],
@@ -108,6 +108,11 @@ assertIncludes(appSource, "summary.filterCounts.empty += 1;", "inventory summary
 assertIncludes(appSource, "summary.filterCounts.low += 1;", "inventory summary helper");
 assertIncludes(appSource, "summary.filterCounts.enough += 1;", "inventory summary helper");
 assertIncludes(appSource, "const lowStockPreviewLimit = 6;", "inventory summary helper");
+assertIncludes(appSource, "type LowStockPreviewRow = AccountData['inventory'][number] & {", "inventory summary helper");
+assertIncludes(appSource, "lowStockItems: [] as LowStockPreviewRow[],", "inventory summary helper");
+assertIncludes(appSource, "const lowStockRow = {", "low stock preview display rows");
+assertIncludes(appSource, "codeLabel: displayCode(item.mard, item.coco),", "low stock preview display rows");
+assertIncludes(appSource, "countText: item.count < lowStockTarget", "low stock preview display rows");
 assertIncludes(appSource, "const insertIndex = summary.lowStockItems.findIndex((current) =>", "inventory summary helper");
 assertIncludes(appSource, "if (summary.lowStockItems.length > lowStockPreviewLimit)", "inventory summary helper");
 assertIncludes(appSource, "summary.lowStockReplenishRows.push(item);", "inventory summary helper");
@@ -129,6 +134,8 @@ assertIncludes(appSource, "() => buildFilteredInventorySummary(", "filtered inve
 assertIncludes(appSource, "const filteredInventory = filteredInventorySummary.items;", "filtered inventory summary");
 assertIncludes(appSource, "const inventorySearchLabel = filteredInventorySummary.searchLabel;", "filtered inventory summary");
 assertIncludes(appSource, "const filteredInventoryTotal = filteredInventorySummary.total;", "filtered inventory summary");
+assertIncludes(appSource, "{item.codeLabel}", "low stock preview UI");
+assertIncludes(appSource, "{item.countText}", "low stock preview UI");
 assertIncludes(appSource, "const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;", "mapped inventory preview counts");
 assertIncludes(appSource, "const buildQueryPatternDemand = (", "query pattern demand helper");
 assertIncludes(appSource, "return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);", "query pattern demand helper");
@@ -198,6 +205,7 @@ assertExcludes(appSource, "activeData.inventory.filter((item) => item.count <= l
 assertExcludes(appSource, "activeData.inventory.filter((item) => item.count < lowStockTarget)", "repeated low-stock refill filter");
 assertExcludes(appSource, ".slice(0, 6);", "hard-coded low-stock preview slice");
 assertExcludes(appSource, ".slice(0, lowStockPreviewLimit);", "post-sort low-stock preview slice");
+assertExcludes(appSource, "{displayCode(item.mard, item.coco)}", "render-time low stock display code");
 assertExcludes(appSource, "const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);", "synchronous low-stock refill total");
 assertExcludes(appSource, "setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\\n'));", "synchronous low-stock batch generation");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, delta)", "batch preview inventory scan");
@@ -234,7 +242,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 117,
+  checkedSnippetCount: 123,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
