@@ -563,6 +563,45 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
   return summary;
 };
 
+const buildFilteredInventorySummary = (
+  inventory: AccountData['inventory'],
+  filter: InventoryFilter,
+  lowStockTarget: number,
+  normalizedMardSearch: string,
+  normalizedCocoSearch: string,
+) => {
+  const hasSearch = Boolean(normalizedMardSearch || normalizedCocoSearch);
+  const items: AccountData['inventory'] = [];
+  let total = 0;
+  let firstCocoMatch = '';
+  let firstMardMatch = '';
+  for (const item of inventory) {
+    if (!inventoryMatchesFilter(item.count, filter, lowStockTarget)) {
+      continue;
+    }
+    const mardMatches = hasSearch && normalizeMardCode(item.mard).includes(normalizedMardSearch);
+    const cocoMatches = hasSearch && normalizeCocoCode(item.coco).includes(normalizedCocoSearch);
+    if (hasSearch && !mardMatches && !cocoMatches) {
+      continue;
+    }
+    items.push(item);
+    total += item.count;
+    if (!firstCocoMatch && cocoMatches) {
+      firstCocoMatch = item.coco;
+    }
+    if (!firstMardMatch && mardMatches) {
+      firstMardMatch = item.mard;
+    }
+  }
+  return {
+    items,
+    total,
+    searchLabel: hasSearch
+      ? firstCocoMatch || firstMardMatch || (normalizedCocoSearch || normalizedMardSearch)
+      : '',
+  };
+};
+
 const summarizeAccountCardData = (data: AccountData, lowStockTarget: number) => {
   const inventorySummary = data.inventory.reduce(
     (summary, item) => {
@@ -1318,30 +1357,19 @@ export default function App() {
   const normalizedInventoryMardSearch = normalizeMardCode(inventorySearchTerm);
   const normalizedInventoryCocoSearch = normalizeCocoCode(inventorySearchTerm);
   const hasInventorySearch = Boolean(normalizedInventoryMardSearch || normalizedInventoryCocoSearch);
-  const filteredInventory = useMemo(
-    () => activeData.inventory.filter((item) => {
-      if (!inventoryMatchesFilter(item.count, inventoryFilter, lowStockTarget)) {
-        return false;
-      }
-      if (!hasInventorySearch) {
-        return true;
-      }
-      return (
-        normalizeMardCode(item.mard).includes(normalizedInventoryMardSearch) ||
-        normalizeCocoCode(item.coco).includes(normalizedInventoryCocoSearch)
-      );
-    }),
-    [activeData.inventory, inventoryFilter, lowStockTarget, hasInventorySearch, normalizedInventoryMardSearch, normalizedInventoryCocoSearch],
+  const filteredInventorySummary = useMemo(
+    () => buildFilteredInventorySummary(
+      activeData.inventory,
+      inventoryFilter,
+      lowStockTarget,
+      normalizedInventoryMardSearch,
+      normalizedInventoryCocoSearch,
+    ),
+    [activeData.inventory, inventoryFilter, lowStockTarget, normalizedInventoryMardSearch, normalizedInventoryCocoSearch],
   );
-  const inventorySearchLabel = hasInventorySearch
-    ? filteredInventory.find((item) => normalizeCocoCode(item.coco).includes(normalizedInventoryCocoSearch))?.coco ??
-      filteredInventory.find((item) => normalizeMardCode(item.mard).includes(normalizedInventoryMardSearch))?.mard ??
-      (normalizedInventoryCocoSearch || normalizedInventoryMardSearch)
-    : '';
-  const filteredInventoryTotal = useMemo(
-    () => filteredInventory.reduce((sum, item) => sum + item.count, 0),
-    [filteredInventory],
-  );
+  const filteredInventory = filteredInventorySummary.items;
+  const inventorySearchLabel = filteredInventorySummary.searchLabel;
+  const filteredInventoryTotal = filteredInventorySummary.total;
   useEffect(() => {
     setVisibleInventoryCount(inventoryListInitialVisibleCount);
   }, [activeAccountId, inventoryFilter, lowStockTarget, normalizedInventoryMardSearch, normalizedInventoryCocoSearch]);

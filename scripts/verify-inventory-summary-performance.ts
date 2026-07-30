@@ -46,11 +46,13 @@ const assertExcludes = (source: string, snippet: string, label: string) => {
 const checks: Check[] = [
   {
     id: "single-inventory-summary-pass",
-    requirement: "Always-visible inventory totals, low-stock totals, low-stock rows, and filter counts come from one memoized inventory pass.",
+    requirement: "Always-visible inventory totals, low-stock totals, low-stock rows, filter counts, and filtered inventory summary use memoized single-pass helpers.",
     evidence: [
       "summarizeInventory uses one inventory.forEach pass",
       "activeInventorySummary is memoized by active inventory and low-stock target",
       "totalBeads, lowStockItems, lowStockTotal, lowStockReplenishTotal, and inventoryFilterCounts read from activeInventorySummary",
+      "buildFilteredInventorySummary returns filtered items, total, and search label in one pass",
+      "filteredInventory, inventorySearchLabel, and filteredInventoryTotal read from filteredInventorySummary",
     ],
   },
   {
@@ -107,6 +109,16 @@ assertIncludes(appSource, "const lowStockTotal = activeInventorySummary.lowStock
 assertIncludes(appSource, "const lowStockReplenishTotal = activeInventorySummary.lowStockReplenishTotal;", "active inventory summary");
 assertIncludes(appSource, "const lowStockReplenishRows = activeInventorySummary.lowStockReplenishRows;", "active inventory summary");
 assertIncludes(appSource, "const inventoryFilterCounts = activeInventorySummary.filterCounts;", "active inventory summary");
+assertIncludes(appSource, "const buildFilteredInventorySummary = (", "filtered inventory summary helper");
+assertIncludes(appSource, "const hasSearch = Boolean(normalizedMardSearch || normalizedCocoSearch);", "filtered inventory summary helper");
+assertIncludes(appSource, "items.push(item);", "filtered inventory summary helper");
+assertIncludes(appSource, "total += item.count;", "filtered inventory summary helper");
+assertIncludes(appSource, "firstCocoMatch || firstMardMatch || (normalizedCocoSearch || normalizedMardSearch)", "filtered inventory search label");
+assertIncludes(appSource, "const filteredInventorySummary = useMemo(", "filtered inventory summary");
+assertIncludes(appSource, "() => buildFilteredInventorySummary(", "filtered inventory summary");
+assertIncludes(appSource, "const filteredInventory = filteredInventorySummary.items;", "filtered inventory summary");
+assertIncludes(appSource, "const inventorySearchLabel = filteredInventorySummary.searchLabel;", "filtered inventory summary");
+assertIncludes(appSource, "const filteredInventoryTotal = filteredInventorySummary.total;", "filtered inventory summary");
 assertIncludes(appSource, "const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;", "mapped inventory preview counts");
 assertIncludes(appSource, "const buildQueryPatternDemand = (", "query pattern demand helper");
 assertIncludes(appSource, "return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);", "query pattern demand helper");
@@ -127,6 +139,10 @@ assertIncludes(appSource, "notify('导出完整数据备份完成', `已导出 $
 assertIncludes(appSource, "const inventoryCount = getMappedInventoryCount(inventoryMap, bead);", "mapped pattern detail counts");
 assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive mapped pattern detail counts");
 assertExcludes(appSource, "activeData.inventory.reduce((sum, item) => sum + item.count, 0)", "repeated inventory total reductions");
+assertExcludes(appSource, "const filteredInventory = useMemo(\n    () => activeData.inventory.filter((item) => {", "chained filtered inventory scan");
+assertExcludes(appSource, "filteredInventory.find((item) => normalizeCocoCode(item.coco).includes(normalizedInventoryCocoSearch))", "repeated filtered inventory search label scan");
+assertExcludes(appSource, "filteredInventory.find((item) => normalizeMardCode(item.mard).includes(normalizedInventoryMardSearch))", "repeated filtered inventory search label scan");
+assertExcludes(appSource, "filteredInventory.reduce((sum, item) => sum + item.count, 0)", "repeated filtered inventory total scan");
 assertExcludes(appSource, "activeData.inventory.filter((item) => item.count <= lowStockTarget)", "repeated low-stock filter");
 assertExcludes(appSource, "activeData.inventory.filter((item) => item.count < lowStockTarget)", "repeated low-stock refill filter");
 assertExcludes(appSource, "const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);", "synchronous low-stock refill total");
@@ -146,7 +162,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 46,
+  checkedSnippetCount: 56,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
