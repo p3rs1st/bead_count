@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T11:34:32.037Z",
+  "generatedAt": "2026-07-30T11:42:26.634Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5c4e3d3a4dac4f68031bb5aa3084c852574d7bc308dca18c9f3fe1cdd11b2e92"
+      "sha256": "47068993abf25ff5fade090498d686712930957c1cb52a0136007067016c4f30"
     },
     {
       "file": "App.tsx",
-      "sha256": "cd6f112b19b6ed877bdb569382cc21c889e7511af56f3d74a02c1f8cdb2799be"
+      "sha256": "57d75d54544d86865c5b0788357c0ed01823a865a9a00bc59fa41d9288f1e362"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33112,
+      "bytes": 33949,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31579,
+      "bytes": 33633,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35091,
+      "bytes": 35096,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31100,
+      "bytes": 31099,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29250,
+      "bytes": 29253,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 128152,
+      "bytes": 126743,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68114,
+      "bytes": 73285,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 77613,
+      "bytes": 80852,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456387,
+      "bytes": 464044,
       "width": 1081,
       "height": 1999
     },
@@ -187,7 +187,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 63051,
+      "bytes": 61098,
       "width": 1081,
       "height": 1999
     }
@@ -1029,7 +1029,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 105
+        "sourceCheckCount": 108
       },
       {
         "id": "account-mutating-actions",

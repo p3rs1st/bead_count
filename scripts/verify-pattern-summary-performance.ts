@@ -78,6 +78,7 @@ const checks: Check[] = [
       "patternMatchesFilterFromMap takes the shared inventory map",
       "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
       "combined shortage, selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
+      "pattern cards use a lightweight summary instead of building full shortage rows in render",
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
       "deduct dialog preparation builds preview and shortage rows through a yielding helper after busy state is visible",
       "combined shortage fill builds batch text through a yielding helper after busy state is visible",
@@ -159,7 +160,9 @@ assertIncludes(appSource, "const buildPatternShortageBatchInputResponsive = asyn
 assertIncludes(appSource, "await runBusy('生成缺口', async () =>", "responsive fill-shortage action");
 assertIncludes(appSource, "const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);", "responsive fill-shortage action");
 assertIncludes(appSource, "onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}", "pattern action shortage reuse");
-assertIncludes(appSource, "const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];", "pattern card shortage preview");
+assertIncludes(appSource, "const summarizePatternCardFromMap = (pattern: Pattern, inventoryMap: Map<string, number>) =>", "lightweight pattern card summary");
+assertIncludes(appSource, "const cardSummary = summarizePatternCardFromMap(pattern, activeInventoryCountMap);", "lightweight pattern card summary");
+assertIncludes(appSource, "cardSummary.shortageCount && cardSummary.firstShortage", "lightweight pattern card summary");
 assertExcludes(appSource, "setBatchCodes(filteredPatternCombinedShortage.rows.map((item) => `${item.mard} ${item.coco} ${item.missing}`).join('\\n'));", "synchronous combined shortage action");
 assertExcludes(appSource, "setBatchCodes(shortage.map((item) => `${item.bead.mard} ${item.bead.coco} ${item.missing}`).join('\\n'));", "synchronous fill-shortage action");
 assertExcludes(appSource, "patternMatchesFilter(pattern, 'ready', activeData.inventory)", "active pattern filter counts");
@@ -167,6 +170,7 @@ assertExcludes(appSource, "patternMatchesFilter(pattern, patternFilter, activeDa
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, selectedPattern.beads)", "selected pattern summary");
 assertExcludes(appSource, "const selectedPatternSummary = useMemo(() => {", "synchronous selected pattern summary");
 assertExcludes(appSource, "sortPatternBeadsByMard(selectedPattern.beads).map", "synchronous selected pattern detail rows");
+assertExcludes(appSource, "const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];", "synchronous pattern card shortage preview");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, patternAction.beads)", "pattern action shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, item)", "combined shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, bead)", "pattern action preview");

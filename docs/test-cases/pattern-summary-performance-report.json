@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T11:34:31.184Z",
+  "generatedAt": "2026-07-30T11:42:25.769Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "b0a241f1ff85119bfa406f1531fab99ae411546b69a86e0d8691460749f4eab7"
+      "sha256": "9c81714b987117300cf42d9d74253129fee890ed318b1d435088b41a570000ff"
     },
     {
       "file": "App.tsx",
-      "sha256": "cd6f112b19b6ed877bdb569382cc21c889e7511af56f3d74a02c1f8cdb2799be"
+      "sha256": "57d75d54544d86865c5b0788357c0ed01823a865a9a00bc59fa41d9288f1e362"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -52,6 +52,7 @@
         "patternMatchesFilterFromMap takes the shared inventory map",
         "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
         "combined shortage, selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
+        "pattern cards use a lightweight summary instead of building full shortage rows in render",
         "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
         "deduct dialog preparation builds preview and shortage rows through a yielding helper after busy state is visible",
         "combined shortage fill builds batch text through a yielding helper after busy state is visible",

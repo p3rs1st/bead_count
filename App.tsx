@@ -223,6 +223,25 @@ const getPatternShortageFromMap = (inventoryMap: Map<string, number>, beads: Pat
     })
     .filter((item) => item.missing > 0);
 
+const summarizePatternCardFromMap = (pattern: Pattern, inventoryMap: Map<string, number>) => {
+  let beadTotal = 0;
+  let shortageCount = 0;
+  let missingTotal = 0;
+  let firstShortage: { bead: Pattern['beads'][number]; missing: number } | null = null;
+  for (const bead of pattern.beads) {
+    beadTotal += bead.count;
+    const missing = Math.max(0, bead.count - getMappedInventoryCount(inventoryMap, bead));
+    if (missing > 0) {
+      shortageCount += 1;
+      missingTotal += missing;
+      if (!firstShortage || compareMardCode(bead.mard, firstShortage.bead.mard) < 0) {
+        firstShortage = { bead, missing };
+      }
+    }
+  }
+  return { beadTotal, shortageCount, missingTotal, firstShortage };
+};
+
 const buildPatternActionDialogDataResponsive = async (
   pattern: Pattern,
   inventoryMap: Map<string, number>,
@@ -3670,9 +3689,7 @@ export default function App() {
                     const canDeduct = canDeductPattern(pattern);
                     const canRollback = canRollbackPattern(pattern);
                     const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
-                    const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];
-                    const missingTotal = totalMissingBeads(shortage);
-                    const patternTotal = totalPatternBeads(pattern);
+                    const cardSummary = summarizePatternCardFromMap(pattern, activeInventoryCountMap);
                     const patternSearchMatchText = hasPatternSearch
                       ? describePatternSearchMatch(
                         pattern,
@@ -3696,12 +3713,12 @@ export default function App() {
                             <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
                           ) : null}
                           {canInspect ? (
-                            <Text style={styles.itemMeta}>总用量 {patternTotal} 个</Text>
+                            <Text style={styles.itemMeta}>总用量 {cardSummary.beadTotal} 个</Text>
                           ) : null}
                           {canDeduct ? (
-                            <Text style={shortage.length ? styles.patternStockWarningText : styles.patternStockOkText}>
-                              {shortage.length
-                                ? `库存不足 ${shortage.length} 种 · 共缺 ${missingTotal} 个 · ${displayCode(shortage[0].bead.mard, shortage[0].bead.coco)} 缺 ${shortage[0].missing}`
+                            <Text style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}>
+                              {cardSummary.shortageCount && cardSummary.firstShortage
+                                ? `库存不足 ${cardSummary.shortageCount} 种 · 共缺 ${cardSummary.missingTotal} 个 · ${displayCode(cardSummary.firstShortage.bead.mard, cardSummary.firstShortage.bead.coco)} 缺 ${cardSummary.firstShortage.missing}`
                                 : '库存充足'}
                             </Text>
                           ) : null}
