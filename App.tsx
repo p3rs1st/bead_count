@@ -1546,11 +1546,13 @@ function ZoomableImage({
   uri,
   width,
   height,
+  accessibilityLabel,
   dark = false,
 }: {
   uri: string;
   width: number;
   height: number;
+  accessibilityLabel: string;
   dark?: boolean;
 }) {
   return (
@@ -1568,6 +1570,8 @@ function ZoomableImage({
         source={{ uri }}
         style={[styles.zoomableImage, { width, height }] as ImageStyle}
         resizeMode="contain"
+        accessibilityRole="image"
+        accessibilityLabel={accessibilityLabel}
       />
     </ScrollView>
   );
@@ -4378,7 +4382,14 @@ export default function App() {
                     stockStatusText,
                   }) => (
                     <View key={pattern.id} style={styles.patternCard}>
-                      {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
+                      {pattern.imageUri ? (
+                        <Image
+                          source={{ uri: pattern.imageUri }}
+                          style={styles.patternImage as ImageStyle}
+                          accessibilityRole="image"
+                          accessibilityLabel={`${pattern.name} 图纸预览图片`}
+                        />
+                      ) : null}
                       <View style={styles.patternBody}>
                         <Text style={styles.itemTitle}>{pattern.name}</Text>
                         <Text style={styles.itemMeta}>{statusMetaText}</Text>
@@ -4972,6 +4983,7 @@ export default function App() {
                   uri={selectedPattern.imageUri}
                   width={Math.max(280, windowSize.width - 32)}
                   height={260}
+                  accessibilityLabel={`${selectedPattern.name} 图纸明细图片`}
                 />
                 <Pressable
                   style={[styles.imageHintButton, isBusy && styles.disabledButton]}
@@ -5278,6 +5290,7 @@ export default function App() {
                 uri={zoomedPattern.imageUri}
                 width={windowSize.width}
                 height={Math.max(320, windowSize.height - 80)}
+                accessibilityLabel={`${zoomedPattern.name} 全屏图纸图片`}
                 dark
               />
             ) : null}

@@ -5,7 +5,7 @@ import path from "node:path";
 
 type CheckedElement = {
   line: number;
-  kind: "Pressable" | "TextInput" | "ActivityIndicator" | "progressbar";
+  kind: "Pressable" | "TextInput" | "ActivityIndicator" | "progressbar" | "Image";
   label: string;
 };
 
@@ -127,6 +127,17 @@ for (const { block, line } of blocks(/<TextInput[\s\S]*?\/>/gu)) {
   checkedElements.push({ line, kind: "TextInput", label });
 }
 
+for (const { block, line } of blocks(/<Image[\s\S]*?\/>/gu)) {
+  const label = extractLabel(block);
+  if (!label) {
+    issues.push(`${line} Image is missing an accessibilityLabel`);
+  }
+  if (!block.includes('accessibilityRole="image"')) {
+    issues.push(`${line} Image is missing accessibilityRole="image"`);
+  }
+  checkedElements.push({ line, kind: "Image", label });
+}
+
 for (const { block, line } of blocks(/<ActivityIndicator[\s\S]*?\/>/gu)) {
   const label = extractLabel(block);
   if (!label) {
@@ -153,10 +164,14 @@ const counts = checkedElements.reduce<Record<string, number>>((summary, element)
 
 assert(counts.Pressable >= 50, "interactive accessibility check must cover the main button surface");
 assert(counts.TextInput >= 12, "interactive accessibility check must cover the main input surface");
+assert(counts.Image >= 2, "interactive accessibility check must cover pattern image labels");
 assert(counts.ActivityIndicator >= 2, "interactive accessibility check must cover visible progress indicators");
 assert(counts.progressbar >= 2, "interactive accessibility check must cover startup and busy progressbar containers");
 assert(checkedDisabledPressables.length >= 60, "interactive accessibility check must cover disabled Pressable state exposure");
 assert.equal(checkedEnabledPressableExceptions.length, 1, "only the ColorCodeInput suggestion option may omit its own disabled prop");
+assert(appSource.includes('accessibilityLabel={`${pattern.name} 图纸预览图片`}'), "pattern thumbnail images must expose pattern-specific labels");
+assert(appSource.includes('accessibilityLabel={`${selectedPattern.name} 图纸明细图片`}'), "pattern detail images must expose pattern-specific labels");
+assert(appSource.includes('accessibilityLabel={`${zoomedPattern.name} 全屏图纸图片`}'), "fullscreen pattern images must expose pattern-specific labels");
 assert.deepEqual(issues, [], "interactive accessibility issues were found");
 
 const report = {
@@ -175,6 +190,7 @@ const report = {
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     "all TextInput controls expose accessibility labels and state",
+    "all pattern images expose image roles and pattern-specific accessibility labels",
     "all visible progress indicators expose accessibility labels",
     "startup and busy progress containers expose progressbar roles and polite live regions",
   ],

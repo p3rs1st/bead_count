@@ -4450,6 +4450,7 @@ assert(
   "interactive accessibility report enabled-only exception must stay limited to ColorCodeInput suggestions",
 );
 assert((interactiveAccessibilityReport.counts.TextInput ?? 0) >= 12, "interactive accessibility report must cover TextInput controls");
+assert((interactiveAccessibilityReport.counts.Image ?? 0) >= 2, "interactive accessibility report must cover pattern image labels");
 assert(
   (interactiveAccessibilityReport.counts.ActivityIndicator ?? 0) >= 2,
   "interactive accessibility report must cover visible progress indicators",
@@ -4462,6 +4463,9 @@ assert(
       "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     ) &&
     interactiveAccessibilityReport.assertions.includes("all TextInput controls expose accessibility labels and state") &&
+    interactiveAccessibilityReport.assertions.includes(
+      "all pattern images expose image roles and pattern-specific accessibility labels",
+    ) &&
     interactiveAccessibilityReport.assertions.includes("all visible progress indicators expose accessibility labels") &&
     interactiveAccessibilityReport.assertions.includes(
       "startup and busy progress containers expose progressbar roles and polite live regions",
