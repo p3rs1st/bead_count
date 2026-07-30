@@ -2114,6 +2114,10 @@ export default function App() {
   const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';
   const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
   const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
+  const zoomedPatternTitleText = zoomedPattern?.name ?? '';
+  const zoomedPatternSubtitleText = zoomedPattern
+    ? `${recognitionStatusLabel(zoomedPattern.recognitionStatus)}${zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''} · ${zoomedPattern.beads.length} 色 / ${totalPatternBeads(zoomedPattern)} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
+    : '';
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -5174,12 +5178,10 @@ export default function App() {
         <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸对话框">
           <View style={styles.zoomHeader}>
             <View style={styles.zoomTitleGroup}>
-              <Text style={styles.zoomTitle}>{zoomedPattern?.name}</Text>
+              <Text style={styles.zoomTitle}>{zoomedPatternTitleText}</Text>
               {zoomedPattern ? (
                 <Text style={styles.zoomSubtitle}>
-                  {recognitionStatusLabel(zoomedPattern.recognitionStatus)}
-                  {zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''}
-                  {` · ${zoomedPattern.beads.length} 色 / ${totalPatternBeads(zoomedPattern)} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
+                  {zoomedPatternSubtitleText}
                 </Text>
               ) : null}
             </View>
