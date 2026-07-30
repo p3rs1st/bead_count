@@ -286,6 +286,7 @@ Generated cases in `scripts/verify-core.ts`:
 
 13. Visual review verification:
    - Decodes every required desktop and mobile PNG screenshot from saved pixel data.
+   - Verifies each screenshot still matches the expected saved desktop or mobile viewport dimensions.
    - Verifies screenshots are not mostly blank white space.
    - Verifies screenshots contain visible dark detail or text and enough color variation to catch flat or empty renders.
    - Verifies desktop and mobile screenshot matrices cover the same required views.

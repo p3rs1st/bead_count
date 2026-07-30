@@ -1,5 +1,31 @@
 {
-  "generatedAt": "2026-07-30T22:13:05.755Z",
+  "generatedAt": "2026-07-30T22:19:51.275Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-visual-review.ts",
+      "sha256": "cc5e4c8f8ba6d1cfd4d6c39ad1254864959479ab5d3e4d093ddbb30551c968dd"
+    },
+    {
+      "file": "tests/web-ui.spec.ts",
+      "sha256": "f353a5cc2a99c34850bad2969ddb02a8bb47a9f21f93e7b55888db6affd8f353"
+    },
+    {
+      "file": "playwright.config.ts",
+      "sha256": "9ecc893f3e73a0343bd808c48a096896f3f472457f92a76d2920483ed430dc73"
+    }
+  ],
+  "dimensionContracts": {
+    "desktop": {
+      "width": 1280,
+      "height": 900,
+      "orientation": "landscape"
+    },
+    "mobile": {
+      "width": 1081,
+      "height": 1999,
+      "orientation": "portrait"
+    }
+  },
   "screenshots": [
     {
       "file": "docs/test-cases/ui/desktop-inventory.png",
@@ -278,6 +304,7 @@
   ],
   "assertions": [
     "all required desktop and mobile screenshots are decoded from PNG pixel data",
+    "all screenshots match the expected saved viewport dimensions for their project",
     "screenshots are not mostly blank white space",
     "screenshots contain visible dark detail or text",
     "screenshots contain enough color variation to catch flat or empty renders",

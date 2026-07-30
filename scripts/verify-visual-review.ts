@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { inflateSync } from "node:zlib";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -19,6 +20,11 @@ type ScreenshotMetric = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "visual-review-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-visual-review.ts",
+  "tests/web-ui.spec.ts",
+  "playwright.config.ts",
+] as const;
 
 const projects = ["desktop", "mobile"] as const;
 const requiredViews = [
@@ -35,6 +41,21 @@ const requiredViews = [
 ] as const;
 
 const pngSignature = "89504e470d0a1a0a";
+const dimensionContracts: Record<
+  (typeof projects)[number],
+  { width: number; height: number; orientation: "landscape" | "portrait" }
+> = {
+  desktop: { width: 1280, height: 900, orientation: "landscape" },
+  mobile: { width: 1081, height: 1999, orientation: "portrait" },
+};
+
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 const bytesPerPixel = (colorType: number) => {
   if (colorType === 2) {
@@ -133,6 +154,7 @@ const parsePng = (filePath: string) => {
 
 const analyzeScreenshot = (filePath: string, project: "desktop" | "mobile", view: string): ScreenshotMetric => {
   const image = parsePng(filePath);
+  const dimensionContract = dimensionContracts[project];
   const sampleStep = Math.max(1, Math.floor(Math.sqrt((image.width * image.height) / 12000)));
   const colorBuckets = new Set<string>();
   let sampledPixels = 0;
@@ -180,6 +202,12 @@ const analyzeScreenshot = (filePath: string, project: "desktop" | "mobile", view
     accentPixelRatio: Number((accentPixels / sampledPixels).toFixed(4)),
   };
 
+  assert.equal(metric.width, dimensionContract.width, `${metric.file} width does not match ${project} viewport evidence`);
+  assert.equal(metric.height, dimensionContract.height, `${metric.file} height does not match ${project} viewport evidence`);
+  assert(
+    dimensionContract.orientation === "landscape" ? metric.width > metric.height : metric.height > metric.width,
+    `${metric.file} orientation does not match ${project} viewport evidence`,
+  );
   assert(metric.sampledPixels > 5000, `${metric.file} has too few sampled pixels`);
   assert(metric.uniqueColorBuckets >= 12, `${metric.file} is visually too flat`);
   assert(metric.nonWhiteRatio >= 0.08, `${metric.file} is mostly blank white space`);
@@ -210,10 +238,13 @@ const byProject = projects.map((project) => ({
 
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  dimensionContracts,
   screenshots,
   byProject,
   assertions: [
     "all required desktop and mobile screenshots are decoded from PNG pixel data",
+    "all screenshots match the expected saved viewport dimensions for their project",
     "screenshots are not mostly blank white space",
     "screenshots contain visible dark detail or text",
     "screenshots contain enough color variation to catch flat or empty renders",

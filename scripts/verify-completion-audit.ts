@@ -241,6 +241,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
   "scripts/verify-disabled-state-consistency.ts",
   "scripts/verify-text-input-disabled-consistency.ts",
+  "scripts/verify-visual-review.ts",
   "scripts/verify-design-system.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/native-manual-prompts.ts",
@@ -2060,7 +2061,9 @@ const webUiRunReport = JSON.parse(readText("docs/test-cases/web-ui-run-report.js
   limitation: string;
 };
 const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-report.json")) as {
-  screenshots: Array<{ file: string; project: string; view: string }>;
+  sourceSnapshots: SourceSnapshot[];
+  dimensionContracts: Record<string, { width: number; height: number; orientation: string }>;
+  screenshots: Array<{ file: string; project: string; view: string; width: number; height: number }>;
   assertions: string[];
   limitation: string;
 };
@@ -4853,6 +4856,19 @@ assert(
   "design system limitation must keep native/manual visual gap explicit",
 );
 assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
+assertSourceSnapshotsCurrent(
+  "visual review report",
+  visualReviewReport.sourceSnapshots,
+  ["scripts/verify-visual-review.ts", "tests/web-ui.spec.ts", "playwright.config.ts"],
+);
+assert.deepEqual(
+  visualReviewReport.dimensionContracts,
+  {
+    desktop: { width: 1280, height: 900, orientation: "landscape" },
+    mobile: { width: 1081, height: 1999, orientation: "portrait" },
+  },
+  "visual review dimension contracts changed unexpectedly",
+);
 const actualUiScreenshotIds = uiArtifactReport.screenshots.map((screenshot) => `${screenshot.project}-${screenshot.view}`).sort();
 const actualUiReportIds = uiArtifactReport.reports.map((report) => `${report.project}-${report.kind}`).sort();
 const actualVisualReviewScreenshotIds = visualReviewReport.screenshots
@@ -4983,6 +4999,25 @@ assert.deepEqual(
   actualVisualReviewScreenshotIds,
   [...expectedUiScreenshotIds].sort(),
   "visual review screenshot matrix changed unexpectedly",
+);
+assert.deepEqual(
+  visualReviewReport.screenshots.map((screenshot) => ({
+    project: screenshot.project,
+    width: screenshot.width,
+    height: screenshot.height,
+  })),
+  expectedUiProjects.flatMap((project) =>
+    expectedUiViews.map(() => ({
+      project,
+      width: visualReviewReport.dimensionContracts[project].width,
+      height: visualReviewReport.dimensionContracts[project].height,
+    })),
+  ),
+  "visual review screenshot dimensions changed unexpectedly",
+);
+assert(
+  visualReviewReport.assertions.includes("all screenshots match the expected saved viewport dimensions for their project"),
+  "visual review report must assert saved viewport dimensions",
 );
 assert(
   /does not replace final human visual judgment/.test(visualReviewReport.limitation),
