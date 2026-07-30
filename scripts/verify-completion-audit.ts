@@ -10606,6 +10606,47 @@ assert(
   "real WebP detail header method coverage is missing from the Web UI test",
 );
 
+const requiredExportedSourceSnapshotKeys = [
+  "localAudit",
+  "core",
+  "recognitionResponsiveness",
+  "patternSummaryPerformance",
+  "inventorySummaryPerformance",
+  "accountSummaryPerformance",
+  "webUiRun",
+  "uiArtifacts",
+  "visualReview",
+  "interactionFeedback",
+  "interactiveAccessibility",
+  "testEvidenceIntegrity",
+  "disabledStateConsistency",
+  "textInputDisabledConsistency",
+  "designSystem",
+  "manualPlan",
+  "manualPlanNegative",
+  "nativeManualRunbook",
+  "nativeManualHandoff",
+  "nativeManualEvidenceGaps",
+  "nativeManualExecutionQueue",
+  "nativeManualCaptureCommands",
+  "nativeManualExecutionQueueNegative",
+  "nativeManualResultDraft",
+  "nativeManualResultCandidateInit",
+  "nativeManualResultApply",
+  "nativeManualResultReadiness",
+  "nativeManualResultReadinessNegative",
+  "nativeManualResultApplyNegative",
+  "nativeUnblocker",
+  "nativeDeviceEvidence",
+  "nativeFixtureStaging",
+  "nativeAppLaunchPrep",
+  "nativeCaseEvidenceCapture",
+  "nativeCaseEvidenceNegative",
+  "nativeCaseEvidenceQueuePreflight",
+  "nativeNotesTemplates",
+  "nativeReadiness",
+] as const;
+
 const report = {
   generatedAt: new Date().toISOString(),
   completionAchieved: blockerCount === 0,
@@ -10655,6 +10696,7 @@ const report = {
       accountSummaryPerformance: accountSummaryPerformanceReport.sourceSnapshots,
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
+      visualReview: visualReviewReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
       interactiveAccessibility: interactiveAccessibilityReport.sourceSnapshots,
       testEvidenceIntegrity: testEvidenceIntegrityReport.sourceSnapshots,
@@ -10680,6 +10722,8 @@ const report = {
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
       nativeCaseEvidenceCapture: nativeCaseEvidenceCaptureReport.sourceSnapshots,
+      nativeCaseEvidenceNegative: nativeCaseEvidenceNegativeReport.sourceSnapshots,
+      nativeCaseEvidenceQueuePreflight: nativeCaseEvidenceQueuePreflightReport.sourceSnapshots,
       nativeNotesTemplates: nativeNotesTemplateReport.sourceSnapshots,
       nativeReadiness: nativeReadinessReport.sourceSnapshots,
     },
@@ -10948,6 +10992,12 @@ const report = {
     ? "The goal is not complete yet. Automated Web/core/static coverage is strong, but native runtime and manual visual/gesture validation remain unfinished."
     : "All objective requirements are covered by current evidence.",
 };
+
+assert.deepEqual(
+  Object.keys(report.verifiedArtifacts.sourceSnapshots).sort(),
+  [...requiredExportedSourceSnapshotKeys].sort(),
+  "completion audit report must export every verified report source snapshot set",
+);
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
