@@ -2072,6 +2072,9 @@ export default function App() {
     const rollbackColorCount = rollbackPatternTarget.deductedDeltas?.length || rollbackPatternTarget.beads.length;
     return `将恢复该图纸上次实际扣减的库存，预计涉及 ${rollbackColorCount} 色。`;
   }, [rollbackPatternTarget]);
+  const rollbackPatternConfirmText = rollbackPatternTarget
+    ? `确认回退「${rollbackPatternTarget.name}」？`
+    : '';
   const deletePatternTarget = deletePatternId ? activePatternById.get(deletePatternId) ?? null : null;
   const deletePatternImpactText = useMemo(() => {
     if (!deletePatternTarget) {
@@ -2079,6 +2082,9 @@ export default function App() {
     }
     return `将删除 ${deletePatternTarget.beads.length} 色图纸用量；库存数量不会扣减或回退。`;
   }, [deletePatternTarget]);
+  const deletePatternConfirmText = deletePatternTarget
+    ? `确认删除「${deletePatternTarget.name}」？`
+    : '';
   const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;
   const visibleSelectedPatternRows = useMemo(
     () => selectedPatternDetail ? selectedPatternDetail.rows.slice(0, visiblePatternDetailCount) : [],
@@ -2142,6 +2148,9 @@ export default function App() {
   const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
   const deleteAccountImpactText = deleteAccountData && deleteAccountSummary
     ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountSummary.totalBeads} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountSummary.patternSummary.beadTotal} 个图纸用量。`
+    : '';
+  const deleteAccountConfirmText = deleteAccountTarget
+    ? `确认删除「${deleteAccountTarget.name}」？该账号的库存和图纸记录会一并删除。`
     : '';
   const accountSearchTerm = accountSearch.trim();
   const normalizedAccountNameSearch = accountSearchTerm.toLowerCase();
@@ -5082,7 +5091,7 @@ export default function App() {
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="回退图纸确认对话框">
             <Text style={styles.dialogTitle}>回退图纸库存</Text>
-            <Text style={styles.dialogBody}>确认回退「{rollbackPatternTarget?.name}」？</Text>
+            <Text style={styles.dialogBody}>{rollbackPatternConfirmText}</Text>
             {rollbackPatternImpactText ? <Text style={styles.note}>{rollbackPatternImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
@@ -5114,7 +5123,7 @@ export default function App() {
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框">
             <Text style={styles.dialogTitle}>删除图纸</Text>
-            <Text style={styles.dialogBody}>确认删除「{deletePatternTarget?.name}」？</Text>
+            <Text style={styles.dialogBody}>{deletePatternConfirmText}</Text>
             {deletePatternImpactText ? <Text style={styles.note}>{deletePatternImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
@@ -5146,7 +5155,7 @@ export default function App() {
         <View style={styles.dialogBackdrop}>
           <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框">
             <Text style={styles.dialogTitle}>删除账号</Text>
-            <Text style={styles.dialogBody}>确认删除「{deleteAccountTarget?.name}」？该账号的库存和图纸记录会一并删除。</Text>
+            <Text style={styles.dialogBody}>{deleteAccountConfirmText}</Text>
             {deleteAccountImpactText ? <Text style={styles.note}>{deleteAccountImpactText}</Text> : null}
             <View style={styles.dialogActions}>
               <Pressable
