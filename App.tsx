@@ -2211,6 +2211,9 @@ export default function App() {
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
+  const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
+    ? '补齐当前筛选缺口'
+    : '当前筛选无需补货';
   const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isInventoryExportDisabled = isBusy;
   const isBackupExportDisabled = isBusy;
@@ -4409,7 +4412,7 @@ export default function App() {
                 onPress={fillFilteredPatternShortageToBatch}
               >
                 <Text style={[styles.secondaryButtonText, isFilteredPatternShortageFillDisabled && styles.disabledButtonText]}>
-                  补齐当前筛选缺口
+                  {filteredPatternShortageFillText}
                 </Text>
               </Pressable>
             ) : null}

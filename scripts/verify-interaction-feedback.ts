@@ -272,6 +272,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     onPressSnippet: "onPress={fillFilteredPatternShortageToBatch}",
     handlerSnippets: [
       "const fillFilteredPatternShortageToBatch = async () => {\n    if (isActionBlockedByBusy())",
+      "const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount",
+      ": '当前筛选无需补货';",
+      "{filteredPatternShortageFillText}",
       "await runBusy('生成筛选缺口', async () =>",
       "const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);",
       "notify(\n        '已填入筛选缺口',",
