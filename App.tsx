@@ -77,6 +77,7 @@ const queryPatternDemandPreviewLimit = 2;
 const patternActionPreviewLimit = 4;
 const patternActionShortagePreviewLimit = 5;
 const batchImpactPreviewLimit = 3;
+const lowStockPreviewLimit = 6;
 const inventoryListInitialVisibleCount = 48;
 const inventoryListVisibleBatchSize = 48;
 const patternListInitialVisibleCount = 10;
@@ -626,16 +627,23 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
     if (item.count <= lowStockTarget) {
       summary.lowStockTotal += 1;
       summary.lowStockReplenishTotal += Math.max(0, lowStockTarget - item.count);
-      summary.lowStockItems.push(item);
+      const insertIndex = summary.lowStockItems.findIndex((current) =>
+        item.count < current.count || (item.count === current.count && compareInventoryByMard(item, current) < 0),
+      );
+      if (insertIndex === -1) {
+        summary.lowStockItems.push(item);
+      } else {
+        summary.lowStockItems.splice(insertIndex, 0, item);
+      }
+      if (summary.lowStockItems.length > lowStockPreviewLimit) {
+        summary.lowStockItems.length = lowStockPreviewLimit;
+      }
       if (item.count < lowStockTarget) {
         summary.lowStockReplenishRows.push(item);
       }
     }
   });
 
-  summary.lowStockItems = summary.lowStockItems
-    .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right))
-    .slice(0, 6);
   summary.lowStockReplenishRows = summary.lowStockReplenishRows
     .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right));
   return summary;

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T13:45:07.293Z",
+  "generatedAt": "2026-07-30T13:51:36.688Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "df286a9da23878d0e5a48f3b60e42f6473ecd6bb326292bd3add05e373b74c88"
+      "sha256": "d8c27832ec6950b261f92777b2dfcf5c981d8cbd84e74f81dd306a4a144b0357"
     },
     {
       "file": "App.tsx",
-      "sha256": "da9250a8b67698a0321bd2f19cba6883df3763b085fa0f9f6a0d34323f57bf73"
+      "sha256": "6a66ce2aa8463498d362f82b7bfc0a89c358919b714f8e83512d2d0b95169b21"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
@@ -27,6 +27,7 @@
         "summarizeInventory uses one inventory.forEach pass",
         "activeInventorySummary is memoized by active inventory and low-stock target",
         "totalBeads, lowStockItems, lowStockTotal, lowStockReplenishTotal, and inventoryFilterCounts read from activeInventorySummary",
+        "lowStockItems keeps only the visible preview window while lowStockReplenishRows keeps the full refill list",
         "buildFilteredInventorySummary returns filtered items, total, and search label in one pass",
         "filteredInventory, inventorySearchLabel, and filteredInventoryTotal read from filteredInventorySummary"
       ]
@@ -71,6 +72,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 73,
+  "checkedSnippetCount": 78,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
