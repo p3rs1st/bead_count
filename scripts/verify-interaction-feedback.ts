@@ -129,6 +129,50 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     ],
   },
   {
+    id: "batch-palette-fill",
+    label: "填入常用色卡到批量输入",
+    anchorSnippet: "accessibilityLabel={`填入${collection.label}到批量输入`}",
+    onPressSnippet: "onPress={() => fillCollectionToBatch(collection.id)}",
+    handlerSnippets: [
+      "const fillCollectionToBatch = async (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('填入色卡', async () =>",
+      "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
+      "notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "batch palette shortcut fills all MARD/COCO rows",
+          "batch palette shortcut closes pending color suggestions",
+        ],
+      },
+    ],
+  },
+  {
+    id: "low-stock-replenishment-fill",
+    label: "填入低库存补货到批量输入",
+    anchorSnippet: 'accessibilityLabel="填入低库存补货到批量输入"',
+    onPressSnippet: "onPress={fillLowStockToBatch}",
+    handlerSnippets: [
+      "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('生成补库存', async () =>",
+      "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
+      "notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`, 'info');",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
+        checkedItems: [
+          "low stock warning can generate replenishment batch rows",
+          "low stock replenishment notice summarizes target and total amount",
+          "low stock replenishment notice shows inventory total after replenishment",
+          "low stock replenishment action exposes an explicit batch-fill label",
+        ],
+      },
+    ],
+  },
+  {
     id: "excel-import",
     label: "导入 Excel 库存增删记录",
     anchorSnippet: 'accessibilityLabel="导入 Excel 库存增删记录"',
@@ -179,6 +223,50 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     ],
   },
   {
+    id: "filtered-pattern-shortage-fill",
+    label: "填入当前筛选图纸合并缺口到批量输入",
+    anchorSnippet: 'accessibilityLabel="填入当前筛选图纸合并缺口到批量输入"',
+    onPressSnippet: "onPress={fillFilteredPatternShortageToBatch}",
+    handlerSnippets: [
+      "const fillFilteredPatternShortageToBatch = async () => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('生成筛选缺口', async () =>",
+      "const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);",
+      "notify(\n        '已填入筛选缺口',",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "combined pattern shortage can be copied into batch inventory input",
+          "combined pattern shortage copy returns to inventory batch input",
+          "combined pattern shortage copy notice summarizes filtered pattern count and missing bead total",
+          "combined pattern shortage copy notice shows inventory total after filling shortage",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pattern-detail-open",
+    label: "打开图纸明细",
+    anchorSnippet: "accessibilityLabel={`${pattern.name} 明细`}",
+    onPressSnippet: "onPress={() => openSelectedPattern(pattern)}",
+    handlerSnippets: [
+      "const openSelectedPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
+      "const opened = await runBusy('准备明细', async () =>",
+      "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "pattern detail action entry through UI",
+          "pattern detail modal exposes a stable label",
+          "pattern detail rows show current stock and shortage",
+        ],
+      },
+    ],
+  },
+  {
     id: "pattern-deduct-entry",
     label: "图纸扣减入口",
     anchorSnippet: "accessibilityLabel={`${pattern.name} 扣减`}",
@@ -196,6 +284,29 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         checkedItems: [
           "pattern deduct shows busy state while local persistence is pending",
           "pattern deduct completion summarizes affected colors and bead totals",
+        ],
+      },
+    ],
+  },
+  {
+    id: "pattern-shortage-fill",
+    label: "填入图纸缺口到批量输入",
+    anchorSnippet: 'accessibilityLabel="填入图纸缺口到批量输入"',
+    onPressSnippet: "onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}",
+    handlerSnippets: [
+      "const fillShortageToBatch = async (pattern: Pattern, precomputedShortage?: PatternShortageRows) => {\n    if (isActionBlockedByBusy())",
+      "await runBusy('生成缺口', async () =>",
+      "const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);",
+      "notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageTotal} 个。`, 'info');",
+    ],
+    reportEvidence: [
+      {
+        reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
+        checkedItems: [
+          "shortage can be copied into batch inventory input",
+          "shortage copy closes dialog and returns to inventory batch input",
+          "shortage copy notice summarizes pattern name and total missing bead count",
+          "shortage copy notice shows inventory total after filling shortage",
         ],
       },
     ],

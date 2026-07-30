@@ -1641,9 +1641,14 @@ const expectedInteractionFeedbackContractIds = [
 const expectedLongActionEntryPointIds = [
   "single-inventory-apply",
   "batch-inventory-apply",
+  "batch-palette-fill",
+  "low-stock-replenishment-fill",
   "excel-import",
   "pattern-import",
+  "filtered-pattern-shortage-fill",
+  "pattern-detail-open",
   "pattern-deduct-entry",
+  "pattern-shortage-fill",
   "pattern-rerun-recognition",
   "pattern-rollback",
   "pattern-export",
@@ -10311,6 +10316,7 @@ const report = {
     webVisualReviewScreenshots: webVisualReviewReport.review.screenshotCount,
     webVisualReviewLimitation: webVisualReviewReport.limitation,
     interactionFeedbackContracts: interactionFeedbackReport.contracts.length,
+    interactionFeedbackLongActionEntryPoints: interactionFeedbackReport.longActionEntryPoints.length,
     interactionFeedbackLimitation: interactionFeedbackReport.limitation,
     interactiveAccessibility: {
       checkedElementCount: interactiveAccessibilityReport.checkedElementCount,

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-30T19:45:29.061Z",
+  "generatedAt": "2026-07-30T19:52:17.179Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "b010662bf30364d92f1d6b96c4fd7f8c8bd716495d78ed7940ae7b8651727c1f"
+      "sha256": "73b508b295f93412b59d613fd93dfc8c86b828b0b171fd6575cf4bd14a329a3e"
     },
     {
       "file": "App.tsx",
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 79,
+      "sourceCheckCount": 98,
       "reportEvidence": [
         {
           "reports": [
@@ -470,6 +470,44 @@
       ]
     },
     {
+      "id": "batch-palette-fill",
+      "label": "填入常用色卡到批量输入",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "batch palette shortcut fills all MARD/COCO rows",
+            "batch palette shortcut closes pending color suggestions"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "low-stock-replenishment-fill",
+      "label": "填入低库存补货到批量输入",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-direct-actions-report.json",
+            "mobile-direct-actions-report.json"
+          ],
+          "checkedItems": [
+            "low stock warning can generate replenishment batch rows",
+            "low stock replenishment notice summarizes target and total amount",
+            "low stock replenishment notice shows inventory total after replenishment",
+            "low stock replenishment action exposes an explicit batch-fill label"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
       "id": "excel-import",
       "label": "导入 Excel 库存增删记录",
       "sourceCheckCount": 8,
@@ -526,6 +564,45 @@
       ]
     },
     {
+      "id": "filtered-pattern-shortage-fill",
+      "label": "填入当前筛选图纸合并缺口到批量输入",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "combined pattern shortage can be copied into batch inventory input",
+            "combined pattern shortage copy returns to inventory batch input",
+            "combined pattern shortage copy notice summarizes filtered pattern count and missing bead total",
+            "combined pattern shortage copy notice shows inventory total after filling shortage"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-detail-open",
+      "label": "打开图纸明细",
+      "sourceCheckCount": 7,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "pattern detail action entry through UI",
+            "pattern detail modal exposes a stable label",
+            "pattern detail rows show current stock and shortage"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
       "sourceCheckCount": 9,
@@ -538,6 +615,26 @@
           "checkedItems": [
             "pattern deduct shows busy state while local persistence is pending",
             "pattern deduct completion summarizes affected colors and bead totals"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "pattern-shortage-fill",
+      "label": "填入图纸缺口到批量输入",
+      "sourceCheckCount": 8,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-pattern-actions-report.json",
+            "mobile-pattern-actions-report.json"
+          ],
+          "checkedItems": [
+            "shortage can be copied into batch inventory input",
+            "shortage copy closes dialog and returns to inventory batch input",
+            "shortage copy notice summarizes pattern name and total missing bead count",
+            "shortage copy notice shows inventory total after filling shortage"
           ],
           "reportCount": 2
         }
