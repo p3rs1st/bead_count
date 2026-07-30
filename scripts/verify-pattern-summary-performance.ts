@@ -84,7 +84,7 @@ const checks: Check[] = [
       "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
       "pattern cards use a lightweight summary instead of building full shortage rows in render",
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
-      "deduct dialog preparation builds visible preview rows and shortage rows through a yielding helper after busy state is visible",
+      "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
       "combined shortage fill builds batch text through a yielding helper after busy state is visible",
       "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
       "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths",
@@ -178,10 +178,16 @@ assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, s
 assertIncludes(appSource, "const buildPatternActionDialogDataResponsive = async (", "responsive pattern action dialog helper");
 assertIncludes(appSource, "const current = getMappedInventoryCount(inventoryMap, bead);", "pattern action dialog helper");
 assertIncludes(appSource, "const previewRows: PatternActionPreview['previewRows'] = [];", "pattern action dialog helper");
+assertIncludes(appSource, "const shortagePreviewRows: PatternShortageRows = [];", "pattern action dialog helper");
 assertIncludes(appSource, "if (previewRows.length < patternActionPreviewLimit)", "pattern action dialog helper");
 assertIncludes(appSource, "hiddenRowCount: Math.max(0, sortedBeads.length - previewRows.length),", "pattern action dialog helper");
-assertIncludes(appSource, "shortage.push({ bead, available: current, missing });", "pattern action dialog helper");
+assertIncludes(appSource, "if (shortagePreviewRows.length < patternActionShortagePreviewLimit)", "pattern action dialog helper");
+assertIncludes(appSource, "shortagePreviewRows.push(shortageRow);", "pattern action dialog helper");
+assertIncludes(appSource, "shortageCount: shortage.length,", "pattern action dialog helper");
+assertIncludes(appSource, "hiddenShortageCount: Math.max(0, shortage.length - shortagePreviewRows.length),", "pattern action dialog helper");
 assertIncludes(appSource, "const patternActionShortage = patternActionData?.shortage ?? [];", "precomputed pattern action shortage");
+assertIncludes(appSource, "const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];", "precomputed pattern action shortage preview");
+assertIncludes(appSource, "const patternActionShortageCount = patternActionData?.shortageCount ?? 0;", "precomputed pattern action shortage count");
 assertIncludes(appSource, "const patternActionPreview = patternActionData?.preview ?? null;", "precomputed pattern action preview");
 assertIncludes(appSource, "await runBusy('准备扣减', async () =>", "responsive pattern action dialog preparation");
 assertIncludes(appSource, "const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive pattern action dialog preparation");
@@ -225,6 +231,8 @@ assertIncludes(appSource, "const accountCardSummaries = useMemo(() => {", "accou
 assertExcludes(appSource, "const rows: PatternActionPreview['rows'] = [];", "full pattern action preview rows");
 assertExcludes(appSource, "patternActionPreview.rows.slice(0, patternActionPreviewLimit)", "full pattern action preview rows");
 assertExcludes(appSource, "patternActionPreview.rows.length - patternActionPreviewLimit", "full pattern action preview rows");
+assertExcludes(appSource, "patternActionShortage.slice(0, patternActionShortagePreviewLimit)", "full pattern action shortage preview rows");
+assertExcludes(appSource, "{patternActionShortage.length ? (", "render-time pattern action shortage length");
 assertIncludes(appSource, "visibleAccounts.forEach(({ account }) => {", "account list summary");
 assertIncludes(appSource, "summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));", "account list summary");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget]);", "account list summary");
@@ -254,7 +262,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 107,
+  checkedSnippetCount: 115,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

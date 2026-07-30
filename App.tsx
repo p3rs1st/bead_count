@@ -146,6 +146,8 @@ type PatternActionPreview = {
 type PatternActionDialogData = {
   patternId: string;
   shortage: PatternShortageRows;
+  shortagePreviewRows: PatternShortageRows;
+  shortageCount: number;
   shortageTotal: number;
   afterRefillTotal: number;
   hiddenShortageCount: number;
@@ -421,6 +423,7 @@ const buildPatternActionDialogDataResponsive = async (
   const sortedBeads = sortPatternBeadsByMard(pattern.beads);
   const previewRows: PatternActionPreview['previewRows'] = [];
   const shortage: PatternShortageRows = [];
+  const shortagePreviewRows: PatternShortageRows = [];
   let requestedTotal = 0;
   let actualDeductTotal = 0;
   let shortageTotal = 0;
@@ -445,7 +448,11 @@ const buildPatternActionDialogDataResponsive = async (
     requestedTotal += bead.count;
     actualDeductTotal += current - next;
     if (missing > 0) {
-      shortage.push({ bead, available: current, missing });
+      const shortageRow = { bead, available: current, missing };
+      shortage.push(shortageRow);
+      if (shortagePreviewRows.length < patternActionShortagePreviewLimit) {
+        shortagePreviewRows.push(shortageRow);
+      }
       shortageTotal += missing;
     }
   }
@@ -453,9 +460,11 @@ const buildPatternActionDialogDataResponsive = async (
   return {
     patternId: pattern.id,
     shortage,
+    shortagePreviewRows,
+    shortageCount: shortage.length,
     shortageTotal,
     afterRefillTotal: totalBeads + shortageTotal,
-    hiddenShortageCount: Math.max(0, shortage.length - patternActionShortagePreviewLimit),
+    hiddenShortageCount: Math.max(0, shortage.length - shortagePreviewRows.length),
     preview: {
       previewRows,
       hiddenRowCount: Math.max(0, sortedBeads.length - previewRows.length),
@@ -1813,12 +1822,14 @@ export default function App() {
   }, [deletePatternTarget]);
   const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;
   const patternActionShortage = patternActionData?.shortage ?? [];
+  const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
+  const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
   const patternActionShortageTotal = patternActionData?.shortageTotal ?? 0;
   const patternActionAfterRefillTotal = patternActionData?.afterRefillTotal ?? totalBeads;
   const hiddenPatternActionShortageCount = patternActionData?.hiddenShortageCount ?? 0;
   const patternActionPreview = patternActionData?.preview ?? null;
   const isPatternShortageFillDisabled = !patternAction || isBusy;
-  const isPatternDeductConfirmDisabled = patternActionShortage.length > 0 || !patternAction || isBusy;
+  const isPatternDeductConfirmDisabled = patternActionShortageCount > 0 || !patternAction || isBusy;
   const isPatternForceDeductDisabled = !patternAction || isBusy;
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
@@ -4647,15 +4658,15 @@ export default function App() {
                 ) : null}
               </View>
             ) : null}
-            {patternActionShortage.length ? (
+            {patternActionShortageCount ? (
               <View style={[styles.shortagePanel, styles.patternActionShortagePanel]}>
                 <Text style={styles.warningText}>
-                  库存不足 {patternActionShortage.length} 种 · 共缺 {patternActionShortageTotal} 个，可强制扣减到 0。
+                  库存不足 {patternActionShortageCount} 种 · 共缺 {patternActionShortageTotal} 个，可强制扣减到 0。
                 </Text>
                 <Text style={styles.shortageText}>
                   补齐后库存 {patternActionAfterRefillTotal} 个。
                 </Text>
-                {patternActionShortage.slice(0, patternActionShortagePreviewLimit).map((item) => (
+                {patternActionShortagePreviewRows.map((item) => (
                   <Text key={item.bead.key} style={styles.shortageText}>
                     {displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}
                   </Text>
@@ -4680,7 +4691,7 @@ export default function App() {
               >
                 <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
               </Pressable>
-              {patternActionShortage.length ? (
+              {patternActionShortageCount ? (
                 <Pressable
                   style={[styles.secondaryButton, styles.patternActionDialogButton, isPatternShortageFillDisabled && styles.disabledButton]}
                   disabled={isPatternShortageFillDisabled}
@@ -4702,7 +4713,7 @@ export default function App() {
               >
                 <Text style={[styles.primaryButtonText, isPatternDeductConfirmDisabled && styles.disabledButtonText]}>数量扣减</Text>
               </Pressable>
-              {patternActionShortage.length ? (
+              {patternActionShortageCount ? (
                 <Pressable
                   style={[styles.dangerButton, styles.patternActionDialogButton, isPatternForceDeductDisabled && styles.disabledButton]}
                   disabled={isPatternForceDeductDisabled}

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T13:51:36.403Z",
+  "generatedAt": "2026-07-30T13:58:51.667Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "d866d8433895b8c3c15de1ed12f2967c37dce51a9115ad423f53e3382a3ea7a9"
+      "sha256": "1e276a776291d1a4203afff26c30f71c087c894a04802e10d274539c96b6f5b4"
     },
     {
       "file": "App.tsx",
-      "sha256": "6a66ce2aa8463498d362f82b7bfc0a89c358919b714f8e83512d2d0b95169b21"
+      "sha256": "ce1630368fd045397bf27fa9c62a0a773158b9bde9ec944f3c79e0b3c60e32de"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -58,7 +58,7 @@
         "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
         "pattern cards use a lightweight summary instead of building full shortage rows in render",
         "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
-        "deduct dialog preparation builds visible preview rows and shortage rows through a yielding helper after busy state is visible",
+        "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
         "combined shortage fill builds batch text through a yielding helper after busy state is visible",
         "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
         "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths"
@@ -85,6 +85,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 107,
+  "checkedSnippetCount": 115,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
