@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T17:01:03.625Z",
+  "generatedAt": "2026-07-30T17:11:26.299Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "34b98061da7169493bddf04847d263425266bce855cf50ddc282dc4689598001"
+      "sha256": "821eaa7e79f1bc196c2edab64f55219cdc1922df9d43e6e572b02fb99a039e61"
     },
     {
       "file": "App.tsx",
-      "sha256": "3ae94b20e4003165f4e8ff00a2b11b55da314636f77884d8e1683baeaee1869f"
+      "sha256": "d08cdd22d4a0a5b0248f8b95339383fcb2dd7e5133dd61057785c6beb378f7df"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -1289,6 +1289,20 @@
         "checkedItem": "account list shows target-reached low-stock accounts without zero replenishment copy",
         "sourceCheckCount": 5,
         "reportCount": 2
+      },
+      {
+        "id": "data-summary-copy",
+        "requirement": "data import/export summary cards render precomputed account, inventory, pattern, low-stock, and import-target copy",
+        "reports": [
+          "desktop-report.json",
+          "mobile-report.json",
+          "desktop-backup-import-report.json",
+          "mobile-backup-import-report.json"
+        ],
+        "checkedItem": "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
+        "sourceCheckCount": 12,
+        "absentSourceCheckCount": 5,
+        "reportCount": 4
       },
       {
         "id": "account-search-match-summary",

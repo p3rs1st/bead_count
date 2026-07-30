@@ -1240,6 +1240,21 @@ const expectedLowStockTargetValidationEvidence = [
     reportCount: 2,
   },
   {
+    id: "data-summary-copy",
+    requirement: "data import/export summary cards render precomputed account, inventory, pattern, low-stock, and import-target copy",
+    reports: [
+      "desktop-report.json",
+      "mobile-report.json",
+      "desktop-backup-import-report.json",
+      "mobile-backup-import-report.json",
+    ],
+    checkedItem:
+      "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
+    sourceCheckCount: 12,
+    absentSourceCheckCount: 5,
+    reportCount: 4,
+  },
+  {
     id: "account-search-match-summary",
     requirement: "account search result cards explain whether the match came from the account name, inventory color, or pattern",
     reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],

@@ -1697,8 +1697,14 @@ export default function App() {
   const activeReadyPatternCount = activePatternSummary.ready;
   const activeShortagePatternCount = activePatternSummary.shortage;
   const activeDeductedPatternCount = activePatternSummary.deducted;
+  const activeAccountName = activeAccount?.name ?? '未选择账号';
   const headerSummaryPrimary = `${activeAccount?.name ?? '未选择账号'} · ${activeData.inventory.length} 色 · ${totalBeads} 个`;
   const headerSummaryDetail = `图纸 ${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个 · 可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张 / 已扣减 ${activeDeductedPatternCount} 张`;
+  const dataSummaryInventoryText = `${activeData.inventory.length} 色 / ${totalBeads} 个`;
+  const dataSummaryPatternUsageText = `${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个`;
+  const dataSummaryPatternStatusText = `可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;
+  const dataSummaryLowStockText = `${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`;
+  const dataImportTargetText = `导入目标：${activeAccountName}`;
   const tabSummaries: Record<Tab, { label: string; accessibilityLabel: string }> = {
     inventory: {
       label: `${activeData.inventory.length} 色`,
@@ -4406,31 +4412,31 @@ export default function App() {
             <View style={styles.dataSummaryPanel} accessibilityLabel="导入导出账号概览">
               <View>
                 <Text style={styles.batchPreviewLabel}>当前账号</Text>
-                <Text style={styles.dataSummaryTitle}>{activeAccount?.name ?? '未选择账号'}</Text>
+                <Text style={styles.dataSummaryTitle}>{activeAccountName}</Text>
               </View>
               <View style={styles.dataSummaryGrid}>
                 <View style={styles.dataSummaryItem}>
                   <Text style={styles.dataSummaryLabel}>库存规模</Text>
                   <Text style={styles.dataSummaryValue}>
-                    {activeData.inventory.length} 色 / {totalBeads} 个
+                    {dataSummaryInventoryText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
                   <Text style={styles.dataSummaryLabel}>图纸用量</Text>
                   <Text style={styles.dataSummaryValue}>
-                    {activeData.patterns.length} 张 / {activePatternBeadTotal} 个
+                    {dataSummaryPatternUsageText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
                   <Text style={styles.dataSummaryLabel}>图纸状态</Text>
                   <Text style={styles.dataSummaryValue}>
-                    可开工 {activeReadyPatternCount} 张 / 需补货 {activeShortagePatternCount} 张
+                    {dataSummaryPatternStatusText}
                   </Text>
                 </View>
                 <View style={styles.dataSummaryItem}>
                   <Text style={styles.dataSummaryLabel}>低库存</Text>
                   <Text style={styles.dataSummaryValue}>
-                    {lowStockTotal} 色 / 需补 {lowStockReplenishTotal} 个
+                    {dataSummaryLowStockText}
                   </Text>
                   <Pressable
                     style={[
@@ -4455,7 +4461,7 @@ export default function App() {
                 </View>
               </View>
               <View style={styles.dataTransferHint} accessibilityLabel="完整备份导入目标提示">
-                <Text style={styles.dataTransferHintTitle}>导入目标：{activeAccount?.name ?? '未选择账号'}</Text>
+                <Text style={styles.dataTransferHintTitle}>{dataImportTargetText}</Text>
                 <Text style={styles.dataTransferHintText}>
                   备份会合并到当前账号，其他账号不会被覆盖；同色库存按数量累加，图纸会新增到列表顶部。
                 </Text>

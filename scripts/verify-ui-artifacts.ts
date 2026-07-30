@@ -1702,6 +1702,58 @@ const accountLowStockSummaryCoverage = {
   ],
 } as const;
 
+const dataSummaryCopyCoverage = {
+  id: "data-summary-copy",
+  requirement: "data import/export summary cards render precomputed account, inventory, pattern, low-stock, and import-target copy",
+  reportChecks: [
+    {
+      report: "desktop-report.json",
+      checkedItems: [
+        "data screen shows current export and import target account summary",
+        "data screen shows current account pattern readiness summary",
+        "data screen shows current account low-stock summary",
+      ],
+    },
+    {
+      report: "mobile-report.json",
+      checkedItems: [
+        "data screen shows current export and import target account summary",
+        "data screen shows current account pattern readiness summary",
+        "data screen shows current account low-stock summary",
+      ],
+    },
+    {
+      report: "desktop-backup-import-report.json",
+      checkedItems: ["data screen explains the active backup import target before file selection"],
+    },
+    {
+      report: "mobile-backup-import-report.json",
+      checkedItems: ["data screen explains the active backup import target before file selection"],
+    },
+  ],
+  sourceChecks: [
+    "const activeAccountName = activeAccount?.name ?? '未选择账号';",
+    "const dataSummaryInventoryText = `${activeData.inventory.length} 色 / ${totalBeads} 个`;",
+    "const dataSummaryPatternUsageText = `${activeData.patterns.length} 张 / ${activePatternBeadTotal} 个`;",
+    "const dataSummaryPatternStatusText = `可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;",
+    "const dataSummaryLowStockText = `${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`;",
+    "const dataImportTargetText = `导入目标：${activeAccountName}`;",
+    "{activeAccountName}",
+    "{dataSummaryInventoryText}",
+    "{dataSummaryPatternUsageText}",
+    "{dataSummaryPatternStatusText}",
+    "{dataSummaryLowStockText}",
+    "{dataImportTargetText}",
+  ],
+  absentSourceChecks: [
+    "{activeData.inventory.length} 色 / {totalBeads} 个",
+    "{activeData.patterns.length} 张 / {activePatternBeadTotal} 个",
+    "可开工 {activeReadyPatternCount} 张 / 需补货 {activeShortagePatternCount} 张",
+    "{lowStockTotal} 色 / 需补 {lowStockReplenishTotal} 个",
+    "导入目标：{activeAccount?.name ?? '未选择账号'}",
+  ],
+} as const;
+
 const accountSearchMatchCoverage = {
   id: "account-search-match-summary",
   requirement: "account search result cards explain whether the match came from the account name, inventory color, or pattern",
@@ -2218,8 +2270,10 @@ const summary = {
       id: string;
       requirement: string;
       reports: string[];
-      checkedItem: string;
+      checkedItem?: string;
+      checkedItems?: string[];
       sourceCheckCount: number;
+      absentSourceCheckCount?: number;
       reportCount: number;
     }>,
     featureEntries: [] as Array<{
@@ -2596,6 +2650,38 @@ summary.interactionEvidence.lowStockTargetValidation.push({
   checkedItem: accountLowStockSummaryCoverage.checkedItem,
   sourceCheckCount: accountLowStockSummaryCoverage.sourceChecks.length,
   reportCount: accountLowStockSummaryCoverage.reports.length,
+});
+
+for (const sourceCheck of dataSummaryCopyCoverage.sourceChecks) {
+  assert(
+    appSource.includes(sourceCheck),
+    `${dataSummaryCopyCoverage.id} source check is missing: ${sourceCheck}`,
+  );
+}
+for (const absentSourceCheck of dataSummaryCopyCoverage.absentSourceChecks) {
+  assert(
+    !appSource.includes(absentSourceCheck),
+    `${dataSummaryCopyCoverage.id} source check should be absent: ${absentSourceCheck}`,
+  );
+}
+for (const reportCheck of dataSummaryCopyCoverage.reportChecks) {
+  const report = reportByFileName.get(reportCheck.report);
+  assert(report, `${dataSummaryCopyCoverage.id} report is missing: ${reportCheck.report}`);
+  for (const checkedItem of reportCheck.checkedItems) {
+    assert(
+      report.checked?.includes(checkedItem),
+      `${reportCheck.report} does not include data summary copy coverage: ${checkedItem}`,
+    );
+  }
+}
+summary.interactionEvidence.lowStockTargetValidation.push({
+  id: dataSummaryCopyCoverage.id,
+  requirement: dataSummaryCopyCoverage.requirement,
+  reports: dataSummaryCopyCoverage.reportChecks.map((reportCheck) => reportCheck.report),
+  checkedItem: dataSummaryCopyCoverage.reportChecks.flatMap((reportCheck) => reportCheck.checkedItems).join(' | '),
+  sourceCheckCount: dataSummaryCopyCoverage.sourceChecks.length,
+  absentSourceCheckCount: dataSummaryCopyCoverage.absentSourceChecks.length,
+  reportCount: dataSummaryCopyCoverage.reportChecks.length,
 });
 
 for (const sourceCheck of accountSearchMatchCoverage.sourceChecks) {
