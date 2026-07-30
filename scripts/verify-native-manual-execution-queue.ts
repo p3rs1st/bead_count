@@ -88,10 +88,7 @@ const CANDIDATE_SKELETON_FILE = "docs/test-cases/manual-native-results.completed
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/native-fixture-staging-report.json",
-  "docs/test-cases/native-manual-result-draft-report.json",
-  "docs/test-cases/native-manual-evidence-gaps-report.json",
-  "docs/test-cases/native-manual-handoff-report.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
 
 const readJson = <T>(relativePath: string) =>

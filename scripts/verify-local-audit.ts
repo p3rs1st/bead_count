@@ -314,6 +314,13 @@ const steps: Step[] = [
     requiredArtifacts: ["docs/test-cases/native-manual-execution-queue-report.json"],
   },
   {
+    id: "native-result-apply-final-noop",
+    command: "npm run test:native-result-apply",
+    purpose:
+      "Refresh the safe manual/native result apply report after the execution queue updates the completed-candidate skeleton snapshot.",
+    requiredArtifacts: ["docs/test-cases/native-manual-result-apply-report.json"],
+  },
+  {
     id: "native-result-readiness-negative",
     command: "npm run test:native-result-readiness-negative",
     purpose: "Confirm invalid manual/native readiness candidates are rejected without changing the live result file.",

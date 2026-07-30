@@ -101,8 +101,6 @@ const sourceSnapshotPaths = [
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-  "docs/test-cases/native-manual-execution-queue-report.json",
-  "docs/test-cases/native-manual-result-apply-report.json",
 ] as const;
 
 const sha256File = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");

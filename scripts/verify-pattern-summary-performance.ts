@@ -55,8 +55,9 @@ const checks: Check[] = [
     id: "single-pattern-summary-pass",
     requirement: "Ready, shortage, deducted, and bead-total counts are derived in one pattern pass.",
     evidence: [
-      "summarizePatterns builds the inventory map once",
-      "summarizePatterns uses patterns.reduce",
+      "summarizePatternsFromMap receives a shared inventory map",
+      "summarizePatterns wraps the helper for non-render account summaries",
+      "summarizePatternsFromMap uses patterns.reduce",
       "summarizePatterns increments ready, shortage, deducted, and beadTotal together",
     ],
   },
@@ -64,9 +65,20 @@ const checks: Check[] = [
     id: "active-account-summary-reuse",
     requirement: "The always-visible header uses summarizePatterns instead of repeated patternMatchesFilter passes.",
     evidence: [
-      "activePatternSummary is memoized from summarizePatterns",
+      "activeInventoryCountMap is memoized once for the active account",
+      "activePatternSummary is memoized from summarizePatternsFromMap",
       "active ready, shortage, deducted, and bead totals read from activePatternSummary",
       "old active ready/shortage/deducted filter useMemo snippets are absent",
+    ],
+  },
+  {
+    id: "active-pattern-filter-map-reuse",
+    requirement: "Pattern filter counts, filtered lists, shortage previews, and pattern dialogs reuse the active inventory count map.",
+    evidence: [
+      "patternMatchesFilterFromMap takes the shared inventory map",
+      "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
+      "combined shortage, selected-pattern detail, deduct confirmation, fill-shortage, and card previews call mapped shortage helpers",
+      "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths",
     ],
   },
   {
@@ -94,15 +106,22 @@ assertIncludes(appSource, "inventory.reduce<Map<string, number>>", "inventory co
 assertIncludes(appSource, "if (!map.has(key))", "inventory count map keeps first matching inventory row");
 assertIncludes(appSource, "const getMappedInventoryCount = (inventoryMap: Map<string, number>", "mapped inventory lookup");
 assertIncludes(appSource, "const hasPatternShortageFromMap = (inventoryMap: Map<string, number>, pattern: Pattern) =>", "mapped shortage check");
+assertIncludes(appSource, "const getPatternShortageFromMap = (inventoryMap: Map<string, number>, beads: Pattern['beads']) =>", "mapped shortage rows");
+assertIncludes(appSource, "const summarizePatternsFromMap = (patterns: Pattern[], inventoryMap: Map<string, number>) =>", "pattern summary helper");
 assertIncludes(appSource, "const summarizePatterns = (patterns: Pattern[], inventory: AccountData['inventory']) =>", "pattern summary helper");
-assertIncludes(appSource, "const inventoryMap = buildInventoryCountMap(inventory);", "pattern summary helper");
-assertIncludes(appSource, "return patterns.reduce(", "pattern summary helper");
+assertIncludes(appSource, "summarizePatternsFromMap(patterns, buildInventoryCountMap(inventory));", "pattern summary helper");
+assertIncludes(appSource, "patterns.reduce(", "pattern summary helper");
 assertIncludes(appSource, "summary.beadTotal += totalPatternBeads(pattern);", "pattern summary helper");
 assertIncludes(appSource, "summary.deducted += 1;", "pattern summary helper");
 assertIncludes(appSource, "summary.shortage += 1;", "pattern summary helper");
 assertIncludes(appSource, "summary.ready += 1;", "pattern summary helper");
+assertIncludes(appSource, "const patternMatchesFilterFromMap = (pattern: Pattern, filter: PatternFilter, inventoryMap: Map<string, number>) =>", "mapped pattern filter");
+assertIncludes(appSource, "const hasShortage = hasPatternShortageFromMap(inventoryMap, pattern);", "mapped pattern filter");
+assertExcludes(appSource, "const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory: AccountData['inventory'])", "active pattern filter");
+assertIncludes(appSource, "const activeInventoryCountMap = useMemo(", "active inventory count map");
+assertIncludes(appSource, "() => buildInventoryCountMap(activeData.inventory)", "active inventory count map");
 assertIncludes(appSource, "const activePatternSummary = useMemo(", "active pattern summary");
-assertIncludes(appSource, "() => summarizePatterns(activeData.patterns, activeData.inventory)", "active pattern summary");
+assertIncludes(appSource, "() => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap)", "active pattern summary");
 assertIncludes(appSource, "const activePatternBeadTotal = activePatternSummary.beadTotal;", "active pattern summary");
 assertIncludes(appSource, "const activeReadyPatternCount = activePatternSummary.ready;", "active pattern summary");
 assertIncludes(appSource, "const activeShortagePatternCount = activePatternSummary.shortage;", "active pattern summary");
@@ -110,6 +129,24 @@ assertIncludes(appSource, "const activeDeductedPatternCount = activePatternSumma
 assertExcludes(appSource, "const activeReadyPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'ready'", "active pattern summary");
 assertExcludes(appSource, "const activeShortagePatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'shortage'", "active pattern summary");
 assertExcludes(appSource, "const activeDeductedPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted'", "active pattern summary");
+assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'ready', activeInventoryCountMap))", "active pattern filter counts");
+assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'shortage', activeInventoryCountMap))", "active pattern filter counts");
+assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'deducted', activeInventoryCountMap))", "active pattern filter counts");
+assertIncludes(appSource, "if (patternMatchesFilterFromMap(pattern, 'attention', activeInventoryCountMap))", "active pattern filter counts");
+assertIncludes(appSource, "if (!patternMatchesFilterFromMap(pattern, patternFilter, activeInventoryCountMap))", "filtered patterns");
+assertIncludes(appSource, "const available = getMappedInventoryCount(activeInventoryCountMap, item);", "combined shortage");
+assertIncludes(appSource, "const shortage = getPatternShortageFromMap(activeInventoryCountMap, selectedPattern.beads);", "selected pattern summary");
+assertIncludes(appSource, "const patternActionShortage = patternAction ? getPatternShortageFromMap(activeInventoryCountMap, patternAction.beads) : [];", "pattern action shortage");
+assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, bead);", "pattern action preview");
+assertIncludes(appSource, "const shortage = getPatternShortageFromMap(activeInventoryCountMap, pattern.beads);", "pattern action handlers");
+assertIncludes(appSource, "const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];", "pattern card shortage preview");
+assertExcludes(appSource, "patternMatchesFilter(pattern, 'ready', activeData.inventory)", "active pattern filter counts");
+assertExcludes(appSource, "patternMatchesFilter(pattern, patternFilter, activeData.inventory)", "filtered patterns");
+assertExcludes(appSource, "getPatternShortage(activeData.inventory, selectedPattern.beads)", "selected pattern summary");
+assertExcludes(appSource, "getPatternShortage(activeData.inventory, patternAction.beads)", "pattern action shortage");
+assertExcludes(appSource, "getInventoryCount(activeData.inventory, item)", "combined shortage");
+assertExcludes(appSource, "getInventoryCount(activeData.inventory, bead)", "pattern action preview");
+assertExcludes(appSource, "getPatternShortage(activeData.inventory, pattern.beads)", "pattern card and action shortage");
 assertIncludes(appSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "account list summary");
 assertIncludes(appSource, "图纸用量 ${accountPatternSummary.beadTotal} 个", "account list summary");
 assertIncludes(appSource, "可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张", "account accessibility summary");
@@ -127,7 +164,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 31,
+  checkedSnippetCount: 53,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

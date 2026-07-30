@@ -151,18 +151,8 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-runbook.md",
-  "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
-  "docs/test-cases/native-manual-result-draft-report.json",
-  "docs/test-cases/native-manual-evidence-gaps-report.json",
-  "docs/test-cases/native-manual-result-candidate-init-report.json",
-  "docs/test-cases/native-manual-result-apply-report.json",
-  "docs/test-cases/native-manual-result-apply-negative-report.json",
-  "docs/test-cases/native-fixture-staging-report.json",
-  "docs/test-cases/native-app-launch-prep-report.json",
-  "docs/test-cases/native-case-evidence-capture-report.json",
 ] as const;
 
 const repoPath = (relativePath: string) => path.join(process.cwd(), relativePath);

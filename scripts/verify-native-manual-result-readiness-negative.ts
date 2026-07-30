@@ -41,8 +41,6 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-results.template.json",
     "docs/test-cases/manual-native-results.device-draft.json",
     "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-    "docs/test-cases/native-manual-execution-queue-report.json",
-    "docs/test-cases/native-manual-result-apply-report.json",
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256File(relativePath),

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T07:25:47.132Z",
+  "generatedAt": "2026-07-30T07:42:02.577Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "c54b4265ae16ae8d3e3894cf5eaf93ad30b4c38af7ce602f09f275eedff39269"
+      "sha256": "201303504cd6c1bb1283ff5835e16722484865e5144e6e945a0503dd5a552abf"
     },
     {
       "file": "App.tsx",
-      "sha256": "48de4e2371184fe8c6e06bcd79ef75976ebc01aff8ce7ee64005958e48c59f1b"
+      "sha256": "d34d65694b9c88c34c6e05e3bc2007a507b89699bfd5b5e54f32804a9f4826f7"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -29,8 +29,9 @@
       "id": "single-pattern-summary-pass",
       "requirement": "Ready, shortage, deducted, and bead-total counts are derived in one pattern pass.",
       "evidence": [
-        "summarizePatterns builds the inventory map once",
-        "summarizePatterns uses patterns.reduce",
+        "summarizePatternsFromMap receives a shared inventory map",
+        "summarizePatterns wraps the helper for non-render account summaries",
+        "summarizePatternsFromMap uses patterns.reduce",
         "summarizePatterns increments ready, shortage, deducted, and beadTotal together"
       ]
     },
@@ -38,9 +39,20 @@
       "id": "active-account-summary-reuse",
       "requirement": "The always-visible header uses summarizePatterns instead of repeated patternMatchesFilter passes.",
       "evidence": [
-        "activePatternSummary is memoized from summarizePatterns",
+        "activeInventoryCountMap is memoized once for the active account",
+        "activePatternSummary is memoized from summarizePatternsFromMap",
         "active ready, shortage, deducted, and bead totals read from activePatternSummary",
         "old active ready/shortage/deducted filter useMemo snippets are absent"
+      ]
+    },
+    {
+      "id": "active-pattern-filter-map-reuse",
+      "requirement": "Pattern filter counts, filtered lists, shortage previews, and pattern dialogs reuse the active inventory count map.",
+      "evidence": [
+        "patternMatchesFilterFromMap takes the shared inventory map",
+        "patternFilterCounts and filteredPatterns call patternMatchesFilterFromMap",
+        "combined shortage, selected-pattern detail, deduct confirmation, fill-shortage, and card previews call mapped shortage helpers",
+        "old activeData.inventory shortage/filter scan snippets are absent from active pattern paths"
       ]
     },
     {
@@ -62,6 +74,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 31,
+  "checkedSnippetCount": 53,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

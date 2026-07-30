@@ -276,6 +276,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
   { id: "native-manual-execution-queue", command: "npm run test:native-manual-execution-queue" },
+  { id: "native-result-apply-final-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-readiness-negative", command: "npm run test:native-result-readiness-negative" },
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
@@ -323,16 +324,7 @@ const expectedNativeManualRunbookSourceSnapshotFiles = [
   "scripts/verify-manual-plan.ts",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
-  "docs/test-cases/native-manual-result-draft-report.json",
-  "docs/test-cases/native-manual-evidence-gaps-report.json",
-  "docs/test-cases/native-manual-result-candidate-init-report.json",
-  "docs/test-cases/native-manual-result-apply-report.json",
-  "docs/test-cases/native-manual-result-apply-negative-report.json",
-  "docs/test-cases/native-fixture-staging-report.json",
-  "docs/test-cases/native-app-launch-prep-report.json",
-  "docs/test-cases/native-case-evidence-capture-report.json",
 ] as const;
 const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/verify-native-manual-handoff.ts",
@@ -354,18 +346,8 @@ const expectedNativeManualHandoffSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/apply-native-manual-results.ts",
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/manual-native-plan-report.json",
   "docs/test-cases/native-manual-runbook.md",
-  "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/manual-native-results.device-draft.json",
-  "docs/test-cases/native-manual-result-draft-report.json",
-  "docs/test-cases/native-manual-evidence-gaps-report.json",
-  "docs/test-cases/native-manual-result-candidate-init-report.json",
-  "docs/test-cases/native-manual-result-apply-report.json",
-  "docs/test-cases/native-manual-result-apply-negative-report.json",
-  "docs/test-cases/native-fixture-staging-report.json",
-  "docs/test-cases/native-app-launch-prep-report.json",
-  "docs/test-cases/native-case-evidence-capture-report.json",
 ] as const;
 const expectedNativeManualDraftSourceSnapshotFiles = [
   "scripts/generate-native-manual-result-draft.ts",
@@ -383,10 +365,7 @@ const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
 const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
-  "docs/test-cases/native-fixture-staging-report.json",
-  "docs/test-cases/native-manual-result-draft-report.json",
-  "docs/test-cases/native-manual-evidence-gaps-report.json",
-  "docs/test-cases/native-manual-handoff-report.json",
+  "docs/test-cases/manual-native-results.device-draft.json",
 ] as const;
 const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -411,8 +390,6 @@ const expectedNativeManualResultReadinessSourceSnapshotFiles = [
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-  "docs/test-cases/native-manual-execution-queue-report.json",
-  "docs/test-cases/native-manual-result-apply-report.json",
 ] as const;
 const expectedNativeManualResultReadinessNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-readiness-negative.ts",
@@ -422,8 +399,6 @@ const expectedNativeManualResultReadinessNegativeSourceSnapshotFiles = [
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-  "docs/test-cases/native-manual-execution-queue-report.json",
-  "docs/test-cases/native-manual-result-apply-report.json",
 ] as const;
 const expectedNativeManualApplySourceSnapshotFiles = [
   "scripts/apply-native-manual-results.ts",
@@ -4122,6 +4097,7 @@ assert.deepEqual(
     "inventory-count-map",
     "single-pattern-summary-pass",
     "active-account-summary-reuse",
+    "active-pattern-filter-map-reuse",
     "account-list-summary-reuse",
     "behavior-pinned-by-web-tests",
   ],
@@ -4132,7 +4108,7 @@ assert(
   "pattern summary performance checks must include requirement text and evidence",
 );
 assert(
-  patternSummaryPerformanceReport.checkedSnippetCount >= 30,
+  patternSummaryPerformanceReport.checkedSnippetCount >= 50,
   "pattern summary performance report must pin the summary implementation with source snippets",
 );
 assert(

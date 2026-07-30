@@ -169,9 +169,20 @@ const getMappedInventoryCount = (inventoryMap: Map<string, number>, bead: Pick<A
 const hasPatternShortageFromMap = (inventoryMap: Map<string, number>, pattern: Pattern) =>
   pattern.beads.some((bead) => getMappedInventoryCount(inventoryMap, bead) < bead.count);
 
-const summarizePatterns = (patterns: Pattern[], inventory: AccountData['inventory']) => {
-  const inventoryMap = buildInventoryCountMap(inventory);
-  return patterns.reduce(
+const getPatternShortageFromMap = (inventoryMap: Map<string, number>, beads: Pattern['beads']) =>
+  sortPatternBeadsByMard(beads)
+    .map((bead) => {
+      const available = getMappedInventoryCount(inventoryMap, bead);
+      return {
+        bead,
+        available,
+        missing: Math.max(0, bead.count - available),
+      };
+    })
+    .filter((item) => item.missing > 0);
+
+const summarizePatternsFromMap = (patterns: Pattern[], inventoryMap: Map<string, number>) =>
+  patterns.reduce(
     (summary, pattern) => {
       summary.beadTotal += totalPatternBeads(pattern);
       if (pattern.status === 'deducted') {
@@ -188,7 +199,9 @@ const summarizePatterns = (patterns: Pattern[], inventory: AccountData['inventor
     },
     { beadTotal: 0, ready: 0, shortage: 0, deducted: 0 },
   );
-};
+
+const summarizePatterns = (patterns: Pattern[], inventory: AccountData['inventory']) =>
+  summarizePatternsFromMap(patterns, buildInventoryCountMap(inventory));
 
 const formatSignedCount = (value: number) =>
   `${value >= 0 ? '+' : ''}${value}`;
@@ -199,7 +212,7 @@ const describePreviewImpact = (requestedDelta: number, current: number, next: nu
   return `${formatSignedCount(requestedDelta)}${actualText} → ${next}`;
 };
 
-const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory: AccountData['inventory']) => {
+const patternMatchesFilterFromMap = (pattern: Pattern, filter: PatternFilter, inventoryMap: Map<string, number>) => {
   if (filter === 'all') {
     return true;
   }
@@ -212,7 +225,7 @@ const patternMatchesFilter = (pattern: Pattern, filter: PatternFilter, inventory
   if (!canDeductPattern(pattern)) {
     return false;
   }
-  const hasShortage = getPatternShortage(inventory, pattern.beads).length > 0;
+  const hasShortage = hasPatternShortageFromMap(inventoryMap, pattern);
   return filter === 'shortage' ? hasShortage : !hasShortage;
 };
 
@@ -742,13 +755,17 @@ export default function App() {
   const activeAccountId = state?.activeAccountId ?? '';
   const activeAccount = state?.accounts.find((account) => account.id === activeAccountId);
   const activeData = state ? state.dataByAccount[activeAccountId] ?? emptyAccountData() : emptyAccountData();
+  const activeInventoryCountMap = useMemo(
+    () => buildInventoryCountMap(activeData.inventory),
+    [activeData.inventory],
+  );
   const totalBeads = useMemo(
     () => activeData.inventory.reduce((sum, item) => sum + item.count, 0),
     [activeData.inventory],
   );
   const activePatternSummary = useMemo(
-    () => summarizePatterns(activeData.patterns, activeData.inventory),
-    [activeData.inventory, activeData.patterns],
+    () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
+    [activeData.patterns, activeInventoryCountMap],
   );
   const activePatternBeadTotal = activePatternSummary.beadTotal;
   const activeReadyPatternCount = activePatternSummary.ready;
@@ -869,21 +886,21 @@ export default function App() {
       attention: 0,
     };
     activeData.patterns.forEach((pattern) => {
-      if (patternMatchesFilter(pattern, 'ready', activeData.inventory)) {
+      if (patternMatchesFilterFromMap(pattern, 'ready', activeInventoryCountMap)) {
         counts.ready += 1;
       }
-      if (patternMatchesFilter(pattern, 'shortage', activeData.inventory)) {
+      if (patternMatchesFilterFromMap(pattern, 'shortage', activeInventoryCountMap)) {
         counts.shortage += 1;
       }
-      if (patternMatchesFilter(pattern, 'deducted', activeData.inventory)) {
+      if (patternMatchesFilterFromMap(pattern, 'deducted', activeInventoryCountMap)) {
         counts.deducted += 1;
       }
-      if (patternMatchesFilter(pattern, 'attention', activeData.inventory)) {
+      if (patternMatchesFilterFromMap(pattern, 'attention', activeInventoryCountMap)) {
         counts.attention += 1;
       }
     });
     return counts;
-  }, [activeData.inventory, activeData.patterns]);
+  }, [activeData.patterns, activeInventoryCountMap]);
   const patternSearchTerm = patternSearch.trim();
   const normalizedPatternNameSearch = patternSearchTerm.toLowerCase();
   const normalizedPatternMardSearch = normalizeMardCode(patternSearchTerm);
@@ -891,7 +908,7 @@ export default function App() {
   const hasPatternSearch = Boolean(normalizedPatternNameSearch || normalizedPatternMardSearch || normalizedPatternCocoSearch);
   const filteredPatterns = useMemo(
     () => activeData.patterns.filter((pattern) => {
-      if (!patternMatchesFilter(pattern, patternFilter, activeData.inventory)) {
+      if (!patternMatchesFilterFromMap(pattern, patternFilter, activeInventoryCountMap)) {
         return false;
       }
       if (!hasPatternSearch) {
@@ -906,8 +923,8 @@ export default function App() {
       );
     }),
     [
-      activeData.inventory,
       activeData.patterns,
+      activeInventoryCountMap,
       patternFilter,
       hasPatternSearch,
       normalizedPatternNameSearch,
@@ -946,7 +963,7 @@ export default function App() {
       });
     const rows = Array.from(demand.values())
       .map((item) => {
-        const available = getInventoryCount(activeData.inventory, item);
+        const available = getMappedInventoryCount(activeInventoryCountMap, item);
         return {
           ...item,
           available,
@@ -964,7 +981,7 @@ export default function App() {
       first: rows[0],
       rows,
     };
-  }, [activeData.inventory, filteredPatterns, totalBeads]);
+  }, [activeInventoryCountMap, filteredPatterns, totalBeads]);
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
   const matchingPatternCoco = filteredPatterns
     .flatMap((pattern) => pattern.beads)
@@ -1204,7 +1221,7 @@ export default function App() {
     if (!selectedPattern || !canInspectPattern(selectedPattern)) {
       return null;
     }
-    const shortage = getPatternShortage(activeData.inventory, selectedPattern.beads);
+    const shortage = getPatternShortageFromMap(activeInventoryCountMap, selectedPattern.beads);
     return {
       colorCount: selectedPattern.beads.length,
       total: totalPatternBeads(selectedPattern),
@@ -1212,8 +1229,8 @@ export default function App() {
       missingTotal: totalMissingBeads(shortage),
       afterRefillTotal: totalBeads + totalMissingBeads(shortage),
     };
-  }, [activeData.inventory, selectedPattern, totalBeads]);
-  const patternActionShortage = patternAction ? getPatternShortage(activeData.inventory, patternAction.beads) : [];
+  }, [activeInventoryCountMap, selectedPattern, totalBeads]);
+  const patternActionShortage = patternAction ? getPatternShortageFromMap(activeInventoryCountMap, patternAction.beads) : [];
   const patternActionShortageTotal = totalMissingBeads(patternActionShortage);
   const patternActionAfterRefillTotal = totalBeads + patternActionShortageTotal;
   const hiddenPatternActionShortageCount = Math.max(0, patternActionShortage.length - patternActionShortagePreviewLimit);
@@ -1222,7 +1239,7 @@ export default function App() {
       return null;
     }
     const rows = sortPatternBeadsByMard(patternAction.beads).map((bead) => {
-      const current = getInventoryCount(activeData.inventory, bead);
+      const current = getMappedInventoryCount(activeInventoryCountMap, bead);
       const next = Math.max(0, current - bead.count);
       return {
         key: bead.key,
@@ -1241,7 +1258,7 @@ export default function App() {
       actualDeductTotal,
       remainingTotal: Math.max(0, totalBeads - actualDeductTotal),
     };
-  }, [activeData.inventory, patternAction, totalBeads]);
+  }, [activeInventoryCountMap, patternAction, totalBeads]);
   const isPatternShortageFillDisabled = !patternAction || isBusy;
   const isPatternDeductConfirmDisabled = patternActionShortage.length > 0 || !patternAction || isBusy;
   const isPatternForceDeductDisabled = !patternAction || isBusy;
@@ -1882,7 +1899,7 @@ export default function App() {
       );
       return;
     }
-    const shortage = getPatternShortage(activeData.inventory, pattern.beads);
+    const shortage = getPatternShortageFromMap(activeInventoryCountMap, pattern.beads);
     if (shortage.length && !force) {
       notify('需要确认缺口', `当前缺少 ${shortage.length} 种拼豆，请补齐缺口或使用强制扣减。`, 'info');
       return;
@@ -1971,7 +1988,7 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    const shortage = getPatternShortage(activeData.inventory, pattern.beads);
+    const shortage = getPatternShortageFromMap(activeInventoryCountMap, pattern.beads);
     if (!shortage.length) {
       notify('库存已充足', '当前库存满足该图纸。', 'info');
       return;
@@ -3295,7 +3312,7 @@ export default function App() {
                     const canDeduct = canDeductPattern(pattern);
                     const canRollback = canRollbackPattern(pattern);
                     const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
-                    const shortage = canDeduct ? getPatternShortage(activeData.inventory, pattern.beads) : [];
+                    const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];
                     const missingTotal = totalMissingBeads(shortage);
                     const patternTotal = totalPatternBeads(pattern);
                     const patternSearchMatchText = hasPatternSearch
