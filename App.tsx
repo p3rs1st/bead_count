@@ -121,6 +121,8 @@ const patternUnavailableReason = (pattern: Pattern) =>
 const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
   shortage.reduce((sum, item) => sum + item.missing, 0);
 
+type PatternShortageRows = ReturnType<typeof getPatternShortage>;
+
 const totalPatternBeadRows = (beads: Pattern['beads']) =>
   beads.reduce((sum, bead) => sum + bead.count, 0);
 
@@ -519,6 +521,23 @@ const removePatternByIdResponsive = async (patterns: Pattern[], patternId: strin
     }
   }
   return nextPatterns;
+};
+const buildPatternShortageBatchInputResponsive = async (shortage: PatternShortageRows) => {
+  const lines: string[] = [];
+  let shortageTotal = 0;
+  for (let index = 0; index < shortage.length; index += 1) {
+    if (index > 0 && index % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const item = shortage[index];
+    lines.push(`${item.bead.mard} ${item.bead.coco} ${item.missing}`);
+    shortageTotal += item.missing;
+  }
+  await waitForPatternListTaskYield();
+  return {
+    batchCodes: lines.join('\n'),
+    shortageTotal,
+  };
 };
 const backupImportMergeYieldInterval = 200;
 const waitForBackupImportMergeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -1370,6 +1389,7 @@ export default function App() {
     }
     const shortage = getPatternShortageFromMap(activeInventoryCountMap, selectedPattern.beads);
     return {
+      shortage,
       colorCount: selectedPattern.beads.length,
       total: totalPatternBeads(selectedPattern),
       shortageCount: shortage.length,
@@ -2158,22 +2178,24 @@ export default function App() {
     setRollbackPatternId(null);
   };
 
-  const fillShortageToBatch = (pattern: Pattern) => {
+  const fillShortageToBatch = async (pattern: Pattern, precomputedShortage?: PatternShortageRows) => {
     if (isActionBlockedByBusy()) {
       return;
     }
-    const shortage = getPatternShortageFromMap(activeInventoryCountMap, pattern.beads);
+    const shortage = precomputedShortage ?? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads);
     if (!shortage.length) {
       notify('库存已充足', '当前库存满足该图纸。', 'info');
       return;
     }
-    const shortageTotal = totalMissingBeads(shortage);
-    setBatchCodes(shortage.map((item) => `${item.bead.mard} ${item.bead.coco} ${item.missing}`).join('\n'));
-    setBatchDelta('');
-    setPatternActionId(null);
-    setSelectedPattern(null);
-    setTab('inventory');
-    notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageTotal} 个。`, 'info');
+    await runBusy('生成缺口', async () => {
+      const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);
+      setBatchCodes(batchCodes);
+      setBatchDelta('');
+      setPatternActionId(null);
+      setSelectedPattern(null);
+      setTab('inventory');
+      notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageTotal} 个。`, 'info');
+    });
   };
 
   const fillFilteredPatternShortageToBatch = () => {
@@ -4066,7 +4088,7 @@ export default function App() {
                     accessibilityRole="button"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     accessibilityLabel={`${selectedPattern.name} 从明细填入缺口到批量输入`}
-                    onPress={() => fillShortageToBatch(selectedPattern)}
+                    onPress={() => fillShortageToBatch(selectedPattern, selectedPatternSummary.shortage)}
                   >
                     <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>
                       补齐该图纸缺口
@@ -4197,7 +4219,7 @@ export default function App() {
                   accessibilityRole="button"
                   accessibilityLabel="填入图纸缺口到批量输入"
                   accessibilityState={{ disabled: isPatternShortageFillDisabled, busy: isBusy }}
-                  onPress={() => patternAction && fillShortageToBatch(patternAction)}
+                  onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}
                 >
                   <Text style={[styles.secondaryButtonText, isPatternShortageFillDisabled && styles.disabledButtonText]}>补齐缺口</Text>
                 </Pressable>

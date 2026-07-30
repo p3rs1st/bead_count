@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T10:34:31.262Z",
+  "generatedAt": "2026-07-30T10:44:59.783Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "75f88c6e292775fa5b3c2006779abbf188a3f1e9afc86efbb0133883bf8ffdb3"
+      "sha256": "1bf0af0afa5ef482e712e086cbed1938c757b7e2e3a45567a33a39af445e8940"
     },
     {
       "file": "App.tsx",
-      "sha256": "3b2c185417eeb962091d4f0108e4a240b07ba04072695408e6458f1465c810f5"
+      "sha256": "45680440ad37811bb30f04823a068997e9c30e0a6059de53593261fc5376fd33"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35203,
+      "bytes": 33949,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 35125,
+      "bytes": 35042,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 31295,
+      "bytes": 30554,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127117,
+      "bytes": 126743,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76555,
+      "bytes": 71153,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 79120,
+      "bytes": 79730,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464044,
+      "bytes": 456387,
       "width": 1081,
       "height": 1999
     },
@@ -1027,7 +1027,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 87
+        "sourceCheckCount": 89
       },
       {
         "id": "account-mutating-actions",
