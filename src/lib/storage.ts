@@ -1,8 +1,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { sanitizeInventory, sanitizePattern } from "./inventory";
+import { sanitizeInventory, sanitizeInventoryResponsive, sanitizePattern, sanitizePatternsResponsive } from "./inventory";
 import type { Account, AccountData, AppState } from "./types";
 
 const STORAGE_KEY = "bead-count/state/v1";
+const storageNormalizeYieldInterval = 10;
+const waitForStorageNormalizeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const loadFileSystem = () => import("expo-file-system/legacy");
 type LoadStateOptions = {
@@ -59,6 +61,37 @@ export const normalizeAppState = (state: AppState): AppState => {
   };
 };
 
+export const normalizeAppStateResponsive = async (state: AppState): Promise<AppState> => {
+  if (!Array.isArray(state.accounts) || !state.accounts.length) {
+    throw new Error("invalid state");
+  }
+  const sourceData = state.dataByAccount && typeof state.dataByAccount === "object"
+    ? state.dataByAccount
+    : {};
+  const activeAccountId = state.accounts.some((account) => account.id === state.activeAccountId)
+    ? state.activeAccountId
+    : state.accounts[0].id;
+  const dataByAccount: AppState["dataByAccount"] = {};
+  for (let index = 0; index < state.accounts.length; index += 1) {
+    if (index > 0 && index % storageNormalizeYieldInterval === 0) {
+      await waitForStorageNormalizeYield();
+    }
+    const account = state.accounts[index];
+    const accountData = sourceData[account.id] ?? emptyAccountData();
+    const rawInventory = Array.isArray(accountData.inventory) ? accountData.inventory : [];
+    const rawPatterns = Array.isArray(accountData.patterns) ? accountData.patterns : [];
+    dataByAccount[account.id] = {
+      inventory: await sanitizeInventoryResponsive(rawInventory),
+      patterns: await sanitizePatternsResponsive(rawPatterns),
+    };
+  }
+  return {
+    ...state,
+    activeAccountId,
+    dataByAccount,
+  };
+};
+
 export const loadState = async (options: LoadStateOptions = {}): Promise<AppState> => {
   const raw = await AsyncStorage.getItem(STORAGE_KEY);
   if (!raw) {
@@ -68,7 +101,7 @@ export const loadState = async (options: LoadStateOptions = {}): Promise<AppStat
   }
   try {
     const parsed = JSON.parse(raw) as AppState;
-    const normalized = normalizeAppState(parsed);
+    const normalized = await normalizeAppStateResponsive(parsed);
     await saveState(normalized);
     return normalized;
   } catch (error) {

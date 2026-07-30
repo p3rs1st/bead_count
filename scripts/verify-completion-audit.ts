@@ -219,6 +219,7 @@ const expectedUiArtifactSourceSnapshotFiles = [
   "tests/web-ui.spec.ts",
   "src/lib/inventory.ts",
   "src/lib/files.ts",
+  "src/lib/storage.ts",
   "src/lib/patternRecognition.ts",
 ] as const;
 const expectedWebUiRunSourceSnapshotFiles = [
@@ -1193,6 +1194,12 @@ const expectedFileTaskResponsivenessEvidence = [
     sourceFile: "App.tsx",
     sourceCheckCount: 10,
   },
+  {
+    id: "startup-state-normalize",
+    operation: "startup load normalizes large saved account, inventory, and pattern lists through yielding responsive helpers",
+    sourceFile: "src/lib/storage.ts",
+    sourceCheckCount: 8,
+  },
 ];
 const expectedLowStockTargetValidationEvidence = [
   {
@@ -1822,6 +1829,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     activeAccountId: string;
     accountIds: string[];
     dataAccountIds: string[];
+    responsiveMatchesSync: boolean;
     emptyAccountData: { inventory: unknown[]; patterns: unknown[] };
     keptInventory: Array<{ mard: string; coco: string; count: number }>;
     keptPatterns: Array<{
@@ -3819,6 +3827,7 @@ assert.deepEqual(
     "orphan account data is dropped during load normalization",
     "missing account data slots are recreated as empty inventory and pattern lists",
     "persisted inventory and pattern metadata are sanitized during load normalization",
+    "responsive state normalization matches synchronous semantics",
   ],
   "core storage case list changed unexpectedly",
 );
@@ -3990,6 +3999,7 @@ assert.deepEqual(
     activeAccountId: "acct_keep",
     accountIds: ["acct_keep", "acct_empty"],
     dataAccountIds: ["acct_empty", "acct_keep"],
+    responsiveMatchesSync: true,
     emptyAccountData: { inventory: [], patterns: [] },
     keptInventory: [{ mard: "F2", coco: "C02", count: 3 }],
     keptPatterns: [

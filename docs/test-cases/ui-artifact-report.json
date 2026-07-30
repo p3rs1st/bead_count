@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T09:20:47.802Z",
+  "generatedAt": "2026-07-30T09:31:15.977Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "249e83ed227873882138ba648b501ecdce2cbedf0feb6cc6d5979416559a989a"
+      "sha256": "d00c9914dba7610a4040cbf1160d71fa693228b89b5e49f6b56a6e0344787531"
     },
     {
       "file": "App.tsx",
@@ -15,11 +15,15 @@
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "1a0949a30aca7b01cbcef48d48eb1b4683b605218908726333de4181e3c65db5"
+      "sha256": "26f962b33f3440b0a4bada0ca0debfdd47e4d150e1e97c3e4504bc9f7f0f2307"
     },
     {
       "file": "src/lib/files.ts",
       "sha256": "2d1cefc210b2476379d2e4b65d1ec213cd4f26e795688504400ab17c4f880bd6"
+    },
+    {
+      "file": "src/lib/storage.ts",
+      "sha256": "821bee53a4b5c0a09107a055ff903f3018176eecf0dc1fb0319c971c84e6e34e"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -1229,6 +1233,12 @@
         "operation": "pattern recognition, deduct, rollback, and delete saves update large pattern lists through yielding responsive helpers",
         "sourceFile": "App.tsx",
         "sourceCheckCount": 10
+      },
+      {
+        "id": "startup-state-normalize",
+        "operation": "startup load normalizes large saved account, inventory, and pattern lists through yielding responsive helpers",
+        "sourceFile": "src/lib/storage.ts",
+        "sourceCheckCount": 8
       }
     ],
     "lowStockTargetValidation": [

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T09:20:46.372Z",
+  "generatedAt": "2026-07-30T09:31:14.535Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "f5383760ecd15e233e58c71b73d07561d0b08824c67ed57e208f51834fe371c1"
+      "sha256": "b10af4bca9dd5e4f5253dc6ae3315c6465e009aa0c361248e3f45619b62736ce"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "1a0949a30aca7b01cbcef48d48eb1b4683b605218908726333de4181e3c65db5"
+      "sha256": "26f962b33f3440b0a4bada0ca0debfdd47e4d150e1e97c3e4504bc9f7f0f2307"
     },
     {
       "file": "src/lib/files.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/storage.ts",
-      "sha256": "49465987ca1def495f50bc8ee3f8f07161d7135ffa46c459c8354f08cbbf5361"
+      "sha256": "821bee53a4b5c0a09107a055ff903f3018176eecf0dc1fb0319c971c84e6e34e"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -63,7 +63,8 @@
       "missing active account falls back to first visible account",
       "orphan account data is dropped during load normalization",
       "missing account data slots are recreated as empty inventory and pattern lists",
-      "persisted inventory and pattern metadata are sanitized during load normalization"
+      "persisted inventory and pattern metadata are sanitized during load normalization",
+      "responsive state normalization matches synchronous semantics"
     ],
     "recognition": [
       "generated 10x10 JPEG grid",
@@ -252,6 +253,7 @@
       "acct_empty",
       "acct_keep"
     ],
+    "responsiveMatchesSync": true,
     "emptyAccountData": {
       "inventory": [],
       "patterns": []

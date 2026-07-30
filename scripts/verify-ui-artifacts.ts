@@ -27,6 +27,7 @@ const sourceSnapshotPaths = [
   "tests/web-ui.spec.ts",
   "src/lib/inventory.ts",
   "src/lib/files.ts",
+  "src/lib/storage.ts",
   "src/lib/patternRecognition.ts",
 ] as const;
 
@@ -1456,6 +1457,21 @@ const fileTaskResponsivenessCoverage = [
       "const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, pattern.id",
       "const recognizingPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id",
       "const nextPatterns = await removePatternByIdResponsive(currentData.patterns, pattern.id);",
+    ],
+  },
+  {
+    id: "startup-state-normalize",
+    operation: "startup load normalizes large saved account, inventory, and pattern lists through yielding responsive helpers",
+    sourceFile: "src/lib/storage.ts",
+    sourceChecks: [
+      "const storageNormalizeYieldInterval = 10;",
+      "const waitForStorageNormalizeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));",
+      "export const normalizeAppStateResponsive = async",
+      "index % storageNormalizeYieldInterval === 0",
+      "await waitForStorageNormalizeYield();",
+      "inventory: await sanitizeInventoryResponsive(rawInventory),",
+      "patterns: await sanitizePatternsResponsive(rawPatterns),",
+      "const normalized = await normalizeAppStateResponsive(parsed);",
     ],
   },
 ] as const;

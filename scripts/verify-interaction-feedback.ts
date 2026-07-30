@@ -459,6 +459,8 @@ const contracts: FeedbackContract[] = [
     sourceChecks: [
       { file: "src/lib/storage.ts", snippet: "type LoadStateOptions = {\n  onRecover?: (error: unknown) => void;\n};" },
       { file: "src/lib/storage.ts", snippet: "options.onRecover?.(error);" },
+      { file: "src/lib/storage.ts", snippet: "export const normalizeAppStateResponsive = async" },
+      { file: "src/lib/storage.ts", snippet: "const normalized = await normalizeAppStateResponsive(parsed);" },
       { file: "App.tsx", snippet: 'accessibilityLabel="正在加载本地库存"' },
       { file: "App.tsx", snippet: 'accessibilityRole="progressbar"' },
       { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },

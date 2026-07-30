@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T09:20:51.280Z",
+  "generatedAt": "2026-07-30T09:31:19.429Z",
   "checkedCount": 14,
   "checks": [
     {
@@ -11,7 +11,7 @@
     {
       "name": "startup defers Expo FileSystem",
       "file": "src/lib/storage.ts",
-      "assertion": "Account state helpers can load without a top-level expo-file-system import",
+      "assertion": "Account state helpers can load without a top-level expo-file-system import and normalize large persisted state with cooperative yields",
       "pass": true
     },
     {

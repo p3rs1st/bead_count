@@ -122,6 +122,35 @@ export const sanitizePatternBeads = (beads: unknown): PatternBead[] => {
     .filter((bead): bead is PatternBead => Boolean(bead));
 };
 
+export const sanitizePatternBeadsResponsive = async (beads: unknown): Promise<PatternBead[]> => {
+  if (!Array.isArray(beads)) {
+    return [];
+  }
+  const sanitizedBeads: PatternBead[] = [];
+  for (let index = 0; index < beads.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    const bead = beads[index];
+    if (!isRecord(bead)) {
+      continue;
+    }
+    const delta = buildBeadDelta(bead.mard, bead.coco, bead.count);
+    if (!delta || delta.delta <= 0) {
+      continue;
+    }
+    sanitizedBeads.push({
+      ...bead,
+      key: beadKey(delta.mard, delta.coco),
+      mard: delta.mard,
+      coco: delta.coco,
+      count: delta.delta,
+      colorHex: typeof bead.colorHex === "string" && bead.colorHex.trim() ? bead.colorHex : "#D8DDE6",
+    });
+  }
+  return sanitizedBeads;
+};
+
 export const sanitizeDeductedDeltas = (
   deltas: unknown,
   allowedBeads?: Pick<PatternBead, "mard" | "coco">[],
@@ -159,6 +188,47 @@ export const sanitizeDeductedDeltas = (
     .filter((delta): delta is BeadDelta => Boolean(delta));
 };
 
+export const sanitizeDeductedDeltasResponsive = async (
+  deltas: unknown,
+  allowedBeads?: Pick<PatternBead, "mard" | "coco">[],
+): Promise<BeadDelta[]> => {
+  if (!Array.isArray(deltas)) {
+    return [];
+  }
+  const allowedCounts = allowedBeads
+    ? allowedBeads.reduce<Map<string, number>>((map, bead) => {
+      const key = beadKey(bead.mard, bead.coco);
+      const count = "count" in bead && typeof bead.count === "number" ? bead.count : Number.POSITIVE_INFINITY;
+      map.set(key, (map.get(key) ?? 0) + count);
+      return map;
+    }, new Map())
+    : null;
+  const sanitizedDeltas: BeadDelta[] = [];
+  for (let index = 0; index < deltas.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    const item = deltas[index];
+    if (!isRecord(item)) {
+      continue;
+    }
+    const delta = buildBeadDelta(item.mard, item.coco, item.delta);
+    if (!delta || delta.delta >= 0) {
+      continue;
+    }
+    const key = beadKey(delta.mard, delta.coco);
+    const allowedCount = allowedCounts?.get(key);
+    if (allowedCounts && (!allowedCount || Math.abs(delta.delta) > allowedCount)) {
+      continue;
+    }
+    if (allowedCounts) {
+      allowedCounts.set(key, (allowedCount ?? 0) - Math.abs(delta.delta));
+    }
+    sanitizedDeltas.push(delta);
+  }
+  return sanitizedDeltas;
+};
+
 export const sanitizePattern = (pattern: Pattern): Pattern => {
   const beads = sanitizePatternBeads(pattern.beads);
   const status = patternStatuses.has(pattern.status) ? pattern.status : "available";
@@ -185,6 +255,45 @@ export const sanitizePattern = (pattern: Pattern): Pattern => {
         : undefined,
     },
   };
+};
+
+export const sanitizePatternResponsive = async (pattern: Pattern): Promise<Pattern> => {
+  const beads = await sanitizePatternBeadsResponsive(pattern.beads);
+  const status = patternStatuses.has(pattern.status) ? pattern.status : "available";
+  const deductedDeltas = status === "deducted"
+    ? await sanitizeDeductedDeltasResponsive(pattern.deductedDeltas, beads)
+    : [];
+  return {
+    ...pattern,
+    beads,
+    status,
+    deductedDeltas: deductedDeltas.length ? deductedDeltas : undefined,
+    recognitionStatus: recognitionStatuses.has(pattern.recognitionStatus)
+      ? pattern.recognitionStatus
+      : beads.length
+        ? "success"
+        : "unrecognized",
+    recognition: {
+      confidence: recognitionConfidences.has(pattern.recognition?.confidence) ? pattern.recognition.confidence : "low",
+      note: typeof pattern.recognition?.note === "string" && pattern.recognition.note.trim()
+        ? pattern.recognition.note
+        : "历史图纸记录。",
+      method: recognitionMethods.has(pattern.recognition?.method as PatternRecognitionMethod)
+        ? pattern.recognition?.method
+        : undefined,
+    },
+  };
+};
+
+export const sanitizePatternsResponsive = async (patterns: Pattern[]): Promise<Pattern[]> => {
+  const sanitizedPatterns: Pattern[] = [];
+  for (let index = 0; index < patterns.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    sanitizedPatterns.push(await sanitizePatternResponsive(patterns[index]));
+  }
+  return sanitizedPatterns;
 };
 
 export const sanitizeInventory = (inventory: BeadItem[]) => {

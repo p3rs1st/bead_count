@@ -18,7 +18,7 @@ import {
   sanitizeImportedDataResponsive,
 } from "../src/lib/files";
 import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
-import { emptyAccountData, normalizeAppState } from "../src/lib/storage";
+import { emptyAccountData, normalizeAppState, normalizeAppStateResponsive } from "../src/lib/storage";
 import type { Account, AccountData, AppState, BeadItem, Pattern } from "../src/lib/types";
 
 type Rgb = { r: number; g: number; b: number };
@@ -1061,7 +1061,35 @@ const runFileChecks = async () => {
   };
 };
 
-const runStorageChecks = () => {
+const summarizeNormalizedState = (state: AppState) => ({
+  activeAccountId: state.activeAccountId,
+  accountIds: state.accounts.map((account) => account.id),
+  dataAccountIds: Object.keys(state.dataByAccount).sort(),
+  dataByAccount: Object.fromEntries(Object.entries(state.dataByAccount).map(([accountId, data]) => [
+    accountId,
+    {
+      inventory: data.inventory.map((item) => ({
+        mard: item.mard,
+        coco: item.coco,
+        count: item.count,
+      })),
+      patterns: data.patterns.map((pattern) => ({
+        id: pattern.id,
+        status: pattern.status,
+        recognitionStatus: pattern.recognitionStatus,
+        recognition: pattern.recognition,
+        deductedDeltas: pattern.deductedDeltas ?? [],
+        beads: pattern.beads.map((bead) => ({
+          mard: bead.mard,
+          coco: bead.coco,
+          count: bead.count,
+        })),
+      })),
+    },
+  ])),
+});
+
+const runStorageChecks = async () => {
   const legacyState: AppState = {
     activeAccountId: "missing_active",
     accounts: [
@@ -1101,6 +1129,12 @@ const runStorageChecks = () => {
     },
   };
   const normalized = normalizeAppState(legacyState);
+  const responsiveNormalized = await normalizeAppStateResponsive(legacyState);
+  assert.deepEqual(
+    summarizeNormalizedState(responsiveNormalized),
+    summarizeNormalizedState(normalized),
+    "responsive state normalization matches synchronous semantics",
+  );
   assert.equal(normalized.activeAccountId, "acct_keep", "state normalization falls back to the first visible account");
   assert.deepEqual(
     Object.keys(normalized.dataByAccount).sort(),
@@ -1141,6 +1175,7 @@ const runStorageChecks = () => {
     activeAccountId: normalized.activeAccountId,
     accountIds: normalized.accounts.map((account) => account.id),
     dataAccountIds: Object.keys(normalized.dataByAccount).sort(),
+    responsiveMatchesSync: true,
     emptyAccountData: normalized.dataByAccount.acct_empty,
     keptInventory: normalized.dataByAccount.acct_keep.inventory.map((item) => ({
       mard: item.mard,
@@ -1238,7 +1273,7 @@ const runRecognitionChecks = async () => {
 const saveArtifacts = (
   inventory: Awaited<ReturnType<typeof runInventoryChecks>>,
   files: Awaited<ReturnType<typeof runFileChecks>>,
-  storage: ReturnType<typeof runStorageChecks>,
+  storage: Awaited<ReturnType<typeof runStorageChecks>>,
   recognition: Awaited<ReturnType<typeof runRecognitionChecks>>,
 ) => {
   mkdirSync(PATTERN_DIR, { recursive: true });
@@ -1291,6 +1326,7 @@ const saveArtifacts = (
           "orphan account data is dropped during load normalization",
           "missing account data slots are recreated as empty inventory and pattern lists",
           "persisted inventory and pattern metadata are sanitized during load normalization",
+          "responsive state normalization matches synchronous semantics",
         ],
         recognition: [
           "generated 10x10 JPEG grid",
@@ -1336,7 +1372,7 @@ const saveArtifacts = (
 const main = async () => {
   const inventory = await runInventoryChecks();
   const files = await runFileChecks();
-  const storage = runStorageChecks();
+  const storage = await runStorageChecks();
   const recognition = await runRecognitionChecks();
   saveArtifacts(inventory, files, storage, recognition);
   console.log("Core verification passed: inventory, storage normalization, workbook export, backup zip, import merge, grid recognition, and legend priority.");

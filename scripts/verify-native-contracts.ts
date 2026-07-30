@@ -30,9 +30,14 @@ const checks = [
   {
     name: "startup defers Expo FileSystem",
     file: "src/lib/storage.ts",
-    assertion: "Account state helpers can load without a top-level expo-file-system import",
+    assertion: "Account state helpers can load without a top-level expo-file-system import and normalize large persisted state with cooperative yields",
     pass: !/import \* as FileSystem from ['"]expo-file-system\/legacy['"]/.test(storageSource) &&
-      /const loadFileSystem = \(\) => import\(['"]expo-file-system\/legacy['"]\)/.test(storageSource),
+      /const loadFileSystem = \(\) => import\(['"]expo-file-system\/legacy['"]\)/.test(storageSource) &&
+      /const waitForStorageNormalizeYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(storageSource) &&
+      /normalizeAppStateResponsive[\s\S]*?storageNormalizeYieldInterval[\s\S]*?await waitForStorageNormalizeYield\(\)/.test(storageSource) &&
+      /inventory: await sanitizeInventoryResponsive\(rawInventory\)/.test(storageSource) &&
+      /patterns: await sanitizePatternsResponsive\(rawPatterns\)/.test(storageSource) &&
+      /loadState[\s\S]*?const normalized = await normalizeAppStateResponsive\(parsed\)/.test(storageSource),
   },
   {
     name: "native Excel import uses DocumentPicker",
