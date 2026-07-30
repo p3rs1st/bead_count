@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T02:03:59.666Z",
+  "generatedAt": "2026-07-30T02:08:16.190Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "dc8d6f70b5911f12471ea643bee0cf5b8a2e66335dfedbd139f98a3221a45d8f"
+      "sha256": "d8cf7f22496eec5c16fd79dfd1ec6940bc836a3e10429be0c7f24b4a4301b319"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,15 +11,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "8545bbe25927112dfd0c3f195a6153f2ca0a64fbf61f71d0bb2ade7fad1a333c"
+      "sha256": "9a4f936eeb10b683b27fb32e122f5296eecc73aec96f3f4b6889278c4b59002e"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "b25fc9de3aa85bf970cf19d93ed06eb8f30200e753c6dd24ca1df2e642fdf995"
+      "sha256": "b64624146ba2a7ba3b211a5dc9a75ffc3d582341213dd084af2233b148bd3bbc"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "987e72b8c4178cbae6b214d7246558d628ae1965c2571ac94b4f8526f3e984b7"
+      "sha256": "8b31a875266451e59d7dd8650254af5c3e84c0893466f449a59ff8f8e259a42a"
     }
   ],
   "passed": true,
@@ -667,6 +667,15 @@
       }
     ]
   },
+  "captureEvidenceManifestSummary": {
+    "commandCount": 31,
+    "readyCommandCount": 0,
+    "notReadyCommandCount": 31,
+    "expectedArtifactCount": 129,
+    "presentArtifactCount": 0,
+    "missingArtifactCount": 129,
+    "allCommandsReady": false
+  },
   "nextActions": [
     {
       "id": "native-pattern-generated-grid",
@@ -883,13 +892,15 @@
   ],
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
-    "lineCount": 1066,
+    "lineCount": 1068,
     "caseCount": 8,
     "missingEvidence": 177,
     "missingRequiredEvidence": 54,
     "missingRequiredSteps": 46,
     "missingExpectedResults": 38,
-    "captureCommandCount": 31
+    "captureCommandCount": 31,
+    "captureManifestReadyCommandCount": 0,
+    "captureManifestMissingArtifactCount": 129
   },
   "caseQueue": [
     {

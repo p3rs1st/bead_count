@@ -2775,6 +2775,15 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
       ready: boolean;
     }>
   >;
+  captureEvidenceManifestSummary: {
+    commandCount: number;
+    readyCommandCount: number;
+    notReadyCommandCount: number;
+    expectedArtifactCount: number;
+    presentArtifactCount: number;
+    missingArtifactCount: number;
+    allCommandsReady: boolean;
+  };
   nextActions: Array<{
     id: string;
     category: string;
@@ -2802,6 +2811,8 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     missingRequiredSteps: number;
     missingExpectedResults: number;
     captureCommandCount: number;
+    captureManifestReadyCommandCount: number;
+    captureManifestMissingArtifactCount: number;
   };
   caseQueue: Array<{
     id: string;
@@ -5885,6 +5896,64 @@ assert.deepEqual(
     .flatMap((entries) => entries.map((entry) => entry.command)),
   "native manual execution queue capture evidence manifest must cover every capture command in order",
 );
+const nativeManualCaptureManifestEntries = Object.values(nativeManualExecutionQueueReport.captureEvidenceManifest).flat();
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
+  nativeManualCaptureManifestEntries.length,
+  "native manual execution queue capture manifest summary command count must match manifest entries",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
+  nativeManualExecutionQueueReport.totals.captureCommandCount,
+  "native manual execution queue capture manifest summary command count must match capture command total",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+  nativeManualCaptureManifestEntries.filter((entry) => entry.ready).length,
+  "native manual execution queue capture manifest summary ready count must match entries",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+  nativeManualCaptureManifestEntries.filter((entry) => !entry.ready).length,
+  "native manual execution queue capture manifest summary not-ready count must match entries",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+  nativeManualCaptureManifestEntries.reduce((total, entry) => total + entry.expectedArtifacts.length, 0),
+  "native manual execution queue capture manifest summary expected artifact count must match entries",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount,
+  nativeManualCaptureManifestEntries.reduce((total, entry) => total + entry.presentArtifacts.length, 0),
+  "native manual execution queue capture manifest summary present artifact count must match entries",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  nativeManualCaptureManifestEntries.reduce((total, entry) => total + entry.missingArtifacts.length, 0),
+  "native manual execution queue capture manifest summary missing artifact count must match entries",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount +
+    nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
+  "native manual execution queue capture manifest ready and not-ready counts must partition commands",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount +
+    nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+  "native manual execution queue capture manifest present and missing artifact counts must partition expected artifacts",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount === 0,
+  "native manual execution queue capture manifest all-ready flag must match missing artifact count",
+);
+assert(
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount > 0 &&
+    nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount > 0,
+  "native manual execution queue capture manifest summary must keep native/manual artifact gaps visible",
+);
 assert.equal(
   nativeManualExecutionQueueReport.nextActions.length,
   nativeManualExecutionQueueReport.caseQueue.length,
@@ -5937,6 +6006,16 @@ assert.equal(
   "native manual execution queue checklist capture command count must match queue total",
 );
 assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.captureManifestReadyCommandCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+  "native manual execution queue checklist ready command count must match manifest summary",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.captureManifestMissingArtifactCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+  "native manual execution queue checklist missing artifact count must match manifest summary",
+);
+assert.equal(
   nativeManualExecutionQueueReport.executionChecklist.lineCount,
   nativeManualExecutionQueueChecklist.trimEnd().split(/\r?\n/).length,
   "native manual execution queue checklist line count is stale",
@@ -5953,6 +6032,12 @@ assert(
     nativeManualExecutionQueueChecklist.includes(`Missing E prompts: ${nativeManualExecutionQueueReport.totals.missingRequiredEvidence}`) &&
     nativeManualExecutionQueueChecklist.includes(`Missing S prompts: ${nativeManualExecutionQueueReport.totals.missingRequiredSteps}`) &&
     nativeManualExecutionQueueChecklist.includes(`Missing R prompts: ${nativeManualExecutionQueueReport.totals.missingExpectedResults}`) &&
+    nativeManualExecutionQueueChecklist.includes(
+      `Capture manifest ready commands: ${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount}/${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount}`,
+    ) &&
+    nativeManualExecutionQueueChecklist.includes(
+      `Capture manifest missing artifacts: ${nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount}`,
+    ) &&
     nativeManualExecutionQueueChecklist.includes("must not be treated as completion evidence") &&
     nativeManualExecutionQueueChecklist.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"),
   "native manual execution queue checklist must preserve preparation, case, finalization, and boundary sections",
@@ -8505,6 +8590,9 @@ const report = {
       missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
       missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
       missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
+      captureManifestReadyCommands: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+      captureManifestNotReadyCommands: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+      captureManifestMissingArtifacts: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
       manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
     },
     nativeManualExecutionQueueLimitation: nativeManualExecutionQueueReport.limitation,

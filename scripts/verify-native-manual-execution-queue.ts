@@ -347,6 +347,16 @@ const caseQueue = requiredCases.map((manualCase) => {
 
 const allCaptureCommands = caseQueue.flatMap((manualCase) => manualCase.allCaptureCommands);
 const captureEvidenceManifest = Object.fromEntries(caseQueue.map((manualCase) => [manualCase.id, manualCase.captureEvidenceManifest]));
+const captureEvidenceManifestEntries = caseQueue.flatMap((manualCase) => manualCase.captureEvidenceManifest);
+const captureEvidenceManifestSummary = {
+  commandCount: captureEvidenceManifestEntries.length,
+  readyCommandCount: captureEvidenceManifestEntries.filter((entry) => entry.ready).length,
+  notReadyCommandCount: captureEvidenceManifestEntries.filter((entry) => !entry.ready).length,
+  expectedArtifactCount: captureEvidenceManifestEntries.reduce((total, entry) => total + entry.expectedArtifacts.length, 0),
+  presentArtifactCount: captureEvidenceManifestEntries.reduce((total, entry) => total + entry.presentArtifacts.length, 0),
+  missingArtifactCount: captureEvidenceManifestEntries.reduce((total, entry) => total + entry.missingArtifacts.length, 0),
+  allCommandsReady: captureEvidenceManifestEntries.every((entry) => entry.ready),
+};
 const nextActions = caseQueue.map((manualCase) => ({
   id: manualCase.id,
   category: manualCase.category,
@@ -360,6 +370,26 @@ const nextActions = caseQueue.map((manualCase) => ({
   readyForResultEntry: manualCase.readyForResultEntry,
 }));
 assertUnique("native/manual capture commands", allCaptureCommands);
+assert.equal(
+  captureEvidenceManifestSummary.commandCount,
+  allCaptureCommands.length,
+  "capture evidence manifest summary must cover every capture command",
+);
+assert.equal(
+  captureEvidenceManifestSummary.readyCommandCount + captureEvidenceManifestSummary.notReadyCommandCount,
+  captureEvidenceManifestSummary.commandCount,
+  "capture evidence manifest ready and not-ready command counts must partition commands",
+);
+assert.equal(
+  captureEvidenceManifestSummary.presentArtifactCount + captureEvidenceManifestSummary.missingArtifactCount,
+  captureEvidenceManifestSummary.expectedArtifactCount,
+  "capture evidence manifest present and missing artifact counts must partition expected artifacts",
+);
+assert.equal(
+  captureEvidenceManifestSummary.allCommandsReady,
+  captureEvidenceManifestSummary.missingArtifactCount === 0,
+  "capture evidence manifest all-ready status must match missing artifacts",
+);
 assert.equal(
   caseQueue.reduce((total, manualCase) => total + manualCase.missingEvidenceCount, 0),
   evidenceGapsReport.totals.missingEvidence,
@@ -407,6 +437,8 @@ const checklistLines = [
   `Missing S prompts: ${evidenceGapsReport.totals.missingRequiredSteps}`,
   `Missing R prompts: ${evidenceGapsReport.totals.missingExpectedResults}`,
   `Capture commands: ${allCaptureCommands.length}`,
+  `Capture manifest ready commands: ${captureEvidenceManifestSummary.readyCommandCount}/${captureEvidenceManifestSummary.commandCount}`,
+  `Capture manifest missing artifacts: ${captureEvidenceManifestSummary.missingArtifactCount}`,
   "",
   "## Next Actions",
   "",
@@ -520,6 +552,7 @@ const report = {
   },
   allCaptureCommands,
   captureEvidenceManifest,
+  captureEvidenceManifestSummary,
   nextActions,
   preparationCommands,
   executionChecklist: {
@@ -531,6 +564,8 @@ const report = {
     missingRequiredSteps: evidenceGapsReport.totals.missingRequiredSteps,
     missingExpectedResults: evidenceGapsReport.totals.missingExpectedResults,
     captureCommandCount: allCaptureCommands.length,
+    captureManifestReadyCommandCount: captureEvidenceManifestSummary.readyCommandCount,
+    captureManifestMissingArtifactCount: captureEvidenceManifestSummary.missingArtifactCount,
   },
   caseQueue,
   finalizationCommands,

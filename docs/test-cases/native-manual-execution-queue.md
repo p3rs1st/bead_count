@@ -9,6 +9,8 @@ Missing E prompts: 54
 Missing S prompts: 46
 Missing R prompts: 38
 Capture commands: 31
+Capture manifest ready commands: 0/31
+Capture manifest missing artifacts: 129
 
 ## Next Actions
 
