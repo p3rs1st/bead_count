@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -19,6 +20,14 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
 const REVIEW_PATH = path.join(ARTIFACT_DIR, "web-visual-review.json");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "web-visual-review-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-web-visual-review.ts",
+  "docs/test-cases/web-visual-review.json",
+  "docs/test-cases/ui-artifact-report.json",
+  "docs/test-cases/visual-review-report.json",
+  "docs/test-cases/ui/desktop-layout-audit-report.json",
+  "docs/test-cases/ui/mobile-layout-audit-report.json",
+] as const;
 
 const projects = ["desktop", "mobile"] as const;
 const views = [
@@ -35,6 +44,13 @@ const views = [
 ] as const;
 
 const expectedScreenshots = projects.flatMap((project) => views.map((view) => `${project}-${view}`));
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
 
@@ -85,6 +101,7 @@ assert.deepEqual(mobileLayoutReport.issues, [], "mobile layout audit has issues"
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
+  sourceSnapshots: buildSourceSnapshots(),
   review: {
     file: path.relative(process.cwd(), REVIEW_PATH),
     status: review.status,

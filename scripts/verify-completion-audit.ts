@@ -252,6 +252,14 @@ const expectedNativeFileHelperSourceSnapshotFiles = [
   "docs/test-cases/ui/web-missing-manifest-backup.zip",
   "docs/test-cases/ui/web-incompatible-backup.zip",
 ] as const;
+const expectedWebVisualReviewSourceSnapshotFiles = [
+  "scripts/verify-web-visual-review.ts",
+  "docs/test-cases/web-visual-review.json",
+  "docs/test-cases/ui-artifact-report.json",
+  "docs/test-cases/visual-review-report.json",
+  "docs/test-cases/ui/desktop-layout-audit-report.json",
+  "docs/test-cases/ui/mobile-layout-audit-report.json",
+] as const;
 const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
@@ -2113,6 +2121,7 @@ const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-re
 };
 const webVisualReviewReport = JSON.parse(readText("docs/test-cases/web-visual-review-report.json")) as {
   passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
   review: {
     status: string;
     screenshotCount: number;
@@ -5071,6 +5080,11 @@ assert(
   "visual review limitation must stay explicit",
 );
 assert.equal(webVisualReviewReport.passed, true, "web visual review report must pass");
+assertSourceSnapshotsCurrent(
+  "web visual review report",
+  webVisualReviewReport.sourceSnapshots,
+  expectedWebVisualReviewSourceSnapshotFiles,
+);
 assert.equal(webVisualReviewReport.review.status, "passed", "web visual review must pass");
 assert.equal(
   webVisualReviewReport.review.screenshotCount,
@@ -10651,6 +10665,7 @@ const requiredExportedSourceSnapshotKeys = [
   "webUiRun",
   "uiArtifacts",
   "visualReview",
+  "webVisualReview",
   "interactionFeedback",
   "interactiveAccessibility",
   "testEvidenceIntegrity",
@@ -10734,6 +10749,7 @@ const report = {
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       visualReview: visualReviewReport.sourceSnapshots,
+      webVisualReview: webVisualReviewReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
       interactiveAccessibility: interactiveAccessibilityReport.sourceSnapshots,
       testEvidenceIntegrity: testEvidenceIntegrityReport.sourceSnapshots,
