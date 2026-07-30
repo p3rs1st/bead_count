@@ -40,6 +40,7 @@ const assertIncludes = (source: string, snippet: string, label: string) => {
 const assertExcludes = (source: string, snippet: string, label: string) => {
   assert(!source.includes(snippet), `${label} must not contain snippet: ${snippet}`);
 };
+const patternDetailContentRenderSource = appSource.slice(appSource.indexOf("accessibilityLabel=\"图纸明细内容\""));
 const patternDetailSummaryRenderSource = appSource.slice(appSource.indexOf("<View style={styles.patternDetailSummaryPanel}"));
 
 const checks: Check[] = [
@@ -185,9 +186,19 @@ assertIncludes(appSource, "const selectedPatternDetail = selectedPatternDetailDa
 assertIncludes(appSource, "const patternDetailUsageText = selectedPatternDetail", "precomputed selected pattern detail summary copy");
 assertIncludes(appSource, "const patternDetailStockStatusText = selectedPatternDetail?.shortageCount", "precomputed selected pattern detail summary copy");
 assertIncludes(appSource, "const patternDetailAfterRefillText = selectedPatternDetail?.shortageCount", "precomputed selected pattern detail summary copy");
+assertIncludes(appSource, "const selectedPatternName = selectedPattern?.name ?? '';", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternStatusText = selectedPattern", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;", "precomputed selected pattern detail header copy");
+assertIncludes(appSource, "const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;", "precomputed selected pattern detail header copy");
 assertIncludes(appSource, "{patternDetailUsageText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{patternDetailStockStatusText}", "selected pattern detail summary UI");
 assertIncludes(appSource, "{patternDetailAfterRefillText}", "selected pattern detail summary UI");
+assertIncludes(appSource, "{selectedPatternName}", "selected pattern detail header UI");
+assertIncludes(appSource, "{selectedPatternStatusText}", "selected pattern detail header UI");
+assertIncludes(appSource, "{selectedPatternNoteText}", "selected pattern detail header UI");
+assertIncludes(appSource, "accessibilityLabel={selectedPatternShortageFillLabel}", "selected pattern detail action UI");
+assertIncludes(appSource, "accessibilityLabel={selectedPatternZoomLabel}", "selected pattern detail action UI");
 assertIncludes(appSource, "const patternDetailInitialVisibleCount = 24;", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const [visiblePatternDetailCount, setVisiblePatternDetailCount] = useState(patternDetailInitialVisibleCount);", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const visibleSelectedPatternRows = useMemo(", "windowed selected pattern detail rows");
@@ -278,6 +289,10 @@ assertExcludes(appSource, "accessibilityLabel={`${displayCode(bead.mard, bead.co
 assertExcludes(appSource, "{selectedPatternDetail.colorCount} 色 / {selectedPatternDetail.total} 个", "render-time selected pattern detail usage text");
 assertExcludes(patternDetailSummaryRenderSource, "缺 ${selectedPatternDetail.shortageCount} 色 / ${selectedPatternDetail.missingTotal} 个", "render-time selected pattern detail stock text");
 assertExcludes(patternDetailSummaryRenderSource, "补齐后库存 {selectedPatternDetail.afterRefillTotal} 个", "render-time selected pattern detail refill text");
+assertExcludes(patternDetailContentRenderSource, "{recognitionStatusLabel(selectedPattern.recognitionStatus)}", "render-time selected pattern detail status text");
+assertExcludes(patternDetailContentRenderSource, "{selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''}", "render-time selected pattern detail method text");
+assertExcludes(patternDetailContentRenderSource, "{selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}", "render-time selected pattern detail status text");
+assertExcludes(patternDetailContentRenderSource, "{selectedPattern?.recognition.note}", "render-time selected pattern detail note text");
 assertExcludes(appSource, "const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];", "synchronous pattern card shortage preview");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, patternAction.beads)", "pattern action shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, item)", "combined shortage");
@@ -347,7 +362,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 183,
+  checkedSnippetCount: 197,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

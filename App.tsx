@@ -2107,6 +2107,13 @@ export default function App() {
   const patternDetailAfterRefillText = selectedPatternDetail?.shortageCount
     ? `补齐后库存 ${selectedPatternDetail.afterRefillTotal} 个`
     : '';
+  const selectedPatternName = selectedPattern?.name ?? '';
+  const selectedPatternStatusText = selectedPattern
+    ? `${recognitionStatusLabel(selectedPattern.recognitionStatus)}${selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''} · ${selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
+    : '';
+  const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';
+  const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
+  const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -4825,7 +4832,7 @@ export default function App() {
       <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={closeSelectedPattern}>
         <SafeAreaView style={styles.modal} accessibilityLabel="图纸明细对话框">
           <View style={styles.header}>
-            <Text style={styles.title}>{selectedPattern?.name}</Text>
+            <Text style={styles.title}>{selectedPatternName}</Text>
             <Pressable
               style={[styles.smallButton, isBusy && styles.disabledButton]}
               disabled={isBusy}
@@ -4840,10 +4847,7 @@ export default function App() {
           <ScrollView style={styles.content} contentContainerStyle={styles.contentInner} accessibilityLabel="图纸明细内容">
             {selectedPattern ? (
               <Text style={styles.itemMeta}>
-                {recognitionStatusLabel(selectedPattern.recognitionStatus)}
-                {selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''}
-                {' · '}
-                {selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}
+                {selectedPatternStatusText}
               </Text>
             ) : null}
             {selectedPatternDetail ? (
@@ -4871,7 +4875,7 @@ export default function App() {
                     disabled={isBusy}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                    accessibilityLabel={`${selectedPattern.name} 从明细填入缺口到批量输入`}
+                    accessibilityLabel={selectedPatternShortageFillLabel}
                     onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}
                   >
                     <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>
@@ -4881,7 +4885,7 @@ export default function App() {
                 ) : null}
               </View>
             ) : null}
-            <Text style={styles.note}>{selectedPattern?.recognition.note}</Text>
+            <Text style={styles.note}>{selectedPatternNoteText}</Text>
             {selectedPattern?.imageUri ? (
               <View style={styles.detailImageWrap}>
                 <ZoomableImage
@@ -4894,7 +4898,7 @@ export default function App() {
                   disabled={isBusy}
                   accessibilityRole="button"
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                  accessibilityLabel={`${selectedPattern.name} 打开全屏`}
+                  accessibilityLabel={selectedPatternZoomLabel}
                   onPress={() => openZoomedPattern(selectedPattern)}
                 >
                   <Text style={[styles.imageHint, isBusy && styles.disabledButtonText]}>打开全屏</Text>
