@@ -1659,6 +1659,17 @@ export default function App() {
     () => filteredInventory.slice(0, visibleInventoryCount),
     [filteredInventory, visibleInventoryCount],
   );
+  const visibleInventoryCells = useMemo(() => {
+    return visibleInventory.map((item) => {
+      const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);
+      const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
+      const textColor = readableTextColor(backgroundColor);
+      const inventorySearchMatchText = hasInventorySearch
+        ? describeInventorySearchMatch(item, normalizedInventoryMardSearch, normalizedInventoryCocoSearch)
+        : '';
+      return { item, backgroundColor, textColor, inventorySearchMatchText };
+    });
+  }, [hasInventorySearch, normalizedInventoryCocoSearch, normalizedInventoryMardSearch, visibleInventory]);
   const hiddenFilteredInventoryCount = Math.max(0, filteredInventory.length - visibleInventory.length);
   const canShowMoreInventory = hiddenFilteredInventoryCount > 0;
   const canCollapseInventory = visibleInventory.length > inventoryListInitialVisibleCount;
@@ -3881,45 +3892,37 @@ export default function App() {
             {filteredInventory.length ? (
               <View style={styles.windowedListWrap}>
                 <View style={styles.inventoryGrid} accessibilityLabel="当前库存列表">
-                  {visibleInventory.map((item) => {
-                    const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);
-                    const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
-                    const textColor = readableTextColor(backgroundColor);
-                    const inventorySearchMatchText = hasInventorySearch
-                      ? describeInventorySearchMatch(item, normalizedInventoryMardSearch, normalizedInventoryCocoSearch)
-                      : '';
-                    return (
-                      <Pressable
-                        key={item.id}
-                        style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
-                        disabled={isBusy}
-                        accessibilityRole="button"
-                        accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}
-                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                        onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
-                      >
-                        <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
-                          {normalizeMardCode(item.mard) || '-'}
+                  {visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText }) => (
+                    <Pressable
+                      key={item.id}
+                      style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
+                      disabled={isBusy}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}
+                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                      onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
+                    >
+                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                        {normalizeMardCode(item.mard) || '-'}
+                      </Text>
+                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                        {normalizeCocoCode(item.coco) || '-'}
+                      </Text>
+                      <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                        {item.count}
+                      </Text>
+                      {inventorySearchMatchText ? (
+                        <Text
+                          style={[styles.inventorySearchMatchText, { color: textColor }]}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.65}
+                        >
+                          {inventorySearchMatchText}
                         </Text>
-                        <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
-                          {normalizeCocoCode(item.coco) || '-'}
-                        </Text>
-                        <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
-                          {item.count}
-                        </Text>
-                        {inventorySearchMatchText ? (
-                          <Text
-                            style={[styles.inventorySearchMatchText, { color: textColor }]}
-                            numberOfLines={1}
-                            adjustsFontSizeToFit
-                            minimumFontScale={0.65}
-                          >
-                            {inventorySearchMatchText}
-                          </Text>
-                        ) : null}
-                      </Pressable>
-                    );
-                  })}
+                      ) : null}
+                    </Pressable>
+                  ))}
                 </View>
                 <View style={styles.windowedListControls} accessibilityLabel="当前库存列表显示控制">
                   <Text style={styles.windowedListSummaryText}>

@@ -1660,7 +1660,10 @@ const inventorySearchMatchCoverage = {
     "matches.push(`MARD ${mard}`);",
     "matches.push(`COCO ${coco}`);",
     "return matches.length ? `匹配：${matches.join(' · ')}` : '';",
+    "const visibleInventoryCells = useMemo(() => {",
     "const inventorySearchMatchText = hasInventorySearch",
+    "return { item, backgroundColor, textColor, inventorySearchMatchText };",
+    "{visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText }) => (",
     "styles.inventorySearchMatchText",
   ],
 } as const;

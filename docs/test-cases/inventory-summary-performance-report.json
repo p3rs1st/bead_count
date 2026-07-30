@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T15:04:48.758Z",
+  "generatedAt": "2026-07-30T15:17:21.425Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "a667de7a90d1ec4f6af4d704e6d300b29aa00dbea7f09fccac35a2d5776f6cf6"
+      "sha256": "15db65a32ea53fd453f5cf3ccd6a44418c5b29d983851e0c565068806b376299"
     },
     {
       "file": "App.tsx",
-      "sha256": "40a61aeccb33ad30974ff6846ae8c1f9a32f677ec8f0a9a51d6ca78809ba4445"
+      "sha256": "993ce0cc22ff2ad6f98449b1b3f2963680587639829de895fbafb67da1e98467"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "bcc2ad8f4ca14994b56aba18e117e60c69f8a76fc4d5a742bfd56a18b45e804d"
+      "sha256": "46cf13a7d387cc8c047ca38f7c7aec99b690154d6445a2ac1ca145013d94a225"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -34,7 +34,7 @@
     },
     {
       "id": "mapped-inventory-preview-counts",
-      "requirement": "Query, single-edit preview, batch preview, selected-color notices, query pattern demand, and pattern detail rows reuse optimized mapped paths.",
+      "requirement": "Query, single-edit preview, batch preview, selected-color notices, visible inventory cells, query pattern demand, and pattern detail rows reuse optimized mapped or memoized paths.",
       "evidence": [
         "queryInventoryCount uses getMappedInventoryCount(activeInventoryCountMap, queryColor)",
         "queryPatternDemand uses buildQueryPatternDemand to avoid chained full-list filter/map/reduce work while typing",
@@ -42,6 +42,7 @@
         "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
         "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
         "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
+        "visible inventory cells precompute swatch background, readable text color, and search-match copy before rendering",
         "selected color and pattern detail rows read inventory count from activeInventoryCountMap"
       ]
     },
@@ -73,6 +74,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 83,
+  "checkedSnippetCount": 93,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
