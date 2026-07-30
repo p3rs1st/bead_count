@@ -365,27 +365,48 @@ const windowedListState = {
         count: 1,
         updatedAt: "2026-07-27T00:00:00.000Z",
       })),
-      patterns: MARD_COCO_221_COLORS.slice(0, 12).map((color, index) => ({
-        id: `window_pattern_${index + 1}`,
-        name: `窗口图纸${String(index + 1).padStart(2, "0")}`,
-        importedAt: "2026-07-27T00:00:00.000Z",
-        beads: [
-          {
+      patterns: [
+        ...MARD_COCO_221_COLORS.slice(0, 12).map((color, index) => ({
+          id: `window_pattern_${index + 1}`,
+          name: `窗口图纸${String(index + 1).padStart(2, "0")}`,
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [
+            {
+              key: `${color.mard}::${color.coco}`,
+              mard: color.mard,
+              coco: color.coco,
+              count: 1,
+              colorHex: color.hex ?? "#AAB5C0",
+            },
+          ],
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "legend-usage",
+            confidence: "high",
+            note: "长列表窗口化测试。",
+          },
+        })),
+        {
+          id: "window_pattern_detail_long",
+          name: "长明细图纸",
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: MARD_COCO_221_COLORS.slice(0, 30).map((color) => ({
             key: `${color.mard}::${color.coco}`,
             mard: color.mard,
             coco: color.coco,
             count: 1,
             colorHex: color.hex ?? "#AAB5C0",
+          })),
+          status: "available",
+          recognitionStatus: "success",
+          recognition: {
+            method: "legend-usage",
+            confidence: "high",
+            note: "长图纸明细窗口化测试。",
           },
-        ],
-        status: "available",
-        recognitionStatus: "success",
-        recognition: {
-          method: "legend-usage",
-          confidence: "high",
-          note: "长列表窗口化测试。",
         },
-      })),
+      ],
     },
     ...Object.fromEntries(
       Array.from({ length: 13 }, (_, index) => [
@@ -1158,16 +1179,32 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   const patternFilterSummary = page.getByLabel("当前图纸筛选摘要");
   const currentPatternList = page.getByLabel("当前图纸列表");
   const patternDisplayControls = page.getByLabel("当前图纸列表显示控制");
-  await expect(patternFilterSummary).toContainText("当前筛选：全部 · 12 张 · 总用量 12 个");
-  await expect(patternDisplayControls).toContainText("已显示 10 / 12 张");
-  await expect(patternDisplayControls).toContainText("还有 2 张未挂载");
+  await expect(patternFilterSummary).toContainText("当前筛选：全部 · 13 张 · 总用量 42 个");
+  await expect(patternDisplayControls).toContainText("已显示 10 / 13 张");
+  await expect(patternDisplayControls).toContainText("还有 3 张未挂载");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "显示更多图纸，剩余 2 张" }).click();
-  await expect(patternDisplayControls).toContainText("已显示 12 / 12 张");
+  await page.getByRole("button", { name: "显示更多图纸，剩余 3 张" }).click();
+  await expect(patternDisplayControls).toContainText("已显示 13 / 13 张");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toBeVisible();
+  await page.getByLabel("长明细图纸 明细").click();
+  const patternDetailContent = page.getByLabel("图纸明细内容");
+  const patternDetailControls = page.getByLabel("图纸明细显示控制");
+  const hiddenPatternDetailColor = MARD_COCO_221_COLORS[26];
+  const hiddenPatternDetailLabel = `M ${hiddenPatternDetailColor.mard} / C ${hiddenPatternDetailColor.coco}`;
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
+  await expect(patternDetailControls).toContainText("已显示 24 / 30 色");
+  await expect(patternDetailControls).toContainText("还有 6 色未挂载");
+  await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "显示更多图纸明细，剩余 6 色" }).click();
+  await expect(patternDetailControls).toContainText("已显示 30 / 30 色");
+  await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "收起图纸明细" }).click();
+  await expect(patternDetailControls).toContainText("已显示 24 / 30 色");
+  await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toHaveCount(0);
+  await page.getByLabel("关闭图纸明细").click();
   await page.getByRole("button", { name: "收起图纸列表" }).click();
-  await expect(patternDisplayControls).toContainText("已显示 10 / 12 张");
+  await expect(patternDisplayControls).toContainText("已显示 10 / 13 张");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
 
   await page.getByText("账号", { exact: true }).click();

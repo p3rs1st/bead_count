@@ -115,6 +115,7 @@ const checks: Check[] = [
       "web tests assert current account overview ready/shortage/deducted counts",
       "web tests assert account card ready/shortage/deducted counts",
       "web tests assert post-deduct account card counts",
+      "web tests assert selected-pattern detail row window expansion and collapse with more than the initial visible color count",
     ],
   },
   {
@@ -443,6 +444,11 @@ assertExcludes(appSource, "const accountDeductedPatternCount = accountData.patte
 assertIncludes(webTestSource, 'await expect(headerOverview).toContainText("可开工 0 张 / 需补货 1 张");', "web behavior coverage");
 assertIncludes(webTestSource, 'await expect(page.getByText("可开工 0 张 · 需补货 1 张 · 已扣减 0 张", { exact: true })).toBeVisible();', "web behavior coverage");
 assertIncludes(webTestSource, 'await expect(page.getByText("可开工 0 张 · 需补货 1 张 · 已扣减 1 张", { exact: true })).toBeVisible();', "web behavior coverage");
+assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("已显示 24 / 30 色");', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("还有 6 色未挂载");', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await page.getByRole("button", { name: "显示更多图纸明细，剩余 6 色" }).click();', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("已显示 30 / 30 色");', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await page.getByRole("button", { name: "收起图纸明细" }).click();', "web pattern detail windowing coverage");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 const report = {
@@ -450,7 +456,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 245,
+  checkedSnippetCount: 250,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
