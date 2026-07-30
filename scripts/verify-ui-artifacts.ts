@@ -494,7 +494,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern picker cancellation preserves active account data snapshot",
     "long file-based actions still show completion notices after fixture selection",
     "Excel import shows parsing and save busy phases after fixture selection",
-    "backup import shows parsing restore and save busy phases after fixture selection",
+    "backup import shows parsing sanitize restore and save busy phases after fixture selection",
     "pattern import shows preparation and recognition busy phases after fixture selection",
   ],
   "persistence-report": [
@@ -1394,14 +1394,33 @@ const fileTaskResponsivenessCoverage = [
   },
   {
     id: "backup-restore",
-    operation: "backup import restores pattern images sequentially with a UI yield between patterns",
+    operation: "backup import sanitizes rows and restores pattern images sequentially with UI yields",
     sourceFile: "App.tsx",
     sourceChecks: [
+      "const { parseBackupZip, parseBackupZipBase64, sanitizeImportedDataResponsive } = await loadFileTools();",
+      "busyRef.current = '整理备份';",
+      "setBusy('整理备份');",
+      "const imported = await sanitizeImportedDataResponsive(manifest.data);",
       "const restoredPatterns: Pattern[] = [];",
       "for (const pattern of imported.patterns)",
       "const restoredPatternId = createEntityId('pattern');",
       "await waitForUiPaint();",
       "restoredPatterns.push({ ...pattern, id: restoredPatternId, imageUri });",
+    ],
+  },
+  {
+    id: "backup-sanitize",
+    operation: "backup import cleans large inventory and pattern lists through a yielding responsive sanitizer",
+    sourceFile: "src/lib/files.ts",
+    sourceChecks: [
+      "const sanitizeImportedDataWithRowYield = async",
+      "for (let index = 0; index < importedInventory.length; index += 1)",
+      "index % fileTaskRowYieldInterval === 0",
+      "const delta = buildBeadDelta(item.mard, item.coco, item.count);",
+      "for (let index = 0; index < importedPatterns.length; index += 1)",
+      "const pattern = sanitizePattern(importedPatterns[index]);",
+      "export const sanitizeImportedDataResponsive = async",
+      "return sanitizeImportedDataWithRowYield(imported);",
     ],
   },
 ] as const;

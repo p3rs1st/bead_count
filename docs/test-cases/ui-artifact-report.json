@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-07-30T08:35:48.883Z",
+  "generatedAt": "2026-07-30T08:55:53.126Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "75ab7ca7152f0087a09d644ae2069bfd882adebd20ba06e2f9e35399a78c282b"
+      "sha256": "a8a91d14c9e56b3bd4ebd9ca7e82627023556ad9650eaf8d4201ffa3fcf995f2"
     },
     {
       "file": "App.tsx",
-      "sha256": "1d2f28837038b852e0ce06c10e75be2116858ce8080f1430c10a541ece17d828"
+      "sha256": "0168fd514df277405356be800d64fdd749ed597e66eef008bb1b386e2153eb8d"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "90f4bafa89ffad958242185eb721cab12235d44267a512e718b57031b526e10a"
+      "sha256": "23f42eb707ec9539949e3689b22ef451c25e1818f0ec1be49bace9819ef48dd9"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "8da37545b0087420c53083dc06a1f7962107e124b91bd802193db7a409c50aa3"
+      "sha256": "2d1cefc210b2476379d2e4b65d1ec213cd4f26e795688504400ab17c4f880bd6"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -27,7 +27,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35203,
+      "bytes": 33112,
       "width": 1280,
       "height": 900
     },
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 32395,
+      "bytes": 31579,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 31312,
+      "bytes": 30554,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76555,
+      "bytes": 68114,
       "width": 1081,
       "height": 1999
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 80845,
+      "bytes": 77613,
       "width": 1081,
       "height": 1999
     },
@@ -171,7 +171,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 467810,
+      "bytes": 468328,
       "width": 1081,
       "height": 1999
     },
@@ -1083,7 +1083,7 @@
           "pattern picker cancellation preserves active account data snapshot",
           "long file-based actions still show completion notices after fixture selection",
           "Excel import shows parsing and save busy phases after fixture selection",
-          "backup import shows parsing restore and save busy phases after fixture selection",
+          "backup import shows parsing sanitize restore and save busy phases after fixture selection",
           "pattern import shows preparation and recognition busy phases after fixture selection"
         ],
         "reportCount": 2
@@ -1204,9 +1204,15 @@
       },
       {
         "id": "backup-restore",
-        "operation": "backup import restores pattern images sequentially with a UI yield between patterns",
+        "operation": "backup import sanitizes rows and restores pattern images sequentially with UI yields",
         "sourceFile": "App.tsx",
-        "sourceCheckCount": 5
+        "sourceCheckCount": 9
+      },
+      {
+        "id": "backup-sanitize",
+        "operation": "backup import cleans large inventory and pattern lists through a yielding responsive sanitizer",
+        "sourceFile": "src/lib/files.ts",
+        "sourceCheckCount": 8
       }
     ],
     "lowStockTargetValidation": [

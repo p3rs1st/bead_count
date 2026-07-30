@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-07-30T08:35:50.558Z",
+  "generatedAt": "2026-07-30T08:55:54.955Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "a39084da7be65ab3255b3136d36155e7ba45a0f0c95eacfabb9fba78d7bcc839"
+      "sha256": "3734e8a27610d45e7787646ff1c3889f62ff63c077821c0dd798e4ad84ddea87"
     },
     {
       "file": "App.tsx",
-      "sha256": "1d2f28837038b852e0ce06c10e75be2116858ce8080f1430c10a541ece17d828"
+      "sha256": "0168fd514df277405356be800d64fdd749ed597e66eef008bb1b386e2153eb8d"
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "8da37545b0087420c53083dc06a1f7962107e124b91bd802193db7a409c50aa3"
+      "sha256": "2d1cefc210b2476379d2e4b65d1ec213cd4f26e795688504400ab17c4f880bd6"
     },
     {
       "file": "src/lib/storage.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "90f4bafa89ffad958242185eb721cab12235d44267a512e718b57031b526e10a"
+      "sha256": "23f42eb707ec9539949e3689b22ef451c25e1818f0ec1be49bace9819ef48dd9"
     }
   ],
   "contracts": [
@@ -253,7 +253,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 27,
+      "sourceCheckCount": 28,
       "reportEvidence": [
         {
           "reports": [
@@ -294,7 +294,7 @@
           ],
           "checkedItems": [
             "backup import shows busy live region before file selection completes",
-            "backup import shows parsing restore and save busy phases after fixture selection",
+            "backup import shows parsing sanitize restore and save busy phases after fixture selection",
             "backup import disables data action buttons while the file picker is pending"
           ],
           "reportCount": 2
@@ -667,7 +667,7 @@
           ],
           "checkedItems": [
             "backup import shows busy live region before file selection completes",
-            "backup import shows parsing restore and save busy phases after fixture selection"
+            "backup import shows parsing sanitize restore and save busy phases after fixture selection"
           ],
           "reportCount": 2
         }

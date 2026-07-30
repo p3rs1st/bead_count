@@ -369,6 +369,41 @@ export const sanitizeImportedData = (imported: AccountData): AccountData => {
   };
 };
 
+const sanitizeImportedDataWithRowYield = async (imported: AccountData): Promise<AccountData> => {
+  const importedInventory = Array.isArray(imported.inventory) ? imported.inventory : [];
+  const importedPatterns = Array.isArray(imported.patterns) ? imported.patterns : [];
+  const inventoryDeltas: BeadDelta[] = [];
+  for (let index = 0; index < importedInventory.length; index += 1) {
+    if (index > 0 && index % fileTaskRowYieldInterval === 0) {
+      await waitForFileTaskYield();
+    }
+    const item = importedInventory[index];
+    const delta = buildBeadDelta(item.mard, item.coco, item.count);
+    if (delta && delta.delta >= 0) {
+      inventoryDeltas.push(delta);
+    }
+  }
+  const patterns: Pattern[] = [];
+  for (let index = 0; index < importedPatterns.length; index += 1) {
+    if (index > 0 && index % fileTaskRowYieldInterval === 0) {
+      await waitForFileTaskYield();
+    }
+    const pattern = sanitizePattern(importedPatterns[index]);
+    if (pattern.beads.length > 0) {
+      patterns.push(pattern);
+    }
+  }
+  await waitForFileTaskYield();
+  return {
+    inventory: applyDeltas([], inventoryDeltas),
+    patterns,
+  };
+};
+
+export const sanitizeImportedDataResponsive = async (imported: AccountData): Promise<AccountData> => {
+  return sanitizeImportedDataWithRowYield(imported);
+};
+
 export const mergeImportedData = (current: AccountData, imported: AccountData) => {
   const sanitized = sanitizeImportedData(imported);
   return {

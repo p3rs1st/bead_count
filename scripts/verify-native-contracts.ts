@@ -96,7 +96,7 @@ const checks = [
   {
     name: "file operations yield during heavy import and export work",
     file: "src/lib/files.ts",
-    assertion: "Excel parsing, workbook export, browser download conversion, and backup ZIP work include cooperative file-task yields",
+    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, and backup restore prep include cooperative file-task yields",
     pass: /const waitForFileTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(filesSource) &&
       /parseExcelDeltasBase64WithRowYield[\s\S]*?XLSX\.read[\s\S]*?sheet_to_json[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
       /parseExcelDeltasBase64Responsive[\s\S]*?return parseExcelDeltasBase64WithRowYield\(base64\)/.test(filesSource) &&
@@ -107,7 +107,10 @@ const checks = [
       /exportPatternExcel[\s\S]*?await onProgress\?\.\("生成图纸表"\)[\s\S]*?await createPatternWorkbookResponsive[\s\S]*?await onProgress\?\.\("准备图纸文件"\)[\s\S]*?await onProgress\?\.\("保存图纸文件"\)[\s\S]*?await onProgress\?\.\("分享图纸文件"\)/.test(filesSource) &&
       /createBackupZipBase64[\s\S]*?for \(const pattern of data\.patterns\)[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?zip\.generateAsync/.test(filesSource) &&
       /buildBackupZip[\s\S]*?await onProgress\?\.\("打包备份"\)[\s\S]*?await onProgress\?\.\("准备备份文件"\)[\s\S]*?await onProgress\?\.\("保存备份"\)[\s\S]*?await onProgress\?\.\("分享备份"\)/.test(filesSource) &&
-      /parseBackupZipBase64[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?JSZip\.loadAsync/.test(filesSource),
+      /parseBackupZipBase64[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?JSZip\.loadAsync/.test(filesSource) &&
+      /sanitizeImportedDataWithRowYield[\s\S]*?importedInventory\.length[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?importedPatterns\.length[\s\S]*?sanitizePattern/.test(filesSource) &&
+      /sanitizeImportedDataResponsive[\s\S]*?return sanitizeImportedDataWithRowYield\(imported\)/.test(filesSource) &&
+      /onImportBackup[\s\S]*?busyRef\.current = '整理备份'[\s\S]*?sanitizeImportedDataResponsive\(manifest\.data\)/.test(appSource),
   },
   {
     name: "manual native verification remains documented",

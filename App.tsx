@@ -2316,7 +2316,7 @@ export default function App() {
       return;
     }
     await runBusy('选择备份', async () => {
-      const { parseBackupZip, parseBackupZipBase64, sanitizeImportedData } = await loadFileTools();
+      const { parseBackupZip, parseBackupZipBase64, sanitizeImportedDataResponsive } = await loadFileTools();
       let parsedBackup: Awaited<ReturnType<typeof parseBackupZipBase64>> | null = null;
       if (isWeb) {
         const backupFile = await pickBrowserFileAsBase64('.zip,application/zip,application/x-zip-compressed');
@@ -2351,7 +2351,11 @@ export default function App() {
         return;
       }
       const { manifest, zip } = parsedBackup;
-      const imported = sanitizeImportedData(manifest.data);
+      busyRef.current = '整理备份';
+      setBusy('整理备份');
+      await waitForUiPaint();
+      await waitForFileStageDelayForTesting();
+      const imported = await sanitizeImportedDataResponsive(manifest.data);
       const restoredPatterns: Pattern[] = [];
       let skippedPatternImageCount = 0;
       if (imported.patterns.length) {

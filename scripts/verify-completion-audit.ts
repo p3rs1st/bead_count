@@ -1055,7 +1055,7 @@ const expectedBusyInteractionReportEvidence = [
       "pattern picker cancellation preserves active account data snapshot",
       "long file-based actions still show completion notices after fixture selection",
       "Excel import shows parsing and save busy phases after fixture selection",
-      "backup import shows parsing restore and save busy phases after fixture selection",
+      "backup import shows parsing sanitize restore and save busy phases after fixture selection",
       "pattern import shows preparation and recognition busy phases after fixture selection",
     ],
     reportCount: 2,
@@ -1170,9 +1170,15 @@ const expectedFileTaskResponsivenessEvidence = [
   },
   {
     id: "backup-restore",
-    operation: "backup import restores pattern images sequentially with a UI yield between patterns",
+    operation: "backup import sanitizes rows and restores pattern images sequentially with UI yields",
     sourceFile: "App.tsx",
-    sourceCheckCount: 5,
+    sourceCheckCount: 9,
+  },
+  {
+    id: "backup-sanitize",
+    operation: "backup import cleans large inventory and pattern lists through a yielding responsive sanitizer",
+    sourceFile: "src/lib/files.ts",
+    sourceCheckCount: 8,
   },
 ];
 const expectedLowStockTargetValidationEvidence = [
@@ -3787,6 +3793,7 @@ assert.deepEqual(
     "incompatible backup manifest error",
     "incomplete backup manifest error",
     "import merge",
+    "responsive backup import sanitizer matches the sync sanitizer",
   ],
   "core file case list changed unexpectedly",
 );
@@ -3956,6 +3963,7 @@ assert.deepEqual(
         beads: [{ mard: "B2", coco: "F08", count: 4 }],
       },
     ],
+    responsiveSanitizerMatches: true,
   },
   "core import merge result changed unexpectedly",
 );

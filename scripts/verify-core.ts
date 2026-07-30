@@ -15,6 +15,7 @@ import {
   parseBackupZipBase64,
   parseExcelDeltasBase64,
   sanitizeImportedData,
+  sanitizeImportedDataResponsive,
 } from "../src/lib/files";
 import { recognizePatternImageBase64 } from "../src/lib/patternRecognition";
 import { emptyAccountData, normalizeAppState } from "../src/lib/storage";
@@ -746,6 +747,19 @@ const expectBackupParseError = async (base64: string, expectedMessage: string) =
   return errorMessage;
 };
 
+const summarizeSanitizedImport = (data: AccountData) => ({
+  inventory: data.inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count })),
+  patterns: data.patterns.map((item) => ({
+    id: item.id,
+    name: item.name,
+    status: item.status,
+    recognitionStatus: item.recognitionStatus,
+    recognition: item.recognition,
+    deductedDeltas: item.deductedDeltas ?? [],
+    beads: item.beads.map((bead) => ({ mard: bead.mard, coco: bead.coco, count: bead.count })),
+  })),
+});
+
 const zipManifestBase64 = async (manifest: unknown) => {
   const zip = new JSZip();
   zip.file("bead-count-backup.json", typeof manifest === "string" ? manifest : JSON.stringify(manifest));
@@ -873,7 +887,7 @@ const runFileChecks = async () => {
   assert.equal(merged.inventory.length, 2, "import merge adds inventory");
   assert.equal(merged.patterns.length, 1, "import merge adds patterns");
 
-  const sanitizedImport = sanitizeImportedData({
+  const dirtyImportedData: AccountData = {
     inventory: [
       { id: "F2", mard: "F2", coco: "C02", count: 5, updatedAt: "2026-07-27T00:00:00.000Z" },
       { id: "A5", mard: "A5", coco: "D03", count: 0.5, updatedAt: "2026-07-27T00:00:00.000Z" },
@@ -924,7 +938,14 @@ const runFileChecks = async () => {
         beads: [{ key: "B2::F08", mard: "B2", coco: "F08", count: 4, colorHex: "#64F343" }],
       },
     ],
-  });
+  };
+  const sanitizedImport = sanitizeImportedData(dirtyImportedData);
+  const responsiveSanitizedImport = await sanitizeImportedDataResponsive(dirtyImportedData);
+  assert.deepEqual(
+    summarizeSanitizedImport(responsiveSanitizedImport),
+    summarizeSanitizedImport(sanitizedImport),
+    "responsive backup import sanitizer preserves the synchronous sanitizer result",
+  );
   assert.deepEqual(
     sanitizedImport.inventory.map((item) => [item.mard, item.coco, item.count]),
     [["F2", "C02", 5]],
@@ -1014,6 +1035,8 @@ const runFileChecks = async () => {
           count: bead.count,
         })),
       })),
+      responsiveSanitizerMatches: JSON.stringify(summarizeSanitizedImport(responsiveSanitizedImport)) ===
+        JSON.stringify(summarizeSanitizedImport(sanitizedImport)),
     },
   };
 };
@@ -1241,6 +1264,7 @@ const saveArtifacts = (
           "incompatible backup manifest error",
           "incomplete backup manifest error",
           "import merge",
+          "responsive backup import sanitizer matches the sync sanitizer",
         ],
         storage: [
           "missing active account falls back to first visible account",
