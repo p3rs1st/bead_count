@@ -105,6 +105,7 @@ const assertNativeNotesTemplateGuidance = (label: string, templateText: string) 
   assert(templateText.includes("E1:"), `${label} must include E-numbered required evidence prompts`);
   assert(templateText.includes("S1:"), `${label} must include S-numbered step prompts`);
   assert(templateText.includes("R1:"), `${label} must include R-numbered expected result prompts`);
+  assert(templateText.includes("Q1:"), `${label} must include Q-numbered required outcome-note prompts`);
 };
 const assertSourceSnapshotsCurrent = (
   reportName: string,

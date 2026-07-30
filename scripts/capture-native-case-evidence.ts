@@ -307,7 +307,7 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     ...manualCase.requiredEvidence.map((item, index) => `- TODO: E${index + 1}: ${item}`),
     "",
     "Required outcome notes:",
-    ...(requiredOutcomePrompts[manualCase.id] ?? []).map((item) => `- TODO: ${item}`),
+    ...(requiredOutcomePrompts[manualCase.id] ?? []).map((item, index) => `- TODO: Q${index + 1}: ${item}`),
     "",
     "Observations:",
     "- TODO: replace this line with concrete native/manual observations before marking the case passed.",
@@ -807,6 +807,7 @@ for (const caseId of manualCaseIds) {
   assert(templateText.includes("E1:"), `${caseId} notes template must include E-numbered required evidence prompts`);
   assert(templateText.includes("S1:"), `${caseId} notes template must include S-numbered step prompts`);
   assert(templateText.includes("R1:"), `${caseId} notes template must include R-numbered expected result prompts`);
+  assert(templateText.includes("Q1:"), `${caseId} notes template must include Q-numbered required outcome-note prompts`);
   assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} notes template must point to the passed notes evidence name`);
 }
 assert.equal(report.manualCasesStillRequired, true, "native case capture must not replace manual native cases");

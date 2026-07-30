@@ -1328,6 +1328,7 @@ for (const manualCase of plan.cases) {
     templateText.includes("App source fingerprint:"),
     `${manualCase.id} native case notes template must request app source fingerprint`,
   );
+  assert(templateText.includes("Q1:"), `${manualCase.id} native case notes template must include Q-numbered outcome-note prompts`);
 }
 
 const report = {
