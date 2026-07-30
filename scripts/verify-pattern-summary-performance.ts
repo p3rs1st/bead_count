@@ -115,6 +115,15 @@ const checks: Check[] = [
       "web tests assert post-deduct account card counts",
     ],
   },
+  {
+    id: "precomputed-pattern-disabled-states",
+    requirement: "Pattern-page search, name-clear, and combined-shortage actions share named disabled states instead of rebuilding equivalent conditions in JSX.",
+    evidence: [
+      "pattern name clear, pattern search clear, and combined shortage fill expose named disabled state constants",
+      "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
+      "verify-ui-artifacts pins the pattern search disabled state so source-contract coverage catches regressions",
+    ],
+  },
 ];
 
 assertIncludes(appSource, "const buildInventoryCountMap = (inventory: AccountData['inventory']) =>", "inventory count map");
@@ -179,6 +188,23 @@ assertIncludes(appSource, "await runBusy('生成筛选缺口', async () =>", "re
 assertIncludes(appSource, "const shortageBatch = await buildCombinedPatternShortageBatchInputResponsive(filteredPatterns, activeInventoryCountMap);", "responsive combined shortage action");
 assertIncludes(appSource, "setBatchCodes(shortageBatch.batchCodes);", "responsive combined shortage action");
 assertIncludes(appSource, "已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆", "responsive combined shortage action");
+assertIncludes(appSource, "const isPatternNameClearDisabled = !patternName.trim() || isBusy;", "precomputed pattern disabled states");
+assertIncludes(appSource, "const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;", "precomputed pattern disabled states");
+assertIncludes(appSource, "const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;", "precomputed pattern disabled states");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isPatternNameClearDisabled && styles.disabledButton]}", "precomputed pattern disabled states");
+assertIncludes(appSource, "disabled={isPatternNameClearDisabled}", "precomputed pattern disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isPatternNameClearDisabled, busy: isBusy }}", "precomputed pattern disabled states");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isPatternSearchClearDisabled && styles.disabledButton]}", "precomputed pattern disabled states");
+assertIncludes(appSource, "disabled={isPatternSearchClearDisabled}", "precomputed pattern disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isPatternSearchClearDisabled, busy: isBusy }}", "precomputed pattern disabled states");
+assertIncludes(appSource, "style={[styles.secondaryButton, isFilteredPatternShortageFillDisabled && styles.disabledButton]}", "precomputed pattern disabled states");
+assertIncludes(appSource, "disabled={isFilteredPatternShortageFillDisabled}", "precomputed pattern disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isFilteredPatternShortageFillDisabled, busy: isBusy }}", "precomputed pattern disabled states");
+assertIncludes(webTestSource, "pattern name input can be cleared before import", "web behavior coverage");
+assertIncludes(webTestSource, "pattern list search narrows cards by pattern name", "web behavior coverage");
+assertIncludes(webTestSource, "combined pattern shortage can be copied into batch inventory input", "web behavior coverage");
+assertIncludes(appSource, "const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;", "precomputed data disabled states");
+assertIncludes(appSource, "disabled={isDataLowStockFillDisabled}", "precomputed data disabled states");
 assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive selected pattern detail helper");
 assertIncludes(appSource, "stockText: `库存 ${inventoryCount} · ${missing ? `缺 ${missing}` : '充足'}`,", "precomputed selected pattern detail row copy");
 assertIncludes(appSource, "editAccessibilityLabel: `${label} 编辑库存`,", "precomputed selected pattern detail row copy");
@@ -381,7 +407,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 197,
+  checkedSnippetCount: 214,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

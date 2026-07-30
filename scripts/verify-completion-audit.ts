@@ -1250,7 +1250,7 @@ const expectedLowStockTargetValidationEvidence = [
     ],
     checkedItem:
       "data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen shows current export and import target account summary | data screen shows current account pattern readiness summary | data screen shows current account low-stock summary | data screen explains the active backup import target before file selection | data screen explains the active backup import target before file selection",
-    sourceCheckCount: 12,
+    sourceCheckCount: 14,
     absentSourceCheckCount: 5,
     reportCount: 4,
   },
@@ -1283,7 +1283,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
     checkedItem: "pattern search result cards show the matched pattern name or color source",
-    sourceCheckCount: 9,
+    sourceCheckCount: 10,
     reportCount: 2,
   },
 ];
@@ -4204,6 +4204,7 @@ assert.deepEqual(
     "active-pattern-filter-map-reuse",
     "account-list-summary-reuse",
     "behavior-pinned-by-web-tests",
+    "precomputed-pattern-disabled-states",
   ],
   "pattern summary performance check list changed unexpectedly",
 );

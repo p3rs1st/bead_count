@@ -1735,7 +1735,7 @@ const lowStockThresholdCopyCoverage = {
     "{hiddenLowStockText}",
     "{lowStockEmptyText}",
     "当前 ${item.count} · 已达目标",
-    "disabled={lowStockReplenishTotal <= 0 || isBusy}",
+    "disabled={isDataLowStockFillDisabled}",
   ],
 } as const;
 
@@ -1789,12 +1789,14 @@ const dataSummaryCopyCoverage = {
     "const dataSummaryPatternStatusText = `可开工 ${activeReadyPatternCount} 张 / 需补货 ${activeShortagePatternCount} 张`;",
     "const dataSummaryLowStockText = `${lowStockTotal} 色 / 需补 ${lowStockReplenishTotal} 个`;",
     "const dataImportTargetText = `导入目标：${activeAccountName}`;",
+    "const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;",
     "{activeAccountName}",
     "{dataSummaryInventoryText}",
     "{dataSummaryPatternUsageText}",
     "{dataSummaryPatternStatusText}",
     "{dataSummaryLowStockText}",
     "{dataImportTargetText}",
+    "disabled={isDataLowStockFillDisabled}",
   ],
   absentSourceChecks: [
     "{activeData.inventory.length} 色 / {totalBeads} 个",
@@ -1868,6 +1870,7 @@ const patternSearchMatchCoverage = {
     "return matches.length ? `匹配：${matches.slice(0, 2).join(' · ')}` : '';",
     "const visiblePatternCards = useMemo(() => {",
     "const patternSearchMatchText = hasPatternSearch",
+    "const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;",
     "patternSearchMatchText,",
     "{visiblePatternCards.map(({",
     "styles.patternSearchMatchText",

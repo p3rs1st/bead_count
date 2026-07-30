@@ -2137,6 +2137,7 @@ export default function App() {
   const patternDetailAfterRefillText = selectedPatternDetail?.shortageCount
     ? `补齐后库存 ${selectedPatternDetail.afterRefillTotal} 个`
     : '';
+  const isPatternNameClearDisabled = !patternName.trim() || isBusy;
   const selectedPatternName = selectedPattern?.name ?? '';
   const selectedPatternStatusText = selectedPattern
     ? `${recognitionStatusLabel(selectedPattern.recognitionStatus)}${selectedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(selectedPattern.recognition.method)}` : ''} · ${selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
@@ -2161,6 +2162,9 @@ export default function App() {
   const isPatternForceDeductDisabled = !patternAction || isBusy;
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
+  const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
+  const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
+  const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
@@ -4238,14 +4242,14 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
               />
               <Pressable
-                style={[styles.compactSecondaryButton, (!patternName.trim() || isBusy) && styles.disabledButton]}
-                disabled={!patternName.trim() || isBusy}
+                style={[styles.compactSecondaryButton, isPatternNameClearDisabled && styles.disabledButton]}
+                disabled={isPatternNameClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="清空图纸名称"
-                accessibilityState={{ disabled: !patternName.trim() || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isPatternNameClearDisabled, busy: isBusy }}
                 onPress={clearPatternNameInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, (!patternName.trim() || isBusy) && styles.disabledButtonText]}>清空</Text>
+                <Text style={[styles.compactSecondaryButtonText, isPatternNameClearDisabled && styles.disabledButtonText]}>清空</Text>
               </Pressable>
             </View>
             <Text style={styles.note}>可留空，导入后默认使用图片文件名。</Text>
@@ -4312,14 +4316,14 @@ export default function App() {
                   autoCorrect={false}
                 />
                 <Pressable
-                  style={[styles.compactSecondaryButton, (!hasPatternSearch || isBusy) && styles.disabledButton]}
-                  disabled={!hasPatternSearch || isBusy}
+                  style={[styles.compactSecondaryButton, isPatternSearchClearDisabled && styles.disabledButton]}
+                  disabled={isPatternSearchClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="清空图纸搜索"
-                  accessibilityState={{ disabled: !hasPatternSearch || isBusy, busy: isBusy }}
+                  accessibilityState={{ disabled: isPatternSearchClearDisabled, busy: isBusy }}
                   onPress={clearPatternSearch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, (!hasPatternSearch || isBusy) && styles.disabledButtonText]}>清空</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isPatternSearchClearDisabled && styles.disabledButtonText]}>清空</Text>
                 </Pressable>
               </View>
             ) : null}
@@ -4328,14 +4332,14 @@ export default function App() {
             </Text>
             {activeData.patterns.length ? (
               <Pressable
-                style={[styles.secondaryButton, (!filteredPatternCombinedShortage.colorCount || isBusy) && styles.disabledButton]}
-                disabled={!filteredPatternCombinedShortage.colorCount || isBusy}
+                style={[styles.secondaryButton, isFilteredPatternShortageFillDisabled && styles.disabledButton]}
+                disabled={isFilteredPatternShortageFillDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="填入当前筛选图纸合并缺口到批量输入"
-                accessibilityState={{ disabled: !filteredPatternCombinedShortage.colorCount || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isFilteredPatternShortageFillDisabled, busy: isBusy }}
                 onPress={fillFilteredPatternShortageToBatch}
               >
-                <Text style={[styles.secondaryButtonText, (!filteredPatternCombinedShortage.colorCount || isBusy) && styles.disabledButtonText]}>
+                <Text style={[styles.secondaryButtonText, isFilteredPatternShortageFillDisabled && styles.disabledButtonText]}>
                   补齐当前筛选缺口
                 </Text>
               </Pressable>
@@ -4548,18 +4552,18 @@ export default function App() {
                   <Pressable
                     style={[
                       styles.compactSecondaryButton,
-                      (lowStockReplenishTotal <= 0 || isBusy) && styles.disabledButton,
+                      isDataLowStockFillDisabled && styles.disabledButton,
                     ]}
-                    disabled={lowStockReplenishTotal <= 0 || isBusy}
+                    disabled={isDataLowStockFillDisabled}
                     accessibilityRole="button"
                     accessibilityLabel="从数据概览填入低库存补货到批量输入"
-                    accessibilityState={{ disabled: lowStockReplenishTotal <= 0 || isBusy, busy: isBusy }}
+                    accessibilityState={{ disabled: isDataLowStockFillDisabled, busy: isBusy }}
                     onPress={fillLowStockToBatch}
                   >
                     <Text
                       style={[
                         styles.compactSecondaryButtonText,
-                        (lowStockReplenishTotal <= 0 || isBusy) && styles.disabledButtonText,
+                        isDataLowStockFillDisabled && styles.disabledButtonText,
                       ]}
                     >
                       填入补货
