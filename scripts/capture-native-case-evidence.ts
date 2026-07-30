@@ -198,6 +198,33 @@ const buildCaptureCommand = (caseId: string, label: string) =>
   } npm run test:native-case-evidence`;
 const buildArtifactStem = (caseId: string, label: string) =>
   caseId === "human-visual-review" && label.startsWith("native-visual-review-") ? label : `${caseId}-${label}`;
+const buildExpectedArtifactsForCapture = (caseId: string, label: string) => {
+  const artifactStem = buildArtifactStem(caseId, label);
+  const artifact = (fileName: string) => path.join("docs", "test-cases", "native-device-evidence", fileName);
+  const expectedArtifacts =
+    captureCommandNeedsVideo(caseId, label) && caseId === "native-runtime-responsiveness"
+      ? [
+          artifact(`${artifactStem}.mp4`),
+          artifact(`${artifactStem}-screenrecord-status.txt`),
+        ]
+      : [
+          artifact(`${artifactStem}.png`),
+          artifact(`${artifactStem}-screenshot-status.txt`),
+          ...(captureCommandNeedsVideo(caseId, label)
+            ? [
+                artifact(`${artifactStem}.mp4`),
+                artifact(`${artifactStem}-screenrecord-status.txt`),
+              ]
+            : []),
+        ];
+
+  return [
+    ...expectedArtifacts,
+    artifact(`${artifactStem}-ui.xml`),
+    artifact(`${artifactStem}-ui-hierarchy-status.txt`),
+    ...(caseId === "native-runtime-responsiveness" ? [artifact(`${artifactStem}-gfxinfo.txt`)] : []),
+  ];
+};
 
 const buildFixtureLines = (manualCase: ManualCase, fixtureById: Map<string, ManualFixture>) => {
   if (manualCase.fixtures.length === 0) {
@@ -216,6 +243,10 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     buildCaptureCommand(manualCase.id, captureLabel),
   );
   const representativeCommand = buildCaptureCommand(manualCase.id, label);
+  const expectedArtifactsByLabel = (captureLabelsByCase[manualCase.id] ?? []).map((captureLabel) => ({
+    label: captureLabel,
+    artifacts: buildExpectedArtifactsForCapture(manualCase.id, captureLabel),
+  }));
 
   return [
     `Case: ${manualCase.id}`,
@@ -237,6 +268,12 @@ const buildNotesTemplate = (manualCase: ManualCase, label: string, fixtureById: 
     "",
     "All capture commands for this case:",
     ...captureCommands.map((command) => `- ${command}`),
+    "",
+    "Expected capture artifacts by label:",
+    ...expectedArtifactsByLabel.flatMap(({ label: captureLabel, artifacts }) => [
+      `- ${captureLabel}:`,
+      ...artifacts.map((artifact) => `  - ${artifact}`),
+    ]),
     "",
     "Reviewed evidence files:",
     "- TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.",
@@ -760,6 +797,13 @@ for (const caseId of manualCaseIds) {
   assert(templateText.includes("All capture commands for this case:"), `${caseId} notes template must include all capture command guidance`);
   for (const command of report.captureCommands[caseId]) {
     assert(templateText.includes(command), `${caseId} notes template must include capture command: ${command}`);
+  }
+  assert(templateText.includes("Expected capture artifacts by label:"), `${caseId} notes template must include expected artifact guidance`);
+  for (const label of captureLabelsByCase[caseId]) {
+    assert(templateText.includes(`- ${label}:`), `${caseId} notes template must include artifact label: ${label}`);
+    for (const artifact of buildExpectedArtifactsForCapture(caseId, label)) {
+      assert(templateText.includes(artifact), `${caseId} notes template must include expected artifact: ${artifact}`);
+    }
   }
   assert(templateText.includes("E1:"), `${caseId} notes template must include E-numbered required evidence prompts`);
   assert(templateText.includes("S1:"), `${caseId} notes template must include S-numbered step prompts`);

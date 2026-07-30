@@ -19,6 +19,18 @@ All capture commands for this case:
 - CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence
 - CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence
 
+Expected capture artifacts by label:
+- busy:
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy.png
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui.xml
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-busy-ui-hierarchy-status.txt
+- detail:
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail.png
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui.xml
+  - docs/test-cases/native-device-evidence/native-pattern-generated-grid-detail-ui-hierarchy-status.txt
+
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 

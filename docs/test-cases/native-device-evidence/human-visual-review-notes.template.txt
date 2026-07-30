@@ -20,6 +20,25 @@ All capture commands for this case:
 - CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
 - CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
 
+Expected capture artifacts by label:
+- native-visual-review-inventory:
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory.png
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-inventory-ui-hierarchy-status.txt
+- native-visual-review-pattern-detail:
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail.png
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-pattern-detail-ui-hierarchy-status.txt
+- native-visual-review-account-export:
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export.png
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export.mp4
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-screenrecord-status.txt
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui.xml
+  - docs/test-cases/native-device-evidence/native-visual-review-account-export-ui-hierarchy-status.txt
+
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 

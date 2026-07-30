@@ -58,6 +58,10 @@ type NativeManualExecutionQueueReport = {
     requiredOutcomeNotes: string[];
     allCaptureCommands: string[];
     nextCaptureCommand: string;
+    captureEvidenceManifest: Array<{
+      label: string;
+      expectedArtifacts: string[];
+    }>;
     notesTemplate: string;
   }>;
   limitation: string;
@@ -142,6 +146,7 @@ const caseResults = requiredCases.map((manualCase) => {
   assert(templateText.includes("Reviewed evidence files:"), `${manualCase.id} notes template must include reviewed evidence guidance`);
   assert(templateText.includes("Representative capture command:"), `${manualCase.id} notes template must include representative capture command guidance`);
   assert(templateText.includes("All capture commands for this case:"), `${manualCase.id} notes template must include all capture command guidance`);
+  assert(templateText.includes("Expected capture artifacts by label:"), `${manualCase.id} notes template must include expected capture artifact guidance`);
   assert(templateText.includes("Required fixtures from plan:"), `${manualCase.id} notes template must include fixture guidance`);
   assert(templateText.includes("Required execution steps from plan:"), `${manualCase.id} notes template must include step guidance`);
   assert(templateText.includes("Expected results from plan:"), `${manualCase.id} notes template must include expected-result guidance`);
@@ -167,6 +172,17 @@ const caseResults = requiredCases.map((manualCase) => {
     queueCase.allCaptureCommands.includes(queueCase.nextCaptureCommand),
     `${manualCase.id} queue next capture command must come from all capture commands`,
   );
+  assert(queueCase.captureEvidenceManifest.length > 0, `${manualCase.id} queue must expose capture artifact manifest`);
+  for (const entry of queueCase.captureEvidenceManifest) {
+    assert(templateText.includes(`- ${entry.label}:`), `${manualCase.id} notes template must include artifact label: ${entry.label}`);
+    assert(entry.expectedArtifacts.length > 0, `${manualCase.id}/${entry.label} queue manifest must list expected artifacts`);
+    for (const artifact of entry.expectedArtifacts) {
+      assert(
+        templateText.includes(artifact),
+        `${manualCase.id} notes template must include expected capture artifact: ${artifact}`,
+      );
+    }
+  }
 
   const expectedFixtureDetails = manualCase.fixtures.map((fixtureId) => {
     const fixture = fixtureById.get(fixtureId);
@@ -208,6 +224,10 @@ const caseResults = requiredCases.map((manualCase) => {
     notesTemplate,
     fixtureCount: expectedFixtureDetails.length,
     captureCommandCount: queueCase.allCaptureCommands.length,
+    expectedArtifactPromptCount: queueCase.captureEvidenceManifest.reduce(
+      (total, entry) => total + entry.expectedArtifacts.length,
+      0,
+    ),
     requiredEvidenceCount: requiredEvidenceChecklist.length,
     requiredStepCount: requiredStepChecklist.length,
     expectedResultCount: expectedResultChecklist.length,
@@ -219,6 +239,7 @@ const totals = {
   caseCount: caseResults.length,
   fixtureCount: caseResults.reduce((total, result) => total + result.fixtureCount, 0),
   captureCommandCount: caseResults.reduce((total, result) => total + result.captureCommandCount, 0),
+  expectedArtifactPromptCount: caseResults.reduce((total, result) => total + result.expectedArtifactPromptCount, 0),
   requiredEvidenceCount: caseResults.reduce((total, result) => total + result.requiredEvidenceCount, 0),
   requiredStepCount: caseResults.reduce((total, result) => total + result.requiredStepCount, 0),
   expectedResultCount: caseResults.reduce((total, result) => total + result.expectedResultCount, 0),

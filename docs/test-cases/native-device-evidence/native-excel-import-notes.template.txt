@@ -21,6 +21,28 @@ All capture commands for this case:
 - CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence
 - CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence
 
+Expected capture artifacts by label:
+- before:
+  - docs/test-cases/native-device-evidence/native-excel-import-before.png
+  - docs/test-cases/native-device-evidence/native-excel-import-before-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-before-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-before-ui-hierarchy-status.txt
+- after-main:
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main.png
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-after-main-ui-hierarchy-status.txt
+- filtered-rows:
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows.png
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-filtered-rows-ui-hierarchy-status.txt
+- empty-failure:
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure.png
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui.xml
+  - docs/test-cases/native-device-evidence/native-excel-import-empty-failure-ui-hierarchy-status.txt
+
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 

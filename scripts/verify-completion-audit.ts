@@ -3251,6 +3251,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     caseCount: number;
     fixtureCount: number;
     captureCommandCount: number;
+    expectedArtifactPromptCount: number;
     requiredEvidenceCount: number;
     requiredStepCount: number;
     expectedResultCount: number;
@@ -3261,6 +3262,7 @@ const nativeNotesTemplateReport = JSON.parse(readText("docs/test-cases/native-no
     notesTemplate: string;
     fixtureCount: number;
     captureCommandCount: number;
+    expectedArtifactPromptCount: number;
     requiredEvidenceCount: number;
     requiredStepCount: number;
     expectedResultCount: number;
@@ -5680,6 +5682,11 @@ assert.equal(
   "native notes template report capture command total must match execution queue",
 );
 assert.equal(
+  nativeNotesTemplateReport.totals.expectedArtifactPromptCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+  "native notes template report expected artifact prompt total must match execution queue manifest",
+);
+assert.equal(
   nativeNotesTemplateReport.totals.requiredStepCount,
   manualNativePlan.cases.reduce((total, manualCase) => total + manualCase.steps.length, 0),
   "native notes template report step total must match manual plan",
@@ -5700,6 +5707,7 @@ assert.deepEqual(
     notesTemplate: templateCase.notesTemplate,
     requiredEvidenceCount: templateCase.requiredEvidenceCount,
     captureCommandCount: templateCase.captureCommandCount,
+    expectedArtifactPromptCount: templateCase.expectedArtifactPromptCount,
     requiredStepCount: templateCase.requiredStepCount,
     expectedResultCount: templateCase.expectedResultCount,
     requiredOutcomeNoteCount: templateCase.requiredOutcomeNoteCount,
@@ -5709,6 +5717,10 @@ assert.deepEqual(
     notesTemplate: nativeCaseEvidenceCaptureReport.notesTemplates[manualCase.id],
     requiredEvidenceCount: manualCase.requiredEvidence.length,
     captureCommandCount: nativeManualExecutionQueueReport.caseQueue.find((queueCase) => queueCase.id === manualCase.id)?.allCaptureCommands.length ?? 0,
+    expectedArtifactPromptCount:
+      nativeManualExecutionQueueReport.caseQueue
+        .find((queueCase) => queueCase.id === manualCase.id)
+        ?.captureEvidenceManifest.reduce((total, entry) => total + entry.expectedArtifacts.length, 0) ?? 0,
     requiredStepCount: manualCase.steps.length,
     expectedResultCount: manualCase.expectedResults.length,
     requiredOutcomeNoteCount: nativeManualDraftReport.requiredOutcomeNotes[manualCase.id]?.length ?? 0,
@@ -5722,11 +5734,18 @@ for (const templateCase of nativeNotesTemplateReport.cases) {
   assert(
     templateText.includes("Representative capture command:") &&
       templateText.includes("All capture commands for this case:") &&
+      templateText.includes("Expected capture artifacts by label:") &&
       templateText.includes(queueCase.nextCaptureCommand),
     `${templateCase.id} native notes template must include execution command guidance`,
   );
   for (const command of queueCase.allCaptureCommands) {
     assert(templateText.includes(command), `${templateCase.id} native notes template is missing capture command: ${command}`);
+  }
+  for (const entry of queueCase.captureEvidenceManifest) {
+    assert(templateText.includes(`- ${entry.label}:`), `${templateCase.id} native notes template is missing artifact label: ${entry.label}`);
+    for (const artifact of entry.expectedArtifacts) {
+      assert(templateText.includes(artifact), `${templateCase.id} native notes template is missing expected artifact: ${artifact}`);
+    }
   }
 }
 assert(

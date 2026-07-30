@@ -20,6 +20,26 @@ All capture commands for this case:
 - CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence
 - CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
 
+Expected capture artifacts by label:
+- recognition:
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition.png
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-recognition-gfxinfo.txt
+- backup-import:
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import.png
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-screenshot-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-import-gfxinfo.txt
+- backup-export:
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export.mp4
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-screenrecord-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui.xml
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-ui-hierarchy-status.txt
+  - docs/test-cases/native-device-evidence/native-runtime-responsiveness-backup-export-gfxinfo.txt
+
 Reviewed evidence files:
 - TODO: list the repo-relative screenshots, UI hierarchy XML, status files, videos, gfxinfo, and logs reviewed for this case.
 
