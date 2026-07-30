@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T03:10:40.356Z",
+  "generatedAt": "2026-07-30T03:25:35.722Z",
   "sourceSnapshots": [
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "6903b415cae5b72fe089d12d739506ff38c94a1e77e8aa871789e5649713a2fc"
+      "sha256": "480404b5e3b429454a10303bee77fcf5cde9d224f14b242920932f51f3f66c97"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -15,7 +15,7 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "a4f77eafcd55605d22f7db9de6353422e877bf2be5aa1d6020a996dfba550936"
+      "sha256": "75be77db4c942ca06743dd033501db281d4794a2f0f3aec6fdcedbd3bcaf4955"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -44,6 +44,10 @@
     "missingExpectedResults": 38,
     "captureCommandCount": 31,
     "nextActionCount": 8,
+    "captureManifestReadyCommandCount": 0,
+    "captureManifestNotReadyCommandCount": 31,
+    "captureManifestMissingArtifactCount": 129,
+    "queueCaptureManifestComplete": false,
     "queueEvidenceComplete": false,
     "blockedCases": [
       {

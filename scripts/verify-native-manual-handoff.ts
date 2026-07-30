@@ -99,6 +99,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-malformed-result-object",
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
+  "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
   "rollback-incomplete-candidate-with-complete-queue",
   "rollback-after-postcheck-failure",
   "reject-missing-candidate",
@@ -934,6 +935,7 @@ assert(
   /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /incomplete/.test(applyNegativeReport.limitation) &&
     /queue-incomplete/.test(applyNegativeReport.limitation) &&
+    /capture-manifest-incomplete/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );
@@ -953,6 +955,7 @@ assert.equal(
 );
 assert(
   /apply\/queue\/readiness report path/.test(readinessNegativeReport.limitation) &&
+    /capture-manifest-incomplete/.test(readinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
   "readiness negative report limitation must document rejected report-path candidates",
 );

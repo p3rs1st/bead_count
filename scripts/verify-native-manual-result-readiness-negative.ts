@@ -9,6 +9,7 @@ type NegativeCase = {
   candidatePath: string;
   expectedError: RegExp;
   expectedReadinessStatus?: string;
+  expectedQueueMissingEvidence?: boolean;
   prepare?: () => void;
 };
 
@@ -86,10 +87,96 @@ const reportShapeCandidatePath = path.join(TEMP_DIR, "report-shape-candidate.jso
 const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candidate.json");
 const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
 const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candidate.json");
+const blockedByCaptureManifestCandidatePath = path.join(TEMP_DIR, "blocked-by-capture-manifest-candidate.json");
 const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete-with-complete-queue-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const writeQueueCompleteFixture = () => {
+  const queueReport = JSON.parse(queueReportTextBefore) as {
+    status: string;
+    totals: {
+      missingEvidence: number;
+      missingRequiredEvidence: number;
+      missingRequiredSteps: number;
+      missingExpectedResults: number;
+    };
+    nextActions: unknown[];
+    captureEvidenceManifest: Record<
+      string,
+      Array<{
+        presentArtifacts: string[];
+        missingArtifacts: string[];
+        ready: boolean;
+      }>
+    >;
+    captureEvidenceManifestSummary: {
+      commandCount: number;
+      readyCommandCount: number;
+      notReadyCommandCount: number;
+      presentArtifactCount: number;
+      missingArtifactCount: number;
+      allCommandsReady: boolean;
+    };
+    caseQueue: Array<{
+      missingEvidenceCount: number;
+      missingRequiredEvidenceCount: number;
+      missingRequiredStepCount: number;
+      missingExpectedResultCount: number;
+      readyForResultEntry: string;
+      captureEvidenceManifest: Array<{
+        presentArtifacts: string[];
+        missingArtifacts: string[];
+        ready: boolean;
+      }>;
+      captureEvidenceManifestSummary: {
+        commandCount: number;
+        readyCommandCount: number;
+        notReadyCommandCount: number;
+        presentArtifactCount: number;
+        missingArtifactCount: number;
+        allCommandsReady: boolean;
+      };
+    }>;
+  };
+  queueReport.status = "ready_for_result_entry";
+  queueReport.totals.missingEvidence = 0;
+  queueReport.totals.missingRequiredEvidence = 0;
+  queueReport.totals.missingRequiredSteps = 0;
+  queueReport.totals.missingExpectedResults = 0;
+  queueReport.nextActions = [];
+  for (const queueCase of queueReport.caseQueue) {
+    queueCase.missingEvidenceCount = 0;
+    queueCase.missingRequiredEvidenceCount = 0;
+    queueCase.missingRequiredStepCount = 0;
+    queueCase.missingExpectedResultCount = 0;
+    queueCase.readyForResultEntry = "ready";
+    for (const entry of queueCase.captureEvidenceManifest) {
+      entry.presentArtifacts = [...entry.presentArtifacts, ...entry.missingArtifacts];
+      entry.missingArtifacts = [];
+      entry.ready = true;
+    }
+    queueCase.captureEvidenceManifestSummary.readyCommandCount = queueCase.captureEvidenceManifestSummary.commandCount;
+    queueCase.captureEvidenceManifestSummary.notReadyCommandCount = 0;
+    queueCase.captureEvidenceManifestSummary.presentArtifactCount += queueCase.captureEvidenceManifestSummary.missingArtifactCount;
+    queueCase.captureEvidenceManifestSummary.missingArtifactCount = 0;
+    queueCase.captureEvidenceManifestSummary.allCommandsReady = true;
+  }
+  for (const entries of Object.values(queueReport.captureEvidenceManifest)) {
+    for (const entry of entries) {
+      entry.presentArtifacts = [...entry.presentArtifacts, ...entry.missingArtifacts];
+      entry.missingArtifacts = [];
+      entry.ready = true;
+    }
+  }
+  queueReport.captureEvidenceManifestSummary.readyCommandCount = queueReport.captureEvidenceManifestSummary.commandCount;
+  queueReport.captureEvidenceManifestSummary.notReadyCommandCount = 0;
+  queueReport.captureEvidenceManifestSummary.presentArtifactCount += queueReport.captureEvidenceManifestSummary.missingArtifactCount;
+  queueReport.captureEvidenceManifestSummary.missingArtifactCount = 0;
+  queueReport.captureEvidenceManifestSummary.allCommandsReady = true;
+  writeFileSync(QUEUE_REPORT_PATH, `${JSON.stringify(queueReport, null, 2)}\n`);
+};
+
+const writeQueueCountsCompleteButCaptureManifestMissingFixture = () => {
   const queueReport = JSON.parse(queueReportTextBefore) as {
     status: string;
     totals: {
@@ -272,6 +359,17 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
+    candidatePath: blockedByCaptureManifestCandidatePath,
+    expectedError: /candidate cannot be applied while the native\/manual execution queue still has missing capture artifacts/,
+    expectedReadinessStatus: "blocked_missing_queue_evidence",
+    expectedQueueMissingEvidence: false,
+    prepare: () => {
+      writeQueueCountsCompleteButCaptureManifestMissingFixture();
+      writeFileSync(blockedByCaptureManifestCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+    },
+  },
+  {
     id: "reject-incomplete-candidate-with-complete-queue",
     candidatePath: incompleteWithCompleteQueueCandidatePath,
     expectedError: /candidate must pass every required manual\/native case before it can be applied/,
@@ -329,14 +427,25 @@ try {
       readyForApply: boolean;
       queue: {
         missingEvidence: number;
+        queueCaptureManifestComplete: boolean;
         blockedCases: unknown[];
       };
     };
     assert.equal(readinessReport.readyForApply, false, `${negativeCase.id} must not report readyForApply`);
     if (negativeCase.expectedReadinessStatus) {
       assert.equal(readinessReport.status, negativeCase.expectedReadinessStatus, `${negativeCase.id} readiness status mismatch`);
-      assert(readinessReport.queue.missingEvidence > 0, `${negativeCase.id} must expose missing queue evidence`);
-      assert(readinessReport.queue.blockedCases.length > 0, `${negativeCase.id} must expose blocked queue cases`);
+      if (negativeCase.expectedQueueMissingEvidence === false) {
+        assert.equal(readinessReport.queue.missingEvidence, 0, `${negativeCase.id} must keep missing queue evidence counts complete`);
+        assert.equal(readinessReport.queue.blockedCases.length, 0, `${negativeCase.id} must keep blocked queue cases complete`);
+        assert.equal(
+          readinessReport.queue.queueCaptureManifestComplete,
+          false,
+          `${negativeCase.id} must expose incomplete capture manifest`,
+        );
+      } else {
+        assert(readinessReport.queue.missingEvidence > 0, `${negativeCase.id} must expose missing queue evidence`);
+        assert(readinessReport.queue.blockedCases.length > 0, `${negativeCase.id} must expose blocked queue cases`);
+      }
     } else {
       assert.equal(readinessReport.status, "candidate_rejected", `${negativeCase.id} readiness status mismatch`);
     }
@@ -401,7 +510,7 @@ const report = {
   cases: caseResults,
   finalReadinessReport: repoRelative(READINESS_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, incomplete, missing, and queue-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
+    "This negative verifier confirms the native manual result readiness preflight rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, incomplete, missing, queue-incomplete, and capture-manifest-incomplete candidates without modifying manual-native-results.json, then resets the readiness report to no-op.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);

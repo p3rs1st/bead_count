@@ -18,6 +18,13 @@ type ExecutionQueueReport = {
     captureCommandCount: number;
     nextActionCount: number;
   };
+  captureEvidenceManifestSummary: {
+    commandCount: number;
+    readyCommandCount: number;
+    notReadyCommandCount: number;
+    missingArtifactCount: number;
+    allCommandsReady: boolean;
+  };
   caseQueue: Array<{
     id: string;
     missingEvidenceCount: number;
@@ -78,7 +85,12 @@ const blockedQueueCases = queueReport.caseQueue
     missingExpectedResultCount: queueCase.missingExpectedResultCount,
     readyForResultEntry: queueCase.readyForResultEntry,
   }));
-const queueEvidenceComplete = queueReport.totals.missingEvidence === 0 && blockedQueueCases.length === 0;
+const queueCaptureManifestComplete =
+  queueReport.captureEvidenceManifestSummary.allCommandsReady &&
+  queueReport.captureEvidenceManifestSummary.readyCommandCount === queueReport.captureEvidenceManifestSummary.commandCount &&
+  queueReport.captureEvidenceManifestSummary.notReadyCommandCount === 0 &&
+  queueReport.captureEvidenceManifestSummary.missingArtifactCount === 0;
+const queueEvidenceComplete = queueReport.totals.missingEvidence === 0 && blockedQueueCases.length === 0 && queueCaptureManifestComplete;
 const writeReport = (
   status: ApplyStatus,
   fields: {
@@ -113,6 +125,10 @@ const writeReport = (
       missingExpectedResults: queueReport.totals.missingExpectedResults,
       captureCommandCount: queueReport.totals.captureCommandCount,
       nextActionCount: queueReport.totals.nextActionCount,
+      captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,
+      captureManifestNotReadyCommandCount: queueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+      captureManifestMissingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
+      queueCaptureManifestComplete,
       queueEvidenceComplete,
       blockedCases: blockedQueueCases,
       manualCasesStillRequired: queueReport.manualCasesStillRequired,
@@ -252,7 +268,12 @@ if (
   rejectCandidate(candidate, "candidate must contain at least one executed manual/native result");
 }
 if (!queueEvidenceComplete) {
-  rejectCandidate(candidate, "candidate cannot be applied while the native/manual execution queue still has missing evidence files");
+  rejectCandidate(
+    candidate,
+    queueReport.totals.missingEvidence > 0 || blockedQueueCases.length > 0
+      ? "candidate cannot be applied while the native/manual execution queue still has missing evidence files"
+      : "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts",
+  );
 }
 
 const validation = spawnSync("npm", ["run", "test:manual-plan"], {
