@@ -1,11 +1,27 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-contract-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-contracts.ts",
+  "App.tsx",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/storage.ts",
+  "docs/verification.md",
+] as const;
 
 const readSource = (filePath: string) => readFileSync(path.join(process.cwd(), filePath), "utf8");
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 const appSource = readSource("App.tsx");
 const filesSource = readSource("src/lib/files.ts");
@@ -159,6 +175,7 @@ assert.deepEqual(failed, [], `Native contract checks failed: ${failed.map((check
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 const report = {
   generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
   checkedCount: checks.length,
   checks,
   limitation: "This is a static contract check for native code paths. It does not replace simulator or real-device picker, share-sheet, or gesture validation.",

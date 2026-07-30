@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -11,6 +12,29 @@ import {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-file-helper-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-file-helpers.ts",
+  "src/lib/files.ts",
+  "docs/test-cases/ui/web-import-deltas.xlsx",
+  "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+  "docs/test-cases/ui/web-empty-deltas.xlsx",
+  "docs/test-cases/ui/web-import-backup.zip",
+  "docs/test-cases/ui/web-incomplete-backup.zip",
+  "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+  "docs/test-cases/ui/web-dirty-backup.zip",
+  "docs/test-cases/ui/web-invalid-backup.zip",
+  "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+  "docs/test-cases/ui/web-missing-manifest-backup.zip",
+  "docs/test-cases/ui/web-incompatible-backup.zip",
+] as const;
+
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 const readNodeFileAsBase64 = async (uri: string) => {
   const fileUrl = new URL(uri);
@@ -137,6 +161,7 @@ const main = async () => {
 
   const report = {
     generatedAt: new Date().toISOString(),
+    sourceSnapshots: buildSourceSnapshots(),
     passed: true,
     inputs: {
       excelUri,

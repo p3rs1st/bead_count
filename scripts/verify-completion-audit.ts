@@ -229,6 +229,29 @@ const expectedWebUiRunSourceSnapshotFiles = [
   "playwright.config.ts",
   "package.json",
 ] as const;
+const expectedNativeContractSourceSnapshotFiles = [
+  "scripts/verify-native-contracts.ts",
+  "App.tsx",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/storage.ts",
+  "docs/verification.md",
+] as const;
+const expectedNativeFileHelperSourceSnapshotFiles = [
+  "scripts/verify-native-file-helpers.ts",
+  "src/lib/files.ts",
+  "docs/test-cases/ui/web-import-deltas.xlsx",
+  "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+  "docs/test-cases/ui/web-empty-deltas.xlsx",
+  "docs/test-cases/ui/web-import-backup.zip",
+  "docs/test-cases/ui/web-incomplete-backup.zip",
+  "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+  "docs/test-cases/ui/web-dirty-backup.zip",
+  "docs/test-cases/ui/web-invalid-backup.zip",
+  "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+  "docs/test-cases/ui/web-missing-manifest-backup.zip",
+  "docs/test-cases/ui/web-incompatible-backup.zip",
+] as const;
 const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-local-audit.ts",
   "docs/verification.md",
@@ -2264,6 +2287,7 @@ const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-re
   limitation: string;
 };
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   checkedCount: number;
   checks: Array<{ name: string; pass: boolean }>;
   limitation: string;
@@ -2319,6 +2343,7 @@ const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readin
   limitation: string;
 };
 const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-helper-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   checks: string[];
   results: {
@@ -5061,6 +5086,11 @@ assert(
   "web visual review limitation must keep native review gap explicit",
 );
 assert.equal(nativeContractReport.checkedCount, 14, "native contract check count changed unexpectedly");
+assertSourceSnapshotsCurrent(
+  "native contract report",
+  nativeContractReport.sourceSnapshots,
+  expectedNativeContractSourceSnapshotFiles,
+);
 assert.deepEqual(
   nativeContractReport.checks.filter((check) => !check.pass),
   [],
@@ -5087,6 +5117,11 @@ assert(
   "native readiness limitation must stay explicit",
 );
 assert.equal(nativeFileHelperReport.passed, true, "native file helper report must pass");
+assertSourceSnapshotsCurrent(
+  "native file helper report",
+  nativeFileHelperReport.sourceSnapshots,
+  expectedNativeFileHelperSourceSnapshotFiles,
+);
 assert(nativeFileHelperReport.checks.length >= 4, "native file helper report must include file parsing checks");
 assert(
   nativeFileHelperReport.checks.includes(
@@ -10636,10 +10671,12 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualResultReadiness",
   "nativeManualResultReadinessNegative",
   "nativeManualResultApplyNegative",
+  "nativeContract",
   "nativeUnblocker",
   "nativeDeviceEvidence",
   "nativeFixtureStaging",
   "nativeAppLaunchPrep",
+  "nativeFileHelper",
   "nativeCaseEvidenceCapture",
   "nativeCaseEvidenceNegative",
   "nativeCaseEvidenceQueuePreflight",
@@ -10717,10 +10754,12 @@ const report = {
       nativeManualResultReadiness: nativeManualResultReadinessReport.sourceSnapshots,
       nativeManualResultReadinessNegative: nativeManualResultReadinessNegativeReport.sourceSnapshots,
       nativeManualResultApplyNegative: nativeManualResultApplyNegativeReport.sourceSnapshots,
+      nativeContract: nativeContractReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
+      nativeFileHelper: nativeFileHelperReport.sourceSnapshots,
       nativeCaseEvidenceCapture: nativeCaseEvidenceCaptureReport.sourceSnapshots,
       nativeCaseEvidenceNegative: nativeCaseEvidenceNegativeReport.sourceSnapshots,
       nativeCaseEvidenceQueuePreflight: nativeCaseEvidenceQueuePreflightReport.sourceSnapshots,
