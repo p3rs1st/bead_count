@@ -73,6 +73,10 @@ const queryPatternDemandPreviewLimit = 2;
 const patternActionPreviewLimit = 4;
 const patternActionShortagePreviewLimit = 5;
 const batchImpactPreviewLimit = 3;
+const inventoryListInitialVisibleCount = 48;
+const inventoryListVisibleBatchSize = 48;
+const patternListInitialVisibleCount = 10;
+const patternListVisibleBatchSize = 10;
 
 const recognitionStatusLabel = (status: Pattern['recognitionStatus']) => {
   if (status === 'success') {
@@ -635,12 +639,14 @@ export default function App() {
   const [queryCoco, setQueryCoco] = useState('');
   const [inventoryFilter, setInventoryFilter] = useState<InventoryFilter>('all');
   const [inventorySearch, setInventorySearch] = useState('');
+  const [visibleInventoryCount, setVisibleInventoryCount] = useState(inventoryListInitialVisibleCount);
   const [lowStockTargetText, setLowStockTargetText] = useState(String(defaultLowStockTarget));
   const [batchCodes, setBatchCodes] = useState('');
   const [batchDelta, setBatchDelta] = useState('');
   const [patternName, setPatternName] = useState('');
   const [patternFilter, setPatternFilter] = useState<PatternFilter>('all');
   const [patternSearch, setPatternSearch] = useState('');
+  const [visiblePatternCount, setVisiblePatternCount] = useState(patternListInitialVisibleCount);
   const [patternError, setPatternError] = useState('');
   const [accountName, setAccountName] = useState('');
   const [accountSearch, setAccountSearch] = useState('');
@@ -697,8 +703,9 @@ export default function App() {
     stateRef.current = state;
   }, [state]);
 
-  const activeAccount = state?.accounts.find((account) => account.id === state.activeAccountId);
-  const activeData = state ? state.dataByAccount[state.activeAccountId] ?? emptyAccountData() : emptyAccountData();
+  const activeAccountId = state?.activeAccountId ?? '';
+  const activeAccount = state?.accounts.find((account) => account.id === activeAccountId);
+  const activeData = state ? state.dataByAccount[activeAccountId] ?? emptyAccountData() : emptyAccountData();
   const totalBeads = useMemo(
     () => activeData.inventory.reduce((sum, item) => sum + item.count, 0),
     [activeData.inventory],
@@ -811,6 +818,16 @@ export default function App() {
     () => filteredInventory.reduce((sum, item) => sum + item.count, 0),
     [filteredInventory],
   );
+  useEffect(() => {
+    setVisibleInventoryCount(inventoryListInitialVisibleCount);
+  }, [activeAccountId, inventoryFilter, lowStockTarget, normalizedInventoryMardSearch, normalizedInventoryCocoSearch]);
+  const visibleInventory = useMemo(
+    () => filteredInventory.slice(0, visibleInventoryCount),
+    [filteredInventory, visibleInventoryCount],
+  );
+  const hiddenFilteredInventoryCount = Math.max(0, filteredInventory.length - visibleInventory.length);
+  const canShowMoreInventory = hiddenFilteredInventoryCount > 0;
+  const canCollapseInventory = visibleInventory.length > inventoryListInitialVisibleCount;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
   const inventorySummaryText = activeData.inventory.length
     ? `当前筛选：${activeInventoryFilterLabel}${hasInventorySearch ? ` · 搜索：${inventorySearchLabel}` : ''} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
@@ -874,6 +891,16 @@ export default function App() {
     () => filteredPatterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0),
     [filteredPatterns],
   );
+  useEffect(() => {
+    setVisiblePatternCount(patternListInitialVisibleCount);
+  }, [activeAccountId, patternFilter, normalizedPatternNameSearch, normalizedPatternMardSearch, normalizedPatternCocoSearch]);
+  const visiblePatterns = useMemo(
+    () => filteredPatterns.slice(0, visiblePatternCount),
+    [filteredPatterns, visiblePatternCount],
+  );
+  const hiddenFilteredPatternCount = Math.max(0, filteredPatterns.length - visiblePatterns.length);
+  const canShowMorePatterns = hiddenFilteredPatternCount > 0;
+  const canCollapsePatterns = visiblePatterns.length > patternListInitialVisibleCount;
   const filteredPatternCombinedShortage = useMemo(() => {
     const demand = new Map<string, { mard: string; coco: string; required: number }>();
     filteredPatterns
@@ -963,6 +990,30 @@ export default function App() {
     }
     closeColorSuggestionMenu();
     setPatternFilter(nextFilter);
+  };
+  const showMoreInventory = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setVisibleInventoryCount((current) => Math.min(filteredInventory.length, current + inventoryListVisibleBatchSize));
+  };
+  const collapseInventoryList = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setVisibleInventoryCount(inventoryListInitialVisibleCount);
+  };
+  const showMorePatterns = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setVisiblePatternCount((current) => Math.min(filteredPatterns.length, current + patternListVisibleBatchSize));
+  };
+  const collapsePatternList = () => {
+    if (isActionBlockedByBusy()) {
+      return;
+    }
+    setVisiblePatternCount(patternListInitialVisibleCount);
   };
 
   const onSingleMardChange = (value: string) => {
@@ -3006,46 +3057,80 @@ export default function App() {
               {inventorySummaryText}
             </Text>
             {filteredInventory.length ? (
-              <View style={styles.inventoryGrid} accessibilityLabel="当前库存列表">
-                {filteredInventory.map((item) => {
-                  const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);
-                  const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
-                  const textColor = readableTextColor(backgroundColor);
-                  const inventorySearchMatchText = hasInventorySearch
-                    ? describeInventorySearchMatch(item, normalizedInventoryMardSearch, normalizedInventoryCocoSearch)
-                    : '';
-                  return (
-                    <Pressable
-                      key={item.id}
-                      style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
-                      disabled={isBusy}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}
-                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                      onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
-                    >
-                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
-                        {normalizeMardCode(item.mard) || '-'}
-                      </Text>
-                      <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
-                        {normalizeCocoCode(item.coco) || '-'}
-                      </Text>
-                      <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
-                        {item.count}
-                      </Text>
-                      {inventorySearchMatchText ? (
-                        <Text
-                          style={[styles.inventorySearchMatchText, { color: textColor }]}
-                          numberOfLines={1}
-                          adjustsFontSizeToFit
-                          minimumFontScale={0.65}
-                        >
-                          {inventorySearchMatchText}
+              <View style={styles.windowedListWrap}>
+                <View style={styles.inventoryGrid} accessibilityLabel="当前库存列表">
+                  {visibleInventory.map((item) => {
+                    const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);
+                    const backgroundColor = paletteColor?.hex ?? '#FFFFFF';
+                    const textColor = readableTextColor(backgroundColor);
+                    const inventorySearchMatchText = hasInventorySearch
+                      ? describeInventorySearchMatch(item, normalizedInventoryMardSearch, normalizedInventoryCocoSearch)
+                      : '';
+                    return (
+                      <Pressable
+                        key={item.id}
+                        style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
+                      >
+                        <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                          {normalizeMardCode(item.mard) || '-'}
                         </Text>
-                      ) : null}
-                    </Pressable>
-                  );
-                })}
+                        <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                          {normalizeCocoCode(item.coco) || '-'}
+                        </Text>
+                        <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                          {item.count}
+                        </Text>
+                        {inventorySearchMatchText ? (
+                          <Text
+                            style={[styles.inventorySearchMatchText, { color: textColor }]}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.65}
+                          >
+                            {inventorySearchMatchText}
+                          </Text>
+                        ) : null}
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                <View style={styles.windowedListControls} accessibilityLabel="当前库存列表显示控制">
+                  <Text style={styles.windowedListSummaryText}>
+                    已显示 {visibleInventory.length} / {filteredInventory.length} 色
+                    {hiddenFilteredInventoryCount ? `，还有 ${hiddenFilteredInventoryCount} 色未挂载` : ''}
+                  </Text>
+                  <View style={styles.windowedListButtons}>
+                    {canShowMoreInventory ? (
+                      <Pressable
+                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityLabel={`显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`}
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        onPress={showMoreInventory}
+                      >
+                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>显示更多</Text>
+                      </Pressable>
+                    ) : null}
+                    {canCollapseInventory ? (
+                      <Pressable
+                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityLabel="收起库存列表"
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        onPress={collapseInventoryList}
+                      >
+                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>收起</Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                </View>
               </View>
             ) : (
               <Text style={styles.emptyText}>
@@ -3175,140 +3260,174 @@ export default function App() {
               </Pressable>
             ) : null}
             {filteredPatterns.length ? (
-              <View style={styles.patternList} accessibilityLabel="当前图纸列表">
-                {filteredPatterns.map((pattern) => {
-              const canInspect = canInspectPattern(pattern);
-              const canDeduct = canDeductPattern(pattern);
-              const canRollback = canRollbackPattern(pattern);
-              const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
-              const shortage = canDeduct ? getPatternShortage(activeData.inventory, pattern.beads) : [];
-              const missingTotal = totalMissingBeads(shortage);
-              const patternTotal = totalPatternBeads(pattern);
-              const patternSearchMatchText = hasPatternSearch
-                ? describePatternSearchMatch(
-                  pattern,
-                  patternSearchTerm,
-                  normalizedPatternNameSearch,
-                  normalizedPatternMardSearch,
-                  normalizedPatternCocoSearch,
-                )
-                : '';
-              return (
-                <View key={pattern.id} style={styles.patternCard}>
-                  {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
-                  <View style={styles.patternBody}>
-                    <Text style={styles.itemTitle}>{pattern.name}</Text>
-                    <Text style={styles.itemMeta}>
-                      {recognitionStatusLabel(pattern.recognitionStatus)}
-                      {pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''}
-                      {` · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
-                    </Text>
-                    {patternSearchMatchText ? (
-                      <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
-                    ) : null}
-                    {canInspect ? (
-                      <Text style={styles.itemMeta}>总用量 {patternTotal} 个</Text>
-                    ) : null}
-                    {canDeduct ? (
-                      <Text style={shortage.length ? styles.patternStockWarningText : styles.patternStockOkText}>
-                        {shortage.length
-                          ? `库存不足 ${shortage.length} 种 · 共缺 ${missingTotal} 个 · ${displayCode(shortage[0].bead.mard, shortage[0].bead.coco)} 缺 ${shortage[0].missing}`
-                          : '库存充足'}
-                      </Text>
-                    ) : null}
-                    {canRollback ? (
-                      <Text style={styles.patternDeductedSummaryText} accessibilityLabel={`${pattern.name} 已扣影响摘要`}>
-                        {describeDeductedDeltas(pattern.deductedDeltas)}
-                      </Text>
-                    ) : null}
-                    {pattern.recognitionStatus === 'recognizing' ? (
-                      <Text
-                        style={styles.patternProgressText}
-                        accessibilityLabel={`${pattern.name} 正在识别色号用量`}
-                        accessibilityLiveRegion="polite"
-                      >
-                        正在识别色号用量，完成后会提示。
-                      </Text>
-                    ) : null}
-                    {pattern.recognitionStatus === 'failed' ? (
-                      <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
-                    ) : null}
-                    <View style={styles.patternActions}>
+              <View style={styles.windowedListWrap}>
+                <View style={styles.patternList} accessibilityLabel="当前图纸列表">
+                  {visiblePatterns.map((pattern) => {
+                    const canInspect = canInspectPattern(pattern);
+                    const canDeduct = canDeductPattern(pattern);
+                    const canRollback = canRollbackPattern(pattern);
+                    const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
+                    const shortage = canDeduct ? getPatternShortage(activeData.inventory, pattern.beads) : [];
+                    const missingTotal = totalMissingBeads(shortage);
+                    const patternTotal = totalPatternBeads(pattern);
+                    const patternSearchMatchText = hasPatternSearch
+                      ? describePatternSearchMatch(
+                        pattern,
+                        patternSearchTerm,
+                        normalizedPatternNameSearch,
+                        normalizedPatternMardSearch,
+                        normalizedPatternCocoSearch,
+                      )
+                      : '';
+                    return (
+                      <View key={pattern.id} style={styles.patternCard}>
+                        {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
+                        <View style={styles.patternBody}>
+                          <Text style={styles.itemTitle}>{pattern.name}</Text>
+                          <Text style={styles.itemMeta}>
+                            {recognitionStatusLabel(pattern.recognitionStatus)}
+                            {pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''}
+                            {` · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
+                          </Text>
+                          {patternSearchMatchText ? (
+                            <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
+                          ) : null}
+                          {canInspect ? (
+                            <Text style={styles.itemMeta}>总用量 {patternTotal} 个</Text>
+                          ) : null}
+                          {canDeduct ? (
+                            <Text style={shortage.length ? styles.patternStockWarningText : styles.patternStockOkText}>
+                              {shortage.length
+                                ? `库存不足 ${shortage.length} 种 · 共缺 ${missingTotal} 个 · ${displayCode(shortage[0].bead.mard, shortage[0].bead.coco)} 缺 ${shortage[0].missing}`
+                                : '库存充足'}
+                            </Text>
+                          ) : null}
+                          {canRollback ? (
+                            <Text style={styles.patternDeductedSummaryText} accessibilityLabel={`${pattern.name} 已扣影响摘要`}>
+                              {describeDeductedDeltas(pattern.deductedDeltas)}
+                            </Text>
+                          ) : null}
+                          {pattern.recognitionStatus === 'recognizing' ? (
+                            <Text
+                              style={styles.patternProgressText}
+                              accessibilityLabel={`${pattern.name} 正在识别色号用量`}
+                              accessibilityLiveRegion="polite"
+                            >
+                              正在识别色号用量，完成后会提示。
+                            </Text>
+                          ) : null}
+                          {pattern.recognitionStatus === 'failed' ? (
+                            <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
+                          ) : null}
+                          <View style={styles.patternActions}>
+                            <Pressable
+                              style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
+                              disabled={!canInspect || isBusy}
+                              accessibilityRole="button"
+                              accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
+                              accessibilityLabel={`${pattern.name} 明细`}
+                              onPress={() => openSelectedPattern(pattern)}
+                            >
+                              <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>明细</Text>
+                            </Pressable>
+                            <Pressable
+                              style={[styles.smallButton, styles.patternActionButton, (!pattern.imageUri || isBusy) && styles.disabledButton]}
+                              disabled={!pattern.imageUri || isBusy}
+                              accessibilityRole="button"
+                              accessibilityState={{ disabled: !pattern.imageUri || isBusy, busy: isBusy }}
+                              accessibilityLabel={`${pattern.name} 放大`}
+                              onPress={() => openZoomedPattern(pattern)}
+                            >
+                              <Text style={[styles.smallButtonText, (!pattern.imageUri || isBusy) && styles.disabledButtonText]}>放大</Text>
+                            </Pressable>
+                            <Pressable
+                              style={[styles.smallButton, styles.patternActionButton, (!canRerunRecognition || isBusy) && styles.disabledButton]}
+                              disabled={!canRerunRecognition || isBusy}
+                              accessibilityRole="button"
+                              accessibilityState={{ disabled: !canRerunRecognition || isBusy, busy: isBusy }}
+                              accessibilityLabel={`${pattern.name} 重新识别`}
+                              onPress={() => rerunPatternRecognition(pattern)}
+                            >
+                              <Text style={[styles.smallButtonText, (!canRerunRecognition || isBusy) && styles.disabledButtonText]}>重识别</Text>
+                            </Pressable>
+                            <Pressable
+                              style={[styles.smallButton, styles.patternActionButton, (!canDeduct || isBusy) && styles.disabledButton]}
+                              disabled={!canDeduct || isBusy}
+                              accessibilityRole="button"
+                              accessibilityState={{ disabled: !canDeduct || isBusy, busy: isBusy }}
+                              accessibilityLabel={`${pattern.name} 扣减`}
+                              onPress={() => onPatternUsePress(pattern)}
+                            >
+                              <Text style={[styles.smallButtonText, (!canDeduct || isBusy) && styles.disabledButtonText]}>扣减</Text>
+                            </Pressable>
+                            <Pressable
+                              style={[styles.smallButton, styles.patternActionButton, (!canRollback || isBusy) && styles.disabledButton]}
+                              disabled={!canRollback || isBusy}
+                              accessibilityRole="button"
+                              accessibilityState={{ disabled: !canRollback || isBusy, busy: isBusy }}
+                              accessibilityLabel={`${pattern.name} 回退`}
+                              onPress={() => requestRollbackPattern(pattern)}
+                            >
+                              <Text style={[styles.smallButtonText, (!canRollback || isBusy) && styles.disabledButtonText]}>回退</Text>
+                            </Pressable>
+                            <Pressable
+                              style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
+                              disabled={!canInspect || isBusy}
+                              accessibilityRole="button"
+                              accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
+                              accessibilityLabel={`${pattern.name} 导出`}
+                              onPress={() => onExportPattern(pattern)}
+                            >
+                              <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>导出</Text>
+                            </Pressable>
+                            <Pressable
+                              style={[styles.dangerSmallButton, styles.patternActionButton, isBusy && styles.disabledButton]}
+                              disabled={isBusy}
+                              accessibilityRole="button"
+                              accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                              accessibilityLabel={`${pattern.name} 删除`}
+                              onPress={() => requestDeletePattern(pattern)}
+                            >
+                              <Text style={[styles.dangerSmallButtonText, isBusy && styles.disabledButtonText]}>删除</Text>
+                            </Pressable>
+                          </View>
+                        </View>
+                      </View>
+                    );
+                  })}
+                </View>
+                <View style={styles.windowedListControls} accessibilityLabel="当前图纸列表显示控制">
+                  <Text style={styles.windowedListSummaryText}>
+                    已显示 {visiblePatterns.length} / {filteredPatterns.length} 张
+                    {hiddenFilteredPatternCount ? `，还有 ${hiddenFilteredPatternCount} 张未挂载` : ''}
+                  </Text>
+                  <View style={styles.windowedListButtons}>
+                    {canShowMorePatterns ? (
                       <Pressable
-                        style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
-                        disabled={!canInspect || isBusy}
-                        accessibilityRole="button"
-                        accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
-                        accessibilityLabel={`${pattern.name} 明细`}
-                        onPress={() => openSelectedPattern(pattern)}
-                      >
-                        <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>明细</Text>
-                      </Pressable>
-                      <Pressable
-                        style={[styles.smallButton, styles.patternActionButton, (!pattern.imageUri || isBusy) && styles.disabledButton]}
-                        disabled={!pattern.imageUri || isBusy}
-                        accessibilityRole="button"
-                        accessibilityState={{ disabled: !pattern.imageUri || isBusy, busy: isBusy }}
-                        accessibilityLabel={`${pattern.name} 放大`}
-                        onPress={() => openZoomedPattern(pattern)}
-                      >
-                        <Text style={[styles.smallButtonText, (!pattern.imageUri || isBusy) && styles.disabledButtonText]}>放大</Text>
-                      </Pressable>
-                      <Pressable
-                        style={[styles.smallButton, styles.patternActionButton, (!canRerunRecognition || isBusy) && styles.disabledButton]}
-                        disabled={!canRerunRecognition || isBusy}
-                        accessibilityRole="button"
-                        accessibilityState={{ disabled: !canRerunRecognition || isBusy, busy: isBusy }}
-                        accessibilityLabel={`${pattern.name} 重新识别`}
-                        onPress={() => rerunPatternRecognition(pattern)}
-                      >
-                        <Text style={[styles.smallButtonText, (!canRerunRecognition || isBusy) && styles.disabledButtonText]}>重识别</Text>
-                      </Pressable>
-                      <Pressable
-                        style={[styles.smallButton, styles.patternActionButton, (!canDeduct || isBusy) && styles.disabledButton]}
-                        disabled={!canDeduct || isBusy}
-                        accessibilityRole="button"
-                        accessibilityState={{ disabled: !canDeduct || isBusy, busy: isBusy }}
-                        accessibilityLabel={`${pattern.name} 扣减`}
-                        onPress={() => onPatternUsePress(pattern)}
-                      >
-                        <Text style={[styles.smallButtonText, (!canDeduct || isBusy) && styles.disabledButtonText]}>扣减</Text>
-                      </Pressable>
-                      <Pressable
-                        style={[styles.smallButton, styles.patternActionButton, (!canRollback || isBusy) && styles.disabledButton]}
-                        disabled={!canRollback || isBusy}
-                        accessibilityRole="button"
-                        accessibilityState={{ disabled: !canRollback || isBusy, busy: isBusy }}
-                        accessibilityLabel={`${pattern.name} 回退`}
-                        onPress={() => requestRollbackPattern(pattern)}
-                      >
-                        <Text style={[styles.smallButtonText, (!canRollback || isBusy) && styles.disabledButtonText]}>回退</Text>
-                      </Pressable>
-                      <Pressable
-                        style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
-                        disabled={!canInspect || isBusy}
-                        accessibilityRole="button"
-                        accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
-                        accessibilityLabel={`${pattern.name} 导出`}
-                        onPress={() => onExportPattern(pattern)}
-                      >
-                        <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>导出</Text>
-                      </Pressable>
-                      <Pressable
-                        style={[styles.dangerSmallButton, styles.patternActionButton, isBusy && styles.disabledButton]}
+                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
                         disabled={isBusy}
                         accessibilityRole="button"
+                        accessibilityLabel={`显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`}
                         accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                        accessibilityLabel={`${pattern.name} 删除`}
-                        onPress={() => requestDeletePattern(pattern)}
+                        onPress={showMorePatterns}
                       >
-                        <Text style={[styles.dangerSmallButtonText, isBusy && styles.disabledButtonText]}>删除</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>显示更多</Text>
                       </Pressable>
-                    </View>
+                    ) : null}
+                    {canCollapsePatterns ? (
+                      <Pressable
+                        style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                        disabled={isBusy}
+                        accessibilityRole="button"
+                        accessibilityLabel="收起图纸列表"
+                        accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                        onPress={collapsePatternList}
+                      >
+                        <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>收起</Text>
+                      </Pressable>
+                    ) : null}
                   </View>
                 </View>
-              );
-                })}
               </View>
             ) : (
               <Text style={styles.emptyText}>
@@ -4580,6 +4699,30 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
+  },
+  windowedListWrap: {
+    gap: 10,
+  },
+  windowedListControls: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  windowedListButtons: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: 8,
+  },
+  windowedListSummaryText: {
+    flex: 1,
+    minWidth: 180,
+    color: '#52616F',
+    fontSize: 12,
+    fontWeight: '700',
+    lineHeight: 17,
   },
   inventorySummaryText: {
     color: '#52616F',

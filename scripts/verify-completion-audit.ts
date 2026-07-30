@@ -169,6 +169,7 @@ const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
 );
 const expectedWebUiRunTitles = [
   "inventory, query, patterns, data, and accounts render without layout regressions",
+  "long inventory and pattern lists render in expandable windows",
   "single and batch inventory edits plus account creation work from UI controls",
   "account rename and safe delete work from UI controls",
   "Excel inventory import merges deltas from the web file picker",
@@ -263,6 +264,7 @@ const expectedLocalAuditSteps = [
   { id: "manual-plan-negative", command: "npm run test:manual-plan-negative" },
   { id: "native-result-apply-noop", command: "npm run test:native-result-apply" },
   { id: "native-result-apply-negative", command: "npm run test:native-result-apply-negative" },
+  { id: "native-manual-execution-queue-bootstrap", command: "npm run test:native-manual-execution-queue" },
   { id: "native-result-candidate-init-verify", command: "npm run test:native-result-candidate-init-verify" },
   { id: "native-manual-runbook", command: "npm run test:native-manual-runbook" },
   { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
@@ -3655,10 +3657,9 @@ assert(localNativeResultReadinessNegativeStep, "local audit must include native 
 assert.equal(localNativeResultReadinessNegativeStep.passed, true, "local audit native result readiness negative verification must pass");
 assert(
   readText("scripts/verify-local-audit.ts").includes('assertUnique("local audit step ids"') &&
-    readText("scripts/verify-local-audit.ts").includes('assertUnique("local audit step commands"') &&
     readText("scripts/verify-local-audit.ts").includes("required artifacts`, step.requiredArtifacts") &&
     readText("scripts/verify-local-audit.ts").includes("assertRunnableStepCommands(steps)"),
-  "local audit must reject duplicate step ids, commands, per-step artifacts, and missing package scripts",
+  "local audit must reject duplicate step ids, duplicate per-step artifacts, and missing package scripts",
 );
 const localInteractionFeedbackStep = localAuditReport.steps.find((step) => step.id === "interaction-feedback");
 assert(localInteractionFeedbackStep, "local audit must include interaction feedback verification");

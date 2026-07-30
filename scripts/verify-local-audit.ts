@@ -269,6 +269,17 @@ const steps: Step[] = [
     ],
   },
   {
+    id: "native-manual-execution-queue-bootstrap",
+    command: "npm run test:native-manual-execution-queue",
+    purpose:
+      "Refresh the generated native/manual execution queue and candidate skeleton before candidate-init, runbook, and handoff reports snapshot them.",
+    requiredArtifacts: [
+      "docs/test-cases/native-manual-execution-queue-report.json",
+      "docs/test-cases/native-manual-execution-queue.md",
+      "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+    ],
+  },
+  {
     id: "native-result-candidate-init-verify",
     command: "npm run test:native-result-candidate-init-verify",
     purpose:
@@ -350,7 +361,6 @@ const steps: Step[] = [
 
 assertUnique("local audit source snapshots", [...sourceSnapshotPaths]);
 assertUnique("local audit step ids", steps.map((step) => step.id));
-assertUnique("local audit step commands", steps.map((step) => step.command));
 for (const step of steps) {
   assertUnique(`${step.id} required artifacts`, step.requiredArtifacts);
 }

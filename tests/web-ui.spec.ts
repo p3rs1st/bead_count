@@ -346,6 +346,45 @@ const patternRerunState = {
   },
 };
 
+const windowedListState = {
+  activeAccountId: "acct_windowed_lists",
+  accounts: [
+    { id: "acct_windowed_lists", name: "长列表账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_windowed_lists: {
+      inventory: MARD_COCO_221_COLORS.slice(0, 60).map((color, index) => ({
+        id: `window_inventory_${index + 1}`,
+        mard: color.mard,
+        coco: color.coco,
+        count: 1,
+        updatedAt: "2026-07-27T00:00:00.000Z",
+      })),
+      patterns: MARD_COCO_221_COLORS.slice(0, 12).map((color, index) => ({
+        id: `window_pattern_${index + 1}`,
+        name: `窗口图纸${String(index + 1).padStart(2, "0")}`,
+        importedAt: "2026-07-27T00:00:00.000Z",
+        beads: [
+          {
+            key: `${color.mard}::${color.coco}`,
+            mard: color.mard,
+            coco: color.coco,
+            count: 1,
+            colorHex: color.hex ?? "#AAB5C0",
+          },
+        ],
+        status: "available",
+        recognitionStatus: "success",
+        recognition: {
+          method: "legend-usage",
+          confidence: "high",
+          note: "长列表窗口化测试。",
+        },
+      })),
+    },
+  },
+};
+
 const seedPageState = async (page: Page, state: unknown) => {
   await page.addInitScript(({ key, value }) => {
     const seedFlag = `${key}/seeded`;
@@ -1081,6 +1120,44 @@ test("inventory, query, patterns, data, and accounts render without layout regre
     }, null, 2)}\n`,
   );
   expect(consoleErrors).toEqual([]);
+});
+
+test("long inventory and pattern lists render in expandable windows", async ({ page }) => {
+  await seedPageState(page, windowedListState);
+
+  await page.goto("/");
+
+  const inventoryFilterSummary = page.getByLabel("当前库存筛选摘要");
+  const currentInventoryList = page.getByLabel("当前库存列表");
+  const inventoryDisplayControls = page.getByLabel("当前库存列表显示控制");
+  const hiddenInventoryColor = MARD_COCO_221_COLORS[50];
+  await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 60 色 · 60 个");
+  await expect(inventoryDisplayControls).toContainText("已显示 48 / 60 色");
+  await expect(inventoryDisplayControls).toContainText("还有 12 色未挂载");
+  await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "显示更多库存，剩余 12 色" }).click();
+  await expect(inventoryDisplayControls).toContainText("已显示 60 / 60 色");
+  await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "收起库存列表" }).click();
+  await expect(inventoryDisplayControls).toContainText("已显示 48 / 60 色");
+  await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toHaveCount(0);
+
+  await page.getByText("图纸", { exact: true }).click();
+  const patternFilterSummary = page.getByLabel("当前图纸筛选摘要");
+  const currentPatternList = page.getByLabel("当前图纸列表");
+  const patternDisplayControls = page.getByLabel("当前图纸列表显示控制");
+  await expect(patternFilterSummary).toContainText("当前筛选：全部 · 12 张 · 总用量 12 个");
+  await expect(patternDisplayControls).toContainText("已显示 10 / 12 张");
+  await expect(patternDisplayControls).toContainText("还有 2 张未挂载");
+  await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "显示更多图纸，剩余 2 张" }).click();
+  await expect(patternDisplayControls).toContainText("已显示 12 / 12 张");
+  await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "收起图纸列表" }).click();
+  await expect(patternDisplayControls).toContainText("已显示 10 / 12 张");
+  await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
 });
 
 test("single and batch inventory edits plus account creation work from UI controls", async ({ page }, testInfo) => {

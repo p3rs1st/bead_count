@@ -45,6 +45,7 @@ const sourceSnapshotPaths = [
 const expectedProjects = ["desktop", "mobile"] as const;
 const expectedTitles = [
   "inventory, query, patterns, data, and accounts render without layout regressions",
+  "long inventory and pattern lists render in expandable windows",
   "single and batch inventory edits plus account creation work from UI controls",
   "account rename and safe delete work from UI controls",
   "Excel inventory import merges deltas from the web file picker",
