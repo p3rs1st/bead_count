@@ -1947,6 +1947,7 @@ export default function App() {
       current,
       next,
       delta: delta.delta,
+      impactText: describePreviewImpact(delta.delta, current, next),
       previousTotal,
       nextTotal: previousTotal + next - current,
     };
@@ -3572,7 +3573,7 @@ export default function App() {
               <View style={styles.batchPreviewCard} accessibilityLabel="单色预览">
                 <Text style={styles.batchPreviewLabel}>单色预览</Text>
                 <Text style={styles.batchPreviewText}>
-                  {singlePreview.code} · 当前 {singlePreview.current} · 变化 {describePreviewImpact(singlePreview.delta, singlePreview.current, singlePreview.next)}
+                  {singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}
                 </Text>
                 <Text style={styles.batchPreviewSummary}>
                   库存总数 {singlePreview.previousTotal} → {singlePreview.nextTotal}

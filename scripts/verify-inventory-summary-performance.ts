@@ -64,6 +64,7 @@ const checks: Check[] = [
       "queryPatternDemand uses buildQueryPatternDemand to avoid chained full-list filter/map/reduce work while typing",
       "queryPatternDemand keeps only preview rows instead of sorting and storing the full matched pattern list",
       "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
+      "singlePreview precomputes its impact text before rendering",
       "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
       "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
       "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
@@ -140,6 +141,8 @@ assertIncludes(appSource, "hiddenPatternCount: Math.max(0, patternCount - previe
 assertIncludes(appSource, "{queryPatternDemand.previewRows.map((item) => (", "query pattern demand UI");
 assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, delta);", "mapped inventory preview counts");
 assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
+assertIncludes(appSource, "impactText: describePreviewImpact(delta.delta, current, next),", "single preview impact text");
+assertIncludes(appSource, "{singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}", "single preview impact UI");
 assertIncludes(appSource, "const batchPreviewLineLimit = 300;", "windowed batch preview parsing");
 assertIncludes(appSource, "const previewLines = lines.slice(0, batchPreviewLineLimit);", "windowed batch preview parsing");
 assertIncludes(appSource, "const truncatedLineCount = Math.max(0, lines.length - previewLines.length);", "windowed batch preview parsing");
@@ -194,6 +197,7 @@ assertExcludes(appSource, "getInventoryCount(activeData.inventory, delta)", "bat
 assertExcludes(appSource, "return lines.reduce<BatchPreview>((preview, line) => {", "unbounded synchronous batch preview parsing");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, { mard, coco })", "selected color inventory scan");
 assertExcludes(appSource, "totalInventoryBeads(activeData.inventory)", "preview total inventory scan");
+assertExcludes(appSource, "{describePreviewImpact(singlePreview.delta, singlePreview.current, singlePreview.next)}", "render-time single preview impact text");
 assertExcludes(appSource, "const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);", "synchronous mapped pattern detail counts");
 assertExcludes(appSource, ".filter(canDeductPattern)\n      .map((pattern) => {\n        const bead = pattern.beads.find((item) =>", "chained query pattern demand scan");
 assertExcludes(appSource, "const rows: Array<{ id: string; name: string; required: number; missing: number }> = [];", "full query pattern demand rows");
@@ -220,7 +224,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 105,
+  checkedSnippetCount: 109,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

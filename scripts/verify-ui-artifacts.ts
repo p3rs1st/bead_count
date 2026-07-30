@@ -953,6 +953,8 @@ const busyProtectedActionCoverage = [
       "notify(title, `已处理 ${deltas.length} 种拼豆，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);",
       "const previousTotal = totalBeads;",
       "nextTotal: previousTotal + next - current,",
+      "impactText: describePreviewImpact(delta.delta, current, next),",
+      "{singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}",
       "库存总数 {singlePreview.previousTotal} → {singlePreview.nextTotal}",
       "const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
       "if (saved) {\n      setSingleDelta('');\n    }",
