@@ -21,6 +21,11 @@ type CheckedEnabledPressableException = {
   reason: string;
 };
 
+type CheckedModal = {
+  line: number;
+  label: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interactive-accessibility-report.json");
 const sourceSnapshotPaths = [
@@ -77,7 +82,26 @@ const blocks = (regex: RegExp) =>
 const checkedElements: CheckedElement[] = [];
 const checkedDisabledPressables: CheckedDisabledPressable[] = [];
 const checkedEnabledPressableExceptions: CheckedEnabledPressableException[] = [];
+const checkedModals: CheckedModal[] = [];
 const issues: string[] = [];
+
+for (const { block, line } of blocks(/<Modal[\s\S]*?<\/Modal>/gu)) {
+  if (!block.includes("onRequestClose={")) {
+    issues.push(`${line} Modal is missing onRequestClose`);
+  }
+  const modalContentStart = block.match(/<(SafeAreaView|View)[\s\S]*?accessibilityLabel=/u);
+  if (!modalContentStart) {
+    issues.push(`${line} Modal is missing a labelled root view`);
+  }
+  const label = modalContentStart ? extractLabel(block.slice(modalContentStart.index ?? 0)) : "";
+  if (!label) {
+    issues.push(`${line} Modal root is missing an accessibilityLabel`);
+  }
+  if (!block.includes("accessibilityViewIsModal")) {
+    issues.push(`${line} Modal root is missing accessibilityViewIsModal`);
+  }
+  checkedModals.push({ line, label });
+}
 
 for (const { block, line } of blocks(/<Pressable[\s\S]*?<\/Pressable>/gu)) {
   const label = extractLabel(block);
@@ -169,6 +193,7 @@ assert(counts.ActivityIndicator >= 2, "interactive accessibility check must cove
 assert(counts.progressbar >= 2, "interactive accessibility check must cover startup and busy progressbar containers");
 assert(checkedDisabledPressables.length >= 60, "interactive accessibility check must cover disabled Pressable state exposure");
 assert.equal(checkedEnabledPressableExceptions.length, 1, "only the ColorCodeInput suggestion option may omit its own disabled prop");
+assert.equal(checkedModals.length, 6, "interactive accessibility check must cover every app modal");
 assert(appSource.includes('accessibilityLabel={`${pattern.name} 图纸预览图片`}'), "pattern thumbnail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${selectedPattern.name} 图纸明细图片`}'), "pattern detail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${zoomedPattern.name} 全屏图纸图片`}'), "fullscreen pattern images must expose pattern-specific labels");
@@ -185,10 +210,13 @@ const report = {
   checkedDisabledPressables,
   checkedEnabledPressableExceptionCount: checkedEnabledPressableExceptions.length,
   checkedEnabledPressableExceptions,
+  checkedModalCount: checkedModals.length,
+  checkedModals,
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
+    "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
     "all TextInput controls expose accessibility labels and state",
     "all pattern images expose image roles and pattern-specific accessibility labels",
     "all visible progress indicators expose accessibility labels",

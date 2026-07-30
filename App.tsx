@@ -4921,7 +4921,7 @@ export default function App() {
       </View>
 
       <Modal visible={Boolean(selectedPattern)} animationType="slide" onRequestClose={closeSelectedPattern}>
-        <SafeAreaView style={styles.modal} accessibilityLabel="图纸明细对话框">
+        <SafeAreaView style={styles.modal} accessibilityLabel="图纸明细对话框" accessibilityViewIsModal>
           <View style={styles.header}>
             <Text style={styles.title}>{selectedPatternName}</Text>
             <Pressable
@@ -5071,7 +5071,7 @@ export default function App() {
 
       <Modal visible={Boolean(patternAction)} transparent animationType="fade" onRequestClose={closePatternActionDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={[styles.dialogPanel, styles.patternActionDialogPanel]} accessibilityLabel="图纸扣减对话框">
+          <View style={[styles.dialogPanel, styles.patternActionDialogPanel]} accessibilityLabel="图纸扣减对话框" accessibilityViewIsModal>
             <Text style={styles.dialogTitle}>扣减图纸库存</Text>
             <Text style={styles.dialogBody}>{patternAction?.name}</Text>
             {patternActionPreview ? (
@@ -5168,7 +5168,7 @@ export default function App() {
 
       <Modal visible={Boolean(rollbackPatternTarget)} transparent animationType="fade" onRequestClose={closeRollbackPatternDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel} accessibilityLabel="回退图纸确认对话框">
+          <View style={styles.dialogPanel} accessibilityLabel="回退图纸确认对话框" accessibilityViewIsModal>
             <Text style={styles.dialogTitle}>回退图纸库存</Text>
             <Text style={styles.dialogBody}>{rollbackPatternConfirmText}</Text>
             {rollbackPatternImpactText ? <Text style={styles.note}>{rollbackPatternImpactText}</Text> : null}
@@ -5200,7 +5200,7 @@ export default function App() {
 
       <Modal visible={Boolean(deletePatternTarget)} transparent animationType="fade" onRequestClose={closeDeletePatternDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框">
+          <View style={styles.dialogPanel} accessibilityLabel="删除图纸确认对话框" accessibilityViewIsModal>
             <Text style={styles.dialogTitle}>删除图纸</Text>
             <Text style={styles.dialogBody}>{deletePatternConfirmText}</Text>
             {deletePatternImpactText ? <Text style={styles.note}>{deletePatternImpactText}</Text> : null}
@@ -5232,7 +5232,7 @@ export default function App() {
 
       <Modal visible={Boolean(deleteAccountTarget)} transparent animationType="fade" onRequestClose={closeDeleteAccountDialog}>
         <View style={styles.dialogBackdrop}>
-          <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框">
+          <View style={styles.dialogPanel} accessibilityLabel="删除账号确认对话框" accessibilityViewIsModal>
             <Text style={styles.dialogTitle}>删除账号</Text>
             <Text style={styles.dialogBody}>{deleteAccountConfirmText}</Text>
             {deleteAccountImpactText ? <Text style={styles.note}>{deleteAccountImpactText}</Text> : null}
@@ -5263,7 +5263,7 @@ export default function App() {
       </Modal>
 
       <Modal visible={Boolean(zoomedPattern)} animationType="fade" onRequestClose={closeZoomedPattern}>
-        <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸对话框">
+        <SafeAreaView style={styles.zoomModal} accessibilityLabel="全屏图纸对话框" accessibilityViewIsModal>
           <View style={styles.zoomHeader}>
             <View style={styles.zoomTitleGroup}>
               <Text style={styles.zoomTitle}>{zoomedPatternTitleText}</Text>

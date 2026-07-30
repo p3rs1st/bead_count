@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-30T19:36:02.795Z",
+  "generatedAt": "2026-07-30T19:40:24.395Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interactive-accessibility.ts",
-      "sha256": "9a2725699c12ba9748e47afdcfc16e18a0a9fdb14b1509aa0bd0adce6fc10880"
+      "sha256": "1b7d277bacb490574812c16052485683798ef3652676f9c48736608a0f2c5d9a"
     },
     {
       "file": "App.tsx",
-      "sha256": "68cc4427c1b4e30fefb78d20887bf5054ba5d6272fcb5c5370cc39421605ef73"
+      "sha256": "a0eba80168f11aa805ddbf4fccfc7832c83d26f7a9eb22e6cec9d1d2569668f0"
     }
   ],
   "checkedElementCount": 85,
@@ -787,10 +787,38 @@
       "reason": "ColorCodeInput suggestion options are only rendered inside the parent focused && !disabled gate."
     }
   ],
+  "checkedModalCount": 6,
+  "checkedModals": [
+    {
+      "line": 4923,
+      "label": "图纸明细对话框"
+    },
+    {
+      "line": 5072,
+      "label": "图纸扣减对话框"
+    },
+    {
+      "line": 5169,
+      "label": "回退图纸确认对话框"
+    },
+    {
+      "line": 5201,
+      "label": "删除图纸确认对话框"
+    },
+    {
+      "line": 5233,
+      "label": "删除账号确认对话框"
+    },
+    {
+      "line": 5265,
+      "label": "全屏图纸对话框"
+    }
+  ],
   "assertions": [
     "all Pressable controls expose accessibility labels and button roles",
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
+    "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
     "all TextInput controls expose accessibility labels and state",
     "all pattern images expose image roles and pattern-specific accessibility labels",
     "all visible progress indicators expose accessibility labels",

@@ -2107,6 +2107,11 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
     label: string;
     reason: string;
   }>;
+  checkedModalCount: number;
+  checkedModals: Array<{
+    line: number;
+    label: string;
+  }>;
   assertions: string[];
   limitation: string;
 };
@@ -4449,6 +4454,16 @@ assert(
   ),
   "interactive accessibility report enabled-only exception must stay limited to ColorCodeInput suggestions",
 );
+assert.equal(
+  interactiveAccessibilityReport.checkedModalCount,
+  6,
+  "interactive accessibility report must cover every app modal",
+);
+assert.equal(
+  interactiveAccessibilityReport.checkedModalCount,
+  interactiveAccessibilityReport.checkedModals.length,
+  "interactive accessibility report modal count must match checked modals",
+);
 assert((interactiveAccessibilityReport.counts.TextInput ?? 0) >= 12, "interactive accessibility report must cover TextInput controls");
 assert((interactiveAccessibilityReport.counts.Image ?? 0) >= 2, "interactive accessibility report must cover pattern image labels");
 assert(
@@ -4461,6 +4476,9 @@ assert(
     interactiveAccessibilityReport.assertions.includes("all disabled Pressable controls expose accessibility disabled state") &&
     interactiveAccessibilityReport.assertions.includes(
       "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
+    ) &&
+    interactiveAccessibilityReport.assertions.includes(
+      "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
     ) &&
     interactiveAccessibilityReport.assertions.includes("all TextInput controls expose accessibility labels and state") &&
     interactiveAccessibilityReport.assertions.includes(
@@ -10276,6 +10294,7 @@ const report = {
       counts: interactiveAccessibilityReport.counts,
       checkedDisabledPressableCount: interactiveAccessibilityReport.checkedDisabledPressableCount,
       checkedEnabledPressableExceptionCount: interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
+      checkedModalCount: interactiveAccessibilityReport.checkedModalCount,
       assertions: interactiveAccessibilityReport.assertions,
       limitation: interactiveAccessibilityReport.limitation,
     },
