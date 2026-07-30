@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T09:42:45.635Z",
+  "generatedAt": "2026-07-30T09:54:36.173Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2cace69432f10a9ec75138a1993a6172ab44f49495f17ab3fd14ba9fdae24d88"
+      "sha256": "59a1380d960969d53d15addb0e0be4b9dbdcb8eff9162a92824bd74b5b167baf"
     },
     {
       "file": "App.tsx",
-      "sha256": "3bc35466c68340a1366b8c6970915fb0dc55f8f8c13609d7fe05faa1fa1c07e8"
+      "sha256": "c4293613c5e53587e69ee9dcf334cd973e2869561a1f270b6e7630fdefae8322"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -1239,6 +1239,12 @@
         "operation": "backup import save preparation builds inventory deltas, merged pattern lists, and summary totals through yielding helpers",
         "sourceFile": "App.tsx",
         "sourceCheckCount": 11
+      },
+      {
+        "id": "backup-export-summary",
+        "operation": "backup export completion totals are summarized after busy state through yielding helpers",
+        "sourceFile": "App.tsx",
+        "sourceCheckCount": 6
       },
       {
         "id": "startup-state-normalize",

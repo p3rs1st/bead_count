@@ -1201,6 +1201,12 @@ const expectedFileTaskResponsivenessEvidence = [
     sourceCheckCount: 11,
   },
   {
+    id: "backup-export-summary",
+    operation: "backup export completion totals are summarized after busy state through yielding helpers",
+    sourceFile: "App.tsx",
+    sourceCheckCount: 6,
+  },
+  {
     id: "startup-state-normalize",
     operation: "startup load normalizes large saved account, inventory, and pattern lists through yielding responsive helpers",
     sourceFile: "src/lib/storage.ts",

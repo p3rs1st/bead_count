@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-07-30T09:42:45.066Z",
+  "generatedAt": "2026-07-30T09:54:35.603Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "f2e894de051367f2331b16b44a38c5d76745c34cf6f096827a015eb5deecf164"
+      "sha256": "0385c67b32180657d3defdd501a8cf0e0beaf0bdc8413368c1809c36cd164d85"
     },
     {
       "file": "App.tsx",
-      "sha256": "3bc35466c68340a1366b8c6970915fb0dc55f8f8c13609d7fe05faa1fa1c07e8"
+      "sha256": "c4293613c5e53587e69ee9dcf334cd973e2869561a1f270b6e7630fdefae8322"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2cace69432f10a9ec75138a1993a6172ab44f49495f17ab3fd14ba9fdae24d88"
+      "sha256": "59a1380d960969d53d15addb0e0be4b9dbdcb8eff9162a92824bd74b5b167baf"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "fc44afba9c8a3224d31d1f2be22eb8b68f7dd1cad277d278c82818a2a8f19c7a"
+      "sha256": "4f9106d3fbf18cb46135222e627d843083f6f05ea418e91de7771969fab3374a"
     }
   ],
   "passed": true,
@@ -49,9 +49,10 @@
     },
     {
       "id": "export-total-reuse",
-      "requirement": "Inventory and backup export completion messages reuse the memoized total bead count.",
+      "requirement": "Inventory export reuses the memoized total bead count, while backup export summarizes full account totals after busy state with yielding helpers.",
       "evidence": [
-        "export completion messages use totalBeads",
+        "inventory export completion message uses totalBeads",
+        "backup export completion message uses summarizeAccountDataResponsive",
         "old export-local inventoryTotal reductions are absent"
       ]
     },
@@ -64,6 +65,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 33,
+  "checkedSnippetCount": 36,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

@@ -545,6 +545,33 @@ const totalInventoryBeadsResponsive = async (inventory: AccountData['inventory']
   }
   return total;
 };
+const totalPatternsBeadsResponsive = async (patterns: Pattern[]) => {
+  let total = 0;
+  let processedRows = 0;
+  for (const pattern of patterns) {
+    if (processedRows > 0 && processedRows % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    processedRows += 1;
+    for (const bead of pattern.beads) {
+      if (processedRows > 0 && processedRows % backupImportMergeYieldInterval === 0) {
+        await waitForBackupImportMergeYield();
+      }
+      total += bead.count;
+      processedRows += 1;
+    }
+  }
+  return total;
+};
+const summarizeAccountDataResponsive = async (data: AccountData) => {
+  const inventoryTotal = await totalInventoryBeadsResponsive(data.inventory);
+  const patternTotal = await totalPatternsBeadsResponsive(data.patterns);
+  return {
+    inventoryTotal,
+    patternTotal,
+    message: `${data.inventory.length} 色、${inventoryTotal} 个拼豆、${data.patterns.length} 张图纸、${patternTotal} 个图纸用量`,
+  };
+};
 const mergeBackupImportPatternsResponsive = async (restoredPatterns: Pattern[], currentPatterns: Pattern[]) => {
   const mergedPatterns: Pattern[] = [];
   let importedPatternTotal = 0;
@@ -2356,7 +2383,6 @@ export default function App() {
       notify('无法导出备份', '当前没有可用账号，请先创建或切换账号。', 'error');
       return;
     }
-    const patternTotal = totalPatternsBeads(activeData.patterns);
     await runBusy(
       '导出数据',
       async () => {
@@ -2366,11 +2392,8 @@ export default function App() {
           setBusy(label);
           await waitForUiPaint();
         });
-      },
-      {
-        kind: 'success',
-        title: '导出完整数据备份完成',
-        message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆、${activeData.patterns.length} 张图纸、${patternTotal} 个图纸用量。`,
+        const exportSummary = await summarizeAccountDataResponsive(activeData);
+        notify('导出完整数据备份完成', `已导出 ${exportSummary.message}。`);
       },
     );
   };

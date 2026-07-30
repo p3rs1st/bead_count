@@ -73,9 +73,10 @@ const checks: Check[] = [
   },
   {
     id: "export-total-reuse",
-    requirement: "Inventory and backup export completion messages reuse the memoized total bead count.",
+    requirement: "Inventory export reuses the memoized total bead count, while backup export summarizes full account totals after busy state with yielding helpers.",
     evidence: [
-      "export completion messages use totalBeads",
+      "inventory export completion message uses totalBeads",
+      "backup export completion message uses summarizeAccountDataResponsive",
       "old export-local inventoryTotal reductions are absent",
     ],
   },
@@ -110,7 +111,10 @@ assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory previe
 assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');", "mapped selected color notice");
 assertIncludes(appSource, "const lowStockRows = lowStockReplenishRows;", "low stock action reuse");
 assertIncludes(appSource, "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆。`,", "export total reuse");
-assertIncludes(appSource, "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆、${activeData.patterns.length} 张图纸、${patternTotal} 个图纸用量。`,", "backup export total reuse");
+assertIncludes(appSource, "const totalPatternsBeadsResponsive = async", "backup export yielding summary");
+assertIncludes(appSource, "const summarizeAccountDataResponsive = async", "backup export yielding summary");
+assertIncludes(appSource, "const exportSummary = await summarizeAccountDataResponsive(activeData);", "backup export yielding summary");
+assertIncludes(appSource, "notify('导出完整数据备份完成', `已导出 ${exportSummary.message}。`);", "backup export yielding summary");
 assertIncludes(appSource, "const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);", "mapped pattern detail counts");
 assertExcludes(appSource, "activeData.inventory.reduce((sum, item) => sum + item.count, 0)", "repeated inventory total reductions");
 assertExcludes(appSource, "activeData.inventory.filter((item) => item.count <= lowStockTarget)", "repeated low-stock filter");
@@ -128,7 +132,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 33,
+  checkedSnippetCount: 36,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
