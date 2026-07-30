@@ -2112,6 +2112,11 @@ const interactiveAccessibilityReport = JSON.parse(readText("docs/test-cases/inte
     line: number;
     label: string;
   }>;
+  checkedLiveRegionCount: number;
+  checkedLiveRegions: Array<{
+    line: number;
+    label: string;
+  }>;
   assertions: string[];
   limitation: string;
 };
@@ -4464,6 +4469,21 @@ assert.equal(
   interactiveAccessibilityReport.checkedModals.length,
   "interactive accessibility report modal count must match checked modals",
 );
+assert(
+  interactiveAccessibilityReport.checkedLiveRegionCount >= 5,
+  "interactive accessibility report must cover dynamic polite live regions",
+);
+assert.equal(
+  interactiveAccessibilityReport.checkedLiveRegionCount,
+  interactiveAccessibilityReport.checkedLiveRegions.length,
+  "interactive accessibility report live-region count must match checked live regions",
+);
+assert(
+  ["单色预览", "查询颜色结果", "批量预览", "低库存预警", "操作通知"].every((label) =>
+    interactiveAccessibilityReport.checkedLiveRegions.some((region) => region.label === label),
+  ),
+  "interactive accessibility report must include dynamic preview, query, low-stock, and notice live regions",
+);
 assert((interactiveAccessibilityReport.counts.TextInput ?? 0) >= 12, "interactive accessibility report must cover TextInput controls");
 assert((interactiveAccessibilityReport.counts.Image ?? 0) >= 2, "interactive accessibility report must cover pattern image labels");
 assert(
@@ -4479,6 +4499,9 @@ assert(
     ) &&
     interactiveAccessibilityReport.assertions.includes(
       "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
+    ) &&
+    interactiveAccessibilityReport.assertions.includes(
+      "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
     ) &&
     interactiveAccessibilityReport.assertions.includes("all TextInput controls expose accessibility labels and state") &&
     interactiveAccessibilityReport.assertions.includes(
@@ -10295,6 +10318,7 @@ const report = {
       checkedDisabledPressableCount: interactiveAccessibilityReport.checkedDisabledPressableCount,
       checkedEnabledPressableExceptionCount: interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
       checkedModalCount: interactiveAccessibilityReport.checkedModalCount,
+      checkedLiveRegionCount: interactiveAccessibilityReport.checkedLiveRegionCount,
       assertions: interactiveAccessibilityReport.assertions,
       limitation: interactiveAccessibilityReport.limitation,
     },

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-30T19:40:24.395Z",
+  "generatedAt": "2026-07-30T19:45:29.381Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interactive-accessibility.ts",
-      "sha256": "1b7d277bacb490574812c16052485683798ef3652676f9c48736608a0f2c5d9a"
+      "sha256": "e2331dee1dd3731d58513427b4df8d5e088d4150227ffd5f55ace3adb0dd5650"
     },
     {
       "file": "App.tsx",
-      "sha256": "a0eba80168f11aa805ddbf4fccfc7832c83d26f7a9eb22e6cec9d1d2569668f0"
+      "sha256": "a66fe74fc75ece2ffd9da3789c2b5f45dd8396a818e2d8b7213fe110981cf6bd"
     }
   ],
   "checkedElementCount": 85,
@@ -814,11 +814,39 @@
       "label": "全屏图纸对话框"
     }
   ],
+  "checkedLiveRegionCount": 6,
+  "checkedLiveRegions": [
+    {
+      "line": 3712,
+      "label": "操作通知"
+    },
+    {
+      "line": 3800,
+      "label": "单色预览"
+    },
+    {
+      "line": 3836,
+      "label": "查询颜色结果"
+    },
+    {
+      "line": 3950,
+      "label": "批量预览"
+    },
+    {
+      "line": 4038,
+      "label": "低库存预警"
+    },
+    {
+      "line": 4413,
+      "label": "`${pattern.name} 正在识别色号用量`"
+    }
+  ],
   "assertions": [
     "all Pressable controls expose accessibility labels and button roles",
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
+    "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
     "all TextInput controls expose accessibility labels and state",
     "all pattern images expose image roles and pattern-specific accessibility labels",
     "all visible progress indicators expose accessibility labels",

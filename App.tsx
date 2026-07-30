@@ -3797,7 +3797,7 @@ export default function App() {
               </Pressable>
             </View>
             {singlePreview ? (
-              <View style={styles.batchPreviewCard} accessibilityLabel="单色预览">
+              <View style={styles.batchPreviewCard} accessibilityLabel="单色预览" accessibilityLiveRegion="polite">
                 <Text style={styles.batchPreviewLabel}>单色预览</Text>
                 <Text style={styles.batchPreviewText}>
                   {singlePreview.code} · 当前 {singlePreview.current} · 变化 {singlePreview.impactText}
@@ -3947,7 +3947,7 @@ export default function App() {
               scrollEnabled
             />
             {batchCodes.trim() || batchDelta.trim() ? (
-              <View style={styles.batchPreviewCard} accessibilityLabel="批量预览">
+              <View style={styles.batchPreviewCard} accessibilityLabel="批量预览" accessibilityLiveRegion="polite">
                 <Text style={styles.batchPreviewLabel}>批量预览</Text>
                 <Text style={styles.batchPreviewText}>
                   {batchPreview.invalidSharedAmount
@@ -4035,7 +4035,7 @@ export default function App() {
             </Text>
 
             {activeData.inventory.length ? (
-              <View style={styles.lowStockPanel} accessibilityLabel="低库存预警">
+              <View style={styles.lowStockPanel} accessibilityLabel="低库存预警" accessibilityLiveRegion="polite">
                 <View style={styles.lowStockHeaderRow}>
                   <Text style={styles.lowStockTitle}>低库存预警</Text>
                   <Text style={styles.lowStockSummary}>

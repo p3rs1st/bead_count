@@ -26,6 +26,11 @@ type CheckedModal = {
   label: string;
 };
 
+type CheckedLiveRegion = {
+  line: number;
+  label: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "interactive-accessibility-report.json");
 const sourceSnapshotPaths = [
@@ -83,6 +88,7 @@ const checkedElements: CheckedElement[] = [];
 const checkedDisabledPressables: CheckedDisabledPressable[] = [];
 const checkedEnabledPressableExceptions: CheckedEnabledPressableException[] = [];
 const checkedModals: CheckedModal[] = [];
+const checkedLiveRegions: CheckedLiveRegion[] = [];
 const issues: string[] = [];
 
 for (const { block, line } of blocks(/<Modal[\s\S]*?<\/Modal>/gu)) {
@@ -181,6 +187,17 @@ for (const { block, line } of blocks(/<[^>]+accessibilityRole="progressbar"[\s\S
   checkedElements.push({ line, kind: "progressbar", label });
 }
 
+for (const { block, line } of blocks(/<[^>]+accessibilityLiveRegion="polite"[\s\S]*?>/gu)) {
+  if (block.includes('accessibilityRole="progressbar"')) {
+    continue;
+  }
+  const label = extractLabel(block);
+  if (!label) {
+    issues.push(`${line} polite live region is missing an accessibilityLabel`);
+  }
+  checkedLiveRegions.push({ line, label });
+}
+
 const counts = checkedElements.reduce<Record<string, number>>((summary, element) => {
   summary[element.kind] = (summary[element.kind] ?? 0) + 1;
   return summary;
@@ -194,6 +211,13 @@ assert(counts.progressbar >= 2, "interactive accessibility check must cover star
 assert(checkedDisabledPressables.length >= 60, "interactive accessibility check must cover disabled Pressable state exposure");
 assert.equal(checkedEnabledPressableExceptions.length, 1, "only the ColorCodeInput suggestion option may omit its own disabled prop");
 assert.equal(checkedModals.length, 6, "interactive accessibility check must cover every app modal");
+assert(checkedLiveRegions.length >= 5, "interactive accessibility check must cover dynamic polite live regions");
+assert(
+  ["单色预览", "查询颜色结果", "批量预览", "低库存预警", "操作通知"].every((label) =>
+    checkedLiveRegions.some((region) => region.label === label),
+  ),
+  "interactive accessibility check must cover dynamic preview, query, low-stock, and notice live regions",
+);
 assert(appSource.includes('accessibilityLabel={`${pattern.name} 图纸预览图片`}'), "pattern thumbnail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${selectedPattern.name} 图纸明细图片`}'), "pattern detail images must expose pattern-specific labels");
 assert(appSource.includes('accessibilityLabel={`${zoomedPattern.name} 全屏图纸图片`}'), "fullscreen pattern images must expose pattern-specific labels");
@@ -212,11 +236,14 @@ const report = {
   checkedEnabledPressableExceptions,
   checkedModalCount: checkedModals.length,
   checkedModals,
+  checkedLiveRegionCount: checkedLiveRegions.length,
+  checkedLiveRegions,
   assertions: [
     "all Pressable controls expose accessibility labels and button roles",
     "all disabled Pressable controls expose accessibility disabled state",
     "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
     "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
+    "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
     "all TextInput controls expose accessibility labels and state",
     "all pattern images expose image roles and pattern-specific accessibility labels",
     "all visible progress indicators expose accessibility labels",
