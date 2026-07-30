@@ -1704,6 +1704,13 @@ export default function App() {
     () => filteredPatterns.slice(0, visiblePatternCount),
     [filteredPatterns, visiblePatternCount],
   );
+  const patternCardSummaries = useMemo(() => {
+    const summaries = new Map<string, ReturnType<typeof summarizePatternCardFromMap>>();
+    visiblePatterns.forEach((pattern) => {
+      summaries.set(pattern.id, summarizePatternCardFromMap(pattern, activeInventoryCountMap));
+    });
+    return summaries;
+  }, [activeInventoryCountMap, visiblePatterns]);
   const hiddenFilteredPatternCount = Math.max(0, filteredPatterns.length - visiblePatterns.length);
   const canShowMorePatterns = hiddenFilteredPatternCount > 0;
   const canCollapsePatterns = visiblePatterns.length > patternListInitialVisibleCount;
@@ -4082,7 +4089,10 @@ export default function App() {
                     const canDeduct = canDeductPattern(pattern);
                     const canRollback = canRollbackPattern(pattern);
                     const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
-                    const cardSummary = summarizePatternCardFromMap(pattern, activeInventoryCountMap);
+                    const cardSummary = patternCardSummaries.get(pattern.id);
+                    if (!cardSummary) {
+                      return null;
+                    }
                     const patternSearchMatchText = hasPatternSearch
                       ? describePatternSearchMatch(
                         pattern,
