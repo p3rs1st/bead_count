@@ -2612,7 +2612,10 @@ export default function App() {
     if (current.activeAccountId === accountId) {
       const currentAccount = current.accounts.find((item) => item.id === accountId);
       const currentData = current.dataByAccount[accountId] ?? emptyAccountData();
-      notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${describeAccountData(currentData)}`, 'info');
+      await runBusy('整理账号', async () => {
+        const accountSummary = await summarizeAccountDataResponsive(currentData);
+        notify('已在当前账号', `${currentAccount?.name ?? '当前账号'} · ${accountSummary.message}`, 'info');
+      });
       return;
     }
     const account = current.accounts.find((item) => item.id === accountId);
@@ -2624,7 +2627,8 @@ export default function App() {
     await runBusy('保存账号', async () => {
       await updateState((current) => ({ ...current, activeAccountId: accountId }));
       resetTransientInputs();
-      notify('账号已切换', `${account.name} · ${describeAccountData(targetData)}`);
+      const accountSummary = await summarizeAccountDataResponsive(targetData);
+      notify('账号已切换', `${account.name} · ${accountSummary.message}`);
     });
   };
 

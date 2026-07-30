@@ -1007,10 +1007,10 @@ const expectedBusyProtectedActionEvidence = [
   {
     id: "account-mutating-actions",
     action: "account switch, rename, delete, and create",
-    busyLabels: ["保存账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
+    busyLabels: ["保存账号", "整理账号", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "创建并切换",
     completionFeedback: "账号已创建",
-    sourceCheckCount: 57,
+    sourceCheckCount: 60,
   },
 ];
 const expectedBusyInteractionReportEvidence = [

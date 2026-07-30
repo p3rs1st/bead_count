@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T09:54:39.654Z",
+  "generatedAt": "2026-07-30T10:02:38.146Z",
   "checkedCount": 14,
   "checks": [
     {
@@ -77,7 +77,7 @@
     {
       "name": "file operations yield during heavy import and export work",
       "file": "src/lib/files.ts, src/lib/inventory.ts, App.tsx",
-      "assertion": "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, backup import/export summary prep, inventory delta application, and pattern-list saves include cooperative task yields",
+      "assertion": "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, account and backup summary prep, inventory delta application, and pattern-list saves include cooperative task yields",
       "pass": true
     },
     {
