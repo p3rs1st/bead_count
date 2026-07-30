@@ -83,7 +83,7 @@ const checks: Check[] = [
       "combined shortage batch rows are generated through a yielding helper after the button press",
       "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
       "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
-      "pattern cards reuse memoized summaries for visible pattern ids instead of recomputing card summaries in JSX",
+      "pattern cards reuse memoized card rows for visible pattern ids instead of recomputing summaries and search matches in JSX",
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
       "selected-pattern detail renders only a visible row window with show-more and collapse controls",
       "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
@@ -209,14 +209,20 @@ assertIncludes(appSource, "await runBusy('生成缺口', async () =>", "responsi
 assertIncludes(appSource, "const { batchCodes, shortageTotal } = await buildPatternShortageBatchInputResponsive(shortage);", "responsive fill-shortage action");
 assertIncludes(appSource, "onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}", "pattern action shortage reuse");
 assertIncludes(appSource, "const summarizePatternCardFromMap = (pattern: Pattern, inventoryMap: Map<string, number>) =>", "lightweight pattern card summary");
-assertIncludes(appSource, "const patternCardSummaries = useMemo(() => {", "memoized pattern card summaries");
-assertIncludes(appSource, "const summaries = new Map<string, ReturnType<typeof summarizePatternCardFromMap>>();", "memoized pattern card summaries");
-assertIncludes(appSource, "visiblePatterns.forEach((pattern) => {", "memoized pattern card summaries");
-assertIncludes(appSource, "summaries.set(pattern.id, summarizePatternCardFromMap(pattern, activeInventoryCountMap));", "memoized pattern card summaries");
-assertIncludes(appSource, "}, [activeInventoryCountMap, visiblePatterns]);", "memoized pattern card summaries");
-assertIncludes(appSource, "const cardSummary = patternCardSummaries.get(pattern.id);", "memoized pattern card summary lookup");
-assertIncludes(appSource, "if (!cardSummary) {\n                      return null;\n                    }", "memoized pattern card summary lookup");
+assertIncludes(appSource, "const visiblePatternCards = useMemo(() => {", "memoized pattern card rows");
+assertIncludes(appSource, "return visiblePatterns.map((pattern) => {", "memoized pattern card rows");
+assertIncludes(appSource, "const cardSummary = summarizePatternCardFromMap(pattern, activeInventoryCountMap);", "memoized pattern card rows");
+assertIncludes(appSource, "const patternSearchMatchText = hasPatternSearch", "memoized pattern card rows");
+assertIncludes(appSource, "canInspect: canInspectPattern(pattern),", "memoized pattern card rows");
+assertIncludes(appSource, "canDeduct: canDeductPattern(pattern),", "memoized pattern card rows");
+assertIncludes(appSource, "canRollback: canRollbackPattern(pattern),", "memoized pattern card rows");
+assertIncludes(appSource, "canRerunRecognition: Boolean(pattern.imageUri) && pattern.status !== 'deducted',", "memoized pattern card rows");
+assertIncludes(appSource, "}, [\n    activeInventoryCountMap,\n    hasPatternSearch,", "memoized pattern card rows");
+assertIncludes(appSource, "visiblePatterns,\n  ]);", "memoized pattern card rows");
+assertIncludes(appSource, "{visiblePatternCards.map(({", "memoized pattern card row render");
 assertIncludes(appSource, "cardSummary.shortageCount && cardSummary.firstShortage", "lightweight pattern card summary");
+assertExcludes(appSource, "const cardSummary = patternCardSummaries.get(pattern.id);", "old pattern card summary map lookup");
+assertExcludes(appSource, "const patternSearchMatchText = hasPatternSearch\n                      ? describePatternSearchMatch(", "inline pattern search match render");
 assertExcludes(appSource, "setBatchCodes(filteredPatternCombinedShortage.rows.map((item) => `${item.mard} ${item.coco} ${item.missing}`).join('\\n'));", "synchronous combined shortage action");
 assertExcludes(appSource, "const rows: Array<{ mard: string; coco: string; required: number; available: number; missing: number }> = [];\n  let missingTotal = 0;", "combined shortage render rows");
 assertExcludes(appSource, "first: rows[0],\n    rows,", "combined shortage render rows");
@@ -241,7 +247,6 @@ assertExcludes(appSource, "const selectedPatternSummary = useMemo(() => {", "syn
 assertExcludes(appSource, "sortPatternBeadsByMard(selectedPattern.beads).map", "synchronous selected pattern detail rows");
 assertExcludes(appSource, "selectedPatternDetail ? selectedPatternDetail.rows.map((bead) =>", "full selected pattern detail rows");
 assertExcludes(appSource, "const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];", "synchronous pattern card shortage preview");
-assertExcludes(appSource, "const cardSummary = summarizePatternCardFromMap(pattern, activeInventoryCountMap);", "inline pattern card summary");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, patternAction.beads)", "pattern action shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, item)", "combined shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, bead)", "pattern action preview");

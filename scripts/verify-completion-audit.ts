@@ -1268,7 +1268,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "pattern search result cards explain whether the match came from the pattern name or a recognized color",
     reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
     checkedItem: "pattern search result cards show the matched pattern name or color source",
-    sourceCheckCount: 6,
+    sourceCheckCount: 9,
     reportCount: 2,
   },
 ];

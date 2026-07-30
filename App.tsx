@@ -1717,13 +1717,37 @@ export default function App() {
     () => filteredPatterns.slice(0, visiblePatternCount),
     [filteredPatterns, visiblePatternCount],
   );
-  const patternCardSummaries = useMemo(() => {
-    const summaries = new Map<string, ReturnType<typeof summarizePatternCardFromMap>>();
-    visiblePatterns.forEach((pattern) => {
-      summaries.set(pattern.id, summarizePatternCardFromMap(pattern, activeInventoryCountMap));
+  const visiblePatternCards = useMemo(() => {
+    return visiblePatterns.map((pattern) => {
+      const cardSummary = summarizePatternCardFromMap(pattern, activeInventoryCountMap);
+      const patternSearchMatchText = hasPatternSearch
+        ? describePatternSearchMatch(
+          pattern,
+          patternSearchTerm,
+          normalizedPatternNameSearch,
+          normalizedPatternMardSearch,
+          normalizedPatternCocoSearch,
+        )
+        : '';
+      return {
+        pattern,
+        cardSummary,
+        canInspect: canInspectPattern(pattern),
+        canDeduct: canDeductPattern(pattern),
+        canRollback: canRollbackPattern(pattern),
+        canRerunRecognition: Boolean(pattern.imageUri) && pattern.status !== 'deducted',
+        patternSearchMatchText,
+      };
     });
-    return summaries;
-  }, [activeInventoryCountMap, visiblePatterns]);
+  }, [
+    activeInventoryCountMap,
+    hasPatternSearch,
+    normalizedPatternCocoSearch,
+    normalizedPatternMardSearch,
+    normalizedPatternNameSearch,
+    patternSearchTerm,
+    visiblePatterns,
+  ]);
   const hiddenFilteredPatternCount = Math.max(0, filteredPatterns.length - visiblePatterns.length);
   const canShowMorePatterns = hiddenFilteredPatternCount > 0;
   const canCollapsePatterns = visiblePatterns.length > patternListInitialVisibleCount;
@@ -4089,140 +4113,129 @@ export default function App() {
             {filteredPatterns.length ? (
               <View style={styles.windowedListWrap}>
                 <View style={styles.patternList} accessibilityLabel="当前图纸列表">
-                  {visiblePatterns.map((pattern) => {
-                    const canInspect = canInspectPattern(pattern);
-                    const canDeduct = canDeductPattern(pattern);
-                    const canRollback = canRollbackPattern(pattern);
-                    const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
-                    const cardSummary = patternCardSummaries.get(pattern.id);
-                    if (!cardSummary) {
-                      return null;
-                    }
-                    const patternSearchMatchText = hasPatternSearch
-                      ? describePatternSearchMatch(
-                        pattern,
-                        patternSearchTerm,
-                        normalizedPatternNameSearch,
-                        normalizedPatternMardSearch,
-                        normalizedPatternCocoSearch,
-                      )
-                      : '';
-                    return (
-                      <View key={pattern.id} style={styles.patternCard}>
-                        {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
-                        <View style={styles.patternBody}>
-                          <Text style={styles.itemTitle}>{pattern.name}</Text>
-                          <Text style={styles.itemMeta}>
-                            {recognitionStatusLabel(pattern.recognitionStatus)}
-                            {pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''}
-                            {` · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
+                  {visiblePatternCards.map(({
+                    pattern,
+                    cardSummary,
+                    canInspect,
+                    canDeduct,
+                    canRollback,
+                    canRerunRecognition,
+                    patternSearchMatchText,
+                  }) => (
+                    <View key={pattern.id} style={styles.patternCard}>
+                      {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
+                      <View style={styles.patternBody}>
+                        <Text style={styles.itemTitle}>{pattern.name}</Text>
+                        <Text style={styles.itemMeta}>
+                          {recognitionStatusLabel(pattern.recognitionStatus)}
+                          {pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''}
+                          {` · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
+                        </Text>
+                        {patternSearchMatchText ? (
+                          <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
+                        ) : null}
+                        {canInspect ? (
+                          <Text style={styles.itemMeta}>总用量 {cardSummary.beadTotal} 个</Text>
+                        ) : null}
+                        {canDeduct ? (
+                          <Text style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}>
+                            {cardSummary.shortageCount && cardSummary.firstShortage
+                              ? `库存不足 ${cardSummary.shortageCount} 种 · 共缺 ${cardSummary.missingTotal} 个 · ${displayCode(cardSummary.firstShortage.bead.mard, cardSummary.firstShortage.bead.coco)} 缺 ${cardSummary.firstShortage.missing}`
+                              : '库存充足'}
                           </Text>
-                          {patternSearchMatchText ? (
-                            <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
-                          ) : null}
-                          {canInspect ? (
-                            <Text style={styles.itemMeta}>总用量 {cardSummary.beadTotal} 个</Text>
-                          ) : null}
-                          {canDeduct ? (
-                            <Text style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}>
-                              {cardSummary.shortageCount && cardSummary.firstShortage
-                                ? `库存不足 ${cardSummary.shortageCount} 种 · 共缺 ${cardSummary.missingTotal} 个 · ${displayCode(cardSummary.firstShortage.bead.mard, cardSummary.firstShortage.bead.coco)} 缺 ${cardSummary.firstShortage.missing}`
-                                : '库存充足'}
-                            </Text>
-                          ) : null}
-                          {canRollback ? (
-                            <Text style={styles.patternDeductedSummaryText} accessibilityLabel={`${pattern.name} 已扣影响摘要`}>
-                              {describeDeductedDeltas(pattern.deductedDeltas)}
-                            </Text>
-                          ) : null}
-                          {pattern.recognitionStatus === 'recognizing' ? (
-                            <Text
-                              style={styles.patternProgressText}
-                              accessibilityLabel={`${pattern.name} 正在识别色号用量`}
-                              accessibilityLiveRegion="polite"
-                            >
-                              正在识别色号用量，完成后会提示。
-                            </Text>
-                          ) : null}
-                          {pattern.recognitionStatus === 'failed' ? (
-                            <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
-                          ) : null}
-                          <View style={styles.patternActions}>
-                            <Pressable
-                              style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
-                              disabled={!canInspect || isBusy}
-                              accessibilityRole="button"
-                              accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
-                              accessibilityLabel={`${pattern.name} 明细`}
-                              onPress={() => openSelectedPattern(pattern)}
-                            >
-                              <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>明细</Text>
-                            </Pressable>
-                            <Pressable
-                              style={[styles.smallButton, styles.patternActionButton, (!pattern.imageUri || isBusy) && styles.disabledButton]}
-                              disabled={!pattern.imageUri || isBusy}
-                              accessibilityRole="button"
-                              accessibilityState={{ disabled: !pattern.imageUri || isBusy, busy: isBusy }}
-                              accessibilityLabel={`${pattern.name} 放大`}
-                              onPress={() => openZoomedPattern(pattern)}
-                            >
-                              <Text style={[styles.smallButtonText, (!pattern.imageUri || isBusy) && styles.disabledButtonText]}>放大</Text>
-                            </Pressable>
-                            <Pressable
-                              style={[styles.smallButton, styles.patternActionButton, (!canRerunRecognition || isBusy) && styles.disabledButton]}
-                              disabled={!canRerunRecognition || isBusy}
-                              accessibilityRole="button"
-                              accessibilityState={{ disabled: !canRerunRecognition || isBusy, busy: isBusy }}
-                              accessibilityLabel={`${pattern.name} 重新识别`}
-                              onPress={() => rerunPatternRecognition(pattern)}
-                            >
-                              <Text style={[styles.smallButtonText, (!canRerunRecognition || isBusy) && styles.disabledButtonText]}>重识别</Text>
-                            </Pressable>
-                            <Pressable
-                              style={[styles.smallButton, styles.patternActionButton, (!canDeduct || isBusy) && styles.disabledButton]}
-                              disabled={!canDeduct || isBusy}
-                              accessibilityRole="button"
-                              accessibilityState={{ disabled: !canDeduct || isBusy, busy: isBusy }}
-                              accessibilityLabel={`${pattern.name} 扣减`}
-                              onPress={() => onPatternUsePress(pattern)}
-                            >
-                              <Text style={[styles.smallButtonText, (!canDeduct || isBusy) && styles.disabledButtonText]}>扣减</Text>
-                            </Pressable>
-                            <Pressable
-                              style={[styles.smallButton, styles.patternActionButton, (!canRollback || isBusy) && styles.disabledButton]}
-                              disabled={!canRollback || isBusy}
-                              accessibilityRole="button"
-                              accessibilityState={{ disabled: !canRollback || isBusy, busy: isBusy }}
-                              accessibilityLabel={`${pattern.name} 回退`}
-                              onPress={() => requestRollbackPattern(pattern)}
-                            >
-                              <Text style={[styles.smallButtonText, (!canRollback || isBusy) && styles.disabledButtonText]}>回退</Text>
-                            </Pressable>
-                            <Pressable
-                              style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
-                              disabled={!canInspect || isBusy}
-                              accessibilityRole="button"
-                              accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
-                              accessibilityLabel={`${pattern.name} 导出`}
-                              onPress={() => onExportPattern(pattern)}
-                            >
-                              <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>导出</Text>
-                            </Pressable>
-                            <Pressable
-                              style={[styles.dangerSmallButton, styles.patternActionButton, isBusy && styles.disabledButton]}
-                              disabled={isBusy}
-                              accessibilityRole="button"
-                              accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                              accessibilityLabel={`${pattern.name} 删除`}
-                              onPress={() => requestDeletePattern(pattern)}
-                            >
-                              <Text style={[styles.dangerSmallButtonText, isBusy && styles.disabledButtonText]}>删除</Text>
-                            </Pressable>
-                          </View>
+                        ) : null}
+                        {canRollback ? (
+                          <Text style={styles.patternDeductedSummaryText} accessibilityLabel={`${pattern.name} 已扣影响摘要`}>
+                            {describeDeductedDeltas(pattern.deductedDeltas)}
+                          </Text>
+                        ) : null}
+                        {pattern.recognitionStatus === 'recognizing' ? (
+                          <Text
+                            style={styles.patternProgressText}
+                            accessibilityLabel={`${pattern.name} 正在识别色号用量`}
+                            accessibilityLiveRegion="polite"
+                          >
+                            正在识别色号用量，完成后会提示。
+                          </Text>
+                        ) : null}
+                        {pattern.recognitionStatus === 'failed' ? (
+                          <Text style={styles.patternErrorText} numberOfLines={2}>{pattern.recognition.note}</Text>
+                        ) : null}
+                        <View style={styles.patternActions}>
+                          <Pressable
+                            style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
+                            disabled={!canInspect || isBusy}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
+                            accessibilityLabel={`${pattern.name} 明细`}
+                            onPress={() => openSelectedPattern(pattern)}
+                          >
+                            <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>明细</Text>
+                          </Pressable>
+                          <Pressable
+                            style={[styles.smallButton, styles.patternActionButton, (!pattern.imageUri || isBusy) && styles.disabledButton]}
+                            disabled={!pattern.imageUri || isBusy}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !pattern.imageUri || isBusy, busy: isBusy }}
+                            accessibilityLabel={`${pattern.name} 放大`}
+                            onPress={() => openZoomedPattern(pattern)}
+                          >
+                            <Text style={[styles.smallButtonText, (!pattern.imageUri || isBusy) && styles.disabledButtonText]}>放大</Text>
+                          </Pressable>
+                          <Pressable
+                            style={[styles.smallButton, styles.patternActionButton, (!canRerunRecognition || isBusy) && styles.disabledButton]}
+                            disabled={!canRerunRecognition || isBusy}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !canRerunRecognition || isBusy, busy: isBusy }}
+                            accessibilityLabel={`${pattern.name} 重新识别`}
+                            onPress={() => rerunPatternRecognition(pattern)}
+                          >
+                            <Text style={[styles.smallButtonText, (!canRerunRecognition || isBusy) && styles.disabledButtonText]}>重识别</Text>
+                          </Pressable>
+                          <Pressable
+                            style={[styles.smallButton, styles.patternActionButton, (!canDeduct || isBusy) && styles.disabledButton]}
+                            disabled={!canDeduct || isBusy}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !canDeduct || isBusy, busy: isBusy }}
+                            accessibilityLabel={`${pattern.name} 扣减`}
+                            onPress={() => onPatternUsePress(pattern)}
+                          >
+                            <Text style={[styles.smallButtonText, (!canDeduct || isBusy) && styles.disabledButtonText]}>扣减</Text>
+                          </Pressable>
+                          <Pressable
+                            style={[styles.smallButton, styles.patternActionButton, (!canRollback || isBusy) && styles.disabledButton]}
+                            disabled={!canRollback || isBusy}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !canRollback || isBusy, busy: isBusy }}
+                            accessibilityLabel={`${pattern.name} 回退`}
+                            onPress={() => requestRollbackPattern(pattern)}
+                          >
+                            <Text style={[styles.smallButtonText, (!canRollback || isBusy) && styles.disabledButtonText]}>回退</Text>
+                          </Pressable>
+                          <Pressable
+                            style={[styles.smallButton, styles.patternActionButton, (!canInspect || isBusy) && styles.disabledButton]}
+                            disabled={!canInspect || isBusy}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !canInspect || isBusy, busy: isBusy }}
+                            accessibilityLabel={`${pattern.name} 导出`}
+                            onPress={() => onExportPattern(pattern)}
+                          >
+                            <Text style={[styles.smallButtonText, (!canInspect || isBusy) && styles.disabledButtonText]}>导出</Text>
+                          </Pressable>
+                          <Pressable
+                            style={[styles.dangerSmallButton, styles.patternActionButton, isBusy && styles.disabledButton]}
+                            disabled={isBusy}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                            accessibilityLabel={`${pattern.name} 删除`}
+                            onPress={() => requestDeletePattern(pattern)}
+                          >
+                            <Text style={[styles.dangerSmallButtonText, isBusy && styles.disabledButtonText]}>删除</Text>
+                          </Pressable>
                         </View>
                       </View>
-                    );
-                  })}
+                    </View>
+                  ))}
                 </View>
                 <View style={styles.windowedListControls} accessibilityLabel="当前图纸列表显示控制">
                   <Text style={styles.windowedListSummaryText}>
