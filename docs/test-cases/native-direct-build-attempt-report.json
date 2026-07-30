@@ -1,6 +1,60 @@
 {
-  "generatedAt": "2026-07-30T22:47:55.696Z",
+  "generatedAt": "2026-07-30T22:55:12.399Z",
   "passed": true,
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-direct-build-attempt.ts",
+      "sha256": "a31a720b88e29475279b21081f7dcb923f0d7ba9a85c62edcd4b53b14633bf95"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "6f9e42789d91021133c0b8150abdd9f709400dcbd66e8943eb7dc5aaa805d96e"
+    },
+    {
+      "file": "index.ts",
+      "sha256": "5c157f4d44972d9c84415e1e4bda595b3abcd8cf733f8a9cd20935bec3eccc42"
+    },
+    {
+      "file": "app.json",
+      "sha256": "74ffe5682a9f5b1cd9836acf9f802789c29dcd3db43a1f6051faf768f580b170"
+    },
+    {
+      "file": "package.json",
+      "sha256": "ccb949ef31ee1ef7eaecffaad10cb9396c105571a4f463b8810bb128afeed553"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "259325c216fc8dc293aed2b8aed9df79c14a9c0a7ca4ce9840cf8d6046117f69"
+    },
+    {
+      "file": "tsconfig.json",
+      "sha256": "712583ff9cdb4b4e4f9b000a4a56d68db8dc1921cbfbc36d490a3a9f2be3dd72"
+    },
+    {
+      "file": "src/lib/files.ts",
+      "sha256": "2d1cefc210b2476379d2e4b65d1ec213cd4f26e795688504400ab17c4f880bd6"
+    },
+    {
+      "file": "src/lib/inventory.ts",
+      "sha256": "a17813fbc409b1380ed88840c105d0d36c92ee3c34f4dffcd758bd716f76863b"
+    },
+    {
+      "file": "src/lib/palette.ts",
+      "sha256": "893e9bc532c0e331298cc1bf1df2c3f7ae9be92594b6d8ef2bd8d15e4093d204"
+    },
+    {
+      "file": "src/lib/patternRecognition.ts",
+      "sha256": "861c0c190c2706431e9aac4bd010c400efbc47e49122dece62b047f20d3c2cd0"
+    },
+    {
+      "file": "src/lib/storage.ts",
+      "sha256": "821bee53a4b5c0a09107a055ff903f3018176eecf0dc1fb0319c971c84e6e34e"
+    },
+    {
+      "file": "src/lib/types.ts",
+      "sha256": "b29ff9a29218cd716ccd4d7a44f519af644b9389ff9f43c7a8700b8e84a0a081"
+    }
+  ],
   "environment": {
     "javaVersion": [
       "openjdk version \"11.0.18\" 2023-01-17",
@@ -80,40 +134,52 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Thu, 30 Jul 2026 22:47:34 GMT",
+            "Date: Thu, 30 Jul 2026 22:55:07 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a237e7ea5a1fb81f-LAX"
+            "CF-RAY: a237f2f64c67c4e7-LAX"
           ],
           "stderrTail": []
         },
         "redirectLocation": "https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
         "followProbe": {
           "command": "curl -L --max-time 20 --connect-timeout 10 --range 0-0 -o /dev/null -w 'http_code=%{http_code}\\nurl_effective=%{url_effective}\\nremote_ip=%{remote_ip}\\ntime_total=%{time_total}\\n' -sS https://services.gradle.org/distributions/gradle-9.3.1-bin.zip",
-          "exitCode": 28,
+          "exitCode": 0,
           "signal": null,
           "stdoutTail": [
-            "http_code=307",
-            "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-            "remote_ip=104.16.73.101",
-            "time_total=10.785559"
+            "http_code=206",
+            "url_effective=https://release-assets.githubusercontent.com/...redacted...",
+            "remote_ip=185.199.111.133",
+            "time_total=4.719956"
           ],
-          "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
-          ]
+          "stderrTail": []
         },
         "githubReleaseProbe": {
           "command": "curl -I --max-time 20 --connect-timeout 10 -sS https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
-          "exitCode": 28,
+          "exitCode": 0,
           "signal": null,
-          "stdoutTail": [],
-          "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
-          ]
+          "stdoutTail": [
+            "HTTP/2 302 ",
+            "date: Thu, 30 Jul 2026 22:54:15 GMT",
+            "content-type: text/html; charset=utf-8",
+            "location: https://release-assets.githubusercontent.com/...redacted...",
+            "vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With",
+            "cache-control: no-cache",
+            "strict-transport-security: max-age=31536000; includeSubdomains; preload",
+            "x-frame-options: deny",
+            "x-content-type-options: nosniff",
+            "x-xss-protection: 0",
+            "referrer-policy: no-referrer-when-downgrade",
+            "content-security-policy: default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com; script-src github.githubassets.com; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
+            "server: github.com",
+            "content-length: 0",
+            "x-github-request-id: 4DAD:2A9B89:583A7F:665CF6:6A6BD650"
+          ],
+          "stderrTail": []
         },
         "partialZipPath": "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip.part",
         "partialZipBytes": 661504,

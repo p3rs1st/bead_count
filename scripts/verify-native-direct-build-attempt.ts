@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -9,6 +10,11 @@ type RunResult = {
   signal: NodeJS.Signals | null;
   stdoutTail: string[];
   stderrTail: string[];
+};
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -78,8 +84,30 @@ const GRADLE_PARTIAL_ZIP_PATH = path.join(
   "/home/liucaiyu/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks",
   "gradle-9.3.1-bin.zip.part",
 );
+const sourceSnapshotPaths = [
+  "scripts/verify-native-direct-build-attempt.ts",
+  "App.tsx",
+  "index.ts",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const tail = (text: string, lines = 20) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 const run = (command: string, timeout = 15000): RunResult => {
   const result = spawnSync("bash", ["-lc", command], {
     cwd: process.cwd(),
@@ -275,6 +303,7 @@ const observedAttempt = {
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
+  sourceSnapshots: buildSourceSnapshots(),
   environment: {
     javaVersion: javaVersion.stderrTail.length ? javaVersion.stderrTail : javaVersion.stdoutTail,
     androidSdkRoot: SDK_ROOT,

@@ -1,10 +1,16 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 type Platform = "android" | "ios";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
 
 type ExpoMetadata = {
   version: number;
@@ -15,8 +21,30 @@ type ExpoMetadata = {
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-bundle-report.json");
 const platforms: Platform[] = ["android", "ios"];
+const sourceSnapshotPaths = [
+  "scripts/verify-native-bundles.ts",
+  "App.tsx",
+  "index.ts",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 
 const tail = (text: string) => text.trim().split(/\r?\n/).filter(Boolean).slice(-12);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 
 const runExport = (platform: Platform) => {
   const outputDir = mkdtempSync(path.join(os.tmpdir(), `bead-count-native-${platform}-bundle-`));
@@ -79,6 +107,7 @@ const exports = platforms.map(runExport);
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
+  sourceSnapshots: buildSourceSnapshots(),
   exports,
   checks: [
     "Expo can bundle the app entry for Android with Metro",

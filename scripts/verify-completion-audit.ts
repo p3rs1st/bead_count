@@ -252,6 +252,21 @@ const expectedNativeFileHelperSourceSnapshotFiles = [
   "docs/test-cases/ui/web-missing-manifest-backup.zip",
   "docs/test-cases/ui/web-incompatible-backup.zip",
 ] as const;
+const expectedNativeBundleSourceSnapshotFiles = [
+  "scripts/verify-native-bundles.ts",
+  "App.tsx",
+  "index.ts",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
+] as const;
 const expectedWebVisualReviewSourceSnapshotFiles = [
   "scripts/verify-web-visual-review.ts",
   "docs/test-cases/web-visual-review.json",
@@ -516,6 +531,21 @@ const expectedNativeFixtureStagingSourceSnapshotFiles = [
 const expectedNativeAppLaunchPrepSourceSnapshotFiles = [
   "scripts/prepare-native-app-launch.ts",
   "docs/test-cases/native-direct-build-attempt-report.json",
+] as const;
+const expectedNativeDirectBuildAttemptSourceSnapshotFiles = [
+  "scripts/verify-native-direct-build-attempt.ts",
+  "App.tsx",
+  "index.ts",
+  "app.json",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "src/lib/files.ts",
+  "src/lib/inventory.ts",
+  "src/lib/palette.ts",
+  "src/lib/patternRecognition.ts",
+  "src/lib/storage.ts",
+  "src/lib/types.ts",
 ] as const;
 const expectedNativeCaseEvidenceCaptureSourceSnapshotFiles = [
   "scripts/capture-native-case-evidence.ts",
@@ -2399,6 +2429,7 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
   limitation: string;
 };
 const nativeBundleReport = JSON.parse(readText("docs/test-cases/native-bundle-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   exports: Array<{
     platform: string;
@@ -3709,6 +3740,7 @@ const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manu
   limitation: string;
 };
 const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/native-direct-build-attempt-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
   disposablePrebuild: {
     androidDirPresent: boolean;
@@ -5274,6 +5306,11 @@ assert.equal(
 assert(
   /does not execute the OS DocumentPicker, FileSystem module, or share sheet/.test(nativeFileHelperReport.limitation),
   "native file helper limitation must keep device gap explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native bundle report",
+  nativeBundleReport.sourceSnapshots,
+  expectedNativeBundleSourceSnapshotFiles,
 );
 assert.equal(nativeBundleReport.passed, true, "native bundle report must pass");
 assert.deepEqual(
@@ -9270,6 +9307,11 @@ assert(
     /must not be treated as completion evidence/.test(nativeManualHandoffReport.limitation),
   "native manual handoff limitation must keep completion boundary explicit",
 );
+assertSourceSnapshotsCurrent(
+  "native direct build attempt report",
+  nativeDirectBuildAttemptReport.sourceSnapshots,
+  expectedNativeDirectBuildAttemptSourceSnapshotFiles,
+);
 assert.equal(nativeDirectBuildAttemptReport.passed, true, "native direct build attempt report must pass");
 assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.androidDirPresent, true, "native direct build must record generated android project");
 assert.equal(nativeDirectBuildAttemptReport.disposablePrebuild.wrapperPresent, true, "native direct build must record Gradle wrapper");
@@ -10692,6 +10734,8 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeFixtureStaging",
   "nativeAppLaunchPrep",
   "nativeFileHelper",
+  "nativeBundle",
+  "nativeDirectBuildAttempt",
   "nativeCaseEvidenceCapture",
   "nativeCaseEvidenceNegative",
   "nativeCaseEvidenceQueuePreflight",
@@ -10776,6 +10820,8 @@ const report = {
       nativeFixtureStaging: nativeFixtureStagingReport.sourceSnapshots,
       nativeAppLaunchPrep: nativeAppLaunchPrepReport.sourceSnapshots,
       nativeFileHelper: nativeFileHelperReport.sourceSnapshots,
+      nativeBundle: nativeBundleReport.sourceSnapshots,
+      nativeDirectBuildAttempt: nativeDirectBuildAttemptReport.sourceSnapshots,
       nativeCaseEvidenceCapture: nativeCaseEvidenceCaptureReport.sourceSnapshots,
       nativeCaseEvidenceNegative: nativeCaseEvidenceNegativeReport.sourceSnapshots,
       nativeCaseEvidenceQueuePreflight: nativeCaseEvidenceQueuePreflightReport.sourceSnapshots,
