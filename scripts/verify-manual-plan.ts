@@ -1093,9 +1093,6 @@ const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
     );
   }
   for (const reviewedFile of reviewedFiles) {
-    if (!reviewedFile.startsWith(`${DEVICE_EVIDENCE_DIR}/`)) {
-      continue;
-    }
     assert(
       declaredEvidence.has(reviewedFile),
       `${result.caseId} passed notes Reviewed evidence files must not list undeclared evidence ${reviewedFile}`,

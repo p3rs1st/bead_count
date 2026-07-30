@@ -6773,6 +6773,7 @@ const requiredManualNegativeCases = [
   "passed-notes-reviewed-evidence-narrative-only",
   "passed-notes-missing-reviewed-notes-evidence-path",
   "passed-notes-reviewed-undeclared-evidence",
+  "passed-notes-reviewed-undeclared-report-evidence",
 ];
 assert.equal(
   manualPlanNegativeReport.caseCount,
