@@ -1105,6 +1105,20 @@ const buildAccountDeletePlanResponsive = async (accounts: AppState['accounts'], 
   const nextActiveAccount = remainingAccounts.find((item) => item.id === nextActiveAccountId);
   return { remainingAccounts, nextActiveAccountId, nextActiveAccount };
 };
+const accountNameExistsResponsive = async (accounts: AppState['accounts'], name: string, excludeAccountId = '') => {
+  const normalizedName = name.trim();
+  for (let index = 0; index < accounts.length; index += 1) {
+    if (index > 0 && index % backupImportMergeYieldInterval === 0) {
+      await waitForBackupImportMergeYield();
+    }
+    const account = accounts[index];
+    if (account.id !== excludeAccountId && account.name.trim() === normalizedName) {
+      return true;
+    }
+  }
+  await waitForBackupImportMergeYield();
+  return false;
+};
 const describeDeltaImpactResponsive = async (deltas: BeadDelta[]) => {
   let total = 0;
   for (let index = 0; index < deltas.length; index += 1) {
@@ -3099,13 +3113,6 @@ export default function App() {
     });
   };
 
-  const accountNameExists = (name: string, excludeAccountId = '') => {
-    const normalizedName = name.trim();
-    return stateRef.current?.accounts.some((account) =>
-      account.id !== excludeAccountId && account.name.trim() === normalizedName,
-    ) ?? false;
-  };
-
   const addAccount = async () => {
     if (isActionBlockedByBusy()) {
       return;
@@ -3115,12 +3122,12 @@ export default function App() {
       notify('无法创建账号', '账号名称不能为空。', 'error');
       return;
     }
-    if (accountNameExists(nextName)) {
-      notify('无法创建账号', '已存在同名账号。', 'error');
-      return;
-    }
-    const account = createAccount(nextName);
     await runBusy('保存账号', async () => {
+      if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName)) {
+        notify('无法创建账号', '已存在同名账号。', 'error');
+        return;
+      }
+      const account = createAccount(nextName);
       await updateState((current) => ({
         activeAccountId: account.id,
         accounts: [...current.accounts, account],
@@ -3227,11 +3234,11 @@ export default function App() {
       notify('账号名称未改变', `${account.name} 已保持原名称。`, 'info');
       return;
     }
-    if (accountNameExists(nextName, accountId)) {
-      notify('无法重命名', '已存在同名账号。', 'error');
-      return;
-    }
     await runBusy('保存账号', async () => {
+      if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId)) {
+        notify('无法重命名', '已存在同名账号。', 'error');
+        return;
+      }
       await updateState((current) => ({
         ...current,
         accounts: current.accounts.map((item) =>

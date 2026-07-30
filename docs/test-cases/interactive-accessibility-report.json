@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T14:25:12.489Z",
+  "generatedAt": "2026-07-30T14:36:31.833Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "file": "App.tsx",
-      "sha256": "7787305e56ae838e33414c580f566892bab31da7b32204550ae04f1c59533154"
+      "sha256": "fe848ed5cd3f73eb0e6e998f2d73f105e224aef60df2916501053c6e0f8c4cef"
     }
   ],
   "checkedElementCount": 83,
@@ -20,417 +20,417 @@
   },
   "checkedElements": [
     {
-      "line": 1373,
+      "line": 1387,
       "kind": "Pressable",
       "label": "`${label} 色号 ${option}`"
     },
     {
-      "line": 3366,
+      "line": 3373,
       "kind": "Pressable",
       "label": "关闭操作通知"
     },
     {
-      "line": 3419,
+      "line": 3426,
       "kind": "Pressable",
       "label": "应用单色库存"
     },
     {
-      "line": 3429,
+      "line": 3436,
       "kind": "Pressable",
       "label": "清空单色编辑"
     },
     {
-      "line": 3491,
+      "line": 3498,
       "kind": "Pressable",
       "label": "编辑查询颜色"
     },
     {
-      "line": 3501,
+      "line": 3508,
       "kind": "Pressable",
       "label": "补齐查询颜色"
     },
     {
-      "line": 3511,
+      "line": 3518,
       "kind": "Pressable",
       "label": "填入查询颜色图纸缺口到批量输入"
     },
     {
-      "line": 3521,
+      "line": 3528,
       "kind": "Pressable",
       "label": "清空查询颜色"
     },
     {
-      "line": 3566,
+      "line": 3573,
       "kind": "Pressable",
       "label": "`填入${collection.label}到批量输入`"
     },
     {
-      "line": 3642,
+      "line": 3649,
       "kind": "Pressable",
       "label": "应用批量库存"
     },
     {
-      "line": 3652,
+      "line": 3659,
       "kind": "Pressable",
       "label": "重置批量输入"
     },
     {
-      "line": 3663,
+      "line": 3670,
       "kind": "Pressable",
       "label": "导入 Excel 库存增删记录"
     },
     {
-      "line": 3697,
+      "line": 3704,
       "kind": "Pressable",
       "label": "重置补货目标"
     },
     {
-      "line": 3742,
+      "line": 3749,
       "kind": "Pressable",
       "label": "填入低库存补货到批量输入"
     },
     {
-      "line": 3766,
+      "line": 3773,
       "kind": "Pressable",
       "label": "filter.accessibilityLabel"
     },
     {
-      "line": 3797,
+      "line": 3804,
       "kind": "Pressable",
       "label": "清空库存搜索"
     },
     {
-      "line": 3823,
+      "line": 3830,
       "kind": "Pressable",
       "label": "`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`"
     },
     {
-      "line": 3862,
+      "line": 3869,
       "kind": "Pressable",
       "label": "`显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`"
     },
     {
-      "line": 3874,
+      "line": 3881,
       "kind": "Pressable",
       "label": "收起库存列表"
     },
     {
-      "line": 3912,
+      "line": 3919,
       "kind": "Pressable",
       "label": "清空图纸名称"
     },
     {
-      "line": 3927,
+      "line": 3934,
       "kind": "Pressable",
       "label": "选择图纸图片并识别"
     },
     {
-      "line": 3955,
+      "line": 3962,
       "kind": "Pressable",
       "label": "filter.accessibilityLabel"
     },
     {
-      "line": 3986,
+      "line": 3993,
       "kind": "Pressable",
       "label": "清空图纸搜索"
     },
     {
-      "line": 4002,
+      "line": 4009,
       "kind": "Pressable",
       "label": "填入当前筛选图纸合并缺口到批量输入"
     },
     {
-      "line": 4074,
+      "line": 4081,
       "kind": "Pressable",
       "label": "`${pattern.name} 明细`"
     },
     {
-      "line": 4084,
+      "line": 4091,
       "kind": "Pressable",
       "label": "`${pattern.name} 放大`"
     },
     {
-      "line": 4094,
+      "line": 4101,
       "kind": "Pressable",
       "label": "`${pattern.name} 重新识别`"
     },
     {
-      "line": 4104,
+      "line": 4111,
       "kind": "Pressable",
       "label": "`${pattern.name} 扣减`"
     },
     {
-      "line": 4114,
+      "line": 4121,
       "kind": "Pressable",
       "label": "`${pattern.name} 回退`"
     },
     {
-      "line": 4124,
+      "line": 4131,
       "kind": "Pressable",
       "label": "`${pattern.name} 导出`"
     },
     {
-      "line": 4134,
+      "line": 4141,
       "kind": "Pressable",
       "label": "`${pattern.name} 删除`"
     },
     {
-      "line": 4157,
+      "line": 4164,
       "kind": "Pressable",
       "label": "`显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`"
     },
     {
-      "line": 4169,
+      "line": 4176,
       "kind": "Pressable",
       "label": "收起图纸列表"
     },
     {
-      "line": 4225,
+      "line": 4232,
       "kind": "Pressable",
       "label": "从数据概览填入低库存补货到批量输入"
     },
     {
-      "line": 4266,
+      "line": 4273,
       "kind": "Pressable",
       "label": "导出当前账号库存 Excel"
     },
     {
-      "line": 4276,
+      "line": 4283,
       "kind": "Pressable",
       "label": "导出当前账号完整数据备份"
     },
     {
-      "line": 4286,
+      "line": 4293,
       "kind": "Pressable",
       "label": "导入完整数据备份到当前账号"
     },
     {
-      "line": 4316,
+      "line": 4323,
       "kind": "Pressable",
       "label": "清空账号搜索"
     },
     {
-      "line": 4367,
+      "line": 4374,
       "kind": "Pressable",
       "label": "清空重命名账号名称"
     },
     {
-      "line": 4379,
+      "line": 4386,
       "kind": "Pressable",
       "label": "取消重命名账号"
     },
     {
-      "line": 4389,
+      "line": 4396,
       "kind": "Pressable",
       "label": "保存重命名账号"
     },
     {
-      "line": 4403,
+      "line": 4410,
       "kind": "Pressable",
       "label": "`${isActiveAccount ? `${account.name} 当前账号，重新选择` : `${account.name} 切换账号`}，${accountSummaryHint}`"
     },
     {
-      "line": 4442,
+      "line": 4449,
       "kind": "Pressable",
       "label": "`${account.name} 从账号卡片填入低库存补货到批量输入`"
     },
     {
-      "line": 4453,
+      "line": 4460,
       "kind": "Pressable",
       "label": "`${account.name} 重命名`"
     },
     {
-      "line": 4463,
+      "line": 4470,
       "kind": "Pressable",
       "label": "`${account.name} 删除`"
     },
     {
-      "line": 4487,
+      "line": 4494,
       "kind": "Pressable",
       "label": "`显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`"
     },
     {
-      "line": 4499,
+      "line": 4506,
       "kind": "Pressable",
       "label": "收起账号列表"
     },
     {
-      "line": 4527,
+      "line": 4534,
       "kind": "Pressable",
       "label": "清空新账号名称"
     },
     {
-      "line": 4538,
+      "line": 4545,
       "kind": "Pressable",
       "label": "创建账号并切换"
     },
     {
-      "line": 4554,
+      "line": 4561,
       "kind": "Pressable",
       "label": "`切换到${item.label}页，${tabSummaries[item.key].accessibilityLabel}`"
     },
     {
-      "line": 4577,
+      "line": 4584,
       "kind": "Pressable",
       "label": "关闭图纸明细"
     },
     {
-      "line": 4619,
+      "line": 4626,
       "kind": "Pressable",
       "label": "`${selectedPattern.name} 从明细填入缺口到批量输入`"
     },
     {
-      "line": 4642,
+      "line": 4649,
       "kind": "Pressable",
       "label": "`${selectedPattern.name} 打开全屏`"
     },
     {
-      "line": 4667,
+      "line": 4674,
       "kind": "Pressable",
       "label": "`${displayCode(bead.mard, bead.coco)} 编辑库存`"
     },
     {
-      "line": 4688,
+      "line": 4695,
       "kind": "Pressable",
       "label": "显示更多图纸明细"
     },
     {
-      "line": 4706,
+      "line": 4713,
       "kind": "Pressable",
       "label": "收起图纸明细"
     },
     {
-      "line": 4775,
+      "line": 4782,
       "kind": "Pressable",
       "label": "取消图纸扣减"
     },
     {
-      "line": 4786,
+      "line": 4793,
       "kind": "Pressable",
       "label": "填入图纸缺口到批量输入"
     },
     {
-      "line": 4797,
+      "line": 4804,
       "kind": "Pressable",
       "label": "确认扣减图纸库存"
     },
     {
-      "line": 4808,
+      "line": 4815,
       "kind": "Pressable",
       "label": "强制扣减图纸库存到零"
     },
     {
-      "line": 4831,
+      "line": 4838,
       "kind": "Pressable",
       "label": "取消回退图纸"
     },
     {
-      "line": 4841,
+      "line": 4848,
       "kind": "Pressable",
       "label": "确认回退图纸库存"
     },
     {
-      "line": 4863,
+      "line": 4870,
       "kind": "Pressable",
       "label": "取消删除图纸"
     },
     {
-      "line": 4873,
+      "line": 4880,
       "kind": "Pressable",
       "label": "确认删除图纸"
     },
     {
-      "line": 4895,
+      "line": 4902,
       "kind": "Pressable",
       "label": "取消删除账号"
     },
     {
-      "line": 4905,
+      "line": 4912,
       "kind": "Pressable",
       "label": "确认删除账号"
     },
     {
-      "line": 4933,
+      "line": 4940,
       "kind": "Pressable",
       "label": "关闭全屏图纸"
     },
     {
-      "line": 1344,
+      "line": 1358,
       "kind": "TextInput",
       "label": "accessibilityLabel"
     },
     {
-      "line": 1360,
+      "line": 1374,
       "kind": "TextInput",
       "label": "`${accessibilityLabel}搜索`"
     },
     {
-      "line": 3408,
+      "line": 3415,
       "kind": "TextInput",
       "label": "单色增删数量"
     },
     {
-      "line": 3582,
+      "line": 3589,
       "kind": "TextInput",
       "label": "批量增删颜色列表"
     },
     {
-      "line": 3631,
+      "line": 3638,
       "kind": "TextInput",
       "label": "批量同增删数量"
     },
     {
-      "line": 3687,
+      "line": 3694,
       "kind": "TextInput",
       "label": "低库存补货目标"
     },
     {
-      "line": 3785,
+      "line": 3792,
       "kind": "TextInput",
       "label": "搜索库存色号"
     },
     {
-      "line": 3902,
+      "line": 3909,
       "kind": "TextInput",
       "label": "图纸名称"
     },
     {
-      "line": 3974,
+      "line": 3981,
       "kind": "TextInput",
       "label": "搜索图纸或色号"
     },
     {
-      "line": 4304,
+      "line": 4311,
       "kind": "TextInput",
       "label": "搜索账号、库存或图纸"
     },
     {
-      "line": 4356,
+      "line": 4363,
       "kind": "TextInput",
       "label": "重命名账号名称"
     },
     {
-      "line": 4517,
+      "line": 4524,
       "kind": "TextInput",
       "label": "新账号名称"
     },
     {
-      "line": 3322,
+      "line": 3329,
       "kind": "ActivityIndicator",
       "label": "启动加载进度指示器"
     },
     {
-      "line": 3345,
+      "line": 3352,
       "kind": "ActivityIndicator",
       "label": "处理进度指示器"
     },
     {
-      "line": 3316,
+      "line": 3323,
       "kind": "progressbar",
       "label": "正在加载本地库存"
     },
     {
-      "line": 3339,
+      "line": 3346,
       "kind": "progressbar",
       "label": "`正在处理：${busy}`"
     }

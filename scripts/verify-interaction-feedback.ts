@@ -381,6 +381,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const addAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
+      "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName))",
     ],
     reportEvidence: [
       {
@@ -422,6 +423,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const saveRenameAccount = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存账号', async () =>",
+      "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))",
     ],
     reportEvidence: [
       {
@@ -905,6 +907,9 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');" },
       { file: "App.tsx", snippet: "notify('无法导出备份', '当前没有可用账号，请先创建或切换账号。', 'error');" },
       { file: "App.tsx", snippet: "await runBusy('保存账号', async () =>" },
+      { file: "App.tsx", snippet: "const accountNameExistsResponsive = async (accounts: AppState['accounts'], name: string, excludeAccountId = '') =>" },
+      { file: "App.tsx", snippet: "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName))" },
+      { file: "App.tsx", snippet: "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))" },
       { file: "App.tsx", snippet: "const clearAccountNameInput = () => {" },
       { file: "App.tsx", snippet: "accessibilityLabel=\"清空新账号名称\"" },
       { file: "App.tsx", snippet: "notify('新账号名称已清空', '已清空待创建账号名称。', 'info');" },
@@ -1043,6 +1048,14 @@ assert(
 assert(
   !appSource.includes("const remainingAccounts = current.accounts.filter((item) => item.id !== account.id);"),
   "account delete must build the remaining account list through the responsive helper",
+);
+assert(
+  !appSource.includes("const accountNameExists = (name: string, excludeAccountId = '') =>"),
+  "account duplicate-name checks must use the responsive helper inside the save-account busy state",
+);
+assert(
+  !appSource.includes("if (accountNameExists(nextName"),
+  "account duplicate-name checks must not run synchronously before save-account busy feedback is visible",
 );
 
 const verifiedLongActionEntryPoints = longActionEntryPoints.map((entry) => {

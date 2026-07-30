@@ -1230,7 +1230,9 @@ const busyProtectedActionCoverage = [
       'accessibilityLabel="取消重命名账号"',
       'accessibilityLabel="保存重命名账号"',
       "notify('无法创建账号', '账号名称不能为空。', 'error');",
-      "const accountNameExists = (name: string, excludeAccountId = '') =>",
+      "const accountNameExistsResponsive = async (accounts: AppState['accounts'], name: string, excludeAccountId = '') =>",
+      "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName))",
+      "if (await accountNameExistsResponsive(stateRef.current?.accounts ?? [], nextName, accountId))",
       "notify('无法创建账号', '已存在同名账号。', 'error');",
       "notify('无法切换账号', '目标账号不存在，请刷新账号列表后重试。', 'error');",
       "notify('无法重命名', '当前没有正在编辑的账号，请重新选择。', 'error');",
@@ -2406,6 +2408,14 @@ for (const item of accessibilityStateCoverage) {
 }
 assert(!appSource.includes("Alert.alert"), "operation notices must not use blocking system dialogs");
 assert(!appSource.includes("  Alert,"), "Alert import should stay out of the default non-blocking notice path");
+assert(
+  !appSource.includes("const accountNameExists = (name: string, excludeAccountId = '') =>"),
+  "account duplicate-name checks must use the responsive helper inside the save-account busy state",
+);
+assert(
+  !appSource.includes("if (accountNameExists(nextName"),
+  "account duplicate-name checks must not run synchronously before save-account busy feedback is visible",
+);
 
 for (const item of fileTaskResponsivenessCoverage) {
   const source = item.sourceFile === "App.tsx" ? appSource : sourceTextByPath.get(item.sourceFile);

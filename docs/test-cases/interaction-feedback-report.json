@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-30T14:25:12.174Z",
+  "generatedAt": "2026-07-30T14:36:31.524Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "77d67756b9a622ec78ec2378503bd482b800ad6883e8f13a643d9e25afb04564"
+      "sha256": "efe5fbf7880c7d48f6edcc6a68982fb376cb8ed551e07c7087d70ac5df879ae0"
     },
     {
       "file": "App.tsx",
-      "sha256": "7787305e56ae838e33414c580f566892bab31da7b32204550ae04f1c59533154"
+      "sha256": "fe848ed5cd3f73eb0e6e998f2d73f105e224aef60df2916501053c6e0f8c4cef"
     },
     {
       "file": "src/lib/files.ts",
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 74,
+      "sourceCheckCount": 76,
       "reportEvidence": [
         {
           "reports": [
@@ -304,7 +304,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 81,
+      "sourceCheckCount": 84,
       "reportEvidence": [
         {
           "reports": [
@@ -676,7 +676,7 @@
     {
       "id": "account-create",
       "label": "创建账号并切换",
-      "sourceCheckCount": 6,
+      "sourceCheckCount": 7,
       "reportEvidence": [
         {
           "reports": [
@@ -715,7 +715,7 @@
     {
       "id": "account-rename-save",
       "label": "保存重命名账号",
-      "sourceCheckCount": 6,
+      "sourceCheckCount": 7,
       "reportEvidence": [
         {
           "reports": [
