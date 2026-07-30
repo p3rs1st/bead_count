@@ -1339,9 +1339,15 @@ const accessibilityStateCoverage = [
 const fileTaskResponsivenessCoverage = [
   {
     id: "excel-parse",
-    operation: "Excel import parses workbook after yielding from busy UI",
-    sourceFile: "App.tsx",
-    sourceChecks: ["parseExcelDeltasBase64Responsive(browserFile.base64)", "parseExcelDeltas(file.assets[0].uri)"],
+    operation: "Excel import parses workbook rows through a yielding responsive parser after busy UI is visible",
+    sourceFile: "src/lib/files.ts",
+    sourceChecks: [
+      "const parseExcelDeltasBase64WithRowYield = async",
+      "const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(firstSheet,",
+      "index % fileTaskRowYieldInterval === 0",
+      "const delta = buildExcelBeadDelta(rows[index]);",
+      "return parseExcelDeltasBase64WithRowYield(base64);",
+    ],
   },
   {
     id: "browser-download",

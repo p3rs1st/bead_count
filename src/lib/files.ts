@@ -96,11 +96,33 @@ export const parseExcelDeltasBase64 = (base64: string): BeadDelta[] => {
     .filter((item): item is BeadDelta => Boolean(item));
 };
 
-export const parseExcelDeltasBase64Responsive = async (base64: string): Promise<BeadDelta[]> => {
+const parseExcelDeltasBase64WithRowYield = async (base64: string): Promise<BeadDelta[]> => {
   await waitForFileTaskYield();
-  const deltas = parseExcelDeltasBase64(base64);
+  const workbook = XLSX.read(base64, { type: "base64" });
+  await waitForFileTaskYield();
+  const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+  if (!firstSheet) {
+    return [];
+  }
+  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(firstSheet, {
+    defval: "",
+  });
+  const deltas: BeadDelta[] = [];
+  for (let index = 0; index < rows.length; index += 1) {
+    if (index > 0 && index % fileTaskRowYieldInterval === 0) {
+      await waitForFileTaskYield();
+    }
+    const delta = buildExcelBeadDelta(rows[index]);
+    if (delta) {
+      deltas.push(delta);
+    }
+  }
   await waitForFileTaskYield();
   return deltas;
+};
+
+export const parseExcelDeltasBase64Responsive = async (base64: string): Promise<BeadDelta[]> => {
+  return parseExcelDeltasBase64WithRowYield(base64);
 };
 
 export const parseExcelDeltasFromReader = async (

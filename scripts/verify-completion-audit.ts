@@ -1146,9 +1146,9 @@ const expectedAccessibilityStateEvidence = [
 const expectedFileTaskResponsivenessEvidence = [
   {
     id: "excel-parse",
-    operation: "Excel import parses workbook after yielding from busy UI",
-    sourceFile: "App.tsx",
-    sourceCheckCount: 2,
+    operation: "Excel import parses workbook rows through a yielding responsive parser after busy UI is visible",
+    sourceFile: "src/lib/files.ts",
+    sourceCheckCount: 5,
   },
   {
     id: "browser-download",

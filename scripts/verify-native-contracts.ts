@@ -98,7 +98,8 @@ const checks = [
     file: "src/lib/files.ts",
     assertion: "Excel parsing, workbook export, browser download conversion, and backup ZIP work include cooperative file-task yields",
     pass: /const waitForFileTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(filesSource) &&
-      /parseExcelDeltasBase64Responsive[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
+      /parseExcelDeltasBase64WithRowYield[\s\S]*?XLSX\.read[\s\S]*?sheet_to_json[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
+      /parseExcelDeltasBase64Responsive[\s\S]*?return parseExcelDeltasBase64WithRowYield\(base64\)/.test(filesSource) &&
       /downloadBase64InBrowser[\s\S]*?index % 65536 === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
       /createInventoryWorkbookResponsive[\s\S]*?fileTaskRowYieldInterval[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?XLSX\.write/.test(filesSource) &&
       /createPatternWorkbookResponsive[\s\S]*?fileTaskRowYieldInterval[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?XLSX\.write/.test(filesSource) &&

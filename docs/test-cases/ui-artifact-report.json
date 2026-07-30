@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T08:28:09.402Z",
+  "generatedAt": "2026-07-30T08:35:48.883Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9556ed06d3c9576b5b6e95908c79cbc18265d0b6abc75234a4e10e748e7462af"
+      "sha256": "75ab7ca7152f0087a09d644ae2069bfd882adebd20ba06e2f9e35399a78c282b"
     },
     {
       "file": "App.tsx",
@@ -15,7 +15,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "4274e050b5f3fde56dc756c980ee27fac0a0d33c47e964f1d33f49d94ee0b978"
+      "sha256": "8da37545b0087420c53083dc06a1f7962107e124b91bd802193db7a409c50aa3"
     },
     {
       "file": "src/lib/patternRecognition.ts",
@@ -1180,9 +1180,9 @@
     "fileTaskResponsiveness": [
       {
         "id": "excel-parse",
-        "operation": "Excel import parses workbook after yielding from busy UI",
-        "sourceFile": "App.tsx",
-        "sourceCheckCount": 2
+        "operation": "Excel import parses workbook rows through a yielding responsive parser after busy UI is visible",
+        "sourceFile": "src/lib/files.ts",
+        "sourceCheckCount": 5
       },
       {
         "id": "browser-download",
