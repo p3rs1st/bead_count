@@ -62,6 +62,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
 const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
@@ -102,6 +103,7 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-results.json",
     "docs/test-cases/manual-native-results.template.json",
     "docs/test-cases/manual-native-results.device-draft.json",
+    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256File(path.join(process.cwd(), relativePath)),
@@ -207,7 +209,7 @@ const writeReport = (
     postApplyStderrTail: fields.postApplyStderr ? commandTail(fields.postApplyStderr) : [],
     appliedSha256: fields.appliedSha256,
     limitation:
-      "This helper only applies a tester-supplied candidate result file after the native/manual execution queue has no missing evidence, every referenced capture artifact exists in the current filesystem, and the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink candidates, the generated template, device draft, readiness/apply/queue report-shaped files, queue-incomplete candidates, and malformed manual result objects.",
+      "This helper only applies a tester-supplied candidate result file after the native/manual execution queue has no missing evidence, every referenced capture artifact exists in the current filesystem, and the manual plan verifier accepts it. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review workflows, and it rejects symlink candidates, the generated template, device draft, candidate skeleton, readiness/apply/queue report-shaped files, queue-incomplete candidates, and malformed manual result objects.",
   };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 };
@@ -216,6 +218,7 @@ const disallowedSources = new Map([
   [path.resolve(RESULTS_PATH), "candidate must be separate from the live manual-native-results.json target"],
   [path.resolve(TEMPLATE_PATH), "candidate must not be the manual-native-results.template.json placeholder"],
   [path.resolve(DRAFT_PATH), "candidate must not be the generated manual-native-results.device-draft.json file"],
+  [path.resolve(CANDIDATE_SKELETON_PATH), "candidate must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
   [path.resolve(OUTPUT_PATH), "candidate must not be a native manual result apply report"],
   [path.resolve(QUEUE_REPORT_PATH), "candidate must not be a native manual execution queue report"],
   [path.resolve(READINESS_REPORT_PATH), "candidate must not be a native manual result readiness report"],

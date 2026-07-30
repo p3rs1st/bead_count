@@ -73,6 +73,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const MANUAL_PLAN_REPORT_PATH = path.join(ARTIFACT_DIR, "manual-native-plan-report.json");
@@ -99,6 +100,7 @@ const sourceSnapshotPaths = [
   "docs/test-cases/manual-native-results.json",
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
+  "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
 ] as const;
@@ -121,6 +123,7 @@ const disallowedSources = new Map([
   [path.resolve(RESULTS_PATH), "candidate must be separate from the live manual-native-results.json target"],
   [path.resolve(TEMPLATE_PATH), "candidate must not be the manual-native-results.template.json placeholder"],
   [path.resolve(DRAFT_PATH), "candidate must not be the generated manual-native-results.device-draft.json file"],
+  [path.resolve(CANDIDATE_SKELETON_PATH), "candidate must not be the generated manual-native-results.completed-candidate.skeleton.json file"],
   [path.resolve(APPLY_REPORT_PATH), "candidate must not be a native manual result apply report"],
   [path.resolve(QUEUE_REPORT_PATH), "candidate must not be a native manual execution queue report"],
   [path.resolve(OUTPUT_PATH), "candidate must not be a native manual result readiness report"],

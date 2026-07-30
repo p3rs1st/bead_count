@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T06:07:10.218Z",
+  "generatedAt": "2026-07-30T06:19:47.653Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "b750201ebe9430710beb1a2a9f6a5d03c03242e745954d237cbb3682e5ce6b1f"
+      "sha256": "c811d4d2b0e34ca36c1d9afe39bcbcc5e586433804d9c51dc3250d60a344afa0"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "7e6d41c14ceb48efb62f5093b0ccb0a42c337cb03d9667e673643cbd047a4d6d"
+      "sha256": "94be90e1cc2e2fdfda604909a5dbdd306ae8d3d579fb64e3509c7a81f6ffefbe"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -24,12 +24,16 @@
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
       "sha256": "3e9325d4d79678cf0f6a7dc75ecd9005d82754b49e4cc96d076f6fa2ae439dfb"
+    },
+    {
+      "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+      "sha256": "e0fdb0aad5001dc109074d328f06932a04208ac49e6ef903510534019387d3eb"
     }
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 21,
+  "caseCount": 22,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -59,6 +63,28 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "candidate must not be the generated manual-native-results\\.device-draft\\.json file",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "reject-candidate-skeleton-path",
+      "candidate": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate must not be the generated manual-native-results\\.completed-candidate\\.skeleton\\.json file",
       "stdoutTail": [
         "> bead_count@1.0.0 test:native-result-apply",
         "> tsx scripts/apply-native-manual-results.ts"
@@ -495,5 +521,5 @@
     }
   ],
   "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json",
-  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
+  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
 }

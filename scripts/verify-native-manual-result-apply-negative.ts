@@ -17,6 +17,7 @@ const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const LIVE_RESULTS_PATH = path.join(ARTIFACT_DIR, "manual-native-results.json");
 const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.json");
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
+const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
 const APPLY_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-apply-report.json");
 const QUEUE_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-execution-queue-report.json");
 const READINESS_REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-readiness-report.json");
@@ -35,6 +36,7 @@ const buildSourceSnapshots = () =>
     "docs/test-cases/manual-native-results.json",
     "docs/test-cases/manual-native-results.template.json",
     "docs/test-cases/manual-native-results.device-draft.json",
+    "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
   ].map((relativePath) => ({
     file: relativePath,
     sha256: sha256File(relativePath),
@@ -51,6 +53,7 @@ const buildLiveManualPlanEnv = () => {
 assert(existsSync(LIVE_RESULTS_PATH), "manual-native-results.json is missing");
 assert(existsSync(TEMPLATE_PATH), "manual-native-results.template.json is missing");
 assert(existsSync(DRAFT_PATH), "manual-native-results.device-draft.json is missing");
+assert(existsSync(CANDIDATE_SKELETON_PATH), "manual-native-results.completed-candidate.skeleton.json is missing");
 assert(existsSync(APPLY_REPORT_PATH), "native-manual-result-apply-report.json is missing");
 assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 assert(existsSync(READINESS_REPORT_PATH), "native-manual-result-readiness-report.json is missing");
@@ -284,6 +287,11 @@ const negativeCases: NegativeCase[] = [
     id: "reject-generated-draft-path",
     candidatePath: DRAFT_PATH,
     expectedError: /candidate must not be the generated manual-native-results\.device-draft\.json file/,
+  },
+  {
+    id: "reject-candidate-skeleton-path",
+    candidatePath: CANDIDATE_SKELETON_PATH,
+    expectedError: /candidate must not be the generated manual-native-results\.completed-candidate\.skeleton\.json file/,
   },
   {
     id: "reject-template-path",
@@ -647,7 +655,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, passed evidence missing required native/manual execution queue artifacts, passed evidence outside the native/manual execution queue, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
