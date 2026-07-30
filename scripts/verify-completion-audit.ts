@@ -2137,6 +2137,12 @@ const textInputDisabledConsistencyReport = JSON.parse(readText("docs/test-cases/
     label: string;
     disabledCondition: string;
   }>;
+  checkedColorCodeInputCount: number;
+  checkedColorCodeInputs: Array<{
+    line: number;
+    label: string;
+    disabledCondition: string;
+  }>;
   assertions: string[];
   limitation: string;
 };
@@ -4521,6 +4527,16 @@ assert.equal(
   textInputDisabledConsistencyReport.checkedInputs.length,
   "TextInput disabled-state consistency report count must match checked inputs",
 );
+assert.equal(
+  textInputDisabledConsistencyReport.checkedColorCodeInputCount,
+  4,
+  "TextInput disabled-state consistency report must check all ColorCodeInput call sites",
+);
+assert.equal(
+  textInputDisabledConsistencyReport.checkedColorCodeInputCount,
+  textInputDisabledConsistencyReport.checkedColorCodeInputs.length,
+  "TextInput disabled-state consistency report count must match checked ColorCodeInput call sites",
+);
 assert(
   textInputDisabledConsistencyReport.assertions.includes(
     "busy-disabled TextInput controls share the same visual disabled style",
@@ -4530,8 +4546,14 @@ assert(
     ) &&
     textInputDisabledConsistencyReport.assertions.includes(
       "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
+    ) &&
+    textInputDisabledConsistencyReport.assertions.includes(
+      "ColorCodeInput call sites pass busy state through the disabled prop",
+    ) &&
+    textInputDisabledConsistencyReport.assertions.includes(
+      "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
     ),
-  "TextInput disabled-state consistency report must keep visual, editable, and accessibility assertions",
+  "TextInput disabled-state consistency report must keep visual, editable, accessibility, and ColorCodeInput assertions",
 );
 assert(
   /does not execute native keyboard focus or device accessibility review/.test(
@@ -10171,6 +10193,7 @@ const report = {
     },
     textInputDisabledConsistency: {
       checkedInputCount: textInputDisabledConsistencyReport.checkedInputCount,
+      checkedColorCodeInputCount: textInputDisabledConsistencyReport.checkedColorCodeInputCount,
       assertions: textInputDisabledConsistencyReport.assertions,
       limitation: textInputDisabledConsistencyReport.limitation,
     },

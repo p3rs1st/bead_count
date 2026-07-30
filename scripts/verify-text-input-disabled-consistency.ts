@@ -9,6 +9,12 @@ type CheckedInput = {
   disabledCondition: string;
 };
 
+type CheckedColorCodeInput = {
+  line: number;
+  label: string;
+  disabledCondition: string;
+};
+
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "text-input-disabled-consistency-report.json");
 const sourceSnapshotPaths = [
@@ -73,8 +79,13 @@ const textInputBlocks = Array.from(appSource.matchAll(/<TextInput[\s\S]*?\/>/gu)
   block: match[0],
   line: lineForOffset(match.index ?? 0),
 }));
+const colorCodeInputBlocks = Array.from(appSource.matchAll(/<ColorCodeInput[\s\S]*?\/>/gu)).map((match) => ({
+  block: match[0],
+  line: lineForOffset(match.index ?? 0),
+}));
 
 const checkedInputs: CheckedInput[] = [];
+const checkedColorCodeInputs: CheckedColorCodeInput[] = [];
 const issues: string[] = [];
 
 for (const { block, line } of textInputBlocks) {
@@ -106,7 +117,28 @@ for (const { block, line } of textInputBlocks) {
   }
 }
 
+for (const { block, line } of colorCodeInputBlocks) {
+  const label = extractLabel(block);
+  const disabledExpression = extractBracedExpression(block, "disabled={");
+  checkedColorCodeInputs.push({
+    line,
+    label,
+    disabledCondition: disabledExpression?.replace(/\s+/g, " ") ?? "",
+  });
+  if (!disabledExpression || normalizeExpression(disabledExpression) !== "isBusy") {
+    issues.push(`${line} ${label}: ColorCodeInput disabled prop does not use isBusy`);
+  }
+}
+
 assert(checkedInputs.length >= 12, "not enough busy-disabled TextInput controls were checked");
+assert.equal(checkedColorCodeInputs.length, 4, "ColorCodeInput busy-disabled call count changed unexpectedly");
+assert(appSource.includes("function ColorCodeInput({ label, accessibilityLabel, value, options, focused, disabled = false"), "ColorCodeInput must keep an explicit disabled prop default");
+assert(appSource.includes("style={[styles.input, disabled && styles.disabledInput]}"), "ColorCodeInput main input must use disabledInput style");
+assert(appSource.includes("style={[styles.dropdownInput, disabled && styles.disabledInput]}"), "ColorCodeInput dropdown input must use disabledInput style");
+assert(appSource.includes("editable={!disabled}"), "ColorCodeInput inputs must become non-editable when disabled");
+assert(appSource.includes("accessibilityState={{ disabled: disabled, busy: disabled }}"), "ColorCodeInput inputs must expose disabled accessibility state");
+assert(appSource.includes("onFocus={disabled ? undefined : onFocus}"), "ColorCodeInput must suppress focus-open behavior while disabled");
+assert(appSource.includes("{focused && !disabled ? ("), "ColorCodeInput dropdown must stay closed while disabled");
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
 
 const report = {
@@ -115,13 +147,17 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   checkedInputCount: checkedInputs.length,
   checkedInputs,
+  checkedColorCodeInputCount: checkedColorCodeInputs.length,
+  checkedColorCodeInputs,
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
     "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
+    "ColorCodeInput call sites pass busy state through the disabled prop",
+    "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
   ],
   limitation:
-    "This verifier statically checks React Native TextInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",
+    "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

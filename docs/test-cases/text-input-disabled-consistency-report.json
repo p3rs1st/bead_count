@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-30T19:04:15.505Z",
+  "generatedAt": "2026-07-30T19:08:21.321Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-text-input-disabled-consistency.ts",
-      "sha256": "c9e3bf79f70dea20c0052222e0241df59f4ad4d7fd4565d652ea29a668fec582"
+      "sha256": "77738dce8675bab08f5afbd6e00891518012d2373a6c171a3efdf8027ee3c25d"
     },
     {
       "file": "App.tsx",
@@ -74,10 +74,35 @@
       "disabledCondition": "isBusy"
     }
   ],
+  "checkedColorCodeInputCount": 4,
+  "checkedColorCodeInputs": [
+    {
+      "line": 3736,
+      "label": "单色 MARD 色号",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 3747,
+      "label": "单色 COCO 色号",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 3806,
+      "label": "查询 MARD 色号",
+      "disabledCondition": "isBusy"
+    },
+    {
+      "line": 3817,
+      "label": "查询 COCO 色号",
+      "disabledCondition": "isBusy"
+    }
+  ],
   "assertions": [
     "busy-disabled TextInput controls share the same visual disabled style",
     "busy-disabled TextInput controls become non-editable with the same condition",
-    "busy-disabled TextInput controls expose matching accessibility disabled and busy states"
+    "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
+    "ColorCodeInput call sites pass busy state through the disabled prop",
+    "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned"
   ],
-  "limitation": "This verifier statically checks React Native TextInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
+  "limitation": "This verifier statically checks React Native TextInput and ColorCodeInput disabled-state consistency in App.tsx. It does not execute native keyboard focus or device accessibility review."
 }
