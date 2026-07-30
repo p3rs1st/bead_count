@@ -1220,7 +1220,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "fractional or invalid low-stock replenishment target input shows an inline default-value hint",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "fractional low stock replenishment target shows default-value hint",
-    sourceCheckCount: 14,
+    sourceCheckCount: 16,
     reportCount: 2,
   },
   {
@@ -1275,7 +1275,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "inventory search result swatches explain whether the match came from the MARD or COCO code",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "inventory search result swatches show the matched MARD or COCO source",
-    sourceCheckCount: 9,
+    sourceCheckCount: 10,
     reportCount: 2,
   },
   {
@@ -4235,6 +4235,7 @@ assert.deepEqual(
     "low-stock-action-reuse",
     "export-total-reuse",
     "verifier-contracts-updated",
+    "precomputed-inventory-disabled-states",
   ],
   "inventory summary performance check list changed unexpectedly",
 );

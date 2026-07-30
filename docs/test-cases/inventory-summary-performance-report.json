@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T18:26:16.842Z",
+  "generatedAt": "2026-07-30T18:37:20.133Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "729e07ad71b5fb983e4f5a8ab4a6483711ca5fba8dc0cd14314b79eeebed1744"
+      "sha256": "36bbef069bb416cca594428bc4ca4b1c4612950a66196d5356a56a382602ec79"
     },
     {
       "file": "App.tsx",
-      "sha256": "d5c276d5d762fd9e919ed0837de5663078b5645a00e10ca10373db8086084dd4"
+      "sha256": "a968f0db51b107d15be9420a453460c18eef06c03821460d57886b3ec1d797da"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9409bcaad76acaa9f1fde829aa65acb76e5925043b3e911f883eac3b01d5f362"
+      "sha256": "b6642584d46774730685c0d0d452f8f9004ee4e1cfc13cc11f19eb5c9bf710bc"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -76,8 +76,17 @@
         "verify-ui-artifacts expects totalBeads and mapped inventory count snippets",
         "verify-interaction-feedback expects mapped inventory count snippets"
       ]
+    },
+    {
+      "id": "precomputed-inventory-disabled-states",
+      "requirement": "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
+      "evidence": [
+        "single edit, query actions, batch actions, low-stock target reset, and inventory search clear expose named disabled state constants",
+        "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
+        "verify-ui-artifacts pins the named disabled states so source-contract coverage catches regressions"
+      ]
     }
   ],
-  "checkedSnippetCount": 156,
+  "checkedSnippetCount": 179,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

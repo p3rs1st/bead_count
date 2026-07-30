@@ -2458,6 +2458,14 @@ export default function App() {
     };
   }, [activeInventoryCountMap, batchCodes, batchDelta, totalBeads]);
   const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());
+  const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;
+  const isQueryEditDisabled = !queryColor || isBusy;
+  const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;
+  const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;
+  const isQueryClearDisabled = !hasQueryInput || isBusy;
+  const isBatchActionDisabled = !hasBatchInput || isBusy;
+  const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
+  const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
 
   const onBatchApply = async () => {
     if (isActionBlockedByBusy()) {
@@ -3749,24 +3757,24 @@ export default function App() {
                 keyboardType={numericKeyboard}
               />
               <Pressable
-                style={[styles.primaryButton, (!hasSingleEditInput || isBusy) && styles.disabledButton]}
-                disabled={!hasSingleEditInput || isBusy}
+                style={[styles.primaryButton, isSingleEditActionDisabled && styles.disabledButton]}
+                disabled={isSingleEditActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="应用单色库存"
-                accessibilityState={{ disabled: !hasSingleEditInput || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={onSingleApply}
               >
-                <Text style={[styles.primaryButtonText, (!hasSingleEditInput || isBusy) && styles.disabledButtonText]}>应用</Text>
+                <Text style={[styles.primaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>应用</Text>
               </Pressable>
               <Pressable
-                style={[styles.compactSecondaryButton, (!hasSingleEditInput || isBusy) && styles.disabledButton]}
-                disabled={!hasSingleEditInput || isBusy}
+                style={[styles.compactSecondaryButton, isSingleEditActionDisabled && styles.disabledButton]}
+                disabled={isSingleEditActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="清空单色编辑"
-                accessibilityState={{ disabled: !hasSingleEditInput || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={clearSingleEditInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, (!hasSingleEditInput || isBusy) && styles.disabledButtonText]}>清空</Text>
+                <Text style={[styles.compactSecondaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>清空</Text>
               </Pressable>
             </View>
             {singlePreview ? (
@@ -3821,44 +3829,44 @@ export default function App() {
               </View>
               <View style={styles.queryResultActions}>
                 <Pressable
-                  style={[styles.compactSecondaryButton, (!queryColor || isBusy) && styles.disabledButton]}
-                  disabled={!queryColor || isBusy}
+                  style={[styles.compactSecondaryButton, isQueryEditDisabled && styles.disabledButton]}
+                  disabled={isQueryEditDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="编辑查询颜色"
-                  accessibilityState={{ disabled: !queryColor || isBusy, busy: isBusy }}
+                  accessibilityState={{ disabled: isQueryEditDisabled, busy: isBusy }}
                   onPress={selectQueryColorForEdit}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, (!queryColor || isBusy) && styles.disabledButtonText]}>编辑</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isQueryEditDisabled && styles.disabledButtonText]}>编辑</Text>
                 </Pressable>
                 <Pressable
-                  style={[styles.compactSecondaryButton, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButton]}
-                  disabled={!queryColor || queryReplenishAmount <= 0 || isBusy}
+                  style={[styles.compactSecondaryButton, isQueryReplenishDisabled && styles.disabledButton]}
+                  disabled={isQueryReplenishDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="补齐查询颜色"
-                  accessibilityState={{ disabled: !queryColor || queryReplenishAmount <= 0 || isBusy, busy: isBusy }}
+                  accessibilityState={{ disabled: isQueryReplenishDisabled, busy: isBusy }}
                   onPress={fillQueryColorToBatch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, (!queryColor || queryReplenishAmount <= 0 || isBusy) && styles.disabledButtonText]}>补齐</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isQueryReplenishDisabled && styles.disabledButtonText]}>补齐</Text>
                 </Pressable>
                 <Pressable
-                  style={[styles.compactSecondaryButton, (!queryColor || !queryPatternDemand?.combinedMissing || isBusy) && styles.disabledButton]}
-                  disabled={!queryColor || !queryPatternDemand?.combinedMissing || isBusy}
+                  style={[styles.compactSecondaryButton, isQueryPatternDemandFillDisabled && styles.disabledButton]}
+                  disabled={isQueryPatternDemandFillDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="填入查询颜色图纸缺口到批量输入"
-                  accessibilityState={{ disabled: !queryColor || !queryPatternDemand?.combinedMissing || isBusy, busy: isBusy }}
+                  accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}
                   onPress={fillQueryPatternDemandToBatch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, (!queryColor || !queryPatternDemand?.combinedMissing || isBusy) && styles.disabledButtonText]}>补图纸</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isQueryPatternDemandFillDisabled && styles.disabledButtonText]}>补图纸</Text>
                 </Pressable>
                 <Pressable
-                  style={[styles.compactSecondaryButton, (!hasQueryInput || isBusy) && styles.disabledButton]}
-                  disabled={!hasQueryInput || isBusy}
+                  style={[styles.compactSecondaryButton, isQueryClearDisabled && styles.disabledButton]}
+                  disabled={isQueryClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="清空查询颜色"
-                  accessibilityState={{ disabled: !hasQueryInput || isBusy, busy: isBusy }}
+                  accessibilityState={{ disabled: isQueryClearDisabled, busy: isBusy }}
                   onPress={clearQueryColor}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, (!hasQueryInput || isBusy) && styles.disabledButtonText]}>清空</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isQueryClearDisabled && styles.disabledButtonText]}>清空</Text>
                 </Pressable>
               </View>
               {queryPatternDemand ? (
@@ -3973,24 +3981,24 @@ export default function App() {
                 keyboardType={numericKeyboard}
               />
               <Pressable
-                style={[styles.primaryButton, (!hasBatchInput || isBusy) && styles.disabledButton]}
-                disabled={!hasBatchInput || isBusy}
+                style={[styles.primaryButton, isBatchActionDisabled && styles.disabledButton]}
+                disabled={isBatchActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="应用批量库存"
-                accessibilityState={{ disabled: !hasBatchInput || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={onBatchApply}
               >
-                <Text style={[styles.primaryButtonText, (!hasBatchInput || isBusy) && styles.disabledButtonText]}>批量应用</Text>
+                <Text style={[styles.primaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>批量应用</Text>
               </Pressable>
               <Pressable
-                style={[styles.compactSecondaryButton, (!hasBatchInput || isBusy) && styles.disabledButton]}
-                disabled={!hasBatchInput || isBusy}
+                style={[styles.compactSecondaryButton, isBatchActionDisabled && styles.disabledButton]}
+                disabled={isBatchActionDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="重置批量输入"
-                accessibilityState={{ disabled: !hasBatchInput || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={resetBatchInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, (!hasBatchInput || isBusy) && styles.disabledButtonText]}>重置</Text>
+                <Text style={[styles.compactSecondaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>重置</Text>
               </Pressable>
             </View>
             <Pressable
@@ -4028,14 +4036,14 @@ export default function App() {
                     keyboardType={numericKeyboard}
                   />
                   <Pressable
-                    style={[styles.compactSecondaryButton, (!canResetLowStockTarget || isBusy) && styles.disabledButton]}
-                    disabled={!canResetLowStockTarget || isBusy}
+                    style={[styles.compactSecondaryButton, isLowStockTargetResetDisabled && styles.disabledButton]}
+                    disabled={isLowStockTargetResetDisabled}
                     accessibilityRole="button"
                     accessibilityLabel="重置补货目标"
-                    accessibilityState={{ disabled: !canResetLowStockTarget || isBusy, busy: isBusy }}
+                    accessibilityState={{ disabled: isLowStockTargetResetDisabled, busy: isBusy }}
                     onPress={resetLowStockTargetInput}
                   >
-                    <Text style={[styles.compactSecondaryButtonText, (!canResetLowStockTarget || isBusy) && styles.disabledButtonText]}>重置</Text>
+                    <Text style={[styles.compactSecondaryButtonText, isLowStockTargetResetDisabled && styles.disabledButtonText]}>重置</Text>
                   </Pressable>
                 </View>
                 {lowStockTargetInputInvalid ? (
@@ -4124,14 +4132,14 @@ export default function App() {
                   autoCorrect={false}
                 />
                 <Pressable
-                  style={[styles.compactSecondaryButton, (!hasInventorySearch || isBusy) && styles.disabledButton]}
-                  disabled={!hasInventorySearch || isBusy}
+                  style={[styles.compactSecondaryButton, isInventorySearchClearDisabled && styles.disabledButton]}
+                  disabled={isInventorySearchClearDisabled}
                   accessibilityRole="button"
                   accessibilityLabel="清空库存搜索"
-                  accessibilityState={{ disabled: !hasInventorySearch || isBusy, busy: isBusy }}
+                  accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}
                   onPress={clearInventorySearch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, (!hasInventorySearch || isBusy) && styles.disabledButtonText]}>清空</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isInventorySearchClearDisabled && styles.disabledButtonText]}>清空</Text>
                 </Pressable>
               </View>
             ) : null}

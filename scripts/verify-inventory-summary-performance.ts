@@ -101,6 +101,15 @@ const checks: Check[] = [
       "verify-interaction-feedback expects mapped inventory count snippets",
     ],
   },
+  {
+    id: "precomputed-inventory-disabled-states",
+    requirement: "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
+    evidence: [
+      "single edit, query actions, batch actions, low-stock target reset, and inventory search clear expose named disabled state constants",
+      "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
+      "verify-ui-artifacts pins the named disabled states so source-contract coverage catches regressions",
+    ],
+  },
 ];
 
 assertIncludes(appSource, "const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget: number) =>", "inventory summary helper");
@@ -183,6 +192,25 @@ assertIncludes(appSource, "const batchPreviewLineLimit = 300;", "windowed batch 
 assertIncludes(appSource, "const previewLines = lines.slice(0, batchPreviewLineLimit);", "windowed batch preview parsing");
 assertIncludes(appSource, "const truncatedLineCount = Math.max(0, lines.length - previewLines.length);", "windowed batch preview parsing");
 assertIncludes(appSource, "预览仅统计前 {batchPreviewLineLimit} 行，还有 {batchPreview.truncatedLineCount} 行会在应用时完整解析。", "windowed batch preview UI");
+assertIncludes(appSource, "const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const isQueryEditDisabled = !queryColor || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const isQueryClearDisabled = !hasQueryInput || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "style={[styles.primaryButton, isSingleEditActionDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
+assertIncludes(appSource, "disabled={isSingleEditActionDisabled}", "precomputed inventory disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}", "precomputed inventory disabled states");
+assertIncludes(appSource, "style={[styles.compactSecondaryButton, isQueryEditDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
+assertIncludes(appSource, "disabled={isQueryReplenishDisabled}", "precomputed inventory disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}", "precomputed inventory disabled states");
+assertIncludes(appSource, "disabled={isQueryClearDisabled}", "precomputed inventory disabled states");
+assertIncludes(appSource, "style={[styles.primaryButton, isBatchActionDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}", "precomputed inventory disabled states");
+assertIncludes(appSource, "disabled={isLowStockTargetResetDisabled}", "precomputed inventory disabled states");
+assertIncludes(appSource, "accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);", "full responsive batch apply parsing");
 assertIncludes(appSource, "const impactPreviewRows: BatchPreviewImpactRow[] = [];", "batch preview impact window");
 assertIncludes(appSource, "const insertIndex = impactPreviewRows.findIndex((item) => compareInventoryByMard(row, item) < 0);", "batch preview impact window");
@@ -271,6 +299,10 @@ assertExcludes(appSource, "{visibleInventory.map((item) => {\n                  
 assertExcludes(appSource, "{visibleInventory.map((item) => {\n                    const textColor = readableTextColor(backgroundColor);", "inline visible inventory cell text color");
 assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
 assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "UI artifact verifier optimized snippet");
+assertIncludes(uiArtifactSource, "const isSingleEditActionDisabled = !hasSingleEditInput || isBusy;", "UI artifact verifier precomputed disabled state snippet");
+assertIncludes(uiArtifactSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "UI artifact verifier precomputed disabled state snippet");
+assertIncludes(uiArtifactSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "UI artifact verifier precomputed disabled state snippet");
+assertIncludes(uiArtifactSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "UI artifact verifier precomputed disabled state snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
@@ -279,7 +311,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 156,
+  checkedSnippetCount: 179,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
