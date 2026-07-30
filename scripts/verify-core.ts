@@ -5,7 +5,7 @@ import path from "node:path";
 import jpeg from "jpeg-js";
 import JSZip from "jszip";
 import * as XLSX from "xlsx";
-import { applyDeltas, buildBeadDelta, buildPatternDeductDeltas, compareInventoryByMard, compareMardCode, getPatternShortage, patternRollbackDeltas, patternToDeltas } from "../src/lib/inventory";
+import { applyDeltas, applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltas, buildPatternDeductDeltasResponsive, compareInventoryByMard, compareMardCode, getPatternShortage, patternRollbackDeltas, patternToDeltas } from "../src/lib/inventory";
 import { findPaletteColorByMard } from "../src/lib/palette";
 import {
   createBackupZipBase64,
@@ -644,7 +644,7 @@ const buildSourceSnapshots = () =>
     sha256: sha256File(relativePath),
   }));
 
-const runInventoryChecks = () => {
+const runInventoryChecks = async () => {
   const decimalDelta = buildBeadDelta("F2", "", 0.5);
   assert.equal(decimalDelta, null, "fractional inventory deltas are rejected instead of truncated");
   const zeroDelta = buildBeadDelta("F2", "", 0);
@@ -671,6 +671,15 @@ const runInventoryChecks = () => {
   assert.equal(inventoryCount(updated, "A5"), 42, "single color add after zero");
   const zeroApplied = applyDeltas(updated, [{ mard: "F2", coco: "C02", delta: 0 }]);
   assert.deepEqual(zeroApplied, updated, "direct zero deltas are ignored without refreshing inventory records");
+  const responsiveUpdated = await applyDeltasResponsive(inventory, [
+    { mard: "F2", coco: "C02", delta: -20 },
+    { mard: "A5", coco: "D03", delta: 42 },
+  ]);
+  assert.deepEqual(
+    summarizeInventoryRows(responsiveUpdated),
+    summarizeInventoryRows(updated),
+    "responsive inventory delta application preserves the synchronous result",
+  );
 
   const shortage = getPatternShortage(updated, [
     { key: "F2::C02", mard: "F2", coco: "C02", count: 90, colorHex: "#F73D48" },
@@ -708,6 +717,7 @@ const runInventoryChecks = () => {
     rejectedFractionalDelta: decimalDelta === null,
     rejectedZeroDelta: zeroDelta === null,
     ignoredAppliedZeroDelta: JSON.stringify(zeroApplied) === JSON.stringify(updated),
+    responsiveApplyMatches: JSON.stringify(summarizeInventoryRows(responsiveUpdated)) === JSON.stringify(summarizeInventoryRows(updated)),
     afterInitialDeltas: {
       F2: inventoryCount(inventory, "F2"),
       B2: inventoryCount(inventory, "B2"),
@@ -759,6 +769,9 @@ const summarizeSanitizedImport = (data: AccountData) => ({
     beads: item.beads.map((bead) => ({ mard: bead.mard, coco: bead.coco, count: bead.count })),
   })),
 });
+
+const summarizeInventoryRows = (inventory: AccountData["inventory"]) =>
+  inventory.map((item) => ({ mard: item.mard, coco: item.coco, count: item.count }));
 
 const zipManifestBase64 = async (manifest: unknown) => {
   const zip = new JSZip();
@@ -824,10 +837,16 @@ const runFileChecks = async () => {
     { id: "C5", mard: "C5", coco: "H07", count: 6, updatedAt: "2026-07-27T00:00:00.000Z" },
   ];
   const forcedDeductDeltas = buildPatternDeductDeltas(shortagePattern, shortageInventory, true);
+  const responsiveForcedDeductDeltas = await buildPatternDeductDeltasResponsive(shortagePattern, shortageInventory, true);
   assert.deepEqual(
     forcedDeductDeltas,
     [{ mard: "C5", coco: "H07", delta: -6 }],
     "forced pattern deduct records only actual inventory removed",
+  );
+  assert.deepEqual(
+    responsiveForcedDeductDeltas,
+    forcedDeductDeltas,
+    "responsive forced pattern deduct delta builder preserves the synchronous result",
   );
   assert.deepEqual(
     patternRollbackDeltas({ ...shortagePattern, status: "deducted", deductedDeltas: forcedDeductDeltas }),
@@ -1006,6 +1025,7 @@ const runFileChecks = async () => {
         color: patternRows[0].color,
       },
       patternDeltaSortOrder,
+      responsiveForcedDeductMatches: JSON.stringify(responsiveForcedDeductDeltas) === JSON.stringify(forcedDeductDeltas),
     },
     parsedExcelDeltas: parsedDeltas,
     backup: {
@@ -1216,7 +1236,7 @@ const runRecognitionChecks = async () => {
 };
 
 const saveArtifacts = (
-  inventory: ReturnType<typeof runInventoryChecks>,
+  inventory: Awaited<ReturnType<typeof runInventoryChecks>>,
   files: Awaited<ReturnType<typeof runFileChecks>>,
   storage: ReturnType<typeof runStorageChecks>,
   recognition: Awaited<ReturnType<typeof runRecognitionChecks>>,
@@ -1314,7 +1334,7 @@ const saveArtifacts = (
 };
 
 const main = async () => {
-  const inventory = runInventoryChecks();
+  const inventory = await runInventoryChecks();
   const files = await runFileChecks();
   const storage = runStorageChecks();
   const recognition = await runRecognitionChecks();

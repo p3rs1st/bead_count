@@ -9,6 +9,7 @@ const readSource = (filePath: string) => readFileSync(path.join(process.cwd(), f
 
 const appSource = readSource("App.tsx");
 const filesSource = readSource("src/lib/files.ts");
+const inventorySource = readSource("src/lib/inventory.ts");
 const storageSource = readSource("src/lib/storage.ts");
 const verificationSource = readSource("docs/verification.md");
 
@@ -95,8 +96,8 @@ const checks = [
   },
   {
     name: "file operations yield during heavy import and export work",
-    file: "src/lib/files.ts",
-    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, and backup restore prep include cooperative file-task yields",
+    file: "src/lib/files.ts, src/lib/inventory.ts, App.tsx",
+    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, and inventory delta application include cooperative task yields",
     pass: /const waitForFileTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(filesSource) &&
       /parseExcelDeltasBase64WithRowYield[\s\S]*?XLSX\.read[\s\S]*?sheet_to_json[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
       /parseExcelDeltasBase64Responsive[\s\S]*?return parseExcelDeltasBase64WithRowYield\(base64\)/.test(filesSource) &&
@@ -110,7 +111,14 @@ const checks = [
       /parseBackupZipBase64[\s\S]*?await waitForFileTaskYield\(\)[\s\S]*?JSZip\.loadAsync/.test(filesSource) &&
       /sanitizeImportedDataWithRowYield[\s\S]*?importedInventory\.length[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?importedPatterns\.length[\s\S]*?sanitizePattern/.test(filesSource) &&
       /sanitizeImportedDataResponsive[\s\S]*?return sanitizeImportedDataWithRowYield\(imported\)/.test(filesSource) &&
-      /onImportBackup[\s\S]*?busyRef\.current = '整理备份'[\s\S]*?sanitizeImportedDataResponsive\(manifest\.data\)/.test(appSource),
+      /onImportBackup[\s\S]*?busyRef\.current = '整理备份'[\s\S]*?sanitizeImportedDataResponsive\(manifest\.data\)/.test(appSource) &&
+      /const waitForInventoryTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(inventorySource) &&
+      /applyDeltasResponsive[\s\S]*?sanitizeInventoryResponsive\(inventory\)[\s\S]*?deltas\.length[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
+      /buildPatternDeductDeltasResponsive[\s\S]*?sortPatternBeadsByMard\(pattern\.beads\)[\s\S]*?await waitForInventoryTaskYield\(\)/.test(inventorySource) &&
+      /applyInventoryDeltas[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, deltas\)/.test(appSource) &&
+      /deductPattern[\s\S]*?await buildPatternDeductDeltasResponsive\(pattern, currentData\.inventory, force\)[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, deductedDeltas\)/.test(appSource) &&
+      /rollbackPattern[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, rollbackDeltas\)/.test(appSource) &&
+      /onImportBackup[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, importedInventoryDeltas\)/.test(appSource),
   },
   {
     name: "manual native verification remains documented",

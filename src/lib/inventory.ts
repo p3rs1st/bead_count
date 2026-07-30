@@ -60,6 +60,9 @@ export const compareInventoryByMard = (a: Pick<BeadItem, "mard" | "coco">, b: Pi
 export const sortPatternBeadsByMard = <T extends Pick<PatternBead, "mard" | "coco">>(beads: T[]) =>
   [...beads].sort(compareInventoryByMard);
 
+const inventoryTaskYieldInterval = 200;
+const waitForInventoryTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   Boolean(value) && typeof value === "object";
 
@@ -210,6 +213,37 @@ export const sanitizeInventory = (inventory: BeadItem[]) => {
   return Array.from(map.values()).sort(compareInventoryByMard);
 };
 
+export const sanitizeInventoryResponsive = async (inventory: BeadItem[]) => {
+  const map = new Map<string, BeadItem>();
+
+  for (let index = 0; index < inventory.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    const item = inventory[index];
+    if (!isKnownPalettePair(item.mard, item.coco) || !Number.isFinite(item.count)) {
+      continue;
+    }
+    const completed = completePaletteCodes(item.mard, item.coco);
+    if (!completed.mard || !completed.coco) {
+      continue;
+    }
+    const count = Math.max(0, Math.trunc(item.count));
+    const key = beadKey(completed.mard, completed.coco);
+    const existing = map.get(key);
+    map.set(key, {
+      id: existing?.id ?? beadId(completed.mard, completed.coco),
+      mard: completed.mard,
+      coco: completed.coco,
+      count: (existing?.count ?? 0) + count,
+      updatedAt: existing?.updatedAt ?? item.updatedAt ?? new Date().toISOString(),
+    });
+  }
+  await waitForInventoryTaskYield();
+
+  return Array.from(map.values()).sort(compareInventoryByMard);
+};
+
 export const applyDeltas = (inventory: BeadItem[], deltas: BeadDelta[]) => {
   const map = new Map<string, BeadItem>();
   const now = new Date().toISOString();
@@ -243,6 +277,49 @@ export const applyDeltas = (inventory: BeadItem[], deltas: BeadDelta[]) => {
   return Array.from(map.values()).sort(compareInventoryByMard);
 };
 
+export const applyDeltasResponsive = async (inventory: BeadItem[], deltas: BeadDelta[]) => {
+  const map = new Map<string, BeadItem>();
+  const now = new Date().toISOString();
+  const sanitizedInventory = await sanitizeInventoryResponsive(inventory);
+
+  for (let index = 0; index < sanitizedInventory.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    const item = sanitizedInventory[index];
+    map.set(beadKey(item.mard, item.coco), { ...item });
+  }
+
+  for (let index = 0; index < deltas.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    const delta = deltas[index];
+    if (
+      !isKnownPalettePair(delta.mard, delta.coco) ||
+      !Number.isFinite(delta.delta) ||
+      !Number.isInteger(delta.delta) ||
+      delta.delta === 0
+    ) {
+      continue;
+    }
+    const completed = completePaletteCodes(delta.mard, delta.coco);
+    const key = beadKey(completed.mard, completed.coco);
+    const existing = map.get(key);
+    const nextCount = Math.max(0, (existing?.count ?? 0) + delta.delta);
+    map.set(key, {
+      id: existing?.id ?? beadId(completed.mard, completed.coco),
+      mard: normalizeMardCode(existing?.mard || completed.mard),
+      coco: normalizeCocoCode(existing?.coco || completed.coco),
+      count: nextCount,
+      updatedAt: now,
+    });
+  }
+  await waitForInventoryTaskYield();
+
+  return Array.from(map.values()).sort(compareInventoryByMard);
+};
+
 export const patternToDeltas = (
   beads: PatternBead[],
   multiplier: 1 | -1,
@@ -269,6 +346,32 @@ export const buildPatternDeductDeltas = (
       };
     })
     .filter((delta) => delta.delta !== 0);
+
+export const buildPatternDeductDeltasResponsive = async (
+  pattern: Pattern,
+  inventory: BeadItem[],
+  force: boolean,
+) => {
+  const deltas: BeadDelta[] = [];
+  const sortedBeads = sortPatternBeadsByMard(pattern.beads);
+  for (let index = 0; index < sortedBeads.length; index += 1) {
+    if (index > 0 && index % inventoryTaskYieldInterval === 0) {
+      await waitForInventoryTaskYield();
+    }
+    const bead = sortedBeads[index];
+    const available = getInventoryCount(inventory, bead);
+    const actualDeduct = force ? Math.min(available, bead.count) : bead.count;
+    if (actualDeduct !== 0) {
+      deltas.push({
+        mard: bead.mard,
+        coco: bead.coco,
+        delta: -actualDeduct,
+      });
+    }
+  }
+  await waitForInventoryTaskYield();
+  return deltas;
+};
 
 export const patternRollbackDeltas = (pattern: Pattern) => {
   const deductedDeltas = sanitizeDeductedDeltas(pattern.deductedDeltas, pattern.beads);

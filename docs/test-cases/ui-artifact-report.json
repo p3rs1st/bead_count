@@ -1,17 +1,21 @@
 {
-  "generatedAt": "2026-07-30T08:55:53.126Z",
+  "generatedAt": "2026-07-30T09:11:53.133Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a8a91d14c9e56b3bd4ebd9ca7e82627023556ad9650eaf8d4201ffa3fcf995f2"
+      "sha256": "c2c04781a26716a31d64f66608f67a59137ea83b566196fd81a30a0f56fe4cfe"
     },
     {
       "file": "App.tsx",
-      "sha256": "0168fd514df277405356be800d64fdd749ed597e66eef008bb1b386e2153eb8d"
+      "sha256": "c0c1ff04b1dc29abaf62b5de93655ae6c0132f422040234e71d8c6eff821fd42"
     },
     {
       "file": "tests/web-ui.spec.ts",
       "sha256": "23f42eb707ec9539949e3689b22ef451c25e1818f0ec1be49bace9819ef48dd9"
+    },
+    {
+      "file": "src/lib/inventory.ts",
+      "sha256": "1a0949a30aca7b01cbcef48d48eb1b4683b605218908726333de4181e3c65db5"
     },
     {
       "file": "src/lib/files.ts",
@@ -1213,6 +1217,12 @@
         "operation": "backup import cleans large inventory and pattern lists through a yielding responsive sanitizer",
         "sourceFile": "src/lib/files.ts",
         "sourceCheckCount": 8
+      },
+      {
+        "id": "inventory-delta-apply",
+        "operation": "inventory edits, pattern deducts, rollbacks, and backup saves apply large delta lists through yielding responsive inventory helpers",
+        "sourceFile": "src/lib/inventory.ts",
+        "sourceCheckCount": 10
       }
     ],
     "lowStockTargetValidation": [

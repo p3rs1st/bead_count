@@ -845,6 +845,7 @@ const contracts: FeedbackContract[] = [
     requirement: "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
     sourceChecks: [
       { file: "App.tsx", snippet: "await runBusy(\n      '导出库存'," },
+      { file: "App.tsx", snippet: "const nextInventory = await applyDeltasResponsive(currentData.inventory, deltas);" },
       { file: "App.tsx", snippet: "await exportInventoryExcel(activeData, async (label) =>" },
       { file: "src/lib/files.ts", snippet: "const base64 = await createInventoryWorkbookResponsive(data);" },
       { file: "src/lib/files.ts", snippet: "await onProgress?.(\"生成库存表\");" },
@@ -869,6 +870,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify(\n        '无法回退图纸'," },
       { file: "App.tsx", snippet: "notify('需要确认缺口', `当前缺少 ${shortage.length} 种拼豆，请补齐缺口或使用强制扣减。`, 'info');" },
       { file: "App.tsx", snippet: "const describeDeltaImpact = (deltas: BeadDelta[]) =>" },
+      { file: "App.tsx", snippet: "deductedDeltas = await buildPatternDeductDeltasResponsive(pattern, currentData.inventory, force);" },
+      { file: "App.tsx", snippet: "const nextInventory = await applyDeltasResponsive(currentData.inventory, rollbackDeltas);" },
       { file: "App.tsx", snippet: "notify(force ? '已强制扣减' : '已扣减', `已扣减 ${describeDeltaImpact(deductedDeltas)}。`);" },
       { file: "App.tsx", snippet: "notify('已回退图纸', `已回退 ${describeDeltaImpact(rollbackDeltas)}。`);" },
       { file: "App.tsx", snippet: "notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${totalPatternBeads(pattern)} 个图纸用量，库存未改变。`);" },

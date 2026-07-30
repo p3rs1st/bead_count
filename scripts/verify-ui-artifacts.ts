@@ -25,6 +25,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-ui-artifacts.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
+  "src/lib/inventory.ts",
   "src/lib/files.ts",
   "src/lib/patternRecognition.ts",
 ] as const;
@@ -1423,6 +1424,23 @@ const fileTaskResponsivenessCoverage = [
       "return sanitizeImportedDataWithRowYield(imported);",
     ],
   },
+  {
+    id: "inventory-delta-apply",
+    operation: "inventory edits, pattern deducts, rollbacks, and backup saves apply large delta lists through yielding responsive inventory helpers",
+    sourceFile: "src/lib/inventory.ts",
+    sourceChecks: [
+      "const inventoryTaskYieldInterval = 200;",
+      "const waitForInventoryTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));",
+      "export const sanitizeInventoryResponsive = async",
+      "for (let index = 0; index < inventory.length; index += 1)",
+      "export const applyDeltasResponsive = async",
+      "const sanitizedInventory = await sanitizeInventoryResponsive(inventory);",
+      "for (let index = 0; index < deltas.length; index += 1)",
+      "export const buildPatternDeductDeltasResponsive = async",
+      "const sortedBeads = sortPatternBeadsByMard(pattern.beads);",
+      "await waitForInventoryTaskYield();",
+    ],
+  },
 ] as const;
 
 const lowStockTargetValidationCoverage = {
@@ -1864,7 +1882,10 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
 
 const readJson = (filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as Report;
 const appSource = readFileSync(APP_SOURCE_PATH, "utf8");
-const fileSource = readFileSync(path.join(process.cwd(), "src/lib/files.ts"), "utf8");
+const sourceTextByPath = new Map<string, string>(
+  sourceSnapshotPaths.map((sourcePath) => [sourcePath, readFileSync(path.join(process.cwd(), sourcePath), "utf8")]),
+);
+const fileSource = sourceTextByPath.get("src/lib/files.ts") ?? "";
 const appAndFileSource = `${appSource}\n${fileSource}`;
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
@@ -2267,7 +2288,8 @@ assert(!appSource.includes("Alert.alert"), "operation notices must not use block
 assert(!appSource.includes("  Alert,"), "Alert import should stay out of the default non-blocking notice path");
 
 for (const item of fileTaskResponsivenessCoverage) {
-  const source = item.sourceFile === "App.tsx" ? appSource : fileSource;
+  const source = item.sourceFile === "App.tsx" ? appSource : sourceTextByPath.get(item.sourceFile);
+  assert(source, `${item.id} file-task responsiveness source file is missing: ${item.sourceFile}`);
   for (const sourceCheck of item.sourceChecks) {
     assert(source.includes(sourceCheck), `${item.id} file-task responsiveness source check is missing: ${sourceCheck}`);
   }

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T08:55:51.642Z",
+  "generatedAt": "2026-07-30T09:08:24.192Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "1b5646e8b787bd739c8c78cd87ac228a21b7eb50dda943ea4859aba0b49c21ed"
+      "sha256": "f5383760ecd15e233e58c71b73d07561d0b08824c67ed57e208f51834fe371c1"
     },
     {
       "file": "src/lib/inventory.ts",
-      "sha256": "d5638847e607bfba0e026f588b553f2e7782e2a26f57f22ba4ccf7da98dd7790"
+      "sha256": "1a0949a30aca7b01cbcef48d48eb1b4683b605218908726333de4181e3c65db5"
     },
     {
       "file": "src/lib/files.ts",
@@ -97,6 +97,7 @@
     "rejectedFractionalDelta": true,
     "rejectedZeroDelta": true,
     "ignoredAppliedZeroDelta": true,
+    "responsiveApplyMatches": true,
     "afterInitialDeltas": {
       "F2": 120,
       "B2": 80,
@@ -158,7 +159,8 @@
       "patternDeltaSortOrder": [
         "B2",
         "F2"
-      ]
+      ],
+      "responsiveForcedDeductMatches": true
     },
     "parsedExcelDeltas": [
       {

@@ -17,7 +17,7 @@ import {
   type KeyboardTypeOptions,
 } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { applyDeltas, buildBeadDelta, buildPatternDeductDeltas, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternRollbackDeltas, sortPatternBeadsByMard } from './src/lib/inventory';
+import { applyDeltasResponsive, buildBeadDelta, buildPatternDeductDeltasResponsive, compareInventoryByMard, compareMardCode, displayCode, getInventoryCount, getPatternShortage, patternRollbackDeltas, sortPatternBeadsByMard } from './src/lib/inventory';
 import { createAccount, createEntityId, createInitialState, emptyAccountData, loadState, saveState } from './src/lib/storage';
 import { AccountData, AppState, BeadDelta, Pattern } from './src/lib/types';
 import { ALL_PALETTE_COLORS, COLOR_COLLECTIONS, findPaletteColorByCoco, findPaletteColorByMard, normalizeCocoCode, normalizeMardCode } from './src/lib/palette';
@@ -1421,8 +1421,9 @@ export default function App() {
     }
     let previousTotal = 0;
     let nextTotal = 0;
+    const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
+    const nextInventory = await applyDeltasResponsive(currentData.inventory, deltas);
     await updateActiveData((data) => {
-      const nextInventory = applyDeltas(data.inventory, deltas);
       previousTotal = totalInventoryBeads(data.inventory);
       nextTotal = totalInventoryBeads(nextInventory);
       return {
@@ -1933,10 +1934,12 @@ export default function App() {
     }
     await runBusy('保存图纸', async () => {
       let deductedDeltas: BeadDelta[] = [];
+      const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
+      deductedDeltas = await buildPatternDeductDeltasResponsive(pattern, currentData.inventory, force);
+      const nextInventory = await applyDeltasResponsive(currentData.inventory, deductedDeltas);
       await updateActiveData((data) => {
-        deductedDeltas = buildPatternDeductDeltas(pattern, data.inventory, force);
         return {
-          inventory: applyDeltas(data.inventory, deductedDeltas),
+          inventory: nextInventory,
           patterns: data.patterns.map((item) =>
             item.id === pattern.id ? { ...item, status: 'deducted', deductedDeltas } : item,
           ),
@@ -1992,8 +1995,10 @@ export default function App() {
     }
     await runBusy('保存图纸', async () => {
       const rollbackDeltas = patternRollbackDeltas(pattern);
+      const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
+      const nextInventory = await applyDeltasResponsive(currentData.inventory, rollbackDeltas);
       await updateActiveData((data) => ({
-        inventory: applyDeltas(data.inventory, rollbackDeltas),
+        inventory: nextInventory,
         patterns: data.patterns.map((item) =>
           item.id === pattern.id ? { ...item, status: 'available', deductedDeltas: undefined } : item,
         ),
@@ -2402,11 +2407,11 @@ export default function App() {
       await waitForFileStageDelayForTesting();
       let mergedInventory: AccountData['inventory'] = [];
       let mergedPatterns: Pattern[] = [];
+      const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
+      const importedInventoryDeltas = imported.inventory.map((item) => ({ mard: item.mard, coco: item.coco, delta: item.count }));
+      const nextInventory = await applyDeltasResponsive(currentData.inventory, importedInventoryDeltas);
       await updateActiveData((data) => ({
-        inventory: mergedInventory = applyDeltas(
-          data.inventory,
-          imported.inventory.map((item) => ({ mard: item.mard, coco: item.coco, delta: item.count })),
-        ),
+        inventory: mergedInventory = nextInventory,
         patterns: mergedPatterns = [...restoredPatterns, ...data.patterns],
       }));
       const importedInventoryTotal = imported.inventory.reduce((sum, item) => sum + item.count, 0);

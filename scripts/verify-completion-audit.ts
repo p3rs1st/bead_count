@@ -217,6 +217,7 @@ const expectedUiArtifactSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
   "App.tsx",
   "tests/web-ui.spec.ts",
+  "src/lib/inventory.ts",
   "src/lib/files.ts",
   "src/lib/patternRecognition.ts",
 ] as const;
@@ -1180,6 +1181,12 @@ const expectedFileTaskResponsivenessEvidence = [
     sourceFile: "src/lib/files.ts",
     sourceCheckCount: 8,
   },
+  {
+    id: "inventory-delta-apply",
+    operation: "inventory edits, pattern deducts, rollbacks, and backup saves apply large delta lists through yielding responsive inventory helpers",
+    sourceFile: "src/lib/inventory.ts",
+    sourceCheckCount: 10,
+  },
 ];
 const expectedLowStockTargetValidationEvidence = [
   {
@@ -1754,6 +1761,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     rejectedFractionalDelta: boolean;
     rejectedZeroDelta: boolean;
     ignoredAppliedZeroDelta: boolean;
+    responsiveApplyMatches: boolean;
     afterInitialDeltas: Record<string, number>;
     afterUpdateDeltas: Record<string, number>;
     naturalMardSort: string[];
@@ -1771,6 +1779,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       rowOrder: string[];
       firstRow: { mard: string; coco: string; count: number; color: string };
       patternDeltaSortOrder: string[];
+      responsiveForcedDeductMatches: boolean;
     };
     backup: {
       schema: string;
@@ -3869,6 +3878,7 @@ assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core invent
 assert.equal(coreReport.inventoryResults.rejectedFractionalDelta, true, "core inventory fractional-delta behavior changed unexpectedly");
 assert.equal(coreReport.inventoryResults.rejectedZeroDelta, true, "core inventory zero-delta behavior changed unexpectedly");
 assert.equal(coreReport.inventoryResults.ignoredAppliedZeroDelta, true, "core inventory direct zero-delta behavior changed unexpectedly");
+assert.equal(coreReport.inventoryResults.responsiveApplyMatches, true, "core responsive inventory apply result changed unexpectedly");
 assert.deepEqual(
   coreReport.inventoryResults.afterInitialDeltas,
   { F2: 120, B2: 80, A5: 0 },
@@ -3911,6 +3921,7 @@ assert.deepEqual(
     rowOrder: ["B2", "F2"],
     firstRow: { mard: "B2", coco: "F08", count: 8, color: "#64F343" },
     patternDeltaSortOrder: ["B2", "F2"],
+    responsiveForcedDeductMatches: true,
   },
   "core pattern workbook result changed unexpectedly",
 );
