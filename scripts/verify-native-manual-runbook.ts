@@ -537,6 +537,8 @@ const requiredLiterals = [
   "rejects symlink or directory candidates, `manual-native-results.template.json`, `manual-native-results.device-draft.json`, `manual-native-results.completed-candidate.skeleton.json`, the live `manual-native-results.json`, readiness/apply/queue report-shaped files, and malformed manual result objects as direct sources",
   "rejects live, template, generated-draft, candidate-skeleton, apply/queue/readiness report path",
   "invalid-JSON, symlink, directory, report-shaped",
+  "passed-evidence, missing, queue-incomplete, capture-manifest-incomplete, and capture-artifact-file-missing candidates",
+  "passed-evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates",
   "report-shaped",
   "malformed-result",
   "verifies post-apply verification failures roll back",
