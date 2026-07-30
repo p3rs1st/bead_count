@@ -26,6 +26,7 @@ const sourceSnapshotPaths = [
   "package.json",
   "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-inventory-summary-performance.ts",
+  "scripts/verify-account-summary-performance.ts",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
@@ -106,6 +107,12 @@ const steps: Step[] = [
     command: "npm run test:inventory-summary-performance",
     purpose: "Verify always-visible inventory summaries and previews avoid repeated inventory scans.",
     requiredArtifacts: ["docs/test-cases/inventory-summary-performance-report.json"],
+  },
+  {
+    id: "account-summary-performance",
+    command: "npm run test:account-summary-performance",
+    purpose: "Verify account cards reuse memoized per-account summaries instead of scanning account data during render.",
+    requiredArtifacts: ["docs/test-cases/account-summary-performance-report.json"],
   },
   {
     id: "ui-artifacts",

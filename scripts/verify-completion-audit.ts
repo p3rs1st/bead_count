@@ -208,6 +208,11 @@ const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-interaction-feedback.ts",
 ] as const;
+const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
+  "scripts/verify-account-summary-performance.ts",
+  "App.tsx",
+  "scripts/verify-pattern-summary-performance.ts",
+] as const;
 const expectedUiArtifactSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
   "App.tsx",
@@ -227,6 +232,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "package.json",
   "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-inventory-summary-performance.ts",
+  "scripts/verify-account-summary-performance.ts",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
@@ -253,6 +259,7 @@ const expectedLocalAuditSteps = [
   { id: "recognition-responsiveness", command: "npm run test:recognition-responsiveness" },
   { id: "pattern-summary-performance", command: "npm run test:pattern-summary-performance" },
   { id: "inventory-summary-performance", command: "npm run test:inventory-summary-performance" },
+  { id: "account-summary-performance", command: "npm run test:account-summary-performance" },
   { id: "ui-artifacts", command: "npm run test:ui-artifacts" },
   { id: "visual-review", command: "npm run test:visual-review" },
   { id: "web-visual-review", command: "npm run test:web-visual-review" },
@@ -1605,6 +1612,7 @@ const requiredFiles = [
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
   "scripts/verify-inventory-summary-performance.ts",
+  "scripts/verify-account-summary-performance.ts",
   "scripts/verify-local-audit.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/verify-ui-artifacts.ts",
@@ -1647,6 +1655,7 @@ const requiredFiles = [
   "docs/test-cases/recognition-responsiveness-report.json",
   "docs/test-cases/pattern-summary-performance-report.json",
   "docs/test-cases/inventory-summary-performance-report.json",
+  "docs/test-cases/account-summary-performance-report.json",
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/ui-artifact-report.json",
@@ -1865,6 +1874,17 @@ const patternSummaryPerformanceReport = JSON.parse(readText("docs/test-cases/pat
   limitation: string;
 };
 const inventorySummaryPerformanceReport = JSON.parse(readText("docs/test-cases/inventory-summary-performance-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  checks: Array<{
+    id: string;
+    requirement: string;
+    evidence: string[];
+  }>;
+  checkedSnippetCount: number;
+  limitation: string;
+};
+const accountSummaryPerformanceReport = JSON.parse(readText("docs/test-cases/account-summary-performance-report.json")) as {
   passed: boolean;
   sourceSnapshots: SourceSnapshot[];
   checks: Array<{
@@ -4168,6 +4188,36 @@ assert(
     inventorySummaryPerformanceReport.limitation,
   ),
   "inventory summary performance limitation must keep native runtime gap explicit",
+);
+assert.equal(accountSummaryPerformanceReport.passed, true, "account summary performance report must pass");
+assertSourceSnapshotsCurrent(
+  "account summary performance report",
+  accountSummaryPerformanceReport.sourceSnapshots,
+  expectedAccountSummaryPerformanceSourceSnapshotFiles,
+);
+assert.deepEqual(
+  accountSummaryPerformanceReport.checks.map((check) => check.id),
+  [
+    "single-account-card-summary-helper",
+    "memoized-account-card-summaries",
+    "render-scan-regression-removed",
+    "pattern-verifier-updated",
+  ],
+  "account summary performance check list changed unexpectedly",
+);
+assert(
+  accountSummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
+  "account summary performance checks must include requirement text and evidence",
+);
+assert(
+  accountSummaryPerformanceReport.checkedSnippetCount >= 20,
+  "account summary performance report must pin the account summary implementation with source snippets",
+);
+assert(
+  /does not measure native frame timing or replace real-device responsiveness observation/.test(
+    accountSummaryPerformanceReport.limitation,
+  ),
+  "account summary performance limitation must keep native runtime gap explicit",
 );
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
@@ -9933,6 +9983,7 @@ const report = {
       recognitionResponsiveness: recognitionResponsivenessReport.sourceSnapshots,
       patternSummaryPerformance: patternSummaryPerformanceReport.sourceSnapshots,
       inventorySummaryPerformance: inventorySummaryPerformanceReport.sourceSnapshots,
+      accountSummaryPerformance: accountSummaryPerformanceReport.sourceSnapshots,
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
@@ -10005,6 +10056,11 @@ const report = {
       checks: inventorySummaryPerformanceReport.checks,
       checkedSnippetCount: inventorySummaryPerformanceReport.checkedSnippetCount,
       limitation: inventorySummaryPerformanceReport.limitation,
+    },
+    accountSummaryPerformance: {
+      checks: accountSummaryPerformanceReport.checks,
+      checkedSnippetCount: accountSummaryPerformanceReport.checkedSnippetCount,
+      limitation: accountSummaryPerformanceReport.limitation,
     },
     webUiRun: {
       command: webUiRunReport.command,

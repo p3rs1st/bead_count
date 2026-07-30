@@ -284,17 +284,29 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
   return summary;
 };
 
-const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: number) =>
-  inventory.reduce(
+const summarizeAccountCardData = (data: AccountData, lowStockTarget: number) => {
+  const inventorySummary = data.inventory.reduce(
     (summary, item) => {
+      summary.totalBeads += item.count;
       if (item.count <= lowStockTarget) {
-        summary.count += 1;
-        summary.replenish += Math.max(0, lowStockTarget - item.count);
+        summary.lowStockCount += 1;
+        summary.lowStockReplenish += Math.max(0, lowStockTarget - item.count);
       }
       return summary;
     },
-    { count: 0, replenish: 0 },
+    { totalBeads: 0, lowStockCount: 0, lowStockReplenish: 0 },
   );
+  const inventoryCountMap = buildInventoryCountMap(data.inventory);
+  const patternSummary = summarizePatternsFromMap(data.patterns, inventoryCountMap);
+  return {
+    totalBeads: inventorySummary.totalBeads,
+    lowStock: {
+      count: inventorySummary.lowStockCount,
+      replenish: inventorySummary.lowStockReplenish,
+    },
+    patternSummary,
+  };
+};
 
 const describeAccountSearchMatch = (
   accountName: string,
@@ -1287,6 +1299,16 @@ export default function App() {
   const normalizedAccountCocoSearch = normalizeCocoCode(accountSearchTerm);
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
+  const accountCardSummaries = useMemo(() => {
+    const summaries = new Map<string, ReturnType<typeof summarizeAccountCardData>>();
+    if (!state) {
+      return summaries;
+    }
+    state.accounts.forEach((account) => {
+      summaries.set(account.id, summarizeAccountCardData(state.dataByAccount[account.id] ?? emptyAccountData(), lowStockTarget));
+    });
+    return summaries;
+  }, [state, lowStockTarget]);
   const filteredAccounts = useMemo(
     () => state?.accounts.filter((account) => {
       if (!hasAccountSearch) {
@@ -3631,9 +3653,13 @@ export default function App() {
               const isRenameSaveDisabled = !editingAccountName.trim() || isBusy;
               const isOnlyAccount = state.accounts.length <= 1;
               const accountData = state.dataByAccount[account.id] ?? emptyAccountData();
-              const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);
-              const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);
-              const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);
+              const accountCardSummary = accountCardSummaries.get(account.id);
+              if (!accountCardSummary) {
+                return null;
+              }
+              const accountTotalBeads = accountCardSummary.totalBeads;
+              const accountPatternSummary = accountCardSummary.patternSummary;
+              const accountLowStock = accountCardSummary.lowStock;
               const accountSummaryHint = `${accountData.inventory.length} 色，${accountTotalBeads} 个库存，${accountData.patterns.length} 张图纸${accountData.patterns.length ? `，图纸用量 ${accountPatternSummary.beadTotal} 个，可开工 ${accountPatternSummary.ready} 张，需补货 ${accountPatternSummary.shortage} 张，已扣减 ${accountPatternSummary.deducted} 张` : ''}${accountLowStock.count ? `，低库存 ${accountLowStock.count} 色` : ''}`;
               const accountSearchMatchText = hasAccountSearch
                 ? describeAccountSearchMatch(

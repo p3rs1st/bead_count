@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T08:01:12.217Z",
+  "generatedAt": "2026-07-30T08:17:07.593Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "201303504cd6c1bb1283ff5835e16722484865e5144e6e945a0503dd5a552abf"
+      "sha256": "7e7a4e29288b0878832eb27b7bd9288a313a0799873759f4a45af7ace298e55f"
     },
     {
       "file": "App.tsx",
-      "sha256": "2d00f8b4d20a887fbd4a6818cfe69294002ed3faa2afcbf9e198e4584b1ebf7d"
+      "sha256": "1d2f28837038b852e0ce06c10e75be2116858ce8080f1430c10a541ece17d828"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -57,11 +57,12 @@
     },
     {
       "id": "account-list-summary-reuse",
-      "requirement": "Account cards use the same summary helper for their visible and accessibility summaries.",
+      "requirement": "Account cards use memoized summaries for their visible and accessibility summaries.",
       "evidence": [
-        "accountPatternSummary is computed once per account card",
+        "accountCardSummaries precomputes one summary per account",
+        "accountPatternSummary reads from accountCardSummary",
         "account visible metadata reads beadTotal, ready, shortage, and deducted from accountPatternSummary",
-        "old per-account patternMatchesFilter count variables are absent"
+        "old per-account summarizePatterns and summarizeLowStock calls are absent"
       ]
     },
     {
