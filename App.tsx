@@ -287,7 +287,7 @@ const buildQueryPatternDemand = (
   queryColor: { mard: string; coco: string },
   queryInventoryCount: number,
 ) => {
-  const previewRows: Array<{ id: string; name: string; required: number; missing: number }> = [];
+  const previewRows: Array<{ id: string; name: string; required: number; missing: number; demandText: string }> = [];
   let totalRequired = 0;
   let patternCount = 0;
   let shortagePatternCount = 0;
@@ -313,6 +313,7 @@ const buildQueryPatternDemand = (
       name: pattern.name,
       required: bead.count,
       missing,
+      demandText: `${pattern.name} 需 ${bead.count} 个 · ${missing ? `单张缺 ${missing}` : '单张充足'}`,
     };
     const insertIndex = previewRows.findIndex((item) =>
       missing > item.missing ||
@@ -328,13 +329,24 @@ const buildQueryPatternDemand = (
       previewRows.length = queryPatternDemandPreviewLimit;
     }
   }
+  const combinedMissing = Math.max(0, totalRequired - queryInventoryCount);
+  const hiddenPatternCount = Math.max(0, patternCount - previewRows.length);
   return {
     previewRows,
     patternCount,
     totalRequired,
-    combinedMissing: Math.max(0, totalRequired - queryInventoryCount),
+    demandSummaryText: patternCount
+      ? `${patternCount} 张未扣减图纸共需 ${totalRequired} 个`
+      : '当前未被未扣减图纸使用',
+    combinedMissing,
     shortagePatternCount,
-    hiddenPatternCount: Math.max(0, patternCount - previewRows.length),
+    demandStatusText: combinedMissing
+      ? `按全部制作还缺 ${combinedMissing} 个${shortagePatternCount ? ` · ${shortagePatternCount} 张单独制作会缺` : ''}`
+      : '按全部制作库存充足',
+    hiddenPatternCount,
+    hiddenPatternText: hiddenPatternCount
+      ? `还有 ${hiddenPatternCount} 张相关图纸未展开，补图纸会按全部需求填入。`
+      : '',
   };
 };
 
@@ -3734,25 +3746,21 @@ export default function App() {
                 <View style={styles.queryPatternDemandPanel} accessibilityLabel="查询颜色图纸需求">
                   <Text style={styles.queryPatternDemandLabel}>图纸需求</Text>
                   <Text style={styles.queryPatternDemandText}>
-                    {queryPatternDemand.patternCount
-                      ? `${queryPatternDemand.patternCount} 张未扣减图纸共需 ${queryPatternDemand.totalRequired} 个`
-                      : '当前未被未扣减图纸使用'}
+                    {queryPatternDemand.demandSummaryText}
                   </Text>
                   {queryPatternDemand.patternCount ? (
                     <>
                       <Text style={queryPatternDemand.combinedMissing ? styles.queryPatternDemandWarningText : styles.queryPatternDemandOkText}>
-                        {queryPatternDemand.combinedMissing
-                          ? `按全部制作还缺 ${queryPatternDemand.combinedMissing} 个${queryPatternDemand.shortagePatternCount ? ` · ${queryPatternDemand.shortagePatternCount} 张单独制作会缺` : ''}`
-                          : '按全部制作库存充足'}
+                        {queryPatternDemand.demandStatusText}
                       </Text>
                       {queryPatternDemand.previewRows.map((item) => (
                         <Text key={item.id} style={styles.queryPatternDemandMeta}>
-                          {item.name} 需 {item.required} 个 · {item.missing ? `单张缺 ${item.missing}` : '单张充足'}
+                          {item.demandText}
                         </Text>
                       ))}
                       {queryPatternDemand.hiddenPatternCount ? (
                         <Text style={styles.queryPatternDemandMoreText}>
-                          还有 {queryPatternDemand.hiddenPatternCount} 张相关图纸未展开，补图纸会按全部需求填入。
+                          {queryPatternDemand.hiddenPatternText}
                         </Text>
                       ) : null}
                     </>

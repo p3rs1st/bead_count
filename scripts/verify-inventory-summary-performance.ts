@@ -63,6 +63,7 @@ const checks: Check[] = [
       "queryInventoryCount uses getMappedInventoryCount(activeInventoryCountMap, queryColor)",
       "queryPatternDemand uses buildQueryPatternDemand to avoid chained full-list filter/map/reduce work while typing",
       "queryPatternDemand keeps only preview rows instead of sorting and storing the full matched pattern list",
+      "queryPatternDemand precomputes summary, status, row, and hidden-count display text before rendering",
       "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
       "singlePreview precomputes its impact text before rendering",
       "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
@@ -139,13 +140,22 @@ assertIncludes(appSource, "{item.countText}", "low stock preview UI");
 assertIncludes(appSource, "const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;", "mapped inventory preview counts");
 assertIncludes(appSource, "const buildQueryPatternDemand = (", "query pattern demand helper");
 assertIncludes(appSource, "return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);", "query pattern demand helper");
-assertIncludes(appSource, "const previewRows: Array<{ id: string; name: string; required: number; missing: number }> = [];", "query pattern demand helper");
+assertIncludes(appSource, "const previewRows: Array<{ id: string; name: string; required: number; missing: number; demandText: string }> = [];", "query pattern demand helper");
 assertIncludes(appSource, "patternCount += 1;", "query pattern demand helper");
 assertIncludes(appSource, "shortagePatternCount += 1;", "query pattern demand helper");
+assertIncludes(appSource, "demandText: `${pattern.name} 需 ${bead.count} 个 · ${missing ? `单张缺 ${missing}` : '单张充足'}`", "query pattern demand display text");
 assertIncludes(appSource, "const insertIndex = previewRows.findIndex((item) =>", "query pattern demand helper");
 assertIncludes(appSource, "if (previewRows.length > queryPatternDemandPreviewLimit)", "query pattern demand helper");
-assertIncludes(appSource, "hiddenPatternCount: Math.max(0, patternCount - previewRows.length),", "query pattern demand helper");
+assertIncludes(appSource, "const combinedMissing = Math.max(0, totalRequired - queryInventoryCount);", "query pattern demand helper");
+assertIncludes(appSource, "const hiddenPatternCount = Math.max(0, patternCount - previewRows.length);", "query pattern demand helper");
+assertIncludes(appSource, "demandSummaryText: patternCount", "query pattern demand display text");
+assertIncludes(appSource, "demandStatusText: combinedMissing", "query pattern demand display text");
+assertIncludes(appSource, "hiddenPatternText: hiddenPatternCount", "query pattern demand display text");
 assertIncludes(appSource, "{queryPatternDemand.previewRows.map((item) => (", "query pattern demand UI");
+assertIncludes(appSource, "{queryPatternDemand.demandSummaryText}", "query pattern demand UI");
+assertIncludes(appSource, "{queryPatternDemand.demandStatusText}", "query pattern demand UI");
+assertIncludes(appSource, "{item.demandText}", "query pattern demand UI");
+assertIncludes(appSource, "{queryPatternDemand.hiddenPatternText}", "query pattern demand UI");
 assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, delta);", "mapped inventory preview counts");
 assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
 assertIncludes(appSource, "impactText: describePreviewImpact(delta.delta, current, next),", "single preview impact text");
@@ -219,6 +229,10 @@ assertExcludes(appSource, "const rows: Array<{ id: string; name: string; require
 assertExcludes(appSource, "rows.sort((left, right) => right.missing - left.missing || right.required - left.required || left.name.localeCompare(right.name));", "full query pattern demand sort");
 assertExcludes(appSource, "hiddenPatternCount: Math.max(0, rows.length - queryPatternDemandPreviewLimit),", "full query pattern demand rows");
 assertExcludes(appSource, "queryPatternDemand.rows.slice(0, queryPatternDemandPreviewLimit)", "full query pattern demand rows");
+assertExcludes(appSource, "`${queryPatternDemand.patternCount} 张未扣减图纸共需 ${queryPatternDemand.totalRequired} 个`", "render-time query pattern demand summary");
+assertExcludes(appSource, "按全部制作还缺 ${queryPatternDemand.combinedMissing} 个", "render-time query pattern demand status");
+assertExcludes(appSource, "{item.name} 需 {item.required} 个 · {item.missing ? `单张缺 ${item.missing}` : '单张充足'}", "render-time query pattern demand row");
+assertExcludes(appSource, "还有 {queryPatternDemand.hiddenPatternCount} 张相关图纸未展开，补图纸会按全部需求填入。", "render-time query pattern demand hidden text");
 assertExcludes(appSource, "const impactRows = Array.from(", "full batch preview impact rows");
 assertExcludes(appSource, "const actualTotalDelta = impactRows.reduce((sum, item) => sum + item.next - item.current, 0);", "full batch preview impact rows");
 assertExcludes(appSource, "hiddenImpactDelta: impactRows.slice(batchImpactPreviewLimit).reduce((sum, item) => sum + item.delta, 0),", "full batch preview impact rows");
@@ -242,7 +256,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 123,
+  checkedSnippetCount: 135,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

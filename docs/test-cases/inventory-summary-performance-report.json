@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T16:49:27.202Z",
+  "generatedAt": "2026-07-30T16:55:13.904Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "487952999c604087e854b790e51ff4a5c6e269e3e0c0e73b1474a8e0d4b1201d"
+      "sha256": "3cc6cf31f210b9a4f6dd46847d1db6162f491abfe75a741bc366dbc73349aa37"
     },
     {
       "file": "App.tsx",
-      "sha256": "532d30995c2e56263471a2d872785da6864951c6ac1720b5fb4374e8813db2f9"
+      "sha256": "b3587e3e64043889125ce6fd6a1cc921ce3d806b00a6cbf3ef987ece7712aab4"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f08c119f99bd40a2e8340fce17859104c0199461aae51076bef60b7a00f6878e"
+      "sha256": "76f6d702ae5bdba054646913db9c8876009b1b3c77821c39e6b37e56bce4f0fa"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -39,6 +39,7 @@
         "queryInventoryCount uses getMappedInventoryCount(activeInventoryCountMap, queryColor)",
         "queryPatternDemand uses buildQueryPatternDemand to avoid chained full-list filter/map/reduce work while typing",
         "queryPatternDemand keeps only preview rows instead of sorting and storing the full matched pattern list",
+        "queryPatternDemand precomputes summary, status, row, and hidden-count display text before rendering",
         "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
         "singlePreview precomputes its impact text before rendering",
         "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
@@ -76,6 +77,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 123,
+  "checkedSnippetCount": 135,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
