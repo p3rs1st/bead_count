@@ -5300,6 +5300,12 @@ assert(
     nativeCaseEvidenceCaptureSource.includes("videoIsSubstantive"),
   "native case evidence capture helper must support optional adb screenrecord evidence with pull status and MP4 validation",
 );
+assert(
+  nativeCaseEvidenceCaptureSource.includes("buildArtifactStem") &&
+    nativeCaseEvidenceCaptureSource.includes('label.startsWith("native-visual-review-") ? label') &&
+    nativeCaseEvidenceCaptureSource.includes("visual-review capture label must map to the draft evidence filename stem"),
+  "native case evidence capture helper must write visual-review artifacts with the draft evidence filename stems",
+);
 for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
     nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes(`CASE_ID=${caseId}`),

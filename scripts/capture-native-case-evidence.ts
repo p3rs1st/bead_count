@@ -260,6 +260,8 @@ const buildCaptureCommand = (caseId: string, label: string) =>
   `CASE_ID=${caseId} CAPTURE_LABEL=${label}${
     captureCommandNeedsVideo(caseId, label) ? " CAPTURE_VIDEO=1" : ""
   } npm run test:native-case-evidence`;
+const buildArtifactStem = (caseId: string, label: string) =>
+  caseId === "human-visual-review" && label.startsWith("native-visual-review-") ? label : `${caseId}-${label}`;
 
 const buildFixtureLines = (manualCase: ManualCase, fixtureById: Map<string, ManualFixture>) => {
   if (manualCase.fixtures.length === 0) {
@@ -580,12 +582,13 @@ if (!selectedCaseId) {
   const currentFocus = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true", 15000);
   const topActivity = shell("dumpsys activity top | head -120", 15000);
   const logcat = run(`${adbPrefix} logcat -d -t 300 | grep -iE 'bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL' || true`, 15000);
-  const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, `${selectedCaseId}-${captureLabel}.png`);
+  const artifactStem = buildArtifactStem(selectedCaseId, captureLabel);
+  const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, `${artifactStem}.png`);
   const screenshotResult = run(`${adbPrefix} exec-out screencap -p > ${shellQuote(screenshotPath)}`, 20000);
   const screenshotRelativePath = path.relative(process.cwd(), screenshotPath);
   const screenshot = pngArtifact(screenshotRelativePath);
-  const deviceUiHierarchyPath = `/sdcard/Download/bead-count-test-fixtures/${selectedCaseId}-${captureLabel}-ui.xml`;
-  const uiHierarchyPath = path.join(DEVICE_EVIDENCE_DIR, `${selectedCaseId}-${captureLabel}-ui.xml`);
+  const deviceUiHierarchyPath = `/sdcard/Download/bead-count-test-fixtures/${artifactStem}-ui.xml`;
+  const uiHierarchyPath = path.join(DEVICE_EVIDENCE_DIR, `${artifactStem}-ui.xml`);
   const uiHierarchyRelativePath = path.relative(process.cwd(), uiHierarchyPath);
   shell(`rm -f ${shellQuote(deviceUiHierarchyPath)}`, 5000);
   const uiDumpResult = run(`${adbPrefix} shell uiautomator dump ${deviceUiHierarchyPath}`, 15000);
@@ -607,8 +610,8 @@ if (!selectedCaseId) {
   let videoStatusArtifact: string | undefined;
   let videoArtifactPath: string | undefined;
   if (captureVideo) {
-    const deviceVideoPath = `/sdcard/Download/bead-count-test-fixtures/${selectedCaseId}-${captureLabel}.mp4`;
-    const videoPath = path.join(DEVICE_EVIDENCE_DIR, `${selectedCaseId}-${captureLabel}.mp4`);
+    const deviceVideoPath = `/sdcard/Download/bead-count-test-fixtures/${artifactStem}.mp4`;
+    const videoPath = path.join(DEVICE_EVIDENCE_DIR, `${artifactStem}.mp4`);
     const videoRelativePath = path.relative(process.cwd(), videoPath);
     try {
       unlinkSync(videoPath);
@@ -632,7 +635,7 @@ if (!selectedCaseId) {
     video = videoArtifact(videoRelativePath);
     videoArtifactPath = videoRelativePath;
     videoStatusArtifact = writeCommand(
-      `${selectedCaseId}-${captureLabel}-screenrecord-status.txt`,
+      `${artifactStem}-screenrecord-status.txt`,
       screenrecordResult,
       [
         `$ ${pullResult.command}`,
@@ -649,7 +652,7 @@ if (!selectedCaseId) {
     );
   }
   const packageInstalled = /^package:/m.test(packagePath.stdout);
-  const performanceArtifact = writeCommand(`${selectedCaseId}-${captureLabel}-gfxinfo.txt`, gfxinfoResult);
+  const performanceArtifact = writeCommand(`${artifactStem}-gfxinfo.txt`, gfxinfoResult);
   const performance = textArtifact(performanceArtifact);
   const captureReady =
     packageInstalled &&
@@ -660,18 +663,18 @@ if (!selectedCaseId) {
   const caseArtifacts = {
     adbDevices: adbDevicesArtifact,
     notesTemplate: notesTemplates[selectedCaseId],
-    packagePath: writeCommand(`${selectedCaseId}-${captureLabel}-pm-path.txt`, packagePath),
-    currentFocus: writeCommand(`${selectedCaseId}-${captureLabel}-focus.txt`, currentFocus),
-    topActivity: writeCommand(`${selectedCaseId}-${captureLabel}-activity-top.txt`, topActivity),
-    logcat: writeCommand(`${selectedCaseId}-${captureLabel}-logcat.txt`, logcat),
+    packagePath: writeCommand(`${artifactStem}-pm-path.txt`, packagePath),
+    currentFocus: writeCommand(`${artifactStem}-focus.txt`, currentFocus),
+    topActivity: writeCommand(`${artifactStem}-activity-top.txt`, topActivity),
+    logcat: writeCommand(`${artifactStem}-logcat.txt`, logcat),
     screenshotStatus: writeCommand(
-      `${selectedCaseId}-${captureLabel}-screenshot-status.txt`,
+      `${artifactStem}-screenshot-status.txt`,
       screenshotResult,
       fileFingerprintLines(screenshotRelativePath),
     ),
     screenshot: screenshotRelativePath,
     uiHierarchyStatus: writeCommand(
-      `${selectedCaseId}-${captureLabel}-ui-hierarchy-status.txt`,
+      `${artifactStem}-ui-hierarchy-status.txt`,
       uiDumpResult,
       [
         `$ ${uiPullResult.command}`,
@@ -753,6 +756,15 @@ for (const caseId of manualCaseIds) {
     assert(command.includes(`CASE_ID=${caseId}`), `${caseId} capture command must set CASE_ID`);
     assert(command.includes("CAPTURE_LABEL="), `${caseId} capture command must set CAPTURE_LABEL`);
     assert(command.includes("npm run test:native-case-evidence"), `${caseId} capture command must use the npm capture script`);
+  }
+  if (caseId === "human-visual-review") {
+    for (const label of captureLabelsByCase[caseId]) {
+      assert.equal(
+        buildArtifactStem(caseId, label),
+        label,
+        `${caseId} visual-review capture label must map to the draft evidence filename stem`,
+      );
+    }
   }
   assert(report.notesTemplates[caseId], `${caseId} must have a notes template path or placeholder`);
   assert(!path.isAbsolute(report.notesTemplates[caseId]), `${caseId} notes template path must be repo-relative`);
