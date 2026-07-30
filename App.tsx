@@ -1673,7 +1673,11 @@ export default function App() {
       const inventorySearchMatchText = hasInventorySearch
         ? describeInventorySearchMatch(item, normalizedInventoryMardSearch, normalizedInventoryCocoSearch)
         : '';
-      return { item, backgroundColor, textColor, inventorySearchMatchText };
+      const codeLabel = displayCode(item.mard, item.coco);
+      const mardLabel = normalizeMardCode(item.mard) || '-';
+      const cocoLabel = normalizeCocoCode(item.coco) || '-';
+      const accessibilityLabel = `${codeLabel} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`;
+      return { item, backgroundColor, textColor, inventorySearchMatchText, codeLabel, mardLabel, cocoLabel, accessibilityLabel };
     });
   }, [hasInventorySearch, normalizedInventoryCocoSearch, normalizedInventoryMardSearch, visibleInventory]);
   const hiddenFilteredInventoryCount = Math.max(0, filteredInventory.length - visibleInventory.length);
@@ -3949,21 +3953,21 @@ export default function App() {
             {filteredInventory.length ? (
               <View style={styles.windowedListWrap}>
                 <View style={styles.inventoryGrid} accessibilityLabel="当前库存列表">
-                  {visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText }) => (
+                  {visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText, mardLabel, cocoLabel, accessibilityLabel }) => (
                     <Pressable
                       key={item.id}
                       style={[styles.inventoryCell, isBusy && styles.disabledButton, { backgroundColor }]}
                       disabled={isBusy}
                       accessibilityRole="button"
-                      accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}
+                      accessibilityLabel={accessibilityLabel}
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
                       onPress={() => selectInventoryItemForEdit(item.mard, item.coco)}
                     >
                       <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
-                        {normalizeMardCode(item.mard) || '-'}
+                        {mardLabel}
                       </Text>
                       <Text style={[styles.inventoryCodeText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
-                        {normalizeCocoCode(item.coco) || '-'}
+                        {cocoLabel}
                       </Text>
                       <Text style={[styles.inventoryCountText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
                         {item.count}

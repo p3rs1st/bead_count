@@ -68,7 +68,7 @@ const checks: Check[] = [
       "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
       "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
       "batchPreview precomputes visible impact display text and hidden-impact summary text before rendering",
-      "visible inventory cells precompute swatch background, readable text color, and search-match copy before rendering",
+      "visible inventory cells precompute swatch background, readable text color, labels, accessibility copy, and search-match copy before rendering",
       "selected color and pattern detail rows read inventory count from activeInventoryCountMap",
     ],
   },
@@ -166,9 +166,16 @@ assertIncludes(appSource, "return visibleInventory.map((item) => {", "visible in
 assertIncludes(appSource, "const backgroundColor = paletteColor?.hex ?? '#FFFFFF';", "visible inventory cell memo");
 assertIncludes(appSource, "const textColor = readableTextColor(backgroundColor);", "visible inventory cell memo");
 assertIncludes(appSource, "const inventorySearchMatchText = hasInventorySearch", "visible inventory cell memo");
-assertIncludes(appSource, "return { item, backgroundColor, textColor, inventorySearchMatchText };", "visible inventory cell memo");
+assertIncludes(appSource, "const codeLabel = displayCode(item.mard, item.coco);", "visible inventory cell memo");
+assertIncludes(appSource, "const mardLabel = normalizeMardCode(item.mard) || '-';", "visible inventory cell memo");
+assertIncludes(appSource, "const cocoLabel = normalizeCocoCode(item.coco) || '-';", "visible inventory cell memo");
+assertIncludes(appSource, "const accessibilityLabel = `${codeLabel} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`;", "visible inventory cell memo");
+assertIncludes(appSource, "return { item, backgroundColor, textColor, inventorySearchMatchText, codeLabel, mardLabel, cocoLabel, accessibilityLabel };", "visible inventory cell memo");
 assertIncludes(appSource, "}, [hasInventorySearch, normalizedInventoryCocoSearch, normalizedInventoryMardSearch, visibleInventory]);", "visible inventory cell memo");
-assertIncludes(appSource, "{visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText }) => (", "visible inventory cell render");
+assertIncludes(appSource, "{visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText, mardLabel, cocoLabel, accessibilityLabel }) => (", "visible inventory cell render");
+assertIncludes(appSource, "accessibilityLabel={accessibilityLabel}", "visible inventory cell render");
+assertIncludes(appSource, "{mardLabel}", "visible inventory cell render");
+assertIncludes(appSource, "{cocoLabel}", "visible inventory cell render");
 assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');", "mapped selected color notice");
 assertIncludes(appSource, "const lowStockRows = lowStockReplenishRows;", "low stock action reuse");
 assertIncludes(appSource, "const buildLowStockBatchInputResponsive = async (rows: AccountData['inventory'], target: number) =>", "low stock responsive batch helper");
@@ -212,6 +219,9 @@ assertExcludes(appSource, "batchPreview.impactRows.slice(0, batchImpactPreviewLi
 assertExcludes(appSource, "{batchPreview.impactPreviewRows.map((item) => (", "render-time batch preview impact rows");
 assertExcludes(appSource, "{displayCode(item.mard, item.coco)} 当前 {item.current} · {describePreviewImpact(item.delta, item.current, item.next)}", "render-time batch preview impact text");
 assertExcludes(appSource, "{`还有 ${batchPreview.hiddenImpactCount} 种将在应用后更新，合计 ${formatSignedCount(batchPreview.hiddenImpactDelta)}", "render-time batch preview hidden summary");
+assertExcludes(appSource, "accessibilityLabel={`${displayCode(item.mard, item.coco)} 当前库存 ${item.count}${inventorySearchMatchText ? `，${inventorySearchMatchText}` : ''}，选择编辑`}", "render-time visible inventory accessibility label");
+assertExcludes(appSource, "{normalizeMardCode(item.mard) || '-'}", "render-time visible inventory mard label");
+assertExcludes(appSource, "{normalizeCocoCode(item.coco) || '-'}", "render-time visible inventory coco label");
 assertExcludes(appSource, "{visibleInventory.map((item) => {\n                    const paletteColor = findPaletteColorByMard(item.mard) ?? findPaletteColorByCoco(item.coco);", "inline visible inventory cell color lookup");
 assertExcludes(appSource, "{visibleInventory.map((item) => {\n                    const textColor = readableTextColor(backgroundColor);", "inline visible inventory cell text color");
 assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
@@ -224,7 +234,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 109,
+  checkedSnippetCount: 117,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
