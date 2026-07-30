@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T15:17:21.142Z",
+  "generatedAt": "2026-07-30T15:25:53.964Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "dbe1b3460921a1a912eb5a6b95bf5b3bfb9f30cfa542876f1a0a9821d1ff6ee8"
+      "sha256": "0c1238aa56f8a76a71a1b97ef5a58d4d41f560e876027dc67cb2b87c7c8ded55"
     },
     {
       "file": "App.tsx",
-      "sha256": "993ce0cc22ff2ad6f98449b1b3f2963680587639829de895fbafb67da1e98467"
+      "sha256": "986e606f668be7b127de1dc699e9cef6bf38eb8f306c15fea4ce8f774aaf4adf"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -47,11 +47,12 @@
     },
     {
       "id": "active-pattern-filter-map-reuse",
-      "requirement": "Pattern filter counts, filtered lists, filtered totals, search labels, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped paths.",
+      "requirement": "Pattern filter counts, filtered lists, filtered totals, search labels, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped or single-pass paths.",
       "evidence": [
         "patternMatchesFilterFromMap takes the shared inventory map",
         "patternFilterCounts uses summarizePatternFilterCountsFromMap to avoid repeated per-filter bead scans",
         "filteredPatterns, filteredPatternBeadTotal, and patternSearchLabel come from buildFilteredPatternSummary",
+        "buildFilteredPatternSummary accumulates each pattern total inside the existing bead loop",
         "combined shortage render summary keeps only counts and the top shortage while typing",
         "combined shortage batch rows are generated through a yielding helper after the button press",
         "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
@@ -86,6 +87,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 129,
+  "checkedSnippetCount": 133,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

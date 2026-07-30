@@ -393,8 +393,10 @@ const buildFilteredPatternSummary = (
       continue;
     }
     const nameMatches = hasSearch && pattern.name.toLowerCase().includes(normalizedNameSearch);
+    let patternTotal = 0;
     let beadMatches = false;
     for (const bead of pattern.beads) {
+      patternTotal += bead.count;
       const mardMatches = hasSearch && normalizeMardCode(bead.mard).includes(normalizedMardSearch);
       const cocoMatches = hasSearch && normalizeCocoCode(bead.coco).includes(normalizedCocoSearch);
       if (cocoMatches && !firstCocoMatch) {
@@ -409,7 +411,7 @@ const buildFilteredPatternSummary = (
       continue;
     }
     filtered.push(pattern);
-    total += totalPatternBeads(pattern);
+    total += patternTotal;
   }
   return {
     patterns: filtered,

@@ -73,11 +73,12 @@ const checks: Check[] = [
   },
   {
     id: "active-pattern-filter-map-reuse",
-    requirement: "Pattern filter counts, filtered lists, filtered totals, search labels, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped paths.",
+    requirement: "Pattern filter counts, filtered lists, filtered totals, search labels, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped or single-pass paths.",
     evidence: [
       "patternMatchesFilterFromMap takes the shared inventory map",
       "patternFilterCounts uses summarizePatternFilterCountsFromMap to avoid repeated per-filter bead scans",
       "filteredPatterns, filteredPatternBeadTotal, and patternSearchLabel come from buildFilteredPatternSummary",
+      "buildFilteredPatternSummary accumulates each pattern total inside the existing bead loop",
       "combined shortage render summary keeps only counts and the top shortage while typing",
       "combined shortage batch rows are generated through a yielding helper after the button press",
       "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
@@ -153,11 +154,15 @@ assertExcludes(appSource, "const activeShortagePatternCount = useMemo(\n    () =
 assertExcludes(appSource, "const activeDeductedPatternCount = useMemo(\n    () => activeData.patterns.filter((pattern) => patternMatchesFilter(pattern, 'deducted'", "active pattern summary");
 assertIncludes(appSource, "() => summarizePatternFilterCountsFromMap(activeData.patterns, activeInventoryCountMap)", "active pattern filter counts");
 assertIncludes(appSource, "const buildFilteredPatternSummary = (", "filtered pattern summary helper");
+assertIncludes(appSource, "let patternTotal = 0;", "filtered pattern summary helper");
+assertIncludes(appSource, "patternTotal += bead.count;", "filtered pattern summary helper");
+assertIncludes(appSource, "total += patternTotal;", "filtered pattern summary helper");
 assertIncludes(appSource, "const filteredPatternSummary = useMemo(", "filtered pattern summary");
 assertIncludes(appSource, "() => buildFilteredPatternSummary(", "filtered pattern summary");
 assertIncludes(appSource, "const filteredPatterns = filteredPatternSummary.patterns;", "filtered pattern summary");
 assertIncludes(appSource, "const filteredPatternBeadTotal = filteredPatternSummary.total;", "filtered pattern summary");
 assertIncludes(appSource, "const patternSearchLabel = filteredPatternSummary.searchLabel;", "filtered pattern summary");
+assertExcludes(appSource, "filtered.push(pattern);\n    total += totalPatternBeads(pattern);", "filtered pattern repeated total scan");
 assertIncludes(appSource, "const buildFilteredPatternCombinedShortage = (", "combined shortage helper");
 assertIncludes(appSource, "activePatternCount += 1;", "combined shortage helper");
 assertIncludes(appSource, "const available = getMappedInventoryCount(inventoryMap, item);", "combined shortage helper");
@@ -278,7 +283,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 129,
+  checkedSnippetCount: 133,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
