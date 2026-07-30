@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T00:21:24.530Z",
+  "generatedAt": "2026-07-30T00:25:56.775Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "da945b3d13eac5b6c0c9e704d8b6f6bc69b47ef80fc26bb34dac517c12c39bcf"
+      "sha256": "3384ed9f9213b75da78659c9d4ba5727aa022cf27030bc9fa1c01aca110d67dd"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "ce351d7a7cff7503817d969c351e97f09bca901bd4597fca92ae0c282e4223b5"
+      "sha256": "a840002749c7c1ec4658be90416191aefb0b830f7f56cd3aa5726b68c057dd41"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 77,
+  "caseCount": 78,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1357:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1364:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -925,7 +925,29 @@
       "fixture": "removed after verifier rejection",
       "exitCode": 1,
       "signal": null,
-      "expectedError": "passed notes must mention reviewed evidence",
+      "expectedError": "passed notes must include exactly one Evidence reviewed summary",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: 0,",
+        "  expected: 1,",
+        "  operator: 'strictEqual'",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-notes-thin-evidence-review",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed notes Evidence reviewed summary is too thin",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

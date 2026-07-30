@@ -1037,6 +1037,9 @@ const assertPassedRequiredEvidenceChecklistCoverage = (result: ManualResult, pla
 
 const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
+  const evidenceReviewedLines = notesText
+    .split(/\r?\n/)
+    .filter((line) => /^\s*Evidence reviewed\s*:/i.test(line));
   assert(
     /(^|\n)\s*(Tester|Reviewer|测试人|执行人|评审)\s*[:：]/i.test(notesText),
     `${result.caseId} passed notes must record tester or reviewer identity`,
@@ -1045,7 +1048,11 @@ const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   assert(/\d{4}-\d{2}-\d{2}T/.test(notesText), `${result.caseId} passed notes must include an ISO-like execution timestamp`);
   assert(/environment|Android|device|simulator|emulator|环境/i.test(notesText), `${result.caseId} passed notes must record native environment`);
   assert(/com\.anonymous\.bead_count/.test(notesText), `${result.caseId} passed notes must include app package com.anonymous.bead_count`);
-  assert(/(^|\n)\s*Evidence reviewed\s*:/i.test(notesText), `${result.caseId} passed notes must mention reviewed evidence`);
+  assert.equal(evidenceReviewedLines.length, 1, `${result.caseId} passed notes must include exactly one Evidence reviewed summary`);
+  assert(
+    evidenceReviewedLines[0].replace(/^\s*Evidence reviewed\s*:/i, "").trim().length >= 24,
+    `${result.caseId} passed notes Evidence reviewed summary is too thin`,
+  );
   assert(
     /(^|\n)\s*Reviewed evidence files\s*:/i.test(notesText),
     `${result.caseId} passed notes must include Reviewed evidence files list`,

@@ -6740,6 +6740,7 @@ const requiredManualNegativeCases = [
   "passed-notes-missing-iso-time",
   "passed-notes-missing-package",
   "passed-notes-missing-evidence-review",
+  "passed-notes-thin-evidence-review",
   "passed-notes-missing-reviewed-evidence-files",
   "passed-notes-duplicate-reviewed-evidence-files-section",
   "passed-notes-missing-reviewed-evidence-path",

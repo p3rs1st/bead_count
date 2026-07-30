@@ -1314,7 +1314,7 @@ const negativeCases: NegativeCase[] = [
   },
   {
     id: "passed-notes-missing-evidence-review",
-    expectedError: /passed notes must mention reviewed evidence/,
+    expectedError: /passed notes must include exactly one Evidence reviewed summary/,
     mutate: (results) => {
       markSummaryPassed(results);
       for (const result of results.results) {
@@ -1338,6 +1338,40 @@ const negativeCases: NegativeCase[] = [
           ].join("\n"),
         ),
         ...makeCompleteCaseSpecificVisualEvidence(target.caseId),
+      ];
+    },
+  },
+  {
+    id: "passed-notes-thin-evidence-review",
+    expectedError: /passed notes Evidence reviewed summary is too thin/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          [
+            "Tester: negative verifier",
+            "Executed at: 2026-07-28T00:30:00Z",
+            `Environment: ${PASSED_ENVIRONMENT}`,
+            "Evidence reviewed: done",
+            "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          ].join("\n"),
+          true,
+          true,
+          caseSpecificEvidence,
+        ),
+        ...caseSpecificEvidence,
       ];
     },
   },
