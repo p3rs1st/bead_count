@@ -1736,6 +1736,7 @@ export default function App() {
         canDeduct: canDeductPattern(pattern),
         canRollback: canRollbackPattern(pattern),
         canRerunRecognition: Boolean(pattern.imageUri) && pattern.status !== 'deducted',
+        deductedSummaryText: describeDeductedDeltas(pattern.deductedDeltas),
         patternSearchMatchText,
       };
     });
@@ -4135,6 +4136,7 @@ export default function App() {
                     canDeduct,
                     canRollback,
                     canRerunRecognition,
+                    deductedSummaryText,
                     patternSearchMatchText,
                   }) => (
                     <View key={pattern.id} style={styles.patternCard}>
@@ -4161,7 +4163,7 @@ export default function App() {
                         ) : null}
                         {canRollback ? (
                           <Text style={styles.patternDeductedSummaryText} accessibilityLabel={`${pattern.name} 已扣影响摘要`}>
-                            {describeDeductedDeltas(pattern.deductedDeltas)}
+                            {deductedSummaryText}
                           </Text>
                         ) : null}
                         {pattern.recognitionStatus === 'recognizing' ? (

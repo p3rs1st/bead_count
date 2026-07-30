@@ -83,7 +83,7 @@ const checks: Check[] = [
       "combined shortage batch rows are generated through a yielding helper after the button press",
       "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
       "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
-      "pattern cards reuse memoized card rows for visible pattern ids instead of recomputing summaries and search matches in JSX",
+      "pattern cards reuse memoized card rows for visible pattern ids instead of recomputing summaries, search matches, or deducted summaries in JSX",
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
       "selected-pattern detail renders only a visible row window with show-more and collapse controls",
       "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
@@ -217,12 +217,16 @@ assertIncludes(appSource, "canInspect: canInspectPattern(pattern),", "memoized p
 assertIncludes(appSource, "canDeduct: canDeductPattern(pattern),", "memoized pattern card rows");
 assertIncludes(appSource, "canRollback: canRollbackPattern(pattern),", "memoized pattern card rows");
 assertIncludes(appSource, "canRerunRecognition: Boolean(pattern.imageUri) && pattern.status !== 'deducted',", "memoized pattern card rows");
+assertIncludes(appSource, "deductedSummaryText: describeDeductedDeltas(pattern.deductedDeltas),", "memoized pattern card rows");
 assertIncludes(appSource, "}, [\n    activeInventoryCountMap,\n    hasPatternSearch,", "memoized pattern card rows");
 assertIncludes(appSource, "visiblePatterns,\n  ]);", "memoized pattern card rows");
 assertIncludes(appSource, "{visiblePatternCards.map(({", "memoized pattern card row render");
+assertIncludes(appSource, "deductedSummaryText,", "memoized pattern card row render");
+assertIncludes(appSource, "{deductedSummaryText}", "memoized pattern card row render");
 assertIncludes(appSource, "cardSummary.shortageCount && cardSummary.firstShortage", "lightweight pattern card summary");
 assertExcludes(appSource, "const cardSummary = patternCardSummaries.get(pattern.id);", "old pattern card summary map lookup");
 assertExcludes(appSource, "const patternSearchMatchText = hasPatternSearch\n                      ? describePatternSearchMatch(", "inline pattern search match render");
+assertExcludes(appSource, "{describeDeductedDeltas(pattern.deductedDeltas)}", "inline deducted summary render");
 assertExcludes(appSource, "setBatchCodes(filteredPatternCombinedShortage.rows.map((item) => `${item.mard} ${item.coco} ${item.missing}`).join('\\n'));", "synchronous combined shortage action");
 assertExcludes(appSource, "const rows: Array<{ mard: string; coco: string; required: number; available: number; missing: number }> = [];\n  let missingTotal = 0;", "combined shortage render rows");
 assertExcludes(appSource, "first: rows[0],\n    rows,", "combined shortage render rows");
@@ -291,7 +295,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 133,
+  checkedSnippetCount: 136,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

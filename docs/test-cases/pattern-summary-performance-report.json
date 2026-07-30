@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T15:44:29.049Z",
+  "generatedAt": "2026-07-30T15:53:27.623Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "a7c0ac59c38f6c465a4d180b355239d9f4c69e13e972deeb409af5bd9b3eb74c"
+      "sha256": "f4c1bb2e0474f8a74d6681a6ae3a0e573f1b449186231d53c99eb1bbd7356927"
     },
     {
       "file": "App.tsx",
-      "sha256": "a316948d203dbade739b7ec8b4baa2ae4c29d1c89a4c6ffaf0c1a4d0cd26d117"
+      "sha256": "6814358a806887a3e3c539869d246dc3c56860fc061dc42269de458b834af46d"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -57,7 +57,7 @@
         "combined shortage batch rows are generated through a yielding helper after the button press",
         "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
         "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
-        "pattern cards reuse memoized card rows for visible pattern ids instead of recomputing summaries and search matches in JSX",
+        "pattern cards reuse memoized card rows for visible pattern ids instead of recomputing summaries, search matches, or deducted summaries in JSX",
         "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
         "selected-pattern detail renders only a visible row window with show-more and collapse controls",
         "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
@@ -87,6 +87,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 133,
+  "checkedSnippetCount": 136,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
