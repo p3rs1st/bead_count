@@ -184,6 +184,8 @@ type PatternDetailData = {
     count: number;
     inventoryCount: number;
     missing: number;
+    stockText: string;
+    editAccessibilityLabel: string;
   }>;
 };
 type CombinedPatternShortageRow = {
@@ -511,16 +513,19 @@ const buildPatternDetailDataResponsive = async (
     const bead = sortedBeads[index];
     const inventoryCount = getMappedInventoryCount(inventoryMap, bead);
     const missing = Math.max(0, bead.count - inventoryCount);
+    const label = displayCode(bead.mard, bead.coco);
     total += bead.count;
     rows.push({
       key: bead.key,
-      label: displayCode(bead.mard, bead.coco),
+      label,
       mard: bead.mard,
       coco: bead.coco,
       colorHex: bead.colorHex,
       count: bead.count,
       inventoryCount,
       missing,
+      stockText: `库存 ${inventoryCount} · ${missing ? `缺 ${missing}` : '充足'}`,
+      editAccessibilityLabel: `${label} 编辑库存`,
     });
     if (missing > 0) {
       shortage.push({ bead, available: inventoryCount, missing });
@@ -4797,7 +4802,7 @@ export default function App() {
                     <View>
                       <Text style={styles.itemTitle}>{bead.label}</Text>
                       <Text style={bead.missing ? styles.detailStockWarningText : styles.detailStockText}>
-                        库存 {bead.inventoryCount} · {bead.missing ? `缺 ${bead.missing}` : '充足'}
+                        {bead.stockText}
                       </Text>
                     </View>
                   </View>
@@ -4808,7 +4813,7 @@ export default function App() {
                       disabled={isBusy}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isBusy, busy: isBusy }}
-                      accessibilityLabel={`${displayCode(bead.mard, bead.coco)} 编辑库存`}
+                      accessibilityLabel={bead.editAccessibilityLabel}
                       onPress={() => editPatternBeadInventory(bead.mard, bead.coco)}
                     >
                       <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>编辑</Text>

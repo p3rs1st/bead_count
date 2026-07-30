@@ -177,6 +177,8 @@ assertIncludes(appSource, "const shortageBatch = await buildCombinedPatternShort
 assertIncludes(appSource, "setBatchCodes(shortageBatch.batchCodes);", "responsive combined shortage action");
 assertIncludes(appSource, "已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆", "responsive combined shortage action");
 assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive selected pattern detail helper");
+assertIncludes(appSource, "stockText: `库存 ${inventoryCount} · ${missing ? `缺 ${missing}` : '充足'}`,", "precomputed selected pattern detail row copy");
+assertIncludes(appSource, "editAccessibilityLabel: `${label} 编辑库存`,", "precomputed selected pattern detail row copy");
 assertIncludes(appSource, "const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;", "precomputed selected pattern detail");
 assertIncludes(appSource, "const patternDetailInitialVisibleCount = 24;", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const [visiblePatternDetailCount, setVisiblePatternDetailCount] = useState(patternDetailInitialVisibleCount);", "windowed selected pattern detail rows");
@@ -188,6 +190,8 @@ assertIncludes(appSource, "onPress={resetPatternDetailWindow}", "windowed select
 assertIncludes(appSource, "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive selected pattern detail preparation");
 assertIncludes(appSource, "await runBusy('准备明细', async () =>", "responsive selected pattern detail preparation");
 assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}", "selected pattern shortage reuse");
+assertIncludes(appSource, "{bead.stockText}", "selected pattern detail row UI");
+assertIncludes(appSource, "accessibilityLabel={bead.editAccessibilityLabel}", "selected pattern detail row UI");
 assertIncludes(appSource, "const buildPatternActionDialogDataResponsive = async (", "responsive pattern action dialog helper");
 assertIncludes(appSource, "const current = getMappedInventoryCount(inventoryMap, bead);", "pattern action dialog helper");
 assertIncludes(appSource, "const previewRows: PatternActionPreview['previewRows'] = [];", "pattern action dialog helper");
@@ -252,6 +256,8 @@ assertExcludes(appSource, "getPatternShortage(activeData.inventory, selectedPatt
 assertExcludes(appSource, "const selectedPatternSummary = useMemo(() => {", "synchronous selected pattern summary");
 assertExcludes(appSource, "sortPatternBeadsByMard(selectedPattern.beads).map", "synchronous selected pattern detail rows");
 assertExcludes(appSource, "selectedPatternDetail ? selectedPatternDetail.rows.map((bead) =>", "full selected pattern detail rows");
+assertExcludes(appSource, "库存 {bead.inventoryCount} · {bead.missing ? `缺 ${bead.missing}` : '充足'}", "render-time selected pattern detail stock text");
+assertExcludes(appSource, "accessibilityLabel={`${displayCode(bead.mard, bead.coco)} 编辑库存`}", "render-time selected pattern detail edit label");
 assertExcludes(appSource, "const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];", "synchronous pattern card shortage preview");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, patternAction.beads)", "pattern action shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, item)", "combined shortage");
@@ -298,7 +304,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 140,
+  checkedSnippetCount: 144,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
