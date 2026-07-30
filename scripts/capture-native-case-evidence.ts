@@ -97,6 +97,7 @@ type NativeCaseEvidenceCaptureReport = {
     focusArtifacts: string[];
   };
   commandExamples: Record<string, string>;
+  captureCommands: Record<string, string[]>;
   notesTemplates: Record<string, string>;
   capturedArtifacts: Record<string, string>;
   screenshot?: PngArtifact;
@@ -215,6 +216,50 @@ const requiredOutcomePrompts: Record<string, string[]> = {
     "Visual pass/fail criteria including clipping, overlap, hidden controls, and long-action state clarity",
   ],
 };
+
+const captureLabelsByCase: Record<string, readonly string[]> = {
+  "native-pattern-generated-grid": ["busy", "detail"],
+  "native-pattern-downloaded-webp": ["picker", "result"],
+  "native-excel-import": ["before", "after-main", "filtered-rows", "empty-failure"],
+  "native-backup-import": [
+    "before",
+    "after",
+    "missing-image-warning",
+    "dirty-sanitized",
+    "invalid-nonzip",
+    "corrupt-manifest",
+    "missing-manifest",
+    "incompatible-version",
+    "incomplete-failure",
+  ],
+  "native-export-share-sheets": ["inventory-share-sheet", "backup-share-sheet", "pattern-share-sheet", "completion"],
+  "native-runtime-responsiveness": ["recognition", "backup-import", "backup-export"],
+  "native-zoom-gesture": ["viewer-open", "pinch-zoomed", "dragged-zoomed", "viewer-closed"],
+  "human-visual-review": [
+    "native-visual-review-inventory",
+    "native-visual-review-pattern-detail",
+    "native-visual-review-account-export",
+  ],
+};
+const representativeCaptureLabelByCase: Record<string, string> = {
+  "native-pattern-generated-grid": "detail",
+  "native-pattern-downloaded-webp": "result",
+  "native-excel-import": "after-main",
+  "native-backup-import": "incomplete-failure",
+  "native-export-share-sheets": "backup-share-sheet",
+  "native-runtime-responsiveness": "backup-export",
+  "native-zoom-gesture": "pinch-zoomed",
+  "human-visual-review": "native-visual-review-account-export",
+};
+
+const captureCommandNeedsVideo = (caseId: string, label: string) =>
+  (caseId === "native-runtime-responsiveness" && label === "backup-export") ||
+  (caseId === "human-visual-review" && label === "native-visual-review-account-export");
+
+const buildCaptureCommand = (caseId: string, label: string) =>
+  `CASE_ID=${caseId} CAPTURE_LABEL=${label}${
+    captureCommandNeedsVideo(caseId, label) ? " CAPTURE_VIDEO=1" : ""
+  } npm run test:native-case-evidence`;
 
 const buildFixtureLines = (manualCase: ManualCase, fixtureById: Map<string, ManualFixture>) => {
   if (manualCase.fixtures.length === 0) {
@@ -457,25 +502,12 @@ const writeNotesTemplate = (manualCase: ManualCase) => {
   return path.relative(process.cwd(), notesPath);
 };
 const commandExamples = Object.fromEntries(
+  manualCaseIds.map((caseId) => [caseId, buildCaptureCommand(caseId, representativeCaptureLabelByCase[caseId])]),
+);
+const captureCommands = Object.fromEntries(
   manualCaseIds.map((caseId) => [
     caseId,
-    `CASE_ID=${caseId} CAPTURE_LABEL=${
-      caseId === "native-export-share-sheets"
-        ? "backup-share-sheet"
-        : caseId === "native-backup-import"
-          ? "incomplete-failure"
-        : caseId === "native-runtime-responsiveness"
-          ? "backup-export"
-          : caseId === "human-visual-review"
-            ? "native-visual-review-account-export"
-        : caseId === "native-excel-import"
-          ? "after-main"
-        : caseId === "native-zoom-gesture"
-          ? "pinch-zoomed"
-          : "detail"
-    }${
-      caseId === "native-runtime-responsiveness" || caseId === "human-visual-review" ? " CAPTURE_VIDEO=1" : ""
-    } npm run test:native-case-evidence`,
+    (captureLabelsByCase[caseId] ?? []).map((label) => buildCaptureCommand(caseId, label)),
   ]),
 );
 const notesTemplates = Object.fromEntries(plan.cases.map((manualCase) => [manualCase.id, writeNotesTemplate(manualCase)]));
@@ -508,6 +540,7 @@ const baseReport = {
     focusArtifacts: [],
   },
   commandExamples,
+  captureCommands,
   notesTemplates,
   capturedArtifacts: {
     adbDevices: adbDevicesArtifact,
@@ -699,12 +732,28 @@ assert.equal(report.plan, "docs/test-cases/manual-native-plan.json", "native cas
 assert.equal(report.caseCount, plan.cases.length, "native case capture case count mismatch");
 assert.equal(report.adb.adbExists, true, "native case evidence capture must find adb");
 assert.equal(Object.keys(report.commandExamples).length, plan.cases.length, "native case capture must include every case command");
+assert.equal(Object.keys(report.captureCommands).length, plan.cases.length, "native case capture must include every case command list");
 for (const caseId of manualCaseIds) {
   assert(report.commandExamples[caseId]?.includes(`CASE_ID=${caseId}`), `${caseId} command example must set CASE_ID`);
   assert(
     report.commandExamples[caseId]?.includes("npm run test:native-case-evidence"),
     `${caseId} command example must use the npm capture script`,
   );
+  assert(captureLabelsByCase[caseId]?.length > 0, `${caseId} must have capture labels`);
+  assert.deepEqual(
+    report.captureCommands[caseId],
+    captureLabelsByCase[caseId].map((label) => buildCaptureCommand(caseId, label)),
+    `${caseId} capture commands must cover every required capture label`,
+  );
+  assert(
+    report.captureCommands[caseId].includes(report.commandExamples[caseId]),
+    `${caseId} command example must come from the full capture command list`,
+  );
+  for (const command of report.captureCommands[caseId]) {
+    assert(command.includes(`CASE_ID=${caseId}`), `${caseId} capture command must set CASE_ID`);
+    assert(command.includes("CAPTURE_LABEL="), `${caseId} capture command must set CAPTURE_LABEL`);
+    assert(command.includes("npm run test:native-case-evidence"), `${caseId} capture command must use the npm capture script`);
+  }
   assert(report.notesTemplates[caseId], `${caseId} must have a notes template path or placeholder`);
   assert(!path.isAbsolute(report.notesTemplates[caseId]), `${caseId} notes template path must be repo-relative`);
   assert(

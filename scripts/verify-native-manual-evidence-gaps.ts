@@ -88,6 +88,7 @@ const draft = readJson<{
 const caseEvidenceCaptureReport = readJson<{
   passed: boolean;
   commandExamples: Record<string, string>;
+  captureCommands: Record<string, string[]>;
   notesTemplates: Record<string, string>;
   assessment: { result: string };
   manualCasesStillRequired: boolean;
@@ -159,6 +160,15 @@ const caseGaps = requiredCases.map((manualCase) => {
   assert(
     caseEvidenceCaptureReport.commandExamples[manualCase.id]?.includes(`CASE_ID=${manualCase.id}`),
     `${manualCase.id} must have a case capture command example`,
+  );
+  assert.deepEqual(
+    caseEvidenceCaptureReport.captureCommands[manualCase.id],
+    draftResult.captureCommands,
+    `${manualCase.id} case evidence capture commands must match the generated draft`,
+  );
+  assert(
+    caseEvidenceCaptureReport.captureCommands[manualCase.id]?.includes(caseEvidenceCaptureReport.commandExamples[manualCase.id]),
+    `${manualCase.id} case capture command example must come from the full command list`,
   );
   assert(
     caseEvidenceCaptureReport.notesTemplates[manualCase.id]?.endsWith(`${manualCase.id}-notes.template.txt`),
@@ -263,6 +273,7 @@ const report = {
     file: "docs/test-cases/native-case-evidence-capture-report.json",
     result: caseEvidenceCaptureReport.assessment.result,
     commandExamples: caseEvidenceCaptureReport.commandExamples,
+    captureCommands: caseEvidenceCaptureReport.captureCommands,
     notesTemplates: caseEvidenceCaptureReport.notesTemplates,
   },
   caseGaps,

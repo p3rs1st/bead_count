@@ -179,6 +179,7 @@ const runbookReport = readJson<{
     status: string;
     result: string;
     commandExamples: Record<string, string>;
+    captureCommands: Record<string, string[]>;
     notesTemplates: Record<string, string>;
     capturedArtifacts: Record<string, string>;
   };
@@ -241,7 +242,12 @@ const evidenceGapsReport = readJson<{
   };
   fixtureStaging: { result: string };
   appLaunchPrep: { result: string };
-  caseEvidenceCapture: { result: string; commandExamples: Record<string, string>; notesTemplates: Record<string, string> };
+  caseEvidenceCapture: {
+    result: string;
+    commandExamples: Record<string, string>;
+    captureCommands: Record<string, string[]>;
+    notesTemplates: Record<string, string>;
+  };
   caseGaps: Array<{
     id: string;
     requiredEvidenceCount: number;
@@ -304,6 +310,7 @@ const caseEvidenceCaptureReport = readJson<{
   plan: string;
   caseCount: number;
   commandExamples: Record<string, string>;
+  captureCommands: Record<string, string[]>;
   notesTemplates: Record<string, string>;
   capturedArtifacts: Record<string, string>;
   assessment: { captureReady: boolean; result: string };
@@ -831,6 +838,15 @@ for (const caseId of REQUIRED_CASE_IDS) {
       caseEvidenceCaptureReport.commandExamples[caseId]?.includes("npm run test:native-case-evidence"),
     `${caseId} must have an executable capture command example`,
   );
+  assert.deepEqual(
+    caseEvidenceCaptureReport.captureCommands[caseId],
+    draftReport.captureCommands[caseId],
+    `${caseId} case evidence capture commands must match the generated draft`,
+  );
+  assert(
+    caseEvidenceCaptureReport.captureCommands[caseId]?.includes(caseEvidenceCaptureReport.commandExamples[caseId]),
+    `${caseId} capture command example must come from the full command list`,
+  );
   assert.equal(
     caseEvidenceCaptureReport.notesTemplates[caseId],
     `${DEVICE_EVIDENCE_DIR}/${caseId}-notes.template.txt`,
@@ -866,6 +882,11 @@ assert.equal(appLaunchPrepReport.manualCasesStillRequired, true, "app launch pre
 assert(/must not be treated as completion evidence/.test(appLaunchPrepReport.limitation), "app launch prep limitation must keep completion boundary explicit");
 assert.equal(runbookReport.appLaunchPrep.result, appLaunchPrepReport.assessment.result, "runbook report app launch prep result mismatch");
 assert.equal(runbookReport.caseEvidenceCapture.result, caseEvidenceCaptureReport.assessment.result, "runbook report case capture result mismatch");
+assert.deepEqual(
+  runbookReport.caseEvidenceCapture.captureCommands,
+  caseEvidenceCaptureReport.captureCommands,
+  "runbook report case capture commands mismatch",
+);
 assert.equal(runbookReport.fixtureStaging.result, fixtureStagingReport.assessment.result, "runbook report fixture staging result mismatch");
 
 assert.equal(applyReport.passed, true, "native manual result apply report must pass");
@@ -1000,6 +1021,7 @@ const planCases = plan.cases.map((manualCase) => ({
   requiredStepChecklistCount: draftReport.requiredStepChecklist[manualCase.id]?.length ?? 0,
   expectedResultChecklistCount: draftReport.expectedResultChecklist[manualCase.id]?.length ?? 0,
   captureCommand: caseEvidenceCaptureReport.commandExamples[manualCase.id],
+  captureCommands: caseEvidenceCaptureReport.captureCommands[manualCase.id],
   draftCaptureCommands: draftReport.captureCommands[manualCase.id],
   notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],
 }));
@@ -1040,6 +1062,7 @@ const report = {
     result: caseEvidenceCaptureReport.assessment.result,
     manualCasesStillRequired: caseEvidenceCaptureReport.manualCasesStillRequired,
     commandExamples: caseEvidenceCaptureReport.commandExamples,
+    captureCommands: caseEvidenceCaptureReport.captureCommands,
     notesTemplates: caseEvidenceCaptureReport.notesTemplates,
     capturedArtifacts: caseEvidenceCaptureReport.capturedArtifacts,
   },

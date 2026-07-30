@@ -2558,6 +2558,7 @@ const nativeManualRunbookReport = JSON.parse(readText("docs/test-cases/native-ma
     status: string;
     result: string;
     commandExamples: Record<string, string>;
+    captureCommands: Record<string, string[]>;
     notesTemplates: Record<string, string>;
     capturedArtifacts: Record<string, string>;
   };
@@ -2618,6 +2619,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     result: string;
     manualCasesStillRequired: boolean;
     commandExamples: Record<string, string>;
+    captureCommands: Record<string, string[]>;
     notesTemplates: Record<string, string>;
   };
   draft: {
@@ -2679,6 +2681,7 @@ const nativeManualHandoffReport = JSON.parse(readText("docs/test-cases/native-ma
     requiredStepChecklistCount: number;
     expectedResultChecklistCount: number;
     captureCommand: string;
+    captureCommands: string[];
     draftCaptureCommands: string[];
     notesTemplate: string;
   }>;
@@ -2719,6 +2722,7 @@ const nativeManualEvidenceGapsReport = JSON.parse(readText("docs/test-cases/nati
     file: string;
     result: string;
     commandExamples: Record<string, string>;
+    captureCommands: Record<string, string[]>;
     notesTemplates: Record<string, string>;
   };
   caseGaps: Array<{
@@ -2986,6 +2990,7 @@ const nativeCaseEvidenceCaptureReport = JSON.parse(readText("docs/test-cases/nat
     focusArtifacts: string[];
   };
   commandExamples: Record<string, string>;
+  captureCommands: Record<string, string[]>;
   notesTemplates: Record<string, string>;
   capturedArtifacts: Record<string, string>;
   screenshot?: {
@@ -5304,6 +5309,20 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes("npm run test:native-case-evidence"),
     `${caseId} native case capture command must use the npm script`,
   );
+  assert.deepEqual(
+    nativeCaseEvidenceCaptureReport.captureCommands[caseId],
+    nativeManualDraftReport.captureCommands[caseId],
+    `${caseId} native case capture commands must match generated draft commands`,
+  );
+  assert(
+    nativeCaseEvidenceCaptureReport.captureCommands[caseId]?.includes(nativeCaseEvidenceCaptureReport.commandExamples[caseId]),
+    `${caseId} native case capture command example must come from the full command list`,
+  );
+  for (const command of nativeCaseEvidenceCaptureReport.captureCommands[caseId] ?? []) {
+    assert(command.includes(`CASE_ID=${caseId}`), `${caseId} native case full capture command must set CASE_ID`);
+    assert(command.includes("CAPTURE_LABEL="), `${caseId} native case full capture command must set CAPTURE_LABEL`);
+    assert(command.includes("npm run test:native-case-evidence"), `${caseId} native case full capture command must use the npm script`);
+  }
   if (caseId === "native-runtime-responsiveness" || caseId === "human-visual-review") {
     assert(
       nativeCaseEvidenceCaptureReport.commandExamples[caseId]?.includes("CAPTURE_VIDEO=1"),
@@ -5553,6 +5572,11 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     nativeManualRunbookReport.caseEvidenceCapture.commandExamples[caseId]?.includes(`CASE_ID=${caseId}`),
     `${caseId} runbook report must expose native case capture command`,
   );
+  assert.deepEqual(
+    nativeManualRunbookReport.caseEvidenceCapture.captureCommands[caseId],
+    nativeCaseEvidenceCaptureReport.captureCommands[caseId],
+    `${caseId} runbook report must expose full native case capture commands`,
+  );
   assert(
     nativeManualRunbookReport.caseEvidenceCapture.notesTemplates[caseId]?.includes(`${caseId}`),
     `${caseId} runbook report must expose native case notes template`,
@@ -5645,6 +5669,11 @@ assert.equal(
   nativeManualEvidenceGapsReport.caseEvidenceCapture.result,
   nativeCaseEvidenceCaptureReport.assessment.result,
   "native manual evidence gap case capture result mismatch",
+);
+assert.deepEqual(
+  nativeManualEvidenceGapsReport.caseEvidenceCapture.captureCommands,
+  nativeCaseEvidenceCaptureReport.captureCommands,
+  "native manual evidence gap report case capture commands mismatch",
 );
 assert.deepEqual(
   nativeManualEvidenceGapsReport.caseGaps.map((caseGap) => caseGap.id),
@@ -6570,6 +6599,11 @@ assert.equal(
   true,
   "native manual handoff case capture must keep manual cases required",
 );
+assert.deepEqual(
+  nativeManualHandoffReport.caseEvidenceCapture.captureCommands,
+  nativeCaseEvidenceCaptureReport.captureCommands,
+  "native manual handoff case capture commands mismatch",
+);
 assert.equal(
   nativeManualHandoffReport.draft.file,
   "docs/test-cases/manual-native-results.device-draft.json",
@@ -6782,9 +6816,19 @@ for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
     `${caseHandoff.id} handoff expected result checklist count must match plan expected results`,
   );
   assert(caseHandoff.captureCommand.includes(`CASE_ID=${caseHandoff.id}`), `${caseHandoff.id} handoff capture command mismatch`);
+  assert.deepEqual(
+    caseHandoff.captureCommands,
+    nativeCaseEvidenceCaptureReport.captureCommands[caseHandoff.id],
+    `${caseHandoff.id} handoff capture commands must match case evidence capture report`,
+  );
   assert(
     caseHandoff.draftCaptureCommands.length > 0,
     `${caseHandoff.id} handoff must expose draft capture commands`,
+  );
+  assert.deepEqual(
+    caseHandoff.captureCommands,
+    caseHandoff.draftCaptureCommands,
+    `${caseHandoff.id} handoff capture commands must match draft capture commands`,
   );
   for (const command of caseHandoff.draftCaptureCommands) {
     assert(command.includes(`CASE_ID=${caseHandoff.id}`), `${caseHandoff.id} handoff draft capture command mismatch`);

@@ -257,6 +257,7 @@ const evidenceGapsReport = readJson<{
     file: string;
     result: string;
     commandExamples: Record<string, string>;
+    captureCommands: Record<string, string[]>;
     notesTemplates: Record<string, string>;
   };
   caseGaps: Array<{
@@ -334,6 +335,7 @@ const caseEvidenceCaptureReport = readJson<{
   plan: string;
   caseCount: number;
   commandExamples: Record<string, string>;
+  captureCommands: Record<string, string[]>;
   notesTemplates: Record<string, string>;
   capturedArtifacts: Record<string, string>;
   assessment: {
@@ -1269,6 +1271,15 @@ for (const manualCase of plan.cases) {
     caseEvidenceCaptureReport.commandExamples[manualCase.id]?.includes("npm run test:native-case-evidence"),
     `${manualCase.id} native case evidence command must use the npm script`,
   );
+  assert.deepEqual(
+    caseEvidenceCaptureReport.captureCommands[manualCase.id],
+    draftResultByCase.get(manualCase.id)?.captureCommands,
+    `${manualCase.id} native case evidence capture commands must match the generated draft`,
+  );
+  assert(
+    caseEvidenceCaptureReport.captureCommands[manualCase.id]?.includes(caseEvidenceCaptureReport.commandExamples[manualCase.id]),
+    `${manualCase.id} native case evidence command example must come from the full command list`,
+  );
   assert(
     caseEvidenceCaptureReport.notesTemplates[manualCase.id]?.includes(`${manualCase.id}`),
     `${manualCase.id} must have a native case notes template path or placeholder`,
@@ -1339,6 +1350,7 @@ const report = {
     status: caseEvidenceCaptureReport.status,
     result: caseEvidenceCaptureReport.assessment.result,
     commandExamples: caseEvidenceCaptureReport.commandExamples,
+    captureCommands: caseEvidenceCaptureReport.captureCommands,
     notesTemplates: caseEvidenceCaptureReport.notesTemplates,
     capturedArtifacts: caseEvidenceCaptureReport.capturedArtifacts,
   },
