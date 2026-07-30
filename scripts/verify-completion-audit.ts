@@ -6393,7 +6393,7 @@ assert(
   /only applies a tester-supplied candidate result file/.test(nativeManualResultApplyReport.limitation) &&
     /queue has no missing evidence/.test(nativeManualResultApplyReport.limitation) &&
     /does not execute native picker/.test(nativeManualResultApplyReport.limitation) &&
-    /rejects symlink candidates, the generated template, device draft, report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
+    /rejects symlink candidates, the generated template, device draft, readiness\/apply\/queue report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
       nativeManualResultApplyReport.limitation,
     ),
   "native manual result apply limitation must keep result writes and native execution boundaries explicit",
@@ -6414,6 +6414,9 @@ const requiredApplyNegativeCases = [
   "reject-live-result-target",
   "reject-generated-draft-path",
   "reject-template-path",
+  "reject-apply-report-path",
+  "reject-queue-report-path",
+  "reject-readiness-report-path",
   "reject-copied-draft-placeholder",
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
@@ -6439,7 +6442,7 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, incomplete, and missing candidates/.test(
+  /rejects live, template, generated-draft, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&

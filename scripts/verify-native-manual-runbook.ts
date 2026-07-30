@@ -1147,13 +1147,13 @@ assert(
 assert(
   /only applies a tester-supplied candidate result file/.test(applyReport.limitation) &&
     /queue has no missing evidence/.test(applyReport.limitation) &&
-    /rejects symlink candidates, the generated template, device draft, report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
+    /rejects symlink candidates, the generated template, device draft, readiness\/apply\/queue report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
       applyReport.limitation,
     ),
   "native manual result apply report limitation must keep the result write boundary explicit",
 );
 assert.equal(applyNegativeReport.passed, true, "native manual result apply negative report must pass");
-assert(applyNegativeReport.caseCount >= 10, "native manual result apply negative report must cover invalid candidates and rollback");
+assert(applyNegativeReport.caseCount >= 17, "native manual result apply negative report must cover invalid candidates and rollback");
 assert.deepEqual(
   applyNegativeReport.cases.filter((caseResult) => !caseResult.passed),
   [],
@@ -1163,6 +1163,9 @@ const requiredApplyNegativeCases = [
   "reject-live-result-target",
   "reject-generated-draft-path",
   "reject-template-path",
+  "reject-apply-report-path",
+  "reject-queue-report-path",
+  "reject-readiness-report-path",
   "reject-copied-draft-placeholder",
   "reject-copied-template-placeholder",
   "reject-invalid-json-candidate",
@@ -1185,7 +1188,7 @@ assert.equal(
   "native manual result apply negative report must reset the no-op apply report",
 );
 assert(
-  /rejects live, template, generated-draft, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
+  /rejects live, template, generated-draft, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, incomplete, and missing candidates/.test(applyNegativeReport.limitation) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",
