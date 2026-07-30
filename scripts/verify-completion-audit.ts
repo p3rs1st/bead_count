@@ -10447,6 +10447,17 @@ assert(
 );
 assert(/native picker device test pending/.test(verificationDoc), "native picker pending status is missing");
 assert(/native screen review is still pending/.test(verificationDoc), "native screen review status is missing");
+assert(
+  /candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory/.test(
+    verificationDoc,
+  ) &&
+    /capture-manifest-incomplete, capture-artifact-file-missing/.test(verificationDoc) &&
+    /rejects the template, generated draft, candidate skeleton, live result file, symlink or directory candidates/.test(
+      verificationDoc,
+    ) &&
+    /invalid apply candidates, including symlink or directory paths/.test(verificationDoc),
+  "verification doc must describe current native manual result guardrail coverage",
+);
 assert(/docs\/test-cases\/ui\/web-incomplete-backup\.zip/.test(verificationDoc), "verification doc must list incomplete backup fixture");
 assert(
   /web-incomplete-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
