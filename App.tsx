@@ -82,6 +82,8 @@ const inventoryListInitialVisibleCount = 48;
 const inventoryListVisibleBatchSize = 48;
 const patternListInitialVisibleCount = 10;
 const patternListVisibleBatchSize = 10;
+const patternDetailInitialVisibleCount = 24;
+const patternDetailVisibleBatchSize = 24;
 const accountListInitialVisibleCount = 12;
 const accountListVisibleBatchSize = 12;
 
@@ -1422,6 +1424,7 @@ export default function App() {
   const [visibleAccountCount, setVisibleAccountCount] = useState(accountListInitialVisibleCount);
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
   const [selectedPatternDetailData, setSelectedPatternDetailData] = useState<PatternDetailData | null>(null);
+  const [visiblePatternDetailCount, setVisiblePatternDetailCount] = useState(patternDetailInitialVisibleCount);
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
   const [patternActionDialogData, setPatternActionDialogData] = useState<PatternActionDialogData | null>(null);
@@ -1433,6 +1436,9 @@ export default function App() {
   const busyRef = useRef('');
   const isBusy = Boolean(busy);
   const isActionBusy = () => Boolean(busyRef.current || busy);
+  const resetPatternDetailWindow = () => {
+    setVisiblePatternDetailCount(patternDetailInitialVisibleCount);
+  };
 
   const notify = (title: string, message?: string, kind: NonNullable<Notice>['kind'] = 'success') => {
     setNotice({ kind, title, message });
@@ -1821,6 +1827,15 @@ export default function App() {
     return `将删除 ${deletePatternTarget.beads.length} 色图纸用量；库存数量不会扣减或回退。`;
   }, [deletePatternTarget]);
   const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;
+  const visibleSelectedPatternRows = useMemo(
+    () => selectedPatternDetail ? selectedPatternDetail.rows.slice(0, visiblePatternDetailCount) : [],
+    [selectedPatternDetail, visiblePatternDetailCount],
+  );
+  const hiddenSelectedPatternRowCount = selectedPatternDetail
+    ? Math.max(0, selectedPatternDetail.rows.length - visibleSelectedPatternRows.length)
+    : 0;
+  const canShowMorePatternDetailRows = hiddenSelectedPatternRowCount > 0;
+  const canCollapsePatternDetailRows = visibleSelectedPatternRows.length > patternDetailInitialVisibleCount;
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -2151,6 +2166,7 @@ export default function App() {
     setAccountSearch('');
     setSelectedPattern(null);
     setSelectedPatternDetailData(null);
+    resetPatternDetailWindow();
     setZoomedPattern(null);
     setPatternActionId(null);
     setPatternActionDialogData(null);
@@ -2196,6 +2212,7 @@ export default function App() {
     }
     setSelectedPattern(null);
     setSelectedPatternDetailData(null);
+    resetPatternDetailWindow();
     setTab('inventory');
     selectInventoryItemForEdit(mard, coco);
   };
@@ -2532,6 +2549,7 @@ export default function App() {
       });
       setSelectedPattern(null);
       setSelectedPatternDetailData(null);
+      resetPatternDetailWindow();
       setPatternActionId(null);
       setPatternActionDialogData(null);
       const deductSummary = await describeDeltaImpactResponsive(deductedDeltas);
@@ -2789,6 +2807,7 @@ export default function App() {
       const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);
       setSelectedPatternDetailData(detailData);
       setSelectedPattern(pattern);
+      resetPatternDetailWindow();
     });
     if (opened && previousNotice) {
       setNotice(previousNotice);
@@ -2801,6 +2820,7 @@ export default function App() {
     }
     setSelectedPattern(null);
     setSelectedPatternDetailData(null);
+    resetPatternDetailWindow();
   };
 
   const openZoomedPattern = (pattern: Pattern) => {
@@ -2845,6 +2865,7 @@ export default function App() {
       setSelectedPattern((current) => {
         if (current?.id === pattern.id) {
           setSelectedPatternDetailData(null);
+          resetPatternDetailWindow();
           return null;
         }
         return current;
@@ -4600,7 +4621,7 @@ export default function App() {
                 </Pressable>
               </View>
             ) : null}
-            {selectedPatternDetail ? selectedPatternDetail.rows.map((bead) => (
+            {selectedPatternDetail ? visibleSelectedPatternRows.map((bead) => (
                 <View key={`${bead.key}_${bead.count}`} style={styles.listItem}>
                   <View style={styles.colorName}>
                     <View style={[styles.swatch, { backgroundColor: bead.colorHex }]} />
@@ -4626,6 +4647,46 @@ export default function App() {
                   </View>
                 </View>
               )) : null}
+            {selectedPatternDetail && (canShowMorePatternDetailRows || canCollapsePatternDetailRows) ? (
+              <View style={styles.windowedListControls} accessibilityLabel="图纸明细显示控制">
+                <Text style={styles.windowedListSummaryText}>
+                  已显示 {visibleSelectedPatternRows.length} / {selectedPatternDetail.rows.length} 色
+                  {hiddenSelectedPatternRowCount ? `，还有 ${hiddenSelectedPatternRowCount} 色未挂载` : ''}
+                </Text>
+                <View style={styles.windowedListButtons}>
+                  {canShowMorePatternDetailRows ? (
+                    <Pressable
+                      style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                      disabled={isBusy}
+                      accessibilityRole="button"
+                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                      accessibilityLabel="显示更多图纸明细"
+                      onPress={() =>
+                        setVisiblePatternDetailCount((count) =>
+                          Math.min(selectedPatternDetail.rows.length, count + patternDetailVisibleBatchSize),
+                        )
+                      }
+                    >
+                      <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>
+                        显示更多 {Math.min(patternDetailVisibleBatchSize, hiddenSelectedPatternRowCount)} 色
+                      </Text>
+                    </Pressable>
+                  ) : null}
+                  {canCollapsePatternDetailRows ? (
+                    <Pressable
+                      style={[styles.compactSecondaryButton, isBusy && styles.disabledButton]}
+                      disabled={isBusy}
+                      accessibilityRole="button"
+                      accessibilityState={{ disabled: isBusy, busy: isBusy }}
+                      accessibilityLabel="收起图纸明细"
+                      onPress={resetPatternDetailWindow}
+                    >
+                      <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>收起</Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+              </View>
+            ) : null}
             {selectedPattern && !selectedPattern.beads.length ? (
               <Text style={styles.emptyText}>还没有识别到图纸用量。</Text>
             ) : null}

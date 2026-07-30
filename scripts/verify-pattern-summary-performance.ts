@@ -84,6 +84,7 @@ const checks: Check[] = [
       "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
       "pattern cards use a lightweight summary instead of building full shortage rows in render",
       "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
+      "selected-pattern detail renders only a visible row window with show-more and collapse controls",
       "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
       "combined shortage fill builds batch text through a yielding helper after busy state is visible",
       "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
@@ -172,6 +173,13 @@ assertIncludes(appSource, "setBatchCodes(shortageBatch.batchCodes);", "responsiv
 assertIncludes(appSource, "已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆", "responsive combined shortage action");
 assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive selected pattern detail helper");
 assertIncludes(appSource, "const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;", "precomputed selected pattern detail");
+assertIncludes(appSource, "const patternDetailInitialVisibleCount = 24;", "windowed selected pattern detail rows");
+assertIncludes(appSource, "const [visiblePatternDetailCount, setVisiblePatternDetailCount] = useState(patternDetailInitialVisibleCount);", "windowed selected pattern detail rows");
+assertIncludes(appSource, "const visibleSelectedPatternRows = useMemo(", "windowed selected pattern detail rows");
+assertIncludes(appSource, "() => selectedPatternDetail ? selectedPatternDetail.rows.slice(0, visiblePatternDetailCount) : [],", "windowed selected pattern detail rows");
+assertIncludes(appSource, "const hiddenSelectedPatternRowCount = selectedPatternDetail", "windowed selected pattern detail rows");
+assertIncludes(appSource, "setVisiblePatternDetailCount((count) =>", "windowed selected pattern detail rows");
+assertIncludes(appSource, "onPress={resetPatternDetailWindow}", "windowed selected pattern detail rows");
 assertIncludes(appSource, "const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);", "responsive selected pattern detail preparation");
 assertIncludes(appSource, "await runBusy('准备明细', async () =>", "responsive selected pattern detail preparation");
 assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}", "selected pattern shortage reuse");
@@ -220,6 +228,7 @@ assertExcludes(appSource, "activePatternCount: filteredPatterns.filter(canDeduct
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, selectedPattern.beads)", "selected pattern summary");
 assertExcludes(appSource, "const selectedPatternSummary = useMemo(() => {", "synchronous selected pattern summary");
 assertExcludes(appSource, "sortPatternBeadsByMard(selectedPattern.beads).map", "synchronous selected pattern detail rows");
+assertExcludes(appSource, "selectedPatternDetail ? selectedPatternDetail.rows.map((bead) =>", "full selected pattern detail rows");
 assertExcludes(appSource, "const shortage = canDeduct ? getPatternShortageFromMap(activeInventoryCountMap, pattern.beads) : [];", "synchronous pattern card shortage preview");
 assertExcludes(appSource, "getPatternShortage(activeData.inventory, patternAction.beads)", "pattern action shortage");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, item)", "combined shortage");
@@ -262,7 +271,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 115,
+  checkedSnippetCount: 123,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

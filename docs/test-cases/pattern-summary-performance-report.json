@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T13:58:51.667Z",
+  "generatedAt": "2026-07-30T14:07:22.389Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "1e276a776291d1a4203afff26c30f71c087c894a04802e10d274539c96b6f5b4"
+      "sha256": "651db0d8e4b92d00802138e71f3587c3b3d83c7139c4b424e7a9ef2bab715407"
     },
     {
       "file": "App.tsx",
-      "sha256": "ce1630368fd045397bf27fa9c62a0a773158b9bde9ec944f3c79e0b3c60e32de"
+      "sha256": "c8c6c82c5e9aa52af4943fd312a3cbe72bf6318549296a40d9a003d099409232"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -58,6 +58,7 @@
         "pattern action, rollback, and delete targets reuse activePatternById instead of repeated array find calls",
         "pattern cards use a lightweight summary instead of building full shortage rows in render",
         "selected-pattern detail builds summary, shortage, and rows through a yielding helper after busy state is visible",
+        "selected-pattern detail renders only a visible row window with show-more and collapse controls",
         "deduct dialog preparation builds visible preview rows, visible shortage rows, and full action shortage rows through a yielding helper after busy state is visible",
         "combined shortage fill builds batch text through a yielding helper after busy state is visible",
         "fill-shortage actions reuse precomputed dialog shortage rows and build batch text through a yielding helper",
@@ -85,6 +86,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 115,
+  "checkedSnippetCount": 123,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }
