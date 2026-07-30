@@ -13,6 +13,15 @@ type ChecklistItem = {
   gap?: string;
 };
 
+type ObjectiveTraceabilityItem = {
+  sourceText: string;
+  mappedRequirements: string[];
+  status: ChecklistItem["status"];
+  artifacts: string[];
+  commands: string[];
+  gaps: string[];
+};
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -7406,6 +7415,131 @@ const requiredChecklistRequirements = [
   "测试用例尽可能覆盖",
   "部分图纸测试用例来自网上下载",
 ];
+const objectiveSourceText = `终极目标：基础功能正常、方便使用、使用过程无卡顿、UI符合现代审美
+
+app总体说明：
+该app是一个拼豆计数软件，核心功能是向用户展示拼豆库存数量，方便用户在下次拼豆时统计拼豆数量是否充足
+
+目标说明：
+- 基础功能：查看库存数量、单色/批量增删库存数量、查询指定颜色库存数量、导入拼豆图纸、自动识别拼豆图纸中的拼豆数量、识别方式按优先级‘识别图纸上已标注的豆色栏‘>‘按格提取所有拼豆格的rgb颜色并匹配对应的豆色后统计’、识别方式显示标明、支持切换账号、支持导入导出账号内容
+- 使用过程中无卡顿：在使用任何功能按钮时不能出现突然卡住且无提示的情况，较长时间的操作放在后台，完成时提示
+- UI符合现代审美：参考流行app的ui配色、框架
+
+测试方式：
+- 自行生成测试用例，多次测试，要求保证功能的正确性
+- 测试所有功能
+- 测试所有ui
+- 测试的用例、方式均保存下来
+- 部分功能需要从网上下载测试用例，比如拼豆图纸
+- 测试用例要求尽可能覆盖`;
+const objectiveTraceabilitySource: Array<{ sourceText: string; mappedRequirements: string[] }> = [
+  {
+    sourceText: "基础功能正常",
+    mappedRequirements: [
+      "查看库存数量",
+      "单色/批量增删库存数量",
+      "查询指定颜色库存数量",
+      "导入拼豆图纸并自动识别数量",
+      "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
+      "显示识别方式",
+      "统计图纸所需数量是否充足",
+      "支持切换账号、重命名和安全删除账号",
+      "支持导入导出账号内容",
+    ],
+  },
+  {
+    sourceText: "方便使用",
+    mappedRequirements: ["方便使用：常用流程可快捷完成且状态清晰"],
+  },
+  {
+    sourceText: "使用过程无卡顿",
+    mappedRequirements: ["使用功能按钮时不能无提示卡住，长操作完成时提示"],
+  },
+  {
+    sourceText: "UI符合现代审美",
+    mappedRequirements: ["UI 符合现代审美且可读"],
+  },
+  {
+    sourceText: "核心功能是向用户展示拼豆库存数量，方便用户在下次拼豆时统计拼豆数量是否充足",
+    mappedRequirements: ["查看库存数量", "统计图纸所需数量是否充足"],
+  },
+  {
+    sourceText: "查看库存数量",
+    mappedRequirements: ["查看库存数量"],
+  },
+  {
+    sourceText: "单色/批量增删库存数量",
+    mappedRequirements: ["单色/批量增删库存数量"],
+  },
+  {
+    sourceText: "查询指定颜色库存数量",
+    mappedRequirements: ["查询指定颜色库存数量"],
+  },
+  {
+    sourceText: "导入拼豆图纸",
+    mappedRequirements: ["导入拼豆图纸并自动识别数量"],
+  },
+  {
+    sourceText: "自动识别拼豆图纸中的拼豆数量",
+    mappedRequirements: ["导入拼豆图纸并自动识别数量"],
+  },
+  {
+    sourceText: "识别方式按优先级‘识别图纸上已标注的豆色栏‘>‘按格提取所有拼豆格的rgb颜色并匹配对应的豆色后统计’",
+    mappedRequirements: ["识别优先级：标注色号栏优先，其次网格 RGB 匹配"],
+  },
+  {
+    sourceText: "识别方式显示标明",
+    mappedRequirements: ["显示识别方式"],
+  },
+  {
+    sourceText: "支持切换账号",
+    mappedRequirements: ["支持切换账号、重命名和安全删除账号"],
+  },
+  {
+    sourceText: "支持导入导出账号内容",
+    mappedRequirements: ["支持导入导出账号内容"],
+  },
+  {
+    sourceText: "在使用任何功能按钮时不能出现突然卡住且无提示的情况",
+    mappedRequirements: ["使用功能按钮时不能无提示卡住，长操作完成时提示"],
+  },
+  {
+    sourceText: "较长时间的操作放在后台，完成时提示",
+    mappedRequirements: ["使用功能按钮时不能无提示卡住，长操作完成时提示"],
+  },
+  {
+    sourceText: "参考流行app的ui配色、框架",
+    mappedRequirements: ["UI 符合现代审美且可读"],
+  },
+  {
+    sourceText: "自行生成测试用例",
+    mappedRequirements: ["自行生成并保存测试用例、方式和结果"],
+  },
+  {
+    sourceText: "多次测试，要求保证功能的正确性",
+    mappedRequirements: ["多次测试并保证功能正确性"],
+  },
+  {
+    sourceText: "测试所有功能",
+    mappedRequirements: ["测试所有功能"],
+  },
+  {
+    sourceText: "测试所有ui",
+    mappedRequirements: ["测试所有 UI"],
+  },
+  {
+    sourceText: "测试的用例、方式均保存下来",
+    mappedRequirements: ["自行生成并保存测试用例、方式和结果"],
+  },
+  {
+    sourceText: "部分功能需要从网上下载测试用例，比如拼豆图纸",
+    mappedRequirements: ["部分图纸测试用例来自网上下载"],
+  },
+  {
+    sourceText: "测试用例要求尽可能覆盖",
+    mappedRequirements: ["测试用例尽可能覆盖"],
+  },
+];
 const actualChecklistRequirements = new Set(checklist.map((item) => item.requirement));
 assert.equal(checklist.length, requiredChecklistRequirements.length, "completion checklist must keep every required objective item");
 assert.equal(actualChecklistRequirements.size, checklist.length, "completion checklist must not contain duplicate requirements");
@@ -7419,6 +7553,54 @@ const npmRunScriptName = (command: string) => {
   const match = /^npm run ([^\s]+)$/.exec(command);
   return match?.[1];
 };
+const checklistByRequirement = new Map(checklist.map((item) => [item.requirement, item]));
+const uniqueStrings = (values: string[]) => [...new Set(values)];
+const combinedChecklistStatus = (items: ChecklistItem[]): ChecklistItem["status"] => {
+  if (items.some((item) => item.status === "blocked")) {
+    return "blocked";
+  }
+  if (items.some((item) => item.status === "partial")) {
+    return "partial";
+  }
+  return "covered";
+};
+assert.equal(
+  new Set(objectiveTraceabilitySource.map((item) => item.sourceText)).size,
+  objectiveTraceabilitySource.length,
+  "objective traceability source phrases must be unique",
+);
+for (const sourceItem of objectiveTraceabilitySource) {
+  assert(sourceItem.sourceText.length > 0, "objective traceability source phrase must not be empty");
+  assert(
+    objectiveSourceText.includes(sourceItem.sourceText),
+    `objective traceability source phrase is not present in the objective: ${sourceItem.sourceText}`,
+  );
+  assert(sourceItem.mappedRequirements.length > 0, `${sourceItem.sourceText} must map to at least one checklist requirement`);
+  for (const requirement of sourceItem.mappedRequirements) {
+    assert(checklistByRequirement.has(requirement), `${sourceItem.sourceText} maps to unknown checklist requirement: ${requirement}`);
+  }
+}
+const objectiveTraceability: ObjectiveTraceabilityItem[] = objectiveTraceabilitySource.map((sourceItem) => {
+  const mappedItems = sourceItem.mappedRequirements.map((requirement) => checklistByRequirement.get(requirement) as ChecklistItem);
+  const gaps = uniqueStrings(mappedItems.flatMap((item) => (item.gap ? [item.gap] : [])));
+  const status = combinedChecklistStatus(mappedItems);
+  assert(
+    status === "covered" || gaps.length > 0,
+    `${sourceItem.sourceText} objective traceability must expose a gap while not fully covered`,
+  );
+  return {
+    sourceText: sourceItem.sourceText,
+    mappedRequirements: sourceItem.mappedRequirements,
+    status,
+    artifacts: uniqueStrings(mappedItems.flatMap((item) => item.artifacts)),
+    commands: uniqueStrings(mappedItems.flatMap((item) => item.commands)),
+    gaps,
+  };
+});
+const tracedChecklistRequirements = new Set(objectiveTraceability.flatMap((item) => item.mappedRequirements));
+for (const requirement of requiredChecklistRequirements) {
+  assert(tracedChecklistRequirements.has(requirement), `objective traceability does not reference checklist requirement: ${requirement}`);
+}
 for (const item of checklist) {
   assert(item.evidence.length > 0, `${item.requirement} checklist item must include evidence descriptions`);
   assert(item.artifacts.length > 0, `${item.requirement} checklist item must map to concrete artifacts`);
@@ -7657,6 +7839,7 @@ const report = {
   localAuditSteps: localAuditReport.steps.length,
   checklistSummary,
   objective: {
+    sourceText: objectiveSourceText,
     summary: "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
     concreteDeliverables: [
       "Inventory viewing, single and batch edit, query, pattern import, recognition, account switching, and account import/export",
@@ -7667,6 +7850,7 @@ const report = {
       "Native picker, share-sheet, and gesture execution on a simulator or real device before final completion",
     ],
   },
+  objectiveTraceability,
   checklist,
   blockers,
   nativeTooling,

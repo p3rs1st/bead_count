@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T00:31:32.860Z",
+  "generatedAt": "2026-07-30T00:37:33.655Z",
   "completionAchieved": false,
   "blockerCount": 8,
   "blockerGroups": [
@@ -58,6 +58,7 @@
     "completionAchieved": false
   },
   "objective": {
+    "sourceText": "终极目标：基础功能正常、方便使用、使用过程无卡顿、UI符合现代审美\n\napp总体说明：\n该app是一个拼豆计数软件，核心功能是向用户展示拼豆库存数量，方便用户在下次拼豆时统计拼豆数量是否充足\n\n目标说明：\n- 基础功能：查看库存数量、单色/批量增删库存数量、查询指定颜色库存数量、导入拼豆图纸、自动识别拼豆图纸中的拼豆数量、识别方式按优先级‘识别图纸上已标注的豆色栏‘>‘按格提取所有拼豆格的rgb颜色并匹配对应的豆色后统计’、识别方式显示标明、支持切换账号、支持导入导出账号内容\n- 使用过程中无卡顿：在使用任何功能按钮时不能出现突然卡住且无提示的情况，较长时间的操作放在后台，完成时提示\n- UI符合现代审美：参考流行app的ui配色、框架\n\n测试方式：\n- 自行生成测试用例，多次测试，要求保证功能的正确性\n- 测试所有功能\n- 测试所有ui\n- 测试的用例、方式均保存下来\n- 部分功能需要从网上下载测试用例，比如拼豆图纸\n- 测试用例要求尽可能覆盖",
     "summary": "Bead-counting inventory app with correct core features, convenient use, no silent long-action freezes, modern readable UI, and saved broad test evidence.",
     "concreteDeliverables": [
       "Inventory viewing, single and batch edit, query, pattern import, recognition, account switching, and account import/export",
@@ -68,6 +69,623 @@
       "Native picker, share-sheet, and gesture execution on a simulator or real device before final completion"
     ]
   },
+  "objectiveTraceability": [
+    {
+      "sourceText": "基础功能正常",
+      "mappedRequirements": [
+        "查看库存数量",
+        "单色/批量增删库存数量",
+        "查询指定颜色库存数量",
+        "导入拼豆图纸并自动识别数量",
+        "识别优先级：标注色号栏优先，其次网格 RGB 匹配",
+        "显示识别方式",
+        "统计图纸所需数量是否充足",
+        "支持切换账号、重命名和安全删除账号",
+        "支持导入导出账号内容"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "App.tsx",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "scripts/verify-core.ts",
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/ui/desktop-direct-actions-report.json",
+        "docs/test-cases/ui/desktop-real-pattern-import-report.json",
+        "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/native-device-evidence-report.json",
+        "docs/test-cases/manual-native-plan-report.json",
+        "src/lib/patternRecognition.ts",
+        "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
+        "docs/test-cases/ui/desktop-pattern-import-report.json",
+        "docs/test-cases/ui/desktop-pattern-actions-report.json",
+        "docs/test-cases/ui/mobile-pattern-actions-report.json",
+        "docs/test-cases/ui/desktop-account-management-report.json",
+        "docs/test-cases/ui/mobile-account-management-report.json",
+        "src/lib/files.ts",
+        "docs/test-cases/native-file-helper-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts",
+        "npm run test:core",
+        "npm run test:native-launch-attempt",
+        "npm run test:native-device-evidence",
+        "npm run test:manual-plan",
+        "npm run test:native-file-helpers"
+      ],
+      "gaps": [
+        "Native ImagePicker import still needs a simulator or real-device run.",
+        "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution."
+      ]
+    },
+    {
+      "sourceText": "方便使用",
+      "mappedRequirements": [
+        "方便使用：常用流程可快捷完成且状态清晰"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/interaction-feedback-report.json",
+        "docs/test-cases/interactive-accessibility-report.json",
+        "docs/test-cases/ui/desktop-direct-actions-report.json",
+        "docs/test-cases/ui/mobile-direct-actions-report.json",
+        "docs/test-cases/ui/desktop-account-management-report.json",
+        "docs/test-cases/ui/mobile-account-management-report.json",
+        "docs/test-cases/ui/desktop-busy-interactions-report.json",
+        "docs/test-cases/ui/mobile-busy-interactions-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts",
+        "npm run test:interaction-feedback",
+        "npm run test:interactive-accessibility"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "使用过程无卡顿",
+      "mappedRequirements": [
+        "使用功能按钮时不能无提示卡住，长操作完成时提示"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "App.tsx",
+        "src/lib/patternRecognition.ts",
+        "src/lib/files.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/interaction-feedback-report.json",
+        "docs/test-cases/disabled-state-consistency-report.json",
+        "docs/test-cases/text-input-disabled-consistency-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/native-contract-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:interaction-feedback",
+        "npm run test:disabled-state-consistency",
+        "npm run test:text-input-disabled-consistency",
+        "npm run test:native-contracts",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native runtime responsiveness still needs device or simulator observation."
+      ]
+    },
+    {
+      "sourceText": "UI符合现代审美",
+      "mappedRequirements": [
+        "UI 符合现代审美且可读"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/visual-review-report.json",
+        "docs/test-cases/web-visual-review-report.json",
+        "docs/test-cases/design-system-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts",
+        "npm run test:web-run-report",
+        "npm run test:visual-review",
+        "npm run test:web-visual-review",
+        "npm run test:design-system",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence."
+      ]
+    },
+    {
+      "sourceText": "核心功能是向用户展示拼豆库存数量，方便用户在下次拼豆时统计拼豆数量是否充足",
+      "mappedRequirements": [
+        "查看库存数量",
+        "统计图纸所需数量是否充足"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "App.tsx",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "scripts/verify-core.ts",
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/ui/desktop-pattern-actions-report.json",
+        "docs/test-cases/ui/mobile-pattern-actions-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts",
+        "npm run test:core"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "查看库存数量",
+      "mappedRequirements": [
+        "查看库存数量"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "App.tsx",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui-artifact-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "单色/批量增删库存数量",
+      "mappedRequirements": [
+        "单色/批量增删库存数量"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "scripts/verify-core.ts",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/web-ui-run-report.json"
+      ],
+      "commands": [
+        "npm run test:core",
+        "npm run test:web-run-report"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "查询指定颜色库存数量",
+      "mappedRequirements": [
+        "查询指定颜色库存数量"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui/desktop-direct-actions-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "导入拼豆图纸",
+      "mappedRequirements": [
+        "导入拼豆图纸并自动识别数量"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui/desktop-real-pattern-import-report.json",
+        "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/native-device-evidence-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts",
+        "npm run test:web-run-report",
+        "npm run test:native-launch-attempt",
+        "npm run test:native-device-evidence",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native ImagePicker import still needs a simulator or real-device run."
+      ]
+    },
+    {
+      "sourceText": "自动识别拼豆图纸中的拼豆数量",
+      "mappedRequirements": [
+        "导入拼豆图纸并自动识别数量"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui/desktop-real-pattern-import-report.json",
+        "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/native-device-evidence-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts",
+        "npm run test:web-run-report",
+        "npm run test:native-launch-attempt",
+        "npm run test:native-device-evidence",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native ImagePicker import still needs a simulator or real-device run."
+      ]
+    },
+    {
+      "sourceText": "识别方式按优先级‘识别图纸上已标注的豆色栏‘>‘按格提取所有拼豆格的rgb颜色并匹配对应的豆色后统计’",
+      "mappedRequirements": [
+        "识别优先级：标注色号栏优先，其次网格 RGB 匹配"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "scripts/verify-core.ts",
+        "src/lib/patternRecognition.ts",
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
+        "docs/test-cases/web-ui-run-report.json"
+      ],
+      "commands": [
+        "npm run test:core",
+        "npm run test:web-run-report"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "识别方式显示标明",
+      "mappedRequirements": [
+        "显示识别方式"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "App.tsx",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui/desktop-pattern-import-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "支持切换账号",
+      "mappedRequirements": [
+        "支持切换账号、重命名和安全删除账号"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui/desktop-account-management-report.json",
+        "docs/test-cases/ui/mobile-account-management-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "支持导入导出账号内容",
+      "mappedRequirements": [
+        "支持导入导出账号内容"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "scripts/verify-core.ts",
+        "src/lib/files.ts",
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/native-file-helper-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:core",
+        "npm run test:web-run-report",
+        "npm run test:native-file-helpers",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution."
+      ]
+    },
+    {
+      "sourceText": "在使用任何功能按钮时不能出现突然卡住且无提示的情况",
+      "mappedRequirements": [
+        "使用功能按钮时不能无提示卡住，长操作完成时提示"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "App.tsx",
+        "src/lib/patternRecognition.ts",
+        "src/lib/files.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/interaction-feedback-report.json",
+        "docs/test-cases/disabled-state-consistency-report.json",
+        "docs/test-cases/text-input-disabled-consistency-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/native-contract-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:interaction-feedback",
+        "npm run test:disabled-state-consistency",
+        "npm run test:text-input-disabled-consistency",
+        "npm run test:native-contracts",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native runtime responsiveness still needs device or simulator observation."
+      ]
+    },
+    {
+      "sourceText": "较长时间的操作放在后台，完成时提示",
+      "mappedRequirements": [
+        "使用功能按钮时不能无提示卡住，长操作完成时提示"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "App.tsx",
+        "src/lib/patternRecognition.ts",
+        "src/lib/files.ts",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/interaction-feedback-report.json",
+        "docs/test-cases/disabled-state-consistency-report.json",
+        "docs/test-cases/text-input-disabled-consistency-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/native-contract-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:interaction-feedback",
+        "npm run test:disabled-state-consistency",
+        "npm run test:text-input-disabled-consistency",
+        "npm run test:native-contracts",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native runtime responsiveness still needs device or simulator observation."
+      ]
+    },
+    {
+      "sourceText": "参考流行app的ui配色、框架",
+      "mappedRequirements": [
+        "UI 符合现代审美且可读"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/visual-review-report.json",
+        "docs/test-cases/web-visual-review-report.json",
+        "docs/test-cases/design-system-report.json",
+        "docs/test-cases/native-launch-attempt-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:ui-artifacts",
+        "npm run test:web-run-report",
+        "npm run test:visual-review",
+        "npm run test:web-visual-review",
+        "npm run test:design-system",
+        "npm run test:native-launch-attempt",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence."
+      ]
+    },
+    {
+      "sourceText": "自行生成测试用例",
+      "mappedRequirements": [
+        "自行生成并保存测试用例、方式和结果"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "docs/test-cases/local-audit-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/test-evidence-integrity-report.json",
+        "docs/test-cases/manual-native-plan.json",
+        "docs/test-cases/native-manual-runbook.md",
+        "docs/test-cases/native-manual-evidence-gaps-report.json",
+        "docs/test-cases/native-manual-handoff-report.json",
+        "docs/test-cases/native-app-launch-prep-report.json",
+        "docs/test-cases/native-case-evidence-capture-report.json",
+        "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/verification.md"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:native-manual-evidence-gaps",
+        "npm run test:native-manual-handoff",
+        "npm run test:test-evidence-integrity",
+        "npm run test:local-audit",
+        "npm run test:completion-audit"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "多次测试，要求保证功能的正确性",
+      "mappedRequirements": [
+        "多次测试并保证功能正确性"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "docs/test-cases/local-audit-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:local-audit",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Native/manual cases still need real-device or stable-simulator execution before all objective behavior is repeatedly verified."
+      ]
+    },
+    {
+      "sourceText": "测试所有功能",
+      "mappedRequirements": [
+        "测试所有功能"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "docs/test-cases/core-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/native-contract-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:core",
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts",
+        "npm run test:native-contracts",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "All Web/core/static function checks pass, but native picker, document picker, share sheet, gesture, and runtime responsiveness remain unexecuted."
+      ]
+    },
+    {
+      "sourceText": "测试所有ui",
+      "mappedRequirements": [
+        "测试所有 UI"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/ui-artifact-report.json",
+        "docs/test-cases/visual-review-report.json",
+        "docs/test-cases/web-visual-review-report.json",
+        "docs/test-cases/manual-native-plan-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts",
+        "npm run test:visual-review",
+        "npm run test:web-visual-review",
+        "npm run test:manual-plan"
+      ],
+      "gaps": [
+        "Web desktop/mobile UI is covered, but native app screens, touch gesture, and real-device visual review remain unexecuted."
+      ]
+    },
+    {
+      "sourceText": "测试的用例、方式均保存下来",
+      "mappedRequirements": [
+        "自行生成并保存测试用例、方式和结果"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "docs/test-cases/local-audit-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/test-evidence-integrity-report.json",
+        "docs/test-cases/manual-native-plan.json",
+        "docs/test-cases/native-manual-runbook.md",
+        "docs/test-cases/native-manual-evidence-gaps-report.json",
+        "docs/test-cases/native-manual-handoff-report.json",
+        "docs/test-cases/native-app-launch-prep-report.json",
+        "docs/test-cases/native-case-evidence-capture-report.json",
+        "docs/test-cases/native-direct-build-attempt-report.json",
+        "docs/verification.md"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:native-manual-evidence-gaps",
+        "npm run test:native-manual-handoff",
+        "npm run test:test-evidence-integrity",
+        "npm run test:local-audit",
+        "npm run test:completion-audit"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "部分功能需要从网上下载测试用例，比如拼豆图纸",
+      "mappedRequirements": [
+        "部分图纸测试用例来自网上下载"
+      ],
+      "status": "covered",
+      "artifacts": [
+        "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+        "docs/test-cases/patterns/pixelbeads-cute-cat.json",
+        "tests/web-ui.spec.ts",
+        "docs/test-cases/web-ui-run-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:ui-artifacts"
+      ],
+      "gaps": []
+    },
+    {
+      "sourceText": "测试用例要求尽可能覆盖",
+      "mappedRequirements": [
+        "测试用例尽可能覆盖"
+      ],
+      "status": "partial",
+      "artifacts": [
+        "docs/test-cases/local-audit-report.json",
+        "docs/test-cases/web-ui-run-report.json",
+        "docs/test-cases/manual-native-plan.json",
+        "docs/test-cases/native-manual-evidence-gaps-report.json",
+        "docs/test-cases/native-manual-handoff-report.json",
+        "docs/test-cases/manual-native-plan-negative-report.json",
+        "docs/test-cases/test-evidence-integrity-report.json",
+        "docs/test-cases/completion-audit-report.json"
+      ],
+      "commands": [
+        "npm run test:web-run-report",
+        "npm run test:native-manual-evidence-gaps",
+        "npm run test:native-manual-handoff",
+        "npm run test:test-evidence-integrity",
+        "npm run test:local-audit",
+        "npm run test:manual-plan-negative",
+        "npm run test:completion-audit"
+      ],
+      "gaps": [
+        "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available."
+      ]
+    }
+  ],
   "checklist": [
     {
       "requirement": "查看库存数量",
@@ -1269,7 +1887,7 @@
         },
         {
           "file": "docs/test-cases/core-report.json",
-          "sha256": "fd9be66dbccbd06e47dc4a43f0068d4b156210937c659d7943df02bf2b38d1ca"
+          "sha256": "da59cb0508c26edda451cd5821e6acf71e9b95fb7a03655d1a710548b1c8fc17"
         }
       ],
       "webUiRun": [
@@ -1435,7 +2053,7 @@
         },
         {
           "file": "docs/test-cases/manual-native-plan-report.json",
-          "sha256": "92e757b605ca722069389f038778a669beed626febc1d304183a80e1ef9f7ae5"
+          "sha256": "6a8759cb52b2a19e90ad609409e0b7c2ba721f13809fb43a104eee5bf0321a28"
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -1443,31 +2061,31 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "bd685087f9150556443bdf76d52da90ac8dffafe0ef3e95b46b997171b0909c0"
+          "sha256": "37c16087c522bbd6e83a7baf4425a8e8219697ca83a860b61e5f7f84d08d42e7"
         },
         {
           "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-          "sha256": "adcec23dd2669ed73f2fc85f324e4a2a07d60823b99ebe921046302c4b0dd1b9"
+          "sha256": "1234407e56681cd465d3279fed2f947fa2990bf16a474770b62166a73e5bf626"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "aa37fbe70e209284d2769d662c94b5282354fde372284eb9f156b935593608c9"
+          "sha256": "f02244b25a7df8563be39dc1454493b5be78eea3e8e2f80b1bfe64e4e93b8251"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "2df60a015cfdd87fc94389be8b6e87569ac34d74c18d86652ec5bc913159dc40"
+          "sha256": "60d6d53002473d39fd812093b2c2f168d2a26e2666fe764820112c2314beacdf"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "de042531e1ffc47691468bcbcde053202ebed00faee3fca29aa2b850f72239bb"
+          "sha256": "f395c6952aa0e6a30d79b8532d356cea18a5947b85c1e5b69af28fa250ec01d1"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "871790f52b81dff8ec128a726537c63739ad4cf0f4e8fb7506ddb33c75f549d2"
+          "sha256": "24492daed0e24aa1db0ee1ab01cc3b60523a7d26a08d6bfe006481d1169afce7"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "66b2fd8bf96a457e833af29b244e5e27304551aa2e4b627df611917220e7f208"
+          "sha256": "218650f7735a97080078a59823db1bc4907b980f022cee39b84df5eda28211e6"
         }
       ],
       "nativeManualHandoff": [
@@ -1485,7 +2103,7 @@
         },
         {
           "file": "scripts/verify-completion-audit.ts",
-          "sha256": "0cd6856dd03d42bb55077864e4937e2d94ba43cfe558770bc355b6b3a4700564"
+          "sha256": "674d8f835dfa7a0edca4598a7976c18b42943a1deb16a91b1623b7efd8091210"
         },
         {
           "file": "scripts/verify-interactive-accessibility.ts",
@@ -1537,7 +2155,7 @@
         },
         {
           "file": "docs/test-cases/manual-native-plan-report.json",
-          "sha256": "92e757b605ca722069389f038778a669beed626febc1d304183a80e1ef9f7ae5"
+          "sha256": "6a8759cb52b2a19e90ad609409e0b7c2ba721f13809fb43a104eee5bf0321a28"
         },
         {
           "file": "docs/test-cases/native-manual-runbook.md",
@@ -1545,7 +2163,7 @@
         },
         {
           "file": "docs/test-cases/native-manual-runbook-report.json",
-          "sha256": "2ce44de254c0fe18c8da08d1daca1e1e2b5c35f6fb4a3fc9a9b140bbc1b7fb9b"
+          "sha256": "a2024afa8c8e0bd29a757f6f03cc07efe9658d102f588d44f8a48c3cfdf593db"
         },
         {
           "file": "docs/test-cases/manual-native-results.device-draft.json",
@@ -1553,31 +2171,31 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "bd685087f9150556443bdf76d52da90ac8dffafe0ef3e95b46b997171b0909c0"
+          "sha256": "37c16087c522bbd6e83a7baf4425a8e8219697ca83a860b61e5f7f84d08d42e7"
         },
         {
           "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-          "sha256": "adcec23dd2669ed73f2fc85f324e4a2a07d60823b99ebe921046302c4b0dd1b9"
+          "sha256": "1234407e56681cd465d3279fed2f947fa2990bf16a474770b62166a73e5bf626"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "aa37fbe70e209284d2769d662c94b5282354fde372284eb9f156b935593608c9"
+          "sha256": "f02244b25a7df8563be39dc1454493b5be78eea3e8e2f80b1bfe64e4e93b8251"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-          "sha256": "2df60a015cfdd87fc94389be8b6e87569ac34d74c18d86652ec5bc913159dc40"
+          "sha256": "60d6d53002473d39fd812093b2c2f168d2a26e2666fe764820112c2314beacdf"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "de042531e1ffc47691468bcbcde053202ebed00faee3fca29aa2b850f72239bb"
+          "sha256": "f395c6952aa0e6a30d79b8532d356cea18a5947b85c1e5b69af28fa250ec01d1"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "871790f52b81dff8ec128a726537c63739ad4cf0f4e8fb7506ddb33c75f549d2"
+          "sha256": "24492daed0e24aa1db0ee1ab01cc3b60523a7d26a08d6bfe006481d1169afce7"
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "66b2fd8bf96a457e833af29b244e5e27304551aa2e4b627df611917220e7f208"
+          "sha256": "218650f7735a97080078a59823db1bc4907b980f022cee39b84df5eda28211e6"
         }
       ],
       "nativeManualEvidenceGaps": [
@@ -1595,15 +2213,15 @@
         },
         {
           "file": "docs/test-cases/native-case-evidence-capture-report.json",
-          "sha256": "66b2fd8bf96a457e833af29b244e5e27304551aa2e4b627df611917220e7f208"
+          "sha256": "218650f7735a97080078a59823db1bc4907b980f022cee39b84df5eda28211e6"
         },
         {
           "file": "docs/test-cases/native-fixture-staging-report.json",
-          "sha256": "de042531e1ffc47691468bcbcde053202ebed00faee3fca29aa2b850f72239bb"
+          "sha256": "f395c6952aa0e6a30d79b8532d356cea18a5947b85c1e5b69af28fa250ec01d1"
         },
         {
           "file": "docs/test-cases/native-app-launch-prep-report.json",
-          "sha256": "871790f52b81dff8ec128a726537c63739ad4cf0f4e8fb7506ddb33c75f549d2"
+          "sha256": "24492daed0e24aa1db0ee1ab01cc3b60523a7d26a08d6bfe006481d1169afce7"
         }
       ],
       "nativeManualExecutionQueue": [
@@ -1617,15 +2235,15 @@
         },
         {
           "file": "docs/test-cases/native-manual-result-draft-report.json",
-          "sha256": "bd685087f9150556443bdf76d52da90ac8dffafe0ef3e95b46b997171b0909c0"
+          "sha256": "37c16087c522bbd6e83a7baf4425a8e8219697ca83a860b61e5f7f84d08d42e7"
         },
         {
           "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-          "sha256": "adcec23dd2669ed73f2fc85f324e4a2a07d60823b99ebe921046302c4b0dd1b9"
+          "sha256": "1234407e56681cd465d3279fed2f947fa2990bf16a474770b62166a73e5bf626"
         },
         {
           "file": "docs/test-cases/native-manual-handoff-report.json",
-          "sha256": "6c5837686fa534a5e4de078acbc9de8e2891df08b95b8bf3ab362a8738ccdf2f"
+          "sha256": "ddd19d5890f388d67cc67304f68e2e02921200427cc117153dc12e0a31c136cc"
         }
       ],
       "nativeManualResultDraft": [
@@ -1653,7 +2271,7 @@
         },
         {
           "file": "docs/test-cases/manual-native-plan-report.json",
-          "sha256": "92e757b605ca722069389f038778a669beed626febc1d304183a80e1ef9f7ae5"
+          "sha256": "6a8759cb52b2a19e90ad609409e0b7c2ba721f13809fb43a104eee5bf0321a28"
         },
         {
           "file": "docs/test-cases/manual-native-results.json",
@@ -1699,11 +2317,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
-          "sha256": "22f610c055e8b5cfbe0af217a26f2bb08b3f00414963cb4653bcd457e7d7d9af"
+          "sha256": "794745378a1220e000b565154cc1679b146f79b654e7d4935ef41a74473d0bbc"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "aa37fbe70e209284d2769d662c94b5282354fde372284eb9f156b935593608c9"
+          "sha256": "f02244b25a7df8563be39dc1454493b5be78eea3e8e2f80b1bfe64e4e93b8251"
         }
       ],
       "nativeManualResultReadinessNegative": [
@@ -1733,11 +2351,11 @@
         },
         {
           "file": "docs/test-cases/native-manual-execution-queue-report.json",
-          "sha256": "22f610c055e8b5cfbe0af217a26f2bb08b3f00414963cb4653bcd457e7d7d9af"
+          "sha256": "794745378a1220e000b565154cc1679b146f79b654e7d4935ef41a74473d0bbc"
         },
         {
           "file": "docs/test-cases/native-manual-result-apply-report.json",
-          "sha256": "aa37fbe70e209284d2769d662c94b5282354fde372284eb9f156b935593608c9"
+          "sha256": "f02244b25a7df8563be39dc1454493b5be78eea3e8e2f80b1bfe64e4e93b8251"
         }
       ],
       "nativeManualResultApplyNegative": [
@@ -1773,7 +2391,7 @@
         },
         {
           "file": "docs/test-cases/native-launch-attempt-report.json",
-          "sha256": "8e248742038a12b7998f885d204d2093ff6822623649c1433c965f66dd0be868"
+          "sha256": "6d16752f2a1776bf3dd653be596378459e03d53c8ce66c5633b5a9f6fa5ea250"
         }
       ],
       "nativeDeviceEvidence": [
@@ -1799,7 +2417,7 @@
         },
         {
           "file": "docs/test-cases/native-direct-build-attempt-report.json",
-          "sha256": "4abdb8a6b8c6b9aec092885090bbd7bdb9647add37357b23d7110931d017d723"
+          "sha256": "00ae365b64c1520a061560b691ad8db0df4ae487d7ead5190de3fdbeb107dfab"
         }
       ],
       "nativeCaseEvidenceCapture": [
