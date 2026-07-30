@@ -367,6 +367,7 @@ const expectedNativeManualEvidenceGapsSourceSnapshotFiles = [
 const expectedNativeManualExecutionQueueSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
@@ -2853,6 +2854,16 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
       required: boolean;
       purpose: string;
     }>;
+    fixtureStagingDetails: Array<{
+      id: string;
+      localPath: string;
+      deviceFileName: string;
+      purpose: string;
+      present: boolean;
+      bytes: number;
+      sha256: string;
+      devicePath: string;
+    }>;
     missingEvidenceCount: number;
     missingRequiredEvidenceCount: number;
     missingRequiredStepCount: number;
@@ -2921,6 +2932,16 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
       path: string;
       required: boolean;
       purpose: string;
+    }>;
+    fixtureStagingDetails: Array<{
+      id: string;
+      localPath: string;
+      deviceFileName: string;
+      purpose: string;
+      present: boolean;
+      bytes: number;
+      sha256: string;
+      devicePath: string;
     }>;
     requiredEvidenceCount: number;
     requiredEvidenceChecklist: string[];
@@ -3119,6 +3140,8 @@ const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-f
   localFixtures: Array<{
     id: string;
     localPath: string;
+    deviceFileName: string;
+    purpose: string;
     devicePath: string;
     present: boolean;
     bytes: number;
@@ -6532,6 +6555,7 @@ assert.deepEqual(
   nativeManualExecutionQueueReport.nextActions.map(
     ({
       fixtureDetails,
+      fixtureStagingDetails,
       requiredEvidenceChecklist,
       requiredStepChecklist,
       expectedResultChecklist,
@@ -6614,6 +6638,9 @@ assert(
     nativeManualExecutionQueueChecklist.includes("## All Capture Commands") &&
     nativeManualExecutionQueueChecklist.includes("Run this full command list after preparation") &&
     nativeManualExecutionQueueChecklist.includes("per-case commands are also repeated inside `Next Actions`") &&
+    nativeManualExecutionQueueChecklist.includes("## Fixture Staging") &&
+    nativeManualExecutionQueueChecklist.includes(`Fixture staging status: ${nativeFixtureStagingReport.status}`) &&
+    nativeManualExecutionQueueChecklist.includes(`Device fixture directory: ${nativeFixtureStagingReport.deviceDirectory}`) &&
     nativeManualExecutionQueueChecklist.includes("## Result Entry Summary") &&
     nativeManualExecutionQueueChecklist.includes("fill a separate candidate JSON from the generated draft") &&
     nativeManualExecutionQueueChecklist.includes("The live `manual-native-results.json` file is only written by the apply helper after validation") &&
@@ -6665,8 +6692,32 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
     assert(fixture, `${queueCase.id} manual plan fixture is missing catalog entry: ${fixtureId}`);
     return fixture;
   });
+  const expectedFixtureStagingDetails = planCase.fixtures.flatMap((fixtureId) => {
+    const fixture = nativeFixtureStagingReport.localFixtures.find((stagedFixture) => stagedFixture.id === fixtureId);
+    return fixture ? [fixture] : [];
+  });
   assert.deepEqual(queueCase.fixtureDetails, expectedFixtureDetails, `${queueCase.id} execution queue fixture details must match manual plan`);
   assert.deepEqual(nextAction.fixtureDetails, expectedFixtureDetails, `${queueCase.id} next action fixture details must match manual plan`);
+  assert.deepEqual(
+    queueCase.fixtureStagingDetails,
+    expectedFixtureStagingDetails,
+    `${queueCase.id} execution queue fixture staging details must match staging report`,
+  );
+  assert.deepEqual(
+    nextAction.fixtureStagingDetails,
+    expectedFixtureStagingDetails,
+    `${queueCase.id} next action fixture staging details must match staging report`,
+  );
+  for (const stagedFixture of queueCase.fixtureStagingDetails) {
+    assert.equal(stagedFixture.localPath, manualNativePlan.fixtures.find((fixture) => fixture.id === stagedFixture.id)?.path, `${queueCase.id} staged fixture local path mismatch`);
+    assert(stagedFixture.present, `${queueCase.id} staged fixture must be present: ${stagedFixture.id}`);
+    assert(stagedFixture.bytes > 0, `${queueCase.id} staged fixture must be non-empty: ${stagedFixture.id}`);
+    assert.equal(stagedFixture.sha256, sha256File(stagedFixture.localPath), `${queueCase.id} staged fixture hash must match local file: ${stagedFixture.id}`);
+    assert(
+      stagedFixture.devicePath.startsWith(`${nativeFixtureStagingReport.deviceDirectory}/`),
+      `${queueCase.id} staged fixture device path must use fixture staging directory: ${stagedFixture.id}`,
+    );
+  }
   assert.deepEqual(
     nextAction.requiredEvidenceChecklist,
     queueCase.requiredEvidenceChecklist,
@@ -6913,6 +6964,14 @@ for (const queueCase of nativeManualExecutionQueueReport.caseQueue) {
       nativeManualExecutionQueueChecklist.includes(`${fixture.id}: ${fixture.path}`) &&
         nativeManualExecutionQueueChecklist.includes(fixture.purpose),
       `${queueCase.id} execution queue checklist is missing fixture detail: ${fixture.id}`,
+    );
+  }
+  for (const stagedFixture of expectedFixtureStagingDetails) {
+    assert(
+      nativeManualExecutionQueueChecklist.includes(`${stagedFixture.id}: ${stagedFixture.devicePath}`) &&
+        nativeManualExecutionQueueChecklist.includes(`${stagedFixture.bytes} bytes`) &&
+        nativeManualExecutionQueueChecklist.includes(stagedFixture.sha256),
+      `${queueCase.id} execution queue checklist is missing fixture staging detail: ${stagedFixture.id}`,
     );
   }
   for (const command of queueCase.allCaptureCommands) {

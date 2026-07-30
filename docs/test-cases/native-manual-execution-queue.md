@@ -19,6 +19,8 @@ Capture manifest missing artifacts: 129
    - Category: native-pattern-import
    - Fixtures:
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
+   - Device fixture targets:
+     - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
    - Missing evidence: 14
    - Missing E prompts: 4
    - Missing S prompts: 4
@@ -62,6 +64,8 @@ Capture manifest missing artifacts: 129
    - Category: native-pattern-import
    - Fixtures:
      - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
+   - Device fixture targets:
+     - pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
    - Missing evidence: 14
    - Missing E prompts: 5
    - Missing S prompts: 4
@@ -107,6 +111,10 @@ Capture manifest missing artifacts: 129
      - web-import-deltas: docs/test-cases/ui/web-import-deltas.xlsx (Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation.)
      - web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)
      - web-empty-deltas: docs/test-cases/ui/web-empty-deltas.xlsx (Generated Excel workbook without importable bead deltas for native empty-import failure validation.)
+   - Device fixture targets:
+     - web-import-deltas: /sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx (16224 bytes, sha256 3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1)
+     - web-missing-amount-deltas: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx (16333 bytes, sha256 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890)
+     - web-empty-deltas: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx (15909 bytes, sha256 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30)
    - Missing evidence: 22
    - Missing E prompts: 6
    - Missing S prompts: 8
@@ -172,6 +180,15 @@ Capture manifest missing artifacts: 129
      - web-corrupt-manifest-backup: docs/test-cases/ui/web-corrupt-manifest-backup.zip (Generated backup ZIP fixture with corrupt JSON manifest for native DocumentPicker parse-error validation.)
      - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
      - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
+   - Device fixture targets:
+     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482)
+     - web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 e8211e75aa4e4fb30724ce8eb8d17e42039af838264721fcbd6b1362ee5f98d4)
+     - web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 d214b55a699abddca8063582cea8fffaed685070f4a5e48a502c2d08260f3cbd)
+     - web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (225035 bytes, sha256 0065db2d7ff08227db37ef51ae8bc851fd696845c9b563f9d595aaa3772bf3a7)
+     - web-invalid-backup: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip (16 bytes, sha256 30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb)
+     - web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 6860b93e3fdd826c357ab74aa7718fc8e5f0862c2a0a45153509adb6118a78a7)
+     - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 84a945446b5256baae1949451ffb560465bd18747d6f847cb2838c0d9a8a14fa)
+     - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 70f99027451b743d9517ab5f4ef089492c5ce794571d8fe7ea80b70b9df3d4a6)
    - Missing evidence: 42
    - Missing E prompts: 11
    - Missing S prompts: 12
@@ -312,6 +329,9 @@ Capture manifest missing artifacts: 129
    - Fixtures:
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
      - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
+   - Device fixture targets:
+     - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
+     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482)
    - Missing evidence: 21
    - Missing E prompts: 8
    - Missing S prompts: 4
@@ -360,6 +380,8 @@ Capture manifest missing artifacts: 129
    - Category: native-gesture
    - Fixtures:
      - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
+   - Device fixture targets:
+     - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
    - Missing evidence: 22
    - Missing E prompts: 6
    - Missing S prompts: 5
@@ -500,6 +522,120 @@ CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence
 CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence
 ```
+
+## Fixture Staging
+
+Fixture staging status: blocked
+Fixture staging result: no_adb_device_online_for_native_fixture_staging
+Device fixture directory: /sdcard/Download/bead-count-test-fixtures
+Fixtures ready on device: no
+
+### native-pattern-generated-grid
+
+- generated-grid-pattern
+  - Local: docs/test-cases/patterns/generated-grid-pattern.jpg
+  - Device: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg
+  - Bytes: 47482
+  - SHA-256: b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0
+
+### native-pattern-downloaded-webp
+
+- pixelbeads-cute-cat-webp
+  - Local: docs/test-cases/patterns/pixelbeads-cute-cat.webp
+  - Device: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp
+  - Bytes: 290564
+  - SHA-256: c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6
+
+### native-excel-import
+
+- web-import-deltas
+  - Local: docs/test-cases/ui/web-import-deltas.xlsx
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx
+  - Bytes: 16224
+  - SHA-256: 3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1
+- web-missing-amount-deltas
+  - Local: docs/test-cases/ui/web-missing-amount-deltas.xlsx
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx
+  - Bytes: 16333
+  - SHA-256: 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890
+- web-empty-deltas
+  - Local: docs/test-cases/ui/web-empty-deltas.xlsx
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx
+  - Bytes: 15909
+  - SHA-256: 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30
+
+### native-backup-import
+
+- web-import-backup
+  - Local: docs/test-cases/ui/web-import-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip
+  - Bytes: 112594
+  - SHA-256: 9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482
+- web-incomplete-backup
+  - Local: docs/test-cases/ui/web-incomplete-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip
+  - Bytes: 239
+  - SHA-256: e8211e75aa4e4fb30724ce8eb8d17e42039af838264721fcbd6b1362ee5f98d4
+- web-missing-pattern-image-backup
+  - Local: docs/test-cases/ui/web-missing-pattern-image-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip
+  - Bytes: 1298
+  - SHA-256: d214b55a699abddca8063582cea8fffaed685070f4a5e48a502c2d08260f3cbd
+- web-dirty-backup
+  - Local: docs/test-cases/ui/web-dirty-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip
+  - Bytes: 225035
+  - SHA-256: 0065db2d7ff08227db37ef51ae8bc851fd696845c9b563f9d595aaa3772bf3a7
+- web-invalid-backup
+  - Local: docs/test-cases/ui/web-invalid-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip
+  - Bytes: 16
+  - SHA-256: 30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb
+- web-corrupt-manifest-backup
+  - Local: docs/test-cases/ui/web-corrupt-manifest-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip
+  - Bytes: 157
+  - SHA-256: 6860b93e3fdd826c357ab74aa7718fc8e5f0862c2a0a45153509adb6118a78a7
+- web-missing-manifest-backup
+  - Local: docs/test-cases/ui/web-missing-manifest-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip
+  - Bytes: 141
+  - SHA-256: 84a945446b5256baae1949451ffb560465bd18747d6f847cb2838c0d9a8a14fa
+- web-incompatible-backup
+  - Local: docs/test-cases/ui/web-incompatible-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip
+  - Bytes: 236
+  - SHA-256: 70f99027451b743d9517ab5f4ef089492c5ce794571d8fe7ea80b70b9df3d4a6
+
+### native-export-share-sheets
+
+- No external fixture files required.
+
+### native-runtime-responsiveness
+
+- generated-grid-pattern
+  - Local: docs/test-cases/patterns/generated-grid-pattern.jpg
+  - Device: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg
+  - Bytes: 47482
+  - SHA-256: b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0
+- web-import-backup
+  - Local: docs/test-cases/ui/web-import-backup.zip
+  - Device: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip
+  - Bytes: 112594
+  - SHA-256: 9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482
+
+### native-zoom-gesture
+
+- generated-grid-pattern
+  - Local: docs/test-cases/patterns/generated-grid-pattern.jpg
+  - Device: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg
+  - Bytes: 47482
+  - SHA-256: b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0
+
+### human-visual-review
+
+- No external fixture files required.
+
 
 ## Result Entry Summary
 
@@ -1214,6 +1350,8 @@ Category: native-pattern-import
 Fixtures: generated-grid-pattern
 Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
+Fixture staging targets:
+- generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 Missing evidence: 14
 Capture manifest ready: 0/2
 Capture manifest missing artifacts: 8
@@ -1266,6 +1404,8 @@ Category: native-pattern-import
 Fixtures: pixelbeads-cute-cat-webp
 Fixture files:
 - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
+Fixture staging targets:
+- pixelbeads-cute-cat-webp: /sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp (290564 bytes, sha256 c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6)
 Missing evidence: 14
 Capture manifest ready: 0/2
 Capture manifest missing artifacts: 8
@@ -1321,6 +1461,10 @@ Fixture files:
 - web-import-deltas: docs/test-cases/ui/web-import-deltas.xlsx (Generated Excel workbook with positive and negative inventory deltas for native DocumentPicker import validation.)
 - web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)
 - web-empty-deltas: docs/test-cases/ui/web-empty-deltas.xlsx (Generated Excel workbook without importable bead deltas for native empty-import failure validation.)
+Fixture staging targets:
+- web-import-deltas: /sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx (16224 bytes, sha256 3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1)
+- web-missing-amount-deltas: /sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx (16333 bytes, sha256 6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890)
+- web-empty-deltas: /sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx (15909 bytes, sha256 9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30)
 Missing evidence: 22
 Capture manifest ready: 0/4
 Capture manifest missing artifacts: 16
@@ -1394,6 +1538,15 @@ Fixture files:
 - web-corrupt-manifest-backup: docs/test-cases/ui/web-corrupt-manifest-backup.zip (Generated backup ZIP fixture with corrupt JSON manifest for native DocumentPicker parse-error validation.)
 - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
 - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
+Fixture staging targets:
+- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482)
+- web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 e8211e75aa4e4fb30724ce8eb8d17e42039af838264721fcbd6b1362ee5f98d4)
+- web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 d214b55a699abddca8063582cea8fffaed685070f4a5e48a502c2d08260f3cbd)
+- web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (225035 bytes, sha256 0065db2d7ff08227db37ef51ae8bc851fd696845c9b563f9d595aaa3772bf3a7)
+- web-invalid-backup: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip (16 bytes, sha256 30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb)
+- web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 6860b93e3fdd826c357ab74aa7718fc8e5f0862c2a0a45153509adb6118a78a7)
+- web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 84a945446b5256baae1949451ffb560465bd18747d6f847cb2838c0d9a8a14fa)
+- web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 70f99027451b743d9517ab5f4ef089492c5ce794571d8fe7ea80b70b9df3d4a6)
 Missing evidence: 42
 Capture manifest ready: 0/9
 Capture manifest missing artifacts: 36
@@ -1544,6 +1697,9 @@ Fixtures: generated-grid-pattern, web-import-backup
 Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
+Fixture staging targets:
+- generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
+- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482)
 Missing evidence: 21
 Capture manifest ready: 0/3
 Capture manifest missing artifacts: 15
@@ -1600,6 +1756,8 @@ Category: native-gesture
 Fixtures: generated-grid-pattern
 Fixture files:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
+Fixture staging targets:
+- generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
 Missing evidence: 22
 Capture manifest ready: 0/4
 Capture manifest missing artifacts: 16

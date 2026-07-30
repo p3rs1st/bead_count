@@ -1,25 +1,29 @@
 {
-  "generatedAt": "2026-07-30T05:49:59.937Z",
+  "generatedAt": "2026-07-30T05:55:51.482Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "1ece2196e73e7d7c4f9f18308c9678a62d8f79f650f463c3b456c9079d35fb17"
+      "sha256": "8d7f9f19bd6a1f2f09d3ba5e6aa092c040e5adda150f0337425ad6f2c5e8de6b"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
       "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
     },
     {
+      "file": "docs/test-cases/native-fixture-staging-report.json",
+      "sha256": "074b6fe64947720fa4fa9bab181dc23c29c5a093ee1e1b07402c81c20db669eb"
+    },
+    {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "c1c2483c8a8bb3d1be941dc0d313f376e7bb89295769dbf11b93dba4b6ffcca1"
+      "sha256": "43548be01a29a5fc76c2c61f0809892343ebd31f39b98375438c5988c55f2f78"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "cb8a0e34c045d1b985747821e65aa9df9bb16d01f625c6e653dc975f96842aa5"
+      "sha256": "0b87e7940b8ecdaa43c90257cb4aa7fc0a19458791d16bf4b21b997813f0729f"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "c320848b970102d188b130b7fe0a92502ce1f53b772a1121befe0d216f4b9835"
+      "sha256": "09fb2b2cf77a6096730ce8b4fe0a1cf7210c86ea95d31619c75b5dc35a20e298"
     }
   ],
   "passed": true,
@@ -689,6 +693,18 @@
           "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
         }
       ],
+      "fixtureStagingDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "localPath": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "deviceFileName": "generated-grid-pattern.jpg",
+          "purpose": "Native ImagePicker generated grid JPEG fixture.",
+          "present": true,
+          "bytes": 47482,
+          "sha256": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
+        }
+      ],
       "missingEvidenceCount": 14,
       "missingRequiredEvidenceCount": 4,
       "missingRequiredStepCount": 4,
@@ -832,6 +848,18 @@
           "path": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
           "required": true,
           "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "pixelbeads-cute-cat-webp",
+          "localPath": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+          "deviceFileName": "pixelbeads-cute-cat.webp",
+          "purpose": "Native ImagePicker downloaded Pixelbeads WebP fixture.",
+          "present": true,
+          "bytes": 290564,
+          "sha256": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp"
         }
       ],
       "missingEvidenceCount": 14,
@@ -989,6 +1017,38 @@
           "path": "docs/test-cases/ui/web-empty-deltas.xlsx",
           "required": true,
           "purpose": "Generated Excel workbook without importable bead deltas for native empty-import failure validation."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "web-import-deltas",
+          "localPath": "docs/test-cases/ui/web-import-deltas.xlsx",
+          "deviceFileName": "web-import-deltas.xlsx",
+          "purpose": "Native DocumentPicker Excel delta import fixture.",
+          "present": true,
+          "bytes": 16224,
+          "sha256": "3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx"
+        },
+        {
+          "id": "web-missing-amount-deltas",
+          "localPath": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+          "deviceFileName": "web-missing-amount-deltas.xlsx",
+          "purpose": "Native DocumentPicker Excel import row-filtering fixture.",
+          "present": true,
+          "bytes": 16333,
+          "sha256": "6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx"
+        },
+        {
+          "id": "web-empty-deltas",
+          "localPath": "docs/test-cases/ui/web-empty-deltas.xlsx",
+          "deviceFileName": "web-empty-deltas.xlsx",
+          "purpose": "Native DocumentPicker empty Excel import failure fixture.",
+          "present": true,
+          "bytes": 15909,
+          "sha256": "9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx"
         }
       ],
       "missingEvidenceCount": 22,
@@ -1241,6 +1301,88 @@
           "path": "docs/test-cases/ui/web-incompatible-backup.zip",
           "required": true,
           "purpose": "Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "web-import-backup",
+          "localPath": "docs/test-cases/ui/web-import-backup.zip",
+          "deviceFileName": "web-import-backup.zip",
+          "purpose": "Native DocumentPicker backup ZIP fixture.",
+          "present": true,
+          "bytes": 112594,
+          "sha256": "9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
+        },
+        {
+          "id": "web-incomplete-backup",
+          "localPath": "docs/test-cases/ui/web-incomplete-backup.zip",
+          "deviceFileName": "web-incomplete-backup.zip",
+          "purpose": "Native DocumentPicker incomplete backup ZIP error fixture.",
+          "present": true,
+          "bytes": 239,
+          "sha256": "e8211e75aa4e4fb30724ce8eb8d17e42039af838264721fcbd6b1362ee5f98d4",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip"
+        },
+        {
+          "id": "web-missing-pattern-image-backup",
+          "localPath": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+          "deviceFileName": "web-missing-pattern-image-backup.zip",
+          "purpose": "Native DocumentPicker partial pattern-image restore warning fixture.",
+          "present": true,
+          "bytes": 1298,
+          "sha256": "d214b55a699abddca8063582cea8fffaed685070f4a5e48a502c2d08260f3cbd",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip"
+        },
+        {
+          "id": "web-dirty-backup",
+          "localPath": "docs/test-cases/ui/web-dirty-backup.zip",
+          "deviceFileName": "web-dirty-backup.zip",
+          "purpose": "Native DocumentPicker backup sanitization fixture.",
+          "present": true,
+          "bytes": 225035,
+          "sha256": "0065db2d7ff08227db37ef51ae8bc851fd696845c9b563f9d595aaa3772bf3a7",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip"
+        },
+        {
+          "id": "web-invalid-backup",
+          "localPath": "docs/test-cases/ui/web-invalid-backup.zip",
+          "deviceFileName": "web-invalid-backup.zip",
+          "purpose": "Native DocumentPicker unreadable-backup error fixture.",
+          "present": true,
+          "bytes": 16,
+          "sha256": "30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip"
+        },
+        {
+          "id": "web-corrupt-manifest-backup",
+          "localPath": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+          "deviceFileName": "web-corrupt-manifest-backup.zip",
+          "purpose": "Native DocumentPicker corrupt manifest error fixture.",
+          "present": true,
+          "bytes": 157,
+          "sha256": "6860b93e3fdd826c357ab74aa7718fc8e5f0862c2a0a45153509adb6118a78a7",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip"
+        },
+        {
+          "id": "web-missing-manifest-backup",
+          "localPath": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+          "deviceFileName": "web-missing-manifest-backup.zip",
+          "purpose": "Native DocumentPicker missing manifest error fixture.",
+          "present": true,
+          "bytes": 141,
+          "sha256": "84a945446b5256baae1949451ffb560465bd18747d6f847cb2838c0d9a8a14fa",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip"
+        },
+        {
+          "id": "web-incompatible-backup",
+          "localPath": "docs/test-cases/ui/web-incompatible-backup.zip",
+          "deviceFileName": "web-incompatible-backup.zip",
+          "purpose": "Native DocumentPicker incompatible backup error fixture.",
+          "present": true,
+          "bytes": 236,
+          "sha256": "70f99027451b743d9517ab5f4ef089492c5ce794571d8fe7ea80b70b9df3d4a6",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip"
         }
       ],
       "missingEvidenceCount": 42,
@@ -1603,6 +1745,7 @@
       "id": "native-export-share-sheets",
       "category": "native-export",
       "fixtureDetails": [],
+      "fixtureStagingDetails": [],
       "missingEvidenceCount": 22,
       "missingRequiredEvidenceCount": 6,
       "missingRequiredStepCount": 5,
@@ -1811,6 +1954,28 @@
           "purpose": "Generated backup ZIP fixture for native restore into another account."
         }
       ],
+      "fixtureStagingDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "localPath": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "deviceFileName": "generated-grid-pattern.jpg",
+          "purpose": "Native ImagePicker generated grid JPEG fixture.",
+          "present": true,
+          "bytes": 47482,
+          "sha256": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
+        },
+        {
+          "id": "web-import-backup",
+          "localPath": "docs/test-cases/ui/web-import-backup.zip",
+          "deviceFileName": "web-import-backup.zip",
+          "purpose": "Native DocumentPicker backup ZIP fixture.",
+          "present": true,
+          "bytes": 112594,
+          "sha256": "9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
+        }
+      ],
       "missingEvidenceCount": 21,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
@@ -1996,6 +2161,18 @@
           "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
           "required": true,
           "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "localPath": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "deviceFileName": "generated-grid-pattern.jpg",
+          "purpose": "Native ImagePicker generated grid JPEG fixture.",
+          "present": true,
+          "bytes": 47482,
+          "sha256": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
         }
       ],
       "missingEvidenceCount": 22,
@@ -2199,6 +2376,7 @@
           "purpose": "Saved desktop and mobile screenshots for human visual review."
         }
       ],
+      "fixtureStagingDetails": [],
       "missingEvidenceCount": 20,
       "missingRequiredEvidenceCount": 8,
       "missingRequiredStepCount": 4,
@@ -2382,7 +2560,7 @@
   ],
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
-    "lineCount": 1719,
+    "lineCount": 1877,
     "caseCount": 8,
     "missingEvidence": 177,
     "missingRequiredEvidence": 54,
@@ -2407,6 +2585,18 @@
           "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
           "required": true,
           "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "localPath": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "deviceFileName": "generated-grid-pattern.jpg",
+          "purpose": "Native ImagePicker generated grid JPEG fixture.",
+          "present": true,
+          "bytes": 47482,
+          "sha256": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
         }
       ],
       "codePaths": [
@@ -2577,6 +2767,18 @@
           "path": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
           "required": true,
           "purpose": "Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "pixelbeads-cute-cat-webp",
+          "localPath": "docs/test-cases/patterns/pixelbeads-cute-cat.webp",
+          "deviceFileName": "pixelbeads-cute-cat.webp",
+          "purpose": "Native ImagePicker downloaded Pixelbeads WebP fixture.",
+          "present": true,
+          "bytes": 290564,
+          "sha256": "c53b8d988711f0fbdccd914293079568e073940d989240e01a11f1cccedafcb6",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/pixelbeads-cute-cat.webp"
         }
       ],
       "codePaths": [
@@ -2761,6 +2963,38 @@
           "path": "docs/test-cases/ui/web-empty-deltas.xlsx",
           "required": true,
           "purpose": "Generated Excel workbook without importable bead deltas for native empty-import failure validation."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "web-import-deltas",
+          "localPath": "docs/test-cases/ui/web-import-deltas.xlsx",
+          "deviceFileName": "web-import-deltas.xlsx",
+          "purpose": "Native DocumentPicker Excel delta import fixture.",
+          "present": true,
+          "bytes": 16224,
+          "sha256": "3f8587774671db7600168debc71c7c90b3b413c8315fe8dd9630e143694738f1",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-deltas.xlsx"
+        },
+        {
+          "id": "web-missing-amount-deltas",
+          "localPath": "docs/test-cases/ui/web-missing-amount-deltas.xlsx",
+          "deviceFileName": "web-missing-amount-deltas.xlsx",
+          "purpose": "Native DocumentPicker Excel import row-filtering fixture.",
+          "present": true,
+          "bytes": 16333,
+          "sha256": "6854b984b1b63f8a5e8de032920ed6a862dc061fd2cfa44e141194a8cd973890",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-amount-deltas.xlsx"
+        },
+        {
+          "id": "web-empty-deltas",
+          "localPath": "docs/test-cases/ui/web-empty-deltas.xlsx",
+          "deviceFileName": "web-empty-deltas.xlsx",
+          "purpose": "Native DocumentPicker empty Excel import failure fixture.",
+          "present": true,
+          "bytes": 15909,
+          "sha256": "9d08eec22996bb42bfc8ed007d721926ae30dbada1353c596581d1c471b46f30",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-empty-deltas.xlsx"
         }
       ],
       "codePaths": [
@@ -3052,6 +3286,88 @@
           "path": "docs/test-cases/ui/web-incompatible-backup.zip",
           "required": true,
           "purpose": "Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "web-import-backup",
+          "localPath": "docs/test-cases/ui/web-import-backup.zip",
+          "deviceFileName": "web-import-backup.zip",
+          "purpose": "Native DocumentPicker backup ZIP fixture.",
+          "present": true,
+          "bytes": 112594,
+          "sha256": "9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
+        },
+        {
+          "id": "web-incomplete-backup",
+          "localPath": "docs/test-cases/ui/web-incomplete-backup.zip",
+          "deviceFileName": "web-incomplete-backup.zip",
+          "purpose": "Native DocumentPicker incomplete backup ZIP error fixture.",
+          "present": true,
+          "bytes": 239,
+          "sha256": "e8211e75aa4e4fb30724ce8eb8d17e42039af838264721fcbd6b1362ee5f98d4",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip"
+        },
+        {
+          "id": "web-missing-pattern-image-backup",
+          "localPath": "docs/test-cases/ui/web-missing-pattern-image-backup.zip",
+          "deviceFileName": "web-missing-pattern-image-backup.zip",
+          "purpose": "Native DocumentPicker partial pattern-image restore warning fixture.",
+          "present": true,
+          "bytes": 1298,
+          "sha256": "d214b55a699abddca8063582cea8fffaed685070f4a5e48a502c2d08260f3cbd",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip"
+        },
+        {
+          "id": "web-dirty-backup",
+          "localPath": "docs/test-cases/ui/web-dirty-backup.zip",
+          "deviceFileName": "web-dirty-backup.zip",
+          "purpose": "Native DocumentPicker backup sanitization fixture.",
+          "present": true,
+          "bytes": 225035,
+          "sha256": "0065db2d7ff08227db37ef51ae8bc851fd696845c9b563f9d595aaa3772bf3a7",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip"
+        },
+        {
+          "id": "web-invalid-backup",
+          "localPath": "docs/test-cases/ui/web-invalid-backup.zip",
+          "deviceFileName": "web-invalid-backup.zip",
+          "purpose": "Native DocumentPicker unreadable-backup error fixture.",
+          "present": true,
+          "bytes": 16,
+          "sha256": "30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip"
+        },
+        {
+          "id": "web-corrupt-manifest-backup",
+          "localPath": "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
+          "deviceFileName": "web-corrupt-manifest-backup.zip",
+          "purpose": "Native DocumentPicker corrupt manifest error fixture.",
+          "present": true,
+          "bytes": 157,
+          "sha256": "6860b93e3fdd826c357ab74aa7718fc8e5f0862c2a0a45153509adb6118a78a7",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip"
+        },
+        {
+          "id": "web-missing-manifest-backup",
+          "localPath": "docs/test-cases/ui/web-missing-manifest-backup.zip",
+          "deviceFileName": "web-missing-manifest-backup.zip",
+          "purpose": "Native DocumentPicker missing manifest error fixture.",
+          "present": true,
+          "bytes": 141,
+          "sha256": "84a945446b5256baae1949451ffb560465bd18747d6f847cb2838c0d9a8a14fa",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip"
+        },
+        {
+          "id": "web-incompatible-backup",
+          "localPath": "docs/test-cases/ui/web-incompatible-backup.zip",
+          "deviceFileName": "web-incompatible-backup.zip",
+          "purpose": "Native DocumentPicker incompatible backup error fixture.",
+          "present": true,
+          "bytes": 236,
+          "sha256": "70f99027451b743d9517ab5f4ef089492c5ce794571d8fe7ea80b70b9df3d4a6",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip"
         }
       ],
       "codePaths": [
@@ -3454,6 +3770,7 @@
       "category": "native-export",
       "fixtures": [],
       "fixtureDetails": [],
+      "fixtureStagingDetails": [],
       "codePaths": [
         "App.tsx:onExportInventory",
         "App.tsx:onExportBackup",
@@ -3689,6 +4006,28 @@
           "purpose": "Generated backup ZIP fixture for native restore into another account."
         }
       ],
+      "fixtureStagingDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "localPath": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "deviceFileName": "generated-grid-pattern.jpg",
+          "purpose": "Native ImagePicker generated grid JPEG fixture.",
+          "present": true,
+          "bytes": 47482,
+          "sha256": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
+        },
+        {
+          "id": "web-import-backup",
+          "localPath": "docs/test-cases/ui/web-import-backup.zip",
+          "deviceFileName": "web-import-backup.zip",
+          "purpose": "Native DocumentPicker backup ZIP fixture.",
+          "present": true,
+          "bytes": 112594,
+          "sha256": "9096906b278e9cfe712c3afa78ed802f4618b0c2d7833ff9b637b953769c1482",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/web-import-backup.zip"
+        }
+      ],
       "codePaths": [
         "App.tsx busy state",
         "src/lib/patternRecognition.ts:yieldToUI",
@@ -3899,6 +4238,18 @@
           "path": "docs/test-cases/patterns/generated-grid-pattern.jpg",
           "required": true,
           "purpose": "Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15."
+        }
+      ],
+      "fixtureStagingDetails": [
+        {
+          "id": "generated-grid-pattern",
+          "localPath": "docs/test-cases/patterns/generated-grid-pattern.jpg",
+          "deviceFileName": "generated-grid-pattern.jpg",
+          "purpose": "Native ImagePicker generated grid JPEG fixture.",
+          "present": true,
+          "bytes": 47482,
+          "sha256": "b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0",
+          "devicePath": "/sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg"
         }
       ],
       "codePaths": [
@@ -4126,6 +4477,7 @@
           "purpose": "Saved desktop and mobile screenshots for human visual review."
         }
       ],
+      "fixtureStagingDetails": [],
       "codePaths": [
         "docs/test-cases/ui/*.png",
         "docs/test-cases/visual-review-report.json",

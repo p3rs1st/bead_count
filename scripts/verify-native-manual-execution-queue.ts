@@ -32,6 +32,17 @@ type ManualPlan = {
   cases: ManualCase[];
 };
 
+type StagedFixture = {
+  id: string;
+  localPath: string;
+  deviceFileName: string;
+  purpose: string;
+  present: boolean;
+  bytes: number;
+  sha256: string;
+  devicePath: string;
+};
+
 type CaptureEvidenceManifestEntry = {
   command: string;
   label: string;
@@ -74,6 +85,7 @@ const SUGGESTED_CANDIDATE_FILE = "docs/test-cases/manual-native-results.complete
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-execution-queue.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-fixture-staging-report.json",
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-evidence-gaps-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
@@ -100,6 +112,17 @@ const assertUnique = (label: string, values: readonly string[]) => {
 };
 
 const plan = readJson<ManualPlan>("docs/test-cases/manual-native-plan.json");
+const fixtureStagingReport = readJson<{
+  passed: boolean;
+  status: "blocked" | "staged";
+  localFixtures: StagedFixture[];
+  deviceDirectory: string;
+  assessment: {
+    fixturesReadyOnDevice: boolean;
+    result: string;
+  };
+  manualCasesStillRequired: boolean;
+}>("docs/test-cases/native-fixture-staging-report.json");
 const draftReport = readJson<{
   passed: boolean;
   caseCount: number;
@@ -177,6 +200,13 @@ const handoffReport = readJson<{
 
 const requiredCases = plan.cases.filter((manualCase) => manualCase.required);
 assert(requiredCases.length > 0, "native/manual execution queue must have required cases");
+assert.equal(fixtureStagingReport.passed, true, "native/manual execution queue requires fixture staging report to pass");
+assert.equal(
+  fixtureStagingReport.deviceDirectory,
+  "/sdcard/Download/bead-count-test-fixtures",
+  "native/manual execution queue fixture staging target changed",
+);
+assert.equal(fixtureStagingReport.manualCasesStillRequired, true, "fixture staging must not complete native/manual cases");
 assert.equal(draftReport.passed, true, "native/manual draft report must pass before queue generation");
 assert.equal(evidenceGapsReport.passed, true, "native/manual evidence gap report must pass before queue generation");
 assert.equal(handoffReport.passed, true, "native/manual handoff report must pass before queue generation");
@@ -204,6 +234,7 @@ assertUnique(
   plan.fixtures.map((fixture) => fixture.id),
 );
 const fixtureById = new Map(plan.fixtures.map((fixture) => [fixture.id, fixture]));
+const stagedFixtureById = new Map(fixtureStagingReport.localFixtures.map((fixture) => [fixture.id, fixture]));
 assert.deepEqual(
   evidenceGapsReport.caseGaps.map((caseGap) => caseGap.id),
   requiredCaseIds,
@@ -348,6 +379,21 @@ const caseQueue = requiredCases.map((manualCase) => {
     assert(fixture.purpose.length > 0, `${manualCase.id} fixture must include a purpose: ${fixtureId}`);
     return fixture;
   });
+  const fixtureStagingDetails = manualCase.fixtures.flatMap((fixtureId) => {
+    const stagedFixture = stagedFixtureById.get(fixtureId);
+    if (!stagedFixture) {
+      return [];
+    }
+    assert.equal(stagedFixture.localPath, fixtureById.get(fixtureId)?.path, `${manualCase.id} staged fixture path mismatch: ${fixtureId}`);
+    assert(stagedFixture.present, `${manualCase.id} staged fixture must be present locally: ${fixtureId}`);
+    assert(stagedFixture.bytes > 0, `${manualCase.id} staged fixture must be non-empty: ${fixtureId}`);
+    assert.match(stagedFixture.sha256, /^[a-f0-9]{64}$/, `${manualCase.id} staged fixture hash must be sha256: ${fixtureId}`);
+    assert(
+      stagedFixture.devicePath.startsWith(`${fixtureStagingReport.deviceDirectory}/`),
+      `${manualCase.id} staged fixture device path must be under staging directory: ${fixtureId}`,
+    );
+    return [stagedFixture];
+  });
   assert(caseGap, `${manualCase.id} must have an evidence gap entry`);
   assert(handoffCase, `${manualCase.id} must have a handoff entry`);
   assert.deepEqual(allCaptureCommands, handoffCase.draftCaptureCommands, `${manualCase.id} capture commands must match handoff`);
@@ -418,6 +464,7 @@ const caseQueue = requiredCases.map((manualCase) => {
     category: manualCase.category,
     fixtures: manualCase.fixtures,
     fixtureDetails,
+    fixtureStagingDetails,
     codePaths: manualCase.codePaths,
     steps: manualCase.steps,
     expectedResults: manualCase.expectedResults,
@@ -452,6 +499,7 @@ const nextActions = caseQueue.map((manualCase) => ({
   id: manualCase.id,
   category: manualCase.category,
   fixtureDetails: manualCase.fixtureDetails,
+  fixtureStagingDetails: manualCase.fixtureStagingDetails,
   missingEvidenceCount: manualCase.missingEvidenceCount,
   missingRequiredEvidenceCount: manualCase.missingRequiredEvidenceCount,
   missingRequiredStepCount: manualCase.missingRequiredStepCount,
@@ -531,6 +579,16 @@ for (const action of nextActions) {
   assert(action.expectedResultChecklist.length > 0, `${action.id} next action must expose expected-result prompts`);
   assert(action.requiredOutcomeNotes.length > 0, `${action.id} next action must expose outcome-note prompts`);
   assert(action.allCaptureCommands.length > 0, `${action.id} next action must expose all capture commands`);
+  const expectedStagedFixtureIds = action.fixtureDetails.map((fixture) => fixture.id).filter((fixtureId) => stagedFixtureById.has(fixtureId));
+  assert.deepEqual(
+    action.fixtureStagingDetails.map((fixture) => fixture.id),
+    expectedStagedFixtureIds,
+    `${action.id} next action must expose staging details for device-staged fixtures`,
+  );
+  for (const stagedFixture of action.fixtureStagingDetails) {
+    assert(stagedFixture.present && stagedFixture.bytes > 0, `${action.id} next action staged fixture must be local-ready: ${stagedFixture.id}`);
+    assert(stagedFixture.devicePath.startsWith(`${fixtureStagingReport.deviceDirectory}/`), `${action.id} staged fixture device path mismatch`);
+  }
   assert.equal(action.resultEntry.notesTemplate, action.notesTemplate, `${action.id} next action result entry notes template mismatch`);
   assert.equal(
     action.resultEntry.canonicalNotesFile,
@@ -589,6 +647,15 @@ const checklistLines = [
     ...(action.fixtureDetails.length
       ? ["   - Fixtures:", ...action.fixtureDetails.map((fixture) => `     - ${fixture.id}: ${fixture.path} (${fixture.purpose})`)]
       : ["   - Fixtures: none"]),
+    ...(action.fixtureStagingDetails.length
+      ? [
+          "   - Device fixture targets:",
+          ...action.fixtureStagingDetails.map(
+            (fixture) =>
+              `     - ${fixture.id}: ${fixture.devicePath} (${fixture.bytes} bytes, sha256 ${fixture.sha256})`,
+          ),
+        ]
+      : []),
     `   - Missing evidence: ${action.missingEvidenceCount}`,
     `   - Missing E prompts: ${action.missingRequiredEvidenceCount}`,
     `   - Missing S prompts: ${action.missingRequiredStepCount}`,
@@ -628,6 +695,28 @@ const checklistLines = [
   "Run this full command list after preparation to collect every required native/manual capture label. The same per-case commands are also repeated inside `Next Actions` for execution without cross-referencing.",
   "",
   ...buildCommandBlock(allCaptureCommands),
+  "",
+  "## Fixture Staging",
+  "",
+  `Fixture staging status: ${fixtureStagingReport.status}`,
+  `Fixture staging result: ${fixtureStagingReport.assessment.result}`,
+  `Device fixture directory: ${fixtureStagingReport.deviceDirectory}`,
+  `Fixtures ready on device: ${fixtureStagingReport.assessment.fixturesReadyOnDevice ? "yes" : "no"}`,
+  "",
+  ...caseQueue.flatMap((manualCase) => [
+    `### ${manualCase.id}`,
+    "",
+    ...(manualCase.fixtureStagingDetails.length
+      ? manualCase.fixtureStagingDetails.flatMap((fixture) => [
+          `- ${fixture.id}`,
+          `  - Local: ${fixture.localPath}`,
+          `  - Device: ${fixture.devicePath}`,
+          `  - Bytes: ${fixture.bytes}`,
+          `  - SHA-256: ${fixture.sha256}`,
+        ])
+      : ["- No external fixture files required."]),
+    "",
+  ]),
   "",
   "## Result Entry Summary",
   "",
@@ -683,6 +772,15 @@ const checklistLines = [
     `Fixtures: ${manualCase.fixtures.length ? manualCase.fixtures.join(", ") : "none"}`,
     ...(manualCase.fixtureDetails.length
       ? ["Fixture files:", ...manualCase.fixtureDetails.map((fixture) => `- ${fixture.id}: ${fixture.path} (${fixture.purpose})`)]
+      : []),
+    ...(manualCase.fixtureStagingDetails.length
+      ? [
+          "Fixture staging targets:",
+          ...manualCase.fixtureStagingDetails.map(
+            (fixture) =>
+              `- ${fixture.id}: ${fixture.devicePath} (${fixture.bytes} bytes, sha256 ${fixture.sha256})`,
+          ),
+        ]
       : []),
     `Missing evidence: ${manualCase.missingEvidenceCount}`,
     `Capture manifest ready: ${manualCase.captureEvidenceManifestSummary.readyCommandCount}/${manualCase.captureEvidenceManifestSummary.commandCount}`,
