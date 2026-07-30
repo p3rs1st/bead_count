@@ -3542,7 +3542,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await enoughPatternRollbackButton.click();
   await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
   await expect(page.getByText("确认回退「库存充足图纸」？")).toBeVisible();
-  await expect(page.getByText("将恢复 2 色、20 个拼豆；只回退该图纸上次实际扣减的库存。")).toBeVisible();
+  await expect(page.getByText("将恢复该图纸上次实际扣减的库存，预计涉及 2 色。")).toBeVisible();
   await page.getByLabel("取消回退图纸").click();
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
@@ -3555,7 +3555,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("模拟图纸回退保存失败");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
-  await expect(page.getByText("将恢复 2 色、20 个拼豆；只回退该图纸上次实际扣减的库存。")).toBeVisible();
+  await expect(page.getByText("将恢复该图纸上次实际扣减的库存，预计涉及 2 色。")).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(confirmRollbackPatternButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消回退图纸")).not.toHaveAttribute("aria-disabled", "true");
@@ -3627,7 +3627,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 回退").click();
   await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
-  await expect(page.getByText("将恢复 1 色、6 个拼豆；只回退该图纸上次实际扣减的库存。")).toBeVisible();
+  await expect(page.getByText("将恢复该图纸上次实际扣减的库存，预计涉及 1 色。")).toBeVisible();
   await page.getByRole("button", { name: "确认回退图纸库存" }).click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 未扣减")).toBeVisible();
@@ -3682,7 +3682,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("库存不足图纸 删除").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
-  await expect(page.getByText("将删除 1 色、10 个图纸用量；库存数量不会扣减或回退。")).toBeVisible();
+  await expect(page.getByText("将删除 1 色图纸用量；库存数量不会扣减或回退。")).toBeVisible();
   await page.getByLabel("取消删除图纸").click();
   await expect(page.getByLabel("删除图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
@@ -3696,7 +3696,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   await expect(page.getByText("确认删除「库存不足图纸」？")).toBeVisible();
-  await expect(page.getByText("将删除 1 色、10 个图纸用量；库存数量不会扣减或回退。")).toBeVisible();
+  await expect(page.getByText("将删除 1 色图纸用量；库存数量不会扣减或回退。")).toBeVisible();
   await expect(deletePatternButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消删除图纸")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();

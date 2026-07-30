@@ -1362,7 +1362,7 @@ export default function App() {
     if (!deletePatternTarget) {
       return "";
     }
-    return `将删除 ${deletePatternTarget.beads.length} 色、${totalPatternBeads(deletePatternTarget)} 个图纸用量；库存数量不会扣减或回退。`;
+    return `将删除 ${deletePatternTarget.beads.length} 色图纸用量；库存数量不会扣减或回退。`;
   }, [deletePatternTarget]);
   const selectedPatternSummary = useMemo(() => {
     if (!selectedPattern || !canInspectPattern(selectedPattern)) {
@@ -2369,7 +2369,8 @@ export default function App() {
       setPatternActionId((current) => current === pattern.id ? null : current);
       setSelectedPattern((current) => current?.id === pattern.id ? null : current);
       setZoomedPattern((current) => current?.id === pattern.id ? null : current);
-      notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${totalPatternBeads(pattern)} 个图纸用量，库存未改变。`);
+      const patternTotal = await totalPatternsBeadsResponsive([pattern]);
+      notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量，库存未改变。`);
     });
   };
 

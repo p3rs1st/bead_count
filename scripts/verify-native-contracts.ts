@@ -141,7 +141,7 @@ const checks = [
       /onImportPattern[\s\S]*?replacePatternByIdResponsive\(currentAccountData\.patterns, patternId[\s\S]*?replacePatternByIdResponsive\(currentData\.patterns, importedPatternId/.test(appSource) &&
       /deductPattern[\s\S]*?replacePatternByIdResponsive\(currentData\.patterns, pattern\.id[\s\S]*?rollbackPattern[\s\S]*?replacePatternByIdResponsive\(currentData\.patterns, pattern\.id/.test(appSource) &&
       /rerunPatternRecognition[\s\S]*?replacePatternByIdResponsive\(currentAccountData\.patterns, pattern\.id[\s\S]*?replacePatternByIdResponsive\(latestAccountData\.patterns, pattern\.id[\s\S]*?replacePatternByIdResponsive\(currentAccountData\.patterns, pattern\.id, \(\) => pattern\)/.test(appSource) &&
-      /confirmDeletePattern[\s\S]*?removePatternByIdResponsive\(currentData\.patterns, pattern\.id\)/.test(appSource),
+      /confirmDeletePattern[\s\S]*?removePatternByIdResponsive\(currentData\.patterns, pattern\.id\)[\s\S]*?const patternTotal = await totalPatternsBeadsResponsive\(\[pattern\]\)[\s\S]*?notify\('图纸已删除'/.test(appSource),
   },
   {
     name: "manual native verification remains documented",
