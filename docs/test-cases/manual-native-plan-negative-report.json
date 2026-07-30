@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T00:25:56.775Z",
+  "generatedAt": "2026-07-30T00:31:12.457Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "3384ed9f9213b75da78659c9d4ba5727aa022cf27030bc9fa1c01aca110d67dd"
+      "sha256": "80d1fcc50cbc71ee342cfea4f582666446a73414cfb2dd8a807ce8885a6e51be"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "a840002749c7c1ec4658be90416191aefb0b830f7f56cd3aa5726b68c057dd41"
+      "sha256": "48b63cd53bd2028226a78863d51b8af5cd570a5d2038a32cfab1213186f15d30"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 78,
+  "caseCount": 79,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -1300,6 +1300,28 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "human-visual-review passed evidence must include visual-review native screen image or video evidence",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-human-review-missing-reviewed-web-report",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "human-visual-review passed notes Reviewed evidence files must list docs\\/test-cases\\/web-visual-review-report\\.json",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

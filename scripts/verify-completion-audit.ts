@@ -6758,6 +6758,7 @@ const requiredManualNegativeCases = [
   "passed-mp4-status-stale-sha",
   "passed-human-review-without-native-screen",
   "passed-human-review-with-unrelated-native-screen",
+  "passed-human-review-missing-reviewed-web-report",
   "passed-human-review-screenshot-status-missing",
   "passed-human-review-screenshot-status-wrong-output",
   "passed-human-review-screenshot-status-serial-mismatch",

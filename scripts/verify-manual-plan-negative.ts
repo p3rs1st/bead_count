@@ -460,6 +460,7 @@ const makeCaseNotesEvidence = (
   const reviewedEvidence = [
     "Reviewed evidence files:",
     ...BASE_DEVICE_EVIDENCE,
+    ...cleanPassedEvidence,
     `docs/test-cases/native-device-evidence/${caseId}-notes.txt`,
     ...reviewedEvidenceFiles,
   ].join("\n");
@@ -480,6 +481,7 @@ const makeTempCaseNotesEvidence = (
   const reviewedEvidence = [
     "Reviewed evidence files:",
     ...BASE_DEVICE_EVIDENCE,
+    ...cleanPassedEvidence,
     `docs/test-cases/native-device-evidence/${caseId}-notes.txt`,
     ...reviewedEvidenceFiles,
   ].join("\n");
@@ -631,12 +633,21 @@ const makeCleanPassedEvidenceFor = (caseId: string) => {
   if (caseId === "human-visual-review") {
     ensureTemporaryBaseDeviceEvidence();
     const visualReviewScreenEvidence = makeVisualReviewScreenEvidence();
-    const notesEvidence = makeCaseNotesEvidence(caseId, passedNotesByCase[caseId], true, true, visualReviewScreenEvidence);
+    const visualReviewReportEvidence = [
+      "docs/test-cases/visual-review-report.json",
+      "docs/test-cases/web-visual-review-report.json",
+    ];
+    const notesEvidence = makeCaseNotesEvidence(
+      caseId,
+      passedNotesByCase[caseId],
+      true,
+      true,
+      [...visualReviewReportEvidence, ...visualReviewScreenEvidence],
+    );
     return [
       ...BASE_DEVICE_EVIDENCE,
       ...cleanPassedEvidence,
-      "docs/test-cases/visual-review-report.json",
-      "docs/test-cases/web-visual-review-report.json",
+      ...visualReviewReportEvidence,
       notesEvidence,
       ...visualReviewScreenEvidence,
     ];
@@ -1735,7 +1746,10 @@ const negativeCases: NegativeCase[] = [
             ...cleanPassedEvidence,
             "docs/test-cases/visual-review-report.json",
             "docs/test-cases/web-visual-review-report.json",
-            makeCaseNotesEvidence(result.caseId),
+            makeCaseNotesEvidence(result.caseId, passedNotesByCase[result.caseId], true, true, [
+              "docs/test-cases/visual-review-report.json",
+              "docs/test-cases/web-visual-review-report.json",
+            ]),
           ];
         } else {
           result.evidence = makeCleanPassedEvidenceFor(result.caseId);
@@ -1758,13 +1772,43 @@ const negativeCases: NegativeCase[] = [
             ...cleanPassedEvidence,
             "docs/test-cases/visual-review-report.json",
             "docs/test-cases/web-visual-review-report.json",
-            makeCaseNotesEvidence(result.caseId),
+            makeCaseNotesEvidence(result.caseId, passedNotesByCase[result.caseId], true, true, [
+              "docs/test-cases/visual-review-report.json",
+              "docs/test-cases/web-visual-review-report.json",
+            ]),
             makeNativeDeviceImageEvidence("native-zoom-gesture"),
           ];
         } else {
           result.evidence = makeCleanPassedEvidenceFor(result.caseId);
         }
       }
+    },
+  },
+  {
+    id: "passed-human-review-missing-reviewed-web-report",
+    expectedError: /human-visual-review passed notes Reviewed evidence files must list docs\/test-cases\/web-visual-review-report\.json/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "human-visual-review");
+      assert(target, "human-visual-review result must exist");
+      const visualReviewScreenEvidence = makeVisualReviewScreenEvidence();
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        "docs/test-cases/visual-review-report.json",
+        "docs/test-cases/web-visual-review-report.json",
+        makeCaseNotesEvidence(target.caseId, passedNotesByCase[target.caseId], true, true, [
+          "docs/test-cases/visual-review-report.json",
+          ...visualReviewScreenEvidence,
+        ]),
+        ...visualReviewScreenEvidence,
+      ];
     },
   },
   {

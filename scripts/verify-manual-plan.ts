@@ -1083,9 +1083,9 @@ const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
   const reviewedFiles = reviewedEvidenceFileEntries(notesText);
   const notesEvidencePaths = result.evidence.filter((evidencePath) => isCaseNotesEvidencePath(result.caseId, evidencePath));
-  const nativeEvidencePaths = result.evidence.filter(
+  const reviewableEvidencePaths = result.evidence.filter(
     (evidencePath) =>
-      evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && !isCaseNotesEvidencePath(result.caseId, evidencePath),
+      evidencePath.startsWith("docs/test-cases/") && !isCaseNotesEvidencePath(result.caseId, evidencePath),
   );
   const declaredEvidence = new Set(result.evidence);
   for (const notesPath of notesEvidencePaths) {
@@ -1094,7 +1094,7 @@ const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
       `${result.caseId} passed notes Reviewed evidence files must list notes evidence ${notesPath}`,
     );
   }
-  for (const evidencePath of nativeEvidencePaths) {
+  for (const evidencePath of reviewableEvidencePaths) {
     assert(
       reviewedFiles.has(evidencePath),
       `${result.caseId} passed notes Reviewed evidence files must list ${evidencePath}`,
