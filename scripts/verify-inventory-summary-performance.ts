@@ -1,0 +1,136 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type Check = {
+  id: string;
+  requirement: string;
+  evidence: string[];
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "inventory-summary-performance-report.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-inventory-summary-performance.ts",
+  "App.tsx",
+  "scripts/verify-ui-artifacts.ts",
+  "scripts/verify-interaction-feedback.ts",
+] as const;
+
+const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
+
+const appSource = readText("App.tsx");
+const uiArtifactSource = readText("scripts/verify-ui-artifacts.ts");
+const interactionFeedbackSource = readText("scripts/verify-interaction-feedback.ts");
+
+const assertIncludes = (source: string, snippet: string, label: string) => {
+  assert(source.includes(snippet), `${label} is missing snippet: ${snippet}`);
+};
+const assertExcludes = (source: string, snippet: string, label: string) => {
+  assert(!source.includes(snippet), `${label} must not contain snippet: ${snippet}`);
+};
+
+const checks: Check[] = [
+  {
+    id: "single-inventory-summary-pass",
+    requirement: "Always-visible inventory totals, low-stock totals, low-stock rows, and filter counts come from one memoized inventory pass.",
+    evidence: [
+      "summarizeInventory uses one inventory.forEach pass",
+      "activeInventorySummary is memoized by active inventory and low-stock target",
+      "totalBeads, lowStockItems, lowStockTotal, lowStockReplenishTotal, and inventoryFilterCounts read from activeInventorySummary",
+    ],
+  },
+  {
+    id: "mapped-inventory-preview-counts",
+    requirement: "Query, single-edit preview, batch preview, selected-color notices, and pattern detail rows reuse the active inventory count map.",
+    evidence: [
+      "queryInventoryCount uses getMappedInventoryCount(activeInventoryCountMap, queryColor)",
+      "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
+      "selected color and pattern detail rows read inventory count from activeInventoryCountMap",
+    ],
+  },
+  {
+    id: "low-stock-action-reuse",
+    requirement: "The low-stock refill action reuses precomputed low-stock rows instead of filtering and sorting the inventory on button press.",
+    evidence: [
+      "summarizeInventory stores lowStockReplenishRows",
+      "fillLowStockToBatch reads lowStockReplenishRows",
+      "old activeData.inventory.filter(item.count < lowStockTarget) action path is absent",
+    ],
+  },
+  {
+    id: "export-total-reuse",
+    requirement: "Inventory and backup export completion messages reuse the memoized total bead count.",
+    evidence: [
+      "export completion messages use totalBeads",
+      "old export-local inventoryTotal reductions are absent",
+    ],
+  },
+  {
+    id: "verifier-contracts-updated",
+    requirement: "Existing UI and interaction verifiers pin the optimized inventory summary paths.",
+    evidence: [
+      "verify-ui-artifacts expects totalBeads and mapped inventory count snippets",
+      "verify-interaction-feedback expects mapped inventory count snippets",
+    ],
+  },
+];
+
+assertIncludes(appSource, "const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget: number) =>", "inventory summary helper");
+assertIncludes(appSource, "inventory.forEach((item) => {", "inventory summary helper");
+assertIncludes(appSource, "summary.totalBeads += item.count;", "inventory summary helper");
+assertIncludes(appSource, "summary.filterCounts.empty += 1;", "inventory summary helper");
+assertIncludes(appSource, "summary.filterCounts.low += 1;", "inventory summary helper");
+assertIncludes(appSource, "summary.filterCounts.enough += 1;", "inventory summary helper");
+assertIncludes(appSource, "summary.lowStockReplenishRows.push(item);", "inventory summary helper");
+assertIncludes(appSource, "const activeInventorySummary = useMemo(", "active inventory summary");
+assertIncludes(appSource, "() => summarizeInventory(activeData.inventory, lowStockTarget)", "active inventory summary");
+assertIncludes(appSource, "const totalBeads = activeInventorySummary.totalBeads;", "active inventory summary");
+assertIncludes(appSource, "const lowStockItems = activeInventorySummary.lowStockItems;", "active inventory summary");
+assertIncludes(appSource, "const lowStockTotal = activeInventorySummary.lowStockTotal;", "active inventory summary");
+assertIncludes(appSource, "const lowStockReplenishTotal = activeInventorySummary.lowStockReplenishTotal;", "active inventory summary");
+assertIncludes(appSource, "const lowStockReplenishRows = activeInventorySummary.lowStockReplenishRows;", "active inventory summary");
+assertIncludes(appSource, "const inventoryFilterCounts = activeInventorySummary.filterCounts;", "active inventory summary");
+assertIncludes(appSource, "const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;", "mapped inventory preview counts");
+assertIncludes(appSource, "const current = getMappedInventoryCount(activeInventoryCountMap, delta);", "mapped inventory preview counts");
+assertIncludes(appSource, "const previousTotal = totalBeads;", "inventory preview totals");
+assertIncludes(appSource, "notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');", "mapped selected color notice");
+assertIncludes(appSource, "const lowStockRows = lowStockReplenishRows;", "low stock action reuse");
+assertIncludes(appSource, "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆。`,", "export total reuse");
+assertIncludes(appSource, "message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆、${activeData.patterns.length} 张图纸、${patternTotal} 个图纸用量。`,", "backup export total reuse");
+assertIncludes(appSource, "const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);", "mapped pattern detail counts");
+assertExcludes(appSource, "activeData.inventory.reduce((sum, item) => sum + item.count, 0)", "repeated inventory total reductions");
+assertExcludes(appSource, "activeData.inventory.filter((item) => item.count <= lowStockTarget)", "repeated low-stock filter");
+assertExcludes(appSource, "activeData.inventory.filter((item) => item.count < lowStockTarget)", "repeated low-stock refill filter");
+assertExcludes(appSource, "getInventoryCount(activeData.inventory, delta)", "batch preview inventory scan");
+assertExcludes(appSource, "getInventoryCount(activeData.inventory, { mard, coco })", "selected color inventory scan");
+assertExcludes(appSource, "totalInventoryBeads(activeData.inventory)", "preview total inventory scan");
+assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
+assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "UI artifact verifier optimized snippet");
+assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  checks,
+  checkedSnippetCount: 33,
+  limitation:
+    "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
+};
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log(`Inventory summary performance verification passed: ${checks.length} checks.`);

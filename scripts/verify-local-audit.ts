@@ -25,6 +25,7 @@ const sourceSnapshotPaths = [
   "docs/verification.md",
   "package.json",
   "scripts/verify-pattern-summary-performance.ts",
+  "scripts/verify-inventory-summary-performance.ts",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
@@ -99,6 +100,12 @@ const steps: Step[] = [
     command: "npm run test:pattern-summary-performance",
     purpose: "Verify always-visible pattern availability summaries avoid repeated inventory scans.",
     requiredArtifacts: ["docs/test-cases/pattern-summary-performance-report.json"],
+  },
+  {
+    id: "inventory-summary-performance",
+    command: "npm run test:inventory-summary-performance",
+    purpose: "Verify always-visible inventory summaries and previews avoid repeated inventory scans.",
+    requiredArtifacts: ["docs/test-cases/inventory-summary-performance-report.json"],
   },
   {
     id: "ui-artifacts",

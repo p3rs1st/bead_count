@@ -242,6 +242,48 @@ const inventoryMatchesFilter = (count: number, filter: InventoryFilter, lowStock
   return true;
 };
 
+const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget: number) => {
+  const summary = {
+    totalBeads: 0,
+    lowStockTotal: 0,
+    lowStockReplenishTotal: 0,
+    lowStockItems: [] as AccountData['inventory'],
+    lowStockReplenishRows: [] as AccountData['inventory'],
+    filterCounts: {
+      all: inventory.length,
+      empty: 0,
+      low: 0,
+      enough: 0,
+    } as Record<InventoryFilter, number>,
+  };
+
+  inventory.forEach((item) => {
+    summary.totalBeads += item.count;
+    if (inventoryMatchesFilter(item.count, 'empty', lowStockTarget)) {
+      summary.filterCounts.empty += 1;
+    } else if (inventoryMatchesFilter(item.count, 'low', lowStockTarget)) {
+      summary.filterCounts.low += 1;
+    } else {
+      summary.filterCounts.enough += 1;
+    }
+    if (item.count <= lowStockTarget) {
+      summary.lowStockTotal += 1;
+      summary.lowStockReplenishTotal += Math.max(0, lowStockTarget - item.count);
+      summary.lowStockItems.push(item);
+      if (item.count < lowStockTarget) {
+        summary.lowStockReplenishRows.push(item);
+      }
+    }
+  });
+
+  summary.lowStockItems = summary.lowStockItems
+    .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right))
+    .slice(0, 6);
+  summary.lowStockReplenishRows = summary.lowStockReplenishRows
+    .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right));
+  return summary;
+};
+
 const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: number) =>
   inventory.reduce(
     (summary, item) => {
@@ -759,10 +801,27 @@ export default function App() {
     () => buildInventoryCountMap(activeData.inventory),
     [activeData.inventory],
   );
-  const totalBeads = useMemo(
-    () => activeData.inventory.reduce((sum, item) => sum + item.count, 0),
-    [activeData.inventory],
+  const parsedLowStockTarget = Number(lowStockTargetText);
+  const integerLowStockTarget = Math.trunc(parsedLowStockTarget);
+  const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
+  const lowStockTargetInputInvalid =
+    hasLowStockTargetInput && (!Number.isFinite(parsedLowStockTarget) || !Number.isInteger(parsedLowStockTarget) || integerLowStockTarget <= 0);
+  const lowStockTarget =
+    !lowStockTargetInputInvalid && hasLowStockTargetInput
+      ? integerLowStockTarget
+      : defaultLowStockTarget;
+  const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);
+  const activeInventorySummary = useMemo(
+    () => summarizeInventory(activeData.inventory, lowStockTarget),
+    [activeData.inventory, lowStockTarget],
   );
+  const totalBeads = activeInventorySummary.totalBeads;
+  const lowStockItems = activeInventorySummary.lowStockItems;
+  const lowStockTotal = activeInventorySummary.lowStockTotal;
+  const hiddenLowStockCount = Math.max(0, lowStockTotal - lowStockItems.length);
+  const lowStockReplenishTotal = activeInventorySummary.lowStockReplenishTotal;
+  const lowStockReplenishRows = activeInventorySummary.lowStockReplenishRows;
+  const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
     [activeData.patterns, activeInventoryCountMap],
@@ -791,50 +850,6 @@ export default function App() {
       accessibilityLabel: `${state?.accounts.length ?? 0} 个账号`,
     },
   };
-  const parsedLowStockTarget = Number(lowStockTargetText);
-  const integerLowStockTarget = Math.trunc(parsedLowStockTarget);
-  const hasLowStockTargetInput = Boolean(lowStockTargetText.trim());
-  const lowStockTargetInputInvalid =
-    hasLowStockTargetInput && (!Number.isFinite(parsedLowStockTarget) || !Number.isInteger(parsedLowStockTarget) || integerLowStockTarget <= 0);
-  const lowStockTarget =
-    !lowStockTargetInputInvalid && hasLowStockTargetInput
-      ? integerLowStockTarget
-      : defaultLowStockTarget;
-  const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);
-  const lowStockItems = useMemo(
-    () => activeData.inventory
-      .filter((item) => item.count <= lowStockTarget)
-      .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right))
-      .slice(0, 6),
-    [activeData.inventory, lowStockTarget],
-  );
-  const lowStockTotal = useMemo(
-    () => activeData.inventory.filter((item) => item.count <= lowStockTarget).length,
-    [activeData.inventory, lowStockTarget],
-  );
-  const hiddenLowStockCount = Math.max(0, lowStockTotal - lowStockItems.length);
-  const lowStockReplenishTotal = useMemo(
-    () => activeData.inventory.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0),
-    [activeData.inventory, lowStockTarget],
-  );
-  const inventoryFilterCounts = useMemo(() => {
-    const counts: Record<InventoryFilter, number> = {
-      all: activeData.inventory.length,
-      empty: 0,
-      low: 0,
-      enough: 0,
-    };
-    activeData.inventory.forEach((item) => {
-      if (inventoryMatchesFilter(item.count, 'empty', lowStockTarget)) {
-        counts.empty += 1;
-      } else if (inventoryMatchesFilter(item.count, 'low', lowStockTarget)) {
-        counts.low += 1;
-      } else {
-        counts.enough += 1;
-      }
-    });
-    return counts;
-  }, [activeData.inventory, lowStockTarget]);
   const inventorySearchTerm = inventorySearch.trim();
   const normalizedInventoryMardSearch = normalizeMardCode(inventorySearchTerm);
   const normalizedInventoryCocoSearch = normalizeCocoCode(inventorySearchTerm);
@@ -1118,11 +1133,6 @@ export default function App() {
   };
 
   const queryColor = findPaletteColorByMard(queryMard) ?? findPaletteColorByCoco(queryCoco);
-  const queryInventoryItem = queryColor
-    ? activeData.inventory.find((item) =>
-      normalizeMardCode(item.mard) === queryColor.mard || normalizeCocoCode(item.coco) === queryColor.coco,
-    )
-    : null;
   const hasQueryInput = Boolean(queryMard.trim() || queryCoco.trim());
   const queryResultLabel = queryColor
     ? `${queryColor.mard} / ${queryColor.coco}`
@@ -1135,9 +1145,9 @@ export default function App() {
       queryCoco.trim() ? `COCO ${queryCoco.trim()}` : '',
     ].filter(Boolean).join(' · ')}`
     : '';
-  const queryResultCount = queryColor ? String(queryInventoryItem?.count ?? 0) : '-';
-  const queryReplenishAmount = queryColor ? Math.max(0, lowStockTarget - (queryInventoryItem?.count ?? 0)) : 0;
-  const queryInventoryCount = queryInventoryItem?.count ?? 0;
+  const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;
+  const queryResultCount = queryColor ? String(queryInventoryCount) : '-';
+  const queryReplenishAmount = queryColor ? Math.max(0, lowStockTarget - queryInventoryCount) : 0;
   const queryResultStatus = queryColor
     ? queryInventoryCount < lowStockTarget
       ? `低库存 · 建议补到 ${lowStockTarget} 个 · 需补 ${queryReplenishAmount}`
@@ -1185,11 +1195,8 @@ export default function App() {
     if (!delta || !String(singleDelta).trim()) {
       return null;
     }
-    const current = activeData.inventory.find((item) =>
-      normalizeMardCode(item.mard) === normalizeMardCode(delta.mard) ||
-      normalizeCocoCode(item.coco) === normalizeCocoCode(delta.coco),
-    )?.count ?? 0;
-    const previousTotal = totalInventoryBeads(activeData.inventory);
+    const current = getMappedInventoryCount(activeInventoryCountMap, delta);
+    const previousTotal = totalBeads;
     const next = Math.max(0, current + delta.delta);
     return {
       code: displayCode(delta.mard, delta.coco),
@@ -1199,7 +1206,7 @@ export default function App() {
       previousTotal,
       nextTotal: previousTotal + next - current,
     };
-  }, [activeData.inventory, singleMard, singleCoco, singleDelta]);
+  }, [activeInventoryCountMap, singleMard, singleCoco, singleDelta, totalBeads]);
   const hasSingleEditInput = Boolean(singleMard.trim() || singleCoco.trim() || singleDelta.trim());
   const patternAction = activeData.patterns.find((pattern) => pattern.id === patternActionId) ?? null;
   const rollbackPatternTarget = activeData.patterns.find((pattern) => pattern.id === rollbackPatternId) ?? null;
@@ -1451,14 +1458,14 @@ export default function App() {
       .filter((delta) => delta.delta !== 0)
       .sort(compareInventoryByMard)
       .map((delta) => {
-        const current = getInventoryCount(activeData.inventory, delta);
+        const current = getMappedInventoryCount(activeInventoryCountMap, delta);
         return {
           ...delta,
           current,
           next: Math.max(0, current + delta.delta),
         };
       });
-    const previousTotal = totalInventoryBeads(activeData.inventory);
+    const previousTotal = totalBeads;
     const actualTotalDelta = impactRows.reduce((sum, item) => sum + item.next - item.current, 0);
     return {
       ...preview,
@@ -1472,7 +1479,7 @@ export default function App() {
       previousTotal,
       nextTotal: previousTotal + actualTotalDelta,
     };
-  }, [activeData.inventory, batchCodes, batchDelta]);
+  }, [activeInventoryCountMap, batchCodes, batchDelta, totalBeads]);
   const hasBatchInput = Boolean(batchCodes.trim() || batchDelta.trim());
 
   const onBatchApply = async () => {
@@ -1585,7 +1592,7 @@ export default function App() {
     setSingleCoco(normalizedCoco);
     setQueryMard(normalizedMard);
     setQueryCoco(normalizedCoco);
-    notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getInventoryCount(activeData.inventory, { mard, coco })} 个`, 'info');
+    notify('已选择颜色', `${displayCode(mard, coco)} · 当前库存 ${getMappedInventoryCount(activeInventoryCountMap, { mard, coco })} 个`, 'info');
   };
 
   const editPatternBeadInventory = (mard: string, coco: string) => {
@@ -1664,9 +1671,7 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    const lowStockRows = activeData.inventory
-      .filter((item) => item.count < lowStockTarget)
-      .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right));
+    const lowStockRows = lowStockReplenishRows;
     if (!lowStockRows.length) {
       notify('库存已充足', `没有低于 ${lowStockTarget} 个的颜色。`, 'info');
       return;
@@ -2220,7 +2225,6 @@ export default function App() {
       notify('无法导出备份', '当前没有可用账号，请先创建或切换账号。', 'error');
       return;
     }
-    const inventoryTotal = activeData.inventory.reduce((sum, item) => sum + item.count, 0);
     const patternTotal = totalPatternsBeads(activeData.patterns);
     await runBusy(
       '导出数据',
@@ -2235,7 +2239,7 @@ export default function App() {
       {
         kind: 'success',
         title: '导出完整数据备份完成',
-        message: `已导出 ${activeData.inventory.length} 色、${inventoryTotal} 个拼豆、${activeData.patterns.length} 张图纸、${patternTotal} 个图纸用量。`,
+        message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆、${activeData.patterns.length} 张图纸、${patternTotal} 个图纸用量。`,
       },
     );
   };
@@ -2244,7 +2248,6 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    const inventoryTotal = activeData.inventory.reduce((sum, item) => sum + item.count, 0);
     await runBusy(
       '导出库存',
       async () => {
@@ -2258,7 +2261,7 @@ export default function App() {
       {
         kind: 'success',
         title: '导出库存 Excel 完成',
-        message: `已导出 ${activeData.inventory.length} 色、${inventoryTotal} 个拼豆。`,
+        message: `已导出 ${activeData.inventory.length} 色、${totalBeads} 个拼豆。`,
       },
     );
   };
@@ -3917,10 +3920,7 @@ export default function App() {
               </View>
             ) : null}
             {selectedPattern ? sortPatternBeadsByMard(selectedPattern.beads).map((bead) => {
-              const inventoryCount = activeData.inventory.find((item) =>
-                normalizeMardCode(item.mard) === normalizeMardCode(bead.mard) ||
-                normalizeCocoCode(item.coco) === normalizeCocoCode(bead.coco),
-              )?.count ?? 0;
+              const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);
               const missing = Math.max(0, bead.count - inventoryCount);
               return (
                 <View key={`${bead.key}_${bead.count}`} style={styles.listItem}>

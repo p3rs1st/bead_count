@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-07-30T08:01:12.502Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-inventory-summary-performance.ts",
+      "sha256": "f2e894de051367f2331b16b44a38c5d76745c34cf6f096827a015eb5deecf164"
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "2d00f8b4d20a887fbd4a6818cfe69294002ed3faa2afcbf9e198e4584b1ebf7d"
+    },
+    {
+      "file": "scripts/verify-ui-artifacts.ts",
+      "sha256": "3137d7669aef54aa0817697559d312ebdbe9df67c11601eb4bbdc30f0d535c9e"
+    },
+    {
+      "file": "scripts/verify-interaction-feedback.ts",
+      "sha256": "72db02a47d48393b5a2401f576bdac063ddc7b91c89d5dff492b401262dca054"
+    }
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "id": "single-inventory-summary-pass",
+      "requirement": "Always-visible inventory totals, low-stock totals, low-stock rows, and filter counts come from one memoized inventory pass.",
+      "evidence": [
+        "summarizeInventory uses one inventory.forEach pass",
+        "activeInventorySummary is memoized by active inventory and low-stock target",
+        "totalBeads, lowStockItems, lowStockTotal, lowStockReplenishTotal, and inventoryFilterCounts read from activeInventorySummary"
+      ]
+    },
+    {
+      "id": "mapped-inventory-preview-counts",
+      "requirement": "Query, single-edit preview, batch preview, selected-color notices, and pattern detail rows reuse the active inventory count map.",
+      "evidence": [
+        "queryInventoryCount uses getMappedInventoryCount(activeInventoryCountMap, queryColor)",
+        "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
+        "selected color and pattern detail rows read inventory count from activeInventoryCountMap"
+      ]
+    },
+    {
+      "id": "low-stock-action-reuse",
+      "requirement": "The low-stock refill action reuses precomputed low-stock rows instead of filtering and sorting the inventory on button press.",
+      "evidence": [
+        "summarizeInventory stores lowStockReplenishRows",
+        "fillLowStockToBatch reads lowStockReplenishRows",
+        "old activeData.inventory.filter(item.count < lowStockTarget) action path is absent"
+      ]
+    },
+    {
+      "id": "export-total-reuse",
+      "requirement": "Inventory and backup export completion messages reuse the memoized total bead count.",
+      "evidence": [
+        "export completion messages use totalBeads",
+        "old export-local inventoryTotal reductions are absent"
+      ]
+    },
+    {
+      "id": "verifier-contracts-updated",
+      "requirement": "Existing UI and interaction verifiers pin the optimized inventory summary paths.",
+      "evidence": [
+        "verify-ui-artifacts expects totalBeads and mapped inventory count snippets",
+        "verify-interaction-feedback expects mapped inventory count snippets"
+      ]
+    }
+  ],
+  "checkedSnippetCount": 33,
+  "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
+}

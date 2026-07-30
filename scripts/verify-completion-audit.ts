@@ -202,6 +202,12 @@ const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "App.tsx",
   "tests/web-ui.spec.ts",
 ] as const;
+const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
+  "scripts/verify-inventory-summary-performance.ts",
+  "App.tsx",
+  "scripts/verify-ui-artifacts.ts",
+  "scripts/verify-interaction-feedback.ts",
+] as const;
 const expectedUiArtifactSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
   "App.tsx",
@@ -220,6 +226,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "docs/verification.md",
   "package.json",
   "scripts/verify-pattern-summary-performance.ts",
+  "scripts/verify-inventory-summary-performance.ts",
   "scripts/verify-interaction-feedback.ts",
   "scripts/verify-interactive-accessibility.ts",
   "scripts/verify-test-evidence-integrity.ts",
@@ -245,6 +252,7 @@ const expectedLocalAuditSteps = [
   { id: "core", command: "npm run test:core" },
   { id: "recognition-responsiveness", command: "npm run test:recognition-responsiveness" },
   { id: "pattern-summary-performance", command: "npm run test:pattern-summary-performance" },
+  { id: "inventory-summary-performance", command: "npm run test:inventory-summary-performance" },
   { id: "ui-artifacts", command: "npm run test:ui-artifacts" },
   { id: "visual-review", command: "npm run test:visual-review" },
   { id: "web-visual-review", command: "npm run test:web-visual-review" },
@@ -945,7 +953,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["导出库存", "生成库存表", "准备库存文件", "保存库存文件", "分享库存文件"],
     disabledControl: "导出库存 Excel",
     completionFeedback: "导出库存 Excel 完成",
-    sourceCheckCount: 15,
+    sourceCheckCount: 14,
   },
   {
     id: "inventory-mutating-actions",
@@ -1596,6 +1604,7 @@ const requiredFiles = [
   "scripts/verify-core.ts",
   "scripts/verify-recognition-responsiveness.ts",
   "scripts/verify-pattern-summary-performance.ts",
+  "scripts/verify-inventory-summary-performance.ts",
   "scripts/verify-local-audit.ts",
   "scripts/verify-web-ui-run.ts",
   "scripts/verify-ui-artifacts.ts",
@@ -1637,6 +1646,7 @@ const requiredFiles = [
   "docs/test-cases/core-report.json",
   "docs/test-cases/recognition-responsiveness-report.json",
   "docs/test-cases/pattern-summary-performance-report.json",
+  "docs/test-cases/inventory-summary-performance-report.json",
   "docs/test-cases/local-audit-report.json",
   "docs/test-cases/web-ui-run-report.json",
   "docs/test-cases/ui-artifact-report.json",
@@ -1844,6 +1854,17 @@ const recognitionResponsivenessReport = JSON.parse(readText("docs/test-cases/rec
   limitation: string;
 };
 const patternSummaryPerformanceReport = JSON.parse(readText("docs/test-cases/pattern-summary-performance-report.json")) as {
+  passed: boolean;
+  sourceSnapshots: SourceSnapshot[];
+  checks: Array<{
+    id: string;
+    requirement: string;
+    evidence: string[];
+  }>;
+  checkedSnippetCount: number;
+  limitation: string;
+};
+const inventorySummaryPerformanceReport = JSON.parse(readText("docs/test-cases/inventory-summary-performance-report.json")) as {
   passed: boolean;
   sourceSnapshots: SourceSnapshot[];
   checks: Array<{
@@ -4116,6 +4137,37 @@ assert(
     patternSummaryPerformanceReport.limitation,
   ),
   "pattern summary performance limitation must keep native runtime gap explicit",
+);
+assert.equal(inventorySummaryPerformanceReport.passed, true, "inventory summary performance report must pass");
+assertSourceSnapshotsCurrent(
+  "inventory summary performance report",
+  inventorySummaryPerformanceReport.sourceSnapshots,
+  expectedInventorySummaryPerformanceSourceSnapshotFiles,
+);
+assert.deepEqual(
+  inventorySummaryPerformanceReport.checks.map((check) => check.id),
+  [
+    "single-inventory-summary-pass",
+    "mapped-inventory-preview-counts",
+    "low-stock-action-reuse",
+    "export-total-reuse",
+    "verifier-contracts-updated",
+  ],
+  "inventory summary performance check list changed unexpectedly",
+);
+assert(
+  inventorySummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
+  "inventory summary performance checks must include requirement text and evidence",
+);
+assert(
+  inventorySummaryPerformanceReport.checkedSnippetCount >= 30,
+  "inventory summary performance report must pin the inventory summary implementation with source snippets",
+);
+assert(
+  /does not measure native frame timing or replace real-device responsiveness observation/.test(
+    inventorySummaryPerformanceReport.limitation,
+  ),
+  "inventory summary performance limitation must keep native runtime gap explicit",
 );
 assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
 assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
@@ -9880,6 +9932,7 @@ const report = {
       core: coreReport.sourceSnapshots,
       recognitionResponsiveness: recognitionResponsivenessReport.sourceSnapshots,
       patternSummaryPerformance: patternSummaryPerformanceReport.sourceSnapshots,
+      inventorySummaryPerformance: inventorySummaryPerformanceReport.sourceSnapshots,
       webUiRun: webUiRunReport.sourceSnapshots,
       uiArtifacts: uiArtifactReport.sourceSnapshots,
       interactionFeedback: interactionFeedbackReport.sourceSnapshots,
@@ -9947,6 +10000,11 @@ const report = {
       checks: recognitionResponsivenessReport.checks,
       recognitionMethods: recognitionResponsivenessReport.recognitionMethods,
       limitation: recognitionResponsivenessReport.limitation,
+    },
+    inventorySummaryPerformance: {
+      checks: inventorySummaryPerformanceReport.checks,
+      checkedSnippetCount: inventorySummaryPerformanceReport.checkedSnippetCount,
+      limitation: inventorySummaryPerformanceReport.limitation,
     },
     webUiRun: {
       command: webUiRunReport.command,
