@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T14:45:27.983Z",
+  "generatedAt": "2026-07-30T14:55:30.725Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "d8c27832ec6950b261f92777b2dfcf5c981d8cbd84e74f81dd306a4a144b0357"
+      "sha256": "a667de7a90d1ec4f6af4d704e6d300b29aa00dbea7f09fccac35a2d5776f6cf6"
     },
     {
       "file": "App.tsx",
-      "sha256": "a3adb6ad0874659703aa676f3967f047c77ff55c0b17f6d91aa98998e268bb71"
+      "sha256": "5f9a8735172322cabe1717938e824e14f296214fcdc036d5484fd4bf8984a11d"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a8cea2f1974a380e6b41276c7f8ee4f4b72b5d847de1516929c07f57852be9e0"
+      "sha256": "5a4cd53c1f7451e8b02653cf421a881b7141656a0089c4c55b3612cd7f2c2e17"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
@@ -41,6 +41,7 @@
         "queryPatternDemand keeps only preview rows instead of sorting and storing the full matched pattern list",
         "singlePreview and batchPreview use getMappedInventoryCount instead of getInventoryCount(activeData.inventory, ...)",
         "batchPreview keeps only visible impact preview rows while preserving hidden and total deltas",
+        "batchPreview parses only the preview line window while the apply path keeps responsive full parsing",
         "selected color and pattern detail rows read inventory count from activeInventoryCountMap"
       ]
     },
@@ -72,6 +73,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 78,
+  "checkedSnippetCount": 83,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

@@ -42,6 +42,7 @@ type BatchPreview = {
   ignored: number;
   firstIgnoredLine: string;
   invalidSharedAmount: boolean;
+  truncatedLineCount: number;
 };
 type BatchPreviewImpactRow = BeadDelta & {
   current: number;
@@ -871,22 +872,26 @@ const parseBatchLine = (line: string, sharedAmount: number | null) => {
   return buildBeadDelta(first, second, Number(third));
 };
 
+const batchPreviewLineLimit = 300;
 const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPreview => {
   const sharedAmountValue = sharedAmountText.trim();
   const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
   const lines = codes.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+  const previewLines = lines.slice(0, batchPreviewLineLimit);
+  const truncatedLineCount = Math.max(0, lines.length - previewLines.length);
   if (
     sharedAmount !== null &&
     (!Number.isFinite(sharedAmount) || !Number.isInteger(sharedAmount) || sharedAmount === 0)
   ) {
     return {
       deltas: [],
-      ignored: lines.length,
+      ignored: previewLines.length,
       firstIgnoredLine: lines[0] ?? '',
       invalidSharedAmount: true,
+      truncatedLineCount,
     };
   }
-  return lines.reduce<BatchPreview>((preview, line) => {
+  return previewLines.reduce<BatchPreview>((preview, line) => {
     const delta = parseBatchLine(line, sharedAmount);
     if (delta) {
       preview.deltas.push(delta);
@@ -902,6 +907,7 @@ const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPrevie
     ignored: 0,
     firstIgnoredLine: '',
     invalidSharedAmount: false,
+    truncatedLineCount,
   });
 };
 const batchApplyParseYieldInterval = 200;
@@ -920,6 +926,7 @@ const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: stri
       ignored: lines.length,
       firstIgnoredLine: lines[0] ?? '',
       invalidSharedAmount: true,
+      truncatedLineCount: 0,
     };
   }
   const preview: BatchPreview = {
@@ -927,6 +934,7 @@ const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: stri
     ignored: 0,
     firstIgnoredLine: '',
     invalidSharedAmount: false,
+    truncatedLineCount: 0,
   };
   for (let index = 0; index < lines.length; index += 1) {
     if (index > 0 && index % batchApplyParseYieldInterval === 0) {
@@ -3653,6 +3661,11 @@ export default function App() {
                 {batchPreview.ignored ? (
                   <Text style={styles.itemMeta}>
                     已忽略 {batchPreview.ignored} 行{batchPreview.firstIgnoredLine ? ` · ${batchPreview.firstIgnoredLine}` : ''}
+                  </Text>
+                ) : null}
+                {batchPreview.truncatedLineCount ? (
+                  <Text style={styles.itemMeta}>
+                    预览仅统计前 {batchPreviewLineLimit} 行，还有 {batchPreview.truncatedLineCount} 行会在应用时完整解析。
                   </Text>
                 ) : null}
                 {batchPreview.count ? (
