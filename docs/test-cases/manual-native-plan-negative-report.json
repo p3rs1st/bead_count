@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-29T23:54:57.959Z",
+  "generatedAt": "2026-07-30T00:01:40.474Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "442023dc76127f5ec960354980170e3af298756dbafe233c0f326a6950c25c51"
+      "sha256": "9f391a38a25bed9d258a720ddc5d471822d99c1281334ecd2ab1a3269b952894"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "d3368f0403709d61d71ad7407339870573eaa88deb9f9739c3f6a6acf6b952b5"
+      "sha256": "ae3fb3de262a9ae3b36e45bdce98d594d601e01e9e6b6495757309cea6689a6c"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 72,
+  "caseCount": 73,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1334:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1344:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -1586,6 +1586,28 @@
       "exitCode": 1,
       "signal": null,
       "expectedError": "passed notes Reviewed evidence files must list docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-detail\\.png",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-notes-reviewed-undeclared-evidence",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed notes Reviewed evidence files must not list undeclared evidence docs\\/test-cases\\/native-device-evidence\\/native-pattern-generated-grid-unlisted\\.png",
       "stdoutTail": [
         "> bead_count@1.0.0 test:manual-plan",
         "> tsx scripts/verify-manual-plan.ts"

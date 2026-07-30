@@ -1070,10 +1070,20 @@ const assertPassedReviewedEvidenceFilesCoverage = (result: ManualResult) => {
     (evidencePath) =>
       evidencePath.startsWith(`${DEVICE_EVIDENCE_DIR}/`) && !isCaseNotesEvidencePath(result.caseId, evidencePath),
   );
+  const declaredEvidence = new Set(result.evidence);
   for (const evidencePath of nativeEvidencePaths) {
     assert(
       reviewedFiles.has(evidencePath),
       `${result.caseId} passed notes Reviewed evidence files must list ${evidencePath}`,
+    );
+  }
+  for (const reviewedFile of reviewedFiles) {
+    if (!reviewedFile.startsWith(`${DEVICE_EVIDENCE_DIR}/`)) {
+      continue;
+    }
+    assert(
+      declaredEvidence.has(reviewedFile),
+      `${result.caseId} passed notes Reviewed evidence files must not list undeclared evidence ${reviewedFile}`,
     );
   }
 };
