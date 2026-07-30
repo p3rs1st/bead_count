@@ -2185,6 +2185,8 @@ export default function App() {
   const normalizedAccountMardSearch = normalizeMardCode(accountSearchTerm);
   const normalizedAccountCocoSearch = normalizeCocoCode(accountSearchTerm);
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
+  const isAccountSearchClearDisabled = !hasAccountSearch || isBusy;
+  const isAccountNameClearDisabled = !accountName.trim() || isBusy;
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const filteredAccounts = useMemo(
     () => buildFilteredAccountRows(
@@ -4641,14 +4643,14 @@ export default function App() {
                 autoCorrect={false}
               />
               <Pressable
-                style={[styles.compactSecondaryButton, (!hasAccountSearch || isBusy) && styles.disabledButton]}
-                disabled={!hasAccountSearch || isBusy}
+                style={[styles.compactSecondaryButton, isAccountSearchClearDisabled && styles.disabledButton]}
+                disabled={isAccountSearchClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="清空账号搜索"
-                accessibilityState={{ disabled: !hasAccountSearch || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isAccountSearchClearDisabled, busy: isBusy }}
                 onPress={clearAccountSearch}
               >
-                <Text style={[styles.compactSecondaryButtonText, (!hasAccountSearch || isBusy) && styles.disabledButtonText]}>清空</Text>
+                <Text style={[styles.compactSecondaryButtonText, isAccountSearchClearDisabled && styles.disabledButtonText]}>清空</Text>
               </Pressable>
             </View>
             <Text style={styles.inventorySummaryText} accessibilityLabel="当前账号搜索摘要">
@@ -4677,7 +4679,8 @@ export default function App() {
               isAccountDeleteDisabled,
             }) => {
               const isEditing = editingAccountId === account.id;
-              const isRenameSaveDisabled = !editingAccountName.trim() || isBusy;
+              const isRenameClearDisabled = !editingAccountName.trim() || isBusy;
+              const isRenameSaveDisabled = isRenameClearDisabled;
               return (
                 <View
                   key={account.id}
@@ -4698,14 +4701,14 @@ export default function App() {
                           autoFocus
                         />
                         <Pressable
-                          style={[styles.compactSecondaryButton, (!editingAccountName.trim() || isBusy) && styles.disabledButton]}
-                          disabled={!editingAccountName.trim() || isBusy}
+                          style={[styles.compactSecondaryButton, isRenameClearDisabled && styles.disabledButton]}
+                          disabled={isRenameClearDisabled}
                           accessibilityRole="button"
                           accessibilityLabel="清空重命名账号名称"
-                          accessibilityState={{ disabled: !editingAccountName.trim() || isBusy, busy: isBusy }}
+                          accessibilityState={{ disabled: isRenameClearDisabled, busy: isBusy }}
                           onPress={clearRenameAccountInput}
                         >
-                          <Text style={[styles.compactSecondaryButtonText, (!editingAccountName.trim() || isBusy) && styles.disabledButtonText]}>清空</Text>
+                          <Text style={[styles.compactSecondaryButtonText, isRenameClearDisabled && styles.disabledButtonText]}>清空</Text>
                         </Pressable>
                       </View>
                       <View style={styles.accountActions}>
@@ -4852,14 +4855,14 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
               />
               <Pressable
-                style={[styles.compactSecondaryButton, (!accountName.trim() || isBusy) && styles.disabledButton]}
-                disabled={!accountName.trim() || isBusy}
+                style={[styles.compactSecondaryButton, isAccountNameClearDisabled && styles.disabledButton]}
+                disabled={isAccountNameClearDisabled}
                 accessibilityRole="button"
                 accessibilityLabel="清空新账号名称"
-                accessibilityState={{ disabled: !accountName.trim() || isBusy, busy: isBusy }}
+                accessibilityState={{ disabled: isAccountNameClearDisabled, busy: isBusy }}
                 onPress={clearAccountNameInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, (!accountName.trim() || isBusy) && styles.disabledButtonText]}>清空</Text>
+                <Text style={[styles.compactSecondaryButtonText, isAccountNameClearDisabled && styles.disabledButtonText]}>清空</Text>
               </Pressable>
             </View>
             <Pressable
