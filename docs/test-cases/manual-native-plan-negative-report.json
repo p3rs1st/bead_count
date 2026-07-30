@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T00:14:49.729Z",
+  "generatedAt": "2026-07-30T00:21:24.530Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan-negative.ts",
-      "sha256": "3900b50a3c3170d5431a0942f3d3249750f33d0e83d3212d3034d037aef1926a"
+      "sha256": "da945b3d13eac5b6c0c9e704d8b6f6bc69b47ef80fc26bb34dac517c12c39bcf"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "0832494da1d11670668c690fb4751f79c1e21ac7ef48af4e7cda2e8149019a45"
+      "sha256": "ce351d7a7cff7503817d969c351e97f09bca901bd4597fca92ae0c282e4223b5"
     },
     {
       "file": "docs/test-cases/manual-native-results.json",
@@ -16,7 +16,7 @@
   ],
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
-  "caseCount": 76,
+  "caseCount": 77,
   "cases": [
     {
       "id": "summary-status-mismatch",
@@ -227,7 +227,7 @@
         "> tsx scripts/verify-manual-plan.ts"
       ],
       "stderrTail": [
-        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1356:1)",
+        "      at Object.<anonymous> (/data00/home/liucaiyu/bead_count/scripts/verify-manual-plan.ts:1357:1)",
         "      at Module._compile (node:internal/modules/cjs/loader:1730:14)",
         "      at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
         "      at Module.load (node:internal/modules/cjs/loader:1465:32),",
@@ -959,6 +959,28 @@
         "  actual: false,",
         "  expected: true,",
         "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
+      "id": "passed-notes-duplicate-reviewed-evidence-files-section",
+      "fixture": "removed after verifier rejection",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "passed notes must include exactly one Reviewed evidence files section",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:manual-plan",
+        "> tsx scripts/verify-manual-plan.ts"
+      ],
+      "stderrTail": [
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: 2,",
+        "  expected: 1,",
+        "  operator: 'strictEqual'",
         "}",
         "Node.js v22.16.0"
       ],

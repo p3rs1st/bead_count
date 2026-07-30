@@ -1054,10 +1054,11 @@ const assertPassedCaseNotesProvenance = (result: ManualResult) => {
 
 const reviewedEvidenceFileEntries = (notesText: string) => {
   const lines = notesText.split(/\r?\n/);
-  const startIndex = lines.findIndex((line) => /^\s*Reviewed evidence files\s*:/i.test(line));
-  if (startIndex === -1) {
-    return new Set<string>();
-  }
+  const sectionIndexes = lines
+    .map((line, index) => (/^\s*Reviewed evidence files\s*:/i.test(line) ? index : -1))
+    .filter((index) => index >= 0);
+  assert.equal(sectionIndexes.length, 1, "passed notes must include exactly one Reviewed evidence files section");
+  const startIndex = sectionIndexes[0];
   const entries = new Set<string>();
   for (const line of lines.slice(startIndex + 1)) {
     if (/^\s*[A-Z][A-Za-z /-]*\s*:\s*/.test(line) && !/^\s*docs\/test-cases\//.test(line)) {

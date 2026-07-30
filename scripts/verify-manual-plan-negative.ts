@@ -1374,6 +1374,47 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "passed-notes-duplicate-reviewed-evidence-files-section",
+    expectedError: /passed notes must include exactly one Reviewed evidence files section/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      const notesEvidence = makeCaseNotesEvidence(
+        target.caseId,
+        [
+          "Tester: negative verifier",
+          "Executed at: 2026-07-28T00:30:00Z",
+          `Environment: ${PASSED_ENVIRONMENT}`,
+          "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+          "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible.",
+          "Reviewed evidence files:",
+          ...BASE_DEVICE_EVIDENCE,
+          ...cleanPassedEvidence,
+          `docs/test-cases/native-device-evidence/${target.caseId}-notes.txt`,
+          ...caseSpecificEvidence,
+          "Reviewed evidence files:",
+          "docs/test-cases/visual-review-report.json",
+        ].join("\n"),
+        true,
+        false,
+      );
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        notesEvidence,
+        ...caseSpecificEvidence,
+      ];
+    },
+  },
+  {
     id: "passed-only-notes-case-specific-evidence",
     expectedError: /passed evidence must include case-specific native image or video evidence/,
     mutate: (results) => {

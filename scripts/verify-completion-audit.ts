@@ -6741,6 +6741,7 @@ const requiredManualNegativeCases = [
   "passed-notes-missing-package",
   "passed-notes-missing-evidence-review",
   "passed-notes-missing-reviewed-evidence-files",
+  "passed-notes-duplicate-reviewed-evidence-files-section",
   "passed-notes-missing-reviewed-evidence-path",
   "passed-only-notes-case-specific-evidence",
   "passed-text-only-case-specific-evidence",
