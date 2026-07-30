@@ -1,0 +1,432 @@
+{
+  "generatedAt": "2026-07-30T02:41:27.653Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
+      "sha256": "da7b22cc12194ed386aeb8b1357c50b315dbdb7fbc192a31bae5970e305cf3fa"
+    },
+    {
+      "file": "scripts/capture-native-case-evidence.ts",
+      "sha256": "4bdbeda8f82b4cd439a4924897ceebc48d38124897c77b7bfb3f6937d5338a7b"
+    },
+    {
+      "file": "package.json",
+      "sha256": "1e0a14cb2b1c14aae680ea5f4f7f8be6e44c15dcd12cf66f60c9e4fdffd64b6a"
+    },
+    {
+      "file": "docs/test-cases/manual-native-plan.json",
+      "sha256": "7072ecd432b7e24d2d3c319f8fec6398d2d915d097a62736e6d9aa58c2dafdd9"
+    },
+    {
+      "file": "docs/test-cases/native-manual-execution-queue-report.json",
+      "sha256": "abf9e0ac29535c8aa25fe615a6264cdc7da81a62a4eee18eb2d0a7f7eb09933b"
+    },
+    {
+      "file": "docs/test-cases/native-case-evidence-capture-report.json",
+      "sha256": "839d4fa4f1d643d5ef078c3d15a91e71cd087132fc6c1ad8dc5462c2c775e0d6"
+    }
+  ],
+  "passed": true,
+  "commandCount": 31,
+  "videoCommandCount": 2,
+  "positiveResults": [
+    {
+      "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-pattern-generated-grid/busy."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-pattern-generated-grid/detail."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-pattern-downloaded-webp/picker."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-pattern-downloaded-webp/result."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-excel-import/before."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-excel-import/after-main."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-excel-import/filtered-rows."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-excel-import/empty-failure."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/before."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/after."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/missing-image-warning."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/dirty-sanitized."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/invalid-nonzip."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/corrupt-manifest."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/missing-manifest."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/incompatible-version."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-backup-import/incomplete-failure."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-export-share-sheets/inventory-share-sheet."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-export-share-sheets/backup-share-sheet."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-export-share-sheets/pattern-share-sheet."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-export-share-sheets/completion."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-runtime-responsiveness/recognition."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-import."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-runtime-responsiveness/backup-export."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-zoom-gesture/viewer-open."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-zoom-gesture/pinch-zoomed."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-zoom-gesture/dragged-zoomed."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: native-zoom-gesture/viewer-closed."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: human-visual-review/native-visual-review-inventory."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: human-visual-review/native-visual-review-pattern-detail."
+      ],
+      "stderrTail": []
+    },
+    {
+      "command": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts",
+        "Native case evidence capture parameters valid: human-visual-review/native-visual-review-account-export."
+      ],
+      "stderrTail": []
+    }
+  ],
+  "missingVideoResults": [
+    {
+      "originalCommand": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+      "commandWithoutVideo": "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export npm run test:native-case-evidence",
+      "matchedError": "CAPTURE_VIDEO=1 is required for native-runtime-responsiveness/backup-export",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts"
+      ],
+      "stderrTail": [
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ]
+    },
+    {
+      "originalCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+      "commandWithoutVideo": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export npm run test:native-case-evidence",
+      "matchedError": "CAPTURE_VIDEO=1 is required for human-visual-review/native-visual-review-account-export",
+      "exitCode": 1,
+      "signal": null,
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-case-evidence",
+        "> tsx scripts/capture-native-case-evidence.ts"
+      ],
+      "stderrTail": [
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '=='",
+        "}",
+        "Node.js v22.16.0"
+      ]
+    }
+  ],
+  "preservedReport": {
+    "file": "docs/test-cases/native-case-evidence-capture-report.json",
+    "sha256": "839d4fa4f1d643d5ef078c3d15a91e71cd087132fc6c1ad8dc5462c2c775e0d6"
+  },
+  "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
+}

@@ -319,6 +319,7 @@ const parseCaseId = () => {
   return (process.env.CASE_ID || cliArg?.slice("--case-id=".length) || "").trim();
 };
 const parseCaptureVideo = () => /^(1|true|yes)$/i.test(process.env.CAPTURE_VIDEO ?? "");
+const parseValidateOnly = () => /^(1|true|yes)$/i.test(process.env.CAPTURE_VALIDATE_ONLY ?? "");
 const parseCaptureVideoSeconds = () => {
   const seconds = Number(process.env.CAPTURE_VIDEO_SECONDS ?? "8");
   if (!Number.isFinite(seconds)) {
@@ -497,6 +498,7 @@ mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
 
 const captureLabel = sanitizeLabel(process.env.CAPTURE_LABEL || "snapshot");
 const captureVideo = parseCaptureVideo();
+const validateOnly = parseValidateOnly();
 if (selectedCaseId) {
   const validLabels = captureLabelsByCase[selectedCaseId] ?? [];
   assert(
@@ -507,6 +509,10 @@ if (selectedCaseId) {
     !captureCommandNeedsVideo(selectedCaseId, captureLabel) || captureVideo,
     `CAPTURE_VIDEO=1 is required for ${selectedCaseId}/${captureLabel}`,
   );
+}
+if (validateOnly) {
+  console.log(`Native case evidence capture parameters valid: ${selectedCaseId || "no-case"}/${captureLabel}.`);
+  process.exit(0);
 }
 const captureVideoSeconds = parseCaptureVideoSeconds();
 const writeNotesTemplate = (manualCase: ManualCase) => {

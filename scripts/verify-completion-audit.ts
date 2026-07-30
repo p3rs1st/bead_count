@@ -218,6 +218,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-design-system.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/verify-native-case-evidence-negative.ts",
+  "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -259,6 +260,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-execution-queue", command: "npm run test:native-manual-execution-queue" },
   { id: "native-result-readiness-negative", command: "npm run test:native-result-readiness-negative" },
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
+  { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
   { id: "android-emulator-probe", command: "npm run test:android-emulator-probe" },
   { id: "native-readiness", command: "npm run test:native-readiness" },
 ] as const;
@@ -425,6 +427,14 @@ const expectedNativeCaseEvidenceNegativeSourceSnapshotFiles = [
   "scripts/verify-native-case-evidence-negative.ts",
   "scripts/capture-native-case-evidence.ts",
   "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-case-evidence-capture-report.json",
+] as const;
+const expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles = [
+  "scripts/verify-native-case-evidence-queue-preflight.ts",
+  "scripts/capture-native-case-evidence.ts",
+  "package.json",
+  "docs/test-cases/manual-native-plan.json",
+  "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
 ] as const;
 const expectedNativeDeviceCaseIds = [
@@ -1573,6 +1583,7 @@ const requiredFiles = [
   "scripts/prepare-native-app-launch.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/verify-native-case-evidence-negative.ts",
+  "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
@@ -1612,6 +1623,7 @@ const requiredFiles = [
   "docs/test-cases/native-app-launch-prep-report.json",
   "docs/test-cases/native-case-evidence-capture-report.json",
   "docs/test-cases/native-case-evidence-negative-report.json",
+  "docs/test-cases/native-case-evidence-queue-preflight-report.json",
   "docs/test-cases/native-manual-runbook.md",
   "docs/test-cases/native-manual-runbook-report.json",
   "docs/test-cases/native-manual-handoff-report.json",
@@ -3082,6 +3094,33 @@ const nativeCaseEvidenceNegativeReport = JSON.parse(readText("docs/test-cases/na
   };
   limitation: string;
 };
+const nativeCaseEvidenceQueuePreflightReport = JSON.parse(readText("docs/test-cases/native-case-evidence-queue-preflight-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  commandCount: number;
+  videoCommandCount: number;
+  positiveResults: Array<{
+    command: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  missingVideoResults: Array<{
+    originalCommand: string;
+    commandWithoutVideo: string;
+    matchedError: string;
+    exitCode: number | null;
+    signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  preservedReport: {
+    file: string;
+    sha256: string;
+  };
+  limitation: string;
+};
 const nativeManualDraftReport = JSON.parse(readText("docs/test-cases/native-manual-result-draft-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   appSourceFingerprint: {
@@ -3381,6 +3420,9 @@ assert.deepEqual(
 const localNativeCaseEvidenceNegativeStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence-negative");
 assert(localNativeCaseEvidenceNegativeStep, "local audit must include native case evidence negative verification");
 assert.equal(localNativeCaseEvidenceNegativeStep.passed, true, "local audit native case evidence negative verification must pass");
+const localNativeCaseEvidenceQueuePreflightStep = localAuditReport.steps.find((step) => step.id === "native-case-evidence-queue-preflight");
+assert(localNativeCaseEvidenceQueuePreflightStep, "local audit must include native case evidence queue preflight");
+assert.equal(localNativeCaseEvidenceQueuePreflightStep.passed, true, "local audit native case evidence queue preflight must pass");
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
     localAuditReport.intentionallyExcluded.some((item) => item.command === "native simulator or real-device manual execution"),
@@ -5384,8 +5426,10 @@ assert(
     nativeCaseEvidenceCaptureSource.includes("Valid labels:") &&
     nativeCaseEvidenceCaptureSource.includes("validLabels.includes(captureLabel)") &&
     nativeCaseEvidenceCaptureSource.includes("CAPTURE_VIDEO=1 is required for") &&
-    nativeCaseEvidenceCaptureSource.includes("captureCommandNeedsVideo(selectedCaseId, captureLabel)"),
-  "native case evidence capture helper must reject capture labels outside the generated manual execution queue and required-video labels without video capture",
+    nativeCaseEvidenceCaptureSource.includes("captureCommandNeedsVideo(selectedCaseId, captureLabel)") &&
+    nativeCaseEvidenceCaptureSource.includes("CAPTURE_VALIDATE_ONLY") &&
+    nativeCaseEvidenceCaptureSource.includes("process.exit(0)"),
+  "native case evidence capture helper must reject capture labels outside the generated manual execution queue, require video capture for screenrecord labels, and support adb-free parameter preflight",
 );
 for (const caseId of expectedNativeDeviceCaseIds) {
   assert(
@@ -5551,6 +5595,62 @@ assert(
   /only checks native case evidence capture parameter validation/.test(nativeCaseEvidenceNegativeReport.limitation) &&
     /does not execute native picker/.test(nativeCaseEvidenceNegativeReport.limitation),
   "native case evidence negative report limitation must keep native execution boundary explicit",
+);
+assertSourceSnapshotsCurrent(
+  "native case evidence queue preflight report",
+  nativeCaseEvidenceQueuePreflightReport.sourceSnapshots,
+  expectedNativeCaseEvidenceQueuePreflightSourceSnapshotFiles,
+);
+assert.equal(nativeCaseEvidenceQueuePreflightReport.passed, true, "native case evidence queue preflight report must pass");
+assert.equal(
+  nativeCaseEvidenceQueuePreflightReport.commandCount,
+  nativeManualExecutionQueueReport.totals.captureCommandCount,
+  "native case evidence queue preflight must validate every queue capture command",
+);
+assert.deepEqual(
+  nativeCaseEvidenceQueuePreflightReport.positiveResults.map((result) => result.command),
+  nativeManualExecutionQueueReport.allCaptureCommands,
+  "native case evidence queue preflight command order must match execution queue",
+);
+assert.deepEqual(
+  nativeCaseEvidenceQueuePreflightReport.positiveResults.map((result) => result.exitCode),
+  nativeManualExecutionQueueReport.allCaptureCommands.map(() => 0),
+  "native case evidence queue preflight must pass every generated capture command",
+);
+assert.equal(
+  nativeCaseEvidenceQueuePreflightReport.videoCommandCount,
+  2,
+  "native case evidence queue preflight must cover both required screenrecord commands",
+);
+assert.equal(
+  nativeCaseEvidenceQueuePreflightReport.missingVideoResults.length,
+  nativeCaseEvidenceQueuePreflightReport.videoCommandCount,
+  "native case evidence queue preflight must include one missing-video negative check per screenrecord command",
+);
+assert(
+  nativeCaseEvidenceQueuePreflightReport.missingVideoResults.every((result) => result.exitCode !== 0),
+  "native case evidence queue preflight missing-video checks must fail",
+);
+assert(
+  nativeCaseEvidenceQueuePreflightReport.missingVideoResults.every((result) =>
+    /CAPTURE_VIDEO=1 is required for/.test(result.matchedError),
+  ),
+  "native case evidence queue preflight missing-video checks must expose the required-video error",
+);
+assert.equal(
+  nativeCaseEvidenceQueuePreflightReport.preservedReport.file,
+  "docs/test-cases/native-case-evidence-capture-report.json",
+  "native case evidence queue preflight must preserve the capture report path",
+);
+assert.equal(
+  nativeCaseEvidenceQueuePreflightReport.preservedReport.sha256,
+  sha256File("docs/test-cases/native-case-evidence-capture-report.json"),
+  "native case evidence queue preflight preserved report hash must match the current capture report",
+);
+assert(
+  /CAPTURE_VALIDATE_ONLY=1/.test(nativeCaseEvidenceQueuePreflightReport.limitation) &&
+    /does not execute adb capture/.test(nativeCaseEvidenceQueuePreflightReport.limitation),
+  "native case evidence queue preflight limitation must keep adb and manual execution boundary explicit",
 );
 assertSourceSnapshotsCurrent(
   "native manual runbook report",
@@ -7972,6 +8072,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-app-launch-prep-report.json stores APK install and foreground-launch readiness for a connected adb target",
       "docs/test-cases/native-case-evidence-capture-report.json stores per-case native screenshot/focus/logcat capture readiness and command examples",
       "docs/test-cases/native-case-evidence-negative-report.json stores invalid CASE_ID and CAPTURE_LABEL rejection evidence for the native capture helper",
+      "docs/test-cases/native-case-evidence-queue-preflight-report.json stores adb-free parameter preflight evidence for every generated native/manual capture command",
       "docs/test-cases/native-manual-evidence-gaps-report.json lists present and missing native/manual evidence before result entry",
       "docs/test-cases/native-manual-handoff-report.json verifies native/manual handoff consistency across the plan, runbook, draft, apply helpers, and audits",
       "docs/test-cases/native-direct-build-attempt-report.json stores direct prebuild, mirror-based Gradle debug/release build success, embedded release JS bundle, and generated APK evidence",
@@ -7989,6 +8090,7 @@ const checklist: ChecklistItem[] = [
       "docs/test-cases/native-app-launch-prep-report.json",
       "docs/test-cases/native-case-evidence-capture-report.json",
       "docs/test-cases/native-case-evidence-negative-report.json",
+      "docs/test-cases/native-case-evidence-queue-preflight-report.json",
       "docs/test-cases/native-direct-build-attempt-report.json",
       "docs/verification.md",
     ],
@@ -8752,6 +8854,14 @@ const report = {
       preservedReport: nativeCaseEvidenceNegativeReport.preservedReport.file,
     },
     nativeCaseEvidenceNegativeLimitation: nativeCaseEvidenceNegativeReport.limitation,
+    nativeCaseEvidenceQueuePreflightStatus: {
+      passed: nativeCaseEvidenceQueuePreflightReport.passed,
+      commandCount: nativeCaseEvidenceQueuePreflightReport.commandCount,
+      videoCommandCount: nativeCaseEvidenceQueuePreflightReport.videoCommandCount,
+      missingVideoCheckCount: nativeCaseEvidenceQueuePreflightReport.missingVideoResults.length,
+      preservedReport: nativeCaseEvidenceQueuePreflightReport.preservedReport.file,
+    },
+    nativeCaseEvidenceQueuePreflightLimitation: nativeCaseEvidenceQueuePreflightReport.limitation,
     nativeManualEvidenceGapsStatus: {
       status: nativeManualEvidenceGapsReport.status,
       caseCount: nativeManualEvidenceGapsReport.caseCount,

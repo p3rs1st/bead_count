@@ -32,6 +32,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-design-system.ts",
   "scripts/capture-native-case-evidence.ts",
   "scripts/verify-native-case-evidence-negative.ts",
+  "scripts/verify-native-case-evidence-queue-preflight.ts",
   "scripts/verify-native-manual-evidence-gaps.ts",
   "scripts/verify-native-manual-execution-queue.ts",
   "scripts/verify-native-manual-result-readiness.ts",
@@ -296,6 +297,13 @@ const steps: Step[] = [
     command: "npm run test:native-result-readiness",
     purpose: "Verify the manual/native result readiness preflight stays a no-op unless a candidate file is supplied.",
     requiredArtifacts: ["docs/test-cases/native-manual-result-readiness-report.json"],
+  },
+  {
+    id: "native-case-evidence-queue-preflight",
+    command: "npm run test:native-case-evidence-queue-preflight",
+    purpose:
+      "Validate every generated native/manual capture command against the capture helper parameter gate without invoking adb capture.",
+    requiredArtifacts: ["docs/test-cases/native-case-evidence-queue-preflight-report.json"],
   },
   {
     id: "android-emulator-probe",
