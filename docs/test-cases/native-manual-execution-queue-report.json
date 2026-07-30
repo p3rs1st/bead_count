@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T01:08:17.797Z",
+  "generatedAt": "2026-07-30T01:13:12.570Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "f4069c65e847465115b1dd72d70ae76fd7f27b278968600badd01a0b7d6e268c"
+      "sha256": "8dd516122010790c80d63a30fde1c3928aa6db1cbab2822f9afa7099ecc69358"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -11,15 +11,15 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "f31477dcaa653e4e6cf3811fcfdc04ace3e31c35f14a2c8b703d3017b1a08a91"
+      "sha256": "80cb238a52f1f6547606b9409a2c4fa36ed4a5ff2a6c84175fb038ea621b6adf"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "d83623d4aaaaf87d09d3a42759dbc325888c0c63873198ba835456c15ccb473a"
+      "sha256": "0faa1c9e55eec7a3244544f9b35bedd5b3d78eaa1d8baf3aca61f9104f085ea3"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "ee0e909e0fd34c81761032652b20a7f2764d5975d0bc0a823e8fee0922170854"
+      "sha256": "4af33d0627f4333bf21bbc340b57e26e47fde937ed8695e02fa856b76121af48"
     }
   ],
   "passed": true,
@@ -264,8 +264,12 @@
   ],
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
-    "lineCount": 583,
+    "lineCount": 586,
     "caseCount": 8,
+    "missingEvidence": 175,
+    "missingRequiredEvidence": 54,
+    "missingRequiredSteps": 46,
+    "missingExpectedResults": 38,
     "captureCommandCount": 31
   },
   "caseQueue": [

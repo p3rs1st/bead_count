@@ -2781,6 +2781,10 @@ const nativeManualExecutionQueueReport = JSON.parse(readText("docs/test-cases/na
     file: string;
     lineCount: number;
     caseCount: number;
+    missingEvidence: number;
+    missingRequiredEvidence: number;
+    missingRequiredSteps: number;
+    missingExpectedResults: number;
     captureCommandCount: number;
   };
   caseQueue: Array<{
@@ -5835,6 +5839,26 @@ assert.equal(
   "native manual execution queue checklist case count must match case queue",
 );
 assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.missingEvidence,
+  nativeManualExecutionQueueReport.totals.missingEvidence,
+  "native manual execution queue checklist missing evidence total must match queue total",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.missingRequiredEvidence,
+  nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+  "native manual execution queue checklist missing E prompt total must match queue total",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.missingRequiredSteps,
+  nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+  "native manual execution queue checklist missing S prompt total must match queue total",
+);
+assert.equal(
+  nativeManualExecutionQueueReport.executionChecklist.missingExpectedResults,
+  nativeManualExecutionQueueReport.totals.missingExpectedResults,
+  "native manual execution queue checklist missing R prompt total must match queue total",
+);
+assert.equal(
   nativeManualExecutionQueueReport.executionChecklist.captureCommandCount,
   nativeManualExecutionQueueReport.totals.captureCommandCount,
   "native manual execution queue checklist capture command count must match queue total",
@@ -5850,6 +5874,10 @@ assert(
     nativeManualExecutionQueueChecklist.includes("## Preparation") &&
     nativeManualExecutionQueueChecklist.includes("## Cases") &&
     nativeManualExecutionQueueChecklist.includes("## Finalization") &&
+    nativeManualExecutionQueueChecklist.includes(`Missing evidence files: ${nativeManualExecutionQueueReport.totals.missingEvidence}`) &&
+    nativeManualExecutionQueueChecklist.includes(`Missing E prompts: ${nativeManualExecutionQueueReport.totals.missingRequiredEvidence}`) &&
+    nativeManualExecutionQueueChecklist.includes(`Missing S prompts: ${nativeManualExecutionQueueReport.totals.missingRequiredSteps}`) &&
+    nativeManualExecutionQueueChecklist.includes(`Missing R prompts: ${nativeManualExecutionQueueReport.totals.missingExpectedResults}`) &&
     nativeManualExecutionQueueChecklist.includes("must not be treated as completion evidence") &&
     nativeManualExecutionQueueChecklist.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply"),
   "native manual execution queue checklist must preserve preparation, case, finalization, and boundary sections",
@@ -8307,6 +8335,9 @@ const report = {
       caseCount: nativeManualExecutionQueueReport.totals.caseCount,
       captureCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
       missingEvidence: nativeManualExecutionQueueReport.totals.missingEvidence,
+      missingRequiredEvidence: nativeManualExecutionQueueReport.totals.missingRequiredEvidence,
+      missingRequiredSteps: nativeManualExecutionQueueReport.totals.missingRequiredSteps,
+      missingExpectedResults: nativeManualExecutionQueueReport.totals.missingExpectedResults,
       manualCasesStillRequired: nativeManualExecutionQueueReport.manualCasesStillRequired,
     },
     nativeManualExecutionQueueLimitation: nativeManualExecutionQueueReport.limitation,

@@ -297,6 +297,21 @@ assert.equal(
   evidenceGapsReport.totals.missingEvidence,
   "execution queue missing evidence total must match gap report",
 );
+assert.equal(
+  caseQueue.reduce((total, manualCase) => total + manualCase.missingRequiredEvidenceCount, 0),
+  evidenceGapsReport.totals.missingRequiredEvidence,
+  "execution queue missing E prompt total must match gap report",
+);
+assert.equal(
+  caseQueue.reduce((total, manualCase) => total + manualCase.missingRequiredStepCount, 0),
+  evidenceGapsReport.totals.missingRequiredSteps,
+  "execution queue missing S prompt total must match gap report",
+);
+assert.equal(
+  caseQueue.reduce((total, manualCase) => total + manualCase.missingExpectedResultCount, 0),
+  evidenceGapsReport.totals.missingExpectedResults,
+  "execution queue missing R prompt total must match gap report",
+);
 assert.deepEqual(
   nextActions.map((action) => action.id),
   requiredCaseIds,
@@ -320,6 +335,9 @@ const checklistLines = [
   `Status: ${evidenceGapsReport.status}`,
   `Required cases: ${caseQueue.length}`,
   `Missing evidence files: ${evidenceGapsReport.totals.missingEvidence}`,
+  `Missing E prompts: ${evidenceGapsReport.totals.missingRequiredEvidence}`,
+  `Missing S prompts: ${evidenceGapsReport.totals.missingRequiredSteps}`,
+  `Missing R prompts: ${evidenceGapsReport.totals.missingExpectedResults}`,
   `Capture commands: ${allCaptureCommands.length}`,
   "",
   "## Next Actions",
@@ -412,6 +430,10 @@ const report = {
     file: path.relative(process.cwd(), CHECKLIST_OUTPUT_PATH),
     lineCount: checklistText.trimEnd().split(/\r?\n/).length,
     caseCount: caseQueue.length,
+    missingEvidence: evidenceGapsReport.totals.missingEvidence,
+    missingRequiredEvidence: evidenceGapsReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: evidenceGapsReport.totals.missingRequiredSteps,
+    missingExpectedResults: evidenceGapsReport.totals.missingExpectedResults,
     captureCommandCount: allCaptureCommands.length,
   },
   caseQueue,

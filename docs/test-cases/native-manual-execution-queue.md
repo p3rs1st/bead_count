@@ -5,6 +5,9 @@ This short queue is generated from `manual-native-plan.json`, the pending native
 Status: missing_native_manual_evidence
 Required cases: 8
 Missing evidence files: 175
+Missing E prompts: 54
+Missing S prompts: 46
+Missing R prompts: 38
 Capture commands: 31
 
 ## Next Actions
