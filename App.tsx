@@ -140,6 +140,9 @@ const totalMissingBeads = (shortage: ReturnType<typeof getPatternShortage>) =>
   shortage.reduce((sum, item) => sum + item.missing, 0);
 
 type PatternShortageRows = ReturnType<typeof getPatternShortage>;
+type PatternShortagePreviewRow = PatternShortageRows[number] & {
+  label: string;
+};
 type PatternActionPreview = {
   previewRows: Array<{
     key: string;
@@ -157,7 +160,7 @@ type PatternActionPreview = {
 type PatternActionDialogData = {
   patternId: string;
   shortage: PatternShortageRows;
-  shortagePreviewRows: PatternShortageRows;
+  shortagePreviewRows: PatternShortagePreviewRow[];
   shortageCount: number;
   shortageTotal: number;
   afterRefillTotal: number;
@@ -436,7 +439,7 @@ const buildPatternActionDialogDataResponsive = async (
   const sortedBeads = sortPatternBeadsByMard(pattern.beads);
   const previewRows: PatternActionPreview['previewRows'] = [];
   const shortage: PatternShortageRows = [];
-  const shortagePreviewRows: PatternShortageRows = [];
+  const shortagePreviewRows: PatternShortagePreviewRow[] = [];
   let requestedTotal = 0;
   let actualDeductTotal = 0;
   let shortageTotal = 0;
@@ -464,7 +467,10 @@ const buildPatternActionDialogDataResponsive = async (
       const shortageRow = { bead, available: current, missing };
       shortage.push(shortageRow);
       if (shortagePreviewRows.length < patternActionShortagePreviewLimit) {
-        shortagePreviewRows.push(shortageRow);
+        shortagePreviewRows.push({
+          ...shortageRow,
+          label: displayCode(bead.mard, bead.coco),
+        });
       }
       shortageTotal += missing;
     }
@@ -4892,7 +4898,7 @@ export default function App() {
                 </Text>
                 {patternActionShortagePreviewRows.map((item) => (
                   <Text key={item.bead.key} style={styles.shortageText}>
-                    {displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}
+                    {item.label} 缺 {item.missing}
                   </Text>
                 ))}
                 {hiddenPatternActionShortageCount ? (

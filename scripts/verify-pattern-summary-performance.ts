@@ -191,11 +191,13 @@ assertIncludes(appSource, "onPress={() => fillShortageToBatch(selectedPattern, s
 assertIncludes(appSource, "const buildPatternActionDialogDataResponsive = async (", "responsive pattern action dialog helper");
 assertIncludes(appSource, "const current = getMappedInventoryCount(inventoryMap, bead);", "pattern action dialog helper");
 assertIncludes(appSource, "const previewRows: PatternActionPreview['previewRows'] = [];", "pattern action dialog helper");
-assertIncludes(appSource, "const shortagePreviewRows: PatternShortageRows = [];", "pattern action dialog helper");
+assertIncludes(appSource, "type PatternShortagePreviewRow = PatternShortageRows[number] & {", "pattern action dialog helper");
+assertIncludes(appSource, "shortagePreviewRows: PatternShortagePreviewRow[];", "pattern action dialog helper");
+assertIncludes(appSource, "const shortagePreviewRows: PatternShortagePreviewRow[] = [];", "pattern action dialog helper");
 assertIncludes(appSource, "if (previewRows.length < patternActionPreviewLimit)", "pattern action dialog helper");
 assertIncludes(appSource, "hiddenRowCount: Math.max(0, sortedBeads.length - previewRows.length),", "pattern action dialog helper");
 assertIncludes(appSource, "if (shortagePreviewRows.length < patternActionShortagePreviewLimit)", "pattern action dialog helper");
-assertIncludes(appSource, "shortagePreviewRows.push(shortageRow);", "pattern action dialog helper");
+assertIncludes(appSource, "label: displayCode(bead.mard, bead.coco),", "pattern action shortage preview label");
 assertIncludes(appSource, "shortageCount: shortage.length,", "pattern action dialog helper");
 assertIncludes(appSource, "hiddenShortageCount: Math.max(0, shortage.length - shortagePreviewRows.length),", "pattern action dialog helper");
 assertIncludes(appSource, "const patternActionShortage = patternActionData?.shortage ?? [];", "precomputed pattern action shortage");
@@ -266,6 +268,7 @@ assertExcludes(appSource, "patternActionPreview.rows.slice(0, patternActionPrevi
 assertExcludes(appSource, "patternActionPreview.rows.length - patternActionPreviewLimit", "full pattern action preview rows");
 assertExcludes(appSource, "patternActionShortage.slice(0, patternActionShortagePreviewLimit)", "full pattern action shortage preview rows");
 assertExcludes(appSource, "{patternActionShortage.length ? (", "render-time pattern action shortage length");
+assertExcludes(appSource, "{displayCode(item.bead.mard, item.bead.coco)} 缺 {item.missing}", "render-time pattern action shortage label");
 assertIncludes(appSource, "}, [state, visibleAccounts, lowStockTarget]);", "account list summary");
 assertIncludes(appSource, "const deleteAccountSummary = useMemo(", "delete account target summary");
 assertIncludes(appSource, "() => deleteAccountData ? summarizeAccountCardData(deleteAccountData, lowStockTarget) : undefined,", "delete account target summary");
@@ -295,7 +298,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 136,
+  checkedSnippetCount: 140,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
