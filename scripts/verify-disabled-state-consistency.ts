@@ -7,6 +7,7 @@ type CheckedControl = {
   line: number;
   label: string;
   disabledCondition: string;
+  kind: "complex" | "busy-only";
 };
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
@@ -69,18 +70,20 @@ const pressableBlocks = Array.from(appSource.matchAll(/<Pressable[\s\S]*?<\/Pres
   line: lineForOffset(match.index ?? 0),
 }));
 
-const complexDisabledControls: CheckedControl[] = [];
+const checkedControls: CheckedControl[] = [];
+const allowedDynamicTextColorControls: CheckedControl[] = [];
 const issues: string[] = [];
 
 for (const { block, line } of pressableBlocks) {
   const disabledCondition = extractBracedExpression(block, "disabled={");
-  if (!disabledCondition || disabledCondition === "isBusy") {
+  if (!disabledCondition) {
     continue;
   }
   const normalizedDisabled = normalizeExpression(disabledCondition);
   const hasComplexCondition =
     /[!|&?:<>]/u.test(disabledCondition) || /^is[A-Z][A-Za-z0-9]*Disabled$/u.test(disabledCondition);
-  if (!hasComplexCondition) {
+  const hasBusyOnlyCondition = normalizedDisabled === "isBusy";
+  if (!hasComplexCondition && !hasBusyOnlyCondition) {
     continue;
   }
 
@@ -88,20 +91,29 @@ for (const { block, line } of pressableBlocks) {
   const normalizedBlock = normalizeExpression(block);
   const hasStyleDisabled = normalizedBlock.includes(`${normalizedDisabled}&&styles.disabledButton`);
   const hasTextDisabled = normalizedBlock.includes(`${normalizedDisabled}&&styles.disabledButtonText`);
+  const allowsDynamicReadableTextColor =
+    block.includes("styles.inventoryCell") &&
+    block.includes("{ color: textColor }") &&
+    hasStyleDisabled;
   const accessibilityDisabled = block.match(/accessibilityState=\{\{[\s\S]*?disabled:\s*([^,}\n]+)/u)?.[1]?.trim();
   const hasAccessibilityDisabled =
     Boolean(accessibilityDisabled) && normalizeExpression(accessibilityDisabled as string) === normalizedDisabled;
 
-  complexDisabledControls.push({
+  const checkedControl: CheckedControl = {
     line,
     label,
     disabledCondition: disabledCondition.replace(/\s+/g, " "),
-  });
+    kind: hasBusyOnlyCondition ? "busy-only" : "complex",
+  };
+  checkedControls.push(checkedControl);
+  if (allowsDynamicReadableTextColor) {
+    allowedDynamicTextColorControls.push(checkedControl);
+  }
 
   if (!hasStyleDisabled) {
     issues.push(`${line} ${label}: visual button disabled style does not use ${disabledCondition}`);
   }
-  if (!hasTextDisabled) {
+  if (!hasTextDisabled && !allowsDynamicReadableTextColor) {
     issues.push(`${line} ${label}: disabled text style does not use ${disabledCondition}`);
   }
   if (!hasAccessibilityDisabled) {
@@ -109,24 +121,36 @@ for (const { block, line } of pressableBlocks) {
   }
 }
 
+const complexDisabledControls = checkedControls.filter((control) => control.kind === "complex");
+const busyOnlyDisabledControls = checkedControls.filter((control) => control.kind === "busy-only");
+
 assert(complexDisabledControls.length >= 20, "not enough complex disabled Pressable controls were checked");
+assert(busyOnlyDisabledControls.length >= 20, "not enough busy-only disabled Pressable controls were checked");
 assert.deepEqual(issues, [], "complex Pressable disabled state consistency issues were found");
 
 const report = {
   generatedAt: new Date().toISOString(),
   passed: true,
   sourceSnapshots: buildSourceSnapshots(),
-  checkedControlCount: complexDisabledControls.length,
-  checkedControls: complexDisabledControls,
+  checkedControlCount: checkedControls.length,
+  checkedControls,
+  checkedControlBreakdown: {
+    complex: complexDisabledControls.length,
+    busyOnly: busyOnlyDisabledControls.length,
+    dynamicTextColorExceptions: allowedDynamicTextColorControls.length,
+  },
+  dynamicTextColorExceptions: allowedDynamicTextColorControls,
   assertions: [
     "complex Pressable disabled conditions share the same visual disabled style",
     "complex Pressable disabled conditions share the same disabled text style",
     "complex Pressable disabled conditions share the same accessibility disabled state",
+    "busy-only Pressable disabled conditions share the same visual, text, and accessibility disabled state",
+    "inventory swatch Pressable controls may keep dynamic readable text color while still sharing visual and accessibility disabled state",
   ],
   limitation:
-    "This verifier statically checks React Native Pressable disabled-state consistency in App.tsx. It does not execute native touch handling or replace device accessibility review.",
+    "This verifier statically checks React Native Pressable disabled-state consistency in App.tsx, including busy-only controls. It does not execute native touch handling or replace device accessibility review.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log(`Disabled-state consistency verification passed: ${complexDisabledControls.length} controls.`);
+console.log(`Disabled-state consistency verification passed: ${checkedControls.length} controls.`);
