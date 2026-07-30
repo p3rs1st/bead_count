@@ -1441,6 +1441,23 @@ const fileTaskResponsivenessCoverage = [
       "await waitForInventoryTaskYield();",
     ],
   },
+  {
+    id: "pattern-list-update",
+    operation: "pattern recognition, deduct, rollback, and delete saves update large pattern lists through yielding responsive helpers",
+    sourceFile: "App.tsx",
+    sourceChecks: [
+      "const patternListTaskYieldInterval = 200;",
+      "const waitForPatternListTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));",
+      "const replacePatternByIdResponsive = async",
+      "index % patternListTaskYieldInterval === 0",
+      "await waitForPatternListTaskYield();",
+      "const removePatternByIdResponsive = async",
+      "const nextPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, patternId",
+      "const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, pattern.id",
+      "const recognizingPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id",
+      "const nextPatterns = await removePatternByIdResponsive(currentData.patterns, pattern.id);",
+    ],
+  },
 ] as const;
 
 const lowStockTargetValidationCoverage = {

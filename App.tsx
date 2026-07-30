@@ -490,6 +490,36 @@ const loadRecognitionTools = () => import('./src/lib/patternRecognition');
 const loadDocumentPicker = () => import('expo-document-picker');
 const loadImagePicker = () => import('expo-image-picker');
 const waitForUiPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const patternListTaskYieldInterval = 200;
+const waitForPatternListTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const replacePatternByIdResponsive = async (
+  patterns: Pattern[],
+  patternId: string,
+  updater: (pattern: Pattern) => Pattern,
+) => {
+  const nextPatterns: Pattern[] = [];
+  for (let index = 0; index < patterns.length; index += 1) {
+    if (index > 0 && index % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const pattern = patterns[index];
+    nextPatterns.push(pattern.id === patternId ? updater(pattern) : pattern);
+  }
+  return nextPatterns;
+};
+const removePatternByIdResponsive = async (patterns: Pattern[], patternId: string) => {
+  const nextPatterns: Pattern[] = [];
+  for (let index = 0; index < patterns.length; index += 1) {
+    if (index > 0 && index % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const pattern = patterns[index];
+    if (pattern.id !== patternId) {
+      nextPatterns.push(pattern);
+    }
+  }
+  return nextPatterns;
+};
 const getSaveDelayForTesting = () => {
   if (!isWeb || typeof window === 'undefined') {
     return 0;
@@ -1764,6 +1794,7 @@ export default function App() {
     }
     setPatternError('');
     let importedPatternId = '';
+    let importedPatternAccountId = '';
     try {
       busyRef.current = '选择图纸';
       setBusy('选择图纸');
@@ -1813,6 +1844,7 @@ export default function App() {
         notify('无法导入图纸', '当前没有可用账号，请先创建或切换账号。', 'error');
         return;
       }
+      importedPatternAccountId = accountId;
       const patternId = createEntityId('pattern');
       importedPatternId = patternId;
       const patternDisplayName = patternName.trim() || assetFileName || `图纸 ${activeData.patterns.length + 1}`;
@@ -1844,6 +1876,17 @@ export default function App() {
         : await recognizePatternImage(imageUri);
       const recognitionMethod = recognitionMethodLabel(recognition.method);
       const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
+      const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
+      const nextPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, patternId, (item) => ({
+        ...item,
+        beads: recognition.beads,
+        recognitionStatus: 'success',
+        recognition: {
+          method: recognition.method,
+          confidence: recognition.confidence,
+          note: `${item.name} 识别成功。${recognition.note}`,
+        },
+      }));
       await updateState((current) => {
         const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
         return {
@@ -1852,20 +1895,7 @@ export default function App() {
             ...current.dataByAccount,
             [accountId]: {
               ...accountData,
-              patterns: accountData.patterns.map((item) =>
-                item.id === patternId
-                  ? {
-                    ...item,
-                    beads: recognition.beads,
-                    recognitionStatus: 'success',
-                    recognition: {
-                      method: recognition.method,
-                      confidence: recognition.confidence,
-                      note: `${item.name} 识别成功。${recognition.note}`,
-                    },
-                  }
-                  : item,
-              ),
+              patterns: nextPatterns,
             },
           },
         };
@@ -1875,22 +1905,29 @@ export default function App() {
       const message = error instanceof Error ? error.message : String(error);
       setPatternError(message);
       notify('图纸识别失败', message, 'error');
-      if (importedPatternId) {
-        await updateActiveData((data) => ({
-          ...data,
-          patterns: data.patterns.map((item) =>
-            item.id === importedPatternId
-              ? {
-                ...item,
-                recognitionStatus: 'failed',
-                recognition: {
-                  ...item.recognition,
-                  note: `${item.name} 识别失败。${message}`,
-                },
-              }
-              : item,
-          ),
+      if (importedPatternId && importedPatternAccountId) {
+        const currentData = stateRef.current?.dataByAccount[importedPatternAccountId] ?? emptyAccountData();
+        const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, importedPatternId, (item) => ({
+          ...item,
+          recognitionStatus: 'failed',
+          recognition: {
+            ...item.recognition,
+            note: `${item.name} 识别失败。${message}`,
+          },
         }));
+        await updateState((current) => {
+          const accountData = current.dataByAccount[importedPatternAccountId] ?? emptyAccountData();
+          return {
+            ...current,
+            dataByAccount: {
+              ...current.dataByAccount,
+              [importedPatternAccountId]: {
+                ...accountData,
+                patterns: nextPatterns,
+              },
+            },
+          };
+        });
       }
     } finally {
       busyRef.current = '';
@@ -1937,12 +1974,15 @@ export default function App() {
       const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
       deductedDeltas = await buildPatternDeductDeltasResponsive(pattern, currentData.inventory, force);
       const nextInventory = await applyDeltasResponsive(currentData.inventory, deductedDeltas);
+      const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, pattern.id, (item) => ({
+        ...item,
+        status: 'deducted',
+        deductedDeltas,
+      }));
       await updateActiveData((data) => {
         return {
           inventory: nextInventory,
-          patterns: data.patterns.map((item) =>
-            item.id === pattern.id ? { ...item, status: 'deducted', deductedDeltas } : item,
-          ),
+          patterns: nextPatterns,
         };
       });
       setSelectedPattern(null);
@@ -1997,11 +2037,14 @@ export default function App() {
       const rollbackDeltas = patternRollbackDeltas(pattern);
       const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
       const nextInventory = await applyDeltasResponsive(currentData.inventory, rollbackDeltas);
+      const nextPatterns = await replacePatternByIdResponsive(currentData.patterns, pattern.id, (item) => ({
+        ...item,
+        status: 'available',
+        deductedDeltas: undefined,
+      }));
       await updateActiveData((data) => ({
         inventory: nextInventory,
-        patterns: data.patterns.map((item) =>
-          item.id === pattern.id ? { ...item, status: 'available', deductedDeltas: undefined } : item,
-        ),
+        patterns: nextPatterns,
       }));
       setPatternActionId(null);
       setRollbackPatternId(null);
@@ -2087,6 +2130,16 @@ export default function App() {
       busyRef.current = '识别图纸';
       setBusy('识别图纸');
       await waitForUiPaint();
+      const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
+      const recognizingPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, (item) => ({
+        ...item,
+        recognitionStatus: 'recognizing',
+        recognition: {
+          ...item.recognition,
+          confidence: 'low',
+          note: '正在重新识别色号用量，原结果会在失败时保留。',
+        },
+      }));
       await updateState((current) => {
         const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
         return {
@@ -2095,19 +2148,7 @@ export default function App() {
             ...current.dataByAccount,
             [accountId]: {
               ...accountData,
-              patterns: accountData.patterns.map((item) =>
-                item.id === pattern.id
-                  ? {
-                    ...item,
-                    recognitionStatus: 'recognizing',
-                    recognition: {
-                      ...item.recognition,
-                      confidence: 'low',
-                      note: '正在重新识别色号用量，原结果会在失败时保留。',
-                    },
-                  }
-                  : item,
-              ),
+              patterns: recognizingPatterns,
             },
           },
         };
@@ -2118,6 +2159,17 @@ export default function App() {
       const recognition = await recognizeStoredPatternImage(pattern.imageUri);
       const recognitionMethod = recognitionMethodLabel(recognition.method);
       const recognizedBeadTotal = totalPatternBeadRows(recognition.beads);
+      const latestAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
+      const successPatterns = await replacePatternByIdResponsive(latestAccountData.patterns, pattern.id, (item) => ({
+        ...item,
+        beads: recognition.beads,
+        recognitionStatus: 'success',
+        recognition: {
+          method: recognition.method,
+          confidence: recognition.confidence,
+          note: `${item.name} 重新识别成功。${recognition.note}`,
+        },
+      }));
       await updateState((current) => {
         const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
         return {
@@ -2126,20 +2178,7 @@ export default function App() {
             ...current.dataByAccount,
             [accountId]: {
               ...accountData,
-              patterns: accountData.patterns.map((item) =>
-                item.id === pattern.id
-                  ? {
-                    ...item,
-                    beads: recognition.beads,
-                    recognitionStatus: 'success',
-                    recognition: {
-                      method: recognition.method,
-                      confidence: recognition.confidence,
-                      note: `${item.name} 重新识别成功。${recognition.note}`,
-                    },
-                  }
-                  : item,
-              ),
+              patterns: successPatterns,
             },
           },
         };
@@ -2150,6 +2189,8 @@ export default function App() {
       setPatternError(message);
       notify('图纸重新识别失败', message, 'error');
       if (markedRecognizing) {
+        const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
+        const restoredPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, () => pattern);
         await updateState((current) => {
           const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
           return {
@@ -2158,7 +2199,7 @@ export default function App() {
               ...current.dataByAccount,
               [accountId]: {
                 ...accountData,
-                patterns: accountData.patterns.map((item) => (item.id === pattern.id ? pattern : item)),
+                patterns: restoredPatterns,
               },
             },
           };
@@ -2218,9 +2259,11 @@ export default function App() {
       return;
     }
     await runBusy('保存图纸', async () => {
+      const currentData = stateRef.current?.dataByAccount[stateRef.current.activeAccountId] ?? emptyAccountData();
+      const nextPatterns = await removePatternByIdResponsive(currentData.patterns, pattern.id);
       await updateActiveData((data) => ({
         ...data,
-        patterns: data.patterns.filter((item) => item.id !== pattern.id),
+        patterns: nextPatterns,
       }));
       setDeletePatternId(null);
       setPatternActionId((current) => current === pattern.id ? null : current);

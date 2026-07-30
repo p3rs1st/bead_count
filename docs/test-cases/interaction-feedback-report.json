@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-30T09:08:27.292Z",
+  "generatedAt": "2026-07-30T09:20:49.519Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "8495fb9151ecb0a0704c8f779336cc4ae00d3ac61cfd9e5f9d4521adec16ccc9"
+      "sha256": "0e0c9b5da6644eb0f997516af22a772d2f3bf05feb7c3fa88445b0b4fe421102"
     },
     {
       "file": "App.tsx",
-      "sha256": "76a3b77d5bdef7f05c709b34f5dbba81c6b10b42047ec716e359664d29a97bac"
+      "sha256": "03ecb397df8494d569bd9a5b88256853a4b4f1a4e10d27153af3978e81d5cded"
     },
     {
       "file": "src/lib/files.ts",
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 69,
+      "sourceCheckCount": 72,
       "reportEvidence": [
         {
           "reports": [
@@ -202,7 +202,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 24,
+      "sourceCheckCount": 26,
       "reportEvidence": [
         {
           "reports": [
@@ -304,7 +304,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 70,
+      "sourceCheckCount": 72,
       "reportEvidence": [
         {
           "reports": [
@@ -517,7 +517,7 @@
     {
       "id": "pattern-rerun-recognition",
       "label": "图纸重新识别",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 11,
       "reportEvidence": [
         {
           "reports": [

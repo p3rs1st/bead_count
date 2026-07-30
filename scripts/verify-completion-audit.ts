@@ -1187,6 +1187,12 @@ const expectedFileTaskResponsivenessEvidence = [
     sourceFile: "src/lib/inventory.ts",
     sourceCheckCount: 10,
   },
+  {
+    id: "pattern-list-update",
+    operation: "pattern recognition, deduct, rollback, and delete saves update large pattern lists through yielding responsive helpers",
+    sourceFile: "App.tsx",
+    sourceCheckCount: 10,
+  },
 ];
 const expectedLowStockTargetValidationEvidence = [
   {

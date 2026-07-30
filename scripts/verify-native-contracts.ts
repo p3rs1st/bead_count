@@ -97,7 +97,7 @@ const checks = [
   {
     name: "file operations yield during heavy import and export work",
     file: "src/lib/files.ts, src/lib/inventory.ts, App.tsx",
-    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, and inventory delta application include cooperative task yields",
+    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, inventory delta application, and pattern-list saves include cooperative task yields",
     pass: /const waitForFileTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(filesSource) &&
       /parseExcelDeltasBase64WithRowYield[\s\S]*?XLSX\.read[\s\S]*?sheet_to_json[\s\S]*?index % fileTaskRowYieldInterval === 0[\s\S]*?await waitForFileTaskYield\(\)/.test(filesSource) &&
       /parseExcelDeltasBase64Responsive[\s\S]*?return parseExcelDeltasBase64WithRowYield\(base64\)/.test(filesSource) &&
@@ -118,7 +118,14 @@ const checks = [
       /applyInventoryDeltas[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, deltas\)/.test(appSource) &&
       /deductPattern[\s\S]*?await buildPatternDeductDeltasResponsive\(pattern, currentData\.inventory, force\)[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, deductedDeltas\)/.test(appSource) &&
       /rollbackPattern[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, rollbackDeltas\)/.test(appSource) &&
-      /onImportBackup[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, importedInventoryDeltas\)/.test(appSource),
+      /onImportBackup[\s\S]*?await applyDeltasResponsive\(currentData\.inventory, importedInventoryDeltas\)/.test(appSource) &&
+      /const waitForPatternListTaskYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(appSource) &&
+      /replacePatternByIdResponsive[\s\S]*?patternListTaskYieldInterval[\s\S]*?await waitForPatternListTaskYield\(\)/.test(appSource) &&
+      /removePatternByIdResponsive[\s\S]*?patternListTaskYieldInterval[\s\S]*?await waitForPatternListTaskYield\(\)/.test(appSource) &&
+      /onImportPattern[\s\S]*?replacePatternByIdResponsive\(currentAccountData\.patterns, patternId[\s\S]*?replacePatternByIdResponsive\(currentData\.patterns, importedPatternId/.test(appSource) &&
+      /deductPattern[\s\S]*?replacePatternByIdResponsive\(currentData\.patterns, pattern\.id[\s\S]*?rollbackPattern[\s\S]*?replacePatternByIdResponsive\(currentData\.patterns, pattern\.id/.test(appSource) &&
+      /rerunPatternRecognition[\s\S]*?replacePatternByIdResponsive\(currentAccountData\.patterns, pattern\.id[\s\S]*?replacePatternByIdResponsive\(latestAccountData\.patterns, pattern\.id[\s\S]*?replacePatternByIdResponsive\(currentAccountData\.patterns, pattern\.id, \(\) => pattern\)/.test(appSource) &&
+      /confirmDeletePattern[\s\S]*?removePatternByIdResponsive\(currentData\.patterns, pattern\.id\)/.test(appSource),
   },
   {
     name: "manual native verification remains documented",
