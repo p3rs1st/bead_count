@@ -3192,6 +3192,13 @@ const nativeCaseEvidenceQueuePreflightReport = JSON.parse(readText("docs/test-ca
   passed: boolean;
   commandCount: number;
   videoCommandCount: number;
+  caseCoverage: Array<{
+    id: string;
+    commandCount: number;
+    passedCommandCount: number;
+    videoCommandCount: number;
+    commands: string[];
+  }>;
   positiveResults: Array<{
     command: string;
     exitCode: number | null;
@@ -5712,6 +5719,23 @@ assert.deepEqual(
   nativeCaseEvidenceQueuePreflightReport.positiveResults.map((result) => result.command),
   nativeManualExecutionQueueReport.allCaptureCommands,
   "native case evidence queue preflight command order must match execution queue",
+);
+assert.deepEqual(
+  nativeCaseEvidenceQueuePreflightReport.caseCoverage.map((coverage) => ({
+    id: coverage.id,
+    commandCount: coverage.commandCount,
+    passedCommandCount: coverage.passedCommandCount,
+    videoCommandCount: coverage.videoCommandCount,
+    commands: coverage.commands,
+  })),
+  nativeManualExecutionQueueReport.caseQueue.map((manualCase) => ({
+    id: manualCase.id,
+    commandCount: manualCase.allCaptureCommands.length,
+    passedCommandCount: manualCase.allCaptureCommands.length,
+    videoCommandCount: manualCase.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
+    commands: manualCase.allCaptureCommands,
+  })),
+  "native case evidence queue preflight must cover every native/manual case with the same command distribution as the execution queue",
 );
 assert.deepEqual(
   nativeCaseEvidenceQueuePreflightReport.positiveResults.map((result) => result.exitCode),

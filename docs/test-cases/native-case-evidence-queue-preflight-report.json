@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-30T04:48:34.406Z",
+  "generatedAt": "2026-07-30T04:52:31.473Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "da7b22cc12194ed386aeb8b1357c50b315dbdb7fbc192a31bae5970e305cf3fa"
+      "sha256": "5cb8fc1ef64c29a0a8a816ea0a3348c1a505534199a0279b5b153104dcb54ec3"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -19,16 +19,113 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "63f92ff244697fa93724dd3a660ff9866fcd0c2c5f7fa5ef0e035fa2e1425479"
+      "sha256": "bf1b53ab00e35ab8af69aa9b6bdeb641f5f052ded6413d34a3351153fb86b596"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "fb0497b27f0c984e1708d692e9ae62f3d43ce955b0d3343bd95a3cb898cc94a1"
+      "sha256": "c1ce6ce32c962f60c82814ea5d6205095da9037b10499dedb53c9ae9bc08c749"
     }
   ],
   "passed": true,
   "commandCount": 31,
   "videoCommandCount": 2,
+  "caseCoverage": [
+    {
+      "id": "native-pattern-generated-grid",
+      "commandCount": 2,
+      "passedCommandCount": 2,
+      "videoCommandCount": 0,
+      "commands": [
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+        "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=detail npm run test:native-case-evidence"
+      ]
+    },
+    {
+      "id": "native-pattern-downloaded-webp",
+      "commandCount": 2,
+      "passedCommandCount": 2,
+      "videoCommandCount": 0,
+      "commands": [
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=picker npm run test:native-case-evidence",
+        "CASE_ID=native-pattern-downloaded-webp CAPTURE_LABEL=result npm run test:native-case-evidence"
+      ]
+    },
+    {
+      "id": "native-excel-import",
+      "commandCount": 4,
+      "passedCommandCount": 4,
+      "videoCommandCount": 0,
+      "commands": [
+        "CASE_ID=native-excel-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=after-main npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=filtered-rows npm run test:native-case-evidence",
+        "CASE_ID=native-excel-import CAPTURE_LABEL=empty-failure npm run test:native-case-evidence"
+      ]
+    },
+    {
+      "id": "native-backup-import",
+      "commandCount": 9,
+      "passedCommandCount": 9,
+      "videoCommandCount": 0,
+      "commands": [
+        "CASE_ID=native-backup-import CAPTURE_LABEL=before npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=after npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-image-warning npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=dirty-sanitized npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=invalid-nonzip npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=corrupt-manifest npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence"
+      ]
+    },
+    {
+      "id": "native-export-share-sheets",
+      "commandCount": 4,
+      "passedCommandCount": 4,
+      "videoCommandCount": 0,
+      "commands": [
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=inventory-share-sheet npm run test:native-case-evidence",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=backup-share-sheet npm run test:native-case-evidence",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=pattern-share-sheet npm run test:native-case-evidence",
+        "CASE_ID=native-export-share-sheets CAPTURE_LABEL=completion npm run test:native-case-evidence"
+      ]
+    },
+    {
+      "id": "native-runtime-responsiveness",
+      "commandCount": 3,
+      "passedCommandCount": 3,
+      "videoCommandCount": 1,
+      "commands": [
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=recognition npm run test:native-case-evidence",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-import npm run test:native-case-evidence",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      ]
+    },
+    {
+      "id": "native-zoom-gesture",
+      "commandCount": 4,
+      "passedCommandCount": 4,
+      "videoCommandCount": 0,
+      "commands": [
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-open npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=pinch-zoomed npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence"
+      ]
+    },
+    {
+      "id": "human-visual-review",
+      "commandCount": 3,
+      "passedCommandCount": 3,
+      "videoCommandCount": 1,
+      "commands": [
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence"
+      ]
+    }
+  ],
   "positiveResults": [
     {
       "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
@@ -426,7 +523,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "fb0497b27f0c984e1708d692e9ae62f3d43ce955b0d3343bd95a3cb898cc94a1"
+    "sha256": "c1ce6ce32c962f60c82814ea5d6205095da9037b10499dedb53c9ae9bc08c749"
   },
   "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
 }

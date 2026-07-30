@@ -6,6 +6,10 @@ import path from "node:path";
 
 type QueueReport = {
   allCaptureCommands: string[];
+  caseQueue: Array<{
+    id: string;
+    allCaptureCommands: string[];
+  }>;
   captureEvidenceManifestSummary: {
     commandCount: number;
     readyCommandCount: number;
@@ -39,6 +43,11 @@ const buildSourceSnapshots = () =>
     file: relativePath,
     sha256: sha256File(relativePath),
   }));
+const parseCommandCaseId = (command: string) => {
+  const match = /\bCASE_ID=([^\s]+)/.exec(command);
+  assert(match, `capture command must include CASE_ID: ${command}`);
+  return match[1];
+};
 
 assert(existsSync(QUEUE_REPORT_PATH), "native-manual-execution-queue-report.json is missing");
 assert(existsSync(CAPTURE_REPORT_PATH), "native-case-evidence-capture-report.json is missing");
@@ -51,6 +60,11 @@ assert.equal(
   queueReport.allCaptureCommands.length,
   queueReport.captureEvidenceManifestSummary.commandCount,
   "native case queue preflight command count must match the capture manifest summary",
+);
+assert.deepEqual(
+  queueReport.caseQueue.flatMap((manualCase) => manualCase.allCaptureCommands),
+  queueReport.allCaptureCommands,
+  "native case queue preflight case queue commands must flatten to all capture commands",
 );
 
 const runCaptureCommand = (command: string) =>
@@ -92,6 +106,43 @@ const missingVideoResults = videoCommands.map((command) => {
   };
 });
 
+const positiveResultByCommand = new Map(positiveResults.map((result) => [result.command, result]));
+const caseCoverage = queueReport.caseQueue.map((manualCase) => {
+  const casePositiveResults = manualCase.allCaptureCommands.map((command) => {
+    const result = positiveResultByCommand.get(command);
+    assert(result, `${manualCase.id} is missing preflight result for ${command}`);
+    assert.equal(parseCommandCaseId(command), manualCase.id, `${manualCase.id} command must include matching CASE_ID`);
+    return result;
+  });
+  const caseVideoCommands = manualCase.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 "));
+  return {
+    id: manualCase.id,
+    commandCount: manualCase.allCaptureCommands.length,
+    passedCommandCount: casePositiveResults.filter((result) => result.exitCode === 0).length,
+    videoCommandCount: caseVideoCommands.length,
+    commands: manualCase.allCaptureCommands,
+  };
+});
+assert.deepEqual(
+  caseCoverage.map((coverage) => coverage.id),
+  queueReport.caseQueue.map((manualCase) => manualCase.id),
+  "native case queue preflight coverage must preserve case order",
+);
+assert.equal(
+  caseCoverage.reduce((total, coverage) => total + coverage.commandCount, 0),
+  queueReport.allCaptureCommands.length,
+  "native case queue preflight per-case command counts must sum to all commands",
+);
+assert.equal(
+  caseCoverage.reduce((total, coverage) => total + coverage.videoCommandCount, 0),
+  videoCommands.length,
+  "native case queue preflight per-case video command counts must sum to required video commands",
+);
+for (const coverage of caseCoverage) {
+  assert(coverage.commandCount > 0, `${coverage.id} must have at least one preflighted capture command`);
+  assert.equal(coverage.passedCommandCount, coverage.commandCount, `${coverage.id} must pass every preflighted capture command`);
+}
+
 assert.equal(
   readFileSync(CAPTURE_REPORT_PATH, "utf8"),
   captureReportBefore,
@@ -109,6 +160,7 @@ const report = {
   passed: true,
   commandCount: positiveResults.length,
   videoCommandCount: videoCommands.length,
+  caseCoverage,
   positiveResults,
   missingVideoResults,
   preservedReport: {
