@@ -904,6 +904,48 @@ const buildBatchPreview = (codes: string, sharedAmountText: string): BatchPrevie
     invalidSharedAmount: false,
   });
 };
+const batchApplyParseYieldInterval = 200;
+const waitForBatchApplyParseYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: string): Promise<BatchPreview> => {
+  const sharedAmountValue = sharedAmountText.trim();
+  const sharedAmount = sharedAmountValue ? Number(sharedAmountValue) : null;
+  const lines = codes.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+  if (
+    sharedAmount !== null &&
+    (!Number.isFinite(sharedAmount) || !Number.isInteger(sharedAmount) || sharedAmount === 0)
+  ) {
+    await waitForBatchApplyParseYield();
+    return {
+      deltas: [],
+      ignored: lines.length,
+      firstIgnoredLine: lines[0] ?? '',
+      invalidSharedAmount: true,
+    };
+  }
+  const preview: BatchPreview = {
+    deltas: [],
+    ignored: 0,
+    firstIgnoredLine: '',
+    invalidSharedAmount: false,
+  };
+  for (let index = 0; index < lines.length; index += 1) {
+    if (index > 0 && index % batchApplyParseYieldInterval === 0) {
+      await waitForBatchApplyParseYield();
+    }
+    const line = lines[index];
+    const delta = parseBatchLine(line, sharedAmount);
+    if (delta) {
+      preview.deltas.push(delta);
+    } else {
+      preview.ignored += 1;
+      if (!preview.firstIgnoredLine) {
+        preview.firstIgnoredLine = line;
+      }
+    }
+  }
+  await waitForBatchApplyParseYield();
+  return preview;
+};
 
 const hexToRgb = (hex?: string) => {
   const normalized = hex?.replace('#', '') ?? '';
@@ -2138,18 +2180,18 @@ export default function App() {
     if (isActionBlockedByBusy()) {
       return;
     }
-    const preview = buildBatchPreview(batchCodes, batchDelta);
-    const invalidSharedAmountDetail = preview.invalidSharedAmount ? '共享数量需填写非 0 整数。' : '';
-    const ignoredDetail = preview.ignored
-      ? `已忽略 ${preview.ignored} 行${preview.firstIgnoredLine ? `，首行：${preview.firstIgnoredLine}` : ''}。`
-      : '';
-    if (!preview.deltas.length) {
-      await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
-      return;
-    }
     await runBusy(
       '保存库存',
       async () => {
+        const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);
+        const invalidSharedAmountDetail = preview.invalidSharedAmount ? '共享数量需填写非 0 整数。' : '';
+        const ignoredDetail = preview.ignored
+          ? `已忽略 ${preview.ignored} 行${preview.firstIgnoredLine ? `，首行：${preview.firstIgnoredLine}` : ''}。`
+          : '';
+        if (!preview.deltas.length) {
+          await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
+          return;
+        }
         await applyInventoryDeltas(preview.deltas, '批量库存已更新', `${invalidSharedAmountDetail}${ignoredDetail}`);
         setBatchCodes('');
         setBatchDelta('');

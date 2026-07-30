@@ -956,6 +956,8 @@ const busyProtectedActionCoverage = [
       "库存总数 {singlePreview.previousTotal} → {singlePreview.nextTotal}",
       "const saved = await runBusy('保存库存', () => applyInventoryDeltas([delta]));",
       "if (saved) {\n      setSingleDelta('');\n    }",
+      "const buildBatchPreviewResponsive = async (codes: string, sharedAmountText: string): Promise<BatchPreview> =>",
+      "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);",
       "const clearSingleEditInput = () => {",
       "setSingleMard('');\n    setSingleCoco('');\n    closeColorSuggestionMenu();\n    setSingleDelta('');",
       "notify('单色编辑已清空', '已清空 MARD、COCO 和数量。', 'info');",

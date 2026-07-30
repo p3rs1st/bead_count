@@ -116,6 +116,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const onBatchApply = async () => {\n    if (isActionBlockedByBusy())",
       "await runBusy(\n      '保存库存',",
+      "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);",
     ],
     reportEvidence: [
       {
@@ -1056,6 +1057,10 @@ assert(
 assert(
   !appSource.includes("if (accountNameExists(nextName"),
   "account duplicate-name checks must not run synchronously before save-account busy feedback is visible",
+);
+assert(
+  !appSource.includes("const preview = buildBatchPreview(batchCodes, batchDelta);\n    const invalidSharedAmountDetail"),
+  "batch inventory apply must parse large input inside the save-inventory busy state",
 );
 
 const verifiedLongActionEntryPoints = longActionEntryPoints.map((entry) => {
