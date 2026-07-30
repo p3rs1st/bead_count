@@ -106,6 +106,27 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-missing-candidate",
 ] as const;
+const REQUIRED_READINESS_NEGATIVE_CASES = [
+  "reject-live-result-target",
+  "reject-generated-draft-path",
+  "reject-template-path",
+  "reject-apply-report-path",
+  "reject-queue-report-path",
+  "reject-readiness-report-path",
+  "reject-copied-draft-placeholder",
+  "reject-copied-template-placeholder",
+  "reject-invalid-json-candidate",
+  "reject-symlink-candidate",
+  "reject-report-shape-candidate",
+  "reject-malformed-result-object",
+  "reject-pending-only-candidate",
+  "block-valid-shaped-candidate-while-queue-has-missing-evidence",
+  "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
+  "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
+  "reject-incomplete-candidate-with-complete-queue",
+  "reject-passed-candidate-with-evidence-outside-execution-queue",
+  "reject-missing-candidate",
+] as const;
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-handoff.ts",
   "package.json",
@@ -935,7 +956,11 @@ assert(
 assert(applySource.includes("disallowedSources"), "apply helper must explicitly disallow unsafe source files");
 assert(applySource.includes("FORCE_POSTCHECK_FAILURE"), "apply helper must support rollback verification");
 assert.equal(applyNegativeReport.passed, true, "native manual apply negative report must pass");
-assert(applyNegativeReport.caseCount >= REQUIRED_APPLY_NEGATIVE_CASES.length, "apply negative report must cover all required invalid candidates");
+assert.equal(
+  applyNegativeReport.caseCount,
+  REQUIRED_APPLY_NEGATIVE_CASES.length,
+  "apply negative report case count must match all required invalid candidates",
+);
 assert.deepEqual(applyNegativeReport.cases.filter((caseResult) => !caseResult.passed), [], "all apply negative cases must pass");
 const applyNegativeCaseIds = new Set(applyNegativeReport.cases.map((caseResult) => caseResult.id));
 for (const requiredCase of REQUIRED_APPLY_NEGATIVE_CASES) {
@@ -957,12 +982,14 @@ assert(
   "apply negative report limitation must keep rollback boundary explicit",
 );
 assert.equal(readinessNegativeReport.passed, true, "native manual readiness negative report must pass");
-assert(readinessNegativeReport.caseCount >= 16, "readiness negative report must cover invalid and queue-incomplete candidates");
 assert.deepEqual(readinessNegativeReport.cases.filter((caseResult) => !caseResult.passed), [], "all readiness negative cases must pass");
 const readinessNegativeCaseIds = new Set(readinessNegativeReport.cases.map((caseResult) => caseResult.id));
-for (const requiredCase of REQUIRED_APPLY_NEGATIVE_CASES.filter(
-  (caseId) => caseId !== "rollback-incomplete-candidate-with-complete-queue" && caseId !== "rollback-after-postcheck-failure",
-)) {
+assert.equal(
+  readinessNegativeReport.caseCount,
+  REQUIRED_READINESS_NEGATIVE_CASES.length,
+  "readiness negative report case count must match all required invalid candidates",
+);
+for (const requiredCase of REQUIRED_READINESS_NEGATIVE_CASES) {
   assert(readinessNegativeCaseIds.has(requiredCase), `readiness negative report must include ${requiredCase}`);
 }
 assert.equal(

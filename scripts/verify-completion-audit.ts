@@ -6952,7 +6952,6 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualResultReadinessNegativeSourceSnapshotFiles,
 );
 assert.equal(nativeManualResultReadinessNegativeReport.passed, true, "native manual result readiness negative report must pass");
-assert(nativeManualResultReadinessNegativeReport.caseCount >= 16, "native manual result readiness negative report must cover invalid, incomplete, and queue-incomplete candidates");
 assert.deepEqual(
   nativeManualResultReadinessNegativeReport.cases.filter((caseResult) => !caseResult.passed),
   [],
@@ -6979,6 +6978,11 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-missing-candidate",
 ];
+assert.equal(
+  nativeManualResultReadinessNegativeReport.caseCount,
+  requiredReadinessNegativeCases.length,
+  "native manual result readiness negative report case count must match the required invalid-candidate list",
+);
 const actualReadinessNegativeCases = new Set(nativeManualResultReadinessNegativeReport.cases.map((caseResult) => caseResult.id));
 for (const requiredCase of requiredReadinessNegativeCases) {
   assert(
@@ -7357,7 +7361,6 @@ assertSourceSnapshotsCurrent(
   expectedNativeManualApplyNegativeSourceSnapshotFiles,
 );
 assert.equal(nativeManualResultApplyNegativeReport.passed, true, "native manual result apply negative report must pass");
-assert(nativeManualResultApplyNegativeReport.caseCount >= 10, "native manual result apply negative report must cover invalid candidates and rollback");
 assert.deepEqual(
   nativeManualResultApplyNegativeReport.cases.filter((caseResult) => !caseResult.passed),
   [],
@@ -7385,6 +7388,11 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-missing-candidate",
 ];
+assert.equal(
+  nativeManualResultApplyNegativeReport.caseCount,
+  requiredApplyNegativeCases.length,
+  "native manual result apply negative report case count must match the required invalid-candidate list",
+);
 const actualApplyNegativeCases = new Set(nativeManualResultApplyNegativeReport.cases.map((caseResult) => caseResult.id));
 for (const requiredCase of requiredApplyNegativeCases) {
   assert(

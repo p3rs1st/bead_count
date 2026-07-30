@@ -1167,7 +1167,6 @@ assert(
   "native manual result apply report limitation must keep the result write boundary explicit",
 );
 assert.equal(applyNegativeReport.passed, true, "native manual result apply negative report must pass");
-assert(applyNegativeReport.caseCount >= 17, "native manual result apply negative report must cover invalid candidates and rollback");
 assert.deepEqual(
   applyNegativeReport.cases.filter((caseResult) => !caseResult.passed),
   [],
@@ -1195,6 +1194,11 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-evidence-outside-execution-queue",
   "reject-missing-candidate",
 ];
+assert.equal(
+  applyNegativeReport.caseCount,
+  requiredApplyNegativeCases.length,
+  "native manual result apply negative report case count must match the required invalid-candidate list",
+);
 const actualApplyNegativeCases = new Set(applyNegativeReport.cases.map((caseResult) => caseResult.id));
 for (const requiredCase of requiredApplyNegativeCases) {
   assert(actualApplyNegativeCases.has(requiredCase), `native manual result apply negative report must include ${requiredCase}`);
