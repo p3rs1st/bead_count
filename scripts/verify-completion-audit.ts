@@ -696,6 +696,10 @@ const expectedNativeReadinessSourceSnapshotFiles = [
   "docs/test-cases/manual-native-plan.json",
   "docs/test-cases/android-emulator-probe-report.json",
 ] as const;
+const expectedAndroidEmulatorProbeSourceSnapshotFiles = [
+  "scripts/verify-android-emulator-probe.ts",
+  "package.json",
+] as const;
 const expectedCompletionNoticeEvidence = [
   {
     id: "inventory-edit",
@@ -3818,7 +3822,10 @@ const nativeDirectBuildAttemptReport = JSON.parse(readText("docs/test-cases/nati
   limitation: string;
 };
 const androidEmulatorProbeReport = JSON.parse(readText("docs/test-cases/android-emulator-probe-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
   passed: boolean;
+  reusedExistingBootProbe?: boolean;
+  refreshedAt?: string;
   sdk: {
     adbExists: boolean;
     emulatorExists: boolean;
@@ -3966,9 +3973,9 @@ assert(
 const localAndroidProbeStep = localAuditReport.steps.find((step) => step.id === "android-emulator-probe");
 assert(localAndroidProbeStep, "local audit must include Android emulator probe evidence");
 assert.equal(
-  localAndroidProbeStep.reusedExistingArtifacts,
-  true,
-  "local audit must reuse the existing Android emulator probe report instead of repeating the known no-KVM launch",
+  localAndroidProbeStep.env?.ANDROID_EMULATOR_PROBE_REUSE_EXISTING,
+  "1",
+  "local audit must run the Android emulator probe in explicit reuse mode instead of repeating the known no-KVM launch",
 );
 const localManualNegativeStep = localAuditReport.steps.find((step) => step.id === "manual-plan-negative");
 assert(localManualNegativeStep, "local audit must include manual negative verification");
@@ -9427,7 +9434,18 @@ assert(
   /Build success does not execute OS pickers/.test(nativeDirectBuildAttemptReport.limitation),
   "native direct build limitation must keep runtime validation gap explicit",
 );
+assertSourceSnapshotsCurrent(
+  "Android emulator probe report",
+  androidEmulatorProbeReport.sourceSnapshots,
+  expectedAndroidEmulatorProbeSourceSnapshotFiles,
+);
 assert.equal(androidEmulatorProbeReport.passed, true, "Android emulator probe report must pass");
+assert.equal(
+  androidEmulatorProbeReport.reusedExistingBootProbe,
+  true,
+  "Android emulator probe report must refresh snapshots by reusing existing boot probe evidence",
+);
+assert(androidEmulatorProbeReport.refreshedAt, "Android emulator probe reuse must record refreshedAt");
 assert.equal(androidEmulatorProbeReport.sdk.adbExists, true, "Android emulator probe must find adb");
 assert.equal(androidEmulatorProbeReport.sdk.emulatorExists, true, "Android emulator probe must find emulator");
 assert.equal(androidEmulatorProbeReport.sdk.localLibsPresent, true, "Android emulator probe must record local emulator libraries");
@@ -10762,6 +10780,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeBundle",
   "nativeLaunchAttempt",
   "nativeDirectBuildAttempt",
+  "androidEmulatorProbe",
   "nativeCaseEvidenceCapture",
   "nativeCaseEvidenceNegative",
   "nativeCaseEvidenceQueuePreflight",
@@ -10853,6 +10872,7 @@ const report = {
       nativeBundle: nativeBundleReport.sourceSnapshots,
       nativeLaunchAttempt: nativeLaunchAttemptReport.sourceSnapshots,
       nativeDirectBuildAttempt: nativeDirectBuildAttemptReport.sourceSnapshots,
+      androidEmulatorProbe: androidEmulatorProbeReport.sourceSnapshots,
       nativeCaseEvidenceCapture: nativeCaseEvidenceCaptureReport.sourceSnapshots,
       nativeCaseEvidenceNegative: nativeCaseEvidenceNegativeReport.sourceSnapshots,
       nativeCaseEvidenceQueuePreflight: nativeCaseEvidenceQueuePreflightReport.sourceSnapshots,

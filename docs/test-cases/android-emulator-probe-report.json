@@ -326,5 +326,17 @@
     "hardware acceleration is unavailable on this host",
     "headless emulator boot was attempted and adb/system boot state was polled from the launched emulator serial"
   ],
-  "limitation": "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases."
+  "limitation": "This records Android SDK and emulator boot readiness only. It does not install or launch the Expo app, and it does not execute OS pickers, share sheets, gestures, native screen review, or native responsiveness cases.",
+  "reusedExistingBootProbe": true,
+  "refreshedAt": "2026-07-30T23:14:18.740Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-android-emulator-probe.ts",
+      "sha256": "6591cdc31a2bceeb5cefe9413cbbe1f6cc3f61b68af790ad09b3b04a5d52775e"
+    },
+    {
+      "file": "package.json",
+      "sha256": "ccb949ef31ee1ef7eaecffaad10cb9396c105571a4f463b8810bb128afeed553"
+    }
+  ]
 }

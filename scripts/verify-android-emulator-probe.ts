@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
 
 type RunResult = {
   command: string;
@@ -19,8 +25,19 @@ const BOOT_PROBE_TIMEOUT_SECONDS = 180;
 const BOOT_PROBE_POLL_SECONDS = 5;
 const BOOT_PROBE_PORT = 5584;
 const BOOT_PROBE_SERIAL = `emulator-${BOOT_PROBE_PORT}`;
+const sourceSnapshotPaths = [
+  "scripts/verify-android-emulator-probe.ts",
+  "package.json",
+] as const;
 
 const tail = (text: string, lines = 16) => text.trim().split(/\r?\n/).filter(Boolean).slice(-lines);
+const sha256File = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const buildSourceSnapshots = (): SourceSnapshot[] =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256File(relativePath),
+  }));
 const localLibPath = () => {
   const result = spawnSync("bash", ["-lc", "find /data00/home/liucaiyu/Android/Sdk/local-libs -type d -path '*/usr/lib/x86_64-linux-gnu*' 2>/dev/null | paste -sd: -"], {
     cwd: process.cwd(),
@@ -205,7 +222,39 @@ const adbPath = path.join(SDK_ROOT, "platform-tools", "adb");
 const emulatorPath = path.join(SDK_ROOT, "emulator", "emulator");
 const avdConfigPath = path.join(process.env.HOME ?? "", ".android", "avd", `${AVD_NAME}.avd`, "config.ini");
 
+const writeReport = (report: Record<string, unknown>) => {
+  mkdirSync(ARTIFACT_DIR, { recursive: true });
+  writeFileSync(
+    OUTPUT_PATH,
+    `${JSON.stringify(
+      {
+        ...report,
+        sourceSnapshots: buildSourceSnapshots(),
+      },
+      null,
+      2,
+    )}\n`,
+  );
+};
+
 const main = async () => {
+  if (process.env.ANDROID_EMULATOR_PROBE_REUSE_EXISTING === "1") {
+    assert(existsSync(OUTPUT_PATH), "android emulator probe reuse requires an existing report");
+    const existingReport = JSON.parse(readFileSync(OUTPUT_PATH, "utf8")) as Record<string, unknown>;
+    assert.equal(existingReport.passed, true, "android emulator probe reuse requires a passing existing report");
+    assert(
+      (existingReport.bootProbe as { attempted?: boolean } | undefined)?.attempted,
+      "android emulator probe reuse requires prior boot probe evidence",
+    );
+    writeReport({
+      ...existingReport,
+      reusedExistingBootProbe: true,
+      refreshedAt: new Date().toISOString(),
+    });
+    console.log("Android emulator probe report reused with refreshed source snapshots.");
+    return;
+  }
+
   const sdkManagerVersion = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --version`);
   const installedPackages = run(`${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${SDK_ROOT} --list_installed`, 30000);
   const adbVersion = run(`${adbPath} version`);
@@ -281,8 +330,7 @@ const main = async () => {
   assert(report.bootProbe.reachedStartup, "boot probe did not reach emulator startup");
   assert(report.bootProbe.adbOnline, "boot probe did not reach adb-online state");
 
-  mkdirSync(ARTIFACT_DIR, { recursive: true });
-  writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+  writeReport(report);
   console.log(`Android emulator probe recorded: ${report.bootProbe.result}.`);
 };
 

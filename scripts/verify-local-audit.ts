@@ -420,7 +420,7 @@ const steps: Step[] = [
     purpose:
       "Reuse the recorded Android SDK, AVD, emulator acceleration, and boot probe status without repeating the known no-KVM emulator launch.",
     requiredArtifacts: ["docs/test-cases/android-emulator-probe-report.json"],
-    reuseExistingArtifacts: true,
+    env: { ANDROID_EMULATOR_PROBE_REUSE_EXISTING: "1" },
     timeoutMs: 260000,
   },
   {
