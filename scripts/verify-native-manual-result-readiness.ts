@@ -31,9 +31,20 @@ type ExecutionQueueReport = {
     commandCount: number;
     readyCommandCount: number;
     notReadyCommandCount: number;
+    expectedArtifactCount: number;
+    presentArtifactCount: number;
     missingArtifactCount: number;
     allCommandsReady: boolean;
   };
+  captureEvidenceManifest: Record<
+    string,
+    Array<{
+      expectedArtifacts: string[];
+      presentArtifacts: string[];
+      missingArtifacts: string[];
+      ready: boolean;
+    }>
+  >;
   caseQueue: Array<{
     id: string;
     missingEvidenceCount: number;
@@ -76,6 +87,9 @@ const sha256RepoFile = (relativePath: string) => sha256File(path.join(process.cw
 const repoRelative = (filePath: string) => path.relative(process.cwd(), filePath);
 const commandTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-8);
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
+const unique = (values: string[]) => Array.from(new Set(values));
+const isRepoRelativePath = (relativePath: string) =>
+  relativePath.trim() === relativePath && !path.isAbsolute(relativePath) && !relativePath.split(/[\\/]+/).includes("..");
 const buildSourceSnapshots = (): SourceSnapshot[] =>
   sourceSnapshotPaths.map((relativePath) => ({
     file: relativePath,
@@ -171,7 +185,26 @@ const queueCaptureManifestComplete =
   queueReport.captureEvidenceManifestSummary.readyCommandCount === queueReport.captureEvidenceManifestSummary.commandCount &&
   queueReport.captureEvidenceManifestSummary.notReadyCommandCount === 0 &&
   queueReport.captureEvidenceManifestSummary.missingArtifactCount === 0;
-const queueEvidenceComplete = queueReport.totals.missingEvidence === 0 && blockedQueueCases.length === 0 && queueCaptureManifestComplete;
+const currentCaptureArtifactPaths = unique(
+  Object.values(queueReport.captureEvidenceManifest).flatMap((entries) =>
+    entries.flatMap((entry) => entry.expectedArtifacts),
+  ),
+);
+const currentMissingCaptureArtifacts = currentCaptureArtifactPaths.filter((artifactPath) => {
+  if (!isRepoRelativePath(artifactPath)) {
+    return true;
+  }
+  const absolutePath = path.join(process.cwd(), artifactPath);
+  return !existsSync(absolutePath) || !statSync(absolutePath).isFile() || statSync(absolutePath).size === 0;
+});
+const queueCurrentCaptureArtifactsComplete =
+  currentCaptureArtifactPaths.length === queueReport.captureEvidenceManifestSummary.expectedArtifactCount &&
+  currentMissingCaptureArtifacts.length === 0;
+const queueEvidenceComplete =
+  queueReport.totals.missingEvidence === 0 &&
+  blockedQueueCases.length === 0 &&
+  queueCaptureManifestComplete &&
+  queueCurrentCaptureArtifactsComplete;
 
 const writeReport = (
   status: ReadinessStatus,
@@ -207,8 +240,14 @@ const writeReport = (
       nextActionCount: queueReport.totals.nextActionCount,
       captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,
       captureManifestNotReadyCommandCount: queueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+      captureManifestExpectedArtifactCount: queueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+      captureManifestPresentArtifactCount: queueReport.captureEvidenceManifestSummary.presentArtifactCount,
       captureManifestMissingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
       queueCaptureManifestComplete,
+      currentCaptureArtifactCount: currentCaptureArtifactPaths.length,
+      currentMissingCaptureArtifactCount: currentMissingCaptureArtifacts.length,
+      currentMissingCaptureArtifacts,
+      queueCurrentCaptureArtifactsComplete,
       queueEvidenceComplete,
       blockedCases: blockedQueueCases,
       manualCasesStillRequired: queueReport.manualCasesStillRequired,
@@ -221,6 +260,7 @@ const writeReport = (
       noPlaceholderText: null,
       hasExecutedResult: null,
       queueCaptureManifestComplete,
+      queueCurrentCaptureArtifactsComplete,
       queueEvidenceComplete,
       manualPlanValidationPassed: null,
       manualCompletionAchieved: null,
@@ -235,7 +275,7 @@ const writeReport = (
     validationStdoutTail: fields.validationStdout ? commandTail(fields.validationStdout) : [],
     validationStderrTail: fields.validationStderr ? commandTail(fields.validationStderr) : [],
     limitation:
-      "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
+      "This read-only verifier checks whether a tester-supplied manual/native result candidate is safe to hand to the apply helper, including current filesystem checks for every capture artifact referenced by the execution queue. It does not execute native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
   };
   writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 };
@@ -274,6 +314,7 @@ const candidateChecks: Record<string, boolean | null> = {
   noPlaceholderText: false,
   hasExecutedResult: false,
   queueCaptureManifestComplete,
+  queueCurrentCaptureArtifactsComplete,
   queueEvidenceComplete,
   manualPlanValidationPassed: null,
   manualCompletionAchieved: null,
@@ -328,7 +369,9 @@ if (!queueEvidenceComplete) {
   const missingQueueReason =
     queueReport.totals.missingEvidence > 0 || blockedQueueCases.length > 0
       ? "candidate cannot be applied while the native/manual execution queue still has missing evidence files"
-      : "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts";
+      : queueCaptureManifestComplete
+        ? "candidate cannot be applied while the native/manual execution queue references missing capture artifact files"
+        : "candidate cannot be applied while the native/manual execution queue still has missing capture artifacts";
   writeReport("blocked_missing_queue_evidence", {
     passed: false,
     candidate,

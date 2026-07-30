@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T03:25:35.735Z",
+  "generatedAt": "2026-07-30T03:37:26.298Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-apply-negative.ts",
-      "sha256": "75e81632a49e520298a3e783b5339683493b8400dcbbbda4b47d00a3b203c53b"
+      "sha256": "98ad41814586573f7e694696a2284c78643122571bf7b8c5fff5d2fb4a195438"
     },
     {
       "file": "scripts/apply-native-manual-results.ts",
-      "sha256": "480404b5e3b429454a10303bee77fcf5cde9d224f14b242920932f51f3f66c97"
+      "sha256": "c5b04c9ac23b7154c8dbf638c7f0d290f2488d36bb1dfb5566af0facdea7d088"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
@@ -29,7 +29,7 @@
   "passed": true,
   "sourceResults": "docs/test-cases/manual-native-results.json",
   "liveResultSha256": "8c858a4744cdaac1062108cedde1f2d1cc97eafb34ca41c5b6f44d16087da697",
-  "caseCount": 18,
+  "caseCount": 19,
   "cases": [
     {
       "id": "reject-live-result-target",
@@ -384,6 +384,28 @@
       "passed": true
     },
     {
+      "id": "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
+      "candidate": "docs/test-cases/.tmp-native-result-apply-negative/blocked-by-missing-artifact-files-candidate.json",
+      "exitCode": 1,
+      "signal": null,
+      "expectedError": "candidate cannot be applied while the native\\/manual execution queue references missing capture artifact files",
+      "stdoutTail": [
+        "> bead_count@1.0.0 test:native-result-apply",
+        "> tsx scripts/apply-native-manual-results.ts"
+      ],
+      "stderrTail": [
+        "    at Module._compile (node:internal/modules/cjs/loader:1730:14)",
+        "    at Object.transformer (/data00/home/liucaiyu/bead_count/node_modules/tsx/dist/register-BoI6-WNn.cjs:9:3252)",
+        "    at Module.load (node:internal/modules/cjs/loader:1465:32)",
+        "    at Function._load (node:internal/modules/cjs/loader:1282:12)",
+        "    at TracingChannel.traceSync (node:diagnostics_channel:322:14)",
+        "    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)",
+        "    at cjsLoader (node:internal/modules/esm/translators:266:5)",
+        "Node.js v22.16.0"
+      ],
+      "passed": true
+    },
+    {
       "id": "rollback-after-postcheck-failure",
       "candidate": "docs/test-cases/.tmp-native-result-apply-negative/rollback-candidate.json",
       "exitCode": 1,
@@ -429,5 +451,5 @@
     }
   ],
   "finalApplyReport": "docs/test-cases/native-manual-result-apply-report.json",
-  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, capture-manifest-incomplete, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
+  "limitation": "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json."
 }

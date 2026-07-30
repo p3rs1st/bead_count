@@ -2927,8 +2927,14 @@ const nativeManualResultApplyReport = JSON.parse(readText("docs/test-cases/nativ
     nextActionCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestNotReadyCommandCount: number;
+    captureManifestExpectedArtifactCount: number;
+    captureManifestPresentArtifactCount: number;
     captureManifestMissingArtifactCount: number;
     queueCaptureManifestComplete: boolean;
+    currentCaptureArtifactCount: number;
+    currentMissingCaptureArtifactCount: number;
+    currentMissingCaptureArtifacts: string[];
+    queueCurrentCaptureArtifactsComplete: boolean;
     queueEvidenceComplete: boolean;
     blockedCases: Array<{
       id: string;
@@ -2962,8 +2968,14 @@ const nativeManualResultReadinessReport = JSON.parse(readText("docs/test-cases/n
     nextActionCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestNotReadyCommandCount: number;
+    captureManifestExpectedArtifactCount: number;
+    captureManifestPresentArtifactCount: number;
     captureManifestMissingArtifactCount: number;
     queueCaptureManifestComplete: boolean;
+    currentCaptureArtifactCount: number;
+    currentMissingCaptureArtifactCount: number;
+    currentMissingCaptureArtifacts: string[];
+    queueCurrentCaptureArtifactsComplete: boolean;
     queueEvidenceComplete: boolean;
     blockedCases: Array<{
       id: string;
@@ -6657,6 +6669,16 @@ assert.equal(
   "native manual result readiness capture manifest not-ready command count mismatch",
 );
 assert.equal(
+  nativeManualResultReadinessReport.queue.captureManifestExpectedArtifactCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+  "native manual result readiness capture manifest expected artifact count mismatch",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.captureManifestPresentArtifactCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount,
+  "native manual result readiness capture manifest present artifact count mismatch",
+);
+assert.equal(
   nativeManualResultReadinessReport.queue.captureManifestMissingArtifactCount,
   nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   "native manual result readiness capture manifest missing artifact count mismatch",
@@ -6667,12 +6689,41 @@ assert.equal(
     nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount === 0,
   "native manual result readiness capture manifest completeness mismatch",
 );
+const nativeManualExpectedCaptureArtifacts = Array.from(
+  new Set(
+    Object.values(nativeManualExecutionQueueReport.captureEvidenceManifest).flatMap((entries) =>
+      entries.flatMap((entry) => entry.expectedArtifacts),
+    ),
+  ),
+);
+const nativeManualCurrentMissingCaptureArtifacts = nativeManualExpectedCaptureArtifacts.filter((artifactPath) => !fileExists(artifactPath) || !fileIsRegularFile(artifactPath) || !fileHasContent(artifactPath));
+assert.equal(
+  nativeManualResultReadinessReport.queue.currentCaptureArtifactCount,
+  nativeManualExpectedCaptureArtifacts.length,
+  "native manual result readiness current capture artifact count mismatch",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.currentMissingCaptureArtifactCount,
+  nativeManualCurrentMissingCaptureArtifacts.length,
+  "native manual result readiness current missing capture artifact count mismatch",
+);
+assert.deepEqual(
+  nativeManualResultReadinessReport.queue.currentMissingCaptureArtifacts,
+  nativeManualCurrentMissingCaptureArtifacts,
+  "native manual result readiness current missing capture artifact list mismatch",
+);
+assert.equal(
+  nativeManualResultReadinessReport.queue.queueCurrentCaptureArtifactsComplete,
+  nativeManualCurrentMissingCaptureArtifacts.length === 0,
+  "native manual result readiness current capture artifact completeness mismatch",
+);
 assert.equal(
   nativeManualResultReadinessReport.queue.queueEvidenceComplete,
   nativeManualExecutionQueueReport.totals.missingEvidence === 0 &&
     nativeManualResultReadinessReport.queue.blockedCases.length === 0 &&
-    nativeManualResultReadinessReport.queue.queueCaptureManifestComplete,
-  "native manual result readiness queue completeness must require evidence counts and capture manifest readiness",
+    nativeManualResultReadinessReport.queue.queueCaptureManifestComplete &&
+    nativeManualResultReadinessReport.queue.queueCurrentCaptureArtifactsComplete,
+  "native manual result readiness queue completeness must require evidence counts, capture manifest readiness, and current artifact files",
 );
 assert.deepEqual(
   nativeManualResultReadinessReport.queue.blockedCases.map((blockedCase) => blockedCase.id),
@@ -6706,6 +6757,11 @@ assert.equal(
   false,
   "native manual result readiness candidate checks must reflect incomplete capture manifest",
 );
+assert.equal(
+  nativeManualResultReadinessReport.candidateChecks.queueCurrentCaptureArtifactsComplete,
+  false,
+  "native manual result readiness candidate checks must reflect missing current capture artifact files",
+);
 assert(
   nativeManualResultReadinessReport.commands.readinessCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness") &&
     nativeManualResultReadinessReport.commands.validationCommand.includes("MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:manual-plan") &&
@@ -6715,6 +6771,7 @@ assert(
 assert(
   /read-only verifier/.test(nativeManualResultReadinessReport.limitation) &&
     /does not execute native picker/.test(nativeManualResultReadinessReport.limitation) &&
+    /current filesystem checks/.test(nativeManualResultReadinessReport.limitation) &&
     /does not edit manual-native-results\.json/.test(nativeManualResultReadinessReport.limitation) &&
     /must not be treated as completion evidence/.test(nativeManualResultReadinessReport.limitation),
   "native manual result readiness limitation must keep result-entry boundary explicit",
@@ -6747,6 +6804,7 @@ const requiredReadinessNegativeCases = [
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
   "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
+  "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
   "reject-incomplete-candidate-with-complete-queue",
   "reject-missing-candidate",
 ];
@@ -6773,6 +6831,14 @@ assert(
   ),
   "native manual result readiness negative report must cover capture-manifest-incomplete candidate blocking",
 );
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "block-valid-shaped-candidate-while-capture-artifact-files-are-missing" &&
+      caseResult.readinessStatus === "blocked_missing_queue_evidence",
+  ),
+  "native manual result readiness negative report must cover capture-artifact-file-missing candidate blocking",
+);
 assert.equal(
   nativeManualResultReadinessNegativeReport.finalReadinessReport,
   "docs/test-cases/native-manual-result-readiness-report.json",
@@ -6783,6 +6849,7 @@ assert(
     /incomplete/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /queue-incomplete/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /capture-manifest-incomplete/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /capture-artifact-file-missing/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /resets the readiness report to no-op/.test(nativeManualResultReadinessNegativeReport.limitation),
   "native manual result readiness negative limitation must keep invalid-candidate boundary explicit",
@@ -7032,6 +7099,16 @@ assert.equal(
   "native manual result apply report capture manifest not-ready command count mismatch",
 );
 assert.equal(
+  nativeManualResultApplyReport.queue.captureManifestExpectedArtifactCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+  "native manual result apply report capture manifest expected artifact count mismatch",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.captureManifestPresentArtifactCount,
+  nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount,
+  "native manual result apply report capture manifest present artifact count mismatch",
+);
+assert.equal(
   nativeManualResultApplyReport.queue.captureManifestMissingArtifactCount,
   nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   "native manual result apply report capture manifest missing artifact count mismatch",
@@ -7042,11 +7119,32 @@ assert.equal(
   "native manual result apply report capture manifest completeness must match readiness preflight",
 );
 assert.equal(
+  nativeManualResultApplyReport.queue.currentCaptureArtifactCount,
+  nativeManualResultReadinessReport.queue.currentCaptureArtifactCount,
+  "native manual result apply report current capture artifact count must match readiness preflight",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.currentMissingCaptureArtifactCount,
+  nativeManualResultReadinessReport.queue.currentMissingCaptureArtifactCount,
+  "native manual result apply report current missing capture artifact count must match readiness preflight",
+);
+assert.deepEqual(
+  nativeManualResultApplyReport.queue.currentMissingCaptureArtifacts,
+  nativeManualResultReadinessReport.queue.currentMissingCaptureArtifacts,
+  "native manual result apply report current missing capture artifact list must match readiness preflight",
+);
+assert.equal(
+  nativeManualResultApplyReport.queue.queueCurrentCaptureArtifactsComplete,
+  nativeManualResultReadinessReport.queue.queueCurrentCaptureArtifactsComplete,
+  "native manual result apply report current capture artifact completeness must match readiness preflight",
+);
+assert.equal(
   nativeManualResultApplyReport.queue.queueEvidenceComplete,
   nativeManualExecutionQueueReport.totals.missingEvidence === 0 &&
     nativeManualResultApplyReport.queue.blockedCases.length === 0 &&
-    nativeManualResultApplyReport.queue.queueCaptureManifestComplete,
-  "native manual result apply queue completeness must require evidence counts and capture manifest readiness",
+    nativeManualResultApplyReport.queue.queueCaptureManifestComplete &&
+    nativeManualResultApplyReport.queue.queueCurrentCaptureArtifactsComplete,
+  "native manual result apply queue completeness must require evidence counts, capture manifest readiness, and current artifact files",
 );
 assert.deepEqual(
   nativeManualResultApplyReport.queue.blockedCases,
@@ -7061,6 +7159,7 @@ assert(
 assert(
   /only applies a tester-supplied candidate result file/.test(nativeManualResultApplyReport.limitation) &&
     /queue has no missing evidence/.test(nativeManualResultApplyReport.limitation) &&
+    /referenced capture artifact exists in the current filesystem/.test(nativeManualResultApplyReport.limitation) &&
     /does not execute native picker/.test(nativeManualResultApplyReport.limitation) &&
     /rejects symlink candidates, the generated template, device draft, readiness\/apply\/queue report-shaped files, queue-incomplete candidates, and malformed manual result objects/.test(
       nativeManualResultApplyReport.limitation,
@@ -7095,6 +7194,7 @@ const requiredApplyNegativeCases = [
   "reject-pending-only-candidate",
   "block-valid-shaped-candidate-while-queue-has-missing-evidence",
   "block-valid-shaped-candidate-while-capture-manifest-has-missing-artifacts",
+  "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
   "rollback-incomplete-candidate-with-complete-queue",
   "rollback-after-postcheck-failure",
   "reject-missing-candidate",
@@ -7112,7 +7212,7 @@ assert.equal(
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, capture-manifest-incomplete, incomplete, and missing candidates/.test(
+  /rejects live, template, generated-draft, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&

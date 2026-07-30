@@ -26,6 +26,7 @@ const TEMP_DIR = path.join(ARTIFACT_DIR, ".tmp-native-result-apply-negative");
 
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const sha256File = (relativePath: string) => sha256Path(path.join(process.cwd(), relativePath));
+const placeholderCaptureArtifacts = new Set<string>();
 const buildSourceSnapshots = () =>
   [
     "scripts/verify-native-manual-result-apply-negative.ts",
@@ -63,13 +64,28 @@ const malformedResultCandidatePath = path.join(TEMP_DIR, "malformed-result-candi
 const rollbackCandidatePath = path.join(TEMP_DIR, "rollback-candidate.json");
 const blockedByQueueCandidatePath = path.join(TEMP_DIR, "blocked-by-queue-candidate.json");
 const blockedByCaptureManifestCandidatePath = path.join(TEMP_DIR, "blocked-by-capture-manifest-candidate.json");
+const blockedByMissingArtifactFilesCandidatePath = path.join(TEMP_DIR, "blocked-by-missing-artifact-files-candidate.json");
 const incompleteWithCompleteQueueCandidatePath = path.join(TEMP_DIR, "incomplete-with-complete-queue-candidate.json");
 const missingCandidatePath = path.join(TEMP_DIR, "missing-candidate.json");
 const symlinkCandidatePath = path.join(TEMP_DIR, "symlink-live-result.json");
 const pendingOnlyCandidatePath = path.join(TEMP_DIR, "pending-only-candidate.json");
 
 const queueReportTextBefore = readFileSync(QUEUE_REPORT_PATH, "utf8");
-const writeQueueCompleteFixture = () => {
+const writePlaceholderCaptureArtifact = (artifactPath: string) => {
+  const absolutePath = path.join(process.cwd(), artifactPath);
+  assert(!existsSync(absolutePath), `apply negative placeholder must not overwrite existing evidence: ${artifactPath}`);
+  mkdirSync(path.dirname(absolutePath), { recursive: true });
+  writeFileSync(absolutePath, `placeholder capture artifact for negative verifier: ${artifactPath}\n`);
+  placeholderCaptureArtifacts.add(absolutePath);
+};
+const cleanupPlaceholderCaptureArtifacts = () => {
+  for (const artifactPath of placeholderCaptureArtifacts) {
+    rmSync(artifactPath, { force: true });
+  }
+  placeholderCaptureArtifacts.clear();
+};
+
+const writeQueueCompleteReportFixture = () => {
   const queueReport = JSON.parse(queueReportTextBefore) as {
     status: string;
     totals: {
@@ -82,6 +98,7 @@ const writeQueueCompleteFixture = () => {
     captureEvidenceManifest: Record<
       string,
       Array<{
+        expectedArtifacts: string[];
         presentArtifacts: string[];
         missingArtifacts: string[];
         ready: boolean;
@@ -102,6 +119,7 @@ const writeQueueCompleteFixture = () => {
       missingExpectedResultCount: number;
       readyForResultEntry: string;
       captureEvidenceManifest: Array<{
+        expectedArtifacts: string[];
         presentArtifacts: string[];
         missingArtifacts: string[];
         ready: boolean;
@@ -152,6 +170,20 @@ const writeQueueCompleteFixture = () => {
   queueReport.captureEvidenceManifestSummary.missingArtifactCount = 0;
   queueReport.captureEvidenceManifestSummary.allCommandsReady = true;
   writeFileSync(QUEUE_REPORT_PATH, `${JSON.stringify(queueReport, null, 2)}\n`);
+};
+
+const writeQueueCompleteFixture = () => {
+  writeQueueCompleteReportFixture();
+  const queueReport = JSON.parse(readFileSync(QUEUE_REPORT_PATH, "utf8")) as {
+    captureEvidenceManifest: Record<string, Array<{ expectedArtifacts: string[] }>>;
+  };
+  for (const entries of Object.values(queueReport.captureEvidenceManifest)) {
+    for (const entry of entries) {
+      for (const artifactPath of entry.expectedArtifacts) {
+        writePlaceholderCaptureArtifact(artifactPath);
+      }
+    }
+  }
 };
 
 const writeQueueCountsCompleteButCaptureManifestMissingFixture = () => {
@@ -355,6 +387,15 @@ const negativeCases: NegativeCase[] = [
     },
   },
   {
+    id: "block-valid-shaped-candidate-while-capture-artifact-files-are-missing",
+    candidatePath: blockedByMissingArtifactFilesCandidatePath,
+    expectedError: /candidate cannot be applied while the native\/manual execution queue references missing capture artifact files/,
+    prepare: () => {
+      writeQueueCompleteReportFixture();
+      writeFileSync(blockedByMissingArtifactFilesCandidatePath, readFileSync(LIVE_RESULTS_PATH));
+    },
+  },
+  {
     id: "rollback-after-postcheck-failure",
     candidatePath: rollbackCandidatePath,
     expectedError: /applied manual native results failed verification and were rolled back/,
@@ -386,6 +427,7 @@ let caseResults: Array<{
 
 try {
   caseResults = negativeCases.map((negativeCase) => {
+    cleanupPlaceholderCaptureArtifacts();
     negativeCase.prepare?.();
     const result = spawnSync("npm", ["run", "test:native-result-apply"], {
       cwd: process.cwd(),
@@ -432,6 +474,7 @@ try {
   });
 } finally {
   writeFileSync(QUEUE_REPORT_PATH, queueReportTextBefore);
+  cleanupPlaceholderCaptureArtifacts();
   rmSync(TEMP_DIR, { recursive: true, force: true });
 }
 
@@ -502,7 +545,7 @@ const report = {
   cases: caseResults,
   finalApplyReport: repoRelative(APPLY_REPORT_PATH),
   limitation:
-    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, capture-manifest-incomplete, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
+    "This negative verifier confirms the native manual result apply helper rejects live, template, generated-draft, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, report-shaped, malformed-result, pending-only, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates, and rolls back incomplete candidates plus post-apply verification failures, without modifying manual-native-results.json.",
 };
 
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
