@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-07-30T21:10:26.824Z",
+  "generatedAt": "2026-07-30T21:18:59.985Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-capture-commands.ts",
-      "sha256": "3b63d61fb30cdc1724977e7ab5b9ca56e242d7e53df6e34ece50b0f5944b12ce"
+      "sha256": "b98449516eb53da451fc79f6c812972582921f0f4030a8581924322f1a706c86"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "87136fd085c50b0c0fce9c27c445bf1a4fa02ed5dc014355c6d34cd630bfabf4"
+      "sha256": "86709ce1912726564277fdbe939754658a15707fa2453dd3e11f3eac7fbab54a"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-capture-commands.sh",
-    "sha256": "72bcaeee87901cf294afe9b10eacc30254330f10e7e83097906dd1a1b06cd28a",
-    "lineCount": 219,
+    "sha256": "6770c7e3071f233d161c334d45b0bc35c89209f14de10a970cd16050de47d7f9",
+    "lineCount": 223,
     "defaultMode": "dry-run",
     "executionGate": "RUN_NATIVE_CAPTURE_COMMANDS=1",
     "filters": [
@@ -74,12 +74,129 @@
       "expectedCommandCount": 1
     }
   ],
+  "dryRunChecks": [
+    {
+      "name": "all commands dry run",
+      "env": {},
+      "expectedMatchedCommandCount": 31,
+      "exitCode": 0,
+      "stdoutTail": [
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=dragged-zoomed npm run test:native-case-evidence",
+        "Capture: native-zoom-gesture / viewer-closed",
+        "CASE_ID=native-zoom-gesture CAPTURE_LABEL=viewer-closed npm run test:native-case-evidence",
+        "Case: human-visual-review (3 commands)",
+        "Capture: human-visual-review / native-visual-review-inventory",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-inventory npm run test:native-case-evidence",
+        "Capture: human-visual-review / native-visual-review-pattern-detail",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-pattern-detail npm run test:native-case-evidence",
+        "Capture: human-visual-review / native-visual-review-account-export",
+        "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "Matched command count: 31",
+        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "case filter dry run",
+      "env": {
+        "CAPTURE_CASE_ID": "native-backup-import"
+      },
+      "expectedMatchedCommandCount": 9,
+      "exitCode": 0,
+      "stdoutTail": [
+        "Capture: native-backup-import / missing-manifest",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=missing-manifest npm run test:native-case-evidence",
+        "Capture: native-backup-import / incompatible-version",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=incompatible-version npm run test:native-case-evidence",
+        "Capture: native-backup-import / incomplete-failure",
+        "CASE_ID=native-backup-import CAPTURE_LABEL=incomplete-failure npm run test:native-case-evidence",
+        "Case: native-export-share-sheets (4 commands)",
+        "Case: native-runtime-responsiveness (3 commands)",
+        "Case: native-zoom-gesture (4 commands)",
+        "Case: human-visual-review (3 commands)",
+        "Matched command count: 9",
+        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "label filter dry run",
+      "env": {
+        "CAPTURE_LABEL_FILTER": "backup-export"
+      },
+      "expectedMatchedCommandCount": 1,
+      "exitCode": 0,
+      "stdoutTail": [
+        "Case: native-pattern-generated-grid (2 commands)",
+        "Case: native-pattern-downloaded-webp (2 commands)",
+        "Case: native-excel-import (4 commands)",
+        "Case: native-backup-import (9 commands)",
+        "Case: native-export-share-sheets (4 commands)",
+        "Case: native-runtime-responsiveness (3 commands)",
+        "Capture: native-runtime-responsiveness / backup-export",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "Case: native-zoom-gesture (4 commands)",
+        "Case: human-visual-review (3 commands)",
+        "Matched command count: 1",
+        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+      ],
+      "stderrTail": []
+    },
+    {
+      "name": "case and label filter dry run",
+      "env": {
+        "CAPTURE_CASE_ID": "native-runtime-responsiveness",
+        "CAPTURE_LABEL_FILTER": "backup-export"
+      },
+      "expectedMatchedCommandCount": 1,
+      "exitCode": 0,
+      "stdoutTail": [
+        "Case: native-pattern-generated-grid (2 commands)",
+        "Case: native-pattern-downloaded-webp (2 commands)",
+        "Case: native-excel-import (4 commands)",
+        "Case: native-backup-import (9 commands)",
+        "Case: native-export-share-sheets (4 commands)",
+        "Case: native-runtime-responsiveness (3 commands)",
+        "Capture: native-runtime-responsiveness / backup-export",
+        "CASE_ID=native-runtime-responsiveness CAPTURE_LABEL=backup-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
+        "Case: native-zoom-gesture (4 commands)",
+        "Case: human-visual-review (3 commands)",
+        "Matched command count: 1",
+        "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."
+      ],
+      "stderrTail": []
+    }
+  ],
+  "zeroMatchDryRun": {
+    "env": {
+      "CAPTURE_CASE_ID": "not-a-native-manual-case"
+    },
+    "exitCode": 1,
+    "stdoutTail": [
+      "Command count: 31",
+      "Native/manual capture commands from the generated queue: 31",
+      "Active filters: CAPTURE_CASE_ID=not-a-native-manual-case CAPTURE_LABEL_FILTER=all",
+      "Case: native-pattern-generated-grid (2 commands)",
+      "Case: native-pattern-downloaded-webp (2 commands)",
+      "Case: native-excel-import (4 commands)",
+      "Case: native-backup-import (9 commands)",
+      "Case: native-export-share-sheets (4 commands)",
+      "Case: native-runtime-responsiveness (3 commands)",
+      "Case: native-zoom-gesture (4 commands)",
+      "Case: human-visual-review (3 commands)",
+      "Matched command count: 0"
+    ],
+    "stderrTail": [
+      "No native/manual capture commands matched filters: CAPTURE_CASE_ID=not-a-native-manual-case CAPTURE_LABEL_FILTER=all"
+    ]
+  },
   "firstCommand": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
   "lastCommand": "CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CAPTURE_VIDEO=1 npm run test:native-case-evidence",
   "assertions": [
     "generated shell script preserves every native/manual capture command in queue order",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
+    "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands"
   ],

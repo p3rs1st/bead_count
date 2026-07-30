@@ -3212,6 +3212,20 @@ const nativeManualCaptureCommandsReport = JSON.parse(
   videoCommandCount: number;
   caseCommandCounts: Array<{ id: string; commandCount: number }>;
   filterExamples: Array<{ filter: string; expectedCommandCount: number }>;
+  dryRunChecks: Array<{
+    name: string;
+    env: Record<string, string>;
+    expectedMatchedCommandCount: number;
+    exitCode: number;
+    stdoutTail: string[];
+    stderrTail: string[];
+  }>;
+  zeroMatchDryRun: {
+    env: Record<string, string>;
+    exitCode: number | null;
+    stdoutTail: string[];
+    stderrTail: string[];
+  };
   firstCommand: string;
   lastCommand: string;
   assertions: string[];
@@ -7746,6 +7760,60 @@ assert.deepEqual(
   ],
   "native manual capture command filter examples changed unexpectedly",
 );
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.dryRunChecks.map((check) => ({
+    name: check.name,
+    env: check.env,
+    expectedMatchedCommandCount: check.expectedMatchedCommandCount,
+    exitCode: check.exitCode,
+  })),
+  [
+    {
+      name: "all commands dry run",
+      env: {},
+      expectedMatchedCommandCount: nativeManualExecutionQueueReport.totals.captureCommandCount,
+      exitCode: 0,
+    },
+    {
+      name: "case filter dry run",
+      env: { CAPTURE_CASE_ID: "native-backup-import" },
+      expectedMatchedCommandCount: 9,
+      exitCode: 0,
+    },
+    {
+      name: "label filter dry run",
+      env: { CAPTURE_LABEL_FILTER: "backup-export" },
+      expectedMatchedCommandCount: 1,
+      exitCode: 0,
+    },
+    {
+      name: "case and label filter dry run",
+      env: { CAPTURE_CASE_ID: "native-runtime-responsiveness", CAPTURE_LABEL_FILTER: "backup-export" },
+      expectedMatchedCommandCount: 1,
+      exitCode: 0,
+    },
+  ],
+  "native manual capture command dry-run checks changed unexpectedly",
+);
+for (const check of nativeManualCaptureCommandsReport.dryRunChecks) {
+  assert(
+    check.stdoutTail.some((line) => line.includes(`Matched command count: ${check.expectedMatchedCommandCount}`)),
+    `${check.name} must report matched command count ${check.expectedMatchedCommandCount}`,
+  );
+  assert.deepEqual(check.stderrTail, [], `${check.name} must not write stderr`);
+}
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.zeroMatchDryRun.env,
+  { CAPTURE_CASE_ID: "not-a-native-manual-case" },
+  "native manual capture zero-match dry-run filter changed unexpectedly",
+);
+assert.notEqual(nativeManualCaptureCommandsReport.zeroMatchDryRun.exitCode, 0, "native manual capture zero-match dry run must fail");
+assert(
+  nativeManualCaptureCommandsReport.zeroMatchDryRun.stderrTail.some((line) =>
+    line.includes("No native/manual capture commands matched filters"),
+  ),
+  "native manual capture zero-match dry run must explain the filter mismatch",
+);
 assert.equal(
   nativeManualCaptureCommandsReport.firstCommand,
   nativeManualExecutionQueueReport.allCaptureCommands[0],
@@ -7764,9 +7832,11 @@ assert(
     nativeManualCaptureCommandScript.includes("matches_filter") &&
     nativeManualCaptureCommandScript.includes("run_or_print") &&
     nativeManualCaptureCommandScript.includes("Matched command count: $MATCHED_COMMAND_COUNT") &&
+    nativeManualCaptureCommandScript.includes("MATCHED_COMMAND_COUNT=$((MATCHED_COMMAND_COUNT + 1))") &&
+    nativeManualCaptureCommandScript.includes("No native/manual capture commands matched filters") &&
     nativeManualCaptureCommandScript.includes("manual-native-results.json") &&
     nativeManualCaptureCommandScript.includes("must not be treated as completion evidence"),
-  "native manual capture command script must be dry-run gated, filterable, and keep completion boundary explicit",
+  "native manual capture command script must be dry-run gated, filterable, zero-match guarded, and keep completion boundary explicit",
 );
 for (const command of nativeManualExecutionQueueReport.allCaptureCommands) {
   assert(nativeManualCaptureCommandScript.includes(command), `native manual capture command script is missing queue command: ${command}`);
@@ -7782,9 +7852,12 @@ assert(
       "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
     ) &&
     nativeManualCaptureCommandsReport.assertions.includes(
+      "generated shell script fails fast when filters match zero capture commands",
+    ) &&
+    nativeManualCaptureCommandsReport.assertions.includes(
       "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     ),
-  "native manual capture command report must keep command-order, dry-run, filtering, and completion-boundary assertions",
+  "native manual capture command report must keep command-order, dry-run, filtering, zero-match, and completion-boundary assertions",
 );
 assert(
   /does not execute adb capture/.test(nativeManualCaptureCommandsReport.limitation) &&
@@ -10616,6 +10689,15 @@ const report = {
       caseCount: nativeManualCaptureCommandsReport.caseCount,
       commandCount: nativeManualCaptureCommandsReport.commandCount,
       videoCommandCount: nativeManualCaptureCommandsReport.videoCommandCount,
+      dryRunChecks: nativeManualCaptureCommandsReport.dryRunChecks.map((check) => ({
+        name: check.name,
+        expectedMatchedCommandCount: check.expectedMatchedCommandCount,
+        exitCode: check.exitCode,
+      })),
+      zeroMatchDryRun: {
+        env: nativeManualCaptureCommandsReport.zeroMatchDryRun.env,
+        exitCode: nativeManualCaptureCommandsReport.zeroMatchDryRun.exitCode,
+      },
     },
     nativeManualCaptureCommandsLimitation: nativeManualCaptureCommandsReport.limitation,
     nativeManualExecutionQueueNegativeStatus: {

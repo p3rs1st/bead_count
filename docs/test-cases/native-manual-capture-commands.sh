@@ -216,4 +216,8 @@ run_or_print "$COMMAND_31"
 fi
 
 echo "Matched command count: $MATCHED_COMMAND_COUNT"
+if [[ "$MATCHED_COMMAND_COUNT" -eq 0 ]]; then
+  echo "No native/manual capture commands matched filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}" >&2
+  exit 1
+fi
 echo "Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results."

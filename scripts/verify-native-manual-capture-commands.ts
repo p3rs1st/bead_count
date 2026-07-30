@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -43,6 +44,7 @@ const buildSourceSnapshots = (): SourceSnapshot[] =>
   }));
 const readJson = <T>(relativePath: string) =>
   JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const outputTail = (value: string) => value.trim().split(/\r?\n/).filter(Boolean).slice(-12);
 
 const shellSingleQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const caseIdFromCommand = (command: string) => {
@@ -149,6 +151,10 @@ const scriptLines = [
   ]),
   "",
   'echo "Matched command count: $MATCHED_COMMAND_COUNT"',
+  'if [[ "$MATCHED_COMMAND_COUNT" -eq 0 ]]; then',
+  '  echo "No native/manual capture commands matched filters: CAPTURE_CASE_ID=${CAPTURE_CASE_ID:-all} CAPTURE_LABEL_FILTER=${CAPTURE_LABEL_FILTER:-all}" >&2',
+  "  exit 1",
+  "fi",
   "echo \"Native/manual capture command list finished. Refresh evidence gaps and readiness before applying results.\"",
   "",
 ];
@@ -163,8 +169,9 @@ assert(
   scriptText.includes("CAPTURE_CASE_ID") &&
     scriptText.includes("CAPTURE_LABEL_FILTER") &&
     scriptText.includes("matches_filter") &&
-    scriptText.includes("run_or_print"),
-  "capture command script must expose case and label filters without duplicating execution logic",
+    scriptText.includes("run_or_print") &&
+    scriptText.includes("No native/manual capture commands matched filters"),
+  "capture command script must expose case and label filters, and reject zero-match filters",
 );
 assert.equal(
   queueReport.allCaptureCommands.filter((command) => command.includes(" CAPTURE_VIDEO=1 ")).length,
@@ -174,6 +181,67 @@ assert.equal(
 for (const command of queueReport.allCaptureCommands) {
   assert(scriptText.includes(command), `capture command script is missing queue command: ${command}`);
 }
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(COMMAND_SCRIPT_PATH, scriptText);
+
+const runDryRun = (env: Record<string, string>) =>
+  spawnSync("bash", [path.relative(process.cwd(), COMMAND_SCRIPT_PATH)], {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      ...env,
+    },
+    encoding: "utf8",
+    timeout: 30000,
+  });
+const dryRunCheckInputs: Array<{
+  name: string;
+  env: Record<string, string>;
+  expectedMatchedCommandCount: number;
+}> = [
+  {
+    name: "all commands dry run",
+    env: {},
+    expectedMatchedCommandCount: queueReport.allCaptureCommands.length,
+  },
+  {
+    name: "case filter dry run",
+    env: { CAPTURE_CASE_ID: "native-backup-import" },
+    expectedMatchedCommandCount: countMatchingCommands("native-backup-import"),
+  },
+  {
+    name: "label filter dry run",
+    env: { CAPTURE_LABEL_FILTER: "backup-export" },
+    expectedMatchedCommandCount: countMatchingCommands(undefined, "backup-export"),
+  },
+  {
+    name: "case and label filter dry run",
+    env: { CAPTURE_CASE_ID: "native-runtime-responsiveness", CAPTURE_LABEL_FILTER: "backup-export" },
+    expectedMatchedCommandCount: countMatchingCommands("native-runtime-responsiveness", "backup-export"),
+  },
+];
+const dryRunChecks = dryRunCheckInputs.map((check) => {
+  const result = runDryRun(check.env);
+  assert.equal(result.status, 0, `${check.name} must pass without executing native capture`);
+  assert(
+    result.stdout.includes(`Matched command count: ${check.expectedMatchedCommandCount}`),
+    `${check.name} must report matched command count ${check.expectedMatchedCommandCount}`,
+  );
+  assert.equal(result.stderr.trim(), "", `${check.name} must not write stderr`);
+  return {
+    ...check,
+    exitCode: result.status,
+    stdoutTail: outputTail(result.stdout),
+    stderrTail: outputTail(result.stderr),
+  };
+});
+const zeroMatchDryRun = runDryRun({ CAPTURE_CASE_ID: "not-a-native-manual-case" });
+assert.notEqual(zeroMatchDryRun.status, 0, "zero-match dry run must fail before native capture");
+assert(
+  zeroMatchDryRun.stderr.includes("No native/manual capture commands matched filters"),
+  "zero-match dry run must explain the filter mismatch",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -206,12 +274,20 @@ const report = {
       expectedCommandCount: countMatchingCommands("native-runtime-responsiveness", "backup-export"),
     },
   ],
+  dryRunChecks,
+  zeroMatchDryRun: {
+    env: { CAPTURE_CASE_ID: "not-a-native-manual-case" },
+    exitCode: zeroMatchDryRun.status,
+    stdoutTail: outputTail(zeroMatchDryRun.stdout),
+    stderrTail: outputTail(zeroMatchDryRun.stderr),
+  },
   firstCommand: queueReport.allCaptureCommands[0],
   lastCommand: queueReport.allCaptureCommands[queueReport.allCaptureCommands.length - 1],
   assertions: [
     "generated shell script preserves every native/manual capture command in queue order",
     "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
     "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
+    "generated shell script fails fast when filters match zero capture commands",
     "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
     "generated shell script preserves required CAPTURE_VIDEO=1 commands",
   ],
@@ -219,8 +295,6 @@ const report = {
     "This verifier writes a dry-run-gated shell helper for later device execution. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows; it does not edit manual-native-results.json; and it must not be treated as completion evidence.",
 };
 
-mkdirSync(ARTIFACT_DIR, { recursive: true });
-writeFileSync(COMMAND_SCRIPT_PATH, scriptText);
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
 console.log(
   `Native manual capture command script generated: ${queueReport.allCaptureCommands.length} commands in ${path.relative(
