@@ -234,6 +234,9 @@ const describeDeductedDeltas = (deltas: BeadDelta[] = []) => {
 const formatWindowedListSummaryText = (visibleCount: number, totalCount: number, hiddenCount: number, unit: string) =>
   `已显示 ${visibleCount} / ${totalCount} ${unit}${hiddenCount ? `，还有 ${hiddenCount} ${unit}未挂载` : ''}`;
 
+const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>
+  activeKey === resetKey ? requestedCount : initialCount;
+
 const describeAccountData = (data: AccountData) =>
   `${data.inventory.length} 色、${data.inventory.reduce((sum, item) => sum + item.count, 0)} 个拼豆、${data.patterns.length} 张图纸、${totalPatternsBeads(data.patterns)} 个图纸用量`;
 
@@ -1762,12 +1765,27 @@ export default function App() {
   const filteredInventory = filteredInventorySummary.items;
   const inventorySearchLabel = filteredInventorySummary.searchLabel;
   const filteredInventoryTotal = filteredInventorySummary.total;
+  const inventoryWindowResetKey = [
+    activeAccountId,
+    inventoryFilter,
+    lowStockTarget,
+    normalizedInventoryMardSearch,
+    normalizedInventoryCocoSearch,
+  ].join('|');
+  const [appliedInventoryWindowResetKey, setAppliedInventoryWindowResetKey] = useState(inventoryWindowResetKey);
   useEffect(() => {
     setVisibleInventoryCount(inventoryListInitialVisibleCount);
-  }, [activeAccountId, inventoryFilter, lowStockTarget, normalizedInventoryMardSearch, normalizedInventoryCocoSearch]);
+    setAppliedInventoryWindowResetKey(inventoryWindowResetKey);
+  }, [inventoryWindowResetKey]);
+  const effectiveVisibleInventoryCount = getEffectiveWindowedVisibleCount(
+    visibleInventoryCount,
+    inventoryListInitialVisibleCount,
+    appliedInventoryWindowResetKey,
+    inventoryWindowResetKey,
+  );
   const visibleInventory = useMemo(
-    () => filteredInventory.slice(0, visibleInventoryCount),
-    [filteredInventory, visibleInventoryCount],
+    () => filteredInventory.slice(0, effectiveVisibleInventoryCount),
+    [filteredInventory, effectiveVisibleInventoryCount],
   );
   const visibleInventoryCells = useMemo(() => {
     return visibleInventory.map((item) => {
@@ -1831,12 +1849,27 @@ export default function App() {
   );
   const filteredPatterns = filteredPatternSummary.patterns;
   const filteredPatternBeadTotal = filteredPatternSummary.total;
+  const patternWindowResetKey = [
+    activeAccountId,
+    patternFilter,
+    normalizedPatternNameSearch,
+    normalizedPatternMardSearch,
+    normalizedPatternCocoSearch,
+  ].join('|');
+  const [appliedPatternWindowResetKey, setAppliedPatternWindowResetKey] = useState(patternWindowResetKey);
   useEffect(() => {
     setVisiblePatternCount(patternListInitialVisibleCount);
-  }, [activeAccountId, patternFilter, normalizedPatternNameSearch, normalizedPatternMardSearch, normalizedPatternCocoSearch]);
+    setAppliedPatternWindowResetKey(patternWindowResetKey);
+  }, [patternWindowResetKey]);
+  const effectiveVisiblePatternCount = getEffectiveWindowedVisibleCount(
+    visiblePatternCount,
+    patternListInitialVisibleCount,
+    appliedPatternWindowResetKey,
+    patternWindowResetKey,
+  );
   const visiblePatterns = useMemo(
-    () => filteredPatterns.slice(0, visiblePatternCount),
-    [filteredPatterns, visiblePatternCount],
+    () => filteredPatterns.slice(0, effectiveVisiblePatternCount),
+    [filteredPatterns, effectiveVisiblePatternCount],
   );
   const visiblePatternCards = useMemo(() => {
     return visiblePatterns.map((pattern) => {
@@ -2209,12 +2242,26 @@ export default function App() {
     ),
     [state, accountSearchTerm, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch],
   );
+  const accountWindowResetKey = [
+    activeAccountId,
+    normalizedAccountNameSearch,
+    normalizedAccountMardSearch,
+    normalizedAccountCocoSearch,
+  ].join('|');
+  const [appliedAccountWindowResetKey, setAppliedAccountWindowResetKey] = useState(accountWindowResetKey);
   useEffect(() => {
     setVisibleAccountCount(accountListInitialVisibleCount);
-  }, [activeAccountId, normalizedAccountNameSearch, normalizedAccountMardSearch, normalizedAccountCocoSearch]);
+    setAppliedAccountWindowResetKey(accountWindowResetKey);
+  }, [accountWindowResetKey]);
+  const effectiveVisibleAccountCount = getEffectiveWindowedVisibleCount(
+    visibleAccountCount,
+    accountListInitialVisibleCount,
+    appliedAccountWindowResetKey,
+    accountWindowResetKey,
+  );
   const visibleAccounts = useMemo(
-    () => filteredAccounts.slice(0, visibleAccountCount),
-    [filteredAccounts, visibleAccountCount],
+    () => filteredAccounts.slice(0, effectiveVisibleAccountCount),
+    [filteredAccounts, effectiveVisibleAccountCount],
   );
   const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);
   const canShowMoreAccounts = hiddenFilteredAccountCount > 0;

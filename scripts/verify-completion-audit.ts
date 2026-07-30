@@ -4271,6 +4271,7 @@ assert.deepEqual(
     "account-list-summary-reuse",
     "behavior-pinned-by-web-tests",
     "precomputed-pattern-disabled-states",
+    "synchronous-pattern-window-reset",
   ],
   "pattern summary performance check list changed unexpectedly",
 );
@@ -4303,6 +4304,7 @@ assert.deepEqual(
     "export-total-reuse",
     "verifier-contracts-updated",
     "precomputed-inventory-disabled-states",
+    "synchronous-inventory-window-reset",
   ],
   "inventory summary performance check list changed unexpectedly",
 );
@@ -4334,6 +4336,7 @@ assert.deepEqual(
     "render-scan-regression-removed",
     "account-list-windowing",
     "pattern-verifier-updated",
+    "synchronous-account-window-reset",
   ],
   "account summary performance check list changed unexpectedly",
 );

@@ -110,6 +110,16 @@ const checks: Check[] = [
       "verify-ui-artifacts pins the named disabled states so source-contract coverage catches regressions",
     ],
   },
+  {
+    id: "synchronous-inventory-window-reset",
+    requirement: "Inventory filtering and account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded list.",
+    evidence: [
+      "inventoryWindowResetKey includes account, filter, low-stock target, and normalized search terms",
+      "appliedInventoryWindowResetKey tracks the last committed window reset key",
+      "effectiveVisibleInventoryCount falls back to inventoryListInitialVisibleCount until the reset effect commits",
+      "visibleInventory slices by effectiveVisibleInventoryCount instead of the stale requested visible count",
+    ],
+  },
 ];
 
 assertIncludes(appSource, "const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget: number) =>", "inventory summary helper");
@@ -202,6 +212,15 @@ assertIncludes(appSource, "const isLowStockTargetResetDisabled = !canResetLowSto
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const isCollapseInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
+assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous inventory window reset");
+assertIncludes(appSource, "const inventoryWindowResetKey = [", "synchronous inventory window reset");
+assertIncludes(appSource, "const [appliedInventoryWindowResetKey, setAppliedInventoryWindowResetKey] = useState(inventoryWindowResetKey);", "synchronous inventory window reset");
+assertIncludes(appSource, "setAppliedInventoryWindowResetKey(inventoryWindowResetKey);", "synchronous inventory window reset");
+assertIncludes(appSource, "const effectiveVisibleInventoryCount = getEffectiveWindowedVisibleCount(", "synchronous inventory window reset");
+assertIncludes(appSource, "appliedInventoryWindowResetKey,", "synchronous inventory window reset");
+assertIncludes(appSource, "inventoryWindowResetKey,", "synchronous inventory window reset");
+assertIncludes(appSource, "() => filteredInventory.slice(0, effectiveVisibleInventoryCount)", "synchronous inventory window reset");
+assertExcludes(appSource, "() => filteredInventory.slice(0, visibleInventoryCount)", "stale inventory window reset render");
 assertIncludes(appSource, "style={[styles.primaryButton, isSingleEditActionDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
 assertIncludes(appSource, "disabled={isSingleEditActionDisabled}", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}", "precomputed inventory disabled states");
@@ -321,7 +340,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 189,
+  checkedSnippetCount: 198,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

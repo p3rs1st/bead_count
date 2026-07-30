@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T20:01:47.337Z",
+  "generatedAt": "2026-07-30T20:11:00.639Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "05447931626c39eace665cb4166ff556c3b23f5b05a627e900d192b1bd230a1f"
+      "sha256": "9b2d7390076657c7319c8be6c8902ce90b4fbfde737eee389088b96471a18653"
     },
     {
       "file": "App.tsx",
-      "sha256": "510879f29f11c46ab91e976106877e57f246d3366004d40da25d520883e824ba"
+      "sha256": "50b25178c086fd93025a9fa39a4f8ead69d4c168f4d4fe31f6fa5b6c1fe0554c"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
@@ -85,8 +85,18 @@
         "matching Pressable controls reuse the same named state for visual disabled style, disabled prop, text style, and accessibility state",
         "verify-ui-artifacts pins the named disabled states so source-contract coverage catches regressions"
       ]
+    },
+    {
+      "id": "synchronous-inventory-window-reset",
+      "requirement": "Inventory filtering and account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded list.",
+      "evidence": [
+        "inventoryWindowResetKey includes account, filter, low-stock target, and normalized search terms",
+        "appliedInventoryWindowResetKey tracks the last committed window reset key",
+        "effectiveVisibleInventoryCount falls back to inventoryListInitialVisibleCount until the reset effect commits",
+        "visibleInventory slices by effectiveVisibleInventoryCount instead of the stale requested visible count"
+      ]
     }
   ],
-  "checkedSnippetCount": 189,
+  "checkedSnippetCount": 198,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

@@ -80,7 +80,7 @@ const checks: Check[] = [
     requirement: "Long account lists render in expandable windows instead of mounting every filtered account row at once.",
     evidence: [
       "account list has initial and incremental visible-count constants",
-      "visibleAccounts slices filteredAccounts by visibleAccountCount",
+      "visibleAccounts slices filteredAccounts by the effective visible count",
       "account JSX renders visibleAccountCards instead of filteredAccounts",
       "visibleAccountCards summarizes visibleAccounts instead of all state.accounts",
       "delete-account impact summary is computed only for the selected delete target",
@@ -94,6 +94,16 @@ const checks: Check[] = [
     evidence: [
       "verify-pattern-summary-performance expects visibleAccountCards fields",
       "verify-pattern-summary-performance rejects old per-account summary calls",
+    ],
+  },
+  {
+    id: "synchronous-account-window-reset",
+    requirement: "Account search and active-account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded account list.",
+    evidence: [
+      "accountWindowResetKey includes active account and normalized account search terms",
+      "appliedAccountWindowResetKey tracks the last committed account window reset key",
+      "effectiveVisibleAccountCount falls back to accountListInitialVisibleCount until the reset effect commits",
+      "visibleAccounts slices by effectiveVisibleAccountCount instead of the stale requested visible count",
     ],
   },
 ];
@@ -141,7 +151,7 @@ assertIncludes(appSource, "const filteredAccounts = useMemo(", "precomputed acco
 assertIncludes(appSource, "() => buildFilteredAccountRows(", "precomputed account search rows");
 assertIncludes(appSource, "setVisibleAccountCount(accountListInitialVisibleCount);", "account list windowing");
 assertIncludes(appSource, "const visibleAccounts = useMemo(", "account list windowing");
-assertIncludes(appSource, "() => filteredAccounts.slice(0, visibleAccountCount)", "account list windowing");
+assertIncludes(appSource, "() => filteredAccounts.slice(0, effectiveVisibleAccountCount)", "account list windowing");
 assertIncludes(appSource, "const hiddenFilteredAccountCount = Math.max(0, filteredAccounts.length - visibleAccounts.length);", "account list windowing");
 assertIncludes(appSource, "const canShowMoreAccounts = hiddenFilteredAccountCount > 0;", "account list windowing");
 assertIncludes(appSource, "const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
@@ -149,6 +159,15 @@ assertIncludes(appSource, "const isShowMoreAccountsDisabled = isBusy;", "account
 assertIncludes(appSource, "const isCollapseAccountsDisabled = isBusy;", "account list windowing disabled states");
 assertIncludes(appSource, "setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));", "account list windowing");
 assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");
+assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous account window reset");
+assertIncludes(appSource, "const accountWindowResetKey = [", "synchronous account window reset");
+assertIncludes(appSource, "const [appliedAccountWindowResetKey, setAppliedAccountWindowResetKey] = useState(accountWindowResetKey);", "synchronous account window reset");
+assertIncludes(appSource, "setAppliedAccountWindowResetKey(accountWindowResetKey);", "synchronous account window reset");
+assertIncludes(appSource, "const effectiveVisibleAccountCount = getEffectiveWindowedVisibleCount(", "synchronous account window reset");
+assertIncludes(appSource, "appliedAccountWindowResetKey,", "synchronous account window reset");
+assertIncludes(appSource, "accountWindowResetKey,", "synchronous account window reset");
+assertIncludes(appSource, "() => filteredAccounts.slice(0, effectiveVisibleAccountCount)", "synchronous account window reset");
+assertExcludes(appSource, "() => filteredAccounts.slice(0, visibleAccountCount)", "stale account window reset render");
 assertIncludes(appSource, "{visibleAccountCards.map(({", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel=\"当前账号列表显示控制\"", "account list windowing");
 assertIncludes(appSource, "const accountWindowSummaryText = formatWindowedListSummaryText(", "account list windowing");
@@ -214,7 +233,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 98,
+  checkedSnippetCount: 107,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

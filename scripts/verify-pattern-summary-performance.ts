@@ -124,6 +124,16 @@ const checks: Check[] = [
       "verify-ui-artifacts pins the pattern search disabled state so source-contract coverage catches regressions",
     ],
   },
+  {
+    id: "synchronous-pattern-window-reset",
+    requirement: "Pattern filtering and account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded pattern list.",
+    evidence: [
+      "patternWindowResetKey includes account, pattern filter, and normalized pattern search terms",
+      "appliedPatternWindowResetKey tracks the last committed pattern window reset key",
+      "effectiveVisiblePatternCount falls back to patternListInitialVisibleCount until the reset effect commits",
+      "visiblePatterns slices by effectiveVisiblePatternCount instead of the stale requested visible count",
+    ],
+  },
 ];
 
 assertIncludes(appSource, "const buildInventoryCountMap = (inventory: AccountData['inventory']) =>", "inventory count map");
@@ -193,6 +203,15 @@ assertIncludes(appSource, "const isPatternSearchClearDisabled = !hasPatternSearc
 assertIncludes(appSource, "const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;", "precomputed pattern disabled states");
 assertIncludes(appSource, "const isShowMorePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
 assertIncludes(appSource, "const isCollapsePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
+assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous pattern window reset");
+assertIncludes(appSource, "const patternWindowResetKey = [", "synchronous pattern window reset");
+assertIncludes(appSource, "const [appliedPatternWindowResetKey, setAppliedPatternWindowResetKey] = useState(patternWindowResetKey);", "synchronous pattern window reset");
+assertIncludes(appSource, "setAppliedPatternWindowResetKey(patternWindowResetKey);", "synchronous pattern window reset");
+assertIncludes(appSource, "const effectiveVisiblePatternCount = getEffectiveWindowedVisibleCount(", "synchronous pattern window reset");
+assertIncludes(appSource, "appliedPatternWindowResetKey,", "synchronous pattern window reset");
+assertIncludes(appSource, "patternWindowResetKey,", "synchronous pattern window reset");
+assertIncludes(appSource, "() => filteredPatterns.slice(0, effectiveVisiblePatternCount)", "synchronous pattern window reset");
+assertExcludes(appSource, "() => filteredPatterns.slice(0, visiblePatternCount)", "stale pattern window reset render");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isPatternNameClearDisabled && styles.disabledButton]}", "precomputed pattern disabled states");
 assertIncludes(appSource, "disabled={isPatternNameClearDisabled}", "precomputed pattern disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isPatternNameClearDisabled, busy: isBusy }}", "precomputed pattern disabled states");
@@ -417,7 +436,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 224,
+  checkedSnippetCount: 233,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
