@@ -1759,6 +1759,10 @@ export default function App() {
           normalizedPatternCocoSearch,
         )
         : '';
+      const statusMetaText = `${recognitionStatusLabel(pattern.recognitionStatus)}${pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''} · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`;
+      const stockStatusText = cardSummary.shortageCount && cardSummary.firstShortage
+        ? `库存不足 ${cardSummary.shortageCount} 种 · 共缺 ${cardSummary.missingTotal} 个 · ${displayCode(cardSummary.firstShortage.bead.mard, cardSummary.firstShortage.bead.coco)} 缺 ${cardSummary.firstShortage.missing}`
+        : '库存充足';
       return {
         pattern,
         cardSummary,
@@ -1768,6 +1772,8 @@ export default function App() {
         canRerunRecognition: Boolean(pattern.imageUri) && pattern.status !== 'deducted',
         deductedSummaryText: describeDeductedDeltas(pattern.deductedDeltas),
         patternSearchMatchText,
+        statusMetaText,
+        stockStatusText,
       };
     });
   }, [
@@ -4177,16 +4183,14 @@ export default function App() {
                     canRerunRecognition,
                     deductedSummaryText,
                     patternSearchMatchText,
+                    statusMetaText,
+                    stockStatusText,
                   }) => (
                     <View key={pattern.id} style={styles.patternCard}>
                       {pattern.imageUri ? <Image source={{ uri: pattern.imageUri }} style={styles.patternImage as ImageStyle} /> : null}
                       <View style={styles.patternBody}>
                         <Text style={styles.itemTitle}>{pattern.name}</Text>
-                        <Text style={styles.itemMeta}>
-                          {recognitionStatusLabel(pattern.recognitionStatus)}
-                          {pattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(pattern.recognition.method)}` : ''}
-                          {` · ${pattern.beads.length} 色 · ${pattern.status === 'deducted' ? '已扣减' : '未扣减'}`}
-                        </Text>
+                        <Text style={styles.itemMeta}>{statusMetaText}</Text>
                         {patternSearchMatchText ? (
                           <Text style={styles.patternSearchMatchText}>{patternSearchMatchText}</Text>
                         ) : null}
@@ -4195,9 +4199,7 @@ export default function App() {
                         ) : null}
                         {canDeduct ? (
                           <Text style={cardSummary.shortageCount ? styles.patternStockWarningText : styles.patternStockOkText}>
-                            {cardSummary.shortageCount && cardSummary.firstShortage
-                              ? `库存不足 ${cardSummary.shortageCount} 种 · 共缺 ${cardSummary.missingTotal} 个 · ${displayCode(cardSummary.firstShortage.bead.mard, cardSummary.firstShortage.bead.coco)} 缺 ${cardSummary.firstShortage.missing}`
-                              : '库存充足'}
+                            {stockStatusText}
                           </Text>
                         ) : null}
                         {canRollback ? (

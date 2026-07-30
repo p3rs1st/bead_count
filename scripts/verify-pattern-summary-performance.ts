@@ -224,12 +224,18 @@ assertIncludes(appSource, "canDeduct: canDeductPattern(pattern),", "memoized pat
 assertIncludes(appSource, "canRollback: canRollbackPattern(pattern),", "memoized pattern card rows");
 assertIncludes(appSource, "canRerunRecognition: Boolean(pattern.imageUri) && pattern.status !== 'deducted',", "memoized pattern card rows");
 assertIncludes(appSource, "deductedSummaryText: describeDeductedDeltas(pattern.deductedDeltas),", "memoized pattern card rows");
+assertIncludes(appSource, "const statusMetaText = `${recognitionStatusLabel(pattern.recognitionStatus)}", "memoized pattern card rows");
+assertIncludes(appSource, "const stockStatusText = cardSummary.shortageCount && cardSummary.firstShortage", "memoized pattern card rows");
+assertIncludes(appSource, "statusMetaText,", "memoized pattern card rows");
+assertIncludes(appSource, "stockStatusText,", "memoized pattern card rows");
 assertIncludes(appSource, "}, [\n    activeInventoryCountMap,\n    hasPatternSearch,", "memoized pattern card rows");
 assertIncludes(appSource, "visiblePatterns,\n  ]);", "memoized pattern card rows");
 assertIncludes(appSource, "{visiblePatternCards.map(({", "memoized pattern card row render");
 assertIncludes(appSource, "deductedSummaryText,", "memoized pattern card row render");
+assertIncludes(appSource, "statusMetaText,", "memoized pattern card row render");
+assertIncludes(appSource, "stockStatusText,", "memoized pattern card row render");
 assertIncludes(appSource, "{deductedSummaryText}", "memoized pattern card row render");
-assertIncludes(appSource, "cardSummary.shortageCount && cardSummary.firstShortage", "lightweight pattern card summary");
+assertIncludes(appSource, "{stockStatusText}", "memoized pattern card row render");
 assertExcludes(appSource, "const cardSummary = patternCardSummaries.get(pattern.id);", "old pattern card summary map lookup");
 assertExcludes(appSource, "const patternSearchMatchText = hasPatternSearch\n                      ? describePatternSearchMatch(", "inline pattern search match render");
 assertExcludes(appSource, "{describeDeductedDeltas(pattern.deductedDeltas)}", "inline deducted summary render");
@@ -304,7 +310,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 144,
+  checkedSnippetCount: 151,
   limitation:
     "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };
