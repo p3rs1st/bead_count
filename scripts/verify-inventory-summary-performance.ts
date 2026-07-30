@@ -120,7 +120,8 @@ assertIncludes(appSource, "const totalPatternsBeadsResponsive = async", "backup 
 assertIncludes(appSource, "const summarizeAccountDataResponsive = async", "backup export yielding summary");
 assertIncludes(appSource, "const exportSummary = await summarizeAccountDataResponsive(activeData);", "backup export yielding summary");
 assertIncludes(appSource, "notify('导出完整数据备份完成', `已导出 ${exportSummary.message}。`);", "backup export yielding summary");
-assertIncludes(appSource, "const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);", "mapped pattern detail counts");
+assertIncludes(appSource, "const inventoryCount = getMappedInventoryCount(inventoryMap, bead);", "mapped pattern detail counts");
+assertIncludes(appSource, "const buildPatternDetailDataResponsive = async (", "responsive mapped pattern detail counts");
 assertExcludes(appSource, "activeData.inventory.reduce((sum, item) => sum + item.count, 0)", "repeated inventory total reductions");
 assertExcludes(appSource, "activeData.inventory.filter((item) => item.count <= lowStockTarget)", "repeated low-stock filter");
 assertExcludes(appSource, "activeData.inventory.filter((item) => item.count < lowStockTarget)", "repeated low-stock refill filter");
@@ -129,6 +130,7 @@ assertExcludes(appSource, "setBatchCodes(lowStockRows.map((item) => `${item.mard
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, delta)", "batch preview inventory scan");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, { mard, coco })", "selected color inventory scan");
 assertExcludes(appSource, "totalInventoryBeads(activeData.inventory)", "preview total inventory scan");
+assertExcludes(appSource, "const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);", "synchronous mapped pattern detail counts");
 assertIncludes(uiArtifactSource, "const previousTotal = totalBeads;", "UI artifact verifier optimized snippet");
 assertIncludes(uiArtifactSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "UI artifact verifier optimized snippet");
 assertIncludes(interactionFeedbackSource, "getMappedInventoryCount(activeInventoryCountMap, { mard, coco })", "interaction feedback verifier optimized snippet");

@@ -143,6 +143,25 @@ type PatternActionDialogData = {
   hiddenShortageCount: number;
   preview: PatternActionPreview;
 };
+type PatternDetailData = {
+  patternId: string;
+  shortage: PatternShortageRows;
+  colorCount: number;
+  total: number;
+  shortageCount: number;
+  missingTotal: number;
+  afterRefillTotal: number;
+  rows: Array<{
+    key: string;
+    label: string;
+    mard: string;
+    coco: string;
+    colorHex: string;
+    count: number;
+    inventoryCount: number;
+    missing: number;
+  }>;
+};
 
 const totalPatternBeadRows = (beads: Pattern['beads']) =>
   beads.reduce((sum, bead) => sum + bead.count, 0);
@@ -251,6 +270,52 @@ const buildPatternActionDialogDataResponsive = async (
       actualDeductTotal,
       remainingTotal: Math.max(0, totalBeads - actualDeductTotal),
     },
+  };
+};
+
+const buildPatternDetailDataResponsive = async (
+  pattern: Pattern,
+  inventoryMap: Map<string, number>,
+  totalBeads: number,
+): Promise<PatternDetailData> => {
+  const sortedBeads = sortPatternBeadsByMard(pattern.beads);
+  const rows: PatternDetailData['rows'] = [];
+  const shortage: PatternShortageRows = [];
+  let total = 0;
+  let missingTotal = 0;
+  for (let index = 0; index < sortedBeads.length; index += 1) {
+    if (index > 0 && index % patternListTaskYieldInterval === 0) {
+      await waitForPatternListTaskYield();
+    }
+    const bead = sortedBeads[index];
+    const inventoryCount = getMappedInventoryCount(inventoryMap, bead);
+    const missing = Math.max(0, bead.count - inventoryCount);
+    total += bead.count;
+    rows.push({
+      key: bead.key,
+      label: displayCode(bead.mard, bead.coco),
+      mard: bead.mard,
+      coco: bead.coco,
+      colorHex: bead.colorHex,
+      count: bead.count,
+      inventoryCount,
+      missing,
+    });
+    if (missing > 0) {
+      shortage.push({ bead, available: inventoryCount, missing });
+      missingTotal += missing;
+    }
+  }
+  await waitForPatternListTaskYield();
+  return {
+    patternId: pattern.id,
+    shortage,
+    colorCount: rows.length,
+    total,
+    shortageCount: shortage.length,
+    missingTotal,
+    afterRefillTotal: totalBeads + missingTotal,
+    rows,
   };
 };
 
@@ -998,6 +1063,7 @@ export default function App() {
   const [accountName, setAccountName] = useState('');
   const [accountSearch, setAccountSearch] = useState('');
   const [selectedPattern, setSelectedPattern] = useState<Pattern | null>(null);
+  const [selectedPatternDetailData, setSelectedPatternDetailData] = useState<PatternDetailData | null>(null);
   const [zoomedPattern, setZoomedPattern] = useState<Pattern | null>(null);
   const [patternActionId, setPatternActionId] = useState<string | null>(null);
   const [patternActionDialogData, setPatternActionDialogData] = useState<PatternActionDialogData | null>(null);
@@ -1482,20 +1548,7 @@ export default function App() {
     }
     return `将删除 ${deletePatternTarget.beads.length} 色图纸用量；库存数量不会扣减或回退。`;
   }, [deletePatternTarget]);
-  const selectedPatternSummary = useMemo(() => {
-    if (!selectedPattern || !canInspectPattern(selectedPattern)) {
-      return null;
-    }
-    const shortage = getPatternShortageFromMap(activeInventoryCountMap, selectedPattern.beads);
-    return {
-      shortage,
-      colorCount: selectedPattern.beads.length,
-      total: totalPatternBeads(selectedPattern),
-      shortageCount: shortage.length,
-      missingTotal: totalMissingBeads(shortage),
-      afterRefillTotal: totalBeads + totalMissingBeads(shortage),
-    };
-  }, [activeInventoryCountMap, selectedPattern, totalBeads]);
+  const selectedPatternDetail = selectedPatternDetailData?.patternId === selectedPattern?.id ? selectedPatternDetailData : null;
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortageTotal = patternActionData?.shortageTotal ?? 0;
   const patternActionAfterRefillTotal = patternActionData?.afterRefillTotal ?? totalBeads;
@@ -1802,6 +1855,7 @@ export default function App() {
     setAccountName('');
     setAccountSearch('');
     setSelectedPattern(null);
+    setSelectedPatternDetailData(null);
     setZoomedPattern(null);
     setPatternActionId(null);
     setPatternActionDialogData(null);
@@ -1846,6 +1900,7 @@ export default function App() {
       return;
     }
     setSelectedPattern(null);
+    setSelectedPatternDetailData(null);
     setTab('inventory');
     selectInventoryItemForEdit(mard, coco);
   };
@@ -2181,6 +2236,7 @@ export default function App() {
         };
       });
       setSelectedPattern(null);
+      setSelectedPatternDetailData(null);
       setPatternActionId(null);
       setPatternActionDialogData(null);
       const deductSummary = await describeDeltaImpactResponsive(deductedDeltas);
@@ -2278,6 +2334,7 @@ export default function App() {
       setPatternActionId(null);
       setPatternActionDialogData(null);
       setSelectedPattern(null);
+      setSelectedPatternDetailData(null);
       setTab('inventory');
       notify('已填入缺口', `${pattern.name} · 已生成 ${shortage.length} 种、共 ${shortageTotal} 个缺少拼豆的批量补库存记录。补齐后库存 ${totalBeads + shortageTotal} 个。`, 'info');
     });
@@ -2420,7 +2477,7 @@ export default function App() {
     }
   };
 
-  const openSelectedPattern = (pattern: Pattern) => {
+  const openSelectedPattern = async (pattern: Pattern) => {
     if (isActionBlockedByBusy()) {
       return;
     }
@@ -2428,7 +2485,15 @@ export default function App() {
       notify('无法查看图纸', patternUnavailableReason(pattern), 'error');
       return;
     }
-    setSelectedPattern(pattern);
+    const previousNotice = notice;
+    const opened = await runBusy('准备明细', async () => {
+      const detailData = await buildPatternDetailDataResponsive(pattern, activeInventoryCountMap, totalBeads);
+      setSelectedPatternDetailData(detailData);
+      setSelectedPattern(pattern);
+    });
+    if (opened && previousNotice) {
+      setNotice(previousNotice);
+    }
   };
 
   const closeSelectedPattern = () => {
@@ -2436,6 +2501,7 @@ export default function App() {
       return;
     }
     setSelectedPattern(null);
+    setSelectedPatternDetailData(null);
   };
 
   const openZoomedPattern = (pattern: Pattern) => {
@@ -2477,7 +2543,13 @@ export default function App() {
       }));
       setDeletePatternId(null);
       setPatternActionId((current) => current === pattern.id ? null : current);
-      setSelectedPattern((current) => current?.id === pattern.id ? null : current);
+      setSelectedPattern((current) => {
+        if (current?.id === pattern.id) {
+          setSelectedPatternDetailData(null);
+          return null;
+        }
+        return current;
+      });
       setZoomedPattern((current) => current?.id === pattern.id ? null : current);
       const patternTotal = await totalPatternsBeadsResponsive([pattern]);
       notify('图纸已删除', `${pattern.name} · 已删除 ${pattern.beads.length} 色、${patternTotal} 个图纸用量，库存未改变。`);
@@ -4149,35 +4221,35 @@ export default function App() {
                 {selectedPattern.status === 'deducted' ? '已扣减' : '未扣减'}
               </Text>
             ) : null}
-            {selectedPatternSummary ? (
+            {selectedPatternDetail ? (
               <View style={styles.patternDetailSummaryWrap}>
                 <View style={styles.patternDetailSummaryPanel} accessibilityLabel="图纸明细用量摘要">
                   <View style={styles.dataSummaryItem}>
                     <Text style={styles.dataSummaryLabel}>总用量</Text>
-                    <Text style={styles.dataSummaryValue}>{selectedPatternSummary.colorCount} 色 / {selectedPatternSummary.total} 个</Text>
+                    <Text style={styles.dataSummaryValue}>{selectedPatternDetail.colorCount} 色 / {selectedPatternDetail.total} 个</Text>
                   </View>
                   <View style={styles.dataSummaryItem}>
                     <Text style={styles.dataSummaryLabel}>库存状态</Text>
-                    <Text style={selectedPatternSummary.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}>
-                      {selectedPatternSummary.shortageCount
-                        ? `缺 ${selectedPatternSummary.shortageCount} 色 / ${selectedPatternSummary.missingTotal} 个`
+                    <Text style={selectedPatternDetail.shortageCount ? styles.patternDetailSummaryWarningValue : styles.patternDetailSummaryOkValue}>
+                      {selectedPatternDetail.shortageCount
+                        ? `缺 ${selectedPatternDetail.shortageCount} 色 / ${selectedPatternDetail.missingTotal} 个`
                         : '库存充足'}
                     </Text>
-                    {selectedPatternSummary.shortageCount ? (
+                    {selectedPatternDetail.shortageCount ? (
                       <Text style={styles.itemMeta}>
-                        补齐后库存 {selectedPatternSummary.afterRefillTotal} 个
+                        补齐后库存 {selectedPatternDetail.afterRefillTotal} 个
                       </Text>
                     ) : null}
                   </View>
                 </View>
-                {selectedPatternSummary.shortageCount && selectedPattern ? (
+                {selectedPatternDetail.shortageCount && selectedPattern ? (
                   <Pressable
                     style={[styles.secondaryButton, isBusy && styles.disabledButton]}
                     disabled={isBusy}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: isBusy, busy: isBusy }}
                     accessibilityLabel={`${selectedPattern.name} 从明细填入缺口到批量输入`}
-                    onPress={() => fillShortageToBatch(selectedPattern, selectedPatternSummary.shortage)}
+                    onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}
                   >
                     <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>
                       补齐该图纸缺口
@@ -4206,17 +4278,14 @@ export default function App() {
                 </Pressable>
               </View>
             ) : null}
-            {selectedPattern ? sortPatternBeadsByMard(selectedPattern.beads).map((bead) => {
-              const inventoryCount = getMappedInventoryCount(activeInventoryCountMap, bead);
-              const missing = Math.max(0, bead.count - inventoryCount);
-              return (
+            {selectedPatternDetail ? selectedPatternDetail.rows.map((bead) => (
                 <View key={`${bead.key}_${bead.count}`} style={styles.listItem}>
                   <View style={styles.colorName}>
                     <View style={[styles.swatch, { backgroundColor: bead.colorHex }]} />
                     <View>
-                      <Text style={styles.itemTitle}>{displayCode(bead.mard, bead.coco)}</Text>
-                      <Text style={missing ? styles.detailStockWarningText : styles.detailStockText}>
-                        库存 {inventoryCount} · {missing ? `缺 ${missing}` : '充足'}
+                      <Text style={styles.itemTitle}>{bead.label}</Text>
+                      <Text style={bead.missing ? styles.detailStockWarningText : styles.detailStockText}>
+                        库存 {bead.inventoryCount} · {bead.missing ? `缺 ${bead.missing}` : '充足'}
                       </Text>
                     </View>
                   </View>
@@ -4234,8 +4303,7 @@ export default function App() {
                     </Pressable>
                   </View>
                 </View>
-              );
-            }) : null}
+              )) : null}
             {selectedPattern && !selectedPattern.beads.length ? (
               <Text style={styles.emptyText}>还没有识别到图纸用量。</Text>
             ) : null}
