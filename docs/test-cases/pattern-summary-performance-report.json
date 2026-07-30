@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-30T12:15:40.895Z",
+  "generatedAt": "2026-07-30T12:23:48.211Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-pattern-summary-performance.ts",
-      "sha256": "def4d32696cd30493fa094053cbe7afd148e519af638d20ffd4ecfb3552a2e7e"
+      "sha256": "fc379a1615f0df99b9e0eea4cbe5235f27a56726d9fd1613bd02f0a1785a663b"
     },
     {
       "file": "App.tsx",
-      "sha256": "f5ae68e75f8b55c738786dabba2195939d40dc716d1f3602ca192a190b91e378"
+      "sha256": "a2223d4bbafd9ddb035d752e480c9230df77d35e7afc80a032e8de047b0e01c1"
     },
     {
       "file": "tests/web-ui.spec.ts",
@@ -47,11 +47,11 @@
     },
     {
       "id": "active-pattern-filter-map-reuse",
-      "requirement": "Pattern filter counts, filtered lists, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped paths.",
+      "requirement": "Pattern filter counts, filtered lists, filtered totals, search labels, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped paths.",
       "evidence": [
         "patternMatchesFilterFromMap takes the shared inventory map",
         "patternFilterCounts uses summarizePatternFilterCountsFromMap to avoid repeated per-filter bead scans",
-        "filteredPatterns calls patternMatchesFilterFromMap",
+        "filteredPatterns, filteredPatternBeadTotal, and patternSearchLabel come from buildFilteredPatternSummary",
         "combined shortage uses buildFilteredPatternCombinedShortage instead of chained filter/map/reduce work while typing",
         "selected-pattern detail preparation, deduct dialog preparation, and card previews call mapped shortage helpers",
         "pattern cards use a lightweight summary instead of building full shortage rows in render",
@@ -82,6 +82,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 72,
+  "checkedSnippetCount": 80,
   "limitation": "This is a static source-contract verifier for always-visible pattern summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

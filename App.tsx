@@ -337,6 +337,50 @@ const buildFilteredPatternCombinedShortage = (
   };
 };
 
+const buildFilteredPatternSummary = (
+  patterns: Pattern[],
+  filter: PatternFilter,
+  inventoryMap: Map<string, number>,
+  searchTerm: string,
+  normalizedNameSearch: string,
+  normalizedMardSearch: string,
+  normalizedCocoSearch: string,
+) => {
+  const hasSearch = Boolean(normalizedNameSearch || normalizedMardSearch || normalizedCocoSearch);
+  const filtered: Pattern[] = [];
+  let total = 0;
+  let firstCocoMatch = '';
+  let firstMardMatch = '';
+  for (const pattern of patterns) {
+    if (!patternMatchesFilterFromMap(pattern, filter, inventoryMap)) {
+      continue;
+    }
+    const nameMatches = hasSearch && pattern.name.toLowerCase().includes(normalizedNameSearch);
+    let beadMatches = false;
+    for (const bead of pattern.beads) {
+      const mardMatches = hasSearch && normalizeMardCode(bead.mard).includes(normalizedMardSearch);
+      const cocoMatches = hasSearch && normalizeCocoCode(bead.coco).includes(normalizedCocoSearch);
+      if (cocoMatches && !firstCocoMatch) {
+        firstCocoMatch = bead.coco;
+      }
+      if (mardMatches && !firstMardMatch) {
+        firstMardMatch = bead.mard;
+      }
+      beadMatches ||= mardMatches || cocoMatches;
+    }
+    if (hasSearch && !nameMatches && !beadMatches) {
+      continue;
+    }
+    filtered.push(pattern);
+    total += totalPatternBeads(pattern);
+  }
+  return {
+    patterns: filtered,
+    total,
+    searchLabel: hasSearch ? firstCocoMatch || firstMardMatch || searchTerm : '',
+  };
+};
+
 const buildPatternActionDialogDataResponsive = async (
   pattern: Pattern,
   inventoryMap: Map<string, number>,
@@ -1425,36 +1469,28 @@ export default function App() {
   const normalizedPatternMardSearch = normalizeMardCode(patternSearchTerm);
   const normalizedPatternCocoSearch = normalizeCocoCode(patternSearchTerm);
   const hasPatternSearch = Boolean(normalizedPatternNameSearch || normalizedPatternMardSearch || normalizedPatternCocoSearch);
-  const filteredPatterns = useMemo(
-    () => activeData.patterns.filter((pattern) => {
-      if (!patternMatchesFilterFromMap(pattern, patternFilter, activeInventoryCountMap)) {
-        return false;
-      }
-      if (!hasPatternSearch) {
-        return true;
-      }
-      return (
-        pattern.name.toLowerCase().includes(normalizedPatternNameSearch) ||
-        pattern.beads.some((bead) => (
-          normalizeMardCode(bead.mard).includes(normalizedPatternMardSearch) ||
-          normalizeCocoCode(bead.coco).includes(normalizedPatternCocoSearch)
-        ))
-      );
-    }),
+  const filteredPatternSummary = useMemo(
+    () => buildFilteredPatternSummary(
+      activeData.patterns,
+      patternFilter,
+      activeInventoryCountMap,
+      patternSearchTerm,
+      normalizedPatternNameSearch,
+      normalizedPatternMardSearch,
+      normalizedPatternCocoSearch,
+    ),
     [
       activeData.patterns,
       activeInventoryCountMap,
       patternFilter,
-      hasPatternSearch,
+      patternSearchTerm,
       normalizedPatternNameSearch,
       normalizedPatternMardSearch,
       normalizedPatternCocoSearch,
     ],
   );
-  const filteredPatternBeadTotal = useMemo(
-    () => filteredPatterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0),
-    [filteredPatterns],
-  );
+  const filteredPatterns = filteredPatternSummary.patterns;
+  const filteredPatternBeadTotal = filteredPatternSummary.total;
   useEffect(() => {
     setVisiblePatternCount(patternListInitialVisibleCount);
   }, [activeAccountId, patternFilter, normalizedPatternNameSearch, normalizedPatternMardSearch, normalizedPatternCocoSearch]);
@@ -1469,15 +1505,7 @@ export default function App() {
     return buildFilteredPatternCombinedShortage(filteredPatterns, activeInventoryCountMap, totalBeads);
   }, [activeInventoryCountMap, filteredPatterns, totalBeads]);
   const activePatternFilterLabel = PATTERN_FILTERS.find((filter) => filter.key === patternFilter)?.label ?? '全部';
-  const matchingPatternCoco = filteredPatterns
-    .flatMap((pattern) => pattern.beads)
-    .find((bead) => normalizeCocoCode(bead.coco).includes(normalizedPatternCocoSearch))?.coco;
-  const matchingPatternMard = filteredPatterns
-    .flatMap((pattern) => pattern.beads)
-    .find((bead) => normalizeMardCode(bead.mard).includes(normalizedPatternMardSearch))?.mard;
-  const patternSearchLabel = hasPatternSearch
-    ? matchingPatternCoco ?? matchingPatternMard ?? patternSearchTerm
-    : '';
+  const patternSearchLabel = filteredPatternSummary.searchLabel;
   const patternSummaryText = activeData.patterns.length
     ? [
       `当前筛选：${activePatternFilterLabel}${hasPatternSearch ? ` · 搜索：${patternSearchLabel}` : ''} · ${filteredPatterns.length} 张 · 总用量 ${filteredPatternBeadTotal} 个`,
