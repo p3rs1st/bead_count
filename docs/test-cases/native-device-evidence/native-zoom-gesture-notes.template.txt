@@ -18,6 +18,18 @@ Reviewed evidence files:
 Required fixtures from plan:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 
+Required execution steps from plan:
+- TODO: S1: Run the Expo app on a touch-capable native device or simulator.
+- TODO: S2: Open a recognized pattern detail.
+- TODO: S3: Open the full-screen image viewer.
+- TODO: S4: Pinch zoom in and out, then drag the zoomed image.
+- TODO: S5: Close the viewer.
+
+Expected results from plan:
+- TODO: R1: Pinch zoom changes image scale.
+- TODO: R2: Dragging works while zoomed.
+- TODO: R3: The close control remains usable and text does not overlap it.
+
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot and UI hierarchy of full-screen viewer opened

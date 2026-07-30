@@ -25,6 +25,34 @@ Required fixtures from plan:
 - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
 - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
 
+Required execution steps from plan:
+- TODO: S1: Run the Expo app on a native simulator or real device.
+- TODO: S2: Create or switch to an account that does not already contain the backup data.
+- TODO: S3: Open Data and import the backup ZIP fixture through the document picker.
+- TODO: S4: Inspect inventory and imported pattern detail after merge.
+- TODO: S5: Import the missing-pattern-image backup ZIP fixture through the document picker.
+- TODO: S6: Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.
+- TODO: S7: Import the dirty backup ZIP fixture through the document picker.
+- TODO: S8: Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.
+- TODO: S9: Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.
+- TODO: S10: Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.
+- TODO: S11: Import the incomplete backup ZIP fixture through the document picker.
+- TODO: S12: Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged.
+
+Expected results from plan:
+- TODO: R1: A visible busy label appears while importing.
+- TODO: R2: The backup import completes with a visible completion notice.
+- TODO: R3: Inventory and patterns from the ZIP merge into the active account.
+- TODO: R4: Other accounts remain isolated.
+- TODO: R5: The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.
+- TODO: R6: The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.
+- TODO: R7: The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.
+- TODO: R8: The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.
+- TODO: R9: The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.
+- TODO: R10: The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.
+- TODO: R11: The incomplete backup fails with a visible friendly error.
+- TODO: R12: The failed incomplete backup import does not change inventory, patterns, or the active account.
+
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot and UI hierarchy before import showing target account

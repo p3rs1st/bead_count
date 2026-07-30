@@ -14,6 +14,8 @@ type ManualCase = {
   title: string;
   required: boolean;
   fixtures: string[];
+  steps: string[];
+  expectedResults: string[];
   requiredEvidence: string[];
 };
 
@@ -198,6 +200,8 @@ const draft = readJson<{
     evidence: string[];
     captureCommands: string[];
     requiredEvidenceChecklist: string[];
+    requiredStepChecklist: string[];
+    expectedResultChecklist: string[];
     requiredOutcomeNotes: string[];
     observations: string;
   }>;
@@ -211,6 +215,8 @@ const draftReport = readJson<{
   evidenceCounts: Record<string, number>;
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
+  requiredStepChecklist: Record<string, string[]>;
+  expectedResultChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   observations: Record<string, string>;
   limitation: string;
@@ -416,6 +422,34 @@ for (const result of draft.results) {
   assert(
     result.requiredEvidenceChecklist.every((item, index) => item.startsWith(`E${index + 1}: `)),
     `${result.caseId} required evidence checklist items must keep stable E-number prefixes`,
+  );
+  assert(
+    result.requiredStepChecklist.length >= 3 &&
+      draftReport.requiredStepChecklist[result.caseId]?.length === result.requiredStepChecklist.length,
+    `${result.caseId} required step checklist must be mirrored in the draft report`,
+  );
+  assert.deepEqual(
+    draftReport.requiredStepChecklist[result.caseId],
+    result.requiredStepChecklist,
+    `${result.caseId} draft report must mirror required step checklist`,
+  );
+  assert(
+    result.requiredStepChecklist.every((item, index) => item.startsWith(`S${index + 1}: `)),
+    `${result.caseId} required step checklist items must keep stable S-number prefixes`,
+  );
+  assert(
+    result.expectedResultChecklist.length >= 3 &&
+      draftReport.expectedResultChecklist[result.caseId]?.length === result.expectedResultChecklist.length,
+    `${result.caseId} expected result checklist must be mirrored in the draft report`,
+  );
+  assert.deepEqual(
+    draftReport.expectedResultChecklist[result.caseId],
+    result.expectedResultChecklist,
+    `${result.caseId} draft report must mirror expected result checklist`,
+  );
+  assert(
+    result.expectedResultChecklist.every((item, index) => item.startsWith(`R${index + 1}: `)),
+    `${result.caseId} expected result checklist items must keep stable R-number prefixes`,
   );
   assert(
     result.requiredOutcomeNotes.length >= 2 &&
@@ -880,9 +914,11 @@ const boundaryLiterals = [
   "A `passed` `native-runtime-responsiveness` result must include case-specific media, UI hierarchy XML, and `-gfxinfo.txt` artifacts for recognition, backup import, and backup export",
   "A `passed` `native-zoom-gesture` result must include native media and UI hierarchy XML evidence for viewer-open, pinch-zoomed, dragged-zoomed, and viewer-closed states",
   "A `passed` `human-visual-review` result must include the saved Web visual review reports and native visual-review media plus UI hierarchy XML evidence for inventory, pattern detail, and account/export screens",
-  "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
-  "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
+  "The required notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
+  "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item, every `S*:` execution step, and every `R*:` expected result for that case",
   "requiredEvidenceChecklist",
+  "requiredStepChecklist",
+  "expectedResultChecklist",
 ] as const;
 for (const literal of boundaryLiterals) {
   assert(runbook.includes(literal), `runbook must keep boundary text: ${literal}`);
@@ -907,6 +943,8 @@ const planCases = plan.cases.map((manualCase) => ({
   requiredEvidenceCount: manualCase.requiredEvidence.length,
   draftEvidenceCount: draftReport.evidenceCounts[manualCase.id],
   requiredEvidenceChecklistCount: draftReport.requiredEvidenceChecklist[manualCase.id]?.length ?? 0,
+  requiredStepChecklistCount: draftReport.requiredStepChecklist[manualCase.id]?.length ?? 0,
+  expectedResultChecklistCount: draftReport.expectedResultChecklist[manualCase.id]?.length ?? 0,
   captureCommand: caseEvidenceCaptureReport.commandExamples[manualCase.id],
   draftCaptureCommands: draftReport.captureCommands[manualCase.id],
   notesTemplate: caseEvidenceCaptureReport.notesTemplates[manualCase.id],

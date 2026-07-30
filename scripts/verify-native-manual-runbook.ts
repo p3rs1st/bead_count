@@ -8,6 +8,8 @@ type ManualCase = {
   category: string;
   required: boolean;
   fixtures: string[];
+  steps: string[];
+  expectedResults: string[];
   requiredEvidence: string[];
 };
 
@@ -175,6 +177,8 @@ const draft = readJson<{
     evidence: string[];
     captureCommands: string[];
     requiredEvidenceChecklist: string[];
+    requiredStepChecklist: string[];
+    expectedResultChecklist: string[];
     requiredOutcomeNotes: string[];
     observations: string;
   }>;
@@ -191,6 +195,8 @@ const draftReport = readJson<{
   evidenceCounts: Record<string, number>;
   captureCommands: Record<string, string[]>;
   requiredEvidenceChecklist: Record<string, string[]>;
+  requiredStepChecklist: Record<string, string[]>;
+  expectedResultChecklist: Record<string, string[]>;
   requiredOutcomeNotes: Record<string, string[]>;
   observations: Record<string, string>;
   limitation: string;
@@ -394,10 +400,10 @@ const requiredLiterals = [
   "copy the completed observations into the canonical notes file",
   "Evidence reviewed:",
   "Reviewed evidence files",
-  "replace every TODO line with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, the `Evidence reviewed:` summary, the `Reviewed evidence files` list, required evidence notes, outcome notes, and observations",
-  "The required evidence notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
-  "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item for that case",
-  "Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, outcome notes, and observations",
+  "replace every TODO line with the real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, the `Evidence reviewed:` summary, the `Reviewed evidence files` list, required evidence notes, execution step notes, expected result notes, outcome notes, and observations",
+  "The required notes must keep the exact numbered checklist prefixes generated from `manual-native-plan.json`",
+  "A `passed` result is rejected unless its notes or observations explicitly answer every `E*:` required-evidence item, every `S*:` execution step, and every `R*:` expected result for that case",
+  "Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, execution step notes, expected result notes, outcome notes, and observations",
   "current `App source fingerprint` value from `docs/test-cases/manual-native-plan-report.json`",
   "For case-specific `.png` screenshots, keep the matching `-screenshot-status.txt` artifact from the capture helper and list both files when marking a case as `passed`",
   "For `.mp4` videos, keep the matching `-screenrecord-status.txt` artifact that records the adb `screenrecord` and `pull` commands, output byte count, and output sha256",
@@ -455,8 +461,8 @@ const requiredLiterals = [
   "nonblank text",
   "at least 1024 bytes",
   "start with an MP4 `ftyp` box",
-  "For `passed` cases, the verifier also checks the case-specific notes or observations for required evidence checklist coverage and required outcome details",
-  "Record the literal required-evidence checklist entries with their `E*:` prefixes",
+  "For `passed` cases, the verifier also checks the case-specific notes or observations for required evidence checklist coverage, plan step coverage, expected result coverage, and required outcome details",
+  "Record the literal required-evidence checklist entries with their `E*:` prefixes, execution steps with their `S*:` prefixes, expected results with their `R*:` prefixes",
   "grid-color-count",
   "F2=40",
   "native share sheet",
@@ -472,6 +478,8 @@ const requiredLiterals = [
   "summary.completionClaim",
   "A `passed` summary must not retain blocked-runtime language",
   "requiredEvidenceChecklist",
+  "requiredStepChecklist",
+  "expectedResultChecklist",
   "manual-native-results.device-draft.json",
   "native-manual-evidence-gaps-report.json",
   "npm run test:native-manual-evidence-gaps",
@@ -580,6 +588,24 @@ const draftEvidenceCoverage = plan.cases.map((manualCase) => {
     result.requiredEvidenceChecklist,
     manualCase.requiredEvidence.map((requiredEvidence, index) => `E${index + 1}: ${requiredEvidence}`),
     `${manualCase.id} draft required evidence checklist must mirror the plan`,
+  );
+  assert(
+    result.requiredStepChecklist.length === manualCase.steps.length,
+    `${manualCase.id} draft must include one required step checklist item per plan step`,
+  );
+  assert.deepEqual(
+    result.requiredStepChecklist,
+    manualCase.steps.map((step, index) => `S${index + 1}: ${step}`),
+    `${manualCase.id} draft required step checklist must mirror the plan`,
+  );
+  assert(
+    result.expectedResultChecklist.length === manualCase.expectedResults.length,
+    `${manualCase.id} draft must include one expected result checklist item per plan expected result`,
+  );
+  assert.deepEqual(
+    result.expectedResultChecklist,
+    manualCase.expectedResults.map((expectedResult, index) => `R${index + 1}: ${expectedResult}`),
+    `${manualCase.id} draft expected result checklist must mirror the plan`,
   );
   assert(
     result.requiredOutcomeNotes.length >= 2,
@@ -889,6 +915,16 @@ for (const manualCase of plan.cases) {
     draftResultByCase.get(manualCase.id)?.requiredEvidenceChecklist,
     `${manualCase.id} draft report must expose the same required evidence checklist as the draft`,
   );
+  assert.deepEqual(
+    draftReport.requiredStepChecklist[manualCase.id],
+    draftResultByCase.get(manualCase.id)?.requiredStepChecklist,
+    `${manualCase.id} draft report must expose the same required step checklist as the draft`,
+  );
+  assert.deepEqual(
+    draftReport.expectedResultChecklist[manualCase.id],
+    draftResultByCase.get(manualCase.id)?.expectedResultChecklist,
+    `${manualCase.id} draft report must expose the same expected result checklist as the draft`,
+  );
   assert(
     draftReport.observations[manualCase.id]?.includes("Evidence reviewed"),
     `${manualCase.id} draft report observations must prompt for evidence reviewed summary`,
@@ -914,6 +950,8 @@ for (const manualCase of plan.cases) {
 assert(
   /requiredOutcomeNotes are prompts for the human tester, not execution evidence/.test(draftReport.limitation) &&
     /requiredEvidenceChecklist/.test(draftReport.limitation) &&
+    /requiredStepChecklist/.test(draftReport.limitation) &&
+    /expectedResultChecklist/.test(draftReport.limitation) &&
     /must not be treated as completion evidence/.test(draftReport.limitation),
   "native manual result draft report limitation must keep completion boundary explicit",
 );
@@ -1214,6 +1252,8 @@ const report = {
     evidenceCounts: draftReport.evidenceCounts,
     captureCommands: draftReport.captureCommands,
     requiredEvidenceChecklist: draftReport.requiredEvidenceChecklist,
+    requiredStepChecklist: draftReport.requiredStepChecklist,
+    expectedResultChecklist: draftReport.expectedResultChecklist,
     requiredOutcomeNotes: draftReport.requiredOutcomeNotes,
     observations: draftReport.observations,
     evidenceCoverage: draftEvidenceCoverage,

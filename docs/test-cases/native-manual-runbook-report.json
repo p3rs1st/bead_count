@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-30T00:46:16.339Z",
+  "generatedAt": "2026-07-30T00:58:22.887Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-runbook.ts",
-      "sha256": "d4c79a87ae68eba031570052dfc2409622796333b1003b602f6d4bb5af49f9a9"
+      "sha256": "cc2ee572207757dc21d2b4d58f3ae4c621de71f29d7ba121706ecf11542bb61e"
     },
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "6df0a33f0390b948e73776c9dfc7a8a49845d6ec45b42dcfd3492d41a21d5dc0"
+      "sha256": "1e5827107f83ef9d8ec1e46b5786b5827c7439d55b6009623671f5bfd4c8338f"
     },
     {
       "file": "docs/test-cases/native-manual-runbook.md",
-      "sha256": "b809dc6ce1eda1408911538b09a6ba1a511b3092f19011c894494cf88914767e"
+      "sha256": "bd37428a5dc4d97f6c02358b3e20a2ce5360282d3bb597f8cac4adf5ed2cb77a"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -19,39 +19,39 @@
     },
     {
       "file": "docs/test-cases/manual-native-plan-report.json",
-      "sha256": "69d23d185622f842ea03ce51ab06ecef689c2df6391ab8c5a4e73aca2b4bbcaa"
+      "sha256": "3302e2d3a5e62e7d02a3f1ffd088ce6269e86a9d72c77dffb6e5c7a4d7e00094"
     },
     {
       "file": "docs/test-cases/manual-native-results.device-draft.json",
-      "sha256": "32e408929b4d76958cfa7cb48a76d767841f6008d107bf9f778d9eb1f385c1de"
+      "sha256": "3a13db4164301145556981fd768366a0c8e86f67db3b004540824383bdfecbc8"
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "2f794d47ddebe00f8bf98a18754cdece6346e13fa8f0ea743ff6bc636c1cbea2"
+      "sha256": "fd0595a43ddc16769bdcc302a52d63db81e71ae2c380aa4f926d84b4ff774f0c"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "cd2d3fc2aa2d3b75bb6edc67e78c5d5dce314cd5c1c17f52b8891dd1fd93949d"
+      "sha256": "e94691e22a82b8e8269c8d5eb8f7ce2551127252d396c6972b05d83de56a3c84"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-report.json",
-      "sha256": "650f58a79429db614e0807c7dbd83a7ec40f40b48660e8e7f3de5a3248b784a4"
+      "sha256": "71fca59cdcd72a1dfcdbdaa358eaded57071d6d2c8c4cc744f7c78be90f3b459"
     },
     {
       "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
-      "sha256": "5d57d17da0303726adc48b9fa08bfae067eb79f98b515c4222616c58161213c1"
+      "sha256": "9a24b93309c668a163b31406ceb628e3c60ffca7358c984cfd5bd23c7e164ae5"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "84d1568de0305f1529c67fa70b505085935797ef60c74996bf5c2e37198f9cfc"
+      "sha256": "dd4d88dcfa4fb434b12b711359ce386ea1fb5ad5fcc96af54b8b9213294eabff"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "a0242bc27eba4a64c92942c28f2dc5cd55a4ad860f2bbc5f46a6aaa3628405f8"
+      "sha256": "ad287dd34a1e050a6704b02e658b5832b8d82e5c8694058fdc376afc067b3f14"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "4547fd7ae44d362dc45355f392784d5e8efa66d5822ddfb84b7aa30aa2696a61"
+      "sha256": "64fa4c2968562d610160d163f1a9e5fa3a95aa7c0442ed8a7a3b7d720e7f6f16"
     }
   ],
   "passed": true,
@@ -361,6 +361,126 @@
         "E8: Notes for pass or each visual issue, including clipping, overlap, hidden controls, and long-action state clarity"
       ]
     },
+    "requiredStepChecklist": {
+      "native-pattern-generated-grid": [
+        "S1: Run the Expo app on a native simulator or real device.",
+        "S2: Open Patterns and choose the generated grid JPEG from the image picker.",
+        "S3: Watch the import while recognition is running.",
+        "S4: Open the imported pattern detail after success."
+      ],
+      "native-pattern-downloaded-webp": [
+        "S1: Run the Expo app on a native simulator or real device.",
+        "S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.",
+        "S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.",
+        "S4: Open the imported pattern detail if recognition succeeds."
+      ],
+      "native-excel-import": [
+        "S1: Run the Expo app on a native simulator or real device.",
+        "S2: Seed or create an account with F2, B2, and C5 inventory so import deltas can be checked before and after.",
+        "S3: Open Data and import the main Excel delta fixture through the native document picker.",
+        "S4: Confirm positive and negative deltas are applied and the visible completion notice reports three processed bead colors.",
+        "S5: Import the missing-amount Excel fixture through the native document picker.",
+        "S6: Confirm missing, zero, and fractional quantity rows are ignored while the valid B2 delta is applied.",
+        "S7: Import the empty Excel fixture through the native document picker.",
+        "S8: Confirm the empty-import friendly failure notice appears and inventory remains unchanged."
+      ],
+      "native-backup-import": [
+        "S1: Run the Expo app on a native simulator or real device.",
+        "S2: Create or switch to an account that does not already contain the backup data.",
+        "S3: Open Data and import the backup ZIP fixture through the document picker.",
+        "S4: Inspect inventory and imported pattern detail after merge.",
+        "S5: Import the missing-pattern-image backup ZIP fixture through the document picker.",
+        "S6: Confirm the app keeps the inventory and pattern records while warning that one pattern image was not restored.",
+        "S7: Import the dirty backup ZIP fixture through the document picker.",
+        "S8: Confirm fractional, negative, and unknown inventory rows are sanitized and invalid or empty pattern rows are filtered.",
+        "S9: Import the invalid non-ZIP, corrupt-manifest, missing-manifest, and incompatible-version backup fixtures through the document picker.",
+        "S10: Confirm each invalid backup shows the expected friendly failure notice and keeps the account data unchanged.",
+        "S11: Import the incomplete backup ZIP fixture through the document picker.",
+        "S12: Confirm the app shows the incomplete-backup failure notice and keeps the account data unchanged."
+      ],
+      "native-export-share-sheets": [
+        "S1: Run the Expo app on a native simulator or real device with at least one recognized pattern.",
+        "S2: Export inventory Excel from Data.",
+        "S3: Export full backup ZIP from Data.",
+        "S4: Export a pattern workbook from the pattern action panel.",
+        "S5: Dismiss or complete each native share sheet."
+      ],
+      "native-runtime-responsiveness": [
+        "S1: Run pattern recognition using the generated grid fixture.",
+        "S2: Run backup import using the ZIP fixture.",
+        "S3: Run backup export on a populated account.",
+        "S4: During each operation, try switching tabs or tapping a disabled long-action button only after observing the busy state."
+      ],
+      "native-zoom-gesture": [
+        "S1: Run the Expo app on a touch-capable native device or simulator.",
+        "S2: Open a recognized pattern detail.",
+        "S3: Open the full-screen image viewer.",
+        "S4: Pinch zoom in and out, then drag the zoomed image.",
+        "S5: Close the viewer."
+      ],
+      "human-visual-review": [
+        "S1: Open saved desktop and mobile screenshots under docs/test-cases/ui.",
+        "S2: Inspect native screens used in the cases above.",
+        "S3: Check for modern visual polish, readable hierarchy, obvious controls, and no incoherent overlap.",
+        "S4: Record any UI issues that automation would not catch."
+      ]
+    },
+    "expectedResultChecklist": {
+      "native-pattern-generated-grid": [
+        "R1: A visible busy label appears while selecting or recognizing the image.",
+        "R2: Recognition completes without an app freeze or native crash.",
+        "R3: The result shows success with method or note for grid-color-count.",
+        "R4: Recognized counts include F2=40, B2=30, and C5=15."
+      ],
+      "native-pattern-downloaded-webp": [
+        "R1: The picker path either imports successfully or produces a documented, user-visible failure.",
+        "R2: If imported, recognition completes and the detail view shows the recognition method or note.",
+        "R3: No silent hang occurs during native image normalization."
+      ],
+      "native-excel-import": [
+        "R1: A visible busy label appears while selecting or parsing Excel.",
+        "R2: The main Excel import applies F2 +11, B2 +4, and C5 -2 to the active account.",
+        "R3: The missing-amount Excel import only applies the valid B2 +6 row.",
+        "R4: The empty Excel import fails with a visible actionable error.",
+        "R5: Failed or ignored Excel rows do not create no-op inventory records.",
+        "R6: The app clears busy state and remains responsive after each import."
+      ],
+      "native-backup-import": [
+        "R1: A visible busy label appears while importing.",
+        "R2: The backup import completes with a visible completion notice.",
+        "R3: Inventory and patterns from the ZIP merge into the active account.",
+        "R4: Other accounts remain isolated.",
+        "R5: The missing-pattern-image backup imports inventory and pattern data, disables the missing image zoom entry, and shows a visible one-image-not-restored warning.",
+        "R6: The dirty backup imports only valid positive inventory rows and only retains non-empty valid pattern beads.",
+        "R7: The invalid non-ZIP backup fails with the unreadable-backup friendly error and leaves account data unchanged.",
+        "R8: The corrupt-manifest backup fails with the manifest-parse friendly error and leaves account data unchanged.",
+        "R9: The missing-manifest backup fails with the missing-manifest friendly error and leaves account data unchanged.",
+        "R10: The incompatible-version backup fails with the incompatible-format friendly error and leaves account data unchanged.",
+        "R11: The incomplete backup fails with a visible friendly error.",
+        "R12: The failed incomplete backup import does not change inventory, patterns, or the active account."
+      ],
+      "native-export-share-sheets": [
+        "R1: Each export opens a native share sheet when sharing is available.",
+        "R2: Each export returns to the app without a crash.",
+        "R3: The app shows a visible completion notice after the export action."
+      ],
+      "native-runtime-responsiveness": [
+        "R1: Long actions show clear busy text and do not appear silently stuck.",
+        "R2: The UI remains observably alive while work is pending.",
+        "R3: Buttons that would conflict with the running action are disabled.",
+        "R4: Completion or failure is surfaced in the app."
+      ],
+      "native-zoom-gesture": [
+        "R1: Pinch zoom changes image scale.",
+        "R2: Dragging works while zoomed.",
+        "R3: The close control remains usable and text does not overlap it."
+      ],
+      "human-visual-review": [
+        "R1: Saved Web screenshots look polished and readable.",
+        "R2: Native screens remain readable on the tested device or simulator.",
+        "R3: No material text clipping, overlap, hidden controls, or confusing long-action state is observed."
+      ]
+    },
     "requiredOutcomeNotes": {
       "native-pattern-generated-grid": [
         "Record the observed recognition method, including grid-color-count if the case passed.",
@@ -424,14 +544,14 @@
       ]
     },
     "observations": {
-      "native-pattern-generated-grid": "TODO: execute 'Native import of generated grid JPEG' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
-      "native-pattern-downloaded-webp": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
-      "native-excel-import": "TODO: execute 'Native inventory Excel import through DocumentPicker' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
-      "native-backup-import": "TODO: execute 'Native backup ZIP import into another account' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
-      "native-export-share-sheets": "TODO: execute 'Native inventory, backup, and pattern export share sheets' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
-      "native-runtime-responsiveness": "TODO: execute 'Native long-action responsiveness' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
-      "native-zoom-gesture": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
-      "human-visual-review": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist."
+      "native-pattern-generated-grid": "TODO: execute 'Native import of generated grid JPEG' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-pattern-downloaded-webp": "TODO: execute 'Native import of downloaded Pixelbeads WebP' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-excel-import": "TODO: execute 'Native inventory Excel import through DocumentPicker' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-backup-import": "TODO: execute 'Native backup ZIP import into another account' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-export-share-sheets": "TODO: execute 'Native inventory, backup, and pattern export share sheets' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-runtime-responsiveness": "TODO: execute 'Native long-action responsiveness' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "native-zoom-gesture": "TODO: execute 'Native full-screen pattern image pinch zoom and drag' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.",
+      "human-visual-review": "TODO: execute 'Human review of saved Web screenshots and native screens' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist."
     },
     "evidenceCoverage": [
       {

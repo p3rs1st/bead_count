@@ -20,6 +20,24 @@ Required fixtures from plan:
 - web-missing-amount-deltas: docs/test-cases/ui/web-missing-amount-deltas.xlsx (Generated Excel workbook with missing, zero, fractional, and one valid inventory delta row for native import filtering validation.)
 - web-empty-deltas: docs/test-cases/ui/web-empty-deltas.xlsx (Generated Excel workbook without importable bead deltas for native empty-import failure validation.)
 
+Required execution steps from plan:
+- TODO: S1: Run the Expo app on a native simulator or real device.
+- TODO: S2: Seed or create an account with F2, B2, and C5 inventory so import deltas can be checked before and after.
+- TODO: S3: Open Data and import the main Excel delta fixture through the native document picker.
+- TODO: S4: Confirm positive and negative deltas are applied and the visible completion notice reports three processed bead colors.
+- TODO: S5: Import the missing-amount Excel fixture through the native document picker.
+- TODO: S6: Confirm missing, zero, and fractional quantity rows are ignored while the valid B2 delta is applied.
+- TODO: S7: Import the empty Excel fixture through the native document picker.
+- TODO: S8: Confirm the empty-import friendly failure notice appears and inventory remains unchanged.
+
+Expected results from plan:
+- TODO: R1: A visible busy label appears while selecting or parsing Excel.
+- TODO: R2: The main Excel import applies F2 +11, B2 +4, and C5 -2 to the active account.
+- TODO: R3: The missing-amount Excel import only applies the valid B2 +6 row.
+- TODO: R4: The empty Excel import fails with a visible actionable error.
+- TODO: R5: Failed or ignored Excel rows do not create no-op inventory records.
+- TODO: R6: The app clears busy state and remains responsive after each import.
+
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot and UI hierarchy before Excel import showing target inventory

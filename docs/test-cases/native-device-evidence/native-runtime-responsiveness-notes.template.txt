@@ -19,6 +19,18 @@ Required fixtures from plan:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
 
+Required execution steps from plan:
+- TODO: S1: Run pattern recognition using the generated grid fixture.
+- TODO: S2: Run backup import using the ZIP fixture.
+- TODO: S3: Run backup export on a populated account.
+- TODO: S4: During each operation, try switching tabs or tapping a disabled long-action button only after observing the busy state.
+
+Expected results from plan:
+- TODO: R1: Long actions show clear busy text and do not appear silently stuck.
+- TODO: R2: The UI remains observably alive while work is pending.
+- TODO: R3: Buttons that would conflict with the running action are disabled.
+- TODO: R4: Completion or failure is surfaced in the app.
+
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot or video and UI hierarchy of recognition responsiveness busy state

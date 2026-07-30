@@ -31,6 +31,8 @@ type ManualResults = {
 type ManualPlan = {
   cases: Array<{
     id: string;
+    steps: string[];
+    expectedResults: string[];
     requiredEvidence: string[];
   }>;
 };
@@ -142,13 +144,49 @@ const requiredEvidenceChecklistByCase = new Map(
     manualCase.requiredEvidence.map((requiredEvidence, index) => `E${index + 1}: ${requiredEvidence}`),
   ]),
 );
+const requiredStepChecklistByCase = new Map(
+  manualPlan.cases.map((manualCase) => [
+    manualCase.id,
+    manualCase.steps.map((step, index) => `S${index + 1}: ${step}`),
+  ]),
+);
+const expectedResultChecklistByCase = new Map(
+  manualPlan.cases.map((manualCase) => [
+    manualCase.id,
+    manualCase.expectedResults.map((expectedResult, index) => `R${index + 1}: ${expectedResult}`),
+  ]),
+);
+type ChecklistOptions = {
+  evidence?: boolean;
+  steps?: boolean;
+  expectedResults?: boolean;
+};
 const requiredEvidenceChecklistText = (caseId: string) => {
   const checklist = requiredEvidenceChecklistByCase.get(caseId);
   assert(checklist, `${caseId} is missing required evidence checklist`);
   return checklist.join("\n");
 };
-const appendRequiredEvidenceChecklist = (caseId: string, content: string) =>
-  `${content.trimEnd()}\n${requiredEvidenceChecklistText(caseId)}\n`;
+const requiredStepChecklistText = (caseId: string) => {
+  const checklist = requiredStepChecklistByCase.get(caseId);
+  assert(checklist, `${caseId} is missing required step checklist`);
+  return checklist.join("\n");
+};
+const expectedResultChecklistText = (caseId: string) => {
+  const checklist = expectedResultChecklistByCase.get(caseId);
+  assert(checklist, `${caseId} is missing expected result checklist`);
+  return checklist.join("\n");
+};
+const appendRequiredEvidenceChecklist = (caseId: string, content: string, options: ChecklistOptions = {}) => {
+  const includeEvidence = options.evidence ?? true;
+  const includeSteps = options.steps ?? true;
+  const includeExpectedResults = options.expectedResults ?? true;
+  const checklists = [
+    includeEvidence ? requiredEvidenceChecklistText(caseId) : "",
+    includeSteps ? requiredStepChecklistText(caseId) : "",
+    includeExpectedResults ? expectedResultChecklistText(caseId) : "",
+  ].filter(Boolean);
+  return `${content.trimEnd()}\n${checklists.join("\n")}\n`;
+};
 const cleanPassedEvidence = [
   "docs/test-cases/native-readiness-report.json",
   "docs/test-cases/native-unblocker-report.json",
@@ -478,6 +516,7 @@ const makeCaseNotesEvidence = (
   includeChecklist = true,
   includeReviewedEvidenceFiles = true,
   reviewedEvidenceFiles: string[] = [],
+  checklistOptions: ChecklistOptions = {},
 ) => {
   const notesPath = path.join(DEVICE_EVIDENCE_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
@@ -489,7 +528,10 @@ const makeCaseNotesEvidence = (
     ...reviewedEvidenceFiles,
   ].join("\n");
   const contentWithReviewedEvidence = includeReviewedEvidenceFiles ? `${content.trimEnd()}\n${reviewedEvidence}\n` : content;
-  writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence) : contentWithReviewedEvidence);
+  writeFileSync(
+    notesPath,
+    includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence, checklistOptions) : contentWithReviewedEvidence,
+  );
   createdTemporaryDeviceEvidencePaths.push(notesPath);
   return path.relative(process.cwd(), notesPath);
 };
@@ -499,6 +541,7 @@ const makeTempCaseNotesEvidence = (
   includeChecklist = true,
   includeReviewedEvidenceFiles = true,
   reviewedEvidenceFiles: string[] = [],
+  checklistOptions: ChecklistOptions = {},
 ) => {
   const notesPath = path.join(TEMP_DIR, `${caseId}-notes.txt`);
   assert(content, `${caseId} is missing passed-note fixture text`);
@@ -510,7 +553,10 @@ const makeTempCaseNotesEvidence = (
     ...reviewedEvidenceFiles,
   ].join("\n");
   const contentWithReviewedEvidence = includeReviewedEvidenceFiles ? `${content.trimEnd()}\n${reviewedEvidence}\n` : content;
-  writeFileSync(notesPath, includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence) : contentWithReviewedEvidence);
+  writeFileSync(
+    notesPath,
+    includeChecklist ? appendRequiredEvidenceChecklist(caseId, contentWithReviewedEvidence, checklistOptions) : contentWithReviewedEvidence,
+  );
   return path.relative(process.cwd(), notesPath);
 };
 const makeCaseSpecificImageEvidence = (caseId: string, label = "negative-temp-detail") => {
@@ -2030,6 +2076,64 @@ const negativeCases: NegativeCase[] = [
         ...BASE_DEVICE_EVIDENCE,
         ...cleanPassedEvidence,
         makeCaseNotesEvidence(target.caseId, passedNotesByCase[target.caseId], false, true, caseSpecificEvidence),
+        ...caseSpecificEvidence,
+      ];
+    },
+  },
+  {
+    id: "passed-missing-required-step-checklist-item",
+    expectedError: /passed observations or notes must explicitly answer planned step S1:/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          passedNotesByCase[target.caseId],
+          true,
+          true,
+          caseSpecificEvidence,
+          { steps: false },
+        ),
+        ...caseSpecificEvidence,
+      ];
+    },
+  },
+  {
+    id: "passed-missing-expected-result-checklist-item",
+    expectedError: /passed observations or notes must explicitly answer expected result R1:/,
+    mutate: (results) => {
+      markSummaryPassed(results);
+      for (const result of results.results) {
+        result.status = "passed";
+        result.environment = PASSED_ENVIRONMENT;
+        result.observations = "Passed with real-device evidence.";
+        result.evidence = makeCleanPassedEvidenceFor(result.caseId);
+      }
+      const target = results.results.find((result) => result.caseId === "native-pattern-generated-grid");
+      assert(target, "native-pattern-generated-grid result must exist");
+      const caseSpecificEvidence = makeCompleteCaseSpecificVisualEvidence(target.caseId);
+      target.evidence = [
+        ...BASE_DEVICE_EVIDENCE,
+        ...cleanPassedEvidence,
+        makeCaseNotesEvidence(
+          target.caseId,
+          passedNotesByCase[target.caseId],
+          true,
+          true,
+          caseSpecificEvidence,
+          { expectedResults: false },
+        ),
         ...caseSpecificEvidence,
       ];
     },

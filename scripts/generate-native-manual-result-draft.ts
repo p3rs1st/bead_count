@@ -9,6 +9,8 @@ type ManualCase = {
   title: string;
   required: boolean;
   fixtures: string[];
+  steps: string[];
+  expectedResults: string[];
   requiredEvidence: string[];
 };
 
@@ -28,6 +30,8 @@ type ManualResult = {
   evidence: string[];
   captureCommands: string[];
   requiredEvidenceChecklist: string[];
+  requiredStepChecklist: string[];
+  expectedResultChecklist: string[];
   requiredOutcomeNotes: string[];
   observations: string;
 };
@@ -315,6 +319,10 @@ const buildEvidence = (manualCase: ManualCase) =>
   unique([...baseDeviceEvidence, ...expandSuggestedEvidence(suggestedEvidenceByCase[manualCase.id])]);
 const buildRequiredEvidenceChecklist = (manualCase: ManualCase) =>
   manualCase.requiredEvidence.map((requiredEvidence, index) => `E${index + 1}: ${requiredEvidence}`);
+const buildRequiredStepChecklist = (manualCase: ManualCase) =>
+  manualCase.steps.map((step, index) => `S${index + 1}: ${step}`);
+const buildExpectedResultChecklist = (manualCase: ManualCase) =>
+  manualCase.expectedResults.map((expectedResult, index) => `R${index + 1}: ${expectedResult}`);
 
 assert(existsSync(PLAN_PATH), "manual-native-plan.json is missing");
 const plan = readJson<ManualPlan>(PLAN_PATH);
@@ -352,8 +360,10 @@ const results: ManualResult[] = plan.cases.map((manualCase) => {
     evidence,
     captureCommands: suggestedCaptureCommandsByCase[manualCase.id],
     requiredEvidenceChecklist: buildRequiredEvidenceChecklist(manualCase),
+    requiredStepChecklist: buildRequiredStepChecklist(manualCase),
+    expectedResultChecklist: buildExpectedResultChecklist(manualCase),
     requiredOutcomeNotes: requiredOutcomeNotesByCase[manualCase.id],
-    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, replace this note with observed results, then change status only after the evidence files exist.`,
+    observations: `TODO: execute '${manualCase.title}' on a real device or stable simulator, write the Evidence reviewed summary, list Reviewed evidence files, answer every requiredEvidenceChecklist item with the exact E-number prefix, every requiredStepChecklist item with the exact S-number prefix, and every expectedResultChecklist item with the exact R-number prefix, replace this note with observed results, then change status only after the evidence files exist.`,
   };
 });
 
@@ -414,10 +424,16 @@ const report = {
   requiredEvidenceChecklist: Object.fromEntries(
     draft.results.map((result) => [result.caseId, result.requiredEvidenceChecklist]),
   ),
+  requiredStepChecklist: Object.fromEntries(
+    draft.results.map((result) => [result.caseId, result.requiredStepChecklist]),
+  ),
+  expectedResultChecklist: Object.fromEntries(
+    draft.results.map((result) => [result.caseId, result.expectedResultChecklist]),
+  ),
   requiredOutcomeNotes: Object.fromEntries(draft.results.map((result) => [result.caseId, result.requiredOutcomeNotes])),
   observations: Object.fromEntries(draft.results.map((result) => [result.caseId, result.observations])),
   limitation:
-    "This generated draft is a result-entry aid only. Its requiredEvidenceChecklist and requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
+    "This generated draft is a result-entry aid only. Its requiredEvidenceChecklist, requiredStepChecklist, expectedResultChecklist, and requiredOutcomeNotes are prompts for the human tester, not execution evidence. It does not execute native picker, share-sheet, gesture, responsiveness, or visual-review cases, and it must not be treated as completion evidence.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });

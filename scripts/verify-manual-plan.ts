@@ -1036,7 +1036,7 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
   const searchableText = `${result.observations}\n${notesText}`
     .split(/\r?\n/)
-    .filter((line) => !/^\s*E\d+:\s/.test(line))
+    .filter((line) => !/^\s*[ESR]\d+:\s/.test(line))
     .filter((line) => !/^\s*docs\/test-cases\//.test(line))
     .join("\n");
   for (const requirement of requirements) {
@@ -1048,17 +1048,43 @@ const assertPassedCaseOutcomeCoverage = (result: ManualResult) => {
 };
 
 const requiredEvidenceCheckId = (requiredEvidence: string, index: number) => `E${index + 1}: ${requiredEvidence}`;
-const assertPassedRequiredEvidenceChecklistCoverage = (result: ManualResult, plannedCase: ManualCase) => {
+const requiredStepCheckId = (step: string, index: number) => `S${index + 1}: ${step}`;
+const expectedResultCheckId = (expectedResult: string, index: number) => `R${index + 1}: ${expectedResult}`;
+const assertPassedChecklistCoverage = (
+  result: ManualResult,
+  plannedCase: ManualCase,
+  items: string[],
+  buildCheckId: (item: string, index: number) => string,
+  label: string,
+) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
   const searchableText = `${result.observations}\n${notesText}`;
-  for (const [index, requiredEvidence] of plannedCase.requiredEvidence.entries()) {
-    const evidenceCheckId = requiredEvidenceCheckId(requiredEvidence, index);
+  for (const [index, item] of items.entries()) {
+    const checkId = buildCheckId(item, index);
     assert(
-      searchableText.includes(evidenceCheckId),
-      `${result.caseId} passed observations or notes must explicitly answer required evidence item ${evidenceCheckId}`,
+      searchableText.includes(checkId),
+      `${result.caseId} passed observations or notes must explicitly answer ${label} ${checkId}`,
     );
   }
 };
+const assertPassedRequiredEvidenceChecklistCoverage = (result: ManualResult, plannedCase: ManualCase) =>
+  assertPassedChecklistCoverage(
+    result,
+    plannedCase,
+    plannedCase.requiredEvidence,
+    requiredEvidenceCheckId,
+    "required evidence item",
+  );
+const assertPassedRequiredStepChecklistCoverage = (result: ManualResult, plannedCase: ManualCase) =>
+  assertPassedChecklistCoverage(result, plannedCase, plannedCase.steps, requiredStepCheckId, "planned step");
+const assertPassedExpectedResultChecklistCoverage = (result: ManualResult, plannedCase: ManualCase) =>
+  assertPassedChecklistCoverage(
+    result,
+    plannedCase,
+    plannedCase.expectedResults,
+    expectedResultCheckId,
+    "expected result",
+  );
 
 const assertPassedCaseNotesProvenance = (result: ManualResult) => {
   const notesText = result.evidence.map((evidencePath) => readCaseNotesEvidence(result.caseId, evidencePath)).filter(Boolean).join("\n");
@@ -1288,6 +1314,8 @@ for (const result of results.results) {
       assertPassedCaseNotesProvenance(result);
       assertPassedReviewedEvidenceFilesCoverage(result);
       assertPassedRequiredEvidenceChecklistCoverage(result, plannedCase);
+      assertPassedRequiredStepChecklistCoverage(result, plannedCase);
+      assertPassedExpectedResultChecklistCoverage(result, plannedCase);
       assertPassedCaseOutcomeCoverage(result);
     }
   } else {
@@ -1386,6 +1414,18 @@ const report = {
       plan.cases.map((manualCase) => [
         manualCase.id,
         manualCase.requiredEvidence.map((requiredEvidence, index) => requiredEvidenceCheckId(requiredEvidence, index)),
+      ]),
+    ),
+    requiredStepChecklistIds: Object.fromEntries(
+      plan.cases.map((manualCase) => [
+        manualCase.id,
+        manualCase.steps.map((step, index) => requiredStepCheckId(step, index)),
+      ]),
+    ),
+    expectedResultChecklistIds: Object.fromEntries(
+      plan.cases.map((manualCase) => [
+        manualCase.id,
+        manualCase.expectedResults.map((expectedResult, index) => expectedResultCheckId(expectedResult, index)),
       ]),
     ),
   },

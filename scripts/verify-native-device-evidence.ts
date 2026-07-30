@@ -79,6 +79,8 @@ type ManualCase = {
   id: string;
   title: string;
   fixtures: string[];
+  steps: string[];
+  expectedResults: string[];
   requiredEvidence: string[];
 };
 
@@ -291,6 +293,12 @@ const buildNotesTemplate = (manualCase: ManualCase, notes: string[]) =>
     "",
     "Required fixtures from plan:",
     ...buildFixtureLines(manualCase),
+    "",
+    "Required execution steps from plan:",
+    ...manualCase.steps.map((item, index) => `- TODO: S${index + 1}: ${item}`),
+    "",
+    "Expected results from plan:",
+    ...manualCase.expectedResults.map((item, index) => `- TODO: R${index + 1}: ${item}`),
     "",
     "Required evidence from plan:",
     ...manualCase.requiredEvidence.map((item, index) => `- TODO: E${index + 1}: ${item}`),
@@ -573,6 +581,8 @@ for (const [caseId, templatePath] of Object.entries(report.caseNoteTemplates)) {
   assert(templateText.includes("App build/source revision:"), `${caseId} template must request app build/source revision`);
   assert(templateText.includes("App source fingerprint:"), `${caseId} template must request app source fingerprint`);
   assert(templateText.includes("E1:"), `${caseId} template must include E-numbered required evidence prompts`);
+  assert(templateText.includes("S1:"), `${caseId} template must include S-numbered step prompts`);
+  assert(templateText.includes("R1:"), `${caseId} template must include R-numbered expected result prompts`);
   assert(templateText.includes(`${caseId}-notes.txt`), `${caseId} template must point to the real notes evidence name`);
 }
 assert.equal(report.manualCasesStillRequired, true, "device evidence collection must not replace manual native cases");

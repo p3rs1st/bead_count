@@ -18,6 +18,18 @@ Reviewed evidence files:
 Required fixtures from plan:
 - generated-grid-pattern: docs/test-cases/patterns/generated-grid-pattern.jpg (Known generated native pattern import fixture with expected grid counts F2=40, B2=30, C5=15.)
 
+Required execution steps from plan:
+- TODO: S1: Run the Expo app on a native simulator or real device.
+- TODO: S2: Open Patterns and choose the generated grid JPEG from the image picker.
+- TODO: S3: Watch the import while recognition is running.
+- TODO: S4: Open the imported pattern detail after success.
+
+Expected results from plan:
+- TODO: R1: A visible busy label appears while selecting or recognizing the image.
+- TODO: R2: Recognition completes without an app freeze or native crash.
+- TODO: R3: The result shows success with method or note for grid-color-count.
+- TODO: R4: Recognized counts include F2=40, B2=30, and C5=15.
+
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition

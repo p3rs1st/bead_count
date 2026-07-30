@@ -18,6 +18,17 @@ Reviewed evidence files:
 Required fixtures from plan:
 - pixelbeads-cute-cat-webp: docs/test-cases/patterns/pixelbeads-cute-cat.webp (Downloaded real-world Pixelbeads WebP fixture for platform picker and native image normalization validation.)
 
+Required execution steps from plan:
+- TODO: S1: Run the Expo app on a native simulator or real device.
+- TODO: S2: Open Patterns and choose the downloaded Pixelbeads WebP fixture.
+- TODO: S3: Record whether the platform picker accepts the WebP directly or exposes a normalized asset.
+- TODO: S4: Open the imported pattern detail if recognition succeeds.
+
+Expected results from plan:
+- TODO: R1: The picker path either imports successfully or produces a documented, user-visible failure.
+- TODO: R2: If imported, recognition completes and the detail view shows the recognition method or note.
+- TODO: R3: No silent hang occurs during native image normalization.
+
 Required evidence from plan:
 - TODO: E1: Device or simulator platform and OS version
 - TODO: E2: Screenshot and UI hierarchy of picker WebP state
