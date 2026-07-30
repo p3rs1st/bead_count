@@ -52,6 +52,7 @@ const checks: Check[] = [
       "activeInventorySummary is memoized by active inventory and low-stock target",
       "totalBeads, lowStockItems, lowStockTotal, lowStockReplenishTotal, and inventoryFilterCounts read from activeInventorySummary",
       "lowStockItems keeps only precomputed visible preview rows while lowStockReplenishRows keeps the full refill list",
+      "low-stock panel summary, replenish, hidden-row, and empty copy read from activeInventorySummary",
       "buildFilteredInventorySummary returns filtered items, total, and search label in one pass",
       "filteredInventory, inventorySearchLabel, and filteredInventoryTotal read from filteredInventorySummary",
     ],
@@ -111,19 +112,33 @@ assertIncludes(appSource, "summary.filterCounts.enough += 1;", "inventory summar
 assertIncludes(appSource, "const lowStockPreviewLimit = 6;", "inventory summary helper");
 assertIncludes(appSource, "type LowStockPreviewRow = AccountData['inventory'][number] & {", "inventory summary helper");
 assertIncludes(appSource, "lowStockItems: [] as LowStockPreviewRow[],", "inventory summary helper");
+assertIncludes(appSource, "hiddenLowStockCount: 0,", "low stock panel display text");
+assertIncludes(appSource, "lowStockSummaryText: '全部充足',", "low stock panel display text");
+assertIncludes(appSource, "lowStockReplenishText: '',", "low stock panel display text");
+assertIncludes(appSource, "hiddenLowStockText: '',", "low stock panel display text");
+assertIncludes(appSource, "lowStockEmptyText: `暂无 ${lowStockTarget} 个及以下的颜色。`,", "low stock panel display text");
 assertIncludes(appSource, "const lowStockRow = {", "low stock preview display rows");
 assertIncludes(appSource, "codeLabel: displayCode(item.mard, item.coco),", "low stock preview display rows");
 assertIncludes(appSource, "countText: item.count < lowStockTarget", "low stock preview display rows");
 assertIncludes(appSource, "const insertIndex = summary.lowStockItems.findIndex((current) =>", "inventory summary helper");
 assertIncludes(appSource, "if (summary.lowStockItems.length > lowStockPreviewLimit)", "inventory summary helper");
 assertIncludes(appSource, "summary.lowStockReplenishRows.push(item);", "inventory summary helper");
+assertIncludes(appSource, "summary.hiddenLowStockCount = Math.max(0, summary.lowStockTotal - summary.lowStockItems.length);", "low stock panel display text");
+assertIncludes(appSource, "summary.lowStockSummaryText = summary.lowStockTotal", "low stock panel display text");
+assertIncludes(appSource, "summary.lowStockReplenishText = summary.lowStockTotal", "low stock panel display text");
+assertIncludes(appSource, "summary.hiddenLowStockText = summary.hiddenLowStockCount", "low stock panel display text");
 assertIncludes(appSource, "const activeInventorySummary = useMemo(", "active inventory summary");
 assertIncludes(appSource, "() => summarizeInventory(activeData.inventory, lowStockTarget)", "active inventory summary");
 assertIncludes(appSource, "const totalBeads = activeInventorySummary.totalBeads;", "active inventory summary");
 assertIncludes(appSource, "const lowStockItems = activeInventorySummary.lowStockItems;", "active inventory summary");
 assertIncludes(appSource, "const lowStockTotal = activeInventorySummary.lowStockTotal;", "active inventory summary");
+assertIncludes(appSource, "const hiddenLowStockCount = activeInventorySummary.hiddenLowStockCount;", "active inventory summary");
 assertIncludes(appSource, "const lowStockReplenishTotal = activeInventorySummary.lowStockReplenishTotal;", "active inventory summary");
 assertIncludes(appSource, "const lowStockReplenishRows = activeInventorySummary.lowStockReplenishRows;", "active inventory summary");
+assertIncludes(appSource, "const lowStockSummaryText = activeInventorySummary.lowStockSummaryText;", "low stock panel display text");
+assertIncludes(appSource, "const lowStockReplenishText = activeInventorySummary.lowStockReplenishText;", "low stock panel display text");
+assertIncludes(appSource, "const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;", "low stock panel display text");
+assertIncludes(appSource, "const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;", "low stock panel display text");
 assertIncludes(appSource, "const inventoryFilterCounts = activeInventorySummary.filterCounts;", "active inventory summary");
 assertIncludes(appSource, "const buildFilteredInventorySummary = (", "filtered inventory summary helper");
 assertIncludes(appSource, "const hasSearch = Boolean(normalizedMardSearch || normalizedCocoSearch);", "filtered inventory summary helper");
@@ -137,6 +152,10 @@ assertIncludes(appSource, "const inventorySearchLabel = filteredInventorySummary
 assertIncludes(appSource, "const filteredInventoryTotal = filteredInventorySummary.total;", "filtered inventory summary");
 assertIncludes(appSource, "{item.codeLabel}", "low stock preview UI");
 assertIncludes(appSource, "{item.countText}", "low stock preview UI");
+assertIncludes(appSource, "{lowStockSummaryText}", "low stock panel UI");
+assertIncludes(appSource, "{lowStockReplenishText}", "low stock panel UI");
+assertIncludes(appSource, "{hiddenLowStockText}", "low stock panel UI");
+assertIncludes(appSource, "{lowStockEmptyText}", "low stock panel UI");
 assertIncludes(appSource, "const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;", "mapped inventory preview counts");
 assertIncludes(appSource, "const buildQueryPatternDemand = (", "query pattern demand helper");
 assertIncludes(appSource, "return buildQueryPatternDemand(activeData.patterns, queryColor, queryInventoryCount);", "query pattern demand helper");
@@ -216,6 +235,10 @@ assertExcludes(appSource, "activeData.inventory.filter((item) => item.count < lo
 assertExcludes(appSource, ".slice(0, 6);", "hard-coded low-stock preview slice");
 assertExcludes(appSource, ".slice(0, lowStockPreviewLimit);", "post-sort low-stock preview slice");
 assertExcludes(appSource, "{displayCode(item.mard, item.coco)}", "render-time low stock display code");
+assertExcludes(appSource, "{lowStockTotal ? `${lowStockTotal} 色 ≤ ${lowStockTarget} 个` : '全部充足'}", "render-time low stock summary text");
+assertExcludes(appSource, "`补到 ${lowStockTarget} 个还需 ${lowStockReplenishTotal} 个，补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`", "render-time low stock replenish text");
+assertExcludes(appSource, "还有 {hiddenLowStockCount} 色低库存未展开，补货按钮会一并填入。", "render-time low stock hidden text");
+assertExcludes(appSource, "暂无 {lowStockTarget} 个及以下的颜色。", "render-time low stock empty text");
 assertExcludes(appSource, "const totalReplenish = lowStockRows.reduce((sum, item) => sum + Math.max(0, lowStockTarget - item.count), 0);", "synchronous low-stock refill total");
 assertExcludes(appSource, "setBatchCodes(lowStockRows.map((item) => `${item.mard} ${item.coco} ${lowStockTarget - item.count}`).join('\\n'));", "synchronous low-stock batch generation");
 assertExcludes(appSource, "getInventoryCount(activeData.inventory, delta)", "batch preview inventory scan");
@@ -256,7 +279,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 135,
+  checkedSnippetCount: 156,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

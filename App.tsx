@@ -673,6 +673,11 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
     totalBeads: 0,
     lowStockTotal: 0,
     lowStockReplenishTotal: 0,
+    hiddenLowStockCount: 0,
+    lowStockSummaryText: '全部充足',
+    lowStockReplenishText: '',
+    hiddenLowStockText: '',
+    lowStockEmptyText: `暂无 ${lowStockTarget} 个及以下的颜色。`,
     lowStockItems: [] as LowStockPreviewRow[],
     lowStockReplenishRows: [] as AccountData['inventory'],
     filterCounts: {
@@ -721,6 +726,16 @@ const summarizeInventory = (inventory: AccountData['inventory'], lowStockTarget:
 
   summary.lowStockReplenishRows = summary.lowStockReplenishRows
     .sort((left, right) => left.count - right.count || compareInventoryByMard(left, right));
+  summary.hiddenLowStockCount = Math.max(0, summary.lowStockTotal - summary.lowStockItems.length);
+  summary.lowStockSummaryText = summary.lowStockTotal ? `${summary.lowStockTotal} 色 ≤ ${lowStockTarget} 个` : '全部充足';
+  summary.lowStockReplenishText = summary.lowStockTotal
+    ? summary.lowStockReplenishTotal > 0
+      ? `补到 ${lowStockTarget} 个还需 ${summary.lowStockReplenishTotal} 个，补齐后库存 ${summary.totalBeads + summary.lowStockReplenishTotal} 个。`
+      : '阈值内颜色均已达到补货目标。'
+    : '';
+  summary.hiddenLowStockText = summary.hiddenLowStockCount
+    ? `还有 ${summary.hiddenLowStockCount} 色低库存未展开，补货按钮会一并填入。`
+    : '';
   return summary;
 };
 
@@ -1666,9 +1681,13 @@ export default function App() {
   const totalBeads = activeInventorySummary.totalBeads;
   const lowStockItems = activeInventorySummary.lowStockItems;
   const lowStockTotal = activeInventorySummary.lowStockTotal;
-  const hiddenLowStockCount = Math.max(0, lowStockTotal - lowStockItems.length);
+  const hiddenLowStockCount = activeInventorySummary.hiddenLowStockCount;
   const lowStockReplenishTotal = activeInventorySummary.lowStockReplenishTotal;
   const lowStockReplenishRows = activeInventorySummary.lowStockReplenishRows;
+  const lowStockSummaryText = activeInventorySummary.lowStockSummaryText;
+  const lowStockReplenishText = activeInventorySummary.lowStockReplenishText;
+  const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;
+  const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -3893,7 +3912,7 @@ export default function App() {
                 <View style={styles.lowStockHeaderRow}>
                   <Text style={styles.lowStockTitle}>低库存预警</Text>
                   <Text style={styles.lowStockSummary}>
-                    {lowStockTotal ? `${lowStockTotal} 色 ≤ ${lowStockTarget} 个` : '全部充足'}
+                    {lowStockSummaryText}
                   </Text>
                 </View>
                 <View style={styles.lowStockTargetRow}>
@@ -3926,9 +3945,7 @@ export default function App() {
                 ) : null}
                 {lowStockTotal ? (
                   <Text style={styles.note}>
-                    {lowStockReplenishTotal > 0
-                      ? `补到 ${lowStockTarget} 个还需 ${lowStockReplenishTotal} 个，补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`
-                      : '阈值内颜色均已达到补货目标。'}
+                    {lowStockReplenishText}
                   </Text>
                 ) : null}
                 {lowStockItems.length ? (
@@ -3947,7 +3964,7 @@ export default function App() {
                     </View>
                     {hiddenLowStockCount ? (
                       <Text style={styles.lowStockMoreText}>
-                        还有 {hiddenLowStockCount} 色低库存未展开，补货按钮会一并填入。
+                        {hiddenLowStockText}
                       </Text>
                     ) : null}
                     {lowStockReplenishTotal > 0 ? (
@@ -3964,7 +3981,7 @@ export default function App() {
                     ) : null}
                   </>
                 ) : (
-                  <Text style={styles.lowStockOkText}>暂无 {lowStockTarget} 个及以下的颜色。</Text>
+                  <Text style={styles.lowStockOkText}>{lowStockEmptyText}</Text>
                 )}
               </View>
             ) : null}
