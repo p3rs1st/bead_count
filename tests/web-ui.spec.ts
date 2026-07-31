@@ -3416,7 +3416,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(clearPatternSearchButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 扣减")).toContainText("扣减");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 回退")).toContainText("无需回退");
   await expect(page.getByRole("button", { name: "显示全部图纸" })).toContainText("全部 2");
   await expect(page.getByRole("button", { name: "显示可开工图纸" })).toContainText("可开工 1");
   await expect(page.getByRole("button", { name: "显示需补货图纸" })).toContainText("需补货 1");
@@ -3588,7 +3590,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toContainText("已扣 20 个 · M B2 / C F08 扣 8、M F2 / C C02 扣 12");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 扣减")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 扣减")).toContainText("已扣减");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 回退")).toContainText("回退");
   await expect(page.getByRole("button", { name: "显示已扣减图纸" })).toContainText("已扣减 1");
   await page.getByRole("button", { name: "显示已扣减图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：已扣减 · 1 张 · 总用量 20 个");
@@ -3659,7 +3663,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 扣减")).toContainText("扣减");
   await expect(enoughPatternRollbackButton).toHaveAttribute("aria-disabled", "true");
+  await expect(enoughPatternRollbackButton).toContainText("无需回退");
   await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已回退图纸");
   await expect(operationNotice(page)).toContainText("已回退 2 色、20 个拼豆。");

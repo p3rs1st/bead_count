@@ -1891,6 +1891,8 @@ export default function App() {
       const canDeduct = canDeductPattern(pattern);
       const canRollback = canRollbackPattern(pattern);
       const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
+      const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : '扣减';
+      const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';
       return {
         pattern,
         cardSummary,
@@ -1898,6 +1900,8 @@ export default function App() {
         canDeduct,
         canRollback,
         canRerunRecognition,
+        patternDeductActionText,
+        patternRollbackActionText,
         isInspectDisabled: !canInspect || isBusy,
         isZoomDisabled: !pattern.imageUri || isBusy,
         isRerunRecognitionDisabled: !canRerunRecognition || isBusy,
@@ -4437,6 +4441,8 @@ export default function App() {
                     isRollbackDisabled,
                     isPatternExportDisabled,
                     isPatternDeleteDisabled,
+                    patternDeductActionText,
+                    patternRollbackActionText,
                     deductedSummaryText,
                     patternSearchMatchText,
                     statusMetaText,
@@ -4521,7 +4527,7 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 扣减`}
                             onPress={() => onPatternUsePress(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isDeductDisabled && styles.disabledButtonText]}>扣减</Text>
+                            <Text style={[styles.smallButtonText, isDeductDisabled && styles.disabledButtonText]}>{patternDeductActionText}</Text>
                           </Pressable>
                           <Pressable
                             style={[styles.smallButton, styles.patternActionButton, isRollbackDisabled && styles.disabledButton]}
@@ -4531,7 +4537,7 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 回退`}
                             onPress={() => requestRollbackPattern(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isRollbackDisabled && styles.disabledButtonText]}>回退</Text>
+                            <Text style={[styles.smallButtonText, isRollbackDisabled && styles.disabledButtonText]}>{patternRollbackActionText}</Text>
                           </Pressable>
                           <Pressable
                             style={[styles.smallButton, styles.patternActionButton, isPatternExportDisabled && styles.disabledButton]}

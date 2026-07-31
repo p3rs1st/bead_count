@@ -322,6 +322,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     anchorSnippet: "accessibilityLabel={`${pattern.name} 扣减`}",
     onPressSnippet: "onPress={() => onPatternUsePress(pattern)}",
     handlerSnippets: [
+      "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : '扣减';",
+      "{patternDeductActionText}",
       "const onPatternUsePress = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('准备扣减', async () =>",
       "const dialogData = await buildPatternActionDialogDataResponsive(pattern, activeInventoryCountMap, totalBeads);",
@@ -394,6 +396,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     anchorSnippet: "accessibilityLabel={`${pattern.name} 回退`}",
     onPressSnippet: "onPress={() => requestRollbackPattern(pattern)}",
     handlerSnippets: [
+      "const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';",
+      "{patternRollbackActionText}",
       "const requestRollbackPattern = (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "const rollbackPattern = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "await runBusy('保存图纸', async () =>",
@@ -1117,6 +1121,10 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const patternTotal = await totalPatternsBeadsResponsive([pattern]);" },
       { file: "App.tsx", snippet: "notify('导出图纸 Excel 完成', `${pattern.name} · ${pattern.beads.length} 色、${patternTotal} 个图纸用量。`);" },
       { file: "App.tsx", snippet: "await runBusy('保存图纸', async () =>" },
+      { file: "App.tsx", snippet: "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : '扣减';" },
+      { file: "App.tsx", snippet: "const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';" },
+      { file: "App.tsx", snippet: "{patternDeductActionText}" },
+      { file: "App.tsx", snippet: "{patternRollbackActionText}" },
       { file: "App.tsx", snippet: "notify(\n        '无法扣减图纸'," },
       { file: "App.tsx", snippet: "<Text style={styles.dialogTitle}>扣减图纸库存</Text>" },
       { file: "App.tsx", snippet: "notify(\n        '无法回退图纸'," },
