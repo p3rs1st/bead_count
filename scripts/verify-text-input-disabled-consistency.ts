@@ -21,6 +21,11 @@ const sourceSnapshotPaths = [
   "scripts/verify-text-input-disabled-consistency.ts",
   "App.tsx",
 ] as const;
+const expectedBusyDisabledTextInputCount = 12;
+const expectedColorCodeInputCount = 4;
+const expectedColorCodeKeyboardInputCount = 2;
+const expectedNumericKeyboardInputCount = 3;
+const expectedNumericKeyboardInputLabels = ["单色增删数量", "批量同增删数量", "低库存补货目标"] as const;
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -130,8 +135,16 @@ for (const { block, line } of colorCodeInputBlocks) {
   }
 }
 
-assert(checkedInputs.length >= 12, "not enough busy-disabled TextInput controls were checked");
-assert.equal(checkedColorCodeInputs.length, 4, "ColorCodeInput busy-disabled call count changed unexpectedly");
+assert.equal(
+  checkedInputs.length,
+  expectedBusyDisabledTextInputCount,
+  "busy-disabled TextInput coverage changed unexpectedly",
+);
+assert.equal(
+  checkedColorCodeInputs.length,
+  expectedColorCodeInputCount,
+  "ColorCodeInput busy-disabled call count changed unexpectedly",
+);
 assert(appSource.includes("function ColorCodeInput({ label, accessibilityLabel, value, options, focused, disabled = false"), "ColorCodeInput must keep an explicit disabled prop default");
 assert(appSource.includes("style={[styles.input, disabled && styles.disabledInput]}"), "ColorCodeInput main input must use disabledInput style");
 assert(appSource.includes("style={[styles.dropdownInput, disabled && styles.disabledInput]}"), "ColorCodeInput dropdown input must use disabledInput style");
@@ -143,12 +156,12 @@ assert(appSource.includes("const colorCodeKeyboard: KeyboardTypeOptions = 'numbe
 assert(appSource.includes("const numericKeyboard: KeyboardTypeOptions = 'numbers-and-punctuation';"), "numeric inputs must keep a dedicated signed-number keyboard type");
 assert.equal(
   (appSource.match(/keyboardType=\{colorCodeKeyboard\}/gu) ?? []).length,
-  2,
+  expectedColorCodeKeyboardInputCount,
   "ColorCodeInput main and dropdown inputs must use the color-code keyboard",
 );
 assert.equal(
   (appSource.match(/keyboardType=\{numericKeyboard\}/gu) ?? []).length,
-  3,
+  expectedNumericKeyboardInputCount,
   "single amount, batch shared amount, and low-stock target inputs must use the numeric keyboard",
 );
 assert.deepEqual(issues, [], "TextInput disabled-state consistency issues were found");
@@ -163,12 +176,12 @@ const report = {
   checkedColorCodeInputs,
   colorCodeKeyboard: {
     type: "numbers-and-punctuation",
-    inputCount: 2,
+    inputCount: expectedColorCodeKeyboardInputCount,
   },
   numericKeyboard: {
     type: "numbers-and-punctuation",
-    inputCount: 3,
-    inputLabels: ["单色增删数量", "批量同增删数量", "低库存补货目标"],
+    inputCount: expectedNumericKeyboardInputCount,
+    inputLabels: [...expectedNumericKeyboardInputLabels],
   },
   assertions: [
     "busy-disabled TextInput controls share the same visual disabled style",
