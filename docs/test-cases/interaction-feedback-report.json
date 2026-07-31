@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T11:44:32.745Z",
+  "generatedAt": "2026-07-31T11:51:10.180Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "afb6857203f76505a7e52fa59fdf3541fe91a47c01a4692fb28f78bdeea6fd22"
+      "sha256": "1086367b73774eaa707b7d2b03978212980d53ad5f7e7d38889fc5a7a5b27892"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "51f8f2811aa1757f0ed9099f1215fd72f463b89212608eb888c6b1a267ce4af4"
+      "sha256": "8643a803aab01770dc368ee4850ba6612140162c894745625ef9d75113980298"
     }
   ],
   "contracts": [
@@ -456,6 +456,7 @@
             "pattern detail shortage fill explains global busy state",
             "available pattern action buttons explain global busy state",
             "pattern rollback shows busy state while local persistence is pending",
+            "pattern rollback confirm button is disabled while local persistence is pending",
             "pattern rollback cancel explains save busy state",
             "pattern delete shows busy state while local persistence is pending",
             "pattern delete confirm button explains save busy state",
@@ -824,6 +825,7 @@
             "pattern rollback confirmation previews restored inventory",
             "pattern rollback cancel closes confirmation without changing inventory",
             "pattern rollback shows busy state while local persistence is pending",
+            "pattern rollback confirm button is disabled while local persistence is pending",
             "pattern rollback confirm button explains save busy state",
             "pattern rollback completion summarizes restored colors and bead totals"
           ],

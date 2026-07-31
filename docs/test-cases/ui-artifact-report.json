@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T11:44:30.985Z",
+  "generatedAt": "2026-07-31T11:51:08.494Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1ba451a2a1c43590415199479d81d40d70df4cd6ca2294ceabd152c530fa7ea3"
+      "sha256": "e8738255309c762f0cc98ea6ad256e376eba80f0a5cd0eb8b3542dc8dda08f11"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "51f8f2811aa1757f0ed9099f1215fd72f463b89212608eb888c6b1a267ce4af4"
+      "sha256": "8643a803aab01770dc368ee4850ba6612140162c894745625ef9d75113980298"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 130720,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27695,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 111,
+      "checkedCount": 112,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 111,
+      "checkedCount": 112,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1706,6 +1706,7 @@
           "deducted pattern disables repeat deduct and rerun while enabling rollback",
           "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern rollback confirmation previews restored inventory",
+          "pattern rollback confirm button is disabled while local persistence is pending",
           "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback completion summarizes restored colors and bead totals",
           "pattern deducted summary clears after rollback",
