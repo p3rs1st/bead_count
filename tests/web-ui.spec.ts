@@ -1530,6 +1530,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(clearInventorySearchButton).toContainText("无内容");
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
   await expect(currentInventoryList.getByText("C5", { exact: true })).toBeVisible();
+  await inventorySearchInput.fill("c02");
+  await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：C02 · 0 色 · 0 个");
+  await expect(currentInventoryList.getByText("B2", { exact: true })).toHaveCount(0);
+  await expect(currentInventoryList.getByText("C5", { exact: true })).toHaveCount(0);
   await inventorySearchInput.fill("ZZ");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 搜索：ZZ · 0 色 · 0 个");
   await expect(page.getByText("当前筛选或搜索下没有库存。")).toBeVisible();
@@ -2368,6 +2372,11 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(currentAccountList.getByText("匹配：库存 M B2 / C F08 · 图纸 账号图纸", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("匹配：库存 M B2 / C F08", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("备用账号", { exact: true })).toHaveCount(0);
+  await accountSearchInput.fill("C02");
+  await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：C02 · 1 / 4 个账号");
+  await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();
+  await expect(currentAccountList.getByText("达标账号", { exact: true })).toHaveCount(0);
+  await expect(currentAccountList.getByText("临时账号", { exact: true })).toHaveCount(0);
   await accountSearchInput.fill("账号图纸");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：账号图纸 · 1 / 4 个账号");
   await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();

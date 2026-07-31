@@ -217,6 +217,9 @@ const totalPatternBeads = (pattern: Pattern) =>
 const totalPatternsBeads = (patterns: Pattern[]) =>
   patterns.reduce((sum, pattern) => sum + totalPatternBeads(pattern), 0);
 
+const codeMatchesSearch = (code: string, search: string, normalize: (value: string) => string) =>
+  Boolean(search) && normalize(code).includes(search);
+
 const describeDeltaImpact = (deltas: BeadDelta[]) =>
   `${deltas.length} 色、${deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0)} 个拼豆`;
 
@@ -440,8 +443,8 @@ const buildFilteredPatternSummary = (
     let beadMatches = false;
     for (const bead of pattern.beads) {
       patternTotal += bead.count;
-      const mardMatches = hasSearch && normalizeMardCode(bead.mard).includes(normalizedMardSearch);
-      const cocoMatches = hasSearch && normalizeCocoCode(bead.coco).includes(normalizedCocoSearch);
+      const mardMatches = codeMatchesSearch(bead.mard, normalizedMardSearch, normalizeMardCode);
+      const cocoMatches = codeMatchesSearch(bead.coco, normalizedCocoSearch, normalizeCocoCode);
       if (cocoMatches && !firstCocoMatch) {
         firstCocoMatch = bead.coco;
       }
@@ -766,8 +769,8 @@ const buildFilteredInventorySummary = (
     if (!inventoryMatchesFilter(item.count, filter, lowStockTarget)) {
       continue;
     }
-    const mardMatches = hasSearch && normalizeMardCode(item.mard).includes(normalizedMardSearch);
-    const cocoMatches = hasSearch && normalizeCocoCode(item.coco).includes(normalizedCocoSearch);
+    const mardMatches = codeMatchesSearch(item.mard, normalizedMardSearch, normalizeMardCode);
+    const cocoMatches = codeMatchesSearch(item.coco, normalizedCocoSearch, normalizeCocoCode);
     if (hasSearch && !mardMatches && !cocoMatches) {
       continue;
     }
@@ -830,8 +833,8 @@ const describeAccountSearchMatch = (
   }
   const matchedInventory = (normalizedMardSearch || normalizedCocoSearch)
     ? accountData.inventory.find((item) => (
-      normalizeMardCode(item.mard).includes(normalizedMardSearch) ||
-      normalizeCocoCode(item.coco).includes(normalizedCocoSearch)
+      codeMatchesSearch(item.mard, normalizedMardSearch, normalizeMardCode) ||
+      codeMatchesSearch(item.coco, normalizedCocoSearch, normalizeCocoCode)
     ))
     : undefined;
   if (matchedInventory) {
@@ -840,8 +843,8 @@ const describeAccountSearchMatch = (
   const matchedPattern = accountData.patterns.find((pattern) => (
     (normalizedNameSearch && pattern.name.toLowerCase().includes(normalizedNameSearch)) ||
     ((normalizedMardSearch || normalizedCocoSearch) && pattern.beads.some((bead) => (
-      normalizeMardCode(bead.mard).includes(normalizedMardSearch) ||
-      normalizeCocoCode(bead.coco).includes(normalizedCocoSearch)
+      codeMatchesSearch(bead.mard, normalizedMardSearch, normalizeMardCode) ||
+      codeMatchesSearch(bead.coco, normalizedCocoSearch, normalizeCocoCode)
     )))
   ));
   if (matchedPattern) {
@@ -898,8 +901,8 @@ const describePatternSearchMatch = (
   }
   const matchedBead = (normalizedMardSearch || normalizedCocoSearch)
     ? pattern.beads.find((bead) => (
-      normalizeMardCode(bead.mard).includes(normalizedMardSearch) ||
-      normalizeCocoCode(bead.coco).includes(normalizedCocoSearch)
+      codeMatchesSearch(bead.mard, normalizedMardSearch, normalizeMardCode) ||
+      codeMatchesSearch(bead.coco, normalizedCocoSearch, normalizeCocoCode)
     ))
     : undefined;
   if (matchedBead) {
