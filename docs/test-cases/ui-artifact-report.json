@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T07:48:22.711Z",
+  "generatedAt": "2026-07-31T07:56:13.799Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4574e2679ed96d6bcaedc8976386594bd95519ce41efcf8eaf72eff87edfdc1a"
+      "sha256": "4b6cfb6450ff6ab6c03ade0ebd9d7060d2aac470188cdf7162dfe7d7b02969d1"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7675a04c5d370ec69ea6224b9d52257ca8173a459f16080c02cdc6d2e3c4a0fa"
+      "sha256": "711cc6420695b6c92b54308b8884426b45bc1f59cb1a8941a9ae3ee2982171c2"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35164,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29316,
+      "bytes": 29350,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27214,
       "width": 1280,
       "height": 900
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 106,
+      "checkedCount": 107,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 106,
+      "checkedCount": 107,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1657,6 +1657,7 @@
           "pattern zoom button explains global busy state during pattern save",
           "pattern detail close button explains global busy state during pattern save",
           "pattern detail inventory edit button explains global busy state during pattern save",
+          "pattern detail shortage fill button explains generation busy state during pattern save",
           "pattern detail shortage fill explains global busy state",
           "available pattern action buttons show their active labels",
           "available pattern enables deduct and disables rollback",
