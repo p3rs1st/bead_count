@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T13:13:52.482Z",
+  "generatedAt": "2026-07-31T13:20:17.686Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f62fdba099887d725e4cbbba910933a0d5cfdcd089bddeebd823a3597715a363"
+      "sha256": "6342d65a3e356c32df433c36b5160769bbaddb216eb19c6459b4bf3035f0cb9c"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e40cd49b408b868e1e52f96dff7c13a04edc0f16f1be32ef49c658b0066c8967"
+      "sha256": "ddc0ff3366ecb438700522f579889907d74364e2728813765b3b9b5897d9b871"
     }
   ],
   "contracts": [
@@ -124,6 +124,7 @@
           ],
           "checkedItems": [
             "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "pattern zoom button is disabled while local persistence is pending",
             "pattern zoom button explains global busy state during pattern save",
             "pattern detail close button is disabled while local persistence is pending",
             "pattern detail close button explains global busy state during pattern save",
@@ -448,6 +449,7 @@
             "pattern action cancel button is disabled while local persistence is pending",
             "pattern action cancel explains save busy state",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "pattern zoom button is disabled while local persistence is pending",
             "pattern zoom button explains global busy state during pattern save",
             "pattern detail close button is disabled while local persistence is pending",
             "pattern detail close button explains global busy state during pattern save",

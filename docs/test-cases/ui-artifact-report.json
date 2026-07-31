@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T13:13:50.787Z",
+  "generatedAt": "2026-07-31T13:20:15.965Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2a39febd981a43d1208a853ea260b4df07c26b1b5877c6b8639126b5ed188d55"
+      "sha256": "4ad0233c47a51aeeb37549142745cb940cf0392d652d4a8c3e085e47f0f3dee2"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e40cd49b408b868e1e52f96dff7c13a04edc0f16f1be32ef49c658b0066c8967"
+      "sha256": "ddc0ff3366ecb438700522f579889907d74364e2728813765b3b9b5897d9b871"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35160,
+      "bytes": 35164,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 70298,
+      "bytes": 72386,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 117,
+      "checkedCount": 118,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 117,
+      "checkedCount": 118,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1697,6 +1697,7 @@
           "pattern action and delete confirmation dialogs expose stable labels",
           "pattern detail modal exposes a stable label",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
+          "pattern zoom button is disabled while local persistence is pending",
           "pattern zoom button explains global busy state during pattern save",
           "pattern detail close button is disabled while local persistence is pending",
           "pattern detail close button explains global busy state during pattern save",
