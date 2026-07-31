@@ -991,6 +991,13 @@ const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "docs/test-cases/native-manual-execution-queue-report.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
 ] as const;
+const expectedNativeManualExecutionQueueNegativeAssertions = [
+  "a zero-byte expected capture artifact remains in missingArtifacts",
+  "a zero-byte expected capture artifact is not counted in presentArtifacts",
+  "top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule",
+  "a capture manifest missing its UI hierarchy status artifact fails queue generation on manifest completeness",
+  "temporary queue inputs, queue outputs, and the zero-byte fixture are restored before this report is written",
+] as const;
 const expectedNativeManualResultCandidateInitSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/init-native-manual-result-candidate.ts",
@@ -9473,12 +9480,10 @@ assert.deepEqual(
   },
   "native manual execution queue negative report must prove temporary queue inputs and outputs were restored",
 );
-assert(
-  nativeManualExecutionQueueNegativeReport.assertions.includes("a zero-byte expected capture artifact remains in missingArtifacts") &&
-    nativeManualExecutionQueueNegativeReport.assertions.includes("a zero-byte expected capture artifact is not counted in presentArtifacts") &&
-    nativeManualExecutionQueueNegativeReport.assertions.includes("top-level, case queue, and next-action capture manifests all preserve the non-empty artifact rule") &&
-    nativeManualExecutionQueueNegativeReport.assertions.includes("a capture manifest missing its UI hierarchy status artifact fails queue generation on manifest completeness"),
-  "native manual execution queue negative report must document the zero-byte artifact assertions",
+assert.deepEqual(
+  nativeManualExecutionQueueNegativeReport.assertions,
+  [...expectedNativeManualExecutionQueueNegativeAssertions],
+  "native manual execution queue negative assertion list changed unexpectedly",
 );
 assert(
   /zero-byte capture artifacts are not accepted as present evidence/.test(nativeManualExecutionQueueNegativeReport.limitation) &&
