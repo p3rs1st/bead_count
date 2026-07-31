@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T11:51:10.180Z",
+  "generatedAt": "2026-07-31T11:57:56.166Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "1086367b73774eaa707b7d2b03978212980d53ad5f7e7d38889fc5a7a5b27892"
+      "sha256": "019c00865245635f2a33f519db81a5b61559067c283fa756019913f60b0ff36a"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "8643a803aab01770dc368ee4850ba6612140162c894745625ef9d75113980298"
+      "sha256": "95e5fc44df644e3815b0362bf67c44d1f1c544ead3ffd187353880eee357e854"
     }
   ],
   "contracts": [
@@ -459,6 +459,7 @@
             "pattern rollback confirm button is disabled while local persistence is pending",
             "pattern rollback cancel explains save busy state",
             "pattern delete shows busy state while local persistence is pending",
+            "pattern delete confirm button is disabled while local persistence is pending",
             "pattern delete confirm button explains save busy state",
             "pattern delete cancel explains save busy state",
             "pattern delete completion summarizes removed usage and unchanged inventory",
@@ -881,6 +882,7 @@
           ],
           "checkedItems": [
             "pattern delete shows busy state while local persistence is pending",
+            "pattern delete confirm button is disabled while local persistence is pending",
             "pattern delete confirm button explains save busy state",
             "pattern delete completion summarizes removed usage and unchanged inventory"
           ],

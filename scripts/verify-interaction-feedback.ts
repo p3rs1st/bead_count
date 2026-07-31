@@ -502,6 +502,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern delete shows busy state while local persistence is pending",
+          "pattern delete confirm button is disabled while local persistence is pending",
           "pattern delete confirm button explains save busy state",
           "pattern delete completion summarizes removed usage and unchanged inventory",
         ],
@@ -1478,6 +1479,7 @@ const contracts: FeedbackContract[] = [
           "pattern rollback confirm button is disabled while local persistence is pending",
           "pattern rollback cancel explains save busy state",
           "pattern delete shows busy state while local persistence is pending",
+          "pattern delete confirm button is disabled while local persistence is pending",
           "pattern delete confirm button explains save busy state",
           "pattern delete cancel explains save busy state",
           "pattern delete completion summarizes removed usage and unchanged inventory",
