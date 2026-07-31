@@ -858,6 +858,7 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "pattern zoom button explains global busy state during pattern save",
+          "pattern detail close button explains global busy state during pattern save",
           "available pattern action buttons explain global busy state",
           "available pattern action buttons show their active labels",
           "pattern rollback shows busy state while local persistence is pending",
@@ -1419,6 +1420,7 @@ const contracts: FeedbackContract[] = [
           "pattern action cancel explains save busy state",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "pattern zoom button explains global busy state during pattern save",
+          "pattern detail close button explains global busy state during pattern save",
           "pattern detail shortage fill explains global busy state",
           "available pattern action buttons explain global busy state",
           "pattern rollback shows busy state while local persistence is pending",
