@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T09:00:05.869Z",
+  "generatedAt": "2026-07-31T09:07:40.509Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "694c9d082526b1477b1851d67c0e392eea2bfb71d4dfd2d5043bd8e446b67302"
+      "sha256": "29e4b76dcabf1b16d4ba20cacb5b7130e83d2259d966407b710760b0a6c5af24"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "46e79c64457df0f5134efd878e050efd0517a2ea9f5be1ddbca55a64f6defe41"
+      "sha256": "182b9127aee49ea53b453f5b5c7899ef6d69a8bb72fb00592c3a4f1606d91baa"
     }
   ],
   "contracts": [
@@ -222,6 +222,10 @@
             "single inventory clear button is disabled while a file action is pending",
             "batch inventory apply button is disabled while a file action is pending",
             "query action controls explain global busy state",
+            "query clear button is disabled while a file action is pending",
+            "query edit button is disabled while a file action is pending",
+            "query replenish button is disabled while a file action is pending",
+            "query pattern shortage fill button is disabled while a file action is pending",
             "inventory search and target controls explain global busy state",
             "query MARD input is disabled while a file action is pending",
             "query COCO input is disabled while a file action is pending",
