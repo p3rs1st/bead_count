@@ -11397,6 +11397,124 @@ const requiredChecklistRequirements = [
   "测试用例尽可能覆盖",
   "部分图纸测试用例来自网上下载",
 ];
+const expectedChecklistMatrix = {
+  "查看库存数量": {
+    status: "covered",
+    evidenceCount: 4,
+    artifactCount: 4,
+    commandCount: 2,
+  },
+  "单色/批量增删库存数量": {
+    status: "covered",
+    evidenceCount: 4,
+    artifactCount: 4,
+    commandCount: 2,
+  },
+  "查询指定颜色库存数量": {
+    status: "covered",
+    evidenceCount: 2,
+    artifactCount: 3,
+    commandCount: 2,
+  },
+  "方便使用：常用流程可快捷完成且状态清晰": {
+    status: "covered",
+    evidenceCount: 6,
+    artifactCount: 11,
+    commandCount: 4,
+  },
+  "导入拼豆图纸并自动识别数量": {
+    status: "partial",
+    gap: "Native ImagePicker import still needs a simulator or real-device run.",
+    evidenceCount: 20,
+    artifactCount: 7,
+    commandCount: 5,
+  },
+  "识别优先级：标注色号栏优先，其次网格 RGB 匹配": {
+    status: "covered",
+    evidenceCount: 10,
+    artifactCount: 5,
+    commandCount: 2,
+  },
+  "显示识别方式": {
+    status: "covered",
+    evidenceCount: 3,
+    artifactCount: 4,
+    commandCount: 2,
+  },
+  "统计图纸所需数量是否充足": {
+    status: "covered",
+    evidenceCount: 5,
+    artifactCount: 6,
+    commandCount: 3,
+  },
+  "支持切换账号、重命名和安全删除账号": {
+    status: "covered",
+    evidenceCount: 3,
+    artifactCount: 4,
+    commandCount: 2,
+  },
+  "支持导入导出账号内容": {
+    status: "partial",
+    gap: "Native backup import/export picker and share-sheet behavior still need simulator or real-device execution.",
+    evidenceCount: 21,
+    artifactCount: 7,
+    commandCount: 5,
+  },
+  "使用功能按钮时不能无提示卡住，长操作完成时提示": {
+    status: "partial",
+    gap: "Native runtime responsiveness still needs device or simulator observation.",
+    evidenceCount: 27,
+    artifactCount: 11,
+    commandCount: 7,
+  },
+  "UI 符合现代审美且可读": {
+    status: "partial",
+    gap: "Native screen review, touch gesture review, and real-device visual judgment still need simulator or device evidence.",
+    evidenceCount: 19,
+    artifactCount: 7,
+    commandCount: 7,
+  },
+  "自行生成并保存测试用例、方式和结果": {
+    status: "covered",
+    evidenceCount: 23,
+    artifactCount: 13,
+    commandCount: 6,
+  },
+  "多次测试并保证功能正确性": {
+    status: "partial",
+    gap: "Native/manual cases still need real-device or stable-simulator execution before all objective behavior is repeatedly verified.",
+    evidenceCount: 5,
+    artifactCount: 5,
+    commandCount: 3,
+  },
+  "测试所有功能": {
+    status: "partial",
+    gap: "All Web/core/static function checks pass, but native picker, document picker, share sheet, gesture, and runtime responsiveness remain unexecuted.",
+    evidenceCount: 5,
+    artifactCount: 5,
+    commandCount: 5,
+  },
+  "测试所有 UI": {
+    status: "partial",
+    gap: "Web desktop/mobile UI is covered, but native app screens, touch gesture, and real-device visual review remain unexecuted.",
+    evidenceCount: 5,
+    artifactCount: 5,
+    commandCount: 5,
+  },
+  "测试用例尽可能覆盖": {
+    status: "partial",
+    gap: "Coverage is broad for local, Web, static, and negative-result paths, but native/manual coverage remains missing until a usable target is available.",
+    evidenceCount: 8,
+    artifactCount: 8,
+    commandCount: 7,
+  },
+  "部分图纸测试用例来自网上下载": {
+    status: "covered",
+    evidenceCount: 4,
+    artifactCount: 4,
+    commandCount: 2,
+  },
+} as const;
 const objectiveSourceText = `终极目标：基础功能正常、方便使用、使用过程无卡顿、UI符合现代审美
 
 app总体说明：
@@ -11528,6 +11646,22 @@ assert.equal(actualChecklistRequirements.size, checklist.length, "completion che
 for (const requirement of requiredChecklistRequirements) {
   assert(actualChecklistRequirements.has(requirement), `completion checklist is missing required objective item: ${requirement}`);
 }
+assert.deepEqual(
+  Object.fromEntries(
+    checklist.map((item) => [
+      item.requirement,
+      {
+        status: item.status,
+        ...(item.gap ? { gap: item.gap } : {}),
+        evidenceCount: item.evidence.length,
+        artifactCount: item.artifacts.length,
+        commandCount: item.commands.length,
+      },
+    ]),
+  ),
+  expectedChecklistMatrix,
+  "completion checklist status and evidence matrix changed unexpectedly",
+);
 
 const localAuditStepByCommand = new Map(localAuditReport.steps.map((step) => [step.command, step]));
 const wrapperCommands = new Set(["npm run test:local-audit", "npm run test:completion-audit", "npm run test:web-run-report"]);
