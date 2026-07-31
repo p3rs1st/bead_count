@@ -287,15 +287,39 @@ const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
 ] as const;
 const expectedPatternSummaryPerformanceMatrix = {
   checkedSnippetCount: 250,
-  evidenceCounts: {
-    "inventory-count-map": 3,
-    "single-pattern-summary-pass": 4,
-    "active-account-summary-reuse": 4,
-    "active-pattern-filter-map-reuse": 18,
-    "account-list-summary-reuse": 5,
-    "behavior-pinned-by-web-tests": 4,
-    "precomputed-pattern-disabled-states": 3,
-    "synchronous-pattern-window-reset": 4,
+  checks: {
+    "inventory-count-map": {
+      requirement: "Pattern availability summaries build one inventory count map instead of scanning inventory for every bead.",
+      evidenceCount: 3,
+    },
+    "single-pattern-summary-pass": {
+      requirement: "Ready, shortage, deducted, and bead-total counts are derived in one pattern pass.",
+      evidenceCount: 4,
+    },
+    "active-account-summary-reuse": {
+      requirement: "The always-visible header uses summarizePatterns instead of repeated patternMatchesFilter passes.",
+      evidenceCount: 4,
+    },
+    "active-pattern-filter-map-reuse": {
+      requirement: "Pattern filter counts, filtered lists, filtered totals, search labels, combined shortages, shortage previews, and pattern dialogs reuse optimized mapped or single-pass paths.",
+      evidenceCount: 18,
+    },
+    "account-list-summary-reuse": {
+      requirement: "Visible account cards use memoized summaries for their visible and accessibility summaries.",
+      evidenceCount: 5,
+    },
+    "behavior-pinned-by-web-tests": {
+      requirement: "Existing Web UI tests still pin the affected visible account and pattern-count text.",
+      evidenceCount: 4,
+    },
+    "precomputed-pattern-disabled-states": {
+      requirement: "Pattern-page search, name-clear, combined-shortage, and window controls share named disabled states instead of rebuilding equivalent conditions in JSX.",
+      evidenceCount: 3,
+    },
+    "synchronous-pattern-window-reset": {
+      requirement: "Pattern filtering and account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded pattern list.",
+      evidenceCount: 4,
+    },
   },
 } as const;
 const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
@@ -306,14 +330,35 @@ const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
 ] as const;
 const expectedInventorySummaryPerformanceMatrix = {
   checkedSnippetCount: 200,
-  evidenceCounts: {
-    "single-inventory-summary-pass": 7,
-    "mapped-inventory-preview-counts": 11,
-    "low-stock-action-reuse": 4,
-    "export-total-reuse": 3,
-    "verifier-contracts-updated": 2,
-    "precomputed-inventory-disabled-states": 3,
-    "synchronous-inventory-window-reset": 4,
+  checks: {
+    "single-inventory-summary-pass": {
+      requirement: "Always-visible inventory totals, low-stock totals, low-stock rows, filter counts, and filtered inventory summary use memoized single-pass helpers.",
+      evidenceCount: 7,
+    },
+    "mapped-inventory-preview-counts": {
+      requirement: "Query, single-edit preview, batch preview, selected-color notices, visible inventory cells, query pattern demand, and pattern detail rows reuse optimized mapped or memoized paths.",
+      evidenceCount: 11,
+    },
+    "low-stock-action-reuse": {
+      requirement: "The low-stock refill action reuses precomputed low-stock rows and totals, then yields while building long batch input.",
+      evidenceCount: 4,
+    },
+    "export-total-reuse": {
+      requirement: "Inventory export reuses the memoized total bead count, while backup export summarizes full account totals after busy state with yielding helpers.",
+      evidenceCount: 3,
+    },
+    "verifier-contracts-updated": {
+      requirement: "Existing UI and interaction verifiers pin the optimized inventory summary paths.",
+      evidenceCount: 2,
+    },
+    "precomputed-inventory-disabled-states": {
+      requirement: "High-frequency inventory actions share named disabled states instead of rebuilding equivalent boolean expressions in JSX.",
+      evidenceCount: 3,
+    },
+    "synchronous-inventory-window-reset": {
+      requirement: "Inventory filtering and account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded list.",
+      evidenceCount: 4,
+    },
   },
 } as const;
 const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
@@ -324,13 +369,31 @@ const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
 ] as const;
 const expectedAccountSummaryPerformanceMatrix = {
   checkedSnippetCount: 113,
-  evidenceCounts: {
-    "single-account-card-summary-helper": 3,
-    "memoized-account-card-summaries": 6,
-    "render-scan-regression-removed": 3,
-    "account-list-windowing": 7,
-    "pattern-verifier-updated": 2,
-    "synchronous-account-window-reset": 4,
+  checks: {
+    "single-account-card-summary-helper": {
+      requirement: "Account card inventory totals, low-stock totals, and pattern readiness are computed by one shared summary helper.",
+      evidenceCount: 3,
+    },
+    "memoized-account-card-summaries": {
+      requirement: "Visible account list rows reuse memoized per-account card rows and precomputed search matches instead of scanning hidden accounts or rebuilding summaries during JSX rendering.",
+      evidenceCount: 6,
+    },
+    "render-scan-regression-removed": {
+      requirement: "The account card render path no longer performs inventory reduce, summarizePatterns, or summarizeLowStock work inline.",
+      evidenceCount: 3,
+    },
+    "account-list-windowing": {
+      requirement: "Long account lists render in expandable windows instead of mounting every filtered account row at once.",
+      evidenceCount: 7,
+    },
+    "pattern-verifier-updated": {
+      requirement: "The existing pattern summary verifier now pins account cards to the memoized account card row path.",
+      evidenceCount: 2,
+    },
+    "synchronous-account-window-reset": {
+      requirement: "Account search and active-account switches use the initial visible window during the reset render, avoiding one-frame over-mounting from a previously expanded account list.",
+      evidenceCount: 4,
+    },
   },
 } as const;
 const expectedUiArtifactSourceSnapshotFiles = [
@@ -5335,15 +5398,17 @@ assert.deepEqual(
   ],
   "pattern summary performance check list changed unexpectedly",
 );
-assert(
-  patternSummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
-  "pattern summary performance checks must include requirement text and evidence",
-);
 assert.deepEqual(
   {
     checkedSnippetCount: patternSummaryPerformanceReport.checkedSnippetCount,
-    evidenceCounts: Object.fromEntries(
-      patternSummaryPerformanceReport.checks.map((check) => [check.id, check.evidence.length]),
+    checks: Object.fromEntries(
+      patternSummaryPerformanceReport.checks.map((check) => [
+        check.id,
+        {
+          requirement: check.requirement,
+          evidenceCount: check.evidence.length,
+        },
+      ]),
     ),
   },
   expectedPatternSummaryPerformanceMatrix,
@@ -5374,15 +5439,17 @@ assert.deepEqual(
   ],
   "inventory summary performance check list changed unexpectedly",
 );
-assert(
-  inventorySummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
-  "inventory summary performance checks must include requirement text and evidence",
-);
 assert.deepEqual(
   {
     checkedSnippetCount: inventorySummaryPerformanceReport.checkedSnippetCount,
-    evidenceCounts: Object.fromEntries(
-      inventorySummaryPerformanceReport.checks.map((check) => [check.id, check.evidence.length]),
+    checks: Object.fromEntries(
+      inventorySummaryPerformanceReport.checks.map((check) => [
+        check.id,
+        {
+          requirement: check.requirement,
+          evidenceCount: check.evidence.length,
+        },
+      ]),
     ),
   },
   expectedInventorySummaryPerformanceMatrix,
@@ -5412,15 +5479,17 @@ assert.deepEqual(
   ],
   "account summary performance check list changed unexpectedly",
 );
-assert(
-  accountSummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
-  "account summary performance checks must include requirement text and evidence",
-);
 assert.deepEqual(
   {
     checkedSnippetCount: accountSummaryPerformanceReport.checkedSnippetCount,
-    evidenceCounts: Object.fromEntries(
-      accountSummaryPerformanceReport.checks.map((check) => [check.id, check.evidence.length]),
+    checks: Object.fromEntries(
+      accountSummaryPerformanceReport.checks.map((check) => [
+        check.id,
+        {
+          requirement: check.requirement,
+          evidenceCount: check.evidence.length,
+        },
+      ]),
     ),
   },
   expectedAccountSummaryPerformanceMatrix,
