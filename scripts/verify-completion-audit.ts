@@ -909,6 +909,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "pattern export download failure shows error notice and clears busy state",
       "pattern export download failure preserves active account data snapshot",
+      "pattern export button recovers after download failure",
     ],
     reportCount: 2,
   },
@@ -1829,6 +1830,7 @@ const expectedFeatureEntryEvidence = [
       "pattern workbook downloaded content matches selected pattern beads",
       "pattern export completion summarizes exported colors and bead totals",
       "pattern export download failure shows error notice and clears busy state",
+      "pattern export button recovers after download failure",
       "web file picker opens from the Excel import button",
       "Excel import button exposes an explicit inventory-delta action label",
       "Excel import format hint explains required columns and signed quantities",

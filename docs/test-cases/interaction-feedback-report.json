@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T15:44:52.584Z",
+  "generatedAt": "2026-07-31T15:52:40.549Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "04fa50af71b8de9a60cb42c55cb498899267a95b6a7ff0abb066d5374a24144a"
+      "sha256": "5a8ec760503b211fdf9934e82127bccc875d5779564ce2e801d9a90546372be6"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f4643c1af1e123367c27232b41de94f63a1c595ede56a72590d330400a2a1df7"
+      "sha256": "afa7335e93913e763b2870185fa5e36e4729f16b8491e8a74eb8680ccbe1a459"
     }
   ],
   "contracts": [
@@ -445,6 +445,7 @@
             "pattern export completion summarizes exported colors and bead totals",
             "pattern export download failure shows error notice and clears busy state",
             "pattern export download failure preserves active account data snapshot",
+            "pattern export button recovers after download failure",
             "pattern deduct completion summarizes affected colors and bead totals",
             "pattern deduct dialog labels disabled normal deduct while shortages remain",
             "pattern deduct save failure keeps action dialog and restores inventory",

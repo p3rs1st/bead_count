@@ -1485,6 +1485,7 @@ const contracts: FeedbackContract[] = [
           "pattern export completion summarizes exported colors and bead totals",
           "pattern export download failure shows error notice and clears busy state",
           "pattern export download failure preserves active account data snapshot",
+          "pattern export button recovers after download failure",
           "pattern deduct completion summarizes affected colors and bead totals",
           "pattern deduct dialog labels disabled normal deduct while shortages remain",
           "pattern deduct save failure keeps action dialog and restores inventory",

@@ -426,6 +426,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern export completion summarizes exported colors and bead totals",
     "pattern export download failure shows error notice and clears busy state",
     "pattern export download failure preserves active account data snapshot",
+    "pattern export button recovers after download failure",
     "pattern delete confirmation through UI",
     "pattern delete confirmation exposes an explicit confirm label",
     "pattern delete confirmation previews removed usage and unchanged inventory",
@@ -817,6 +818,7 @@ const completionNoticeCoverage = [
     checkedItems: [
       "pattern export download failure shows error notice and clears busy state",
       "pattern export download failure preserves active account data snapshot",
+      "pattern export button recovers after download failure",
     ],
   },
   {
@@ -2533,6 +2535,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "pattern workbook downloaded content matches selected pattern beads",
       "pattern export completion summarizes exported colors and bead totals",
       "pattern export download failure shows error notice and clears busy state",
+      "pattern export button recovers after download failure",
       "web file picker opens from the Excel import button",
       "Excel import button exposes an explicit inventory-delta action label",
       "Excel import format hint explains required columns and signed quantities",

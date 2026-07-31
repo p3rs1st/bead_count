@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T15:44:50.869Z",
+  "generatedAt": "2026-07-31T15:52:38.828Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "8d8d077e483791cf21360dbc28711602fdcf6066bd115276be9a6da61d59dba2"
+      "sha256": "b35b02e35af0a291410b04d13c26bc05608628bc02f8b668428d6b8b2fdfc3bc"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f4643c1af1e123367c27232b41de94f63a1c595ede56a72590d330400a2a1df7"
+      "sha256": "afa7335e93913e763b2870185fa5e36e4729f16b8491e8a74eb8680ccbe1a459"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35160,
+      "bytes": 35164,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31458,
+      "bytes": 30987,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27695,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 72386,
+      "bytes": 70298,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 127,
+      "checkedCount": 128,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 127,
+      "checkedCount": 128,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -739,7 +739,8 @@
         "reportCount": 2,
         "checkedItems": [
           "pattern export download failure shows error notice and clears busy state",
-          "pattern export download failure preserves active account data snapshot"
+          "pattern export download failure preserves active account data snapshot",
+          "pattern export button recovers after download failure"
         ]
       },
       {
@@ -1820,6 +1821,7 @@
           "pattern workbook downloaded content matches selected pattern beads",
           "pattern export completion summarizes exported colors and bead totals",
           "pattern export download failure shows error notice and clears busy state",
+          "pattern export button recovers after download failure",
           "web file picker opens from the Excel import button",
           "Excel import button exposes an explicit inventory-delta action label",
           "Excel import format hint explains required columns and signed quantities",
