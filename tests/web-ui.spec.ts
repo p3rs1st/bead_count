@@ -2658,6 +2658,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
   ]);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeExcelImportFailure);
   await restoreStateSave(page);
+  await expect(page.getByRole("button", { name: "导入 Excel 库存增删记录" })).not.toHaveAttribute("aria-disabled", "true");
 
   const fileChooserPromise = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
@@ -2720,6 +2721,7 @@ test("Excel inventory import merges deltas from the web file picker", async ({ p
         "Excel import save failure restores inventory and clears busy state",
         "Excel import save failure preserves active account inventory snapshot",
         "Excel import save failure preserves active account data snapshot",
+        "Excel import button recovers after save failure",
         "empty Excel import shows actionable failure notice and preserves inventory",
         "empty Excel import preserves active account inventory snapshot",
         "empty Excel import preserves active account data snapshot",

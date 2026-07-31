@@ -300,6 +300,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "Excel import save failure restores inventory and clears busy state",
     "Excel import save failure preserves active account inventory snapshot",
     "Excel import save failure preserves active account data snapshot",
+    "Excel import button recovers after save failure",
     "empty Excel import shows actionable failure notice and preserves inventory",
     "empty Excel import preserves active account inventory snapshot",
     "empty Excel import preserves active account data snapshot",
@@ -747,6 +748,7 @@ const completionNoticeCoverage = [
       "Excel import save failure restores inventory and clears busy state",
       "Excel import save failure preserves active account inventory snapshot",
       "Excel import save failure preserves active account data snapshot",
+      "Excel import button recovers after save failure",
     ],
   },
   {
@@ -2512,6 +2514,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "Excel import button exposes an explicit inventory-delta action label",
       "Excel import format hint explains required columns and signed quantities",
       "Excel import save failure restores inventory and clears busy state",
+      "Excel import button recovers after save failure",
       "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
       "web file picker opens from the backup import button",
       "backup import button exposes an explicit current-account action label",

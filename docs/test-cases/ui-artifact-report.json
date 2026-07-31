@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T14:42:47.184Z",
+  "generatedAt": "2026-07-31T14:49:09.794Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0862c4b79377dc1e82a3c91d09b32ef3965258723ebf565271a5bedeec17d9f0"
+      "sha256": "98566c9a5896d71b596ce2a14a7ee9584272c0da9e8dea2d8301eea779434060"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "24655f857ea6ee24f9850f5876a1091f62f6e30865b9c914702c6de0ecfe36e5"
+      "sha256": "28fef5e6c89bcab99bae905f6c32ab58425793c57a19a851abb308608ce8bbe9"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -224,7 +224,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import-report.json",
       "project": "desktop",
       "kind": "excel-import-report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -332,7 +332,7 @@
       "file": "docs/test-cases/ui/mobile-excel-import-report.json",
       "project": "mobile",
       "kind": "excel-import-report",
-      "checkedCount": 14,
+      "checkedCount": 15,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -654,7 +654,8 @@
         "checkedItems": [
           "Excel import save failure restores inventory and clears busy state",
           "Excel import save failure preserves active account inventory snapshot",
-          "Excel import save failure preserves active account data snapshot"
+          "Excel import save failure preserves active account data snapshot",
+          "Excel import button recovers after save failure"
         ]
       },
       {
@@ -1808,6 +1809,7 @@
           "Excel import button exposes an explicit inventory-delta action label",
           "Excel import format hint explains required columns and signed quantities",
           "Excel import save failure restores inventory and clears busy state",
+          "Excel import button recovers after save failure",
           "Excel rows missing zero or fractional quantities are ignored without creating no-op records",
           "web file picker opens from the backup import button",
           "backup import button exposes an explicit current-account action label",
