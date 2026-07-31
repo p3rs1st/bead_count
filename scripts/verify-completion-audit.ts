@@ -9194,15 +9194,26 @@ assert.equal(
   "native manual result draft must expose evidence paths for every required case",
 );
 for (const caseId of expectedNativeDeviceCaseIds) {
+  const expectedCaseMatrix = expectedNativeManualExecutionQueueCaseMatrix[caseId];
+  const planCase = manualNativePlan.cases.find((manualCase) => manualCase.id === caseId);
+  assert(planCase, `${caseId} native manual result draft must match a manual plan case`);
   const evidence = nativeManualDraftReport.evidence[caseId];
-  assert(evidence?.length > 0, `${caseId} native manual result draft must expose evidence paths`);
+  assert.equal(
+    evidence?.length,
+    expectedCaseMatrix.draftEvidenceCount,
+    `${caseId} native manual result draft evidence count changed unexpectedly`,
+  );
   assert.equal(
     nativeManualDraftReport.evidenceCounts[caseId],
     evidence.length,
     `${caseId} native manual result draft evidence count must match exposed evidence paths`,
   );
   const commands = nativeManualDraftReport.captureCommands[caseId];
-  assert(commands?.length > 0, `${caseId} native manual result draft must expose capture commands`);
+  assert.equal(
+    commands?.length,
+    expectedCaseMatrix.captureCommandCount,
+    `${caseId} native manual result draft capture command count changed unexpectedly`,
+  );
   for (const command of commands) {
     assert(command.includes(`CASE_ID=${caseId}`), `${caseId} native manual result draft capture command must set CASE_ID`);
     assert(command.includes("CAPTURE_LABEL="), `${caseId} native manual result draft capture command must set CAPTURE_LABEL`);
@@ -9274,9 +9285,15 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     }
   }
   const requiredEvidenceChecklist = nativeManualDraftReport.requiredEvidenceChecklist[caseId];
-  assert(
-    requiredEvidenceChecklist?.length >= 3,
-    `${caseId} native manual result draft must expose required evidence checklist prompts`,
+  assert.equal(
+    requiredEvidenceChecklist?.length,
+    expectedCaseMatrix.requiredEvidenceCount,
+    `${caseId} native manual result draft required evidence checklist count changed unexpectedly`,
+  );
+  assert.deepEqual(
+    requiredEvidenceChecklist,
+    planCase.requiredEvidence.map((requiredEvidence, index) => `E${index + 1}: ${requiredEvidence}`),
+    `${caseId} native manual result draft required evidence checklist changed unexpectedly`,
   );
   for (const [index, item] of requiredEvidenceChecklist.entries()) {
     assert(
@@ -9285,9 +9302,15 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     );
   }
   const requiredStepChecklist = nativeManualDraftReport.requiredStepChecklist[caseId];
-  assert(
-    requiredStepChecklist?.length >= 3,
-    `${caseId} native manual result draft must expose required step checklist prompts`,
+  assert.equal(
+    requiredStepChecklist?.length,
+    planCase.steps.length,
+    `${caseId} native manual result draft required step checklist count changed unexpectedly`,
+  );
+  assert.deepEqual(
+    requiredStepChecklist,
+    planCase.steps.map((step, index) => `S${index + 1}: ${step}`),
+    `${caseId} native manual result draft required step checklist changed unexpectedly`,
   );
   for (const [index, item] of requiredStepChecklist.entries()) {
     assert(
@@ -9296,9 +9319,15 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     );
   }
   const expectedResultChecklist = nativeManualDraftReport.expectedResultChecklist[caseId];
-  assert(
-    expectedResultChecklist?.length >= 3,
-    `${caseId} native manual result draft must expose expected result checklist prompts`,
+  assert.equal(
+    expectedResultChecklist?.length,
+    planCase.expectedResults.length,
+    `${caseId} native manual result draft expected result checklist count changed unexpectedly`,
+  );
+  assert.deepEqual(
+    expectedResultChecklist,
+    planCase.expectedResults.map((expectedResult, index) => `R${index + 1}: ${expectedResult}`),
+    `${caseId} native manual result draft expected result checklist changed unexpectedly`,
   );
   for (const [index, item] of expectedResultChecklist.entries()) {
     assert(
@@ -9307,7 +9336,11 @@ for (const caseId of expectedNativeDeviceCaseIds) {
     );
   }
   const prompts = nativeManualDraftReport.requiredOutcomeNotes[caseId];
-  assert(prompts?.length >= 2, `${caseId} native manual result draft must expose required outcome prompts`);
+  assert.equal(
+    prompts?.length,
+    expectedCaseMatrix.missingRequiredOutcomeNoteCount,
+    `${caseId} native manual result draft required outcome prompt count changed unexpectedly`,
+  );
   assert(
     nativeManualDraftReport.observations[caseId]?.includes("Evidence reviewed"),
     `${caseId} native manual result draft observations must prompt for evidence reviewed summary`,
