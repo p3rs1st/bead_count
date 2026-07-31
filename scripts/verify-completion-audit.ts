@@ -235,13 +235,31 @@ const expectedRecognitionResponsivenessSourceSnapshotFiles = [
   "App.tsx",
   "docs/test-cases/core-report.json",
 ] as const;
-const expectedRecognitionResponsivenessSnippetCounts = {
-  "shared-yield-primitive": 1,
-  "palette-loop-yields": 3,
-  "legend-component-yields": 3,
-  "grid-cell-yields": 2,
-  "body-scan-yields": 2,
-  "app-recognition-phase-feedback": 5,
+const expectedRecognitionResponsivenessMatrix = {
+  "shared-yield-primitive": {
+    requirement: "Recognition work has a shared cooperative yield primitive so long JS loops can give React Native a paint opportunity.",
+    snippetCount: 1,
+  },
+  "palette-loop-yields": {
+    requirement: "Palette matching and clustering loops yield while scanning many sampled pixels.",
+    snippetCount: 3,
+  },
+  "legend-component-yields": {
+    requirement: "Legend OCR component discovery yields during row scanning and large connected-component flood fills.",
+    snippetCount: 3,
+  },
+  "grid-cell-yields": {
+    requirement: "Grid-cell recognition yields while sampling rows in large bead grids.",
+    snippetCount: 2,
+  },
+  "body-scan-yields": {
+    requirement: "Fallback body-pixel scanning yields while traversing high-resolution image bodies.",
+    snippetCount: 2,
+  },
+  "app-recognition-phase-feedback": {
+    requirement: "The app exposes a visible recognition phase while async image recognition is running.",
+    snippetCount: 5,
+  },
 } as const;
 const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-pattern-summary-performance.ts",
@@ -5247,14 +5265,18 @@ assert.deepEqual(
   ],
   "recognition responsiveness check list changed unexpectedly",
 );
-assert(
-  recognitionResponsivenessReport.checks.every((check) => check.requirement.length > 0 && check.snippetCount > 0),
-  "recognition responsiveness checks must include requirement text and source snippets",
-);
 assert.deepEqual(
-  Object.fromEntries(recognitionResponsivenessReport.checks.map((check) => [check.id, check.snippetCount])),
-  expectedRecognitionResponsivenessSnippetCounts,
-  "recognition responsiveness snippet matrix changed unexpectedly",
+  Object.fromEntries(
+    recognitionResponsivenessReport.checks.map((check) => [
+      check.id,
+      {
+        requirement: check.requirement,
+        snippetCount: check.snippetCount,
+      },
+    ]),
+  ),
+  expectedRecognitionResponsivenessMatrix,
+  "recognition responsiveness requirement and snippet matrix changed unexpectedly",
 );
 assert.deepEqual(
   recognitionResponsivenessReport.recognitionMethods,
