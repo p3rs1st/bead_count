@@ -37,6 +37,18 @@ const sourceSnapshotPaths = [
   "scripts/verify-interactive-accessibility.ts",
   "App.tsx",
 ] as const;
+const expectedCounts = {
+  Pressable: 67,
+  TextInput: 12,
+  Image: 2,
+  ActivityIndicator: 2,
+  progressbar: 2,
+} as const;
+const expectedCheckedElementCount = Object.values(expectedCounts).reduce((total, count) => total + count, 0);
+const expectedDisabledPressableCount = 66;
+const expectedEnabledPressableExceptionCount = 1;
+const expectedModalCount = 6;
+const expectedLiveRegionCount = 6;
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -203,15 +215,28 @@ const counts = checkedElements.reduce<Record<string, number>>((summary, element)
   return summary;
 }, {});
 
-assert(counts.Pressable >= 50, "interactive accessibility check must cover the main button surface");
-assert(counts.TextInput >= 12, "interactive accessibility check must cover the main input surface");
-assert(counts.Image >= 2, "interactive accessibility check must cover pattern image labels");
-assert(counts.ActivityIndicator >= 2, "interactive accessibility check must cover visible progress indicators");
-assert(counts.progressbar >= 2, "interactive accessibility check must cover startup and busy progressbar containers");
-assert(checkedDisabledPressables.length >= 60, "interactive accessibility check must cover disabled Pressable state exposure");
-assert.equal(checkedEnabledPressableExceptions.length, 1, "only the ColorCodeInput suggestion option may omit its own disabled prop");
-assert.equal(checkedModals.length, 6, "interactive accessibility check must cover every app modal");
-assert(checkedLiveRegions.length >= 5, "interactive accessibility check must cover dynamic polite live regions");
+assert.equal(
+  checkedElements.length,
+  expectedCheckedElementCount,
+  "interactive accessibility checked element count changed unexpectedly",
+);
+assert.deepEqual(counts, expectedCounts, "interactive accessibility element-kind matrix changed unexpectedly");
+assert.equal(
+  checkedDisabledPressables.length,
+  expectedDisabledPressableCount,
+  "interactive accessibility disabled Pressable count changed unexpectedly",
+);
+assert.equal(
+  checkedEnabledPressableExceptions.length,
+  expectedEnabledPressableExceptionCount,
+  "only the ColorCodeInput suggestion option may omit its own disabled prop",
+);
+assert.equal(checkedModals.length, expectedModalCount, "interactive accessibility modal count changed unexpectedly");
+assert.equal(
+  checkedLiveRegions.length,
+  expectedLiveRegionCount,
+  "interactive accessibility live-region count changed unexpectedly",
+);
 assert(
   ["单色预览", "查询颜色结果", "批量预览", "低库存预警", "操作通知"].every((label) =>
     checkedLiveRegions.some((region) => region.label === label),
