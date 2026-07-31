@@ -1189,7 +1189,7 @@ const parseCountFromLabel = async (image: ReturnType<typeof decodeJpegPixels>, b
     return null;
   }
   const value = Number.parseInt(digits.map((item) => item?.value).join(""), 10);
-  if (!Number.isFinite(value)) {
+  if (!Number.isFinite(value) || value <= 0) {
     return null;
   }
   return {

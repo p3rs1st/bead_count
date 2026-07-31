@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T22:10:36.370Z",
+  "generatedAt": "2026-07-31T22:18:04.099Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "57c12a061313f1068fd886e7543249854697f924095b6a8736ebf98ee8b906dc"
+      "sha256": "55a2f33a061ba6dc49482c72109b6a15800d6f65eda67c9e9d0f137e0dc8d4a1"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -19,7 +19,7 @@
     },
     {
       "file": "src/lib/patternRecognition.ts",
-      "sha256": "861c0c190c2706431e9aac4bd010c400efbc47e49122dece62b047f20d3c2cd0"
+      "sha256": "ab4bcd90bd4be497e3d15291613d4629d3bbd147f4f6b39c2edc6c6c35d8c8b1"
     },
     {
       "file": "src/lib/palette.ts",
@@ -82,7 +82,8 @@
       "generated complete legend usage labels",
       "legend-usage priority over conflicting grid counts",
       "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
-      "incomplete legend usage fails instead of falling back to grid counts"
+      "incomplete legend usage fails instead of falling back to grid counts",
+      "zero-count legend usage fails instead of saving no-op bead counts"
     ]
   },
   "artifacts": {
@@ -92,7 +93,8 @@
     "generatedTwoColorLegendPattern": "docs/test-cases/patterns/generated-two-color-legend-pattern.jpg",
     "generatedExtendedPrefixLegendPattern": "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
     "generatedLegendPriorityPattern": "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
-    "generatedIncompleteLegendPattern": "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg"
+    "generatedIncompleteLegendPattern": "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg",
+    "generatedZeroCountLegendPattern": "docs/test-cases/patterns/generated-zero-count-legend-pattern.jpg"
   },
   "inventoryResults": {
     "acceptedDeltaCount": 3,
@@ -477,6 +479,9 @@
       "note": "已优先读取图纸色号用量栏；未使用豆子颜色估算。"
     },
     "incompleteLegend": {
+      "error": "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。"
+    },
+    "zeroCountLegend": {
       "error": "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。"
     }
   }

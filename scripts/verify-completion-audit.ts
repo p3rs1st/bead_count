@@ -873,7 +873,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 ] as const;
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
-  ".jpg": 7,
+  ".jpg": 8,
   ".json": 77,
   ".log": 8,
   ".md": 2,
@@ -3081,6 +3081,7 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
     generatedExtendedPrefixLegendPattern: string;
     generatedLegendPriorityPattern: string;
     generatedIncompleteLegendPattern: string;
+    generatedZeroCountLegendPattern: string;
   };
   inventoryResults: {
     acceptedDeltaCount: number;
@@ -3193,6 +3194,9 @@ const coreReport = JSON.parse(readText("docs/test-cases/core-report.json")) as {
       note: string;
     };
     incompleteLegend: {
+      error: string;
+    };
+    zeroCountLegend: {
       error: string;
     };
   };
@@ -5350,6 +5354,7 @@ assert.deepEqual(
     "legend-usage priority over conflicting grid counts",
     "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
     "incomplete legend usage fails instead of falling back to grid counts",
+    "zero-count legend usage fails instead of saving no-op bead counts",
   ],
   "core recognition case list changed unexpectedly",
 );
@@ -5388,6 +5393,11 @@ assert.equal(
   "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg",
   "core generated incomplete legend artifact path changed unexpectedly",
 );
+assert.equal(
+  coreReport.artifacts.generatedZeroCountLegendPattern,
+  "docs/test-cases/patterns/generated-zero-count-legend-pattern.jpg",
+  "core generated zero-count legend artifact path changed unexpectedly",
+);
 assert(fileExists(coreReport.artifacts.generatedGridPattern), "core generated grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedVariableCellGridPattern), "core generated variable-cell grid artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedSingleColorGridPattern), "core generated single-color grid artifact is missing");
@@ -5395,6 +5405,7 @@ assert(fileExists(coreReport.artifacts.generatedTwoColorLegendPattern), "core ge
 assert(fileExists(coreReport.artifacts.generatedExtendedPrefixLegendPattern), "core generated extended-prefix legend artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedLegendPriorityPattern), "core generated legend artifact is missing");
 assert(fileExists(coreReport.artifacts.generatedIncompleteLegendPattern), "core generated incomplete legend artifact is missing");
+assert(fileExists(coreReport.artifacts.generatedZeroCountLegendPattern), "core generated zero-count legend artifact is missing");
 assert.equal(coreReport.inventoryResults.acceptedDeltaCount, 3, "core inventory accepted delta count changed unexpectedly");
 assert.equal(coreReport.inventoryResults.ignoredInvalidDelta, true, "core inventory invalid-delta behavior changed unexpectedly");
 assert.equal(coreReport.inventoryResults.rejectedFractionalDelta, true, "core inventory fractional-delta behavior changed unexpectedly");
@@ -5632,6 +5643,11 @@ assert.equal(
   coreReport.recognitionResults.incompleteLegend.error,
   "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。",
   "core incomplete legend recognition error changed unexpectedly",
+);
+assert.equal(
+  coreReport.recognitionResults.zeroCountLegend.error,
+  "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。",
+  "core zero-count legend recognition error changed unexpectedly",
 );
 assert.equal(recognitionResponsivenessReport.passed, true, "recognition responsiveness report must pass");
 assertSourceSnapshotsCurrent(
@@ -12455,6 +12471,9 @@ const report = {
       },
       incompleteLegendRecognition: {
         error: coreReport.recognitionResults.incompleteLegend.error,
+      },
+      zeroCountLegendRecognition: {
+        error: coreReport.recognitionResults.zeroCountLegend.error,
       },
     },
     recognitionResponsiveness: {

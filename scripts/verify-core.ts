@@ -665,6 +665,37 @@ const buildIncompleteLegendPattern = () => {
   return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
 };
 
+const buildZeroCountLegendPattern = () => {
+  const width = 720;
+  const height = 720;
+  const frame = Buffer.alloc(width * height * 4);
+  const paper = { r: 255, g: 255, b: 255 };
+  const label = { r: 218, g: 224, b: 232 };
+  const ink = { r: 18, g: 24, b: 31 };
+  for (let index = 0; index < width * height; index += 1) {
+    const offset = index * 4;
+    frame[offset] = paper.r;
+    frame[offset + 1] = paper.g;
+    frame[offset + 2] = paper.b;
+    frame[offset + 3] = 255;
+  }
+
+  [
+    { mard: "F2", count: "12" },
+    { mard: "B2", count: "0" },
+  ].forEach(({ mard, count }, index) => {
+    const left = 52;
+    const top = 52 + index * 44;
+    const labelWidth = 126;
+    const labelHeight = 32;
+    drawRect(frame, width, left, top, labelWidth, labelHeight, label);
+    drawText(frame, width, left + 8, top + 7, mard, 2, ink);
+    drawText(frame, width, left + 62, top + 7, count, 2, ink);
+  });
+
+  return jpeg.encode({ width, height, data: frame }, 100).data.toString("base64");
+};
+
 const inventoryCount = (inventory: BeadItem[], mard: string) =>
   inventory.find((item) => item.mard === mard)?.count ?? 0;
 
@@ -1305,6 +1336,19 @@ const runRecognitionChecks = async () => {
     "incomplete legend usage must fail instead of falling back to conflicting grid counts",
   );
 
+  const zeroCountLegendPatternBase64 = buildZeroCountLegendPattern();
+  let zeroCountLegendError = "";
+  try {
+    await recognizePatternImageBase64(zeroCountLegendPatternBase64, gridPatternBase64);
+  } catch (error) {
+    zeroCountLegendError = error instanceof Error ? error.message : String(error);
+  }
+  assert.equal(
+    zeroCountLegendError,
+    "图纸色号栏识别不完整：检测到 2 个色号标签，成功读取 1 个。为避免错误扣减，未保存本次结果。请放大或裁正图纸后重试。",
+    "zero-count legend usage must fail instead of saving a no-op recognized bead",
+  );
+
   return {
     gridPatternBase64,
     gridResult,
@@ -1320,6 +1364,8 @@ const runRecognitionChecks = async () => {
     legendResult,
     incompleteLegendPatternBase64,
     incompleteLegendError,
+    zeroCountLegendPatternBase64,
+    zeroCountLegendError,
   };
 };
 
@@ -1338,6 +1384,7 @@ const saveArtifacts = (
   const extendedPrefixLegendImagePath = path.join(PATTERN_DIR, "generated-extended-prefix-legend-pattern.jpg");
   const legendImagePath = path.join(PATTERN_DIR, "generated-legend-priority-pattern.jpg");
   const incompleteLegendImagePath = path.join(PATTERN_DIR, "generated-incomplete-legend-pattern.jpg");
+  const zeroCountLegendImagePath = path.join(PATTERN_DIR, "generated-zero-count-legend-pattern.jpg");
   writeFileSync(gridImagePath, Buffer.from(recognition.gridPatternBase64, "base64"));
   writeFileSync(variableCellGridImagePath, Buffer.from(recognition.variableCellGridPatternBase64, "base64"));
   writeFileSync(singleColorGridImagePath, Buffer.from(recognition.singleColorGridPatternBase64, "base64"));
@@ -1345,6 +1392,7 @@ const saveArtifacts = (
   writeFileSync(extendedPrefixLegendImagePath, Buffer.from(recognition.extendedPrefixLegendPatternBase64, "base64"));
   writeFileSync(legendImagePath, Buffer.from(recognition.legendPatternBase64, "base64"));
   writeFileSync(incompleteLegendImagePath, Buffer.from(recognition.incompleteLegendPatternBase64, "base64"));
+  writeFileSync(zeroCountLegendImagePath, Buffer.from(recognition.zeroCountLegendPatternBase64, "base64"));
   writeFileSync(
     path.join(ARTIFACT_DIR, "core-report.json"),
     `${JSON.stringify({
@@ -1400,6 +1448,7 @@ const saveArtifacts = (
           "legend-usage priority over conflicting grid counts",
           "legend counts F2=12, F3=8, F4=6, G1=4, H7=2",
           "incomplete legend usage fails instead of falling back to grid counts",
+          "zero-count legend usage fails instead of saving no-op bead counts",
         ],
       },
       artifacts: {
@@ -1410,6 +1459,7 @@ const saveArtifacts = (
         generatedExtendedPrefixLegendPattern: "docs/test-cases/patterns/generated-extended-prefix-legend-pattern.jpg",
         generatedLegendPriorityPattern: "docs/test-cases/patterns/generated-legend-priority-pattern.jpg",
         generatedIncompleteLegendPattern: "docs/test-cases/patterns/generated-incomplete-legend-pattern.jpg",
+        generatedZeroCountLegendPattern: "docs/test-cases/patterns/generated-zero-count-legend-pattern.jpg",
       },
       inventoryResults: inventory,
       fileResults: files,
@@ -1423,6 +1473,9 @@ const saveArtifacts = (
         legendPriority: recognition.legendResult,
         incompleteLegend: {
           error: recognition.incompleteLegendError,
+        },
+        zeroCountLegend: {
+          error: recognition.zeroCountLegendError,
         },
       },
     }, null, 2)}\n`,
