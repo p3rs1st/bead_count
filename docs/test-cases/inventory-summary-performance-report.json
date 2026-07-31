@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-07-31T00:56:31.575Z",
+  "generatedAt": "2026-07-31T01:05:03.829Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-inventory-summary-performance.ts",
-      "sha256": "673b07fe5c4a4c3617079d63224d4f950e1c1d90fcc8b6f0bae09af1d3d9b6e2"
+      "sha256": "a4814576c43a823150cd1fd14a68c5f5f5c3b105ab1d0296d8bc33f9f6760a77"
     },
     {
       "file": "App.tsx",
-      "sha256": "afbb6145a3087c77a71047b9803db2cb062592e4a79c29cf8be65843c93e588d"
+      "sha256": "6d4a394d8f90d4f6b7fb4ce57a469679496072869b9b611904639a832a18c1f0"
     },
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "dddc5325c60c8a0bd4ff39d58b11fccac17e08b3b641993f065ad1ee161b4c25"
+      "sha256": "6340417c86e67587f6e640d9f07dda90baff89b0f97164dfe1e8a596b4031672"
     },
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "cf833e5e39f9059cc7d40d5f19f7fbd905fa8d4d480d88f7ae62ec4f509c22f5"
+      "sha256": "13e2c91ed2a017c3c9f2dfa340e6ca6d59abf02d09c788f5f4f05c1d0e0589f3"
     }
   ],
   "passed": true,
@@ -97,6 +97,6 @@
       ]
     }
   ],
-  "checkedSnippetCount": 198,
+  "checkedSnippetCount": 200,
   "limitation": "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation."
 }

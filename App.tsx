@@ -1689,6 +1689,7 @@ export default function App() {
       ? integerLowStockTarget
       : defaultLowStockTarget;
   const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);
+  const lowStockTargetResetActionText = canResetLowStockTarget ? '重置' : '已默认';
   const activeInventorySummary = useMemo(
     () => summarizeInventory(activeData.inventory, lowStockTarget),
     [activeData.inventory, lowStockTarget],
@@ -4145,7 +4146,7 @@ export default function App() {
                     accessibilityState={{ disabled: isLowStockTargetResetDisabled, busy: isBusy }}
                     onPress={resetLowStockTargetInput}
                   >
-                    <Text style={[styles.compactSecondaryButtonText, isLowStockTargetResetDisabled && styles.disabledButtonText]}>重置</Text>
+                    <Text style={[styles.compactSecondaryButtonText, isLowStockTargetResetDisabled && styles.disabledButtonText]}>{lowStockTargetResetActionText}</Text>
                   </Pressable>
                 </View>
                 {lowStockTargetInputInvalid ? (

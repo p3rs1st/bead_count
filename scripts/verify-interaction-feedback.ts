@@ -866,6 +866,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{queryPatternDemandFillText}" },
       { file: "App.tsx", snippet: "const queryClearActionText = hasQueryInput ? '清空' : '无内容';" },
       { file: "App.tsx", snippet: "{queryClearActionText}" },
+      { file: "App.tsx", snippet: "const lowStockTargetResetActionText = canResetLowStockTarget ? '重置' : '已默认';" },
+      { file: "App.tsx", snippet: "{lowStockTargetResetActionText}" },
       { file: "App.tsx", snippet: "const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;" },
       { file: "App.tsx", snippet: "disabled={isLowStockReplenishmentDisabled}" },
       { file: "App.tsx", snippet: "accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}" },

@@ -217,6 +217,7 @@ assertIncludes(appSource, "const singleClearActionText = hasSingleEditInput ? '�
 assertIncludes(appSource, "const batchApplyActionText = hasBatchInput ? '批量应用' : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const batchResetActionText = hasBatchInput ? '重置' : '无内容';", "empty inventory action labels");
 assertIncludes(appSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const lowStockTargetResetActionText = canResetLowStockTarget ? '重置' : '已默认';", "empty low stock target action labels");
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const inventorySearchClearActionText = hasInventorySearch ? '清空' : '无内容';", "empty inventory search action labels");
 assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
@@ -250,6 +251,7 @@ assertIncludes(appSource, "accessibilityState={{ disabled: isBatchActionDisabled
 assertIncludes(appSource, "{batchApplyActionText}", "empty inventory action labels");
 assertIncludes(appSource, "{batchResetActionText}", "empty inventory action labels");
 assertIncludes(appSource, "disabled={isLowStockTargetResetDisabled}", "precomputed inventory disabled states");
+assertIncludes(appSource, "{lowStockTargetResetActionText}", "empty low stock target action labels");
 assertIncludes(appSource, "accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "{inventorySearchClearActionText}", "empty inventory search action labels");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMoreInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
@@ -362,7 +364,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 198,
+  checkedSnippetCount: 200,
   limitation:
     "This is a static source-contract verifier for always-visible inventory summary work. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

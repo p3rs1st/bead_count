@@ -1503,20 +1503,25 @@ test("single and batch inventory edits plus account creation work from UI contro
 
   const lowStockTargetInput = page.getByRole("textbox", { name: "低库存补货目标" });
   const lowStockTargetResetButton = page.getByLabel("重置补货目标");
+  await expect(lowStockTargetResetButton).toHaveAttribute("aria-disabled", "true");
+  await expect(lowStockTargetResetButton).toContainText("已默认");
   await lowStockTargetInput.fill("12");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
   await expect(lowStockPanel).toContainText("补到 12 个还需 7 个，补齐后库存 52 个。");
   await expect(lowStockPanel).toContainText("当前 10 · 需补 2");
   await expect(lowStockPanel).toContainText("当前 7 · 需补 5");
   await expect(lowStockTargetResetButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(lowStockTargetResetButton).toContainText("重置");
   await lowStockTargetResetButton.click();
   await expect(operationNotice(page)).toContainText("补货目标已重置");
   await expect(operationNotice(page)).toContainText("已恢复默认 10 个。");
   await expect(lowStockTargetInput).toHaveValue("10");
   await expect(lowStockTargetResetButton).toHaveAttribute("aria-disabled", "true");
+  await expect(lowStockTargetResetButton).toContainText("已默认");
   await expect(lowStockPanel).toContainText("2 色 ≤ 10 个");
   await expect(lowStockPanel).toContainText("补到 10 个还需 3 个，补齐后库存 48 个。");
   await lowStockTargetInput.fill("12");
+  await expect(lowStockTargetResetButton).toContainText("重置");
   await expect(lowStockPanel).toContainText("2 色 ≤ 12 个");
   await lowStockTargetInput.fill("abc");
   await expect(lowStockPanel).toContainText("补货目标需填写正整数，已按默认 10 个统计。");
