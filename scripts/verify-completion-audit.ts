@@ -946,6 +946,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "pattern import save failure preserves name and leaves no pattern record",
       "pattern import save failure preserves active account data snapshot",
+      "pattern import button recovers after save failure",
     ],
     reportCount: 2,
   },

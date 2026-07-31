@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T15:17:06.193Z",
+  "generatedAt": "2026-07-31T15:23:53.578Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7791d2dd9987aa129eabd4a5e55aefd14f0443e521e94b29d1d72a3b19a168fe"
+      "sha256": "6718dd92d37f80ae3fad0c10f98f81bfbc916805af9625408edb912762e00bde"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6914007da588256b85523a0dd172bd6c8486142fd3284c2ee417cf09851f7318"
+      "sha256": "b71439b92e42e6d5d5e179452a9a3744a7930b08f6f80feb05adc78b7c6de7a3"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27205,
+      "bytes": 27695,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 70298,
+      "bytes": 72386,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -242,7 +242,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 20,
+      "checkedCount": 21,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -350,7 +350,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 20,
+      "checkedCount": 21,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -785,7 +785,8 @@
         "reportCount": 2,
         "checkedItems": [
           "pattern import save failure preserves name and leaves no pattern record",
-          "pattern import save failure preserves active account data snapshot"
+          "pattern import save failure preserves active account data snapshot",
+          "pattern import button recovers after save failure"
         ]
       },
       {

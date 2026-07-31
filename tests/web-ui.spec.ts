@@ -2780,6 +2780,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await expect(patternNameInput).toHaveValue("Web 导入图纸");
   await expect(patternNameInput).toBeEditable();
+  await expect(page.getByRole("button", { name: "选择图纸图片并识别" })).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("Web 导入图纸")).toHaveCount(0);
   await expect(page.getByText("模拟图纸导入保存失败")).toHaveCount(2);
   await expect(page.evaluate((storageKey: string) => {
@@ -2859,6 +2860,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import completion notice summarizes recognized color and bead totals",
         "pattern import save failure preserves name and leaves no pattern record",
         "pattern import save failure preserves active account data snapshot",
+        "pattern import button recovers after save failure",
         "invalid pattern image shows failure notice and clears busy state",
         "invalid pattern image preserves active account data snapshot",
         "pattern import retry clears stale failure panel",
