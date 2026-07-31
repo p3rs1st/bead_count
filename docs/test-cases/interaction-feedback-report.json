@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T07:24:05.780Z",
+  "generatedAt": "2026-07-31T07:31:57.998Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f81501d32deb80a6b9919d1d5e1ed1ab61bea7c164976867397ce6a7f466254e"
+      "sha256": "d02a169276e65016ce5684b9024d7a2bca0c13e11a94209e8e2a12c151dda00d"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6d7668a2b61a4b197052d2c381caae3f74eca4718d41c41d7acbde958fb80249"
+      "sha256": "5614504d7d68ef014339260f49712fcc49e0728ae3c3c42dfbbc0c0b13bdc608"
     }
   ],
   "contracts": [
@@ -122,6 +122,7 @@
           ],
           "checkedItems": [
             "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "pattern zoom button explains global busy state during pattern save",
             "available pattern action buttons explain global busy state",
             "available pattern action buttons show their active labels",
             "pattern rollback shows busy state while local persistence is pending",
@@ -404,6 +405,7 @@
             "pattern deduct shows busy state while local persistence is pending",
             "pattern action cancel explains save busy state",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "pattern zoom button explains global busy state during pattern save",
             "pattern detail shortage fill explains global busy state",
             "available pattern action buttons explain global busy state",
             "pattern rollback shows busy state while local persistence is pending",
