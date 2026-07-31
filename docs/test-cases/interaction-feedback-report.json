@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T13:20:17.686Z",
+  "generatedAt": "2026-07-31T13:26:54.030Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6342d65a3e356c32df433c36b5160769bbaddb216eb19c6459b4bf3035f0cb9c"
+      "sha256": "f984597dcb549318a284fba9660613b4be918264f587b06eb7c1cd10e9b1f625"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ddc0ff3366ecb438700522f579889907d74364e2728813765b3b9b5897d9b871"
+      "sha256": "b29f9204425aa0dd2fcf5c1d055534f2002fccde8cf316a98c9a904301338315"
     }
   ],
   "contracts": [
@@ -128,6 +128,7 @@
             "pattern zoom button explains global busy state during pattern save",
             "pattern detail close button is disabled while local persistence is pending",
             "pattern detail close button explains global busy state during pattern save",
+            "pattern detail inventory edit button is disabled while local persistence is pending",
             "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill button explains generation busy state during pattern save",
             "pattern rollback button explains global busy state during pattern save",
@@ -453,6 +454,7 @@
             "pattern zoom button explains global busy state during pattern save",
             "pattern detail close button is disabled while local persistence is pending",
             "pattern detail close button explains global busy state during pattern save",
+            "pattern detail inventory edit button is disabled while local persistence is pending",
             "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill button explains generation busy state during pattern save",
             "pattern rollback button explains global busy state during pattern save",
