@@ -1689,7 +1689,7 @@ export default function App() {
       ? integerLowStockTarget
       : defaultLowStockTarget;
   const canResetLowStockTarget = lowStockTargetText.trim() !== String(defaultLowStockTarget);
-  const lowStockTargetResetActionText = canResetLowStockTarget ? '重置' : '已默认';
+  const lowStockTargetResetActionText = canResetLowStockTarget ? isBusy ? '处理中' : '重置' : '已默认';
   const activeInventorySummary = useMemo(
     () => summarizeInventory(activeData.inventory, lowStockTarget),
     [activeData.inventory, lowStockTarget],
@@ -2238,8 +2238,8 @@ export default function App() {
   const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
-  const patternNameClearActionText = patternName.trim() ? '清空' : '无内容';
-  const patternSearchClearActionText = hasPatternSearch ? '清空' : '无内容';
+  const patternNameClearActionText = patternName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
+  const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
     ? '补齐当前筛选缺口'
@@ -2276,8 +2276,8 @@ export default function App() {
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
   const isAccountSearchClearDisabled = !hasAccountSearch || isBusy;
   const isAccountNameClearDisabled = !accountName.trim() || isBusy;
-  const accountSearchClearActionText = hasAccountSearch ? '清空' : '无内容';
-  const accountNameClearActionText = accountName.trim() ? '清空' : '无内容';
+  const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';
+  const accountNameClearActionText = accountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const accountCreateActionText = isBusy ? '保存中' : accountName.trim() ? '创建并切换' : '待名称';
   const filteredAccounts = useMemo(
@@ -2598,7 +2598,7 @@ export default function App() {
   const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
-  const inventorySearchClearActionText = hasInventorySearch ? '清空' : '无内容';
+  const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';
 
   const onBatchApply = async () => {
     if (isActionBlockedByBusy()) {
@@ -4825,7 +4825,7 @@ export default function App() {
               const isEditing = editingAccountId === account.id;
               const isRenameClearDisabled = !editingAccountName.trim() || isBusy;
               const isRenameSaveDisabled = isRenameClearDisabled;
-              const renameClearActionText = editingAccountName.trim() ? '清空' : '无内容';
+              const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
               const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';
               return (
                 <View

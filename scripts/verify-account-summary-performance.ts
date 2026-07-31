@@ -157,8 +157,8 @@ assertIncludes(appSource, "const canShowMoreAccounts = hiddenFilteredAccountCoun
 assertIncludes(appSource, "const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
 assertIncludes(appSource, "const isShowMoreAccountsDisabled = isBusy;", "account list windowing disabled states");
 assertIncludes(appSource, "const isCollapseAccountsDisabled = isBusy;", "account list windowing disabled states");
-assertIncludes(appSource, "const accountSearchClearActionText = hasAccountSearch ? '清空' : '无内容';", "empty account clear action labels");
-assertIncludes(appSource, "const accountNameClearActionText = accountName.trim() ? '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const accountSearchClearActionText = hasAccountSearch ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const accountNameClearActionText = accountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
 assertIncludes(appSource, "const showMoreAccountsText = `显示更多 ${Math.min(accountListVisibleBatchSize, hiddenFilteredAccountCount)} 个`;", "account list show-more label");
 assertIncludes(appSource, "const collapseAccountsText = `收起到 ${accountListInitialVisibleCount} 个`;", "account list collapse label");
 assertIncludes(appSource, "const collapseAccountsAccessibilityLabel = `收起账号列表，当前显示 ${visibleAccounts.length} 个，收起到 ${accountListInitialVisibleCount} 个`;", "account list collapse accessibility label");
@@ -210,7 +210,7 @@ assertIncludes(appSource, "accessibilityLabel={accountMainAccessibilityLabel}", 
 assertIncludes(appSource, "{accountMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountPatternMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountLowStockText}", "account row summary reuse");
-assertIncludes(appSource, "const renameClearActionText = editingAccountName.trim() ? '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';", "empty account clear action labels");
 assertIncludes(appSource, "{renameClearActionText}", "empty account clear action labels");
 assertExcludes(appSource, "const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: number)", "old low-stock helper");
 assertExcludes(appSource, "const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);", "account render inventory total scan");

@@ -3148,6 +3148,8 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByRole("textbox", { name: "单色 MARD 色号" }).fill("F2");
   await page.getByRole("textbox", { name: "单色增删数量" }).fill("2");
   await page.getByRole("textbox", { name: "查询 MARD 色号" }).fill("F3");
+  await page.getByRole("textbox", { name: "搜索库存色号" }).fill("F2");
+  await page.getByRole("textbox", { name: "低库存补货目标" }).fill("12");
   await batchCodesInput(page).fill("B2 F08 1");
   await batchDeltaInput(page).fill("1");
   await expect(page.getByLabel("应用单色库存")).toContainText("应用");
@@ -3156,6 +3158,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("补齐查询颜色")).toContainText("补齐");
   await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("补图纸");
   await expect(page.getByLabel("清空查询颜色")).toContainText("清空");
+  await expect(page.getByLabel("清空库存搜索")).toContainText("清空");
+  await expect(page.getByLabel("重置补货目标")).toContainText("重置");
   await expect(page.getByLabel("应用批量库存")).toContainText("批量应用");
   await expect(page.getByLabel("重置批量输入")).toContainText("重置");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
@@ -3186,6 +3190,10 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("处理中");
   await expect(page.getByLabel("清空查询颜色")).toContainText("处理中");
+  await expect(page.getByLabel("清空库存搜索")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("清空库存搜索")).toContainText("处理中");
+  await expect(page.getByLabel("重置补货目标")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("重置补货目标")).toContainText("处理中");
   await expect(page.getByLabel("填入MARD/COCO 221色到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toContainText("处理中");
@@ -3256,11 +3264,19 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByRole("textbox", { name: "图纸名称" })).toBeVisible();
   await page.getByRole("textbox", { name: "图纸名称" }).fill("Busy 图纸");
+  await page.getByRole("textbox", { name: "搜索图纸或色号" }).fill("图纸");
+  await expect(page.getByLabel("清空图纸名称")).toContainText("清空");
+  await expect(page.getByLabel("清空图纸搜索")).toContainText("清空");
   const patternImportButton = page.getByRole("button", { name: "选择图纸图片并识别" });
   const patternChooserPromise = page.waitForEvent("filechooser");
   await patternImportButton.click();
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(page.getByRole("textbox", { name: "图纸名称" })).not.toBeEditable();
+  await expect(page.getByRole("textbox", { name: "搜索图纸或色号" })).not.toBeEditable();
+  await expect(page.getByLabel("清空图纸名称")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("清空图纸名称")).toContainText("处理中");
+  await expect(page.getByLabel("清空图纸搜索")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("清空图纸搜索")).toContainText("处理中");
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternImportButton).toContainText("选择中");
   await expect(page.getByLabel("关闭操作通知")).toHaveAttribute("aria-disabled", "true");
@@ -3308,6 +3324,7 @@ test("busy states disable long-action controls before file selection completes",
         "inventory mutating controls are disabled while a file action is pending",
         "inventory mutating controls explain global busy state",
         "query action controls explain global busy state",
+        "inventory search and target controls explain global busy state",
         "inventory edit inputs are read-only while a file action is pending",
         "query inputs and clear action are disabled while a file action is pending",
         "batch inventory inputs expose explicit purpose labels",
@@ -3328,6 +3345,7 @@ test("busy states disable long-action controls before file selection completes",
         "pattern import button is disabled while the file picker is pending",
         "pattern import button explains selection, preparation, and recognition busy phases",
         "pattern import busy state is checked through the explicit image-recognition action label",
+        "pattern setup controls explain global busy state",
         "pattern filters are disabled while image selection is pending",
         "busy pattern filters do not change the active pattern list",
         "notice dismissal is disabled while a long action is pending",
