@@ -1688,11 +1688,13 @@ const expectedFeatureEntryEvidence = [
     reports: ["desktop-report.json", "mobile-report.json", "desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItems: [
       "query by MARD",
+      "query by MARD shows the exact stock count for the selected color",
       "COCO query through UI",
       "query result shows low-stock status",
       "query result shows target-reached status without zero replenishment copy",
       "query result updates in a named live region",
       "query result shows related pattern demand",
+      "query result shows selected color pattern demand and sufficiency",
       "query result shows when no active pattern needs the color",
       "query result shows exact replenishment amount",
       "query result can fill replenishment batch row",
