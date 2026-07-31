@@ -2124,7 +2124,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation and switch through UI",
         "account creation exposes an explicit create-and-switch label",
         "account creation completion summarizes empty account totals",
-        "blank account creation keeps create action disabled",
+        "blank account creation keeps create action disabled with a reason label",
         "account switch save failure keeps active account and transient inputs",
         "account switch save failure preserves active account data snapshot",
         "account switch controls expose current-account selected state",
@@ -2225,12 +2225,16 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await expect(clearAccountSearchButton).toContainText("无内容");
   const createAndSwitchAccountButton = page.getByRole("button", { name: "创建账号并切换" });
+  await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toContainText("待名称");
   await page.getByPlaceholder("新账号名称").fill("   ");
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toContainText("待名称");
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveCount(0);
   await page.getByPlaceholder("新账号名称").fill("备用账号");
   await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toContainText("创建并切换");
   await createAndSwitchAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法创建账号");
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
@@ -2317,13 +2321,16 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("无内容");
   await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(saveRenameAccountButton).toContainText("待名称");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("清空");
   await expect(saveRenameAccountButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(saveRenameAccountButton).toContainText("保存");
   await saveRenameAccountButton.click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(saveRenameAccountButton).toContainText("保存中");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("账号已重命名");
@@ -2407,6 +2414,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("主账号 当前账号，重新选择")).toHaveCount(0);
 
   await expect(page.getByLabel("临时账号 删除")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("临时账号 删除")).toContainText("需保留");
   await expect(page.getByText("至少保留一个账号，当前账号不能删除。")).toBeVisible();
   await page.getByText("库存", { exact: true }).click();
   await expect(page.getByText("C5", { exact: true })).toBeVisible();
@@ -2437,7 +2445,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account search result cards show the matched account, inventory, or pattern source",
         "account search empty state is explicit",
         "account search can be cleared",
-        "blank account creation keeps create action disabled",
+        "blank account creation keeps create action disabled with a reason label",
         "duplicate account creation shows failure notice and preserves account list",
         "duplicate account rename shows failure notice and preserves account name",
         "unchanged account rename exits edit mode without saving",
@@ -2445,7 +2453,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename save failure keeps editable name and restores account list",
         "account rename save failure preserves active account data snapshot",
         "account rename name input can be cleared after save failure",
-        "blank account rename keeps save action disabled",
+        "blank account rename keeps save action disabled with a reason label",
         "account rename clear notice confirms cleared pending name",
         "account rename inline controls expose explicit cancel and save labels",
         "account rename cancel closes inline editor without renaming the account",
@@ -2462,7 +2470,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "active account delete notice names the next active account",
         "deleted account inventory is no longer visible",
         "last remaining account delete button is disabled",
-        "last remaining account delete explains why it is disabled",
+        "last remaining account delete explains why it is disabled and labels the retained account",
         "account rename completion summarizes old and new names",
         "account delete completion summarizes removed account impact",
         "visible completion notices after account rename and delete",

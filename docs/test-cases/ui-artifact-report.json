@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T01:17:04.240Z",
+  "generatedAt": "2026-07-31T01:26:13.529Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e5174fa6a1162d46fd6b41a8518e49c0f4d830d42b65d2dbbf24a6bc28080813"
+      "sha256": "53100f9b5ef4df3e4e00d13dce2ae8c1cd8763309ce58a95b028d772a7ba8bb0"
     },
     {
       "file": "App.tsx",
-      "sha256": "a51617e6b025257fbe45061d8ff51fd09c7c57f1f6188aad79de8f9c2d34160a"
+      "sha256": "cd206c1ea4e129679d12e2042387b7180e9b357c86e066cd70d05a655f033f3e"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "3c9d663e50b29bcd35692699b0c8074a485d9caa415be9b889b8775884998b41"
+      "sha256": "e5dbd03245b8ca04759390b45529c64414792f7a203d60c5ffdad722cd3acf65"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35298,
+      "bytes": 34043,
       "width": 1280,
       "height": 900
     },
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31703,
+      "bytes": 32525,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34197,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31478,
+      "bytes": 31010,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29329,
+      "bytes": 29330,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 126842,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76866,
+      "bytes": 71506,
       "width": 1081,
       "height": 1999
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 78477,
+      "bytes": 81721,
       "width": 1081,
       "height": 1999
     },
@@ -617,7 +617,7 @@
         "reportCount": 2,
         "checkedItems": [
           "account rename name input can be cleared after save failure",
-          "blank account rename keeps save action disabled"
+          "blank account rename keeps save action disabled with a reason label"
         ]
       },
       {
@@ -1045,7 +1045,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 105
+        "sourceCheckCount": 115
       }
     ],
     "busyInteractionReports": [
@@ -1323,7 +1323,7 @@
           "desktop-account-management-report.json",
           "mobile-account-management-report.json"
         ],
-        "checkedItem": "last remaining account delete explains why it is disabled",
+        "checkedItem": "last remaining account delete explains why it is disabled and labels the retained account",
         "sourceCheckCount": 3,
         "reportCount": 2
       },
@@ -1445,7 +1445,7 @@
           "account creation save failure keeps typed name and active account",
           "account creation exposes an explicit create-and-switch label",
           "account creation completion summarizes empty account totals",
-          "blank account creation keeps create action disabled",
+          "blank account creation keeps create action disabled with a reason label",
           "new account name input can be cleared after save failure",
           "new account name clear notice confirms cleared pending name",
           "account switch save failure keeps active account and transient inputs",
@@ -1502,7 +1502,7 @@
           "account search result cards show the matched account, inventory, or pattern source",
           "account search empty state is explicit",
           "account search can be cleared",
-          "blank account creation keeps create action disabled",
+          "blank account creation keeps create action disabled with a reason label",
           "duplicate account creation shows failure notice and preserves account list",
           "duplicate account rename shows failure notice and preserves account name",
           "unchanged account rename exits edit mode without saving",
@@ -1510,7 +1510,7 @@
           "account rename save failure keeps editable name and restores account list",
           "account rename save failure preserves active account data snapshot",
           "account rename name input can be cleared after save failure",
-          "blank account rename keeps save action disabled",
+          "blank account rename keeps save action disabled with a reason label",
           "account rename clear notice confirms cleared pending name",
           "account rename inline controls expose explicit cancel and save labels",
           "account rename cancel closes inline editor without renaming the account",
@@ -1520,7 +1520,7 @@
           "account delete save failure keeps confirmation open and restores account list",
           "account delete save failure preserves active account data snapshot",
           "active account delete switches to a remaining account",
-          "last remaining account delete explains why it is disabled",
+          "last remaining account delete explains why it is disabled and labels the retained account",
           "account delete shows busy state while local persistence is pending",
           "visible completion notices after account rename and delete"
         ],

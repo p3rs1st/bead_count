@@ -2263,6 +2263,7 @@ export default function App() {
   const accountSearchClearActionText = hasAccountSearch ? '清空' : '无内容';
   const accountNameClearActionText = accountName.trim() ? '清空' : '无内容';
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
+  const accountCreateActionText = isBusy ? '保存中' : accountName.trim() ? '创建并切换' : '待名称';
   const filteredAccounts = useMemo(
     () => buildFilteredAccountRows(
       state,
@@ -2325,6 +2326,8 @@ export default function App() {
       const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
       const isAccountRenameDisabled = isBusy;
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
+      const accountRenameActionText = isBusy ? '保存中' : '重命名';
+      const accountDeleteActionText = isBusy ? '保存中' : isOnlyAccount ? '需保留' : '删除';
       return {
         account,
         accountData,
@@ -2344,6 +2347,8 @@ export default function App() {
         isAccountLowStockFillDisabled,
         isAccountRenameDisabled,
         isAccountDeleteDisabled,
+        accountRenameActionText,
+        accountDeleteActionText,
       };
     });
   }, [state, visibleAccounts, lowStockTarget, isBusy]);
@@ -4796,11 +4801,14 @@ export default function App() {
               isAccountLowStockFillDisabled,
               isAccountRenameDisabled,
               isAccountDeleteDisabled,
+              accountRenameActionText,
+              accountDeleteActionText,
             }) => {
               const isEditing = editingAccountId === account.id;
               const isRenameClearDisabled = !editingAccountName.trim() || isBusy;
               const isRenameSaveDisabled = isRenameClearDisabled;
               const renameClearActionText = editingAccountName.trim() ? '清空' : '无内容';
+              const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';
               return (
                 <View
                   key={account.id}
@@ -4850,7 +4858,7 @@ export default function App() {
                           accessibilityState={{ disabled: isRenameSaveDisabled, busy: isBusy }}
                           onPress={saveRenameAccount}
                         >
-                          <Text style={[styles.primaryButtonText, isRenameSaveDisabled && styles.disabledButtonText]}>保存</Text>
+                          <Text style={[styles.primaryButtonText, isRenameSaveDisabled && styles.disabledButtonText]}>{renameSaveActionText}</Text>
                         </Pressable>
                       </View>
                     </View>
@@ -4909,7 +4917,7 @@ export default function App() {
                           accessibilityState={{ disabled: isAccountRenameDisabled, busy: isBusy }}
                           onPress={() => startRenameAccount(account.id, account.name)}
                         >
-                          <Text style={[styles.smallButtonText, isAccountRenameDisabled && styles.disabledButtonText]}>重命名</Text>
+                          <Text style={[styles.smallButtonText, isAccountRenameDisabled && styles.disabledButtonText]}>{accountRenameActionText}</Text>
                         </Pressable>
                         <Pressable
                           style={[styles.dangerSmallButton, isAccountDeleteDisabled && styles.disabledButton]}
@@ -4919,7 +4927,7 @@ export default function App() {
                           accessibilityState={{ disabled: isAccountDeleteDisabled, busy: isBusy }}
                           onPress={() => requestDeleteAccount(account.id)}
                         >
-                          <Text style={[styles.dangerSmallButtonText, isAccountDeleteDisabled && styles.disabledButtonText]}>删除</Text>
+                          <Text style={[styles.dangerSmallButtonText, isAccountDeleteDisabled && styles.disabledButtonText]}>{accountDeleteActionText}</Text>
                         </Pressable>
                       </View>
                     </>
@@ -4993,7 +5001,7 @@ export default function App() {
               accessibilityState={{ disabled: isAccountCreateDisabled, busy: isBusy }}
               onPress={addAccount}
             >
-              <Text style={[styles.primaryButtonText, isAccountCreateDisabled && styles.disabledButtonText]}>创建并切换</Text>
+              <Text style={[styles.primaryButtonText, isAccountCreateDisabled && styles.disabledButtonText]}>{accountCreateActionText}</Text>
             </Pressable>
           </View>
         ) : null}
