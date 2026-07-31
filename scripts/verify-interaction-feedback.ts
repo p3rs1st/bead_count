@@ -407,6 +407,9 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       {
         reports: ["desktop-pattern-rerun-report.json", "mobile-pattern-rerun-report.json"],
         checkedItems: [
+          "pattern re-recognition save failure restores previous recognition result",
+          "pattern re-recognition button recovers after save failure",
+          "pattern re-recognition succeeds after save failure retry",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
           "recognizing pattern action buttons explain pending recognition",
           "pattern re-recognition completion notice summarizes recognized color count",

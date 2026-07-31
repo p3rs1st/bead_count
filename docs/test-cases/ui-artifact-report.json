@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T17:45:45.427Z",
+  "generatedAt": "2026-07-31T17:56:20.708Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5b64c3f8b5d6cd1c2e8cde2d047dcf5c612e455973f7face8d1e94e60bb75c1e"
+      "sha256": "4e8c06f281b182ab921a4b08b362a2c31675687616f6e7eb53bb10c2c48a55fe"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "463e22cc0fbccefd487e694f3eebb5b6ca0a34d29a5fde9c3897f64c59b6f97a"
+      "sha256": "65ef4ae7c09efd11d87f6a3848a13387d92254fc1e8120ab6746d27d0054e0a5"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -91,7 +91,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun.png",
       "project": "desktop",
       "view": "pattern-rerun",
-      "bytes": 35733,
+      "bytes": 35719,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -251,7 +251,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun-report.json",
       "project": "desktop",
       "kind": "pattern-rerun-report",
-      "checkedCount": 10,
+      "checkedCount": 13,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -359,7 +359,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun-report.json",
       "project": "mobile",
       "kind": "pattern-rerun-report",
-      "checkedCount": 10,
+      "checkedCount": 13,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -770,6 +770,9 @@
         "checkedItems": [
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
+          "pattern re-recognition save failure restores previous recognition result",
+          "pattern re-recognition button recovers after save failure",
+          "pattern re-recognition succeeds after save failure retry",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
           "recognizing pattern action buttons explain pending recognition",
           "pattern re-recognition completion notice summarizes recognized color count",
@@ -1805,6 +1808,9 @@
           "pattern delete succeeds after save failure retry",
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
+          "pattern re-recognition save failure restores previous recognition result",
+          "pattern re-recognition button recovers after save failure",
+          "pattern re-recognition succeeds after save failure retry",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
           "recognizing pattern action buttons explain pending recognition",
           "pattern re-recognition completion notice summarizes recognized color count",

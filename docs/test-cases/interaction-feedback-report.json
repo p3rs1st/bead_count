@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T17:45:47.117Z",
+  "generatedAt": "2026-07-31T17:56:22.413Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "b9c7c5722effc911502e1a24416135c7fad5a3607f29def8df2709cbe12ef309"
+      "sha256": "7b24f81a0bd99bd4690c71cbd1af5276d4b6fc10a287872457b9999ab9c46ab5"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "463e22cc0fbccefd487e694f3eebb5b6ca0a34d29a5fde9c3897f64c59b6f97a"
+      "sha256": "65ef4ae7c09efd11d87f6a3848a13387d92254fc1e8120ab6746d27d0054e0a5"
     }
   ],
   "contracts": [
@@ -865,6 +865,9 @@
             "mobile-pattern-rerun-report.json"
           ],
           "checkedItems": [
+            "pattern re-recognition save failure restores previous recognition result",
+            "pattern re-recognition button recovers after save failure",
+            "pattern re-recognition succeeds after save failure retry",
             "pattern re-recognition shows busy progress and an in-list recognition progress row",
             "recognizing pattern action buttons explain pending recognition",
             "pattern re-recognition completion notice summarizes recognized color count",

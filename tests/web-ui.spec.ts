@@ -3008,9 +3008,21 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("库存充足图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
-  await expect(page.getByLabel("库存充足图纸 重新识别")).not.toHaveAttribute("aria-disabled", "true");
+  const rerunRecognitionButton = page.getByLabel("库存充足图纸 重新识别");
+  await expect(rerunRecognitionButton).not.toHaveAttribute("aria-disabled", "true");
+  const beforePatternRerunFailure = await snapshotActiveAccountData(page);
+  await failNextStateSave(page, "模拟图纸重新识别保存失败");
+  await rerunRecognitionButton.click();
+  await expect(operationNotice(page)).toContainText("图纸重新识别失败");
+  await expect(operationNotice(page)).toContainText("模拟图纸重新识别保存失败");
+  await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
+  await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toHaveCount(0);
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await expect(rerunRecognitionButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternRerunFailure);
+  await restoreStateSave(page);
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
-  await page.getByLabel("库存充足图纸 重新识别").click();
+  await rerunRecognitionButton.click();
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
   await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
@@ -3052,6 +3064,9 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
       checked: [
         "available pattern exposes a re-recognition action",
         "pattern re-recognition reuses the saved image without opening the file picker",
+        "pattern re-recognition save failure restores previous recognition result",
+        "pattern re-recognition button recovers after save failure",
+        "pattern re-recognition succeeds after save failure retry",
         "pattern re-recognition shows busy progress and an in-list recognition progress row",
         "recognizing pattern action buttons explain pending recognition",
         "pattern re-recognition completion notice summarizes recognized color count",
