@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T16:58:50.490Z",
+  "generatedAt": "2026-07-31T17:05:15.958Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "4705494370055c1cea38afa00473d2f9efca7fd5bc65a7b9de4bef9f1196a577"
+      "sha256": "ab7c515f2a0b56b11e785563cb7ddfcac3fd734c7d77d69e88d0a8a54777c13d"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9be6b17dc7c3bf0fee143a31993bd4f5ad3885fbbed9d9944a8ba3da766a34e3"
+      "sha256": "d9a021637c333b0e862f18792d4274266cfcb0d2260a20b5e7d86204a9bfea5e"
     }
   ],
   "contracts": [
@@ -438,7 +438,8 @@
             "full backup export completion summarizes inventory and pattern totals",
             "full backup export download failure shows error notice and clears busy state",
             "full backup export download failure preserves active account data snapshot",
-            "full backup export button recovers after download failure"
+            "full backup export button recovers after download failure",
+            "full backup export succeeds after download failure retry"
           ],
           "reportCount": 2
         },

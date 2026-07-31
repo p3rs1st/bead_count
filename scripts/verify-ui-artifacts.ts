@@ -96,6 +96,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "full backup export download failure shows error notice and clears busy state",
     "full backup export download failure preserves active account data snapshot",
     "full backup export button recovers after download failure",
+    "full backup export succeeds after download failure retry",
     "account list shows inventory totals before switching",
     "account list shows pattern bead totals before switching",
     "account list shows pattern readiness totals before switching",
@@ -921,6 +922,7 @@ const completionNoticeCoverage = [
       "full backup export download failure shows error notice and clears busy state",
       "full backup export download failure preserves active account data snapshot",
       "full backup export button recovers after download failure",
+      "full backup export succeeds after download failure retry",
     ],
   },
   {
@@ -2559,6 +2561,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "full backup export completion summarizes inventory and pattern totals",
       "full backup export download failure shows error notice and clears busy state",
       "full backup export button recovers after download failure",
+      "full backup export succeeds after download failure retry",
       "pattern workbook downloaded content matches selected pattern beads",
       "pattern export completion summarizes exported colors and bead totals",
       "pattern export download failure shows error notice and clears busy state",

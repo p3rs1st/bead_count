@@ -40,6 +40,7 @@
     "full backup export download failure shows error notice and clears busy state",
     "full backup export download failure preserves active account data snapshot",
     "full backup export button recovers after download failure",
+    "full backup export succeeds after download failure retry",
     "account list shows inventory totals before switching",
     "account list shows pattern bead totals before switching",
     "account list shows pattern readiness totals before switching",
@@ -51,7 +52,7 @@
   "consoleErrors": [],
   "downloadContent": {
     "inventoryWorkbook": {
-      "fileName": "bead_inventory_1785517028758.xlsx",
+      "fileName": "bead_inventory_1785517412996.xlsx",
       "rows": [
         {
           "mard": "B2",
@@ -71,7 +72,17 @@
       ]
     },
     "backupZip": {
-      "fileName": "bead_count_backup_1785517028868.zip",
+      "fileName": "bead_count_backup_1785517413105.zip",
+      "schema": "bead-count-backup",
+      "accountName": "主账号",
+      "inventoryCount": 3,
+      "patternCount": 1,
+      "patternImages": {
+        "pattern_legend": "patterns/pattern_legend.jpg"
+      }
+    },
+    "retryBackupZip": {
+      "fileName": "bead_count_backup_1785517413365.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,

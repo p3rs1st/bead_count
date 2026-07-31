@@ -1061,6 +1061,24 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(backupExportButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBackupExportFailure);
   await restoreBrowserDownload(page);
+  const retryBackupDownloadPromise = page.waitForEvent("download");
+  await backupExportButton.click();
+  const retryBackupDownload = await retryBackupDownloadPromise;
+  expect(retryBackupDownload.suggestedFilename()).toMatch(/^bead_count_backup_\d+\.zip$/);
+  const retryBackupDownloadPath = await retryBackupDownload.path();
+  expect(retryBackupDownloadPath).toBeTruthy();
+  const retryBackupZip = await JSZip.loadAsync(readFileSync(retryBackupDownloadPath ?? ""));
+  const retryBackupManifestRaw = await retryBackupZip.file("bead-count-backup.json")?.async("string");
+  expect(retryBackupManifestRaw).toBeTruthy();
+  const retryBackupManifest = JSON.parse(retryBackupManifestRaw ?? "{}");
+  expect(retryBackupManifest.schema).toBe("bead-count-backup");
+  expect(retryBackupManifest.account.name).toBe("主账号");
+  expect(retryBackupManifest.data.inventory).toHaveLength(3);
+  expect(retryBackupManifest.data.patterns).toHaveLength(1);
+  expect(Object.values(retryBackupManifest.patternImages)).toEqual(["patterns/pattern_legend.jpg"]);
+  expect(retryBackupZip.file("patterns/pattern_legend.jpg")).toBeTruthy();
+  await expect(operationNotice(page)).toContainText("导出完整数据备份完成");
+  await expect(operationNotice(page)).toContainText("已导出 3 色、195 个拼豆、1 张图纸、20 个图纸用量。");
 
   await page.getByText("账号", { exact: true }).click();
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
@@ -1130,6 +1148,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
         "full backup export download failure shows error notice and clears busy state",
         "full backup export download failure preserves active account data snapshot",
         "full backup export button recovers after download failure",
+        "full backup export succeeds after download failure retry",
         "account list shows inventory totals before switching",
         "account list shows pattern bead totals before switching",
         "account list shows pattern readiness totals before switching",
@@ -1151,6 +1170,14 @@ test("inventory, query, patterns, data, and accounts render without layout regre
           inventoryCount: backupManifest.data.inventory.length,
           patternCount: backupManifest.data.patterns.length,
           patternImages: backupManifest.patternImages,
+        },
+        retryBackupZip: {
+          fileName: retryBackupDownload.suggestedFilename(),
+          schema: retryBackupManifest.schema,
+          accountName: retryBackupManifest.account.name,
+          inventoryCount: retryBackupManifest.data.inventory.length,
+          patternCount: retryBackupManifest.data.patterns.length,
+          patternImages: retryBackupManifest.patternImages,
         },
       },
     }, null, 2)}\n`,
