@@ -1741,7 +1741,12 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("10");
   await expect(queryResult).toContainText("已达到补货目标 · 当前 10 个");
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
-  await expect(page.getByLabel("补齐查询颜色")).toHaveAttribute("aria-disabled", "true");
+  const queryReplenishButton = page.getByLabel("补齐查询颜色");
+  const queryPatternDemandFillButton = page.getByLabel("填入查询颜色图纸缺口到批量输入");
+  await expect(queryReplenishButton).toHaveAttribute("aria-disabled", "true");
+  await expect(queryReplenishButton).toContainText("无需补货");
+  await expect(queryPatternDemandFillButton).toHaveAttribute("aria-disabled", "true");
+  await expect(queryPatternDemandFillButton).toContainText("无需补图纸");
   await page.getByLabel("编辑查询颜色").click();
   await expect(operationNotice(page)).toContainText("已选择颜色");
   await expect(singleMardInput).toHaveValue("B2");
@@ -3696,6 +3701,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("0", { exact: true }).first()).toBeVisible();
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("无需补图纸");
 
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 回退").click();

@@ -2096,6 +2096,7 @@ export default function App() {
   const queryInventoryCount = queryColor ? getMappedInventoryCount(activeInventoryCountMap, queryColor) : 0;
   const queryResultCount = queryColor ? String(queryInventoryCount) : '-';
   const queryReplenishAmount = queryColor ? Math.max(0, lowStockTarget - queryInventoryCount) : 0;
+  const queryReplenishFillText = queryColor && queryReplenishAmount <= 0 ? '无需补货' : '补齐';
   const queryResultStatus = queryColor
     ? queryInventoryCount < lowStockTarget
       ? `低库存 · 建议补到 ${lowStockTarget} 个 · 需补 ${queryReplenishAmount}`
@@ -2539,6 +2540,7 @@ export default function App() {
   const isQueryEditDisabled = !queryColor || isBusy;
   const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;
   const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;
+  const queryPatternDemandFillText = queryColor && !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';
   const isQueryClearDisabled = !hasQueryInput || isBusy;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
@@ -3924,7 +3926,7 @@ export default function App() {
                   accessibilityState={{ disabled: isQueryReplenishDisabled, busy: isBusy }}
                   onPress={fillQueryColorToBatch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isQueryReplenishDisabled && styles.disabledButtonText]}>补齐</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isQueryReplenishDisabled && styles.disabledButtonText]}>{queryReplenishFillText}</Text>
                 </Pressable>
                 <Pressable
                   style={[styles.compactSecondaryButton, isQueryPatternDemandFillDisabled && styles.disabledButton]}
@@ -3934,7 +3936,7 @@ export default function App() {
                   accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}
                   onPress={fillQueryPatternDemandToBatch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isQueryPatternDemandFillDisabled && styles.disabledButtonText]}>补图纸</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isQueryPatternDemandFillDisabled && styles.disabledButtonText]}>{queryPatternDemandFillText}</Text>
                 </Pressable>
                 <Pressable
                   style={[styles.compactSecondaryButton, isQueryClearDisabled && styles.disabledButton]}
