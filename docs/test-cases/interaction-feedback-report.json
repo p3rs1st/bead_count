@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T09:15:10.356Z",
+  "generatedAt": "2026-07-31T09:23:27.417Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "c5960343da4313d308aaf241623957e3afdc5ff8f3d313249dbd2e44b96f0d01"
+      "sha256": "c0add8cd6d75392351cc03609372c6007e3f2e60c0de9f5a04aa74dbcf1a0752"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "03e04b62df4306a8ed7d3d8e59f80128d5fe0ce2b120955205f574681451a5ed"
+      "sha256": "add68f6769eb0b73244c3cf233d732fd12975940a5f06aaf324796046c12800d"
     }
   ],
   "contracts": [
@@ -235,6 +235,9 @@
             "query COCO input is disabled while a file action is pending",
             "batch inventory code list is read-only while a file action is pending",
             "batch shared amount input is read-only while a file action is pending",
+            "batch palette fill button is disabled while a file action is pending",
+            "batch reset button is disabled while a file action is pending",
+            "inventory shortage filter button is disabled while a file action is pending",
             "pattern setup controls explain global busy state"
           ],
           "reportCount": 2

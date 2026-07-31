@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T09:15:08.648Z",
+  "generatedAt": "2026-07-31T09:23:25.706Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "f06fe4e4fc2a50589889d792cd16ccd9a84b2f75b2db6451bab01b6ac5355de2"
+      "sha256": "636c6d68cba3430695e70486cf4b93e62a3cce1ff3b8d083d28244bc68f2569d"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "03e04b62df4306a8ed7d3d8e59f80128d5fe0ce2b120955205f574681451a5ed"
+      "sha256": "add68f6769eb0b73244c3cf233d732fd12975940a5f06aaf324796046c12800d"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34197,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30997,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 128304,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 66,
+      "checkedCount": 69,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 66,
+      "checkedCount": 69,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1090,8 +1090,11 @@
           "batch inventory inputs expose explicit purpose labels",
           "batch inventory code list is read-only while a file action is pending",
           "batch shared amount input is read-only while a file action is pending",
+          "batch palette fill button is disabled while a file action is pending",
           "batch reset is disabled while a file action is pending",
+          "batch reset button is disabled while a file action is pending",
           "inventory filters are disabled while a file action is pending",
+          "inventory shortage filter button is disabled while a file action is pending",
           "busy inventory filters do not change the active inventory list",
           "bottom tabs are disabled while a long action is pending",
           "bottom tabs expose explicit destination labels",
