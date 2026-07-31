@@ -124,26 +124,25 @@ export const saveState = (state: AppState) =>
 
 export const createEntityId = createId;
 
-export const ensurePatternDir = async () => {
-  const FileSystem = await loadFileSystem();
-  if (!FileSystem.documentDirectory) {
-    return;
-  }
-  const patternDir = `${FileSystem.documentDirectory}patterns/`;
+const ensurePatternDirForFileSystem = async (FileSystem: Awaited<ReturnType<typeof loadFileSystem>>) => {
+  const patternDir = `${writableFileRoot(FileSystem)}patterns/`;
   const info = await FileSystem.getInfoAsync(patternDir);
   if (!info.exists) {
     await FileSystem.makeDirectoryAsync(patternDir, { intermediates: true });
   }
+  return patternDir;
+};
+
+export const ensurePatternDir = async () => {
+  const FileSystem = await loadFileSystem();
+  await ensurePatternDirForFileSystem(FileSystem);
 };
 
 export const copyPatternImage = async (uri: string, extension = "jpg") => {
   const FileSystem = await loadFileSystem();
-  if (!FileSystem.documentDirectory) {
-    return uri;
-  }
-  await ensurePatternDir();
+  const patternDir = await ensurePatternDirForFileSystem(FileSystem);
   const normalizedExt = extension.replace(/^\./, "") || "jpg";
-  const target = `${FileSystem.documentDirectory}patterns/${createId("pattern_img")}.${normalizedExt}`;
+  const target = `${patternDir}${createId("pattern_img")}.${normalizedExt}`;
   await FileSystem.copyAsync({ from: uri, to: target });
   return target;
 };
@@ -173,12 +172,9 @@ export const writeBase64File = async (fileName: string, base64: string) => {
 
 export const writePatternImageBase64 = async (fileName: string, base64: string) => {
   const FileSystem = await loadFileSystem();
-  if (!FileSystem.documentDirectory) {
-    return writeBase64File(fileName, base64);
-  }
-  await ensurePatternDir();
+  const patternDir = await ensurePatternDirForFileSystem(FileSystem);
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]+/g, "_");
-  const target = `${FileSystem.documentDirectory}patterns/${safeName}`;
+  const target = `${patternDir}${safeName}`;
   await FileSystem.writeAsStringAsync(target, base64, {
     encoding: FileSystem.EncodingType.Base64,
   });

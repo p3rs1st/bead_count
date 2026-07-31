@@ -53,6 +53,10 @@ const checks = [
       /throw new Error\("当前设备没有可写文件目录，请稍后重试或换用支持文件存储的设备。"\)/.test(storageSource) &&
       /writeTextFile[\s\S]*?const target = `\$\{writableFileRoot\(FileSystem\)\}\$\{fileName\}`/.test(storageSource) &&
       /writeBase64File[\s\S]*?const target = `\$\{writableFileRoot\(FileSystem\)\}\$\{fileName\}`/.test(storageSource) &&
+      /const ensurePatternDirForFileSystem = async \(FileSystem: Awaited<ReturnType<typeof loadFileSystem>>\) =>[\s\S]*?const patternDir = `\$\{writableFileRoot\(FileSystem\)\}patterns\/`/.test(storageSource) &&
+      /copyPatternImage[\s\S]*?const patternDir = await ensurePatternDirForFileSystem\(FileSystem\)[\s\S]*?const target = `\$\{patternDir\}\$\{createId\("pattern_img"\)\}\.\$\{normalizedExt\}`[\s\S]*?FileSystem\.copyAsync/.test(storageSource) &&
+      /writePatternImageBase64[\s\S]*?const patternDir = await ensurePatternDirForFileSystem\(FileSystem\)[\s\S]*?const target = `\$\{patternDir\}\$\{safeName\}`[\s\S]*?FileSystem\.writeAsStringAsync/.test(storageSource) &&
+      !/copyPatternImage[\s\S]*?return uri;/.test(storageSource) &&
       /const waitForStorageNormalizeYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(storageSource) &&
       /normalizeAppStateResponsive[\s\S]*?storageNormalizeYieldInterval[\s\S]*?await waitForStorageNormalizeYield\(\)/.test(storageSource) &&
       /inventory: await sanitizeInventoryResponsive\(rawInventory\)/.test(storageSource) &&
