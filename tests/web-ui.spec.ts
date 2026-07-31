@@ -3355,6 +3355,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("关闭操作通知")).toContainText("处理中");
   await page.getByLabel("关闭操作通知").click({ force: true });
   await expect(operationNotice(page)).toBeVisible();
+  await expect(page.getByLabel("填入当前筛选图纸合并缺口到批量输入")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("填入当前筛选图纸合并缺口到批量输入")).toContainText("处理中");
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toContainText("处理中");
   await page.getByRole("button", { name: "显示识别异常图纸" }).click({ force: true });

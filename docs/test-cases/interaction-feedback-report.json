@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T05:26:41.891Z",
+  "generatedAt": "2026-07-31T05:36:50.884Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "92f272d2075cfb5ba19fbf2923a0e1aedf6b44b9633e8585d50f4571eead6d80"
+      "sha256": "d3634fd801a963887c225603e8d4f2bb356ce31663266e7238db829d33d3d718"
     },
     {
       "file": "App.tsx",
-      "sha256": "9f868ec7155f301e8f43f6aca74629bac5bcc8e5dd64f9c50d819390671cf4ac"
+      "sha256": "3bde2fe8c6549964fde51338d370ebe381312cd9ef3cae2915881f92ee4496fb"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "21e05de538f552b07a72ae343dea2e7d918862c237bf3f6c35eb399baaef264b"
+      "sha256": "f52f74ab80fde80d90fe00b6910123fa41b4d53181ae26553274d28c1b50fdf6"
     }
   ],
   "contracts": [
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 155,
+      "sourceCheckCount": 156,
       "reportEvidence": [
         {
           "reports": [
@@ -360,7 +360,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 139,
+      "sourceCheckCount": 140,
       "reportEvidence": [
         {
           "reports": [
@@ -640,7 +640,7 @@
     {
       "id": "filtered-pattern-shortage-fill",
       "label": "填入当前筛选图纸合并缺口到批量输入",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [

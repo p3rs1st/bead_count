@@ -280,6 +280,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     handlerSnippets: [
       "const fillFilteredPatternShortageToBatch = async () => {\n    if (isActionBlockedByBusy())",
       "const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount",
+      "? isBusy ? '处理中' : '补齐当前筛选缺口'",
       ": '当前筛选无需补货';",
       "{filteredPatternShortageFillText}",
       "await runBusy('生成筛选缺口', async () =>",
@@ -1247,6 +1248,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';" },
       { file: "App.tsx", snippet: "const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';" },
       { file: "App.tsx", snippet: "const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';" },
+      { file: "App.tsx", snippet: "? isBusy ? '处理中' : '补齐当前筛选缺口'" },
       { file: "App.tsx", snippet: "const patternShortageFillActionText = isBusy ? '生成中' : '补齐缺口';" },
       { file: "App.tsx", snippet: "const patternDeductConfirmActionText = isBusy ? '保存中' : patternActionShortageCount ? '先补缺口' : '数量扣减';" },
       { file: "App.tsx", snippet: "const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';" },

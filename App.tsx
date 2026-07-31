@@ -2259,7 +2259,7 @@ export default function App() {
   const patternSearchClearActionText = hasPatternSearch ? isBusy ? '处理中' : '清空' : '无内容';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
-    ? '补齐当前筛选缺口'
+    ? isBusy ? '处理中' : '补齐当前筛选缺口'
     : '当前筛选无需补货';
   const isDataLowStockFillDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isInventoryExportDisabled = isBusy;

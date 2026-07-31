@@ -1338,6 +1338,7 @@ const busyProtectedActionCoverage = [
       "afterRefillTotal: totalBeads + missingTotal,",
       "补齐后库存 ${filteredPatternCombinedShortage.afterRefillTotal} 个",
       "const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount",
+      "? isBusy ? '处理中' : '补齐当前筛选缺口'",
       ": '当前筛选无需补货';",
       "{filteredPatternShortageFillText}",
       "补齐后库存 ${totalBeads + shortageBatch.shortageTotal} 个。",
