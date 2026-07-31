@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-31T21:52:24.214Z",
+  "generatedAt": "2026-07-31T22:03:08.928Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-contracts.ts",
-      "sha256": "7bf43c45a3846e6362adf8c3f0d62384983b8ddf25d476a4853416467a9f805c"
+      "sha256": "f197ec0e814a317f134dc3d2dfb8b876d03ebac814f254ad705c7f43add7b8c9"
     },
     {
       "file": "App.tsx",
-      "sha256": "3bde2fe8c6549964fde51338d370ebe381312cd9ef3cae2915881f92ee4496fb"
+      "sha256": "cdb062c327c17c21df0b7a2bc0edfaf883ad9410276255a52b5394e03bd220c4"
     },
     {
       "file": "src/lib/files.ts",
@@ -43,7 +43,7 @@
     {
       "name": "native Excel import uses DocumentPicker",
       "file": "App.tsx",
-      "assertion": "DocumentPicker.getDocumentAsync is lazy-loaded and used in the non-Web Excel import branch",
+      "assertion": "DocumentPicker.getDocumentAsync is lazy-loaded and the non-Web Excel import branch validates the returned asset before parsing",
       "pass": true
     },
     {
@@ -55,7 +55,7 @@
     {
       "name": "native pattern import uses ImagePicker",
       "file": "App.tsx",
-      "assertion": "Pattern import lazy-loads ImagePicker for native devices",
+      "assertion": "Pattern import lazy-loads ImagePicker for native devices and validates the returned image asset before copying",
       "pass": true
     },
     {
@@ -67,7 +67,7 @@
     {
       "name": "native backup import uses DocumentPicker",
       "file": "App.tsx",
-      "assertion": "Backup import lazy-loads DocumentPicker for native ZIP restore",
+      "assertion": "Backup import lazy-loads DocumentPicker for native ZIP restore and validates the returned asset before parsing",
       "pass": true
     },
     {

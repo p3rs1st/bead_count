@@ -607,7 +607,7 @@ const expectedNativeContractChecks = [
   {
     name: "native Excel import uses DocumentPicker",
     file: "App.tsx",
-    assertion: "DocumentPicker.getDocumentAsync is lazy-loaded and used in the non-Web Excel import branch",
+    assertion: "DocumentPicker.getDocumentAsync is lazy-loaded and the non-Web Excel import branch validates the returned asset before parsing",
     pass: true,
   },
   {
@@ -619,7 +619,7 @@ const expectedNativeContractChecks = [
   {
     name: "native pattern import uses ImagePicker",
     file: "App.tsx",
-    assertion: "Pattern import lazy-loads ImagePicker for native devices",
+    assertion: "Pattern import lazy-loads ImagePicker for native devices and validates the returned image asset before copying",
     pass: true,
   },
   {
@@ -631,7 +631,7 @@ const expectedNativeContractChecks = [
   {
     name: "native backup import uses DocumentPicker",
     file: "App.tsx",
-    assertion: "Backup import lazy-loads DocumentPicker for native ZIP restore",
+    assertion: "Backup import lazy-loads DocumentPicker for native ZIP restore and validates the returned asset before parsing",
     pass: true,
   },
   {
@@ -1949,7 +1949,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 34,
+    sourceCheckCount: 37,
   },
   {
     id: "pattern-import",
@@ -1957,7 +1957,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择图纸", "准备图纸", "识别图纸"],
     disabledControl: "选择图片并识别",
     completionFeedback: "识别成功",
-    sourceCheckCount: 28,
+    sourceCheckCount: 29,
   },
   {
     id: "inventory-export",
@@ -1989,7 +1989,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择备份", "解析备份", "还原图纸", "保存数据"],
     disabledControl: "导入完整数据到当前账号",
     completionFeedback: "数据已导入",
-    sourceCheckCount: 25,
+    sourceCheckCount: 26,
   },
   {
     id: "pattern-export",
@@ -2834,7 +2834,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "excel-import-feedback",
-    sourceCheckCount: 20,
+    sourceCheckCount: 22,
     reportEvidenceCount: 2,
     reportCount: 4,
     checkedItemCount: 11,

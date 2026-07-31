@@ -37,6 +37,10 @@ type BrowserFile = {
   fileName: string;
   mimeType: string;
 };
+type PickedAsset = {
+  uri?: string;
+  fileName?: string | null;
+};
 type BatchPreview = {
   deltas: BeadDelta[];
   ignored: number;
@@ -1071,6 +1075,13 @@ const loadPatternStorageTools = () => import('./src/lib/storage');
 const loadRecognitionTools = () => import('./src/lib/patternRecognition');
 const loadDocumentPicker = () => import('expo-document-picker');
 const loadImagePicker = () => import('expo-image-picker');
+const firstPickedAsset = (assets: PickedAsset[] | null | undefined, target: string): PickedAsset & { uri: string } => {
+  const asset = assets?.[0];
+  if (!asset?.uri) {
+    throw new Error(`${target}未返回可读取的文件，请重新选择。`);
+  }
+  return { ...asset, uri: asset.uri };
+};
 const waitForUiPaint = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const patternListTaskYieldInterval = 200;
 const waitForPatternListTaskYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
@@ -2873,7 +2884,7 @@ export default function App() {
           setBusy('解析 Excel');
           await waitForUiPaint();
           await waitForFileStageDelayForTesting();
-          return parseExcelDeltas(file.assets[0].uri);
+          return parseExcelDeltas(firstPickedAsset(file.assets, 'Excel 导入').uri);
         })();
       if (!deltas) {
         return;
@@ -2931,7 +2942,7 @@ export default function App() {
         setBusy('准备图纸');
         await waitForUiPaint();
         await waitForFileStageDelayForTesting();
-        const asset = result.assets[0];
+        const asset = firstPickedAsset(result.assets, '图纸导入');
         const { copyPatternImage } = await loadPatternStorageTools();
         const ext = extensionFromFileName(asset.uri, 'jpg');
         imageUri = await copyPatternImage(asset.uri, ext);
@@ -3524,7 +3535,7 @@ export default function App() {
         setBusy('解析备份');
         await waitForUiPaint();
         await waitForFileStageDelayForTesting();
-        parsedBackup = await parseBackupZip(file.assets[0].uri);
+        parsedBackup = await parseBackupZip(firstPickedAsset(file.assets, '完整备份导入').uri);
       }
       if (!parsedBackup) {
         return;

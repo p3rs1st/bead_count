@@ -58,8 +58,9 @@ const checks = [
   {
     name: "native Excel import uses DocumentPicker",
     file: "App.tsx",
-    assertion: "DocumentPicker.getDocumentAsync is lazy-loaded and used in the non-Web Excel import branch",
-    pass: /const onImportExcel[\s\S]*?isWeb[\s\S]*?const DocumentPicker = await loadDocumentPicker\(\)[\s\S]*?DocumentPicker\.getDocumentAsync[\s\S]*?parseExcelDeltas\(file\.assets\[0\]\.uri\)/.test(appSource),
+    assertion: "DocumentPicker.getDocumentAsync is lazy-loaded and the non-Web Excel import branch validates the returned asset before parsing",
+    pass: /const firstPickedAsset = \(assets: PickedAsset\[\] \| null \| undefined, target: string\): PickedAsset & \{ uri: string \}/.test(appSource) &&
+      /const onImportExcel[\s\S]*?isWeb[\s\S]*?const DocumentPicker = await loadDocumentPicker\(\)[\s\S]*?DocumentPicker\.getDocumentAsync[\s\S]*?parseExcelDeltas\(firstPickedAsset\(file\.assets, 'Excel 导入'\)\.uri\)/.test(appSource),
   },
   {
     name: "web Excel import bypasses Expo FileSystem",
@@ -70,8 +71,8 @@ const checks = [
   {
     name: "native pattern import uses ImagePicker",
     file: "App.tsx",
-    assertion: "Pattern import lazy-loads ImagePicker for native devices",
-    pass: /const ImagePicker = await loadImagePicker\(\)[\s\S]*?ImagePicker\.launchImageLibraryAsync\([\s\S]*?mediaTypes: ImagePicker\.MediaTypeOptions\.Images[\s\S]*?copyPatternImage\(asset\.uri, ext\)/.test(appSource),
+    assertion: "Pattern import lazy-loads ImagePicker for native devices and validates the returned image asset before copying",
+    pass: /const ImagePicker = await loadImagePicker\(\)[\s\S]*?ImagePicker\.launchImageLibraryAsync\([\s\S]*?mediaTypes: ImagePicker\.MediaTypeOptions\.Images[\s\S]*?const asset = firstPickedAsset\(result\.assets, '图纸导入'\)[\s\S]*?copyPatternImage\(asset\.uri, ext\)/.test(appSource),
   },
   {
     name: "web pattern import bypasses Expo image picker",
@@ -82,8 +83,8 @@ const checks = [
   {
     name: "native backup import uses DocumentPicker",
     file: "App.tsx",
-    assertion: "Backup import lazy-loads DocumentPicker for native ZIP restore",
-    pass: /const onImportBackup[\s\S]*?const DocumentPicker = await loadDocumentPicker\(\)[\s\S]*?DocumentPicker\.getDocumentAsync\([\s\S]*?application\/zip[\s\S]*?parseBackupZip\(file\.assets\[0\]\.uri\)/.test(appSource),
+    assertion: "Backup import lazy-loads DocumentPicker for native ZIP restore and validates the returned asset before parsing",
+    pass: /const onImportBackup[\s\S]*?const DocumentPicker = await loadDocumentPicker\(\)[\s\S]*?DocumentPicker\.getDocumentAsync\([\s\S]*?application\/zip[\s\S]*?parseBackupZip\(firstPickedAsset\(file\.assets, '完整备份导入'\)\.uri\)/.test(appSource),
   },
   {
     name: "web backup import bypasses Expo FileSystem",
