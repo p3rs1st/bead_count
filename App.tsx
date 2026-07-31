@@ -1817,6 +1817,7 @@ export default function App() {
   const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;
   const collapseInventoryText = `收起到 ${inventoryListInitialVisibleCount} 色`;
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
+  const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
   const inventorySummaryText = activeData.inventory.length
     ? `当前筛选：${activeInventoryFilterLabel}${hasInventorySearch ? ` · 搜索：${inventorySearchLabel}` : ''} · ${filteredInventory.length} 色 · ${filteredInventoryTotal} 个`
@@ -1950,6 +1951,7 @@ export default function App() {
   const showMorePatternsText = `显示更多 ${Math.min(patternListVisibleBatchSize, hiddenFilteredPatternCount)} 张`;
   const collapsePatternsText = `收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
+  const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
   const filteredPatternCombinedShortage = useMemo(() => {
     return buildFilteredPatternCombinedShortage(filteredPatterns, activeInventoryCountMap, totalBeads);
   }, [activeInventoryCountMap, filteredPatterns, totalBeads]);
@@ -2193,6 +2195,7 @@ export default function App() {
   const showMorePatternDetailText = `显示更多 ${Math.min(patternDetailVisibleBatchSize, hiddenSelectedPatternRowCount)} 色`;
   const collapsePatternDetailText = `收起到 ${patternDetailInitialVisibleCount} 色`;
   const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;
+  const collapsePatternDetailAccessibilityLabel = `收起图纸明细，当前显示 ${visibleSelectedPatternRows.length} 色，收起到 ${patternDetailInitialVisibleCount} 色`;
   const patternDetailUsageText = selectedPatternDetail
     ? `${selectedPatternDetail.colorCount} 色 / ${selectedPatternDetail.total} 个`
     : '';
@@ -2369,6 +2372,7 @@ export default function App() {
   const showMoreAccountsText = `显示更多 ${Math.min(accountListVisibleBatchSize, hiddenFilteredAccountCount)} 个`;
   const collapseAccountsText = `收起到 ${accountListInitialVisibleCount} 个`;
   const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;
+  const collapseAccountsAccessibilityLabel = `收起账号列表，当前显示 ${visibleAccounts.length} 个，收起到 ${accountListInitialVisibleCount} 个`;
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
     const current = stateRef.current;
@@ -4322,7 +4326,7 @@ export default function App() {
                         style={[styles.compactSecondaryButton, isCollapseInventoryDisabled && styles.disabledButton]}
                         disabled={isCollapseInventoryDisabled}
                         accessibilityRole="button"
-                        accessibilityLabel="收起库存列表"
+                        accessibilityLabel={collapseInventoryAccessibilityLabel}
                         accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}
                         onPress={collapseInventoryList}
                       >
@@ -4625,7 +4629,7 @@ export default function App() {
                         style={[styles.compactSecondaryButton, isCollapsePatternsDisabled && styles.disabledButton]}
                         disabled={isCollapsePatternsDisabled}
                         accessibilityRole="button"
-                        accessibilityLabel="收起图纸列表"
+                        accessibilityLabel={collapsePatternsAccessibilityLabel}
                         accessibilityState={{ disabled: isCollapsePatternsDisabled, busy: isBusy }}
                         onPress={collapsePatternList}
                       >
@@ -4961,7 +4965,7 @@ export default function App() {
                         style={[styles.compactSecondaryButton, isCollapseAccountsDisabled && styles.disabledButton]}
                         disabled={isCollapseAccountsDisabled}
                         accessibilityRole="button"
-                        accessibilityLabel="收起账号列表"
+                        accessibilityLabel={collapseAccountsAccessibilityLabel}
                         accessibilityState={{ disabled: isCollapseAccountsDisabled, busy: isBusy }}
                         onPress={collapseAccountList}
                       >
@@ -5164,7 +5168,7 @@ export default function App() {
                       disabled={isCollapsePatternDetailRowsDisabled}
                       accessibilityRole="button"
                       accessibilityState={{ disabled: isCollapsePatternDetailRowsDisabled, busy: isBusy }}
-                      accessibilityLabel="收起图纸明细"
+                      accessibilityLabel={collapsePatternDetailAccessibilityLabel}
                       onPress={resetPatternDetailWindow}
                     >
                       <Text style={[styles.compactSecondaryButtonText, isCollapsePatternDetailRowsDisabled && styles.disabledButtonText]}>
