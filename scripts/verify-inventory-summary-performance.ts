@@ -213,6 +213,7 @@ assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventoryS
 assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const isCollapseInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;", "inventory window show-more label");
+assertIncludes(appSource, "const collapseInventoryText = `收起到 ${inventoryListInitialVisibleCount} 色`;", "inventory window collapse label");
 assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous inventory window reset");
 assertIncludes(appSource, "const inventoryWindowResetKey = [", "synchronous inventory window reset");
 assertIncludes(appSource, "const [appliedInventoryWindowResetKey, setAppliedInventoryWindowResetKey] = useState(inventoryWindowResetKey);", "synchronous inventory window reset");
@@ -240,6 +241,7 @@ assertIncludes(appSource, "{showMoreInventoryText}", "inventory window show-more
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapseInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isCollapseInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "{collapseInventoryText}", "inventory window collapse label");
 assertIncludes(appSource, "isShowMoreInventoryDisabled && styles.disabledButtonText", "precomputed inventory window disabled states");
 assertIncludes(appSource, "isCollapseInventoryDisabled && styles.disabledButtonText", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const preview = await buildBatchPreviewResponsive(batchCodes, batchDelta);", "full responsive batch apply parsing");

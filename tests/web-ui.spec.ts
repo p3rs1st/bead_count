@@ -1172,6 +1172,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await page.getByRole("button", { name: "显示更多库存，剩余 12 色" }).click();
   await expect(inventoryDisplayControls).toContainText("已显示 60 / 60 色");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "收起库存列表" })).toContainText("收起到 48 色");
   await page.getByRole("button", { name: "收起库存列表" }).click();
   await expect(inventoryDisplayControls).toContainText("已显示 48 / 60 色");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toHaveCount(0);
@@ -1201,10 +1202,12 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await page.getByRole("button", { name: "显示更多图纸明细，剩余 6 色" }).click();
   await expect(patternDetailControls).toContainText("已显示 30 / 30 色");
   await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "收起图纸明细" })).toContainText("收起到 24 色");
   await page.getByRole("button", { name: "收起图纸明细" }).click();
   await expect(patternDetailControls).toContainText("已显示 24 / 30 色");
   await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toHaveCount(0);
   await page.getByLabel("关闭图纸明细").click();
+  await expect(page.getByRole("button", { name: "收起图纸列表" })).toContainText("收起到 10 张");
   await page.getByRole("button", { name: "收起图纸列表" }).click();
   await expect(patternDisplayControls).toContainText("已显示 10 / 13 张");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
@@ -1222,6 +1225,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await page.getByRole("button", { name: "显示更多账号，剩余 2 个" }).click();
   await expect(accountDisplayControls).toContainText("已显示 14 / 14 个账号");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "收起账号列表" })).toContainText("收起到 12 个");
   await page.getByRole("button", { name: "收起账号列表" }).click();
   await expect(accountDisplayControls).toContainText("已显示 12 / 14 个账号");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);

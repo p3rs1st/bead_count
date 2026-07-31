@@ -1814,6 +1814,7 @@ export default function App() {
     '色',
   );
   const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;
+  const collapseInventoryText = `收起到 ${inventoryListInitialVisibleCount} 色`;
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
   const inventorySummaryText = activeData.inventory.length
@@ -1938,6 +1939,7 @@ export default function App() {
     '张',
   );
   const showMorePatternsText = `显示更多 ${Math.min(patternListVisibleBatchSize, hiddenFilteredPatternCount)} 张`;
+  const collapsePatternsText = `收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const filteredPatternCombinedShortage = useMemo(() => {
     return buildFilteredPatternCombinedShortage(filteredPatterns, activeInventoryCountMap, totalBeads);
@@ -2181,6 +2183,7 @@ export default function App() {
     )
     : '';
   const showMorePatternDetailText = `显示更多 ${Math.min(patternDetailVisibleBatchSize, hiddenSelectedPatternRowCount)} 色`;
+  const collapsePatternDetailText = `收起到 ${patternDetailInitialVisibleCount} 色`;
   const showMorePatternDetailAccessibilityLabel = `显示更多图纸明细，剩余 ${hiddenSelectedPatternRowCount} 色`;
   const patternDetailUsageText = selectedPatternDetail
     ? `${selectedPatternDetail.colorCount} 色 / ${selectedPatternDetail.total} 个`
@@ -2344,6 +2347,7 @@ export default function App() {
     '个账号',
   );
   const showMoreAccountsText = `显示更多 ${Math.min(accountListVisibleBatchSize, hiddenFilteredAccountCount)} 个`;
+  const collapseAccountsText = `收起到 ${accountListInitialVisibleCount} 个`;
   const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
@@ -4294,7 +4298,7 @@ export default function App() {
                         accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}
                         onPress={collapseInventoryList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isCollapseInventoryDisabled && styles.disabledButtonText]}>收起</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isCollapseInventoryDisabled && styles.disabledButtonText]}>{collapseInventoryText}</Text>
                       </Pressable>
                     ) : null}
                   </View>
@@ -4593,7 +4597,7 @@ export default function App() {
                         accessibilityState={{ disabled: isCollapsePatternsDisabled, busy: isBusy }}
                         onPress={collapsePatternList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isCollapsePatternsDisabled && styles.disabledButtonText]}>收起</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isCollapsePatternsDisabled && styles.disabledButtonText]}>{collapsePatternsText}</Text>
                       </Pressable>
                     ) : null}
                   </View>
@@ -4925,7 +4929,7 @@ export default function App() {
                         accessibilityState={{ disabled: isCollapseAccountsDisabled, busy: isBusy }}
                         onPress={collapseAccountList}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isCollapseAccountsDisabled && styles.disabledButtonText]}>收起</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isCollapseAccountsDisabled && styles.disabledButtonText]}>{collapseAccountsText}</Text>
                       </Pressable>
                     ) : null}
                   </View>
@@ -5127,7 +5131,9 @@ export default function App() {
                       accessibilityLabel="收起图纸明细"
                       onPress={resetPatternDetailWindow}
                     >
-                      <Text style={[styles.compactSecondaryButtonText, isCollapsePatternDetailRowsDisabled && styles.disabledButtonText]}>收起</Text>
+                      <Text style={[styles.compactSecondaryButtonText, isCollapsePatternDetailRowsDisabled && styles.disabledButtonText]}>
+                        {collapsePatternDetailText}
+                      </Text>
                     </Pressable>
                   ) : null}
                 </View>
