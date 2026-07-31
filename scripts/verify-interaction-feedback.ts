@@ -1168,6 +1168,7 @@ const contracts: FeedbackContract[] = [
           "pattern import shows busy live region before image selection completes",
           "pattern import shows preparation and recognition busy phases after fixture selection",
           "pattern name input is read-only while image selection is pending",
+          "pattern search input is read-only while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
           "pattern import button explains selection, preparation, and recognition busy phases",
           "pattern import shows an in-list recognition progress row while image recognition is pending",
