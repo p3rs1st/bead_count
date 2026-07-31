@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T16:51:18.742Z",
+  "generatedAt": "2026-07-31T16:58:48.792Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "efe862df851bebf768750e80f15c7ed81dfe9dd16417af6ff27c1cee3e67a3b3"
+      "sha256": "7c472b1036d3fcfc4ab66cf3484e7d00275dee98c8e4264e54ec63febedc64a5"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b7deb96a9f3dcefbcc58b1762ef8fa365280c9b3516355f0918043170589a63a"
+      "sha256": "9be6b17dc7c3bf0fee143a31993bd4f5ad3885fbbed9d9944a8ba3da766a34e3"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35164,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126842,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -187,7 +187,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 62986,
+      "bytes": 61125,
       "width": 1081,
       "height": 1999
     }
@@ -197,7 +197,7 @@
       "file": "docs/test-cases/ui/desktop-report.json",
       "project": "desktop",
       "kind": "report",
-      "checkedCount": 41,
+      "checkedCount": 42,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 131,
+      "checkedCount": 132,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -305,7 +305,7 @@
       "file": "docs/test-cases/ui/mobile-report.json",
       "project": "mobile",
       "kind": "report",
-      "checkedCount": 41,
+      "checkedCount": 42,
       "hasConsoleErrorsField": true,
       "hasDialogMessagesField": false,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 131,
+      "checkedCount": 132,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -746,7 +746,8 @@
         "checkedItems": [
           "pattern export download failure shows error notice and clears busy state",
           "pattern export download failure preserves active account data snapshot",
-          "pattern export button recovers after download failure"
+          "pattern export button recovers after download failure",
+          "pattern export succeeds after download failure retry"
         ]
       },
       {
@@ -846,7 +847,8 @@
         "checkedItems": [
           "inventory export download failure shows error notice and clears busy state",
           "inventory export download failure preserves active account data snapshot",
-          "inventory export button recovers after download failure"
+          "inventory export button recovers after download failure",
+          "inventory export succeeds after download failure retry"
         ]
       },
       {
@@ -1828,6 +1830,7 @@
           "inventory export completion summarizes exported colors and bead totals",
           "inventory export download failure shows error notice and clears busy state",
           "inventory export button recovers after download failure",
+          "inventory export succeeds after download failure retry",
           "full backup download through UI",
           "full backup downloaded content contains account, inventory, pattern, and image",
           "full backup export completion summarizes inventory and pattern totals",
@@ -1837,6 +1840,7 @@
           "pattern export completion summarizes exported colors and bead totals",
           "pattern export download failure shows error notice and clears busy state",
           "pattern export button recovers after download failure",
+          "pattern export succeeds after download failure retry",
           "web file picker opens from the Excel import button",
           "Excel import button exposes an explicit inventory-delta action label",
           "Excel import format hint explains required columns and signed quantities",

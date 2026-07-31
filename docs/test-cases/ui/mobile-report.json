@@ -33,6 +33,7 @@
     "inventory export download failure shows error notice and clears busy state",
     "inventory export download failure preserves active account data snapshot",
     "inventory export button recovers after download failure",
+    "inventory export succeeds after download failure retry",
     "full backup download through UI",
     "full backup downloaded content contains account, inventory, pattern, and image",
     "full backup export completion summarizes inventory and pattern totals",
@@ -50,7 +51,7 @@
   "consoleErrors": [],
   "downloadContent": {
     "inventoryWorkbook": {
-      "fileName": "bead_inventory_1785516581759.xlsx",
+      "fileName": "bead_inventory_1785517028758.xlsx",
       "rows": [
         {
           "mard": "B2",
@@ -70,7 +71,7 @@
       ]
     },
     "backupZip": {
-      "fileName": "bead_count_backup_1785516581869.zip",
+      "fileName": "bead_count_backup_1785517028868.zip",
       "schema": "bead-count-backup",
       "accountName": "主账号",
       "inventoryCount": 3,
