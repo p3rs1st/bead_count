@@ -2607,6 +2607,7 @@ export default function App() {
   const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';
   const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? '处理中' : '补图纸';
   const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
+  const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
@@ -4058,7 +4059,7 @@ export default function App() {
                   accessibilityState={{ disabled: isBusy, busy: isBusy }}
                   onPress={() => fillCollectionToBatch(collection.id)}
                 >
-                  <Text style={[styles.collectionChipText, isBusy && styles.disabledButtonText]}>{collection.label}</Text>
+                  <Text style={[styles.collectionChipText, isBusy && styles.disabledButtonText]}>{collectionFillActionText(collection.label)}</Text>
                 </Pressable>
               ))}
             </ScrollView>

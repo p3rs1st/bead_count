@@ -1044,6 +1044,8 @@ const busyProtectedActionCoverage = [
       "{item.label} 当前 {item.current} · {item.impactText}",
       "{batchPreview.hiddenImpactSummaryText}",
       "const buildCollectionBatchInputResponsive = async (colors: typeof COLOR_COLLECTIONS[number]['colors']) =>",
+      "const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;",
+      "{collectionFillActionText(collection.label)}",
       "await runBusy('填入色卡', async () =>",
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
       "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');",

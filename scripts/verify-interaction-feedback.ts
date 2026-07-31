@@ -135,6 +135,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     onPressSnippet: "onPress={() => fillCollectionToBatch(collection.id)}",
     handlerSnippets: [
       "const fillCollectionToBatch = async (collectionId: typeof COLOR_COLLECTIONS[number]['id']) => {\n    if (isActionBlockedByBusy())",
+      "const collectionFillActionText = (label: string) => isBusy ? '处理中' : label;",
+      "{collectionFillActionText(collection.label)}",
       "await runBusy('填入色卡', async () =>",
       "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);",
       "notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');",
@@ -715,6 +717,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const busyProgressAccessibilityLabel = busyStatusText;" },
       { file: "App.tsx", snippet: "accessibilityLabel={busyProgressAccessibilityLabel}" },
       { file: "App.tsx", snippet: "{busyStatusText}" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"填入MARD/COCO 221色到批量输入\")).toContainText(\"处理中\");" },
       { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
       { file: "App.tsx", snippet: 'accessibilityRole="progressbar"' },
       { file: "App.tsx", snippet: '<ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />' },

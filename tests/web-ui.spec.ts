@@ -3256,6 +3256,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("填入低库存补货到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("填入低库存补货到批量输入")).toContainText("处理中");
   await expect(page.getByLabel("填入MARD/COCO 221色到批量输入")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("填入MARD/COCO 221色到批量输入")).toContainText("处理中");
   await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toContainText("处理中");
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toHaveAttribute("aria-disabled", "true");
