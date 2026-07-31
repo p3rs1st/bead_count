@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T08:52:28.982Z",
+  "generatedAt": "2026-07-31T09:00:05.869Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "efea231446f4e17a313787d033a71af82e765184159a436ba2d063aef102efd8"
+      "sha256": "694c9d082526b1477b1851d67c0e392eea2bfb71d4dfd2d5043bd8e446b67302"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "acec51e48a0caa46ec3c1799eed9cc7b9bc65f706ea71eb944bfe5c3b394ebad"
+      "sha256": "46e79c64457df0f5134efd878e050efd0517a2ea9f5be1ddbca55a64f6defe41"
     }
   ],
   "contracts": [
@@ -218,6 +218,9 @@
             "single inventory save disables edit controls while local persistence is pending",
             "inventory mutating controls are disabled while a file action is pending",
             "inventory mutating controls explain global busy state",
+            "single inventory apply button is disabled while a file action is pending",
+            "single inventory clear button is disabled while a file action is pending",
+            "batch inventory apply button is disabled while a file action is pending",
             "query action controls explain global busy state",
             "inventory search and target controls explain global busy state",
             "query MARD input is disabled while a file action is pending",

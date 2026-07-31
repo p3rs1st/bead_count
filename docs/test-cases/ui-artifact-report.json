@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T08:52:27.258Z",
+  "generatedAt": "2026-07-31T09:00:04.156Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "3f66765a48497986f4ba9005f0eadbfd7922986b98418d0d191218b957a66514"
+      "sha256": "c9d21e0653e92cbc12d38bdebf73f34f437e327e327d608c95e65a64be780e28"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "acec51e48a0caa46ec3c1799eed9cc7b9bc65f706ea71eb944bfe5c3b394ebad"
+      "sha256": "46e79c64457df0f5134efd878e050efd0517a2ea9f5be1ddbca55a64f6defe41"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34197,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31458,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 126842,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 55,
+      "checkedCount": 58,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 55,
+      "checkedCount": 58,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1070,6 +1070,9 @@
           "inventory edit and query inputs expose explicit purpose labels",
           "inventory mutating controls are disabled while a file action is pending",
           "inventory mutating controls explain global busy state",
+          "single inventory apply button is disabled while a file action is pending",
+          "single inventory clear button is disabled while a file action is pending",
+          "batch inventory apply button is disabled while a file action is pending",
           "query action controls explain global busy state",
           "inventory search and target controls explain global busy state",
           "inventory edit inputs are read-only while a file action is pending",
