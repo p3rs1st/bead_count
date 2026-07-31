@@ -733,6 +733,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "batch inventory save failure keeps rows and restores inventory",
       "batch inventory save failure preserves active account data snapshot",
+      "batch inventory apply button recovers after save failure",
     ],
     reportCount: 2,
   },
@@ -1481,6 +1482,7 @@ const expectedFeatureEntryEvidence = [
       "batch inventory format hint explains per-row and shared quantities",
       "successful batch inventory apply clears rows and shared amount",
       "batch inventory save failure keeps rows and restores inventory",
+      "batch inventory apply button recovers after save failure",
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
       "batch apply notice reports ignored invalid rows",

@@ -124,6 +124,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "batch inventory format hint explains per-row and shared quantities",
     "batch inventory save failure keeps rows and restores inventory",
     "batch inventory save failure preserves active account data snapshot",
+    "batch inventory apply button recovers after save failure",
     "successful batch inventory apply clears rows and shared amount",
     "batch preview summarizes valid rows before applying",
     "batch preview shows ignored invalid rows before applying",
@@ -653,6 +654,7 @@ const completionNoticeCoverage = [
     checkedItems: [
       "batch inventory save failure keeps rows and restores inventory",
       "batch inventory save failure preserves active account data snapshot",
+      "batch inventory apply button recovers after save failure",
     ],
   },
   {
@@ -2186,6 +2188,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "batch inventory format hint explains per-row and shared quantities",
       "successful batch inventory apply clears rows and shared amount",
       "batch inventory save failure keeps rows and restores inventory",
+      "batch inventory apply button recovers after save failure",
       "batch preview summarizes valid rows before applying",
       "batch preview shows ignored invalid rows before applying",
       "batch apply notice reports ignored invalid rows",

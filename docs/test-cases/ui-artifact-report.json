@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T14:56:04.370Z",
+  "generatedAt": "2026-07-31T15:03:19.249Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "e918e2e6bfc9ecd76823c33457170f6b17ff3aceb1fc9ab8be6c93341c8c8038"
+      "sha256": "a6fd8ed42b0e7a459c5ef23478db2034a18de3e584d86ea394e36be2764f8abf"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f75056823e64e2b348930e757c17cdcf23d09141d13649e4a8156ce7d233ef72"
+      "sha256": "158949fd19556201a972699f325955836a9340a594f0d0e916a258fa7ce7850c"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34197,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 30997,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 77509,
+      "bytes": 78358,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 128,
+      "checkedCount": 129,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 128,
+      "checkedCount": 129,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -506,7 +506,8 @@
         "reportCount": 2,
         "checkedItems": [
           "batch inventory save failure keeps rows and restores inventory",
-          "batch inventory save failure preserves active account data snapshot"
+          "batch inventory save failure preserves active account data snapshot",
+          "batch inventory apply button recovers after save failure"
         ]
       },
       {
@@ -1442,6 +1443,7 @@
           "batch inventory format hint explains per-row and shared quantities",
           "successful batch inventory apply clears rows and shared amount",
           "batch inventory save failure keeps rows and restores inventory",
+          "batch inventory apply button recovers after save failure",
           "batch preview summarizes valid rows before applying",
           "batch preview shows ignored invalid rows before applying",
           "batch apply notice reports ignored invalid rows",

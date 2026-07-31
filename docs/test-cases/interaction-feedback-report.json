@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T14:56:06.073Z",
+  "generatedAt": "2026-07-31T15:03:20.960Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "fd7514c7de28f948def756c80051b51befc17215946b3adfdecd3009566edeba"
+      "sha256": "9a6e056aeb7b4e5d0ff8894b3d73061d83d1970dbd559c66d61626dbaeac0c3d"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f75056823e64e2b348930e757c17cdcf23d09141d13649e4a8156ce7d233ef72"
+      "sha256": "158949fd19556201a972699f325955836a9340a594f0d0e916a258fa7ce7850c"
     }
   ],
   "contracts": [
@@ -180,7 +180,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 82,
+      "sourceCheckCount": 83,
       "reportEvidence": [
         {
           "reports": [
@@ -196,6 +196,7 @@
             "single inventory clear closes pending color suggestions",
             "batch inventory save failure keeps rows and restores inventory",
             "batch inventory save failure preserves active account data snapshot",
+            "batch inventory apply button recovers after save failure",
             "single inventory unmatched MARD clears stale COCO code",
             "single inventory unmatched COCO clears stale MARD code",
             "successful batch inventory apply clears rows and shared amount",

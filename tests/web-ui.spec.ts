@@ -1431,6 +1431,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchCodesInput(page)).toHaveValue("B2 F08\nC5 H07");
   await expect(batchDeltaInput(page)).toHaveValue("10");
   await expect(batchCodesInput(page)).toBeEditable();
+  await expect(page.getByLabel("应用批量库存")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("默认账号 · 2 色 · 25 个")).toBeVisible();
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBatchInventorySaveFailure);
   await page.evaluate(() => {
@@ -2113,6 +2114,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch inventory format hint explains per-row and shared quantities",
         "batch inventory save failure keeps rows and restores inventory",
         "batch inventory save failure preserves active account data snapshot",
+        "batch inventory apply button recovers after save failure",
         "successful batch inventory apply clears rows and shared amount",
         "batch preview summarizes valid rows before applying",
         "batch preview shows ignored invalid rows before applying",
