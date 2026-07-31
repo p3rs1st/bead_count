@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T18:17:33.228Z",
+  "generatedAt": "2026-07-31T18:28:03.246Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d5f8a509f92e1acf93e9698baadea87b829a816293e07dbb45709550252552e1"
+      "sha256": "f5b35f7c4922d8f63292ae8691570c2edd8b0b45c665a8d4cf2428bd457d4b4f"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "77c70250a521c7b2a7fe46f163b424b1f005edd034a8fbe2acddf77876314777"
+      "sha256": "b34633a4aeda27a652b4e71f81778986e88f2be1d733c33a657d696569beca70"
     }
   ],
   "contracts": [
@@ -319,6 +319,7 @@
             "pattern import save failure preserves active account data snapshot",
             "pattern import button recovers after save failure",
             "pattern import succeeds after save failure retry",
+            "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
             "invalid pattern image shows failure notice and clears busy state",
             "invalid pattern image preserves active account data snapshot",
             "invalid pattern image import button recovers after failure",
@@ -333,6 +334,8 @@
           ],
           "checkedItems": [
             "visible completion notice after real WebP pattern import",
+            "fallback grid-color recognition completes when no trusted labeled color table is found",
+            "grid-color recognition note states no trusted labeled color table was used",
             "real WebP import completion notice shows recognition method",
             "real WebP import completion notice summarizes recognized color and bead totals"
           ],

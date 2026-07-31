@@ -1208,6 +1208,7 @@ const contracts: FeedbackContract[] = [
           "pattern import save failure preserves active account data snapshot",
           "pattern import button recovers after save failure",
           "pattern import succeeds after save failure retry",
+          "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
           "invalid pattern image shows failure notice and clears busy state",
           "invalid pattern image preserves active account data snapshot",
           "invalid pattern image import button recovers after failure",
@@ -1218,6 +1219,8 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-real-pattern-import-report.json", "mobile-real-pattern-import-report.json"],
         checkedItems: [
           "visible completion notice after real WebP pattern import",
+          "fallback grid-color recognition completes when no trusted labeled color table is found",
+          "grid-color recognition note states no trusted labeled color table was used",
           "real WebP import completion notice shows recognition method",
           "real WebP import completion notice summarizes recognized color and bead totals",
         ],

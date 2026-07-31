@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T18:17:31.466Z",
+  "generatedAt": "2026-07-31T18:28:01.525Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c90eebbb2520d6b63c89fd0c554a93073f0f60d9bb8098678b47272e505c680e"
+      "sha256": "1aac69d241ce8e747020e8bdb71b8f5b498d2d1078ec857553008a80699c5330"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "77c70250a521c7b2a7fe46f163b424b1f005edd034a8fbe2acddf77876314777"
+      "sha256": "b34633a4aeda27a652b4e71f81778986e88f2be1d733c33a657d696569beca70"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35164,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 463801,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -793,7 +793,8 @@
         "checkedItems": [
           "visible completion notice after pattern image import",
           "pattern import completion notice shows recognition method",
-          "pattern import completion notice summarizes recognized color and bead totals"
+          "pattern import completion notice summarizes recognized color and bead totals",
+          "legend-usage recognition note states the labeled color table took priority over grid-color estimation"
         ]
       },
       {
@@ -836,6 +837,8 @@
         "reportCount": 2,
         "checkedItems": [
           "visible completion notice after real WebP pattern import",
+          "fallback grid-color recognition completes when no trusted labeled color table is found",
+          "grid-color recognition note states no trusted labeled color table was used",
           "real WebP import completion notice shows recognition method",
           "real WebP import completion notice summarizes recognized color and bead totals"
         ]

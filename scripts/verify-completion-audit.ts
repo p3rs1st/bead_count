@@ -957,6 +957,7 @@ const expectedCompletionNoticeEvidence = [
       "visible completion notice after pattern image import",
       "pattern import completion notice shows recognition method",
       "pattern import completion notice summarizes recognized color and bead totals",
+      "legend-usage recognition note states the labeled color table took priority over grid-color estimation",
     ],
     reportCount: 2,
   },
@@ -990,6 +991,8 @@ const expectedCompletionNoticeEvidence = [
     reports: ["desktop-real-pattern-import-report.json", "mobile-real-pattern-import-report.json"],
     checkedItems: [
       "visible completion notice after real WebP pattern import",
+      "fallback grid-color recognition completes when no trusted labeled color table is found",
+      "grid-color recognition note states no trusted labeled color table was used",
       "real WebP import completion notice shows recognition method",
       "real WebP import completion notice summarizes recognized color and bead totals",
     ],
@@ -10086,7 +10089,8 @@ const checklist: ChecklistItem[] = [
       "scripts/verify-core.ts verifies grid-color-count on a generated grid fixture",
       "scripts/verify-core.ts verifies grid-color-count on a non-29px rectangular grid fixture using detected grid lines",
       "scripts/verify-core.ts verifies grid-color-count keeps a one-cell rare color and a single-color grid",
-      "tests/web-ui.spec.ts verifies fallback grid-color recognition note on the downloaded WebP fixture",
+      "tests/web-ui.spec.ts verifies the labeled color table priority note on generated legend imports",
+      "tests/web-ui.spec.ts verifies fallback grid-color recognition note when no trusted labeled color table is found on the downloaded WebP fixture",
       "tests/web-ui.spec.ts verifies the real WebP detail header shows the grid-color method and persisted total bead count",
       "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP recognition Playwright tests",
     ],
@@ -10104,7 +10108,7 @@ const checklist: ChecklistItem[] = [
     requirement: "显示识别方式",
     evidence: [
       "App.tsx renders recognition method explanation, pattern detail method headers, and pattern detail recognition notes",
-      "tests/web-ui.spec.ts verifies legend-usage and grid-color method labels in detail views",
+      "tests/web-ui.spec.ts verifies legend-usage and grid-color method labels plus priority/fallback notes in detail views",
       "docs/test-cases/web-ui-run-report.json records fresh generated JPEG and real WebP detail-view tests",
     ],
     artifacts: ["App.tsx", "tests/web-ui.spec.ts", "docs/test-cases/web-ui-run-report.json", "docs/test-cases/ui/desktop-pattern-import-report.json"],
@@ -10913,6 +10917,14 @@ assert(
 assert(
   /real WebP detail header shows grid-color method and persisted total bead count/.test(webTestSource),
   "real WebP detail header method coverage is missing from the Web UI test",
+);
+assert(
+  /legend-usage recognition note states the labeled color table took priority over grid-color estimation/.test(webTestSource),
+  "legend-usage priority note coverage is missing from the Web UI test",
+);
+assert(
+  /grid-color recognition note states no trusted labeled color table was used/.test(webTestSource),
+  "grid-color fallback note coverage is missing from the Web UI test",
 );
 
 const requiredExportedSourceSnapshotKeys = [
