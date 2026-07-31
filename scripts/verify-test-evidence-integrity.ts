@@ -37,6 +37,20 @@ const allowedInvalidSignatureEvidenceFiles = [
   "docs/test-cases/ui/web-invalid-backup.zip",
 ] as const;
 const allowedInvalidSignatureEvidenceFileSet = new Set<string>(allowedInvalidSignatureEvidenceFiles);
+const expectedCountsByExtension = {
+  ".err": 10,
+  ".jpg": 7,
+  ".json": 77,
+  ".log": 8,
+  ".md": 2,
+  ".pid": 8,
+  ".png": 28,
+  ".sh": 1,
+  ".txt": 180,
+  ".webp": 1,
+  ".xlsx": 3,
+  ".zip": 8,
+} as const;
 const textDecoder = new TextDecoder("utf-8", { fatal: true });
 
 const sha256Buffer = (buffer: Buffer) => createHash("sha256").update(buffer).digest("hex");
@@ -130,13 +144,16 @@ assert.deepEqual(
   "only named negative fixtures may skip signature validation",
 );
 
-assert(evidenceFiles.length >= 300, "saved test evidence should include the broad generated/native/Web artifact set");
-assert((countsByExtension[".json"] ?? 0) >= 60, "test evidence should include generated JSON reports");
-assert((countsByExtension[".png"] ?? 0) >= 20, "test evidence should include saved Web/native screenshots");
-assert((countsByExtension[".zip"] ?? 0) >= 8, "test evidence should include backup ZIP fixtures");
-assert((countsByExtension[".xlsx"] ?? 0) >= 3, "test evidence should include Excel fixtures");
-assert((countsByExtension[".jpg"] ?? 0) >= 6, "test evidence should include generated pattern JPG fixtures");
-assert((countsByExtension[".webp"] ?? 0) >= 1, "test evidence should include the downloaded WebP pattern fixture");
+assert.equal(
+  evidenceFiles.length,
+  Object.values(expectedCountsByExtension).reduce((total, count) => total + count, 0),
+  "saved test evidence file count changed unexpectedly",
+);
+assert.deepEqual(
+  countsByExtension,
+  expectedCountsByExtension,
+  "saved test evidence extension matrix changed unexpectedly",
+);
 
 const report = {
   generatedAt: new Date().toISOString(),
