@@ -1729,6 +1729,7 @@ const expectedFeatureEntryEvidence = [
       "pattern rollback confirmation previews restored inventory",
       "pattern rollback confirm button is disabled while local persistence is pending",
       "pattern rollback cancel closes confirmation without changing inventory",
+      "pattern rollback cancel button is disabled while local persistence is pending",
       "pattern rollback completion summarizes restored colors and bead totals",
       "pattern deducted summary clears after rollback",
       "pattern deducted summary caps long lists and summarizes hidden deducted colors",

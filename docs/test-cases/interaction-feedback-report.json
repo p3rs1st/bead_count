@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T12:54:23.646Z",
+  "generatedAt": "2026-07-31T13:01:09.149Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "dbd0a383530ca427c92fc819868007b3b3f669895e8b13dd95519d3405af18e4"
+      "sha256": "f352c1a880909566ef5f8a1f91b582ccda1906efd0605f95e110678e0d992834"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "acbac24a945fab3be2c5d57026a1490e6abdcb7e2497c3f7f801dc1cdfaf0008"
+      "sha256": "8ffeabd35f56e89feb32f717b8d6256d036150306e05a7a4206a16313562db0b"
     }
   ],
   "contracts": [
@@ -457,6 +457,7 @@
             "available pattern action buttons explain global busy state",
             "pattern rollback shows busy state while local persistence is pending",
             "pattern rollback confirm button is disabled while local persistence is pending",
+            "pattern rollback cancel button is disabled while local persistence is pending",
             "pattern rollback cancel explains save busy state",
             "pattern delete shows busy state while local persistence is pending",
             "pattern delete confirm button is disabled while local persistence is pending",
@@ -836,6 +837,7 @@
             "pattern rollback shows busy state while local persistence is pending",
             "pattern rollback confirm button is disabled while local persistence is pending",
             "pattern rollback confirm button explains save busy state",
+            "pattern rollback cancel button is disabled while local persistence is pending",
             "pattern rollback completion summarizes restored colors and bead totals"
           ],
           "reportCount": 2
