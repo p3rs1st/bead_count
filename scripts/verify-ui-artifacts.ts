@@ -545,6 +545,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern name input exposes an explicit purpose label",
     "pattern name input is read-only while image selection is pending",
     "pattern search input is read-only while image selection is pending",
+    "pattern name clear button is disabled while image selection is pending",
     "pattern import button is disabled while the file picker is pending",
     "pattern import button explains selection, preparation, and recognition busy phases",
     "pattern import busy state is checked through the explicit image-recognition action label",

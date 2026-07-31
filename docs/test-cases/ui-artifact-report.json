@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T10:27:33.291Z",
+  "generatedAt": "2026-07-31T10:52:33.948Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "37c7c1d4cad9dfae758b73cbf1d0c9b5f0d27fc79da85a50bba3ef8a4d71b9ad"
+      "sha256": "ad2229896d9ce220ff2492e985d9e9094a2a0589712f7598f7a107188665b0e1"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "55a56bb6412ff680ade1b13f4533e44aac1984f67698cb399000f9f65ed441ed"
+      "sha256": "3c94002b0499942ed19f5e771d6ba78896068c7c1dcefb8703ee6058f4982ed3"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27214,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 78,
+      "checkedCount": 79,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 78,
+      "checkedCount": 79,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1118,6 +1118,7 @@
           "pattern name input exposes an explicit purpose label",
           "pattern name input is read-only while image selection is pending",
           "pattern search input is read-only while image selection is pending",
+          "pattern name clear button is disabled while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
           "pattern import button explains selection, preparation, and recognition busy phases",
           "pattern import busy state is checked through the explicit image-recognition action label",
