@@ -852,6 +852,16 @@ const expectedNativeManualRunbookDraftEvidenceCoverage = {
     caseSpecificEvidenceCount: 1,
   },
 } as const;
+const expectedManualNativeEvidenceCounts = {
+  "native-pattern-generated-grid": 30,
+  "native-pattern-downloaded-webp": 30,
+  "native-excel-import": 32,
+  "native-backup-import": 30,
+  "native-export-share-sheets": 30,
+  "native-runtime-responsiveness": 31,
+  "native-zoom-gesture": 30,
+  "human-visual-review": 29,
+} as const;
 const expectedNativeManualExecutionQueueCaseMatrix = {
   "native-pattern-generated-grid": {
     category: "native-pattern-import",
@@ -10713,6 +10723,11 @@ assert.equal(
 for (const caseId of expectedNativeDeviceCaseIds) {
   assert(manualEvidenceCaseIds.has(caseId), `manual/native evidence counts are missing required case: ${caseId}`);
 }
+assert.deepEqual(
+  manualPlanReport.results.evidenceCounts,
+  expectedManualNativeEvidenceCounts,
+  "manual/native result evidence count matrix changed unexpectedly",
+);
 const manualRunbookCaseIds = new Set(nativeManualRunbookReport.caseCoverage.map((manualCase) => manualCase.id));
 const manualDraftCoverageCaseIds = new Set(nativeManualRunbookReport.draft.evidenceCoverage.map((draftCase) => draftCase.id));
 for (const caseId of expectedNativeDeviceCaseIds) {
@@ -10736,7 +10751,11 @@ if (!manualPlanReport.manualCompletionAchieved) {
       `${caseId} manual/native blocker evidence count must match result evidence count`,
     );
     assert.equal(blocker.evidence.length, blocker.evidenceCount, `${caseId} manual/native blocker evidence list is stale`);
-    assert(blocker.evidenceCount >= 3, `${caseId} manual/native blocker must retain saved evidence paths`);
+    assert.equal(
+      blocker.evidenceCount,
+      expectedManualNativeEvidenceCounts[caseId],
+      `${caseId} manual/native blocker saved evidence count changed unexpectedly`,
+    );
     for (const evidencePath of blocker.evidence) {
       assert(isRepoRelativePath(evidencePath), `${caseId} manual/native blocker evidence path must be repo-relative`);
       assert(fileExists(evidencePath), `${caseId} manual/native blocker evidence is missing: ${evidencePath}`);
@@ -10749,7 +10768,11 @@ assert.equal(
   "manual/native plan report must include evidence counts for every required case",
 );
 for (const [caseId, evidenceCount] of Object.entries(manualPlanReport.results.evidenceCounts)) {
-  assert(evidenceCount >= 3, `${caseId} must retain saved evidence paths`);
+  assert.equal(
+    evidenceCount,
+    expectedManualNativeEvidenceCounts[caseId as keyof typeof expectedManualNativeEvidenceCounts],
+    `${caseId} saved evidence count changed unexpectedly`,
+  );
 }
 assert.equal(manualPlanNegativeReport.passed, true, "manual negative verification report must pass");
 const requiredManualNegativeCases = [
