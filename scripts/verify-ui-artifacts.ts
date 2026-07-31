@@ -750,6 +750,7 @@ const completionNoticeCoverage = [
     checkedItems: [
       "account delete save failure keeps confirmation open and restores account list",
       "account delete save failure preserves active account data snapshot",
+      "account delete controls recover after save failure",
     ],
   },
   {
