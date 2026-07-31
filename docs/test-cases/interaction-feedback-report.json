@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T11:12:26.590Z",
+  "generatedAt": "2026-07-31T11:19:21.146Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "88f39deb42639a02b40eafbcdfc2d8fc30002bbf54f327d871ab8ecb779ccc91"
+      "sha256": "5d0240e56f890c327bc589e097b1e5f309e2c8b2270dbfd59c90c826f23aad69"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "631998c1ac9333a8c053f3700ec5273244d12e5850a04e03f6b119b8256878d2"
+      "sha256": "4e895f6dd108e83ccdf72ef59c861a8350d041c0b08e58e6892d28abdfb64cd7"
     }
   ],
   "contracts": [
@@ -331,6 +331,7 @@
             "pattern import button explains selection, preparation, and recognition busy phases",
             "filtered pattern shortage fill button is disabled while image selection is pending",
             "pattern anomaly filter button is disabled while image selection is pending",
+            "busy pattern anomaly filter does not change the active pattern list",
             "pattern import shows an in-list recognition progress row while image recognition is pending"
           ],
           "reportCount": 2

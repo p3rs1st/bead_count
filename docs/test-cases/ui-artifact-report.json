@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T11:12:24.892Z",
+  "generatedAt": "2026-07-31T11:19:19.432Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "cef7483a13c82617fbaada7d6afb11538ad170d11f5e5542966945c3de67dc90"
+      "sha256": "5a5b880587a7b90c557c5539a836648a8310dc4c9de960d3e284ea4daf68c89f"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "631998c1ac9333a8c053f3700ec5273244d12e5850a04e03f6b119b8256878d2"
+      "sha256": "4e895f6dd108e83ccdf72ef59c861a8350d041c0b08e58e6892d28abdfb64cd7"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35160,
+      "bytes": 35164,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30997,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 82,
+      "checkedCount": 83,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 82,
+      "checkedCount": 83,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1127,6 +1127,7 @@
           "pattern filters are disabled while image selection is pending",
           "filtered pattern shortage fill button is disabled while image selection is pending",
           "pattern anomaly filter button is disabled while image selection is pending",
+          "busy pattern anomaly filter does not change the active pattern list",
           "busy pattern filters do not change the active pattern list",
           "notice dismissal is disabled while a long action is pending",
           "busy notice dismissal does not hide the existing operation notice",

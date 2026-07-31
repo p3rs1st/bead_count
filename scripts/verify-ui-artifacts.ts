@@ -554,6 +554,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern filters are disabled while image selection is pending",
     "filtered pattern shortage fill button is disabled while image selection is pending",
     "pattern anomaly filter button is disabled while image selection is pending",
+    "busy pattern anomaly filter does not change the active pattern list",
     "busy pattern filters do not change the active pattern list",
     "notice dismissal is disabled while a long action is pending",
     "busy notice dismissal does not hide the existing operation notice",
