@@ -2554,6 +2554,10 @@ export default function App() {
   const queryPatternDemandFillText = queryColor && !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';
   const isQueryClearDisabled = !hasQueryInput || isBusy;
   const isBatchActionDisabled = !hasBatchInput || isBusy;
+  const singleApplyActionText = hasSingleEditInput ? '应用' : '待输入';
+  const singleClearActionText = hasSingleEditInput ? '清空' : '无内容';
+  const batchApplyActionText = hasBatchInput ? '批量应用' : '待输入';
+  const batchResetActionText = hasBatchInput ? '重置' : '无内容';
   const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
@@ -3855,7 +3859,7 @@ export default function App() {
                 accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={onSingleApply}
               >
-                <Text style={[styles.primaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>应用</Text>
+                <Text style={[styles.primaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>{singleApplyActionText}</Text>
               </Pressable>
               <Pressable
                 style={[styles.compactSecondaryButton, isSingleEditActionDisabled && styles.disabledButton]}
@@ -3865,7 +3869,7 @@ export default function App() {
                 accessibilityState={{ disabled: isSingleEditActionDisabled, busy: isBusy }}
                 onPress={clearSingleEditInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>清空</Text>
+                <Text style={[styles.compactSecondaryButtonText, isSingleEditActionDisabled && styles.disabledButtonText]}>{singleClearActionText}</Text>
               </Pressable>
             </View>
             {singlePreview ? (
@@ -4079,7 +4083,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={onBatchApply}
               >
-                <Text style={[styles.primaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>批量应用</Text>
+                <Text style={[styles.primaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>{batchApplyActionText}</Text>
               </Pressable>
               <Pressable
                 style={[styles.compactSecondaryButton, isBatchActionDisabled && styles.disabledButton]}
@@ -4089,7 +4093,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}
                 onPress={resetBatchInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>重置</Text>
+                <Text style={[styles.compactSecondaryButtonText, isBatchActionDisabled && styles.disabledButtonText]}>{batchResetActionText}</Text>
               </Pressable>
             </View>
             <Pressable

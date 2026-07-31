@@ -1250,7 +1250,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchFormatHint).toContainText("每行填写 MARD、COCO 和数量");
   await expect(batchFormatHint).toContainText("共享数量留空时使用每行数量");
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用单色库存")).toContainText("待输入");
+  await expect(singleClearButton).toContainText("无内容");
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用批量库存")).toContainText("待输入");
+  await expect(batchResetButton).toContainText("无内容");
 
   await singleMardInput.fill("F");
   await expect(page.getByText("mard 色号")).toBeVisible();
@@ -1275,7 +1279,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await replaceInputValue(singleDeltaInput, "25");
   await expect(page.getByLabel("单色预览")).toContainText("M F2 / C C02 · 当前 0 · 变化 +25 → 25");
   await expect(page.getByLabel("单色预览")).toContainText("库存总数 0 → 25");
+  await expect(page.getByLabel("应用单色库存")).toContainText("应用");
   await expect(singleClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(singleClearButton).toContainText("清空");
   await singleClearButton.click();
   await expect(operationNotice(page)).toContainText("单色编辑已清空");
   await expect(operationNotice(page)).toContainText("已清空 MARD、COCO 和数量。");
@@ -1286,6 +1292,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(singleClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用单色库存")).toContainText("待输入");
+  await expect(singleClearButton).toContainText("无内容");
   await page.getByLabel("关闭操作通知").click();
   await expect(operationNotice(page)).toHaveCount(0);
   await replaceInputValue(singleMardInput, "F2");
@@ -1632,7 +1640,9 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("库存总数 45 → 36");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("M A1 / C E02 当前 0 · -3 · 实际 +0 → 0");
   await expect(page.getByLabel("批量库存影响明细")).toContainText("还有 218 种将在应用后更新，合计 -654 · 实际 -9");
+  await expect(page.getByLabel("应用批量库存")).toContainText("批量应用");
   await expect(batchResetButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(batchResetButton).toContainText("重置");
   await singleDeltaInput.click();
   await singleMardInput.click();
   await singleMardInput.fill("F");
@@ -1644,6 +1654,8 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByText("mard 色号")).toHaveCount(0);
   await expect(batchResetButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用批量库存")).toContainText("待输入");
+  await expect(batchResetButton).toContainText("无内容");
 
   await page.getByPlaceholder("mard").nth(1).fill("");
   await page.getByPlaceholder("coco").nth(1).fill("");
