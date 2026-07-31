@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T13:33:50.880Z",
+  "generatedAt": "2026-07-31T13:41:33.454Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "004d06855c0a5a7e680fc0c78f39bb11438ba09673995c7dad300317c0874fbf"
+      "sha256": "11701bf4a016a138dce19053f97789b8a7141b96f7684653282895b557423520"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ebbe9abc37acd9348c023342440b5aca75034e011c74629ca934a1019aa7c582"
+      "sha256": "5ac08f00e5409dccf71b36abd32a327bf374ff6fb6a5f968aa2d709cbd572055"
     }
   ],
   "contracts": [
@@ -132,6 +132,7 @@
             "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill button is disabled while local persistence is pending",
             "pattern detail shortage fill button explains generation busy state during pattern save",
+            "pattern rollback button is disabled while local persistence is pending",
             "pattern rollback button explains global busy state during pattern save",
             "pattern export button explains global busy state during pattern save",
             "pattern delete button explains global busy state during pattern save",
@@ -459,6 +460,7 @@
             "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill button is disabled while local persistence is pending",
             "pattern detail shortage fill button explains generation busy state during pattern save",
+            "pattern rollback button is disabled while local persistence is pending",
             "pattern rollback button explains global busy state during pattern save",
             "pattern export button explains global busy state during pattern save",
             "pattern delete button explains global busy state during pattern save",
