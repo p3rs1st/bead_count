@@ -419,6 +419,20 @@ const expectedTestEvidenceCountsByExtension = {
   ".xlsx": 3,
   ".zip": 8,
 } as const;
+const expectedAllowedEmptyEvidenceFiles = [
+  "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-start-server.txt",
+  "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-adb-start-server.txt",
+  "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-screencap-initial.err",
+  "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-adb-start-server.txt",
+  "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-screencap-initial.err",
+  "docs/test-cases/native-runtime-headless-quick-ui-capture/android-api35-headless-quick-ui-capture-uiautomator-status.txt",
+  "docs/test-cases/native-runtime-headless-recommended-ui-probe/android-api35-headless-recommended-ui-probe-adb-start-server.txt",
+  "docs/test-cases/native-runtime-headless-ui-smoke/android-api35-headless-ui-smoke-adb-start-server.txt",
+  "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-err-tail.txt",
+  "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe-err-tail.txt",
+  "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator-wipe.err",
+  "docs/test-cases/native-runtime-optimized-direct-start/android-api35-optimized-direct-start-emulator.err",
+] as const;
 const expectedDisabledStateConsistencySourceSnapshotFiles = [
   "scripts/verify-disabled-state-consistency.ts",
   "App.tsx",
@@ -5194,9 +5208,10 @@ assert.deepEqual(
   actualAllowedEmptyEvidenceFiles,
   "test evidence integrity report allowed empty files must match listed file metadata",
 );
-assert(
-  testEvidenceIntegrityReport.allowedEmptyFiles.length >= 10,
-  "test evidence integrity report must record known zero-output native command captures",
+assert.deepEqual(
+  testEvidenceIntegrityReport.allowedEmptyFiles,
+  [...expectedAllowedEmptyEvidenceFiles],
+  "test evidence integrity report allowed empty file list changed unexpectedly",
 );
 assert(
   testEvidenceIntegrityReport.files.every((file) => file.bytes > 0 || file.allowedEmpty),
