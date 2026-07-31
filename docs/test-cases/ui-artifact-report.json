@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T01:05:04.413Z",
+  "generatedAt": "2026-07-31T01:17:04.240Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6340417c86e67587f6e640d9f07dda90baff89b0f97164dfe1e8a596b4031672"
+      "sha256": "e5174fa6a1162d46fd6b41a8518e49c0f4d830d42b65d2dbbf24a6bc28080813"
     },
     {
       "file": "App.tsx",
-      "sha256": "6d4a394d8f90d4f6b7fb4ce57a469679496072869b9b611904639a832a18c1f0"
+      "sha256": "a51617e6b025257fbe45061d8ff51fd09c7c57f1f6188aad79de8f9c2d34160a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "63d48b49645bc6ea48ce7b21c9a2e6a4281307f6d6af293275c0b53a52bcdc6d"
+      "sha256": "3c9d663e50b29bcd35692699b0c8074a485d9caa415be9b889b8775884998b41"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 33203,
+      "bytes": 35298,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34197,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31017,
+      "bytes": 31478,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29330,
+      "bytes": 29329,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27483,
+      "bytes": 26993,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 68477,
+      "bytes": 76866,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 82563,
+      "bytes": 81838,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 95,
+      "checkedCount": 96,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -251,7 +251,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun-report.json",
       "project": "desktop",
       "kind": "pattern-rerun-report",
-      "checkedCount": 9,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 95,
+      "checkedCount": 96,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -359,7 +359,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun-report.json",
       "project": "mobile",
       "kind": "pattern-rerun-report",
-      "checkedCount": 9,
+      "checkedCount": 10,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -745,11 +745,12 @@
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
+          "recognizing pattern action buttons explain pending recognition",
           "pattern re-recognition completion notice summarizes recognized color count",
           "pattern re-recognition completion notice shows recognition method",
           "pattern re-recognition completion notice summarizes recognized bead total",
           "pattern re-recognition updates the method label, bead count, and detail note",
-          "deducted pattern disables re-recognition until rollback"
+          "deducted pattern disables re-recognition until rollback and labels it as already deducted"
         ]
       },
       {
@@ -1029,7 +1030,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 178
+        "sourceCheckCount": 190
       },
       {
         "id": "account-mutating-actions",
@@ -1629,11 +1630,12 @@
           "pattern action and delete confirmation dialogs expose stable labels",
           "pattern detail modal exposes a stable label",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
+          "available pattern action buttons show their active labels",
           "available pattern enables deduct and disables rollback",
           "pattern deduct completion summarizes affected colors and bead totals",
           "pattern list shows deducted impact summary after normal deduct",
           "account list shows deducted pattern totals after pattern deduct",
-          "deducted pattern disables repeat deduct and enables rollback",
+          "deducted pattern disables repeat deduct and rerun while enabling rollback",
           "pattern rollback confirmation previews restored inventory",
           "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback completion summarizes restored colors and bead totals",
@@ -1655,11 +1657,12 @@
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
+          "recognizing pattern action buttons explain pending recognition",
           "pattern re-recognition completion notice summarizes recognized color count",
           "pattern re-recognition completion notice shows recognition method",
           "pattern re-recognition completion notice summarizes recognized bead total",
           "pattern re-recognition updates the method label, bead count, and detail note",
-          "deducted pattern disables re-recognition until rollback"
+          "deducted pattern disables re-recognition until rollback and labels it as already deducted"
         ],
         "screenshotCount": 4,
         "reportCount": 6
@@ -1718,7 +1721,7 @@
           "backup import completion summarizes imported inventory and pattern totals",
           "backup import completion names target account and merged totals",
           "backup import save failure restores account data and clears busy state",
-          "backup import with missing pattern image keeps pattern and reports image recovery warning",
+          "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
           "dirty backup import filters invalid pattern beads and empty patterns"
         ],

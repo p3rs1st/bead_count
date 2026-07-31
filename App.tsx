@@ -1894,8 +1894,12 @@ export default function App() {
       const canDeduct = canDeductPattern(pattern);
       const canRollback = canRollbackPattern(pattern);
       const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
-      const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : '扣减';
+      const patternInspectActionText = canInspect ? '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';
+      const patternZoomActionText = pattern.imageUri ? '放大' : '无图片';
+      const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? '重识别' : '无图片';
+      const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? '扣减' : '待识别';
       const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';
+      const patternExportActionText = canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
       return {
         pattern,
         cardSummary,
@@ -1903,8 +1907,12 @@ export default function App() {
         canDeduct,
         canRollback,
         canRerunRecognition,
+        patternInspectActionText,
+        patternZoomActionText,
+        patternRerunActionText,
         patternDeductActionText,
         patternRollbackActionText,
+        patternExportActionText,
         isInspectDisabled: !canInspect || isBusy,
         isZoomDisabled: !pattern.imageUri || isBusy,
         isRerunRecognitionDisabled: !canRerunRecognition || isBusy,
@@ -4460,8 +4468,12 @@ export default function App() {
                     isRollbackDisabled,
                     isPatternExportDisabled,
                     isPatternDeleteDisabled,
+                    patternInspectActionText,
+                    patternZoomActionText,
+                    patternRerunActionText,
                     patternDeductActionText,
                     patternRollbackActionText,
+                    patternExportActionText,
                     deductedSummaryText,
                     patternSearchMatchText,
                     statusMetaText,
@@ -4516,7 +4528,7 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 明细`}
                             onPress={() => openSelectedPattern(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isInspectDisabled && styles.disabledButtonText]}>明细</Text>
+                            <Text style={[styles.smallButtonText, isInspectDisabled && styles.disabledButtonText]}>{patternInspectActionText}</Text>
                           </Pressable>
                           <Pressable
                             style={[styles.smallButton, styles.patternActionButton, isZoomDisabled && styles.disabledButton]}
@@ -4526,7 +4538,7 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 放大`}
                             onPress={() => openZoomedPattern(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isZoomDisabled && styles.disabledButtonText]}>放大</Text>
+                            <Text style={[styles.smallButtonText, isZoomDisabled && styles.disabledButtonText]}>{patternZoomActionText}</Text>
                           </Pressable>
                           <Pressable
                             style={[styles.smallButton, styles.patternActionButton, isRerunRecognitionDisabled && styles.disabledButton]}
@@ -4536,7 +4548,7 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 重新识别`}
                             onPress={() => rerunPatternRecognition(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isRerunRecognitionDisabled && styles.disabledButtonText]}>重识别</Text>
+                            <Text style={[styles.smallButtonText, isRerunRecognitionDisabled && styles.disabledButtonText]}>{patternRerunActionText}</Text>
                           </Pressable>
                           <Pressable
                             style={[styles.smallButton, styles.patternActionButton, isDeductDisabled && styles.disabledButton]}
@@ -4566,7 +4578,7 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 导出`}
                             onPress={() => onExportPattern(pattern)}
                           >
-                            <Text style={[styles.smallButtonText, isPatternExportDisabled && styles.disabledButtonText]}>导出</Text>
+                            <Text style={[styles.smallButtonText, isPatternExportDisabled && styles.disabledButtonText]}>{patternExportActionText}</Text>
                           </Pressable>
                           <Pressable
                             style={[styles.dangerSmallButton, styles.patternActionButton, isPatternDeleteDisabled && styles.disabledButton]}

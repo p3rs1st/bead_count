@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T01:05:06.129Z",
+  "generatedAt": "2026-07-31T01:17:05.943Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "13e2c91ed2a017c3c9f2dfa340e6ca6d59abf02d09c788f5f4f05c1d0e0589f3"
+      "sha256": "dc789910ed5468a3b39837ee6115aa9352bfbc538f9b61502580719aeed445fb"
     },
     {
       "file": "App.tsx",
-      "sha256": "6d4a394d8f90d4f6b7fb4ce57a469679496072869b9b611904639a832a18c1f0"
+      "sha256": "a51617e6b025257fbe45061d8ff51fd09c7c57f1f6188aad79de8f9c2d34160a"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "63d48b49645bc6ea48ce7b21c9a2e6a4281307f6d6af293275c0b53a52bcdc6d"
+      "sha256": "3c9d663e50b29bcd35692699b0c8074a485d9caa415be9b889b8775884998b41"
     }
   ],
   "contracts": [
@@ -105,6 +105,7 @@
           ],
           "checkedItems": [
             "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "available pattern action buttons show their active labels",
             "pattern rollback shows busy state while local persistence is pending",
             "pattern delete shows busy state while local persistence is pending"
           ],
@@ -301,7 +302,7 @@
             "incompatible backup manifest shows failure notice and preserves account data",
             "incomplete backup manifest shows failure notice and preserves account data",
             "invalid backup imports preserve active account data snapshot",
-            "backup import with missing pattern image keeps pattern and reports image recovery warning",
+            "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
             "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
             "dirty backup import filters invalid pattern beads and empty patterns"
           ],
@@ -334,7 +335,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 92,
+      "sourceCheckCount": 100,
       "reportEvidence": [
         {
           "reports": [
@@ -690,10 +691,11 @@
           ],
           "checkedItems": [
             "pattern re-recognition shows busy progress and an in-list recognition progress row",
+            "recognizing pattern action buttons explain pending recognition",
             "pattern re-recognition completion notice summarizes recognized color count",
             "pattern re-recognition completion notice shows recognition method",
             "pattern re-recognition updates the method label, bead count, and detail note",
-            "deducted pattern disables re-recognition until rollback"
+            "deducted pattern disables re-recognition until rollback and labels it as already deducted"
           ],
           "reportCount": 2
         }

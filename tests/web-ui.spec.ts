@@ -2820,6 +2820,9 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
   await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
+  await expect(page.getByLabel("库存充足图纸 明细")).toContainText("待识别");
+  await expect(page.getByLabel("库存充足图纸 扣减")).toContainText("待识别");
+  await expect(page.getByLabel("库存充足图纸 导出")).toContainText("待识别");
   await expect(operationNotice(page)).toContainText("库存充足图纸 重新识别成功");
   await expect(operationNotice(page)).toContainText("识别方式：色号栏");
   await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
@@ -2837,6 +2840,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 重新识别")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 重新识别")).toContainText("已扣减");
   await page.getByLabel("库存充足图纸 重新识别").click({ force: true });
   await expect(operationNotice(page)).not.toContainText("重新识别成功");
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
@@ -2855,12 +2859,13 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
         "available pattern exposes a re-recognition action",
         "pattern re-recognition reuses the saved image without opening the file picker",
         "pattern re-recognition shows busy progress and an in-list recognition progress row",
+        "recognizing pattern action buttons explain pending recognition",
         "pattern re-recognition completion notice summarizes recognized color count",
         "pattern re-recognition completion notice shows recognition method",
         "pattern re-recognition completion notice summarizes recognized bead total",
         "pattern re-recognition updates the method label, bead count, and detail note",
         "pattern re-recognition keeps the pattern available for normal deduct",
-        "deducted pattern disables re-recognition until rollback",
+        "deducted pattern disables re-recognition until rollback and labels it as already deducted",
       ],
       dialogMessages,
     }, null, 2)}\n`,
@@ -2970,6 +2975,9 @@ test("full backup import merges inventory and patterns into the active web accou
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("缺图备份图纸")).toBeVisible();
   await expect(page.getByLabel("缺图备份图纸 放大")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("缺图备份图纸 放大")).toContainText("无图片");
+  await expect(page.getByLabel("缺图备份图纸 重新识别")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("缺图备份图纸 重新识别")).toContainText("无图片");
   await page.getByLabel("缺图备份图纸 明细").click();
   await expect(page.getByText("缺图备份导入测试图纸。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07")).toBeVisible();
@@ -3048,7 +3056,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "backup import completion names target account and merged totals",
         "backup import save failure restores account data and clears busy state",
         "backup import save failure preserves active account data snapshot",
-        "backup import with missing pattern image keeps pattern and reports image recovery warning",
+        "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
         "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
         "dirty backup import filters invalid pattern beads and empty patterns",
         "source account remains isolated after importing into the backup account",
@@ -3468,6 +3476,10 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 扣减")).toContainText("扣减");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toContainText("无需回退");
+  await expect(page.getByLabel("库存充足图纸 明细")).toContainText("明细");
+  await expect(page.getByLabel("库存充足图纸 放大")).toContainText("放大");
+  await expect(page.getByLabel("库存充足图纸 重新识别")).toContainText("重识别");
+  await expect(page.getByLabel("库存充足图纸 导出")).toContainText("导出");
   await expect(page.getByRole("button", { name: "显示全部图纸" })).toContainText("全部 2");
   await expect(page.getByRole("button", { name: "显示可开工图纸" })).toContainText("可开工 1");
   await expect(page.getByRole("button", { name: "显示需补货图纸" })).toContainText("需补货 1");
@@ -3644,6 +3656,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 扣减")).toContainText("已扣减");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toContainText("回退");
+  await expect(page.getByLabel("库存充足图纸 重新识别")).toContainText("已扣减");
   await expect(page.getByRole("button", { name: "显示已扣减图纸" })).toContainText("已扣减 1");
   await page.getByRole("button", { name: "显示已扣减图纸" }).click();
   await expect(patternFilterSummary).toContainText("当前筛选：已扣减 · 1 张 · 总用量 20 个");
@@ -3965,7 +3978,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern action cancel is disabled while local persistence is pending",
         "pattern detail and zoom entry points are disabled while local persistence is pending",
-        "deducted pattern disables repeat deduct and enables rollback",
+        "available pattern action buttons show their active labels",
+        "deducted pattern disables repeat deduct and rerun while enabling rollback",
         "pattern rollback through UI",
         "pattern rollback confirmation previews restored inventory",
         "pattern rollback cancel closes confirmation without changing inventory",
