@@ -4796,8 +4796,16 @@ assert(
   ),
   "account summary performance limitation must keep native runtime gap explicit",
 );
-assert(uiArtifactReport.screenshots.length >= 18, "UI artifact report does not include all expected screenshots");
-assert(uiArtifactReport.reports.length >= 18, "UI artifact report does not include all expected reports");
+assert.equal(
+  uiArtifactReport.screenshots.length,
+  expectedUiScreenshotIds.length,
+  "UI artifact report screenshot count changed unexpectedly",
+);
+assert.equal(
+  uiArtifactReport.reports.length,
+  expectedUiReportIds.length,
+  "UI artifact report report count changed unexpectedly",
+);
 assertSourceSnapshotsCurrent(
   "UI artifact report",
   uiArtifactReport.sourceSnapshots,
@@ -5229,7 +5237,11 @@ assert(
   /does not replace native screen review or final human visual judgment/.test(designSystemReport.limitation),
   "design system limitation must keep native/manual visual gap explicit",
 );
-assert(visualReviewReport.screenshots.length >= 18, "visual review report does not include all expected screenshots");
+assert.equal(
+  visualReviewReport.screenshots.length,
+  expectedUiScreenshotIds.length,
+  "visual review report screenshot count changed unexpectedly",
+);
 assertSourceSnapshotsCurrent(
   "visual review report",
   visualReviewReport.sourceSnapshots,
