@@ -223,6 +223,13 @@ const codeMatchesSearch = (code: string, search: string, normalize: (value: stri
 const describeDeltaImpact = (deltas: BeadDelta[]) =>
   `${deltas.length} 色、${deltas.reduce((sum, delta) => sum + Math.abs(delta.delta), 0)} 个拼豆`;
 
+const describeInventoryDeltaRecordCount = (deltas: BeadDelta[]) => {
+  const colorCount = new Set(deltas.map((delta) =>
+    `${normalizeMardCode(delta.mard)}::${normalizeCocoCode(delta.coco)}`,
+  )).size;
+  return `${colorCount} 种拼豆${colorCount === deltas.length ? '' : `（${deltas.length} 条记录）`}`;
+};
+
 const describeDeductedDeltas = (deltas: BeadDelta[] = []) => {
   if (!deltas.length) {
     return '没有记录扣减明细';
@@ -2514,7 +2521,7 @@ export default function App() {
       };
     });
     const totalDelta = nextTotal - previousTotal;
-    notify(title, `已处理 ${deltas.length} 种拼豆，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);
+    notify(title, `已处理 ${describeInventoryDeltaRecordCount(deltas)}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);
   };
 
   const onSingleApply = async () => {

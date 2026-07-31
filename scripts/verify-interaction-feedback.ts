@@ -974,7 +974,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "detail ? `请填写 MARD 或 COCO，并填写非 0 整数数量。${detail}` : '请填写 MARD 或 COCO，并填写非 0 整数数量。'" },
       { file: "App.tsx", snippet: "const totalInventoryBeads = (inventory: AccountData['inventory']) =>" },
       { file: "App.tsx", snippet: "const formatSignedCount = (value: number) =>" },
-      { file: "App.tsx", snippet: "notify(title, `已处理 ${deltas.length} 种拼豆，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);" },
+      { file: "App.tsx", snippet: "notify(title, `已处理 ${describeInventoryDeltaRecordCount(deltas)}，库存总数 ${previousTotal} → ${nextTotal}（${formatSignedCount(totalDelta)}）。${detail ?? ''}`);" },
       { file: "App.tsx", snippet: "const buildCollectionBatchInputResponsive = async (colors: typeof COLOR_COLLECTIONS[number]['colors']) =>" },
       { file: "App.tsx", snippet: "await runBusy('填入色卡', async () =>" },
       { file: "App.tsx", snippet: "const batchCodes = await buildCollectionBatchInputResponsive(collection.colors);" },

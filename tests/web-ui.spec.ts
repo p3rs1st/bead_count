@@ -2119,6 +2119,20 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(batchDeltaInput(page)).toHaveValue("");
   await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +34");
 
+  const longBatchRows = Array.from({ length: 301 }, () => "F2 C02 1").join("\n");
+  await batchCodesInput(page).fill(longBatchRows);
+  await batchDeltaInput(page).fill("");
+  await expect(page.getByLabel("批量预览")).toContainText("将处理 1 种，合计 +300");
+  await expect(page.getByLabel("批量预览")).toContainText("预览仅统计前 300 行，还有 1 行会在应用时完整解析。");
+  await expect(page.getByLabel("批量预览")).toContainText("库存总数 2 → 302");
+  await expect(page.getByLabel("批量库存影响明细")).toContainText("M F2 / C C02 当前 0 · +300 → 300");
+  await page.getByLabel("应用批量库存").click();
+  await expect(operationNotice(page)).toContainText("批量库存已更新");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆（301 条记录），库存总数 2 → 303（+301）。");
+  await expect(page.getByText("长需求账号 · 2 色 · 303 个")).toBeVisible();
+  await expect(batchCodesInput(page)).toHaveValue("");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-direct-actions.png`),
     fullPage: true,
@@ -2210,6 +2224,8 @@ test("single and batch inventory edits plus account creation work from UI contro
         "batch preview caps long impact lists and summarizes hidden impact totals",
         "batch preview hidden impact summary shows actual clamped total when deductions exceed stock",
         "batch preview hides impact rows when there are no valid deltas",
+        "batch preview truncates very long input with visible full-apply notice",
+        "batch apply fully parses rows beyond the preview window",
         "inventory swatch fills single-edit inputs",
         "inventory swatch selection closes pending color suggestions",
         "inventory swatch selection notice includes current stock",
