@@ -1033,6 +1033,8 @@ const contracts: FeedbackContract[] = [
           "inventory mutating controls explain global busy state",
           "query action controls explain global busy state",
           "inventory search and target controls explain global busy state",
+          "query MARD input is disabled while a file action is pending",
+          "query COCO input is disabled while a file action is pending",
           "pattern setup controls explain global busy state",
         ],
       },

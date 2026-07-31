@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T08:37:59.676Z",
+  "generatedAt": "2026-07-31T08:45:15.079Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "7185f6f04fe65c258ee043a1edfa2be168ab043f89e1062c064576eea3cd97c0"
+      "sha256": "894a88468e9cf174b2de567137ae841e48adaab4f88363fac050dbfcc1cb4a99"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bb074fede8b59e1743a4557725e8be32d33b10be54b6ba298226ca896df3486b"
+      "sha256": "b5d2cde4d80b406844155d1f83785b9fefc7238ce6335ce3a0cd09a4fd26a887"
     }
   ],
   "contracts": [
@@ -220,6 +220,8 @@
             "inventory mutating controls explain global busy state",
             "query action controls explain global busy state",
             "inventory search and target controls explain global busy state",
+            "query MARD input is disabled while a file action is pending",
+            "query COCO input is disabled while a file action is pending",
             "pattern setup controls explain global busy state"
           ],
           "reportCount": 2
