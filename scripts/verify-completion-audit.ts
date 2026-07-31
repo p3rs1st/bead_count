@@ -1156,6 +1156,7 @@ const expectedBusyInteractionReportEvidence = [
       "backup import shows busy live region before file selection completes",
       "backup import disables data action buttons while the file picker is pending",
       "backup import and export buttons explain selection, import, and blocked busy phases",
+      "backup export button explains global busy state during backup import",
       "data overview low-stock fill explains global busy state",
       "backup import disables access to other tabs while the file picker is pending",
       "pattern import shows busy live region before image selection completes",

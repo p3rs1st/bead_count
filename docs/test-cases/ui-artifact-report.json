@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T05:46:12.416Z",
+  "generatedAt": "2026-07-31T05:52:46.411Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "668a09f00d78db3098092bdce7ec7c9f0907ddf140c60c455c40787c4fbcfccf"
+      "sha256": "d7fde32b4b41cc98dca4cbca2f17de19e0f6303aee38d3248d4c5941b39ba8ed"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "863a389ba4feb6faaa2453f71f4efa33584ba0c296091dd8350906b05d6cf349"
+      "sha256": "9b450625159f37b5615415c5ccfd66ea651d64484b104633dea0e857fe9fdc8f"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35160,
+      "bytes": 35164,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27695,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 70298,
+      "bytes": 72386,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 48,
+      "checkedCount": 49,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 48,
+      "checkedCount": 49,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1083,6 +1083,7 @@
           "backup import shows busy live region before file selection completes",
           "backup import disables data action buttons while the file picker is pending",
           "backup import and export buttons explain selection, import, and blocked busy phases",
+          "backup export button explains global busy state during backup import",
           "data overview low-stock fill explains global busy state",
           "backup import disables access to other tabs while the file picker is pending",
           "pattern import shows busy live region before image selection completes",

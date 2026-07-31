@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T05:46:14.150Z",
+  "generatedAt": "2026-07-31T05:52:48.096Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6d59c51147902ef72d2e2c0b96a4aa073ce6c0173abe8e72b76cb33d749bdec1"
+      "sha256": "5d0512b1349324c1cd191c30529a49fa67a4eab8e9b43f244ff589c059abfccf"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "863a389ba4feb6faaa2453f71f4efa33584ba0c296091dd8350906b05d6cf349"
+      "sha256": "9b450625159f37b5615415c5ccfd66ea651d64484b104633dea0e857fe9fdc8f"
     }
   ],
   "contracts": [
@@ -308,7 +308,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 38,
+      "sourceCheckCount": 39,
       "reportEvidence": [
         {
           "reports": [
@@ -351,7 +351,8 @@
             "backup import shows busy live region before file selection completes",
             "backup import shows parsing sanitize restore and save busy phases after fixture selection",
             "backup import disables data action buttons while the file picker is pending",
-            "backup import and export buttons explain selection, import, and blocked busy phases"
+            "backup import and export buttons explain selection, import, and blocked busy phases",
+            "backup export button explains global busy state during backup import"
           ],
           "reportCount": 2
         }

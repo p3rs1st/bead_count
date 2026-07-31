@@ -3299,6 +3299,7 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByText("数据", { exact: true }).click();
   const backupImportButton = page.getByRole("button", { name: "导入完整数据备份到当前账号" });
   const inventoryExportButton = page.getByRole("button", { name: "导出当前账号库存 Excel" });
+  const backupExportButton = page.getByRole("button", { name: "导出当前账号完整数据备份" });
   const dataLowStockFillButton = page.getByRole("button", { name: "从数据概览填入低库存补货到批量输入" });
   const backupChooserPromise = page.waitForEvent("filechooser");
   await backupImportButton.click();
@@ -3307,6 +3308,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(backupImportButton).toContainText("选择中");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
   await expect(inventoryExportButton).toContainText("处理中");
+  await expect(backupExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(backupExportButton).toContainText("处理中");
   await expect(dataLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(dataLowStockFillButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
@@ -3417,6 +3420,7 @@ test("busy states disable long-action controls before file selection completes",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
         "backup import and export buttons explain selection, import, and blocked busy phases",
+        "backup export button explains global busy state during backup import",
         "data overview low-stock fill explains global busy state",
         "backup import disables access to other tabs while the file picker is pending",
         "pattern import shows busy live region before image selection completes",
