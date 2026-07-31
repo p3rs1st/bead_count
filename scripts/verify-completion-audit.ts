@@ -972,6 +972,16 @@ const expectedNativeManualCaptureCommandsSourceSnapshotFiles = [
   "scripts/verify-native-manual-capture-commands.ts",
   "docs/test-cases/native-manual-execution-queue-report.json",
 ] as const;
+const expectedNativeManualCaptureCommandAssertions = [
+  "generated shell script preserves every native/manual capture command in queue order",
+  "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
+  "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
+  "generated shell script preflights every matched command before adb-backed execution",
+  "generated shell script can run execution preflight without adb capture",
+  "generated shell script fails fast when filters match zero capture commands",
+  "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
+  "generated shell script preserves required CAPTURE_VIDEO=1 commands",
+] as const;
 const expectedNativeManualExecutionQueueNegativeSourceSnapshotFiles = [
   "scripts/verify-native-manual-execution-queue-negative.ts",
   "scripts/verify-native-manual-execution-queue.ts",
@@ -9400,29 +9410,10 @@ assert(
 for (const command of nativeManualExecutionQueueReport.allCaptureCommands) {
   assert(nativeManualCaptureCommandScript.includes(command), `native manual capture command script is missing queue command: ${command}`);
 }
-assert(
-  nativeManualCaptureCommandsReport.assertions.includes(
-    "generated shell script preserves every native/manual capture command in queue order",
-  ) &&
-    nativeManualCaptureCommandsReport.assertions.includes(
-      "generated shell script defaults to dry-run mode unless RUN_NATIVE_CAPTURE_COMMANDS=1 is set",
-    ) &&
-    nativeManualCaptureCommandsReport.assertions.includes(
-      "generated shell script can filter by CAPTURE_CASE_ID or CAPTURE_LABEL_FILTER without editing commands",
-    ) &&
-    nativeManualCaptureCommandsReport.assertions.includes(
-      "generated shell script preflights every matched command before adb-backed execution",
-    ) &&
-    nativeManualCaptureCommandsReport.assertions.includes(
-      "generated shell script can run execution preflight without adb capture",
-    ) &&
-    nativeManualCaptureCommandsReport.assertions.includes(
-      "generated shell script fails fast when filters match zero capture commands",
-    ) &&
-    nativeManualCaptureCommandsReport.assertions.includes(
-      "generated shell script keeps manual-native-results.json and completion-evidence boundaries explicit",
-    ),
-  "native manual capture command report must keep command-order, dry-run, filtering, preflight, zero-match, and completion-boundary assertions",
+assert.deepEqual(
+  nativeManualCaptureCommandsReport.assertions,
+  [...expectedNativeManualCaptureCommandAssertions],
+  "native manual capture command assertion list changed unexpectedly",
 );
 assert(
   /does not execute adb capture/.test(nativeManualCaptureCommandsReport.limitation) &&
