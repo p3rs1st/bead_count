@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T17:31:30.991Z",
+  "generatedAt": "2026-07-31T17:38:57.639Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "563c76cf608587f12ca85060fb7931fef8cbc15fea1d05e8e070f448c25b9d35"
+      "sha256": "56ea823240281caef70ae05d1a133d636bb752b57e702be911516f0aaa524639"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "dd06d6465329c2523c57eda8398f3379588029627025cdc12e76d1dddd55221e"
+      "sha256": "12523b9fc1f195559ab242d1eac9e54fe4fcbaf04fad5d3a7570acafd83b6975"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31458,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 132,
+      "checkedCount": 135,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 132,
+      "checkedCount": 135,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -708,7 +708,8 @@
           "pattern deduct save failure keeps action dialog and restores inventory",
           "pattern deduct save failure preserves active account data snapshot",
           "pattern deduct controls recover after save failure",
-          "pattern deduct cancel works after save failure"
+          "pattern deduct cancel works after save failure",
+          "pattern deduct succeeds after save failure retry"
         ]
       },
       {
@@ -723,7 +724,8 @@
           "pattern rollback save failure keeps deducted state and inventory",
           "pattern rollback save failure preserves active account data snapshot",
           "pattern rollback controls recover after save failure",
-          "pattern rollback cancel works after save failure"
+          "pattern rollback cancel works after save failure",
+          "pattern rollback succeeds after save failure retry"
         ]
       },
       {
@@ -738,7 +740,8 @@
           "pattern delete save failure keeps confirmation open and restores pattern list",
           "pattern delete save failure preserves active account data snapshot",
           "pattern delete controls recover after save failure",
-          "pattern delete cancel works after save failure"
+          "pattern delete cancel works after save failure",
+          "pattern delete succeeds after save failure retry"
         ]
       },
       {
@@ -1767,6 +1770,7 @@
           "deducted pattern disables repeat deduct and rerun while enabling rollback",
           "pattern deduct controls recover after save failure",
           "pattern deduct cancel works after save failure",
+          "pattern deduct succeeds after save failure retry",
           "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern action cancel button is disabled while local persistence is pending",
           "pattern rollback confirmation previews restored inventory",
@@ -1774,6 +1778,7 @@
           "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback controls recover after save failure",
           "pattern rollback cancel works after save failure",
+          "pattern rollback succeeds after save failure retry",
           "pattern rollback cancel button is disabled while local persistence is pending",
           "pattern rollback completion summarizes restored colors and bead totals",
           "pattern deducted summary clears after rollback",
@@ -1796,6 +1801,7 @@
           "pattern delete confirmation previews removed usage and unchanged inventory",
           "pattern delete controls recover after save failure",
           "pattern delete cancel works after save failure",
+          "pattern delete succeeds after save failure retry",
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",

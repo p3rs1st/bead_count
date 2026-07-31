@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T17:31:32.714Z",
+  "generatedAt": "2026-07-31T17:38:59.363Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "0a8d69a9e2e98726eb713013079a61eb38a0599e882e6fa78b971a411007a339"
+      "sha256": "b0144ce7ab88346424b66357900f171c6cf0094307ebd46b7752ee3443da3cc8"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "dd06d6465329c2523c57eda8398f3379588029627025cdc12e76d1dddd55221e"
+      "sha256": "12523b9fc1f195559ab242d1eac9e54fe4fcbaf04fad5d3a7570acafd83b6975"
     }
   ],
   "contracts": [
@@ -422,7 +422,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 168,
+      "sourceCheckCount": 171,
       "reportEvidence": [
         {
           "reports": [
@@ -463,6 +463,7 @@
             "pattern deduct save failure preserves active account data snapshot",
             "pattern deduct controls recover after save failure",
             "pattern deduct cancel works after save failure",
+            "pattern deduct succeeds after save failure retry",
             "force pattern deduct button is disabled while local persistence is pending",
             "force pattern deduct dialog explains save busy state",
             "pattern rollback completion summarizes restored colors and bead totals",
@@ -470,11 +471,13 @@
             "pattern rollback save failure preserves active account data snapshot",
             "pattern rollback controls recover after save failure",
             "pattern rollback cancel works after save failure",
+            "pattern rollback succeeds after save failure retry",
             "pattern rollback confirm button explains save busy state",
             "pattern delete save failure keeps confirmation open and restores pattern list",
             "pattern delete save failure preserves active account data snapshot",
             "pattern delete controls recover after save failure",
             "pattern delete cancel works after save failure",
+            "pattern delete succeeds after save failure retry",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern deduct confirm button is disabled while local persistence is pending",
             "pattern action cancel button is disabled while local persistence is pending",
@@ -822,6 +825,7 @@
             "pattern deduct shows busy state while local persistence is pending",
             "pattern deduct confirm button is disabled while local persistence is pending",
             "pattern action cancel button is disabled while local persistence is pending",
+            "pattern deduct succeeds after save failure retry",
             "pattern deduct completion summarizes affected colors and bead totals",
             "pattern deduct dialog labels disabled normal deduct while shortages remain"
           ],
@@ -888,6 +892,7 @@
             "pattern rollback confirm button is disabled while local persistence is pending",
             "pattern rollback confirm button explains save busy state",
             "pattern rollback cancel button is disabled while local persistence is pending",
+            "pattern rollback succeeds after save failure retry",
             "pattern rollback completion summarizes restored colors and bead totals"
           ],
           "reportCount": 2
@@ -945,6 +950,7 @@
             "pattern delete confirm button is disabled while local persistence is pending",
             "pattern delete confirm button explains save busy state",
             "pattern delete cancel button is disabled while local persistence is pending",
+            "pattern delete succeeds after save failure retry",
             "pattern delete completion summarizes removed usage and unchanged inventory"
           ],
           "reportCount": 2
