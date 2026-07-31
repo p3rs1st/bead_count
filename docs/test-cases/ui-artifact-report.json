@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T12:33:13.941Z",
+  "generatedAt": "2026-07-31T12:40:46.690Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "463fc90738e3ce2e38db497f776e509b9d78b7ddcc602a5a1f2d9d6dc26f7b15"
+      "sha256": "fa631060302bf504b3eaa9aa4df0df61ed07c1a2add89d3a5b4ed9b4c3c82b3b"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bb2e41aa02e186cf3c35bf274cb3b03a5499dad132c1c40fa98284c5cac0cc4f"
+      "sha256": "38371300530c205f9ce5e2beb5b501ace49ed950b2c793b391039ffcb4473674"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30987,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 77509,
+      "bytes": 78358,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 126,
+      "checkedCount": 127,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 126,
+      "checkedCount": 127,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1499,6 +1499,7 @@
           "account creation controls explain save busy state",
           "account creation button is disabled while local persistence is pending",
           "new account name input is disabled during account creation save",
+          "new account name clear button is disabled while account creation save is pending",
           "new account name clear button explains save busy state",
           "blank account creation keeps create action disabled with a reason label",
           "new account name input can be cleared after save failure",

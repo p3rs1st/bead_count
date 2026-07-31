@@ -1502,6 +1502,7 @@ const contracts: FeedbackContract[] = [
           "account creation controls explain save busy state",
           "account creation button is disabled while local persistence is pending",
           "new account name input is disabled during account creation save",
+          "new account name clear button is disabled while account creation save is pending",
           "new account name clear button explains save busy state",
           "account switch save failure keeps active account and transient inputs",
           "account switch save failure preserves active account data snapshot",

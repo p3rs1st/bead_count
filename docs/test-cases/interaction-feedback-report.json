@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T12:33:15.655Z",
+  "generatedAt": "2026-07-31T12:40:48.416Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "7fe955f008563ff7082c72e1a77b7318ce79c0770c3927c4eb53434aa09eded5"
+      "sha256": "377e6b8718cd3aecb0b633928eaa1786847b856e89bb03cffdbd341aaf1b2f25"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bb2e41aa02e186cf3c35bf274cb3b03a5499dad132c1c40fa98284c5cac0cc4f"
+      "sha256": "38371300530c205f9ce5e2beb5b501ace49ed950b2c793b391039ffcb4473674"
     }
   ],
   "contracts": [
@@ -481,6 +481,7 @@
             "account creation controls explain save busy state",
             "account creation button is disabled while local persistence is pending",
             "new account name input is disabled during account creation save",
+            "new account name clear button is disabled while account creation save is pending",
             "new account name clear button explains save busy state",
             "account switch save failure keeps active account and transient inputs",
             "account switch save failure preserves active account data snapshot",
