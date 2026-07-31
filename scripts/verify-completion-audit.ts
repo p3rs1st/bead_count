@@ -881,6 +881,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "pattern rollback save failure keeps deducted state and inventory",
       "pattern rollback save failure preserves active account data snapshot",
+      "pattern rollback controls recover after save failure",
     ],
     reportCount: 2,
   },
@@ -1741,6 +1742,7 @@ const expectedFeatureEntryEvidence = [
       "pattern rollback confirmation previews restored inventory",
       "pattern rollback confirm button is disabled while local persistence is pending",
       "pattern rollback cancel closes confirmation without changing inventory",
+      "pattern rollback controls recover after save failure",
       "pattern rollback cancel button is disabled while local persistence is pending",
       "pattern rollback completion summarizes restored colors and bead totals",
       "pattern deducted summary clears after rollback",

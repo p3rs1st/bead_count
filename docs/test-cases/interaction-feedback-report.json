@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T14:26:10.249Z",
+  "generatedAt": "2026-07-31T14:33:18.288Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "56e03483f2f940a6e8e04bf0f32f7186027987c99bb7b3667dffda8a19422137"
+      "sha256": "68599115604de796eaab1ce34a922661bdd25f88fdd3dbf21c55368d0c03bbb6"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5dd0883ae55ca3db38bc3b50f24470516dba405d910560b096fe20463a79b24d"
+      "sha256": "e9cc1e960277b4f8df4ef4321e183300c3f347757244467a43e5a4096d27bcc6"
     }
   ],
   "contracts": [
@@ -410,7 +410,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 155,
+      "sourceCheckCount": 156,
       "reportEvidence": [
         {
           "reports": [
@@ -449,6 +449,7 @@
             "pattern rollback completion summarizes restored colors and bead totals",
             "pattern rollback save failure keeps deducted state and inventory",
             "pattern rollback save failure preserves active account data snapshot",
+            "pattern rollback controls recover after save failure",
             "pattern rollback confirm button explains save busy state",
             "pattern delete save failure keeps confirmation open and restores pattern list",
             "pattern delete save failure preserves active account data snapshot",
