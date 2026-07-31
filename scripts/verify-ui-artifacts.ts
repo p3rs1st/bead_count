@@ -1091,6 +1091,9 @@ const busyProtectedActionCoverage = [
       "accessibilityLabel={accessibilityLabel}",
       "{mardLabel}",
       "{cocoLabel}",
+      "const inventoryCellStatusText = isBusy ? '处理中' : '';",
+      "{inventoryCellStatusText}",
+      "styles.inventoryCellStatusText",
       "待输入",
       "无内容",
     ],
@@ -2037,9 +2040,11 @@ const inventorySearchMatchCoverage = {
     "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;",
     "const inventorySearchClearActionText = hasInventorySearch ? isBusy ? '处理中' : '清空' : '无内容';",
     "return { item, backgroundColor, textColor, inventorySearchMatchText, codeLabel, mardLabel, cocoLabel, accessibilityLabel };",
+    "const inventoryCellStatusText = isBusy ? '处理中' : '';",
     "{visibleInventoryCells.map(({ item, backgroundColor, textColor, inventorySearchMatchText, mardLabel, cocoLabel, accessibilityLabel }) => (",
     "{inventorySearchClearActionText}",
     "styles.inventorySearchMatchText",
+    "styles.inventoryCellStatusText",
   ],
 } as const;
 

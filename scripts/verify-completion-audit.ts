@@ -1081,7 +1081,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["保存库存", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "批量应用",
     completionFeedback: "库存已更新",
-    sourceCheckCount: 125,
+    sourceCheckCount: 128,
   },
   {
     id: "backup-export",
@@ -1397,7 +1397,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "inventory search result swatches explain whether the match came from the MARD or COCO code",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "inventory search result swatches show the matched MARD or COCO source",
-    sourceCheckCount: 12,
+    sourceCheckCount: 14,
     reportCount: 2,
   },
   {

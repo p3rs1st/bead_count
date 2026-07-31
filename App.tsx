@@ -1821,6 +1821,7 @@ export default function App() {
   const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;
   const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;
   const inventoryFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
+  const inventoryCellStatusText = isBusy ? '处理中' : '';
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
@@ -4333,6 +4334,11 @@ export default function App() {
                           {inventorySearchMatchText}
                         </Text>
                       ) : null}
+                      {inventoryCellStatusText ? (
+                        <Text style={[styles.inventoryCellStatusText, { color: textColor }]} numberOfLines={1} adjustsFontSizeToFit>
+                          {inventoryCellStatusText}
+                        </Text>
+                      ) : null}
                     </Pressable>
                   ))}
                 </View>
@@ -6073,6 +6079,14 @@ const styles = StyleSheet.create({
     color: '#1C242C',
     fontSize: 10,
     fontWeight: '700',
+  },
+  inventoryCellStatusText: {
+    width: '100%',
+    marginTop: 3,
+    textAlign: 'center',
+    color: '#1C242C',
+    fontSize: 10,
+    fontWeight: '800',
   },
   queryResultCard: {
     minHeight: 62,

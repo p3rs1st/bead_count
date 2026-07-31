@@ -3210,6 +3210,7 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByRole("textbox", { name: "单色增删数量" }).fill("2");
   await page.getByRole("textbox", { name: "查询 MARD 色号" }).fill("F3");
   await page.getByRole("textbox", { name: "搜索库存色号" }).fill("F2");
+  const currentInventoryList = page.getByLabel("当前库存列表");
   await page.getByRole("textbox", { name: "低库存补货目标" }).fill("12");
   await batchCodesInput(page).fill("B2 F08 1");
   await batchDeltaInput(page).fill("1");
@@ -3254,6 +3255,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("清空查询颜色")).toContainText("处理中");
   await expect(page.getByLabel("清空库存搜索")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("清空库存搜索")).toContainText("处理中");
+  await expect(currentInventoryList.getByRole("button", { name: /M F2 \/ C C02 当前库存/ })).toHaveAttribute("aria-disabled", "true");
+  await expect(currentInventoryList.getByRole("button", { name: /M F2 \/ C C02 当前库存/ })).toContainText("处理中");
   await expect(page.getByLabel("重置补货目标")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置补货目标")).toContainText("处理中");
   await expect(page.getByLabel("填入低库存补货到批量输入")).toHaveAttribute("aria-disabled", "true");
