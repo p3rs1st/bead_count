@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T14:07:25.917Z",
+  "generatedAt": "2026-07-31T14:17:33.983Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "fcd32bf4c56e314a44583e1d4fcfc0bced3321614545bfad7720f249fdff7bfc"
+      "sha256": "b507a64fc534fe54bc60df6fc0ca1360e2743c641118fc0f30b7a5d2c363e25f"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7fb4f3c4a1d34e34d4a23f23ddf1900585b74c32173fc449b36e4229610fd2f9"
+      "sha256": "94baad102ebc2397b7020f65ec16d80b214ca6556cb716502d77a1827f8a8a7a"
     }
   ],
   "contracts": [
@@ -350,7 +350,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 39,
+      "sourceCheckCount": 40,
       "reportEvidence": [
         {
           "reports": [
@@ -362,6 +362,7 @@
             "backup import completion names target account and merged totals",
             "backup import save failure restores account data and clears busy state",
             "backup import save failure preserves active account data snapshot",
+            "backup import button recovers after save failure",
             "invalid backup import shows friendly failure notice and preserves account data",
             "corrupt backup manifest shows friendly failure notice and preserves account data",
             "missing backup manifest shows failure notice and preserves account data",

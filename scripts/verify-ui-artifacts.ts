@@ -491,6 +491,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "backup import completion names target account and merged totals",
     "backup import save failure restores account data and clears busy state",
     "backup import save failure preserves active account data snapshot",
+    "backup import button recovers after save failure",
     "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
     "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
     "dirty backup import filters invalid pattern beads and empty patterns",
@@ -882,6 +883,7 @@ const completionNoticeCoverage = [
     checkedItems: [
       "backup import save failure restores account data and clears busy state",
       "backup import save failure preserves active account data snapshot",
+      "backup import button recovers after save failure",
     ],
   },
   {
@@ -2511,6 +2513,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "backup import completion summarizes imported inventory and pattern totals",
       "backup import completion names target account and merged totals",
       "backup import save failure restores account data and clears busy state",
+      "backup import button recovers after save failure",
       "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",

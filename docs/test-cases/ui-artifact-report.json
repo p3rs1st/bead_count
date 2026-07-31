@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T14:07:24.212Z",
+  "generatedAt": "2026-07-31T14:17:32.288Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "fba11ebb3107ce2237b95d913614c4e17c43005c4ce2c1f87dbf450f09f5de83"
+      "sha256": "2ab1666728184db21d705c5a2ceafd2e125eab253f065945d98566688205c1af"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "7fb4f3c4a1d34e34d4a23f23ddf1900585b74c32173fc449b36e4229610fd2f9"
+      "sha256": "94baad102ebc2397b7020f65ec16d80b214ca6556cb716502d77a1827f8a8a7a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34754,
       "width": 1280,
       "height": 900
     },
@@ -269,7 +269,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import-report.json",
       "project": "desktop",
       "kind": "backup-import-report",
-      "checkedCount": 26,
+      "checkedCount": 27,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -377,7 +377,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import-report.json",
       "project": "mobile",
       "kind": "backup-import-report",
-      "checkedCount": 26,
+      "checkedCount": 27,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -853,7 +853,8 @@
         "reportCount": 2,
         "checkedItems": [
           "backup import save failure restores account data and clears busy state",
-          "backup import save failure preserves active account data snapshot"
+          "backup import save failure preserves active account data snapshot",
+          "backup import button recovers after save failure"
         ]
       },
       {
@@ -1811,6 +1812,7 @@
           "backup import completion summarizes imported inventory and pattern totals",
           "backup import completion names target account and merged totals",
           "backup import save failure restores account data and clears busy state",
+          "backup import button recovers after save failure",
           "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
           "dirty backup import filters invalid pattern beads and empty patterns"

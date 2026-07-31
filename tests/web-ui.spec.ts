@@ -3070,6 +3070,7 @@ test("full backup import merges inventory and patterns into the active web accou
   await expect(page.getByText("请选择或输入 MARD/COCO 色号")).toBeVisible();
 
   await page.getByText("数据", { exact: true }).click();
+  await expect(backupImportButton).not.toHaveAttribute("aria-disabled", "true");
   const fileChooserPromise = page.waitForEvent("filechooser");
   await backupImportButton.click();
   const fileChooser = await fileChooserPromise;
@@ -3191,6 +3192,7 @@ test("full backup import merges inventory and patterns into the active web accou
         "backup import completion names target account and merged totals",
         "backup import save failure restores account data and clears busy state",
         "backup import save failure preserves active account data snapshot",
+        "backup import button recovers after save failure",
         "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
         "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
         "dirty backup import filters invalid pattern beads and empty patterns",
