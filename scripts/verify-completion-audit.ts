@@ -1718,6 +1718,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list shows deducted impact summary after normal deduct",
       "account list shows deducted pattern totals after pattern deduct",
       "deducted pattern disables repeat deduct and rerun while enabling rollback",
+      "pattern deduct confirm button is disabled while local persistence is pending",
       "pattern rollback confirmation previews restored inventory",
       "pattern rollback cancel closes confirmation without changing inventory",
       "pattern rollback completion summarizes restored colors and bead totals",

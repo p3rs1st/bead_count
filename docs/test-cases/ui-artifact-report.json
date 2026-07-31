@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T11:34:56.586Z",
+  "generatedAt": "2026-07-31T11:44:30.985Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a82298657e9c46e07c777a5a2b34e9987ac452f145ed0a9686a3188e2512c640"
+      "sha256": "1ba451a2a1c43590415199479d81d40d70df4cd6ca2294ceabd152c530fa7ea3"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "51930ad811ce3d201213388dce34585e4dfabf5b1fda657c6b792b6e5e8a0c9d"
+      "sha256": "51f8f2811aa1757f0ed9099f1215fd72f463b89212608eb888c6b1a267ce4af4"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35164,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30997,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 128304,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27214,
+      "bytes": 27695,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 110,
+      "checkedCount": 111,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 110,
+      "checkedCount": 111,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1704,6 +1704,7 @@
           "pattern list shows deducted impact summary after normal deduct",
           "account list shows deducted pattern totals after pattern deduct",
           "deducted pattern disables repeat deduct and rerun while enabling rollback",
+          "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern rollback confirmation previews restored inventory",
           "pattern rollback cancel closes confirmation without changing inventory",
           "pattern rollback completion summarizes restored colors and bead totals",

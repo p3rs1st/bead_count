@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T11:34:58.311Z",
+  "generatedAt": "2026-07-31T11:44:32.745Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "18000e4801b154413223785ee13dc34923e702a38fa5e5294f4b8d621d5c5e47"
+      "sha256": "afb6857203f76505a7e52fa59fdf3541fe91a47c01a4692fb28f78bdeea6fd22"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "51930ad811ce3d201213388dce34585e4dfabf5b1fda657c6b792b6e5e8a0c9d"
+      "sha256": "51f8f2811aa1757f0ed9099f1215fd72f463b89212608eb888c6b1a267ce4af4"
     }
   ],
   "contracts": [
@@ -443,6 +443,7 @@
             "pattern delete save failure keeps confirmation open and restores pattern list",
             "pattern delete save failure preserves active account data snapshot",
             "pattern deduct shows busy state while local persistence is pending",
+            "pattern deduct confirm button is disabled while local persistence is pending",
             "pattern action cancel explains save busy state",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
             "pattern zoom button explains global busy state during pattern save",
@@ -759,6 +760,7 @@
           ],
           "checkedItems": [
             "pattern deduct shows busy state while local persistence is pending",
+            "pattern deduct confirm button is disabled while local persistence is pending",
             "pattern deduct completion summarizes affected colors and bead totals",
             "pattern deduct dialog labels disabled normal deduct while shortages remain"
           ],

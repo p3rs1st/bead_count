@@ -357,6 +357,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-pattern-actions-report.json", "mobile-pattern-actions-report.json"],
         checkedItems: [
           "pattern deduct shows busy state while local persistence is pending",
+          "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern deduct completion summarizes affected colors and bead totals",
           "pattern deduct dialog labels disabled normal deduct while shortages remain",
         ],
@@ -1460,6 +1461,7 @@ const contracts: FeedbackContract[] = [
           "pattern delete save failure keeps confirmation open and restores pattern list",
           "pattern delete save failure preserves active account data snapshot",
           "pattern deduct shows busy state while local persistence is pending",
+          "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern action cancel explains save busy state",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "pattern zoom button explains global busy state during pattern save",
