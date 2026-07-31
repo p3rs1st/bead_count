@@ -16,6 +16,12 @@ const sourceSnapshotPaths = [
   "scripts/verify-disabled-state-consistency.ts",
   "App.tsx",
 ] as const;
+const expectedControlBreakdown = {
+  complex: 45,
+  busyOnly: 21,
+  dynamicTextColorExceptions: 1,
+} as const;
+const expectedCheckedControlCount = expectedControlBreakdown.complex + expectedControlBreakdown.busyOnly;
 
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const sha256File = (relativePath: string) =>
@@ -138,8 +144,22 @@ for (const { block, line } of pressableBlocks) {
 const complexDisabledControls = checkedControls.filter((control) => control.kind === "complex");
 const busyOnlyDisabledControls = checkedControls.filter((control) => control.kind === "busy-only");
 
-assert(complexDisabledControls.length >= 20, "not enough complex disabled Pressable controls were checked");
-assert(busyOnlyDisabledControls.length >= 20, "not enough busy-only disabled Pressable controls were checked");
+assert.equal(checkedControls.length, expectedCheckedControlCount, "disabled-state checked control count changed unexpectedly");
+assert.equal(
+  complexDisabledControls.length,
+  expectedControlBreakdown.complex,
+  "complex disabled Pressable coverage changed unexpectedly",
+);
+assert.equal(
+  busyOnlyDisabledControls.length,
+  expectedControlBreakdown.busyOnly,
+  "busy-only disabled Pressable coverage changed unexpectedly",
+);
+assert.equal(
+  allowedDynamicTextColorControls.length,
+  expectedControlBreakdown.dynamicTextColorExceptions,
+  "dynamic text-color disabled-state exception count changed unexpectedly",
+);
 assert.deepEqual(issues, [], "complex Pressable disabled state consistency issues were found");
 
 const report = {
