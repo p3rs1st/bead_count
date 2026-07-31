@@ -2356,7 +2356,18 @@ const webUiRunReport = JSON.parse(readText("docs/test-cases/web-ui-run-report.js
 const visualReviewReport = JSON.parse(readText("docs/test-cases/visual-review-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   dimensionContracts: Record<string, { width: number; height: number; orientation: string }>;
-  screenshots: Array<{ file: string; project: string; view: string; width: number; height: number }>;
+  screenshots: Array<{
+    file: string;
+    project: string;
+    view: string;
+    width: number;
+    height: number;
+    sampledPixels: number;
+    uniqueColorBuckets: number;
+    nonWhiteRatio: number;
+    darkPixelRatio: number;
+    accentPixelRatio: number;
+  }>;
   assertions: string[];
   limitation: string;
 };
@@ -5321,6 +5332,35 @@ assert.deepEqual(
 assert(
   visualReviewReport.assertions.includes("all screenshots match the expected saved viewport dimensions for their project"),
   "visual review report must assert saved viewport dimensions",
+);
+assert(
+  visualReviewReport.assertions.includes("all required desktop and mobile screenshots are decoded from PNG pixel data") &&
+    visualReviewReport.assertions.includes("screenshots are not mostly blank white space") &&
+    visualReviewReport.assertions.includes("screenshots contain visible dark detail or text") &&
+    visualReviewReport.assertions.includes("screenshots contain enough color variation to catch flat or empty renders") &&
+    visualReviewReport.assertions.includes("desktop and mobile screenshot matrices cover the same required views"),
+  "visual review report must keep pixel-substance and matrix-parity assertions",
+);
+assert.deepEqual(
+  visualReviewReport.screenshots.map((screenshot) => ({
+    id: `${screenshot.project}-${screenshot.view}`,
+    sampledPixels: screenshot.sampledPixels > 5000,
+    uniqueColorBuckets: screenshot.uniqueColorBuckets >= 12,
+    nonWhiteRatio: screenshot.nonWhiteRatio >= 0.08,
+    darkPixelRatio: screenshot.darkPixelRatio >= 0.002,
+    accentPixelRatio: screenshot.accentPixelRatio >= 0.002,
+  })),
+  expectedUiProjects.flatMap((project) =>
+    expectedUiViews.map((view) => ({
+      id: `${project}-${view}`,
+      sampledPixels: true,
+      uniqueColorBuckets: true,
+      nonWhiteRatio: true,
+      darkPixelRatio: true,
+      accentPixelRatio: true,
+    })),
+  ),
+  "visual review screenshot pixel-substance checks changed unexpectedly",
 );
 assert(
   /does not replace final human visual judgment/.test(visualReviewReport.limitation),
