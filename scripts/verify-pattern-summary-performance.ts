@@ -329,12 +329,13 @@ assertIncludes(appSource, "const canInspect = canInspectPattern(pattern);", "mem
 assertIncludes(appSource, "const canDeduct = canDeductPattern(pattern);", "memoized pattern card rows");
 assertIncludes(appSource, "const canRollback = canRollbackPattern(pattern);", "memoized pattern card rows");
 assertIncludes(appSource, "const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';", "memoized pattern card rows");
-assertIncludes(appSource, "const patternInspectActionText = canInspect ? '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';", "memoized pattern card action labels");
-assertIncludes(appSource, "const patternZoomActionText = pattern.imageUri ? '放大' : '无图片';", "memoized pattern card action labels");
-assertIncludes(appSource, "const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? '重识别' : '无图片';", "memoized pattern card action labels");
-assertIncludes(appSource, "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? '扣减' : '待识别';", "memoized pattern card action labels");
-assertIncludes(appSource, "const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';", "memoized pattern card action labels");
-assertIncludes(appSource, "const patternExportActionText = canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternInspectActionText = canInspect ? isBusy ? '处理中' : '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternZoomActionText = pattern.imageUri ? isBusy ? '处理中' : '放大' : '无图片';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? isBusy ? '处理中' : '重识别' : '无图片';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? isBusy ? '处理中' : '扣减' : '待识别';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternRollbackActionText = pattern.status === 'deducted' ? isBusy ? '处理中' : '回退' : '无需回退';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternExportActionText = canInspect ? isBusy ? '处理中' : '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';", "memoized pattern card action labels");
+assertIncludes(appSource, "const patternDeleteActionText = isBusy ? '处理中' : '删除';", "memoized pattern card action labels");
 assertIncludes(appSource, "canInspect,", "memoized pattern card rows");
 assertIncludes(appSource, "canDeduct,", "memoized pattern card rows");
 assertIncludes(appSource, "canRollback,", "memoized pattern card rows");
@@ -345,6 +346,7 @@ assertIncludes(appSource, "patternRerunActionText,", "memoized pattern card acti
 assertIncludes(appSource, "patternDeductActionText,", "memoized pattern card action labels");
 assertIncludes(appSource, "patternRollbackActionText,", "memoized pattern card action labels");
 assertIncludes(appSource, "patternExportActionText,", "memoized pattern card action labels");
+assertIncludes(appSource, "patternDeleteActionText,", "memoized pattern card action labels");
 assertIncludes(appSource, "isInspectDisabled: !canInspect || isBusy,", "memoized pattern card rows");
 assertIncludes(appSource, "isZoomDisabled: !pattern.imageUri || isBusy,", "memoized pattern card rows");
 assertIncludes(appSource, "isRerunRecognitionDisabled: !canRerunRecognition || isBusy,", "memoized pattern card rows");
@@ -374,6 +376,7 @@ assertIncludes(appSource, "patternRerunActionText,", "memoized pattern card acti
 assertIncludes(appSource, "patternDeductActionText,", "memoized pattern card action render");
 assertIncludes(appSource, "patternRollbackActionText,", "memoized pattern card action render");
 assertIncludes(appSource, "patternExportActionText,", "memoized pattern card action render");
+assertIncludes(appSource, "patternDeleteActionText,", "memoized pattern card action render");
 assertIncludes(appSource, "deductedSummaryText,", "memoized pattern card row render");
 assertIncludes(appSource, "statusMetaText,", "memoized pattern card row render");
 assertIncludes(appSource, "stockStatusText,", "memoized pattern card row render");
@@ -385,6 +388,7 @@ assertIncludes(appSource, "{patternRerunActionText}", "memoized pattern card act
 assertIncludes(appSource, "{patternDeductActionText}", "memoized pattern card action render");
 assertIncludes(appSource, "{patternRollbackActionText}", "memoized pattern card action render");
 assertIncludes(appSource, "{patternExportActionText}", "memoized pattern card action render");
+assertIncludes(appSource, "{patternDeleteActionText}", "memoized pattern card action render");
 assertExcludes(appSource, "const cardSummary = patternCardSummaries.get(pattern.id);", "old pattern card summary map lookup");
 assertExcludes(appSource, "const patternSearchMatchText = hasPatternSearch\n                      ? describePatternSearchMatch(", "inline pattern search match render");
 assertExcludes(appSource, "{describeDeductedDeltas(pattern.deductedDeltas)}", "inline deducted summary render");

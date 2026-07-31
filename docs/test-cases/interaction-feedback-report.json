@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T02:05:59.166Z",
+  "generatedAt": "2026-07-31T02:22:19.540Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "8df674faf787e0929fad797f0346c86c2422ed63f79768f87d17eed322bd85c7"
+      "sha256": "469008c36bd6c3881214eacc006fbc15056944daa55ab7670b0c65678fc436d6"
     },
     {
       "file": "App.tsx",
-      "sha256": "f14811649475c2a4f635f4215625ea4eb1eb8540186b1157955785fd7144294b"
+      "sha256": "cb8350d372370aec74caee6abc7b531d4860fbf37bbcd339fd673039a354ac92"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "6be16a3745f72ce1cd2c5850c02da0bf980706d9478c31ca00f155c0133b387d"
+      "sha256": "e22e087d497b9d0fe1fc5bf13e77c936fbd3f77d1c2cf2aaf8ae876a763d07b4"
     }
   ],
   "contracts": [
@@ -105,6 +105,7 @@
           ],
           "checkedItems": [
             "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "available pattern action buttons explain global busy state",
             "available pattern action buttons show their active labels",
             "pattern rollback shows busy state while local persistence is pending",
             "pattern delete shows busy state while local persistence is pending"
@@ -338,7 +339,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 121,
+      "sourceCheckCount": 123,
       "reportEvidence": [
         {
           "reports": [
@@ -379,6 +380,7 @@
             "pattern delete save failure preserves active account data snapshot",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "available pattern action buttons explain global busy state",
             "pattern rollback shows busy state while local persistence is pending",
             "pattern delete shows busy state while local persistence is pending",
             "pattern delete confirm button explains save busy state",

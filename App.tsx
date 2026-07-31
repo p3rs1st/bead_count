@@ -1895,12 +1895,13 @@ export default function App() {
       const canDeduct = canDeductPattern(pattern);
       const canRollback = canRollbackPattern(pattern);
       const canRerunRecognition = Boolean(pattern.imageUri) && pattern.status !== 'deducted';
-      const patternInspectActionText = canInspect ? '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';
-      const patternZoomActionText = pattern.imageUri ? '放大' : '无图片';
-      const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? '重识别' : '无图片';
-      const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? '扣减' : '待识别';
-      const patternRollbackActionText = pattern.status === 'deducted' ? '回退' : '无需回退';
-      const patternExportActionText = canInspect ? '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
+      const patternInspectActionText = canInspect ? isBusy ? '处理中' : '明细' : pattern.recognitionStatus === 'success' ? '无明细' : '待识别';
+      const patternZoomActionText = pattern.imageUri ? isBusy ? '处理中' : '放大' : '无图片';
+      const patternRerunActionText = pattern.status === 'deducted' ? '已扣减' : pattern.imageUri ? isBusy ? '处理中' : '重识别' : '无图片';
+      const patternDeductActionText = pattern.status === 'deducted' ? '已扣减' : canInspect ? isBusy ? '处理中' : '扣减' : '待识别';
+      const patternRollbackActionText = pattern.status === 'deducted' ? isBusy ? '处理中' : '回退' : '无需回退';
+      const patternExportActionText = canInspect ? isBusy ? '处理中' : '导出' : pattern.recognitionStatus === 'success' ? '无用量' : '待识别';
+      const patternDeleteActionText = isBusy ? '处理中' : '删除';
       return {
         pattern,
         cardSummary,
@@ -1914,6 +1915,7 @@ export default function App() {
         patternDeductActionText,
         patternRollbackActionText,
         patternExportActionText,
+        patternDeleteActionText,
         isInspectDisabled: !canInspect || isBusy,
         isZoomDisabled: !pattern.imageUri || isBusy,
         isRerunRecognitionDisabled: !canRerunRecognition || isBusy,
@@ -4494,6 +4496,7 @@ export default function App() {
                     patternDeductActionText,
                     patternRollbackActionText,
                     patternExportActionText,
+                    patternDeleteActionText,
                     deductedSummaryText,
                     patternSearchMatchText,
                     statusMetaText,
@@ -4608,7 +4611,7 @@ export default function App() {
                             accessibilityLabel={`${pattern.name} 删除`}
                             onPress={() => requestDeletePattern(pattern)}
                           >
-                            <Text style={[styles.dangerSmallButtonText, isPatternDeleteDisabled && styles.disabledButtonText]}>删除</Text>
+                            <Text style={[styles.dangerSmallButtonText, isPatternDeleteDisabled && styles.disabledButtonText]}>{patternDeleteActionText}</Text>
                           </Pressable>
                         </View>
                       </View>
