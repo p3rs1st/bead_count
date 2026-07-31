@@ -2356,6 +2356,7 @@ export default function App() {
         : '';
       const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';
       const isAccountMainDisabled = isBusy;
+      const accountMainStatusText = isBusy ? '处理中' : isActiveAccount ? '当前' : '';
       const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
       const isAccountRenameDisabled = isBusy;
       const isAccountDeleteDisabled = isOnlyAccount || isBusy;
@@ -2373,6 +2374,7 @@ export default function App() {
         accountPatternMetaText,
         accountLowStockText,
         accountLowStockFillText,
+        accountMainStatusText,
         searchMatchText,
         isActiveAccount,
         isOnlyAccount,
@@ -4832,6 +4834,7 @@ export default function App() {
               accountPatternMetaText,
               accountLowStockText,
               accountLowStockFillText,
+              accountMainStatusText,
               searchMatchText: accountSearchMatchText,
               isActiveAccount,
               isOnlyAccount,
@@ -4915,7 +4918,9 @@ export default function App() {
                       >
                         <View style={styles.accountTitleRow}>
                           <Text style={[styles.itemTitle, isAccountMainDisabled && styles.disabledButtonText]}>{account.name}</Text>
-                          {isActiveAccount ? <Text style={[styles.activeBadge, isAccountMainDisabled && styles.disabledButtonText]}>当前</Text> : null}
+                          {accountMainStatusText ? (
+                            <Text style={[styles.activeBadge, isAccountMainDisabled && styles.disabledButtonText]}>{accountMainStatusText}</Text>
+                          ) : null}
                         </View>
                         <Text style={[styles.itemMeta, isAccountMainDisabled && styles.disabledButtonText]}>{accountMetaText}</Text>
                         {accountData.patterns.length ? (

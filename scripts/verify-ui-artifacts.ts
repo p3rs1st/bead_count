@@ -1415,6 +1415,7 @@ const busyProtectedActionCoverage = [
     sourceChecks: [
       "const isAccountMainDisabled = isBusy;",
       "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
+      "const accountMainStatusText = isBusy ? '处理中' : isActiveAccount ? '当前' : '';",
       "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
       "const isAccountRenameDisabled = isBusy;",
       "const isAccountDeleteDisabled = isOnlyAccount || isBusy;",
@@ -1430,6 +1431,7 @@ const busyProtectedActionCoverage = [
       "accountPatternMetaText,",
       "accountLowStockText,",
       "accountLowStockFillText,",
+      "accountMainStatusText,",
       "accountRenameActionText,",
       "accountDeleteActionText,",
       "accessibilityLabel={accountMainAccessibilityLabel}",
@@ -1437,6 +1439,7 @@ const busyProtectedActionCoverage = [
       "{accountMetaText}",
       "{accountPatternMetaText}",
       "{accountLowStockText}",
+      "{accountMainStatusText}",
       "accessibilityState={{ selected: isActiveAccount, disabled: isAccountMainDisabled, busy: isBusy }}",
       "aria-selected={isActiveAccount}",
       "至少保留一个账号，当前账号不能删除。",

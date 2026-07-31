@@ -2240,6 +2240,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByLabel("临时账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
+  const activeAccountCard = page.getByLabel("临时账号 当前账号，重新选择");
   const activeAccountLowStockFillButton = page.getByLabel("临时账号 从账号卡片填入低库存补货到批量输入");
   await expect(activeAccountLowStockFillButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountLowStockFillButton).toContainText("补货");
@@ -2249,6 +2250,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("忙碌备用");
   await saveRenameAccountButton.click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(activeAccountCard).toHaveAttribute("aria-disabled", "true");
+  await expect(activeAccountCard).toContainText("处理中");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountLowStockFillButton).toContainText("处理中");
   await expect(operationNotice(page)).toContainText("账号已重命名");
