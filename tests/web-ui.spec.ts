@@ -972,6 +972,7 @@ test("inventory, query, patterns, data, and accounts render without layout regre
   await expect(zoomModal).toBeVisible();
   await expect(zoomModal.getByText("优先级测试图纸")).toBeVisible();
   await expect(zoomModal.getByText("识别成功 · 色号栏 · 2 色 / 20 个 · 未扣减")).toBeVisible();
+  await expect(page.getByLabel("关闭全屏图纸")).toContainText("关闭");
   await page.getByLabel("关闭全屏图纸").click();
   await expect(page.getByLabel("全屏图纸对话框", { exact: true })).toHaveCount(0);
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();

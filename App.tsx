@@ -2224,6 +2224,7 @@ export default function App() {
   const zoomedPatternSubtitleText = zoomedPattern
     ? `${recognitionStatusLabel(zoomedPattern.recognitionStatus)}${zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''} · ${zoomedPattern.beads.length} 色 / ${totalPatternBeads(zoomedPattern)} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
     : '';
+  const zoomedPatternCloseActionText = isBusy ? '处理中' : '关闭';
   const patternActionShortage = patternActionData?.shortage ?? [];
   const patternActionShortagePreviewRows = patternActionData?.shortagePreviewRows ?? [];
   const patternActionShortageCount = patternActionData?.shortageCount ?? 0;
@@ -5416,7 +5417,7 @@ export default function App() {
               accessibilityLabel="关闭全屏图纸"
               onPress={closeZoomedPattern}
             >
-              <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>关闭</Text>
+              <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>{zoomedPatternCloseActionText}</Text>
             </Pressable>
           </View>
           <View style={styles.zoomCanvas}>
