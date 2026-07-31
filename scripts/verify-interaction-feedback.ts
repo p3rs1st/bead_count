@@ -1174,6 +1174,7 @@ const contracts: FeedbackContract[] = [
           "pattern import button is disabled while the file picker is pending",
           "pattern import button explains selection, preparation, and recognition busy phases",
           "filtered pattern shortage fill button is disabled while image selection is pending",
+          "pattern anomaly filter button is disabled while image selection is pending",
           "pattern import shows an in-list recognition progress row while image recognition is pending",
         ],
       },

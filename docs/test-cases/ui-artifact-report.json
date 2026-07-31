@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T11:05:24.581Z",
+  "generatedAt": "2026-07-31T11:12:24.892Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "304b5c742a8b199247af94ed8933a7f11d66e8a1a012ab637f175a5b401a51e3"
+      "sha256": "cef7483a13c82617fbaada7d6afb11538ad170d11f5e5542966945c3de67dc90"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "fbf9169f2c2ab4a63d9638aed976442432d31020e77ac81cec46c564c45b801f"
+      "sha256": "631998c1ac9333a8c053f3700ec5273244d12e5850a04e03f6b119b8256878d2"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 30997,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 130720,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 81,
+      "checkedCount": 82,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 81,
+      "checkedCount": 82,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1126,6 +1126,7 @@
           "pattern setup controls explain global busy state",
           "pattern filters are disabled while image selection is pending",
           "filtered pattern shortage fill button is disabled while image selection is pending",
+          "pattern anomaly filter button is disabled while image selection is pending",
           "busy pattern filters do not change the active pattern list",
           "notice dismissal is disabled while a long action is pending",
           "busy notice dismissal does not hide the existing operation notice",
