@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T05:36:50.884Z",
+  "generatedAt": "2026-07-31T05:46:14.150Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d3634fd801a963887c225603e8d4f2bb356ce31663266e7238db829d33d3d718"
+      "sha256": "6d59c51147902ef72d2e2c0b96a4aa073ce6c0173abe8e72b76cb33d749bdec1"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "f52f74ab80fde80d90fe00b6910123fa41b4d53181ae26553274d28c1b50fdf6"
+      "sha256": "863a389ba4feb6faaa2453f71f4efa33584ba0c296091dd8350906b05d6cf349"
     }
   ],
   "contracts": [
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 156,
+      "sourceCheckCount": 158,
       "reportEvidence": [
         {
           "reports": [
@@ -164,7 +164,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 80,
+      "sourceCheckCount": 81,
       "reportEvidence": [
         {
           "reports": [
@@ -526,7 +526,7 @@
     {
       "id": "low-stock-replenishment-fill",
       "label": "填入低库存补货到批量输入",
-      "sourceCheckCount": 8,
+      "sourceCheckCount": 10,
       "reportEvidence": [
         {
           "reports": [
@@ -557,6 +557,16 @@
             "data overview low-stock fill returns to inventory batch input",
             "low stock replenishment notice summarizes target and total amount",
             "low stock replenishment notice shows inventory total after replenishment"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-busy-interactions-report.json",
+            "mobile-busy-interactions-report.json"
+          ],
+          "checkedItems": [
+            "data overview low-stock fill explains global busy state"
           ],
           "reportCount": 2
         }

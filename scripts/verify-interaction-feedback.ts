@@ -158,6 +158,8 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     onPressSnippet: "onPress={fillLowStockToBatch}",
     handlerSnippets: [
       "const fillLowStockToBatch = async () => {\n    if (isActionBlockedByBusy())",
+      "const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';",
+      "{dataLowStockFillActionText}",
       "await runBusy('生成补库存', async () =>",
       "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);",
       "notify('已生成补库存记录', `已填入 ${lowStockRows.length} 种低库存颜色，补到 ${lowStockTarget} 个共需 ${lowStockReplenishTotal} 个。补齐后库存 ${totalBeads + lowStockReplenishTotal} 个。`, 'info');",
@@ -193,6 +195,10 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "low stock replenishment notice summarizes target and total amount",
           "low stock replenishment notice shows inventory total after replenishment",
         ],
+      },
+      {
+        reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
+        checkedItems: ["data overview low-stock fill explains global busy state"],
       },
     ],
   },
@@ -952,6 +958,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "{lowStockReplenishmentActionText}" },
       { file: "App.tsx", snippet: "const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';" },
       { file: "App.tsx", snippet: "{dataLowStockFillActionText}" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(dataLowStockFillButton).toContainText(\"处理中\");" },
       { file: "App.tsx", snippet: "await runBusy('生成补库存', async () =>" },
       { file: "App.tsx", snippet: "const batchCodes = await buildLowStockBatchInputResponsive(lowStockRows, lowStockTarget);" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n      setBatchCodes(batchCodes);\n      setBatchDelta('');\n      setTab('inventory');" },

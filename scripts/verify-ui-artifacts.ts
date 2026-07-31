@@ -493,6 +493,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "backup import shows busy live region before file selection completes",
     "backup import disables data action buttons while the file picker is pending",
     "backup import and export buttons explain selection, import, and blocked busy phases",
+    "data overview low-stock fill explains global busy state",
     "backup import disables access to other tabs while the file picker is pending",
     "pattern import shows busy live region before image selection completes",
     "pattern name input exposes an explicit purpose label",
