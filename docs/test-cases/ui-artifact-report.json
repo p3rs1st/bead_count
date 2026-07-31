@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T09:32:19.444Z",
+  "generatedAt": "2026-07-31T09:40:58.395Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "ca817df1322436e41976856e54f0e4203d331c6b9688bd6e21f9b8c7ad68c420"
+      "sha256": "691697372c632e869ed707b7368aedc17d2c138aa64afa643a17345487d2b44d"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "3714cb71709232fa0c179d2b0d88fc9903f6fd8c12359a65e9ba9db8e8e08ac2"
+      "sha256": "4cb39335b7f342efaeb3b9cecb7762cd1f209b4c6c3a2a77ea42a453915be0e3"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126842,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 71,
+      "checkedCount": 74,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 71,
+      "checkedCount": 74,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1105,7 +1105,10 @@
           "backup import shows busy live region before file selection completes",
           "backup import disables data action buttons while the file picker is pending",
           "backup import and export buttons explain selection, import, and blocked busy phases",
+          "inventory export button is disabled during backup import selection",
+          "backup export button is disabled during backup import selection",
           "backup export button explains global busy state during backup import",
+          "data overview low-stock fill button is disabled during backup import selection",
           "data overview low-stock fill explains global busy state",
           "backup import disables access to other tabs while the file picker is pending",
           "pattern import shows busy live region before image selection completes",

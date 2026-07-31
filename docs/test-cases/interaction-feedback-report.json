@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T09:32:21.158Z",
+  "generatedAt": "2026-07-31T09:41:00.112Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d6510cebe066f6079f4b38cae34ac59d6c42a4b3d048198182d7a13e2b589924"
+      "sha256": "6b51efafe81990ac5d6dd65ce93ac29bde87adb9f3a0de20a12cf460b89e6c7d"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "3714cb71709232fa0c179d2b0d88fc9903f6fd8c12359a65e9ba9db8e8e08ac2"
+      "sha256": "4cb39335b7f342efaeb3b9cecb7762cd1f209b4c6c3a2a77ea42a453915be0e3"
     }
   ],
   "contracts": [
@@ -379,7 +379,10 @@
             "backup import shows parsing sanitize restore and save busy phases after fixture selection",
             "backup import disables data action buttons while the file picker is pending",
             "backup import and export buttons explain selection, import, and blocked busy phases",
-            "backup export button explains global busy state during backup import"
+            "inventory export button is disabled during backup import selection",
+            "backup export button is disabled during backup import selection",
+            "backup export button explains global busy state during backup import",
+            "data overview low-stock fill button is disabled during backup import selection"
           ],
           "reportCount": 2
         }
