@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T18:28:01.525Z",
+  "generatedAt": "2026-07-31T18:35:28.077Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "1aac69d241ce8e747020e8bdb71b8f5b498d2d1078ec857553008a80699c5330"
+      "sha256": "c75f401c33826760f2fb4c5725ffb00cefefa2723a402d704a481d00057fd57d"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b34633a4aeda27a652b4e71f81778986e88f2be1d733c33a657d696569beca70"
+      "sha256": "d4f08b428531d7b17683ac41f9514ab3ce93c320fc105f58a09f0b26fa5cfd56"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 135,
+      "checkedCount": 138,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 135,
+      "checkedCount": 138,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1482,6 +1482,7 @@
           "single inventory apply succeeds after save failure retry",
           "single inventory unmatched MARD clears stale COCO code",
           "single inventory unmatched COCO clears stale MARD code",
+          "negative inventory edit applies a zero-floor count through UI",
           "batch inventory format hint explains per-row and shared quantities",
           "successful batch inventory apply clears rows and shared amount",
           "batch inventory save failure keeps rows and restores inventory",
@@ -1491,8 +1492,10 @@
           "batch preview shows ignored invalid rows before applying",
           "batch apply notice reports ignored invalid rows",
           "batch inventory supports per-row quantities",
+          "batch inventory applies per-row quantities to saved totals",
           "batch inventory accepts single-code per-row quantities",
           "batch inventory accepts single-code rows with a shared quantity",
+          "batch inventory merges duplicate single-code rows with a shared quantity",
           "fractional single inventory amount is rejected without changing inventory",
           "fractional and zero batch row amounts are ignored without changing inventory",
           "batch preview rejects rows without shared or row quantities",

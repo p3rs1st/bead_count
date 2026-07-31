@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T18:28:03.246Z",
+  "generatedAt": "2026-07-31T18:35:29.784Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f5b35f7c4922d8f63292ae8691570c2edd8b0b45c665a8d4cf2428bd457d4b4f"
+      "sha256": "ab85ed8ecc97c8f7d8fba99268c87a1e8f98e6607e54252ff1d4971a4d23c512"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b34633a4aeda27a652b4e71f81778986e88f2be1d733c33a657d696569beca70"
+      "sha256": "d4f08b428531d7b17683ac41f9514ab3ce93c320fc105f58a09f0b26fa5cfd56"
     }
   ],
   "contracts": [
@@ -186,7 +186,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 85,
+      "sourceCheckCount": 88,
       "reportEvidence": [
         {
           "reports": [
@@ -201,6 +201,7 @@
             "single inventory apply succeeds after save failure retry",
             "single inventory edit inputs can be cleared",
             "single inventory clear closes pending color suggestions",
+            "negative inventory edit applies a zero-floor count through UI",
             "batch inventory save failure keeps rows and restores inventory",
             "batch inventory save failure preserves active account data snapshot",
             "batch inventory apply button recovers after save failure",
@@ -208,6 +209,8 @@
             "single inventory unmatched MARD clears stale COCO code",
             "single inventory unmatched COCO clears stale MARD code",
             "successful batch inventory apply clears rows and shared amount",
+            "batch inventory applies per-row quantities to saved totals",
+            "batch inventory merges duplicate single-code rows with a shared quantity",
             "batch palette shortcut closes pending color suggestions",
             "batch reset closes pending color suggestions",
             "inventory swatch selection closes pending color suggestions",
