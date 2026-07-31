@@ -6378,16 +6378,6 @@ assert.deepEqual(
   [...expectedNativeFileHelperChecks],
   "native file helper check matrix changed unexpectedly",
 );
-assert(
-  nativeFileHelperReport.checks.includes(
-    "parseExcelDeltasFromReader ignores missing, zero, and fractional rows in the file:// Excel fixture",
-  ),
-  "native file helper report must include missing/zero/fractional Excel row filtering coverage",
-);
-assert(
-  nativeFileHelperReport.checks.includes("parseExcelDeltasFromReader returns zero rows for an empty file:// Excel fixture"),
-  "native file helper report must include empty Excel fixture coverage",
-);
 assert.deepEqual(
   nativeFileHelperReport.results.excelDeltas.map((delta) => [delta.mard, delta.coco, delta.delta]),
   [
@@ -6406,12 +6396,6 @@ assert.equal(nativeFileHelperReport.results.emptyExcelDeltaCount, 0, "native fil
 assert.equal(nativeFileHelperReport.results.backup.schema, "bead-count-backup", "native file helper backup schema mismatch");
 assert.equal(nativeFileHelperReport.results.backup.inventoryCount, 2, "native file helper backup inventory mismatch");
 assert.equal(nativeFileHelperReport.results.backup.patternCount, 1, "native file helper backup pattern mismatch");
-assert(
-  nativeFileHelperReport.checks.includes(
-    "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
-  ),
-  "native file helper report must include missing-pattern-image backup coverage",
-);
 assert.equal(
   nativeFileHelperReport.results.missingPatternImageBackup.schema,
   "bead-count-backup",
@@ -6431,14 +6415,6 @@ assert.equal(
   nativeFileHelperReport.results.missingPatternImageBackup.storedPatternImagePresent,
   false,
   "native file helper missing-pattern-image backup should not contain the referenced image file",
-);
-assert(
-  nativeFileHelperReport.checks.includes("parseBackupZipFromReader reads a raw dirty backup file:// fixture"),
-  "native file helper report must include dirty backup raw parse coverage",
-);
-assert(
-  nativeFileHelperReport.checks.includes("sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing"),
-  "native file helper report must include dirty backup sanitization coverage",
 );
 assert.equal(
   nativeFileHelperReport.results.dirtyBackup.schema,
@@ -6465,22 +6441,6 @@ assert.deepEqual(
   [{ name: "脏备份图纸", beadCount: 1, beads: [{ mard: "F2", coco: "C02", count: 2 }] }],
   "native file helper dirty backup pattern sanitization changed unexpectedly",
 );
-assert(
-  nativeFileHelperReport.checks.includes("parseBackupZipFromReader rejects invalid non-ZIP file:// backup with a friendly error"),
-  "native file helper report must include invalid backup rejection coverage",
-);
-assert(
-  nativeFileHelperReport.checks.includes("parseBackupZipFromReader rejects corrupt-manifest file:// backup with a friendly error"),
-  "native file helper report must include corrupt-manifest backup rejection coverage",
-);
-assert(
-  nativeFileHelperReport.checks.includes("parseBackupZipFromReader rejects missing-manifest file:// backup with a friendly error"),
-  "native file helper report must include missing-manifest backup rejection coverage",
-);
-assert(
-  nativeFileHelperReport.checks.includes("parseBackupZipFromReader rejects incompatible file:// backup with a friendly error"),
-  "native file helper report must include incompatible backup rejection coverage",
-);
 assert.equal(
   nativeFileHelperReport.results.invalidBackupError,
   "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
@@ -6500,12 +6460,6 @@ assert.equal(
   nativeFileHelperReport.results.incompatibleBackupError,
   "备份文件格式不兼容",
   "native file helper incompatible backup error changed unexpectedly",
-);
-assert(
-  nativeFileHelperReport.checks.includes(
-    "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
-  ),
-  "native file helper report must include incomplete backup rejection coverage",
 );
 assert.equal(
   nativeFileHelperReport.results.incompleteBackupError,
