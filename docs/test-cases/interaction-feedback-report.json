@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T03:41:20.897Z",
+  "generatedAt": "2026-07-31T04:07:44.743Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "aae9fa74af9d6729c0a348ff9a853fb1f7dc0b721d12c076bba8f47595425ca4"
+      "sha256": "c670c451b0b4ebec8cf4a3ccdf8756b3ea026010706ca6f5983c389451d2a42b"
     },
     {
       "file": "App.tsx",
-      "sha256": "9304459f437c9cebea7bffe0363f0963b3b955d99384f1cbd5bc005eccfa7ff3"
+      "sha256": "01d869dbda41cac73b6334393d6be994f52eb57b37fabe5b6fc47a91a21a4a05"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5b3e9df2ce836db7d5642af79eb7564342b5b713a17139490852a477ee6a218a"
+      "sha256": "a14b50f47cc1bd245359c89b0fc5aa3d44e3aae92b5b2496da51457d7e1a1a37"
     }
   ],
   "contracts": [
@@ -60,6 +60,23 @@
             "busy live region includes a visible progress indicator",
             "bottom tabs are disabled while a long action is pending",
             "busy bottom tabs do not switch the active screen"
+          ],
+          "reportCount": 2
+        }
+      ]
+    },
+    {
+      "id": "windowed-list-busy-label-feedback",
+      "requirement": "Windowed list paging controls show visible busy text while unrelated long-running actions temporarily disable them.",
+      "sourceCheckCount": 22,
+      "reportEvidence": [
+        {
+          "reports": [
+            "desktop-report.json",
+            "mobile-report.json"
+          ],
+          "checkedItems": [
+            "inventory summary and swatches"
           ],
           "reportCount": 2
         }

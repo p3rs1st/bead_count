@@ -1564,6 +1564,28 @@ const accessibilityStateCoverage = [
     ],
   },
   {
+    id: "windowed-list-busy-action-labels",
+    requirement: "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running",
+    sourceChecks: [
+      "const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;",
+      "const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;",
+      "const showMorePatternsActionText = isBusy ? '处理中' : showMorePatternsText;",
+      "const collapsePatternsActionText = isBusy ? '处理中' : collapsePatternsText;",
+      "const showMorePatternDetailActionText = isBusy ? '处理中' : showMorePatternDetailText;",
+      "const collapsePatternDetailActionText = isBusy ? '处理中' : collapsePatternDetailText;",
+      "const showMoreAccountsActionText = isBusy ? '处理中' : showMoreAccountsText;",
+      "const collapseAccountsActionText = isBusy ? '处理中' : collapseAccountsText;",
+      "{showMoreInventoryActionText}",
+      "{collapseInventoryActionText}",
+      "{showMorePatternsActionText}",
+      "{collapsePatternsActionText}",
+      "{showMorePatternDetailActionText}",
+      "{collapsePatternDetailActionText}",
+      "{showMoreAccountsActionText}",
+      "{collapseAccountsActionText}",
+    ],
+  },
+  {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
     sourceChecks: [

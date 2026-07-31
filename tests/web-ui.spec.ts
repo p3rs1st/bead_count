@@ -1170,10 +1170,25 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByRole("button", { name: "显示更多库存，剩余 12 色" })).toContainText("显示更多 12 色");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toHaveCount(0);
 
+  const excelChooserForInventoryShowMorePromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
+  await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
+  await expect(page.getByRole("button", { name: "显示更多库存，剩余 12 色" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "显示更多库存，剩余 12 色" })).toContainText("处理中");
+  await (await excelChooserForInventoryShowMorePromise).setFiles([]);
+  await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
+
   await page.getByRole("button", { name: "显示更多库存，剩余 12 色" }).click();
   await expect(inventoryDisplayControls).toContainText("已显示 60 / 60 色");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" })).toContainText("收起到 48 色");
+  const excelChooserForInventoryCollapsePromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "导入 Excel 库存增删记录" }).click();
+  await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
+  await expect(page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" })).toContainText("处理中");
+  await (await excelChooserForInventoryCollapsePromise).setFiles([]);
+  await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
   await page.getByRole("button", { name: "收起库存列表，当前显示 60 色，收起到 48 色" }).click();
   await expect(inventoryDisplayControls).toContainText("已显示 48 / 60 色");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toHaveCount(0);
@@ -1187,6 +1202,14 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(patternDisplayControls).toContainText("还有 3 张未挂载");
   await expect(page.getByRole("button", { name: "显示更多图纸，剩余 3 张" })).toContainText("显示更多 3 张");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
+
+  const patternChooserForShowMorePromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
+  await expect(page.getByRole("button", { name: "显示更多图纸，剩余 3 张" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "显示更多图纸，剩余 3 张" })).toContainText("处理中");
+  await (await patternChooserForShowMorePromise).setFiles([]);
+  await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
 
   await page.getByRole("button", { name: "显示更多图纸，剩余 3 张" }).click();
   await expect(patternDisplayControls).toContainText("已显示 13 / 13 张");
@@ -1209,6 +1232,13 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(patternDetailContent.getByText(hiddenPatternDetailLabel, { exact: true })).toHaveCount(0);
   await page.getByLabel("关闭图纸明细").click();
   await expect(page.getByRole("button", { name: "收起图纸列表，当前显示 13 张，收起到 10 张" })).toContainText("收起到 10 张");
+  const patternChooserForCollapsePromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
+  await expect(page.getByRole("button", { name: "收起图纸列表，当前显示 13 张，收起到 10 张" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "收起图纸列表，当前显示 13 张，收起到 10 张" })).toContainText("处理中");
+  await (await patternChooserForCollapsePromise).setFiles([]);
+  await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
   await page.getByRole("button", { name: "收起图纸列表，当前显示 13 张，收起到 10 张" }).click();
   await expect(patternDisplayControls).toContainText("已显示 10 / 13 张");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
@@ -1223,12 +1253,36 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(page.getByRole("button", { name: "显示更多账号，剩余 2 个" })).toContainText("显示更多 2 个");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "显示更多账号，剩余 2 个" }).click();
-  await expect(accountDisplayControls).toContainText("已显示 14 / 14 个账号");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
+  await page.getByRole("textbox", { name: "新账号名称" }).fill("窗口保存中账号");
+  await page.getByRole("button", { name: "创建账号并切换" }).click();
+  await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(page.getByRole("button", { name: "显示更多账号，剩余 3 个" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "显示更多账号，剩余 3 个" })).toContainText("处理中");
+  await expect(operationNotice(page)).toContainText("账号已创建");
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
+  await page.getByText("账号", { exact: true }).click();
+  await expect(accountDisplayControls).toContainText("已显示 12 / 15 个账号");
+  await expect(accountDisplayControls).toContainText("还有 3 个账号未挂载");
+  await expect(page.getByRole("button", { name: "显示更多账号，剩余 3 个" })).toContainText("显示更多 3 个");
+
+  await page.getByRole("button", { name: "显示更多账号，剩余 3 个" }).click();
+  await expect(accountDisplayControls).toContainText("已显示 15 / 15 个账号");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "收起账号列表，当前显示 14 个，收起到 12 个" })).toContainText("收起到 12 个");
-  await page.getByRole("button", { name: "收起账号列表，当前显示 14 个，收起到 12 个" }).click();
-  await expect(accountDisplayControls).toContainText("已显示 12 / 14 个账号");
+  await expect(page.getByRole("button", { name: "收起账号列表，当前显示 15 个，收起到 12 个" })).toContainText("收起到 12 个");
+  await page.getByLabel("窗口保存中账号 重命名").click();
+  await page.getByRole("textbox", { name: "重命名账号名称" }).fill("窗口收起保存中账号");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
+  await page.getByRole("button", { name: "保存重命名账号" }).click();
+  await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(page.getByRole("button", { name: "收起账号列表，当前显示 15 个，收起到 12 个" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "收起账号列表，当前显示 15 个，收起到 12 个" })).toContainText("处理中");
+  await expect(operationNotice(page)).toContainText("账号已重命名");
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
+  await expect(accountDisplayControls).toContainText("已显示 15 / 15 个账号");
+  await expect(page.getByRole("button", { name: "收起账号列表，当前显示 15 个，收起到 12 个" })).toContainText("收起到 12 个");
+  await page.getByRole("button", { name: "收起账号列表，当前显示 15 个，收起到 12 个" }).click();
+  await expect(accountDisplayControls).toContainText("已显示 12 / 15 个账号");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);
 });
 

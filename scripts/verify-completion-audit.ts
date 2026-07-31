@@ -1233,6 +1233,11 @@ const expectedAccessibilityStateEvidence = [
     sourceCheckCount: 9,
   },
   {
+    id: "windowed-list-busy-action-labels",
+    requirement: "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running",
+    sourceCheckCount: 16,
+  },
+  {
     id: "notice-live-region",
     requirement: "operation notices are announced and dismissible",
     sourceCheckCount: 8,
@@ -1750,6 +1755,7 @@ const expectedFeatureEntryEvidence = [
 const expectedInteractionFeedbackContractIds = [
   "startup-load-failure-feedback",
   "busy-runner-contract",
+  "windowed-list-busy-label-feedback",
   "notice-dismiss-feedback",
   "modal-close-busy-guards",
   "file-picker-cancel-feedback",
