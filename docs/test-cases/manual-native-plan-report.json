@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T19:47:17.733Z",
+  "generatedAt": "2026-07-31T19:52:11.236Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-manual-plan.ts",
-      "sha256": "ed65d48c804e5ca2eb61a9b6a3d7ed6e7047655b5e282cf122bf6942c5803a7e"
+      "sha256": "6486925365777024d1e2ec304a7890fb990771c89c227c69cb50088d12cc7865"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -42,7 +42,33 @@
     "file": "docs/test-cases/manual-native-plan.json",
     "caseCount": 8,
     "requiredCaseCount": 8,
+    "caseIds": [
+      "native-pattern-generated-grid",
+      "native-pattern-downloaded-webp",
+      "native-excel-import",
+      "native-backup-import",
+      "native-export-share-sheets",
+      "native-runtime-responsiveness",
+      "native-zoom-gesture",
+      "human-visual-review"
+    ],
     "fixtureCount": 14,
+    "fixtureIds": [
+      "generated-grid-pattern",
+      "pixelbeads-cute-cat-webp",
+      "web-import-deltas",
+      "web-missing-amount-deltas",
+      "web-empty-deltas",
+      "web-import-backup",
+      "web-incomplete-backup",
+      "web-missing-pattern-image-backup",
+      "web-dirty-backup",
+      "web-invalid-backup",
+      "web-corrupt-manifest-backup",
+      "web-missing-manifest-backup",
+      "web-incompatible-backup",
+      "saved-web-screenshots"
+    ],
     "categories": [
       "manual-visual-review",
       "native-backup",

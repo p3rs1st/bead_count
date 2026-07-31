@@ -632,6 +632,31 @@ const expectedNativeDeviceCaseIds = [
   "native-zoom-gesture",
   "human-visual-review",
 ] as const;
+const expectedManualNativeFixtureIds = [
+  "generated-grid-pattern",
+  "pixelbeads-cute-cat-webp",
+  "web-import-deltas",
+  "web-missing-amount-deltas",
+  "web-empty-deltas",
+  "web-import-backup",
+  "web-incomplete-backup",
+  "web-missing-pattern-image-backup",
+  "web-dirty-backup",
+  "web-invalid-backup",
+  "web-corrupt-manifest-backup",
+  "web-missing-manifest-backup",
+  "web-incompatible-backup",
+  "saved-web-screenshots",
+] as const;
+const expectedManualNativeCategories = [
+  "manual-visual-review",
+  "native-backup",
+  "native-export",
+  "native-gesture",
+  "native-inventory-import",
+  "native-pattern-import",
+  "native-responsiveness",
+] as const;
 const expectedNativeManualExecutionQueueCaseMatrix = {
   "native-pattern-generated-grid": {
     category: "native-pattern-import",
@@ -4354,7 +4379,9 @@ const manualPlanReport = JSON.parse(readText("docs/test-cases/manual-native-plan
   plan: {
     caseCount: number;
     requiredCaseCount: number;
+    caseIds: string[];
     fixtureCount: number;
+    fixtureIds: string[];
     categories: string[];
   };
   results: {
@@ -10060,40 +10087,48 @@ assert.deepEqual(
   [...APP_SOURCE_FINGERPRINT_FILES],
   "manual/native plan report app source fingerprint files changed unexpectedly",
 );
-assert(manualPlanReport.plan.caseCount >= 7, "manual/native plan must include all required cases");
+assert.equal(
+  manualPlanReport.plan.caseCount,
+  expectedNativeDeviceCaseIds.length,
+  "manual/native plan case count changed unexpectedly",
+);
 assert.equal(
   manualPlanReport.plan.caseCount,
   manualPlanReport.plan.requiredCaseCount,
   "manual/native plan should keep all cases required until final completion",
 );
-assert(manualPlanReport.plan.fixtureCount >= 4, "manual/native plan must list required fixtures");
-assert(
-  manualPlanReport.plan.categories.includes("native-pattern-import") &&
-    manualPlanReport.plan.categories.includes("manual-visual-review"),
-  "manual/native plan must cover native import and visual review categories",
+assert.deepEqual(
+  manualPlanReport.plan.caseIds,
+  [...expectedNativeDeviceCaseIds],
+  "manual/native plan case matrix changed unexpectedly",
 );
-const requiredManualNativeCaseIds = [
-  "native-pattern-generated-grid",
-  "native-pattern-downloaded-webp",
-  "native-excel-import",
-  "native-backup-import",
-  "native-export-share-sheets",
-  "native-runtime-responsiveness",
-  "native-zoom-gesture",
-  "human-visual-review",
-];
+assert.equal(
+  manualPlanReport.plan.fixtureCount,
+  expectedManualNativeFixtureIds.length,
+  "manual/native plan fixture count changed unexpectedly",
+);
+assert.deepEqual(
+  manualPlanReport.plan.fixtureIds,
+  [...expectedManualNativeFixtureIds],
+  "manual/native plan fixture matrix changed unexpectedly",
+);
+assert.deepEqual(
+  manualPlanReport.plan.categories,
+  [...expectedManualNativeCategories],
+  "manual/native plan category matrix changed unexpectedly",
+);
 const manualEvidenceCaseIds = new Set(Object.keys(manualPlanReport.results.evidenceCounts));
 assert.equal(
   manualEvidenceCaseIds.size,
-  requiredManualNativeCaseIds.length,
+  expectedNativeDeviceCaseIds.length,
   "manual/native evidence counts must keep every required case id",
 );
-for (const caseId of requiredManualNativeCaseIds) {
+for (const caseId of expectedNativeDeviceCaseIds) {
   assert(manualEvidenceCaseIds.has(caseId), `manual/native evidence counts are missing required case: ${caseId}`);
 }
 const manualRunbookCaseIds = new Set(nativeManualRunbookReport.caseCoverage.map((manualCase) => manualCase.id));
 const manualDraftCoverageCaseIds = new Set(nativeManualRunbookReport.draft.evidenceCoverage.map((draftCase) => draftCase.id));
-for (const caseId of requiredManualNativeCaseIds) {
+for (const caseId of expectedNativeDeviceCaseIds) {
   assert(manualRunbookCaseIds.has(caseId), `native manual runbook coverage is missing required case: ${caseId}`);
   assert(manualDraftCoverageCaseIds.has(caseId), `native manual draft coverage is missing required case: ${caseId}`);
 }
@@ -10102,10 +10137,10 @@ if (!manualPlanReport.manualCompletionAchieved) {
   const manualBlockerCaseIds = new Set(manualBlockerByCaseId.keys());
   assert.equal(
     manualBlockerCaseIds.size,
-    requiredManualNativeCaseIds.length,
+    expectedNativeDeviceCaseIds.length,
     "unfinished manual/native results must keep every required case blocked or otherwise unfinished",
   );
-  for (const caseId of requiredManualNativeCaseIds) {
+  for (const caseId of expectedNativeDeviceCaseIds) {
     assert(manualBlockerCaseIds.has(caseId), `unfinished manual/native results are missing blocker case: ${caseId}`);
     const blocker = manualBlockerByCaseId.get(caseId) as { evidenceCount: number; evidence: string[] };
     assert.equal(

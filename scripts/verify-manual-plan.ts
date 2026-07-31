@@ -87,6 +87,41 @@ const APP_SOURCE_FINGERPRINT_FILES = [
   "src/lib/storage.ts",
   "src/lib/types.ts",
 ] as const;
+const EXPECTED_MANUAL_FIXTURE_IDS = [
+  "generated-grid-pattern",
+  "pixelbeads-cute-cat-webp",
+  "web-import-deltas",
+  "web-missing-amount-deltas",
+  "web-empty-deltas",
+  "web-import-backup",
+  "web-incomplete-backup",
+  "web-missing-pattern-image-backup",
+  "web-dirty-backup",
+  "web-invalid-backup",
+  "web-corrupt-manifest-backup",
+  "web-missing-manifest-backup",
+  "web-incompatible-backup",
+  "saved-web-screenshots",
+] as const;
+const EXPECTED_MANUAL_CASE_IDS = [
+  "native-pattern-generated-grid",
+  "native-pattern-downloaded-webp",
+  "native-excel-import",
+  "native-backup-import",
+  "native-export-share-sheets",
+  "native-runtime-responsiveness",
+  "native-zoom-gesture",
+  "human-visual-review",
+] as const;
+const EXPECTED_MANUAL_CATEGORIES = [
+  "manual-visual-review",
+  "native-backup",
+  "native-export",
+  "native-gesture",
+  "native-inventory-import",
+  "native-pattern-import",
+  "native-responsiveness",
+] as const;
 
 const readJson = <T>(filePath: string) => JSON.parse(readFileSync(filePath, "utf8")) as T;
 const existsInRepo = (relativePath: string) => existsSync(path.join(process.cwd(), relativePath));
@@ -1313,7 +1348,11 @@ assert.deepEqual(
   "manual plan status policy must define every supported status",
 );
 
-assert(plan.fixtures.length >= 4, "manual plan must list native/manual fixtures");
+assert.deepEqual(
+  plan.fixtures.map((fixture) => fixture.id),
+  [...EXPECTED_MANUAL_FIXTURE_IDS],
+  "manual plan fixture matrix changed unexpectedly",
+);
 const fixtureIds = new Set<string>();
 for (const fixture of plan.fixtures) {
   assert(fixture.id, "manual plan fixture is missing id");
@@ -1326,20 +1365,14 @@ for (const fixture of plan.fixtures) {
   }
 }
 
-const requiredCategories = [
-  "native-pattern-import",
-  "native-backup",
-  "native-export",
-  "native-responsiveness",
-  "native-gesture",
-  "manual-visual-review",
-];
 const categories = new Set(plan.cases.map((manualCase) => manualCase.category));
-for (const category of requiredCategories) {
-  assert(categories.has(category), `manual plan is missing category: ${category}`);
-}
+assert.deepEqual(Array.from(categories).sort(), [...EXPECTED_MANUAL_CATEGORIES], "manual plan category matrix changed unexpectedly");
 
-assert(plan.cases.length >= 7, "manual plan must cover all native/manual blocker cases");
+assert.deepEqual(
+  plan.cases.map((manualCase) => manualCase.id),
+  [...EXPECTED_MANUAL_CASE_IDS],
+  "manual plan case matrix changed unexpectedly",
+);
 assert.equal(unique(plan.cases.map((manualCase) => manualCase.id)).length, plan.cases.length, "duplicate manual case ids");
 
 for (const manualCase of plan.cases) {
@@ -1506,7 +1539,9 @@ const report = {
     file: path.relative(process.cwd(), PLAN_PATH),
     caseCount: plan.cases.length,
     requiredCaseCount: plan.cases.filter((manualCase) => manualCase.required).length,
+    caseIds: plan.cases.map((manualCase) => manualCase.id),
     fixtureCount: plan.fixtures.length,
+    fixtureIds: plan.fixtures.map((fixture) => fixture.id),
     categories: Array.from(categories).sort(),
   },
   results: {
