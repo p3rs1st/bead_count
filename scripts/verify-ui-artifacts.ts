@@ -489,6 +489,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "busy live region is exposed as a progressbar",
     "busy live region includes a visible progress indicator",
     "single inventory save disables edit controls while local persistence is pending",
+    "single inventory code input is disabled during inventory save",
     "Excel import button is disabled while the file picker is pending",
     "Excel import button explains selection and import busy phases",
     "Excel import busy state is checked through the explicit inventory-delta action label",

@@ -104,7 +104,10 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       },
       {
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
-        checkedItems: ["single inventory save disables edit controls while local persistence is pending"],
+        checkedItems: [
+          "single inventory save disables edit controls while local persistence is pending",
+          "single inventory code input is disabled during inventory save",
+        ],
       },
     ],
   },
