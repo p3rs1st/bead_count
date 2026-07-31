@@ -3652,12 +3652,22 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await replaceInputValue(corruptPage.getByPlaceholder("数量，负数为删"), "3");
   await corruptPage.getByLabel("应用单色库存").click();
   await expect(corruptPage.getByText("默认账号 · 1 色 · 3 个")).toBeVisible();
+  await expect(snapshotActiveAccountData(corruptPage)).resolves.toMatchObject({
+    activeAccountName: "默认账号",
+    inventory: [{ mard: "C5", coco: "H07", count: 3 }],
+    patterns: [],
+  });
   await corruptPage.close();
 
   await replaceInputValue(page.getByPlaceholder("mard").first(), "F2");
   await replaceInputValue(page.getByPlaceholder("数量，负数为删"), "22");
   await page.getByLabel("应用单色库存").click();
   await expect(page.getByText("默认账号 · 1 色 · 22 个")).toBeVisible();
+  await expect(snapshotActiveAccountData(page)).resolves.toMatchObject({
+    activeAccountName: "默认账号",
+    inventory: [{ mard: "F2", coco: "C02", count: 22 }],
+    patterns: [],
+  });
 
   await page.getByText("账号", { exact: true }).click();
   await page.getByPlaceholder("新账号名称").fill("隔离账号");
@@ -3693,6 +3703,11 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
   await expect(page.getByText("F2", { exact: true })).toBeVisible();
   await expect(page.getByText("C02", { exact: true })).toBeVisible();
   await expect(page.getByText("22", { exact: true }).first()).toBeVisible();
+  await expect(snapshotActiveAccountData(page)).resolves.toMatchObject({
+    activeAccountName: "默认账号",
+    inventory: [{ mard: "F2", coco: "C02", count: 22 }],
+    patterns: [],
+  });
   await expect(page.getByText("B2", { exact: true })).toHaveCount(0);
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByText("持久化图纸")).toHaveCount(0);
@@ -3706,6 +3721,9 @@ test("UI changes persist across reloads and stay account-isolated", async ({ pag
         "startup loading state exposes a visible progress indicator",
         "startup storage load failure recovers to editable default account",
         "corrupt saved state recovers to editable default account with a visible notice",
+        "corrupt saved state recovery accepts a new inventory save",
+        "startup storage load failure recovery accepts a new inventory save",
+        "startup storage load failure recovery persists saved inventory after reload",
         "inventory edit persists after page reload",
         "created account remains active after page reload",
         "imported pattern remains available after page reload",

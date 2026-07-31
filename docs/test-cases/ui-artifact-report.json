@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T18:03:28.682Z",
+  "generatedAt": "2026-07-31T18:10:50.491Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7a12c9ff82c9d673549f741dcf46522afd6667de2c9f0f11a3a449f9d76533f0"
+      "sha256": "d40464513e68ea9836194f301e0d6fe28b0dca9ddae536a99cb0cc854b74a4c6"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a2b0e829d96dba5f4aac2130c8247fbf30179dca181122dc191eb4b1646d4060"
+      "sha256": "29e356c63704f31fe294c6b932dc9d0459d380ca8723366153623c44839a4e76"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 30997,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 128304,
+      "bytes": 126842,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -287,7 +287,7 @@
       "file": "docs/test-cases/ui/desktop-persistence-report.json",
       "project": "desktop",
       "kind": "persistence-report",
-      "checkedCount": 9,
+      "checkedCount": 12,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -395,7 +395,7 @@
       "file": "docs/test-cases/ui/mobile-persistence-report.json",
       "project": "mobile",
       "kind": "persistence-report",
-      "checkedCount": 9,
+      "checkedCount": 12,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1201,6 +1201,9 @@
           "startup loading state exposes a visible progress indicator",
           "startup storage load failure recovers to editable default account",
           "corrupt saved state recovers to editable default account with a visible notice",
+          "corrupt saved state recovery accepts a new inventory save",
+          "startup storage load failure recovery accepts a new inventory save",
+          "startup storage load failure recovery persists saved inventory after reload",
           "inventory edit persists after page reload",
           "created account remains active after page reload",
           "imported pattern remains available after page reload",

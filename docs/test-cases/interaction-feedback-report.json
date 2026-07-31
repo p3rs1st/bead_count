@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T18:03:30.406Z",
+  "generatedAt": "2026-07-31T18:10:52.250Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "cb7f671ce2f930548dfa9480f0f16622c95a4b5ce7a821db991d7200e14b7818"
+      "sha256": "d5f8a509f92e1acf93e9698baadea87b829a816293e07dbb45709550252552e1"
     },
     {
       "file": "App.tsx",
@@ -20,14 +20,14 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "a2b0e829d96dba5f4aac2130c8247fbf30179dca181122dc191eb4b1646d4060"
+      "sha256": "29e356c63704f31fe294c6b932dc9d0459d380ca8723366153623c44839a4e76"
     }
   ],
   "contracts": [
     {
       "id": "startup-load-failure-feedback",
       "requirement": "Startup storage load failure or corrupt saved state shows a visible error notice and recovers to an editable default account instead of leaving the app on the loading screen.",
-      "sourceCheckCount": 19,
+      "sourceCheckCount": 22,
       "reportEvidence": [
         {
           "reports": [
@@ -38,7 +38,10 @@
             "startup loading state exposes an accessible progress label",
             "startup loading state exposes a visible progress indicator",
             "startup storage load failure recovers to editable default account",
-            "corrupt saved state recovers to editable default account with a visible notice"
+            "corrupt saved state recovers to editable default account with a visible notice",
+            "corrupt saved state recovery accepts a new inventory save",
+            "startup storage load failure recovery accepts a new inventory save",
+            "startup storage load failure recovery persists saved inventory after reload"
           ],
           "reportCount": 2
         }

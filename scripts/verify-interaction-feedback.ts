@@ -713,6 +713,9 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "seedCorruptStateOnStartup(corruptPage, \"{坏掉的库存状态\");" },
       { file: "tests/web-ui.spec.ts", snippet: "startup storage load failure recovers to editable default account" },
       { file: "tests/web-ui.spec.ts", snippet: "corrupt saved state recovers to editable default account with a visible notice" },
+      { file: "tests/web-ui.spec.ts", snippet: "corrupt saved state recovery accepts a new inventory save" },
+      { file: "tests/web-ui.spec.ts", snippet: "startup storage load failure recovery accepts a new inventory save" },
+      { file: "tests/web-ui.spec.ts", snippet: "startup storage load failure recovery persists saved inventory after reload" },
     ],
     reportEvidence: [
       {
@@ -722,6 +725,9 @@ const contracts: FeedbackContract[] = [
           "startup loading state exposes a visible progress indicator",
           "startup storage load failure recovers to editable default account",
           "corrupt saved state recovers to editable default account with a visible notice",
+          "corrupt saved state recovery accepts a new inventory save",
+          "startup storage load failure recovery accepts a new inventory save",
+          "startup storage load failure recovery persists saved inventory after reload",
         ],
       },
     ],
