@@ -419,6 +419,92 @@ const expectedNativeContractSourceSnapshotFiles = [
   "src/lib/storage.ts",
   "docs/verification.md",
 ] as const;
+const expectedNativeContractChecks = [
+  {
+    name: "startup defers file and recognition tools",
+    file: "App.tsx",
+    assertion: "App startup uses dynamic imports for Excel, backup, recognition, and native picker helpers instead of static heavy-module imports",
+    pass: true,
+  },
+  {
+    name: "startup defers Expo FileSystem",
+    file: "src/lib/storage.ts",
+    assertion: "Account state helpers can load without a top-level expo-file-system import and normalize large persisted state with cooperative yields",
+    pass: true,
+  },
+  {
+    name: "native Excel import uses DocumentPicker",
+    file: "App.tsx",
+    assertion: "DocumentPicker.getDocumentAsync is lazy-loaded and used in the non-Web Excel import branch",
+    pass: true,
+  },
+  {
+    name: "web Excel import bypasses Expo FileSystem",
+    file: "App.tsx",
+    assertion: "Web Excel import reads browser base64 and calls parseExcelDeltasBase64Responsive",
+    pass: true,
+  },
+  {
+    name: "native pattern import uses ImagePicker",
+    file: "App.tsx",
+    assertion: "Pattern import lazy-loads ImagePicker for native devices",
+    pass: true,
+  },
+  {
+    name: "web pattern import bypasses Expo image picker",
+    file: "App.tsx",
+    assertion: "Web pattern import reads browser images and recognizes JPEG base64",
+    pass: true,
+  },
+  {
+    name: "native backup import uses DocumentPicker",
+    file: "App.tsx",
+    assertion: "Backup import lazy-loads DocumentPicker for native ZIP restore",
+    pass: true,
+  },
+  {
+    name: "web backup import bypasses Expo FileSystem",
+    file: "App.tsx",
+    assertion: "Web backup import reads browser ZIP base64 and calls parseBackupZipBase64",
+    pass: true,
+  },
+  {
+    name: "native exports use share sheet",
+    file: "src/lib/files.ts",
+    assertion: "Native export fallback writes files, calls expo-sharing, and reports unavailable share sheets as errors",
+    pass: true,
+  },
+  {
+    name: "web exports use browser downloads",
+    file: "src/lib/files.ts",
+    assertion: "Web export path creates a Blob URL and clicks a download anchor",
+    pass: true,
+  },
+  {
+    name: "zoom viewer keeps native pinch support",
+    file: "App.tsx",
+    assertion: "ZoomableImage is backed by ScrollView with maximumZoomScale and bouncesZoom",
+    pass: true,
+  },
+  {
+    name: "recognition yields during heavy loops",
+    file: "src/lib/patternRecognition.ts",
+    assertion: "Recognition code contains cooperative yieldToUI helper",
+    pass: true,
+  },
+  {
+    name: "file operations yield during heavy import and export work",
+    file: "src/lib/files.ts, src/lib/inventory.ts, App.tsx",
+    assertion: "Excel parsing, workbook export, browser download conversion, backup ZIP, backup restore prep, account, backup, and pattern-export summary prep, inventory delta application, and pattern-list saves include cooperative task yields",
+    pass: true,
+  },
+  {
+    name: "manual native verification remains documented",
+    file: "docs/verification.md",
+    assertion: "Verification docs still distinguish native device validation from Web automation",
+    pass: true,
+  },
+] as const;
 const expectedNativeFileHelperSourceSnapshotFiles = [
   "scripts/verify-native-file-helpers.ts",
   "src/lib/files.ts",
@@ -3268,7 +3354,7 @@ const expectedDesignSystemPalette = {
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   checkedCount: number;
-  checks: Array<{ name: string; pass: boolean }>;
+  checks: Array<{ name: string; file: string; assertion: string; pass: boolean }>;
   limitation: string;
 };
 const nativeReadinessReport = JSON.parse(readText("docs/test-cases/native-readiness-report.json")) as {
@@ -6137,21 +6223,14 @@ assertSourceSnapshotsCurrent(
   expectedNativeContractSourceSnapshotFiles,
 );
 assert.deepEqual(
-  nativeContractReport.checks.filter((check) => !check.pass),
-  [],
-  "native contract report has failed checks",
-);
-assert(
-  nativeContractReport.checks.some((check) => check.name === "startup defers file and recognition tools" && check.pass),
-  "native contract report must verify heavy file and recognition tools are deferred from startup",
-);
-assert(
-  nativeContractReport.checks.some((check) => check.name === "startup defers Expo FileSystem" && check.pass),
-  "native contract report must verify Expo FileSystem is deferred from account-state startup",
-);
-assert(
-  nativeContractReport.checks.some((check) => check.name === "file operations yield during heavy import and export work" && check.pass),
-  "native contract report must verify file operations yield during long import/export work",
+  nativeContractReport.checks.map((check) => ({
+    name: check.name,
+    file: check.file,
+    assertion: check.assertion,
+    pass: check.pass,
+  })),
+  [...expectedNativeContractChecks],
+  "native contract check matrix changed unexpectedly",
 );
 assert(
   /does not replace simulator or real-device/.test(nativeContractReport.limitation),
