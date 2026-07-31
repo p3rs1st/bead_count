@@ -1448,6 +1448,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "pattern export download failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern delete save failure keeps confirmation open and restores pattern list" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern delete save failure preserves active account data snapshot" },
+      { file: "tests/web-ui.spec.ts", snippet: "pattern delete controls recover after save failure" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"库存不足图纸 从明细填入缺口到批量输入\")).toContainText(\"生成中\");" },
     ],
     reportEvidence: [
@@ -1485,6 +1486,7 @@ const contracts: FeedbackContract[] = [
           "pattern rollback confirm button explains save busy state",
           "pattern delete save failure keeps confirmation open and restores pattern list",
           "pattern delete save failure preserves active account data snapshot",
+          "pattern delete controls recover after save failure",
           "pattern deduct shows busy state while local persistence is pending",
           "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern action cancel button is disabled while local persistence is pending",

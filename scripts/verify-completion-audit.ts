@@ -892,6 +892,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "pattern delete save failure keeps confirmation open and restores pattern list",
       "pattern delete save failure preserves active account data snapshot",
+      "pattern delete controls recover after save failure",
     ],
     reportCount: 2,
   },
@@ -1763,6 +1764,7 @@ const expectedFeatureEntryEvidence = [
       "pattern list shows forced deduct impact summary",
       "forced pattern rollback restores only the actually deducted inventory",
       "pattern delete confirmation previews removed usage and unchanged inventory",
+      "pattern delete controls recover after save failure",
       "available pattern exposes a re-recognition action",
       "pattern re-recognition reuses the saved image without opening the file picker",
       "pattern re-recognition shows busy progress and an in-list recognition progress row",
