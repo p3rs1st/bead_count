@@ -797,6 +797,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "account switch save failure keeps active account and transient inputs",
       "account switch save failure preserves active account data snapshot",
+      "account switch button recovers after save failure",
     ],
     reportCount: 2,
   },
@@ -1555,6 +1556,7 @@ const expectedFeatureEntryEvidence = [
       "new account name input can be cleared after save failure",
       "new account name clear notice confirms cleared pending name",
       "account switch save failure keeps active account and transient inputs",
+      "account switch button recovers after save failure",
       "account switch controls expose current-account selected state",
       "account switch controls explain save busy state",
       "account switch completion summarizes inventory and pattern totals",
