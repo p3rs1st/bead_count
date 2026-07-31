@@ -982,6 +982,40 @@ const runFileChecks = async () => {
     true,
     "backup export still stores readable pattern images after one image read fails",
   );
+  const backupWithUnsafeImageNamesBase64 = await createBackupZipBase64(
+    account,
+    {
+      ...data,
+      patterns: [
+        { ...pattern, id: "pattern_empty_name", imageUri: "file:///empty-name.jpg" },
+        { ...pattern, id: "pattern_dot_name", imageUri: "file:///dot-name.jpg" },
+      ],
+    },
+    async (sourcePattern) => ({
+      fileName: sourcePattern.id === "pattern_empty_name" ? "" : "...",
+      base64: buildGridPattern(),
+    }),
+  );
+  const { manifest: backupWithUnsafeImageNamesManifest, zip: backupWithUnsafeImageNamesZip } =
+    await parseBackupZipBase64(backupWithUnsafeImageNamesBase64);
+  assert.deepEqual(
+    backupWithUnsafeImageNamesManifest.patternImages,
+    {
+      pattern_empty_name: "patterns/pattern_empty_name.jpg",
+      pattern_dot_name: "patterns/pattern_dot_name.jpg",
+    },
+    "backup export falls back from unsafe image names to restorable pattern image file names",
+  );
+  assert.equal(
+    Boolean(await backupWithUnsafeImageNamesZip.file("patterns/pattern_empty_name.jpg")?.async("base64")),
+    true,
+    "backup export stores empty-name image under the fallback file name",
+  );
+  assert.equal(
+    Boolean(await backupWithUnsafeImageNamesZip.file("patterns/pattern_dot_name.jpg")?.async("base64")),
+    true,
+    "backup export stores dot-only image under the fallback file name",
+  );
 
   const backupErrors = {
     invalidZip: await expectBackupParseError("not a backup zip", "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。"),
@@ -1160,6 +1194,7 @@ const runFileChecks = async () => {
           await backupWithMissingImageZip.file(backupWithMissingImageManifest.patternImages?.pattern_export_image_ok ?? "")?.async("base64"),
         ),
       },
+      unsafeImageNameExport: backupWithUnsafeImageNamesManifest.patternImages,
     },
     backupErrors,
     merge: {

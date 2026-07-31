@@ -62,6 +62,14 @@ const dataUriImageBase64 = (uri: string) => {
   return match?.[1] ?? null;
 };
 
+const safeBackupPatternImageFileName = (fileName: string, fallbackId: string) => {
+  const safeName = fileName.replace(/[^a-zA-Z0-9._-]+/g, "_");
+  if (!safeName || !/[a-zA-Z0-9]/.test(safeName)) {
+    return `${fallbackId.replace(/[^a-zA-Z0-9._-]+/g, "_") || "pattern"}.jpg`;
+  }
+  return safeName;
+};
+
 const findValue = (row: Record<string, unknown>, names: string[]) => {
   const entries = Object.entries(row);
   for (const [key, value] of entries) {
@@ -281,7 +289,7 @@ export const createBackupZipBase64 = async (
       image = null;
     }
     if (image) {
-      const fileName = `patterns/${image.fileName.replace(/[^a-zA-Z0-9._-]+/g, "_")}`;
+      const fileName = `patterns/${safeBackupPatternImageFileName(image.fileName, pattern.id)}`;
       patternImages[pattern.id] = fileName;
       zip.file(fileName, image.base64, { base64: true });
     }

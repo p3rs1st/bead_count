@@ -5474,6 +5474,10 @@ assert.deepEqual(
       readableImagePath: "patterns/pattern_export_image_ok.jpg",
       readableImagePresent: true,
     },
+    unsafeImageNameExport: {
+      pattern_empty_name: "patterns/pattern_empty_name.jpg",
+      pattern_dot_name: "patterns/pattern_dot_name.jpg",
+    },
   },
   "core backup result changed unexpectedly",
 );
