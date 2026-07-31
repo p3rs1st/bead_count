@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T09:49:04.418Z",
+  "generatedAt": "2026-07-31T09:56:26.227Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "5619cabd13e2c92ca1e5786fac5852271c082d546a2c71f1fced7bc4b5246889"
+      "sha256": "4b3575e0801517f004fa8ea7bcf9db5dee936926fefe9eddfe99056f413f6dc1"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "76be71212697c32a6aec33b2efa803e646624fb3cc811019a3ffe08af0db0818"
+      "sha256": "4c65a7cfdd2310c227c07a866bfd2a5d8342d4b7250d2ccb74e35c08e2f532bc"
     }
   ],
   "contracts": [
@@ -383,7 +383,8 @@
             "inventory export button is disabled during backup import selection",
             "backup export button is disabled during backup import selection",
             "backup export button explains global busy state during backup import",
-            "data overview low-stock fill button is disabled during backup import selection"
+            "data overview low-stock fill button is disabled during backup import selection",
+            "backup import disables account tab while the file picker is pending"
           ],
           "reportCount": 2
         }

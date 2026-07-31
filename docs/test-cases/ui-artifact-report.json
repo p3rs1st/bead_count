@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T09:49:02.690Z",
+  "generatedAt": "2026-07-31T09:56:24.508Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0b7d7c2bc448154603276e49e72d6d17cdc48b65675b78a2e5d08e8c14fce524"
+      "sha256": "b825424c9d0767e2602c5fe972cf0fb8776c46575468e14068c9fc73584df31b"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "76be71212697c32a6aec33b2efa803e646624fb3cc811019a3ffe08af0db0818"
+      "sha256": "4c65a7cfdd2310c227c07a866bfd2a5d8342d4b7250d2ccb74e35c08e2f532bc"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34197,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 77509,
+      "bytes": 78358,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 75,
+      "checkedCount": 76,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 75,
+      "checkedCount": 76,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1112,6 +1112,7 @@
           "data overview low-stock fill button is disabled during backup import selection",
           "data overview low-stock fill explains global busy state",
           "backup import disables access to other tabs while the file picker is pending",
+          "backup import disables account tab while the file picker is pending",
           "pattern import shows busy live region before image selection completes",
           "pattern name input exposes an explicit purpose label",
           "pattern name input is read-only while image selection is pending",

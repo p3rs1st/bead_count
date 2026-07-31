@@ -1254,6 +1254,7 @@ const contracts: FeedbackContract[] = [
           "backup export button is disabled during backup import selection",
           "backup export button explains global busy state during backup import",
           "data overview low-stock fill button is disabled during backup import selection",
+          "backup import disables account tab while the file picker is pending",
         ],
       },
     ],
