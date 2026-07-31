@@ -808,6 +808,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "account rename save failure keeps editable name and restores account list",
       "account rename save failure preserves active account data snapshot",
+      "account rename save button recovers after save failure",
     ],
     reportCount: 2,
   },
@@ -1610,6 +1611,7 @@ const expectedFeatureEntryEvidence = [
       "renamed account appears in account list and old name is removed",
       "account rename save failure keeps editable name and restores account list",
       "account rename save failure preserves active account data snapshot",
+      "account rename save button recovers after save failure",
       "account rename name input can be cleared after save failure",
       "blank account rename keeps save action disabled with a reason label",
       "account rename clear notice confirms cleared pending name",

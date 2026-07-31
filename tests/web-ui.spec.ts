@@ -2418,6 +2418,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   const renameAccountClearButton = page.getByLabel("清空重命名账号名称");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(renameAccountClearButton).toContainText("清空");
+  await expect(saveRenameAccountButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByLabel("旅行备用 切换账号")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
@@ -2575,6 +2576,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "renamed account appears in account list and old name is removed",
         "account rename save failure keeps editable name and restores account list",
         "account rename save failure preserves active account data snapshot",
+        "account rename save button recovers after save failure",
         "account rename name input can be cleared after save failure",
         "blank account rename keeps save action disabled with a reason label",
         "account rename clear notice confirms cleared pending name",

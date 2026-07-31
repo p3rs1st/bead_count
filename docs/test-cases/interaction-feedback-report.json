@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T15:23:55.262Z",
+  "generatedAt": "2026-07-31T15:30:29.369Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "64879131d25d72f6bec7bc87f3ba597a2f69ad8acf4c1e212814c4c763858fc0"
+      "sha256": "e028936892b656b4ebb44b58e825abb29211cf91ff1948b4ad8e7ba1ab00a192"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b71439b92e42e6d5d5e179452a9a3744a7930b08f6f80feb05adc78b7c6de7a3"
+      "sha256": "1a03ae013e67231fabcf71802c0a3696197f4701df99c561bdc32add2ebca8fa"
     }
   ],
   "contracts": [
@@ -414,7 +414,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 159,
+      "sourceCheckCount": 160,
       "reportEvidence": [
         {
           "reports": [
@@ -530,6 +530,7 @@
             "account rename shows busy state while local persistence is pending",
             "account rename save failure keeps editable name and restores account list",
             "account rename save failure preserves active account data snapshot",
+            "account rename save button recovers after save failure",
             "account rename clear notice confirms cleared pending name",
             "account rename clear button explains save busy state",
             "account rename save button is disabled while local persistence is pending",
