@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T22:23:17.223Z",
+  "generatedAt": "2026-07-31T22:32:07.143Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "55a2f33a061ba6dc49482c72109b6a15800d6f65eda67c9e9d0f137e0dc8d4a1"
+      "sha256": "39c079af6971e969631ed42a7b9fc968eb4540cc9ff9d97e9758a5346583e18f"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "2d1cefc210b2476379d2e4b65d1ec213cd4f26e795688504400ab17c4f880bd6"
+      "sha256": "4631e14dd089ef79ed65f2481696fd74581e5ff3f85cc979725eff254c7acf17"
     },
     {
       "file": "src/lib/storage.ts",
@@ -244,7 +244,8 @@
           ]
         }
       ],
-      "responsiveSanitizerMatches": true
+      "responsiveSanitizerMatches": true,
+      "invalidPayloadBecomesEmpty": true
     }
   },
   "storageResults": {

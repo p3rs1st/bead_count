@@ -5508,6 +5508,7 @@ assert.deepEqual(
       },
     ],
     responsiveSanitizerMatches: true,
+    invalidPayloadBecomesEmpty: true,
   },
   "core import merge result changed unexpectedly",
 );

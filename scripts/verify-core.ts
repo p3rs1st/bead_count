@@ -1029,6 +1029,17 @@ const runFileChecks = async () => {
   };
   const sanitizedImport = sanitizeImportedData(dirtyImportedData);
   const responsiveSanitizedImport = await sanitizeImportedDataResponsive(dirtyImportedData);
+  const emptyImportFromInvalidPayload = { inventory: [], patterns: [] };
+  assert.deepEqual(
+    sanitizeImportedData(null as unknown as AccountData),
+    emptyImportFromInvalidPayload,
+    "backup import sanitizer treats non-object payloads as empty imports",
+  );
+  assert.deepEqual(
+    await sanitizeImportedDataResponsive(null as unknown as AccountData),
+    emptyImportFromInvalidPayload,
+    "responsive backup import sanitizer treats non-object payloads as empty imports",
+  );
   assert.deepEqual(
     summarizeSanitizedImport(responsiveSanitizedImport),
     summarizeSanitizedImport(sanitizedImport),
@@ -1126,6 +1137,8 @@ const runFileChecks = async () => {
       })),
       responsiveSanitizerMatches: JSON.stringify(summarizeSanitizedImport(responsiveSanitizedImport)) ===
         JSON.stringify(summarizeSanitizedImport(sanitizedImport)),
+      invalidPayloadBecomesEmpty: JSON.stringify(sanitizeImportedData(null as unknown as AccountData)) ===
+        JSON.stringify(emptyImportFromInvalidPayload),
     },
   };
 };

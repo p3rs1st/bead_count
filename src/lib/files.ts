@@ -13,6 +13,9 @@ const waitForFileTaskYield = () => new Promise<void>((resolve) => setTimeout(res
 const fileTaskRowYieldInterval = 200;
 type FileProgress = (label: string) => void | Promise<void>;
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  Boolean(value) && typeof value === "object";
+
 const mimeTypeForFile = (fileName: string) => {
   const lowerName = fileName.toLowerCase();
   if (lowerName.endsWith(".xlsx")) {
@@ -352,8 +355,8 @@ export const parseBackupZip = async (uri: string) => {
 };
 
 export const sanitizeImportedData = (imported: AccountData): AccountData => {
-  const importedInventory = Array.isArray(imported.inventory) ? imported.inventory : [];
-  const importedPatterns = Array.isArray(imported.patterns) ? imported.patterns : [];
+  const importedInventory = isRecord(imported) && Array.isArray(imported.inventory) ? imported.inventory : [];
+  const importedPatterns = isRecord(imported) && Array.isArray(imported.patterns) ? imported.patterns : [];
   const inventoryDeltas = importedInventory.reduce<BeadDelta[]>((deltas, item) => {
     const delta = buildBeadDelta(item.mard, item.coco, item.count);
     if (delta && delta.delta >= 0) {
@@ -370,8 +373,8 @@ export const sanitizeImportedData = (imported: AccountData): AccountData => {
 };
 
 const sanitizeImportedDataWithRowYield = async (imported: AccountData): Promise<AccountData> => {
-  const importedInventory = Array.isArray(imported.inventory) ? imported.inventory : [];
-  const importedPatterns = Array.isArray(imported.patterns) ? imported.patterns : [];
+  const importedInventory = isRecord(imported) && Array.isArray(imported.inventory) ? imported.inventory : [];
+  const importedPatterns = isRecord(imported) && Array.isArray(imported.patterns) ? imported.patterns : [];
   const inventoryDeltas: BeadDelta[] = [];
   for (let index = 0; index < importedInventory.length; index += 1) {
     if (index > 0 && index % fileTaskRowYieldInterval === 0) {
