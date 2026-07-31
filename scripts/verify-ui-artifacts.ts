@@ -414,6 +414,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern delete shows busy state while local persistence is pending",
     "pattern delete confirm button is disabled while local persistence is pending",
     "pattern delete confirm button explains save busy state",
+    "pattern delete cancel button is disabled while local persistence is pending",
     "pattern delete cancel explains save busy state",
     "pattern delete completion summarizes removed usage and unchanged inventory",
     "visible completion notices after pattern actions",
