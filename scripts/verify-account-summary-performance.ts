@@ -157,6 +157,7 @@ assertIncludes(appSource, "const canShowMoreAccounts = hiddenFilteredAccountCoun
 assertIncludes(appSource, "const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
 assertIncludes(appSource, "const isShowMoreAccountsDisabled = isBusy;", "account list windowing disabled states");
 assertIncludes(appSource, "const isCollapseAccountsDisabled = isBusy;", "account list windowing disabled states");
+assertIncludes(appSource, "const showMoreAccountsText = `显示更多 ${Math.min(accountListVisibleBatchSize, hiddenFilteredAccountCount)} 个`;", "account list show-more label");
 assertIncludes(appSource, "setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));", "account list windowing");
 assertIncludes(appSource, "const collapseAccountList = () => {", "account list windowing");
 assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous account window reset");
@@ -174,6 +175,7 @@ assertIncludes(appSource, "const accountWindowSummaryText = formatWindowedListSu
 assertIncludes(appSource, "const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;", "account list windowing");
 assertIncludes(appSource, "{accountWindowSummaryText}", "account list windowing");
 assertIncludes(appSource, "accessibilityLabel={showMoreAccountsAccessibilityLabel}", "account list windowing");
+assertIncludes(appSource, "{showMoreAccountsText}", "account list show-more label");
 assertIncludes(appSource, "accessibilityLabel=\"收起账号列表\"", "account list windowing");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMoreAccountsDisabled && styles.disabledButton]}", "account list windowing disabled states");
 assertIncludes(appSource, "disabled={isShowMoreAccountsDisabled}", "account list windowing disabled states");
@@ -223,6 +225,7 @@ assertIncludes(patternSummaryVerifierSource, "accountTotalBeads,", "pattern summ
 assertIncludes(patternSummaryVerifierSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "pattern summary verifier old path guard");
 assertIncludes(patternSummaryVerifierSource, "const accountLowStock = summarizeLowStock(accountData.inventory, lowStockTarget);", "pattern summary verifier old path guard");
 assertIncludes(webTestSource, 'await expect(accountDisplayControls).toContainText("已显示 12 / 14 个账号");', "web account windowing coverage");
+assertIncludes(webTestSource, 'await expect(page.getByRole("button", { name: "显示更多账号，剩余 2 个" })).toContainText("显示更多 2 个");', "web account windowing coverage");
 assertIncludes(webTestSource, 'await page.getByRole("button", { name: "显示更多账号，剩余 2 个" }).click();', "web account windowing coverage");
 assertIncludes(webTestSource, 'await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toBeVisible();', "web account windowing coverage");
 assertIncludes(webTestSource, 'await page.getByRole("button", { name: "收起账号列表" }).click();', "web account windowing coverage");

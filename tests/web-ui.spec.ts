@@ -1166,6 +1166,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 60 色 · 60 个");
   await expect(inventoryDisplayControls).toContainText("已显示 48 / 60 色");
   await expect(inventoryDisplayControls).toContainText("还有 12 色未挂载");
+  await expect(page.getByRole("button", { name: "显示更多库存，剩余 12 色" })).toContainText("显示更多 12 色");
   await expect(currentInventoryList.getByText(hiddenInventoryColor.mard, { exact: true })).toHaveCount(0);
 
   await page.getByRole("button", { name: "显示更多库存，剩余 12 色" }).click();
@@ -1182,6 +1183,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 13 张 · 总用量 42 个");
   await expect(patternDisplayControls).toContainText("已显示 10 / 13 张");
   await expect(patternDisplayControls).toContainText("还有 3 张未挂载");
+  await expect(page.getByRole("button", { name: "显示更多图纸，剩余 3 张" })).toContainText("显示更多 3 张");
   await expect(currentPatternList.getByText("窗口图纸11", { exact: true })).toHaveCount(0);
 
   await page.getByRole("button", { name: "显示更多图纸，剩余 3 张" }).click();
@@ -1214,6 +1216,7 @@ test("long inventory and pattern lists render in expandable windows", async ({ p
   await expect(accountSearchSummary).toContainText("共 14 个账号");
   await expect(accountDisplayControls).toContainText("已显示 12 / 14 个账号");
   await expect(accountDisplayControls).toContainText("还有 2 个账号未挂载");
+  await expect(page.getByRole("button", { name: "显示更多账号，剩余 2 个" })).toContainText("显示更多 2 个");
   await expect(currentAccountList.getByText("窗口账号14", { exact: true })).toHaveCount(0);
 
   await page.getByRole("button", { name: "显示更多账号，剩余 2 个" }).click();

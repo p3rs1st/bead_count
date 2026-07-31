@@ -212,6 +212,7 @@ assertIncludes(appSource, "const isLowStockTargetResetDisabled = !canResetLowSto
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const isCollapseInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
+assertIncludes(appSource, "const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;", "inventory window show-more label");
 assertIncludes(appSource, "const getEffectiveWindowedVisibleCount = (requestedCount: number, initialCount: number, activeKey: string, resetKey: string) =>", "synchronous inventory window reset");
 assertIncludes(appSource, "const inventoryWindowResetKey = [", "synchronous inventory window reset");
 assertIncludes(appSource, "const [appliedInventoryWindowResetKey, setAppliedInventoryWindowResetKey] = useState(inventoryWindowResetKey);", "synchronous inventory window reset");
@@ -235,6 +236,7 @@ assertIncludes(appSource, "accessibilityState={{ disabled: isInventorySearchClea
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMoreInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isShowMoreInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");
+assertIncludes(appSource, "{showMoreInventoryText}", "inventory window show-more label");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapseInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isCollapseInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");

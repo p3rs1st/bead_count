@@ -227,6 +227,8 @@ assertIncludes(appSource, "accessibilityState={{ disabled: isFilteredPatternShor
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMorePatternsDisabled && styles.disabledButton]}", "precomputed pattern window disabled states");
 assertIncludes(appSource, "disabled={isShowMorePatternsDisabled}", "precomputed pattern window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMorePatternsDisabled, busy: isBusy }}", "precomputed pattern window disabled states");
+assertIncludes(appSource, "const showMorePatternsText = `显示更多 ${Math.min(patternListVisibleBatchSize, hiddenFilteredPatternCount)} 张`;", "pattern window show-more label");
+assertIncludes(appSource, "{showMorePatternsText}", "pattern window show-more label");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isCollapsePatternsDisabled && styles.disabledButton]}", "precomputed pattern window disabled states");
 assertIncludes(appSource, "disabled={isCollapsePatternsDisabled}", "precomputed pattern window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapsePatternsDisabled, busy: isBusy }}", "precomputed pattern window disabled states");
@@ -446,6 +448,7 @@ assertIncludes(webTestSource, 'await expect(page.getByText("可开工 0 张 · �
 assertIncludes(webTestSource, 'await expect(page.getByText("可开工 0 张 · 需补货 1 张 · 已扣减 1 张", { exact: true })).toBeVisible();', "web behavior coverage");
 assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("已显示 24 / 30 色");', "web pattern detail windowing coverage");
 assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("还有 6 色未挂载");', "web pattern detail windowing coverage");
+assertIncludes(webTestSource, 'await expect(page.getByRole("button", { name: "显示更多图纸，剩余 3 张" })).toContainText("显示更多 3 张");', "web pattern windowing coverage");
 assertIncludes(webTestSource, 'await page.getByRole("button", { name: "显示更多图纸明细，剩余 6 色" }).click();', "web pattern detail windowing coverage");
 assertIncludes(webTestSource, 'await expect(patternDetailControls).toContainText("已显示 30 / 30 色");', "web pattern detail windowing coverage");
 assertIncludes(webTestSource, 'await page.getByRole("button", { name: "收起图纸明细" }).click();', "web pattern detail windowing coverage");

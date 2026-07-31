@@ -1813,6 +1813,7 @@ export default function App() {
     hiddenFilteredInventoryCount,
     '色',
   );
+  const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
   const inventorySummaryText = activeData.inventory.length
@@ -1936,6 +1937,7 @@ export default function App() {
     hiddenFilteredPatternCount,
     '张',
   );
+  const showMorePatternsText = `显示更多 ${Math.min(patternListVisibleBatchSize, hiddenFilteredPatternCount)} 张`;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const filteredPatternCombinedShortage = useMemo(() => {
     return buildFilteredPatternCombinedShortage(filteredPatterns, activeInventoryCountMap, totalBeads);
@@ -2341,6 +2343,7 @@ export default function App() {
     hiddenFilteredAccountCount,
     '个账号',
   );
+  const showMoreAccountsText = `显示更多 ${Math.min(accountListVisibleBatchSize, hiddenFilteredAccountCount)} 个`;
   const showMoreAccountsAccessibilityLabel = `显示更多账号，剩余 ${hiddenFilteredAccountCount} 个`;
 
   const updateActiveData = async (updater: (data: AccountData) => AccountData) => {
@@ -4279,7 +4282,7 @@ export default function App() {
                         accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}
                         onPress={showMoreInventory}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isShowMoreInventoryDisabled && styles.disabledButtonText]}>显示更多</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isShowMoreInventoryDisabled && styles.disabledButtonText]}>{showMoreInventoryText}</Text>
                       </Pressable>
                     ) : null}
                     {canCollapseInventory ? (
@@ -4578,7 +4581,7 @@ export default function App() {
                         accessibilityState={{ disabled: isShowMorePatternsDisabled, busy: isBusy }}
                         onPress={showMorePatterns}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isShowMorePatternsDisabled && styles.disabledButtonText]}>显示更多</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isShowMorePatternsDisabled && styles.disabledButtonText]}>{showMorePatternsText}</Text>
                       </Pressable>
                     ) : null}
                     {canCollapsePatterns ? (
@@ -4910,7 +4913,7 @@ export default function App() {
                         accessibilityState={{ disabled: isShowMoreAccountsDisabled, busy: isBusy }}
                         onPress={showMoreAccounts}
                       >
-                        <Text style={[styles.compactSecondaryButtonText, isShowMoreAccountsDisabled && styles.disabledButtonText]}>显示更多</Text>
+                        <Text style={[styles.compactSecondaryButtonText, isShowMoreAccountsDisabled && styles.disabledButtonText]}>{showMoreAccountsText}</Text>
                       </Pressable>
                     ) : null}
                     {canCollapseAccounts ? (
