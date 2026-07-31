@@ -1617,6 +1617,7 @@ const expectedFeatureEntryEvidence = [
       "last remaining account delete explains why it is disabled and labels the retained account",
       "account delete shows busy state while local persistence is pending",
       "account delete confirm button is disabled while local persistence is pending",
+      "account delete cancel button is disabled while local persistence is pending",
       "visible completion notices after account rename and delete",
     ],
     screenshotCount: 4,

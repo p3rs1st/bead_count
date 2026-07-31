@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T12:40:46.690Z",
+  "generatedAt": "2026-07-31T12:47:31.326Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "fa631060302bf504b3eaa9aa4df0df61ed07c1a2add89d3a5b4ed9b4c3c82b3b"
+      "sha256": "3de17a0b1be7fbb2abd6c1a14982615dd80728f9e0178d6e806c2c7e8aa7d858"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "38371300530c205f9ce5e2beb5b501ace49ed950b2c793b391039ffcb4473674"
+      "sha256": "c8a041b5b59c49a67ed7b5e33b2d2a06cb22d0ed4016af43a40dcf4211fd8a1e"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35160,
+      "bytes": 35164,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -215,7 +215,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 54,
+      "checkedCount": 55,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -323,7 +323,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 54,
+      "checkedCount": 55,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1588,6 +1588,7 @@
           "last remaining account delete explains why it is disabled and labels the retained account",
           "account delete shows busy state while local persistence is pending",
           "account delete confirm button is disabled while local persistence is pending",
+          "account delete cancel button is disabled while local persistence is pending",
           "visible completion notices after account rename and delete"
         ],
         "screenshotCount": 4,
