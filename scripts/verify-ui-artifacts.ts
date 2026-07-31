@@ -476,6 +476,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern import save failure preserves name and leaves no pattern record",
     "pattern import save failure preserves active account data snapshot",
     "pattern import button recovers after save failure",
+    "pattern import succeeds after save failure retry",
     "invalid pattern image shows failure notice and clears busy state",
     "invalid pattern image preserves active account data snapshot",
     "invalid pattern image import button recovers after failure",
@@ -893,6 +894,7 @@ const completionNoticeCoverage = [
       "pattern import save failure preserves name and leaves no pattern record",
       "pattern import save failure preserves active account data snapshot",
       "pattern import button recovers after save failure",
+      "pattern import succeeds after save failure retry",
     ],
   },
   {

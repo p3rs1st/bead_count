@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T17:38:57.639Z",
+  "generatedAt": "2026-07-31T17:45:45.427Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "56ea823240281caef70ae05d1a133d636bb752b57e702be911516f0aaa524639"
+      "sha256": "5b64c3f8b5d6cd1c2e8cde2d047dcf5c612e455973f7face8d1e94e60bb75c1e"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "12523b9fc1f195559ab242d1eac9e54fe4fcbaf04fad5d3a7570acafd83b6975"
+      "sha256": "463e22cc0fbccefd487e694f3eebb5b6ca0a34d29a5fde9c3897f64c59b6f97a"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78358,
+      "bytes": 77509,
       "width": 1081,
       "height": 1999
     },
@@ -242,7 +242,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import-report.json",
       "project": "desktop",
       "kind": "pattern-import-report",
-      "checkedCount": 22,
+      "checkedCount": 23,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -350,7 +350,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-import-report.json",
       "project": "mobile",
       "kind": "pattern-import-report",
-      "checkedCount": 22,
+      "checkedCount": 23,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -804,7 +804,8 @@
         "checkedItems": [
           "pattern import save failure preserves name and leaves no pattern record",
           "pattern import save failure preserves active account data snapshot",
-          "pattern import button recovers after save failure"
+          "pattern import button recovers after save failure",
+          "pattern import succeeds after save failure retry"
         ]
       },
       {
