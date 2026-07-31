@@ -1226,7 +1226,10 @@ const contracts: FeedbackContract[] = [
         checkedItems: [
           "visible completion notice after real WebP pattern import",
           "fallback grid-color recognition completes when no trusted labeled color table is found",
+          "real WebP recognized color count is recorded without exceeding source-page color count",
+          "real WebP detail header shows grid-color method and persisted total bead count",
           "grid-color recognition note states no trusted labeled color table was used",
+          "recognized H7 black bead row is visible in pattern detail",
           "real WebP import completion notice shows recognition method",
           "real WebP import completion notice summarizes recognized color and bead totals",
         ],

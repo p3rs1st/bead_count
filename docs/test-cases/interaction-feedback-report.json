@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T18:43:35.190Z",
+  "generatedAt": "2026-07-31T18:48:23.892Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f530c9b66d2ac7ff4e7f7bf99bda416dd292da40849e326767a97ba703554d3e"
+      "sha256": "0252efbaf240da08cef6a99aa0d4bb91b44c022c94a46da28f0fe8595cd95030"
     },
     {
       "file": "App.tsx",
@@ -338,7 +338,10 @@
           "checkedItems": [
             "visible completion notice after real WebP pattern import",
             "fallback grid-color recognition completes when no trusted labeled color table is found",
+            "real WebP recognized color count is recorded without exceeding source-page color count",
+            "real WebP detail header shows grid-color method and persisted total bead count",
             "grid-color recognition note states no trusted labeled color table was used",
+            "recognized H7 black bead row is visible in pattern detail",
             "real WebP import completion notice shows recognition method",
             "real WebP import completion notice summarizes recognized color and bead totals"
           ],
