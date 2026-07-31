@@ -3129,6 +3129,7 @@ test("busy states disable long-action controls before file selection completes",
   await excelImportButton.click();
   await expect(page.getByLabel("正在处理：选择 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(excelImportButton).toContainText("选择中");
   await expect(page.getByRole("textbox", { name: "单色 MARD 色号" })).not.toBeEditable();
   await expect(page.getByRole("textbox", { name: "单色 COCO 色号" })).not.toBeEditable();
   await expect(page.getByRole("textbox", { name: "查询 MARD 色号" })).not.toBeEditable();
@@ -3151,6 +3152,7 @@ test("busy states disable long-action controls before file selection completes",
   await (await excelChooserPromise).setFiles(WEB_IMPORT_EXCEL_PATH);
   await expect(page.getByLabel("正在处理：解析 Excel")).toBeVisible();
   await expect(excelImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(excelImportButton).toContainText("导入中");
   await expect(page.getByLabel("正在处理：保存库存")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Excel 已导入");
 
@@ -3176,7 +3178,9 @@ test("busy states disable long-action controls before file selection completes",
   await backupImportButton.click();
   await expect(page.getByLabel("正在处理：选择备份")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(backupImportButton).toContainText("选择中");
   await expect(inventoryExportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(inventoryExportButton).toContainText("处理中");
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("button", { name: /切换到账号页/ })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: /切换到图纸页/ }).click({ force: true });
@@ -3185,6 +3189,7 @@ test("busy states disable long-action controls before file selection completes",
   await (await backupChooserPromise).setFiles(WEB_IMPORT_BACKUP_PATH);
   await expect(page.getByLabel("正在处理：解析备份")).toBeVisible();
   await expect(backupImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(backupImportButton).toContainText("导入中");
   await expect(page.getByLabel("正在处理：整理备份")).toBeVisible();
   await expect(page.getByLabel("正在处理：还原图纸")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存数据")).toBeVisible();
@@ -3210,6 +3215,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：选择图纸")).toBeVisible();
   await expect(page.getByRole("textbox", { name: "图纸名称" })).not.toBeEditable();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(patternImportButton).toContainText("选择中");
   await expect(page.getByLabel("关闭操作通知")).toHaveAttribute("aria-disabled", "true");
   await page.getByLabel("关闭操作通知").click({ force: true });
   await expect(operationNotice(page)).toBeVisible();
@@ -3219,7 +3225,9 @@ test("busy states disable long-action controls before file selection completes",
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
   await expect(page.getByLabel("正在处理：准备图纸")).toBeVisible();
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
+  await expect(patternImportButton).toContainText("准备中");
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
+  await expect(patternImportButton).toContainText("识别中");
   await expect(page.getByLabel("Busy 图纸 正在识别色号用量")).toBeVisible();
   await expect(page.getByText("正在识别色号用量，完成后会提示。")).toBeVisible();
   await expect(operationNotice(page)).toContainText("Busy 图纸 识别成功");
@@ -3247,6 +3255,7 @@ test("busy states disable long-action controls before file selection completes",
         "busy live region includes a visible progress indicator",
         "single inventory save disables edit controls while local persistence is pending",
         "Excel import button is disabled while the file picker is pending",
+        "Excel import button explains selection and import busy phases",
         "Excel import busy state is checked through the explicit inventory-delta action label",
         "inventory edit and query inputs expose explicit purpose labels",
         "inventory mutating controls are disabled while a file action is pending",
@@ -3262,11 +3271,13 @@ test("busy states disable long-action controls before file selection completes",
         "busy bottom tabs do not switch the active screen",
         "backup import shows busy live region before file selection completes",
         "backup import disables data action buttons while the file picker is pending",
+        "backup import and export buttons explain selection, import, and blocked busy phases",
         "backup import disables access to other tabs while the file picker is pending",
         "pattern import shows busy live region before image selection completes",
         "pattern name input exposes an explicit purpose label",
         "pattern name input is read-only while image selection is pending",
         "pattern import button is disabled while the file picker is pending",
+        "pattern import button explains selection, preparation, and recognition busy phases",
         "pattern import busy state is checked through the explicit image-recognition action label",
         "pattern filters are disabled while image selection is pending",
         "busy pattern filters do not change the active pattern list",

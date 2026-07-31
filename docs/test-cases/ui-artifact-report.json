@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T01:43:28.943Z",
+  "generatedAt": "2026-07-31T01:56:08.530Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "129204afab1eb6cd53845bc60dbe1f485301639a19f09a242c196a4a9a09f621"
+      "sha256": "8bc2da03b23a4f2e9610c93c9c87f1107cbcecb45f2eda68d9b142b0e6a38129"
     },
     {
       "file": "App.tsx",
-      "sha256": "b16031075fc0047cecb09e9c6695aea6ebfb133f5ecab5500769e86e0eae91e7"
+      "sha256": "5401861796e3230a1596d6b3d8f8cb912a7c7b79e10566527e5de981f84a5370"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c22681979decc30f5a60c5fbd2534016447cc240efca2b01f7d4a92da1b69873"
+      "sha256": "2d4aecd6f2405ce46b4aa7dffcbdb3388634d0da264f1dce1df4b2f3e8299490"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 35298,
+      "bytes": 34043,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34197,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29330,
+      "bytes": 29329,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 127218,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 76866,
+      "bytes": 71506,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 463801,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 40,
+      "checkedCount": 43,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 40,
+      "checkedCount": 43,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -933,7 +933,7 @@
         ],
         "disabledControl": "从 Excel 导入增删记录",
         "completionFeedback": "Excel 已导入",
-        "sourceCheckCount": 31
+        "sourceCheckCount": 33
       },
       {
         "id": "pattern-import",
@@ -945,7 +945,7 @@
         ],
         "disabledControl": "选择图片并识别",
         "completionFeedback": "识别成功",
-        "sourceCheckCount": 26
+        "sourceCheckCount": 28
       },
       {
         "id": "inventory-export",
@@ -1000,7 +1000,7 @@
         ],
         "disabledControl": "导入完整数据到当前账号",
         "completionFeedback": "数据已导入",
-        "sourceCheckCount": 19
+        "sourceCheckCount": 25
       },
       {
         "id": "pattern-export",
@@ -1063,6 +1063,7 @@
           "busy live region includes a visible progress indicator",
           "single inventory save disables edit controls while local persistence is pending",
           "Excel import button is disabled while the file picker is pending",
+          "Excel import button explains selection and import busy phases",
           "Excel import busy state is checked through the explicit inventory-delta action label",
           "inventory edit and query inputs expose explicit purpose labels",
           "inventory mutating controls are disabled while a file action is pending",
@@ -1078,11 +1079,13 @@
           "busy bottom tabs do not switch the active screen",
           "backup import shows busy live region before file selection completes",
           "backup import disables data action buttons while the file picker is pending",
+          "backup import and export buttons explain selection, import, and blocked busy phases",
           "backup import disables access to other tabs while the file picker is pending",
           "pattern import shows busy live region before image selection completes",
           "pattern name input exposes an explicit purpose label",
           "pattern name input is read-only while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
+          "pattern import button explains selection, preparation, and recognition busy phases",
           "pattern import busy state is checked through the explicit image-recognition action label",
           "pattern filters are disabled while image selection is pending",
           "busy pattern filters do not change the active pattern list",

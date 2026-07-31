@@ -2244,6 +2244,11 @@ export default function App() {
   const isInventoryExportDisabled = isBusy;
   const isBackupExportDisabled = isBusy;
   const isBackupImportDisabled = isBusy;
+  const excelImportActionText = busy === '选择 Excel' ? '选择中' : busy === '解析 Excel' || busy === '保存库存' ? '导入中' : isBusy ? '处理中' : '从 Excel 导入增删记录';
+  const patternImportActionText = busy === '选择图纸' ? '选择中' : busy === '准备图纸' ? '准备中' : busy === '识别图纸' ? '识别中' : isBusy ? '处理中' : '选择图片并识别';
+  const inventoryExportActionText = ['导出库存', '生成库存表', '准备库存文件', '保存库存文件', '分享库存文件'].includes(busy) ? '导出中' : isBusy ? '处理中' : '导出库存 Excel';
+  const backupExportActionText = ['导出数据', '打包备份', '准备备份文件', '保存备份', '分享备份'].includes(busy) ? '导出中' : isBusy ? '处理中' : '导出完整数据备份';
+  const backupImportActionText = busy === '选择备份' ? '选择中' : ['解析备份', '整理备份', '还原图纸', '保存数据'].includes(busy) ? '导入中' : isBusy ? '处理中' : '导入完整数据到当前账号';
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
@@ -4132,7 +4137,7 @@ export default function App() {
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportExcel}
             >
-              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>从 Excel 导入增删记录</Text>
+              <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>{excelImportActionText}</Text>
             </Pressable>
             <Text style={styles.note} accessibilityLabel="Excel导入格式说明">
               Excel 列：mard / coco / 数量；正数增加库存，负数扣减库存。
@@ -4383,7 +4388,7 @@ export default function App() {
               accessibilityState={{ disabled: isBusy, busy: isBusy }}
               onPress={onImportPattern}
             >
-              <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>选择图片并识别</Text>
+              <Text style={[styles.primaryButtonText, isBusy && styles.disabledButtonText]}>{patternImportActionText}</Text>
             </Pressable>
             {patternError ? (
               <View style={styles.errorPanel}>
@@ -4730,7 +4735,7 @@ export default function App() {
               accessibilityState={{ disabled: isInventoryExportDisabled, busy: isBusy }}
               onPress={onExportInventory}
             >
-              <Text style={[styles.secondaryButtonText, isInventoryExportDisabled && styles.disabledButtonText]}>导出库存 Excel</Text>
+              <Text style={[styles.secondaryButtonText, isInventoryExportDisabled && styles.disabledButtonText]}>{inventoryExportActionText}</Text>
             </Pressable>
             <Pressable
               style={[styles.secondaryButton, isBackupExportDisabled && styles.disabledButton]}
@@ -4740,7 +4745,7 @@ export default function App() {
               accessibilityState={{ disabled: isBackupExportDisabled, busy: isBusy }}
               onPress={onExportBackup}
             >
-              <Text style={[styles.secondaryButtonText, isBackupExportDisabled && styles.disabledButtonText]}>导出完整数据备份</Text>
+              <Text style={[styles.secondaryButtonText, isBackupExportDisabled && styles.disabledButtonText]}>{backupExportActionText}</Text>
             </Pressable>
             <Pressable
               style={[styles.secondaryButton, isBackupImportDisabled && styles.disabledButton]}
@@ -4750,7 +4755,7 @@ export default function App() {
               accessibilityState={{ disabled: isBackupImportDisabled, busy: isBusy }}
               onPress={onImportBackup}
             >
-              <Text style={[styles.secondaryButtonText, isBackupImportDisabled && styles.disabledButtonText]}>导入完整数据到当前账号</Text>
+              <Text style={[styles.secondaryButtonText, isBackupImportDisabled && styles.disabledButtonText]}>{backupImportActionText}</Text>
             </Pressable>
             <Text style={styles.note}>完整备份包含当前账号库存、图纸记录和图纸图片，导入时会合并到当前账号。</Text>
           </View>
