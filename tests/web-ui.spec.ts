@@ -1718,6 +1718,29 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("批量预览")).toContainText("没有可处理的有效颜色或数量");
   await expect(page.getByLabel("批量预览")).toContainText("已忽略 1 行 · F2 C02");
 
+  const validRowAfterPreviewWindow = [
+    ...Array.from({ length: 300 }, () => "F2 C02 0"),
+    "F2 C02 2",
+  ].join("\n");
+  await batchCodesInput(page).fill(validRowAfterPreviewWindow);
+  await batchDeltaInput(page).fill("");
+  await expect(page.getByLabel("批量预览")).toContainText("当前预览窗口没有有效记录");
+  await expect(page.getByLabel("批量预览")).toContainText("已忽略 300 行 · F2 C02 0");
+  await expect(page.getByLabel("批量预览")).toContainText("预览仅统计前 300 行，还有 1 行会在应用时完整解析。");
+  await expect(page.getByLabel("应用批量库存")).toContainText("完整解析并应用");
+  await page.getByLabel("应用批量库存").click();
+  await expect(operationNotice(page)).toContainText("批量库存已更新");
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 45 → 47（+2）。已忽略 300 行，首行：F2 C02 0。");
+  await expect(page.getByText("默认账号 · 3 色 · 47 个")).toBeVisible();
+  await expect(batchCodesInput(page)).toHaveValue("");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+  await batchCodesInput(page).fill("F2 C02 -2");
+  await page.getByLabel("应用批量库存").click();
+  await expect(operationNotice(page)).toContainText("已处理 1 种拼豆，库存总数 47 → 45（-2）。");
+  await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
+  await expect(batchCodesInput(page)).toHaveValue("");
+  await expect(batchDeltaInput(page)).toHaveValue("");
+
   await batchDeltaInput(page).fill("99");
   await singleDeltaInput.click();
   await singleMardInput.click();

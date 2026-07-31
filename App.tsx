@@ -2637,7 +2637,13 @@ export default function App() {
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
-  const batchApplyActionText = hasBatchInput ? isBusy ? '处理中' : '批量应用' : '待输入';
+  const batchApplyActionText = hasBatchInput
+    ? isBusy
+      ? '处理中'
+      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount
+        ? '完整解析并应用'
+        : '批量应用'
+    : '待输入';
   const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
   const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
@@ -4112,6 +4118,8 @@ export default function App() {
                     ? '共享数量需填写非 0 整数'
                     : batchPreview.count
                     ? `将处理 ${batchPreview.count} 种，合计 ${formatSignedCount(batchPreview.totalDelta)}${batchPreview.actualTotalDelta === batchPreview.totalDelta ? '' : ` · 实际 ${formatSignedCount(batchPreview.actualTotalDelta)}`}`
+                    : batchPreview.truncatedLineCount
+                    ? '当前预览窗口没有有效记录'
                     : '没有可处理的有效颜色或数量'}
                 </Text>
                 {batchPreview.ignored ? (

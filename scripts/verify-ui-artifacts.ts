@@ -1255,7 +1255,7 @@ const busyProtectedActionCoverage = [
       "notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');",
       "notify('查询颜色已清空', '已清空查询 MARD 和 COCO。', 'info');",
       "const isBatchActionDisabled = !hasBatchInput || isBusy;",
-      "const batchApplyActionText = hasBatchInput ? isBusy ? '处理中' : '批量应用' : '待输入';",
+      "const batchApplyActionText = hasBatchInput\n    ? isBusy\n      ? '处理中'\n      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';",
       "const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';",
       "accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}",
       'accessibilityLabel="应用批量库存"',

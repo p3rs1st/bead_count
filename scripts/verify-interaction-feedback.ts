@@ -982,7 +982,7 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notify('已填入色卡', `${collection.label} · ${collection.colors.length} 种颜色已加入批量输入，共享数量已清空。`, 'info');" },
       { file: "App.tsx", snippet: "closeColorSuggestionMenu();\n    setBatchCodes('');\n    setBatchDelta('');" },
       { file: "App.tsx", snippet: "notify('批量输入已重置', '已清空批量颜色和共享数量。', 'info');" },
-      { file: "App.tsx", snippet: "const batchApplyActionText = hasBatchInput ? isBusy ? '处理中' : '批量应用' : '待输入';" },
+      { file: "App.tsx", snippet: "const batchApplyActionText = hasBatchInput\n    ? isBusy\n      ? '处理中'\n      : !batchPreview.invalidSharedAmount && batchPreview.truncatedLineCount\n        ? '完整解析并应用'\n        : '批量应用'\n    : '待输入';" },
       { file: "App.tsx", snippet: "const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';" },
       { file: "App.tsx", snippet: "{batchApplyActionText}" },
       { file: "App.tsx", snippet: "{batchResetActionText}" },
