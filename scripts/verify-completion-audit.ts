@@ -1672,6 +1672,7 @@ const expectedFeatureEntryEvidence = [
       "pattern detail close button explains global busy state during pattern save",
       "pattern detail inventory edit button explains global busy state during pattern save",
       "pattern detail shortage fill button explains generation busy state during pattern save",
+      "pattern rollback button explains global busy state during pattern save",
       "pattern detail shortage fill explains global busy state",
       "available pattern action buttons show their active labels",
       "available pattern enables deduct and disables rollback",

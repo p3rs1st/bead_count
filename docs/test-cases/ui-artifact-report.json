@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T07:56:13.799Z",
+  "generatedAt": "2026-07-31T08:04:43.278Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4b6cfb6450ff6ab6c03ade0ebd9d7060d2aac470188cdf7162dfe7d7b02969d1"
+      "sha256": "a3664c5ffd4b6f0a65fb399148ffee78af92cb333540ff08b5b803b77207438b"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "711cc6420695b6c92b54308b8884426b45bc1f59cb1a8941a9ae3ee2982171c2"
+      "sha256": "5590d70e5b06b6796c9a83118ed1446b9b860b5b8173c822a1bb77aae556a7f5"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29350,
+      "bytes": 29316,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27214,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -187,7 +187,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 61125,
+      "bytes": 62986,
       "width": 1081,
       "height": 1999
     }
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 107,
+      "checkedCount": 108,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 107,
+      "checkedCount": 108,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1658,6 +1658,7 @@
           "pattern detail close button explains global busy state during pattern save",
           "pattern detail inventory edit button explains global busy state during pattern save",
           "pattern detail shortage fill button explains generation busy state during pattern save",
+          "pattern rollback button explains global busy state during pattern save",
           "pattern detail shortage fill explains global busy state",
           "available pattern action buttons show their active labels",
           "available pattern enables deduct and disables rollback",

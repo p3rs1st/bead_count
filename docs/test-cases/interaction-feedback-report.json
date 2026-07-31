@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T07:56:15.497Z",
+  "generatedAt": "2026-07-31T08:04:44.973Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "944d6083094273a687b3df93ebf9034bca1f63b6af325c64e86f77c78792e320"
+      "sha256": "e5f5054a22333e2ecaa096c79cd8ec5b17e54b414a604f5de7903d6a56197ce7"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "711cc6420695b6c92b54308b8884426b45bc1f59cb1a8941a9ae3ee2982171c2"
+      "sha256": "5590d70e5b06b6796c9a83118ed1446b9b860b5b8173c822a1bb77aae556a7f5"
     }
   ],
   "contracts": [
@@ -126,6 +126,7 @@
             "pattern detail close button explains global busy state during pattern save",
             "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill button explains generation busy state during pattern save",
+            "pattern rollback button explains global busy state during pattern save",
             "available pattern action buttons explain global busy state",
             "available pattern action buttons show their active labels",
             "pattern rollback shows busy state while local persistence is pending",
@@ -412,6 +413,7 @@
             "pattern detail close button explains global busy state during pattern save",
             "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill button explains generation busy state during pattern save",
+            "pattern rollback button explains global busy state during pattern save",
             "pattern detail shortage fill explains global busy state",
             "available pattern action buttons explain global busy state",
             "pattern rollback shows busy state while local persistence is pending",
