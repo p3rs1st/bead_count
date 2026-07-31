@@ -196,6 +196,25 @@ const expectedInteractiveAccessibilityMatrix = {
   checkedModalCount: 6,
   checkedLiveRegionCount: 6,
 } as const;
+const expectedInteractiveAccessibilityLiveRegionLabels = [
+  "操作通知",
+  "单色预览",
+  "查询颜色结果",
+  "批量预览",
+  "低库存预警",
+  "`${pattern.name} 正在识别色号用量`",
+] as const;
+const expectedInteractiveAccessibilityAssertions = [
+  "all Pressable controls expose accessibility labels and button roles",
+  "all disabled Pressable controls expose accessibility disabled state",
+  "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
+  "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
+  "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
+  "all TextInput controls expose accessibility labels and state",
+  "all pattern images expose image roles and pattern-specific accessibility labels",
+  "all visible progress indicators expose accessibility labels",
+  "startup and busy progress containers expose progressbar roles and polite live regions",
+] as const;
 const expectedDisabledStateConsistencyBreakdown = {
   complex: 45,
   busyOnly: 21,
@@ -5601,33 +5620,15 @@ assert.equal(
   interactiveAccessibilityReport.checkedLiveRegions.length,
   "interactive accessibility report live-region count must match checked live regions",
 );
-assert(
-  ["单色预览", "查询颜色结果", "批量预览", "低库存预警", "操作通知"].every((label) =>
-    interactiveAccessibilityReport.checkedLiveRegions.some((region) => region.label === label),
-  ),
-  "interactive accessibility report must include dynamic preview, query, low-stock, and notice live regions",
+assert.deepEqual(
+  interactiveAccessibilityReport.checkedLiveRegions.map((region) => region.label),
+  [...expectedInteractiveAccessibilityLiveRegionLabels],
+  "interactive accessibility live-region label list changed unexpectedly",
 );
-assert(
-  interactiveAccessibilityReport.assertions.includes("all Pressable controls expose accessibility labels and button roles") &&
-    interactiveAccessibilityReport.assertions.includes("all disabled Pressable controls expose accessibility disabled state") &&
-    interactiveAccessibilityReport.assertions.includes(
-      "only ColorCodeInput suggestion options omit an explicit disabled prop, and they are rendered behind the parent disabled gate",
-    ) &&
-    interactiveAccessibilityReport.assertions.includes(
-      "all modals expose request-close handlers, labelled roots, and modal accessibility boundaries",
-    ) &&
-    interactiveAccessibilityReport.assertions.includes(
-      "dynamic single preview, query result, batch preview, low-stock, and notice panels expose polite live regions",
-    ) &&
-    interactiveAccessibilityReport.assertions.includes("all TextInput controls expose accessibility labels and state") &&
-    interactiveAccessibilityReport.assertions.includes(
-      "all pattern images expose image roles and pattern-specific accessibility labels",
-    ) &&
-    interactiveAccessibilityReport.assertions.includes("all visible progress indicators expose accessibility labels") &&
-    interactiveAccessibilityReport.assertions.includes(
-      "startup and busy progress containers expose progressbar roles and polite live regions",
-    ),
-  "interactive accessibility report must keep label, role, and progress assertions",
+assert.deepEqual(
+  interactiveAccessibilityReport.assertions,
+  [...expectedInteractiveAccessibilityAssertions],
+  "interactive accessibility label, role, and progress assertion list changed unexpectedly",
 );
 assert(
   /does not replace native screen-reader or device accessibility testing/.test(interactiveAccessibilityReport.limitation),
