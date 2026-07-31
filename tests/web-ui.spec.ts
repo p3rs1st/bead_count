@@ -3921,6 +3921,15 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   }, STORAGE_KEY)).resolves.toEqual({ f2: 40, patternStatus: "available" });
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternDeductFailure);
   await restoreStateSave(page);
+  await page.getByLabel("取消图纸扣减").click();
+  await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toHaveCount(0);
+  await page.getByLabel("库存不足图纸 明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
+  await page.getByLabel("库存充足图纸 扣减").click({ force: true });
+  await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await deductButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deductButton).toHaveAttribute("aria-disabled", "true");
@@ -4301,6 +4310,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern deduct save failure keeps action dialog and restores inventory",
         "pattern deduct save failure preserves active account data snapshot",
         "pattern deduct controls recover after save failure",
+        "pattern deduct cancel works after save failure",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern deduct confirm button is disabled while local persistence is pending",
         "pattern action cancel button is disabled while local persistence is pending",
