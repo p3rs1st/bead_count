@@ -1670,6 +1670,7 @@ const expectedFeatureEntryEvidence = [
       "pattern detail and zoom entry points are disabled while local persistence is pending",
       "pattern zoom button explains global busy state during pattern save",
       "pattern detail close button explains global busy state during pattern save",
+      "pattern detail inventory edit button explains global busy state during pattern save",
       "pattern detail shortage fill explains global busy state",
       "available pattern action buttons show their active labels",
       "available pattern enables deduct and disables rollback",

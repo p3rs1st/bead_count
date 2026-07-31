@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T07:40:21.563Z",
+  "generatedAt": "2026-07-31T07:48:24.471Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "8577479eb3303a5816000d90da4bcf6d83cfdfabbb29cd0f119e87c6240881d4"
+      "sha256": "d6bf5950effa1444f53f5f5265e5e9074bd8530fa897ac9b0aacacacebf344f2"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "96f035fdee489d3a7528c03357d3692f197df8c4e814efccf5211938c121942b"
+      "sha256": "7675a04c5d370ec69ea6224b9d52257ca8173a459f16080c02cdc6d2e3c4a0fa"
     }
   ],
   "contracts": [
@@ -124,6 +124,7 @@
             "pattern detail and zoom entry points are disabled while local persistence is pending",
             "pattern zoom button explains global busy state during pattern save",
             "pattern detail close button explains global busy state during pattern save",
+            "pattern detail inventory edit button explains global busy state during pattern save",
             "available pattern action buttons explain global busy state",
             "available pattern action buttons show their active labels",
             "pattern rollback shows busy state while local persistence is pending",
@@ -408,6 +409,7 @@
             "pattern detail and zoom entry points are disabled while local persistence is pending",
             "pattern zoom button explains global busy state during pattern save",
             "pattern detail close button explains global busy state during pattern save",
+            "pattern detail inventory edit button explains global busy state during pattern save",
             "pattern detail shortage fill explains global busy state",
             "available pattern action buttons explain global busy state",
             "pattern rollback shows busy state while local persistence is pending",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T07:40:19.745Z",
+  "generatedAt": "2026-07-31T07:48:22.711Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "8cda2f7fa3e6cbde4eab60bc611a7b9f65e14df87cfeb19eb64e7ec0b854ee34"
+      "sha256": "4574e2679ed96d6bcaedc8976386594bd95519ce41efcf8eaf72eff87edfdc1a"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "96f035fdee489d3a7528c03357d3692f197df8c4e814efccf5211938c121942b"
+      "sha256": "7675a04c5d370ec69ea6224b9d52257ca8173a459f16080c02cdc6d2e3c4a0fa"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31458,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 128304,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27205,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 105,
+      "checkedCount": 106,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 105,
+      "checkedCount": 106,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1656,6 +1656,7 @@
           "pattern detail and zoom entry points are disabled while local persistence is pending",
           "pattern zoom button explains global busy state during pattern save",
           "pattern detail close button explains global busy state during pattern save",
+          "pattern detail inventory edit button explains global busy state during pattern save",
           "pattern detail shortage fill explains global busy state",
           "available pattern action buttons show their active labels",
           "available pattern enables deduct and disables rollback",
