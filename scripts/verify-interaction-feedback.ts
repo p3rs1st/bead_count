@@ -1456,6 +1456,7 @@ const contracts: FeedbackContract[] = [
           "account rename save failure preserves active account data snapshot",
           "account rename clear notice confirms cleared pending name",
           "account rename clear button explains save busy state",
+          "account rename name input is disabled during account rename save",
           "unchanged account rename exits edit mode without saving",
           "account search input is disabled during account save",
           "account search controls explain global busy state during account save",

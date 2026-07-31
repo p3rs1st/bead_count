@@ -2572,6 +2572,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename inline controls expose explicit cancel and save labels",
         "account rename cancel closes inline editor without renaming the account",
         "account rename shows busy state while local persistence is pending",
+        "account rename name input is disabled during account rename save",
         "account rename clear button explains save busy state",
         "account search input is disabled during account save",
         "account search controls explain global busy state during account save",
