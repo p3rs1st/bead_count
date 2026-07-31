@@ -5468,6 +5468,12 @@ assert.deepEqual(
     patternCount: 1,
     patternImagePath: "patterns/pattern_test.jpg",
     patternImagePresent: true,
+    missingImageExport: {
+      patternCount: 2,
+      missingImagePath: null,
+      readableImagePath: "patterns/pattern_export_image_ok.jpg",
+      readableImagePresent: true,
+    },
   },
   "core backup result changed unexpectedly",
 );

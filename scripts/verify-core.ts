@@ -946,6 +946,42 @@ const runFileChecks = async () => {
   assert.equal(manifest.data.inventory.length, 2, "backup keeps inventory");
   assert.equal(manifest.data.patterns.length, 1, "backup keeps pattern records");
   assert.equal(Boolean(await zip.file(manifest.patternImages?.pattern_test ?? "")?.async("base64")), true, "backup keeps pattern image");
+  const backupWithMissingImageBase64 = await createBackupZipBase64(
+    account,
+    {
+      ...data,
+      patterns: [
+        { ...pattern, id: "pattern_missing_export_image", imageUri: "file:///missing-export-image.jpg" },
+        { ...pattern, id: "pattern_export_image_ok", imageUri: "file:///ok-export-image.jpg" },
+      ],
+    },
+    async (sourcePattern) => {
+      if (sourcePattern.id === "pattern_missing_export_image") {
+        throw new Error("missing pattern image fixture");
+      }
+      return {
+        fileName: `${sourcePattern.id}.jpg`,
+        base64: buildGridPattern(),
+      };
+    },
+  );
+  const { manifest: backupWithMissingImageManifest, zip: backupWithMissingImageZip } =
+    await parseBackupZipBase64(backupWithMissingImageBase64);
+  assert.equal(
+    backupWithMissingImageManifest.data.patterns.length,
+    2,
+    "backup export keeps pattern records when one pattern image cannot be read",
+  );
+  assert.equal(
+    backupWithMissingImageManifest.patternImages?.pattern_missing_export_image,
+    undefined,
+    "backup export omits only the unreadable pattern image mapping",
+  );
+  assert.equal(
+    Boolean(await backupWithMissingImageZip.file(backupWithMissingImageManifest.patternImages?.pattern_export_image_ok ?? "")?.async("base64")),
+    true,
+    "backup export still stores readable pattern images after one image read fails",
+  );
 
   const backupErrors = {
     invalidZip: await expectBackupParseError("not a backup zip", "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。"),
@@ -1116,6 +1152,14 @@ const runFileChecks = async () => {
       patternCount: manifest.data.patterns.length,
       patternImagePath: manifest.patternImages?.pattern_test,
       patternImagePresent: Boolean(await zip.file(manifest.patternImages?.pattern_test ?? "")?.async("base64")),
+      missingImageExport: {
+        patternCount: backupWithMissingImageManifest.data.patterns.length,
+        missingImagePath: backupWithMissingImageManifest.patternImages?.pattern_missing_export_image ?? null,
+        readableImagePath: backupWithMissingImageManifest.patternImages?.pattern_export_image_ok,
+        readableImagePresent: Boolean(
+          await backupWithMissingImageZip.file(backupWithMissingImageManifest.patternImages?.pattern_export_image_ok ?? "")?.async("base64"),
+        ),
+      },
     },
     backupErrors,
     merge: {

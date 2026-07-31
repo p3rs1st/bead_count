@@ -257,24 +257,29 @@ export const createBackupZipBase64 = async (
       continue;
     }
     const patternImageUri = pattern.imageUri;
-    const image = readPatternImageBase64
-      ? await readPatternImageBase64(pattern)
-      : patternImageUri
-        ? await (async () => {
-          const dataUriBase64 = dataUriImageBase64(patternImageUri);
-          if (dataUriBase64) {
+    let image: { fileName: string; base64: string } | null = null;
+    try {
+      image = readPatternImageBase64
+        ? await readPatternImageBase64(pattern)
+        : patternImageUri
+          ? await (async () => {
+            const dataUriBase64 = dataUriImageBase64(patternImageUri);
+            if (dataUriBase64) {
+              return {
+                base64: dataUriBase64,
+                fileName: `${pattern.id}.jpg`,
+              };
+            }
+            const { readFileAsBase64 } = await loadStorage();
             return {
-              base64: dataUriBase64,
-              fileName: `${pattern.id}.jpg`,
+              base64: await readFileAsBase64(patternImageUri),
+              fileName: `${pattern.id}.${patternImageUri.split(".").pop()?.split("?")[0] || "jpg"}`,
             };
-          }
-          const { readFileAsBase64 } = await loadStorage();
-          return {
-            base64: await readFileAsBase64(patternImageUri),
-            fileName: `${pattern.id}.${patternImageUri.split(".").pop()?.split("?")[0] || "jpg"}`,
-          };
-        })()
-        : null;
+          })()
+          : null;
+    } catch {
+      image = null;
+    }
     if (image) {
       const fileName = `patterns/${image.fileName.replace(/[^a-zA-Z0-9._-]+/g, "_")}`;
       patternImages[pattern.id] = fileName;

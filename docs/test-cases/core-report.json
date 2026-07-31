@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T22:32:07.143Z",
+  "generatedAt": "2026-07-31T22:37:04.542Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-core.ts",
-      "sha256": "39c079af6971e969631ed42a7b9fc968eb4540cc9ff9d97e9758a5346583e18f"
+      "sha256": "f180a10c6ebd397feaa60ef08dab941663be178bcc068733b165f6b32b24a4c6"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -11,7 +11,7 @@
     },
     {
       "file": "src/lib/files.ts",
-      "sha256": "4631e14dd089ef79ed65f2481696fd74581e5ff3f85cc979725eff254c7acf17"
+      "sha256": "eb3adbb89b09b538e4fe920bbc6553802378a5cc1b2e355efce6b447ed1282cf"
     },
     {
       "file": "src/lib/storage.ts",
@@ -181,7 +181,13 @@
       "inventoryCount": 2,
       "patternCount": 1,
       "patternImagePath": "patterns/pattern_test.jpg",
-      "patternImagePresent": true
+      "patternImagePresent": true,
+      "missingImageExport": {
+        "patternCount": 2,
+        "missingImagePath": null,
+        "readableImagePath": "patterns/pattern_export_image_ok.jpg",
+        "readableImagePresent": true
+      }
     },
     "backupErrors": {
       "invalidZip": "备份文件无法读取，请选择由本应用导出的完整备份 ZIP。",
