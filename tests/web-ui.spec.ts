@@ -3218,6 +3218,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("清空查询颜色")).toContainText("清空");
   await expect(page.getByLabel("清空库存搜索")).toContainText("清空");
   await expect(page.getByLabel("重置补货目标")).toContainText("重置");
+  await expect(page.getByLabel("填入低库存补货到批量输入")).toContainText("补到 12 个");
   await expect(page.getByLabel("应用批量库存")).toContainText("批量应用");
   await expect(page.getByLabel("重置批量输入")).toContainText("重置");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
@@ -3252,6 +3253,8 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("清空库存搜索")).toContainText("处理中");
   await expect(page.getByLabel("重置补货目标")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置补货目标")).toContainText("处理中");
+  await expect(page.getByLabel("填入低库存补货到批量输入")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("填入低库存补货到批量输入")).toContainText("处理中");
   await expect(page.getByLabel("填入MARD/COCO 221色到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toContainText("处理中");

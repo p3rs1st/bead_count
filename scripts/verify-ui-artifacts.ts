@@ -1882,9 +1882,10 @@ const lowStockThresholdCopyCoverage = {
   sourceChecks: [
     "阈值内颜色均已达到补货目标。",
     "const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;",
+    "const lowStockReplenishmentActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';",
     "disabled={isLowStockReplenishmentDisabled}",
     "accessibilityState={{ disabled: isLowStockReplenishmentDisabled, busy: isBusy }}",
-    "{lowStockReplenishTotal > 0 ? `补到 ${lowStockTarget} 个` : '无需补货'}",
+    "{lowStockReplenishmentActionText}",
     "lowStockSummaryText: '全部充足'",
     "summary.lowStockReplenishText = summary.lowStockTotal",
     "summary.hiddenLowStockText = summary.hiddenLowStockCount",
@@ -1898,7 +1899,9 @@ const lowStockThresholdCopyCoverage = {
     "{hiddenLowStockText}",
     "{lowStockEmptyText}",
     "当前 ${item.count} · 已达目标",
+    "const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';",
     "disabled={isDataLowStockFillDisabled}",
+    "{dataLowStockFillActionText}",
   ],
 } as const;
 

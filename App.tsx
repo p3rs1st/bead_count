@@ -1705,6 +1705,7 @@ export default function App() {
   const lowStockReplenishText = activeInventorySummary.lowStockReplenishText;
   const hiddenLowStockText = activeInventorySummary.hiddenLowStockText;
   const lowStockEmptyText = activeInventorySummary.lowStockEmptyText;
+  const lowStockReplenishmentActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : `补到 ${lowStockTarget} 个` : '无需补货';
   const inventoryFilterCounts = activeInventorySummary.filterCounts;
   const activePatternSummary = useMemo(
     () => summarizePatternsFromMap(activeData.patterns, activeInventoryCountMap),
@@ -2266,6 +2267,7 @@ export default function App() {
   const inventoryExportActionText = ['导出库存', '生成库存表', '准备库存文件', '保存库存文件', '分享库存文件'].includes(busy) ? '导出中' : isBusy ? '处理中' : '导出库存 Excel';
   const backupExportActionText = ['导出数据', '打包备份', '准备备份文件', '保存备份', '分享备份'].includes(busy) ? '导出中' : isBusy ? '处理中' : '导出完整数据备份';
   const backupImportActionText = busy === '选择备份' ? '选择中' : ['解析备份', '整理备份', '还原图纸', '保存数据'].includes(busy) ? '导入中' : isBusy ? '处理中' : '导入完整数据到当前账号';
+  const dataLowStockFillActionText = lowStockReplenishTotal > 0 ? isBusy ? '处理中' : '填入补货' : '无需补货';
   const deleteAccountTarget = deleteAccountId ? accountById.get(deleteAccountId) ?? null : null;
   const deleteAccountData = deleteAccountTarget && state
     ? state.dataByAccount[deleteAccountTarget.id] ?? emptyAccountData()
@@ -4232,7 +4234,7 @@ export default function App() {
                       onPress={fillLowStockToBatch}
                     >
                       <Text style={[styles.secondaryButtonText, isLowStockReplenishmentDisabled && styles.disabledButtonText]}>
-                        {lowStockReplenishTotal > 0 ? `补到 ${lowStockTarget} 个` : '无需补货'}
+                        {lowStockReplenishmentActionText}
                       </Text>
                     </Pressable>
                   </>
@@ -4724,7 +4726,7 @@ export default function App() {
                         isDataLowStockFillDisabled && styles.disabledButtonText,
                       ]}
                     >
-                      填入补货
+                      {dataLowStockFillActionText}
                     </Text>
                   </Pressable>
                 </View>

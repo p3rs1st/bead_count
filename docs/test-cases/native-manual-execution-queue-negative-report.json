@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-31T04:10:19.418Z",
+  "generatedAt": "2026-07-31T04:23:20.563Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue-negative.ts",
@@ -11,23 +11,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-result-draft-report.json",
-      "sha256": "f405f5d6712c7cfccce3c93b5719eb6fb3cb0c67f53129d235930994531cf1ad"
+      "sha256": "c6c9a9a7efbde326f36e0fbb1fffa7309d82c255335c51e8d613fa8f57b34342"
     },
     {
       "file": "docs/test-cases/native-manual-evidence-gaps-report.json",
-      "sha256": "881d5a51f7ea68cda2e71a3352203c995584decef1994a16a6c18ab2701c3198"
+      "sha256": "48ad9df3a6ab523787c91817f83e1eb1059b7ee2bf8b0b5585ed9efb84ad55cc"
     },
     {
       "file": "docs/test-cases/native-manual-handoff-report.json",
-      "sha256": "92b99f3cbd232c235c03f700dd4134f8a8ab5cdacb23f1745570664f7bc2731b"
+      "sha256": "4cdae8b85e663685c6d9c202b29e18167f10d1ce87b9eb7ac656b5a240d04e51"
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "32226c0952c8ffcc10f525ac9ddea7008658505358607c93ec276d83988172e7"
+      "sha256": "e52dfaf7b7751ff113591aa9c012d6134a9227c0edb5dca788b1ca54a49422d3"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
-      "sha256": "c0587ef8e7461f4a9fdb7d5c37a8098974164c2065898546d39b4ee3ec6dc2ac"
+      "sha256": "61f124cf4d158d61a80d77a0ee6486b1e3117e8feae77ff4c2d3a7b0d6db6e73"
     }
   ],
   "passed": true,
@@ -78,12 +78,12 @@
     ]
   },
   "preservedReports": {
-    "queueReport": "32226c0952c8ffcc10f525ac9ddea7008658505358607c93ec276d83988172e7",
-    "queueChecklist": "d24de76d5a8aaf77acece62d58bb5a813d51247fe3cdd4457029befaf8531aaf",
-    "candidateSkeleton": "c0587ef8e7461f4a9fdb7d5c37a8098974164c2065898546d39b4ee3ec6dc2ac",
-    "draftReport": "f405f5d6712c7cfccce3c93b5719eb6fb3cb0c67f53129d235930994531cf1ad",
-    "evidenceGapsReport": "881d5a51f7ea68cda2e71a3352203c995584decef1994a16a6c18ab2701c3198",
-    "handoffReport": "92b99f3cbd232c235c03f700dd4134f8a8ab5cdacb23f1745570664f7bc2731b"
+    "queueReport": "e52dfaf7b7751ff113591aa9c012d6134a9227c0edb5dca788b1ca54a49422d3",
+    "queueChecklist": "f3fc0029d4bdf8a5fe5c42b261536b8d4417d64140d1e64c37e89762cf6ead19",
+    "candidateSkeleton": "61f124cf4d158d61a80d77a0ee6486b1e3117e8feae77ff4c2d3a7b0d6db6e73",
+    "draftReport": "c6c9a9a7efbde326f36e0fbb1fffa7309d82c255335c51e8d613fa8f57b34342",
+    "evidenceGapsReport": "48ad9df3a6ab523787c91817f83e1eb1059b7ee2bf8b0b5585ed9efb84ad55cc",
+    "handoffReport": "4cdae8b85e663685c6d9c202b29e18167f10d1ce87b9eb7ac656b5a240d04e51"
   },
   "assertions": [
     "a zero-byte expected capture artifact remains in missingArtifacts",

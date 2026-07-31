@@ -1350,7 +1350,7 @@ const expectedLowStockTargetValidationEvidence = [
     requirement: "threshold colors that already meet the replenishment target keep the replenishment action visible but disabled with no zero-replenishment copy",
     reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
     checkedItem: "low stock warning keeps replenishment action visible and disabled when every threshold color is already at target",
-    sourceCheckCount: 19,
+    sourceCheckCount: 22,
     reportCount: 2,
   },
   {
