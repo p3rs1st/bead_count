@@ -221,6 +221,14 @@ const expectedRecognitionResponsivenessSourceSnapshotFiles = [
   "App.tsx",
   "docs/test-cases/core-report.json",
 ] as const;
+const expectedRecognitionResponsivenessSnippetCounts = {
+  "shared-yield-primitive": 1,
+  "palette-loop-yields": 3,
+  "legend-component-yields": 3,
+  "grid-cell-yields": 2,
+  "body-scan-yields": 2,
+  "app-recognition-phase-feedback": 5,
+} as const;
 const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-pattern-summary-performance.ts",
   "App.tsx",
@@ -312,6 +320,22 @@ const expectedNativeFileHelperSourceSnapshotFiles = [
   "docs/test-cases/ui/web-missing-manifest-backup.zip",
   "docs/test-cases/ui/web-incompatible-backup.zip",
 ] as const;
+const expectedNativeFileHelperChecks = [
+  "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
+  "parsed Excel deltas match the Web picker fixture used by UI tests",
+  "parseExcelDeltasFromReader ignores missing, zero, and fractional rows in the file:// Excel fixture",
+  "parseExcelDeltasFromReader returns zero rows for an empty file:// Excel fixture",
+  "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
+  "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
+  "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
+  "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
+  "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
+  "parseBackupZipFromReader rejects invalid non-ZIP file:// backup with a friendly error",
+  "parseBackupZipFromReader rejects corrupt-manifest file:// backup with a friendly error",
+  "parseBackupZipFromReader rejects missing-manifest file:// backup with a friendly error",
+  "parseBackupZipFromReader rejects incompatible file:// backup with a friendly error",
+  "parseBackupZipFromReader rejects an incomplete file:// backup manifest with a friendly error",
+] as const;
 const expectedNativeBundleSourceSnapshotFiles = [
   "scripts/verify-native-bundles.ts",
   "App.tsx",
@@ -326,6 +350,12 @@ const expectedNativeBundleSourceSnapshotFiles = [
   "src/lib/patternRecognition.ts",
   "src/lib/storage.ts",
   "src/lib/types.ts",
+] as const;
+const expectedNativeBundleChecks = [
+  "Expo can bundle the app entry for Android with Metro",
+  "Expo can bundle the app entry for iOS with Metro",
+  "Android and iOS export metadata point to non-empty platform bundles",
+  "Native-only Expo module imports resolve during platform bundle generation",
 ] as const;
 const expectedNativeLaunchAttemptSourceSnapshotFiles = [
   "scripts/verify-native-launch-attempt.ts",
@@ -5027,6 +5057,11 @@ assert(
   "recognition responsiveness checks must include requirement text and source snippets",
 );
 assert.deepEqual(
+  Object.fromEntries(recognitionResponsivenessReport.checks.map((check) => [check.id, check.snippetCount])),
+  expectedRecognitionResponsivenessSnippetCounts,
+  "recognition responsiveness snippet matrix changed unexpectedly",
+);
+assert.deepEqual(
   recognitionResponsivenessReport.recognitionMethods,
   {
     grid: "grid-color-count",
@@ -5885,7 +5920,11 @@ assertSourceSnapshotsCurrent(
   nativeFileHelperReport.sourceSnapshots,
   expectedNativeFileHelperSourceSnapshotFiles,
 );
-assert(nativeFileHelperReport.checks.length >= 4, "native file helper report must include file parsing checks");
+assert.deepEqual(
+  nativeFileHelperReport.checks,
+  [...expectedNativeFileHelperChecks],
+  "native file helper check matrix changed unexpectedly",
+);
 assert(
   nativeFileHelperReport.checks.includes(
     "parseExcelDeltasFromReader ignores missing, zero, and fractional rows in the file:// Excel fixture",
@@ -6035,7 +6074,11 @@ assert.deepEqual(
   ["android", "ios"],
   "native bundle report must include Android and iOS",
 );
-assert(nativeBundleReport.checks.length >= 4, "native bundle report must include bundle checks");
+assert.deepEqual(
+  nativeBundleReport.checks,
+  [...expectedNativeBundleChecks],
+  "native bundle check matrix changed unexpectedly",
+);
 for (const exportedBundle of nativeBundleReport.exports) {
   assert.equal(exportedBundle.metadata.bundler, "metro", `${exportedBundle.platform} bundle must use Metro`);
   assert(
