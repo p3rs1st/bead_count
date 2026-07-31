@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T11:57:54.440Z",
+  "generatedAt": "2026-07-31T12:04:50.014Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5498271d7547ef93214752e0e2c35f5078af83ec0331309512c432f51eb13a21"
+      "sha256": "0fa86cdd7245c781d4adf037c27f1c0c2b6d89cd7ef251856782a95ce49525f5"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "95e5fc44df644e3815b0362bf67c44d1f1c544ead3ffd187353880eee357e854"
+      "sha256": "b6e90d1f8c72c6d3b554e6f474c09d40c7c2f2c9299db3800080ed1660e5e685"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78559,
+      "bytes": 77509,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -215,7 +215,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 50,
+      "checkedCount": 51,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -323,7 +323,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 50,
+      "checkedCount": 51,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1582,6 +1582,7 @@
           "active account delete switches to a remaining account",
           "last remaining account delete explains why it is disabled and labels the retained account",
           "account delete shows busy state while local persistence is pending",
+          "account delete confirm button is disabled while local persistence is pending",
           "visible completion notices after account rename and delete"
         ],
         "screenshotCount": 4,

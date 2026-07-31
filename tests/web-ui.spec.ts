@@ -2583,6 +2583,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account delete save failure preserves active account data snapshot",
         "account delete confirmation dialog exposes a stable label",
         "account delete shows busy state while local persistence is pending",
+        "account delete confirm button is disabled while local persistence is pending",
         "account delete confirm button explains save busy state",
         "account delete cancel explains save busy state",
         "active account delete switches to a remaining account",

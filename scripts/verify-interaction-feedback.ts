@@ -663,6 +663,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
         checkedItems: [
           "account delete shows busy state while local persistence is pending",
+          "account delete confirm button is disabled while local persistence is pending",
           "account delete confirm button explains save busy state",
           "account delete completion summarizes removed account impact",
         ],
@@ -1521,6 +1522,7 @@ const contracts: FeedbackContract[] = [
           "account delete save failure keeps confirmation open and restores account list",
           "account delete save failure preserves active account data snapshot",
           "account delete shows busy state while local persistence is pending",
+          "account delete confirm button is disabled while local persistence is pending",
           "account delete confirm button explains save busy state",
           "account delete cancel explains save busy state",
           "account rename completion summarizes old and new names",

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T11:57:56.166Z",
+  "generatedAt": "2026-07-31T12:04:51.702Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "019c00865245635f2a33f519db81a5b61559067c283fa756019913f60b0ff36a"
+      "sha256": "93a76160fc2fce290471b9d86b5dc8847db78d6c83f86eb091546eef6ba45eb4"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "95e5fc44df644e3815b0362bf67c44d1f1c544ead3ffd187353880eee357e854"
+      "sha256": "b6e90d1f8c72c6d3b554e6f474c09d40c7c2f2c9299db3800080ed1660e5e685"
     }
   ],
   "contracts": [
@@ -509,6 +509,7 @@
             "account delete save failure keeps confirmation open and restores account list",
             "account delete save failure preserves active account data snapshot",
             "account delete shows busy state while local persistence is pending",
+            "account delete confirm button is disabled while local persistence is pending",
             "account delete confirm button explains save busy state",
             "account delete cancel explains save busy state",
             "account rename completion summarizes old and new names",
@@ -1023,6 +1024,7 @@
           ],
           "checkedItems": [
             "account delete shows busy state while local persistence is pending",
+            "account delete confirm button is disabled while local persistence is pending",
             "account delete confirm button explains save busy state",
             "account delete completion summarizes removed account impact"
           ],
