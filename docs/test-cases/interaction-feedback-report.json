@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T08:45:15.079Z",
+  "generatedAt": "2026-07-31T08:52:28.982Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "894a88468e9cf174b2de567137ae841e48adaab4f88363fac050dbfcc1cb4a99"
+      "sha256": "efea231446f4e17a313787d033a71af82e765184159a436ba2d063aef102efd8"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b5d2cde4d80b406844155d1f83785b9fefc7238ce6335ce3a0cd09a4fd26a887"
+      "sha256": "acec51e48a0caa46ec3c1799eed9cc7b9bc65f706ea71eb944bfe5c3b394ebad"
     }
   ],
   "contracts": [
@@ -222,6 +222,8 @@
             "inventory search and target controls explain global busy state",
             "query MARD input is disabled while a file action is pending",
             "query COCO input is disabled while a file action is pending",
+            "batch inventory code list is read-only while a file action is pending",
+            "batch shared amount input is read-only while a file action is pending",
             "pattern setup controls explain global busy state"
           ],
           "reportCount": 2

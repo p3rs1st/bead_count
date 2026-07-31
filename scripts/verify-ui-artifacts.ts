@@ -504,6 +504,8 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "query MARD input is disabled while a file action is pending",
     "query COCO input is disabled while a file action is pending",
     "batch inventory inputs expose explicit purpose labels",
+    "batch inventory code list is read-only while a file action is pending",
+    "batch shared amount input is read-only while a file action is pending",
     "batch reset is disabled while a file action is pending",
     "inventory filters are disabled while a file action is pending",
     "busy inventory filters do not change the active inventory list",
