@@ -2880,6 +2880,15 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(operationNotice(page)).toContainText("图纸导入未执行，数据未改变。");
   await expect(page.getByText("图片加载失败")).toHaveCount(0);
   await expect(page.getByText("坏图纸")).toHaveCount(0);
+  const validRetryFileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "选择图纸图片并识别" }).click();
+  await (await validRetryFileChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
+  await expect(page.getByText("重试图纸")).toBeVisible();
+  await expect(page.getByLabel("重试图纸 明细")).toBeVisible();
+  await expect(operationNotice(page)).toContainText("重试图纸 识别成功");
+  await expect(operationNotice(page)).toContainText("识别方式：色号栏");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
+  await expect(page.getByText("图片加载失败")).toHaveCount(0);
 
   await page.screenshot({
     path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-pattern-import.png`),
@@ -2914,6 +2923,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import retry clears stale failure panel",
         "pattern name clear also clears stale failure panel",
         "cancelled retry after failed pattern import leaves no failed pattern record",
+        "invalid pattern image import succeeds after failure retry",
       ],
       dialogMessages,
       invalidPatternFixture: path.relative(process.cwd(), WEB_INVALID_PATTERN_PATH),

@@ -483,6 +483,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern import retry clears stale failure panel",
     "pattern name clear also clears stale failure panel",
     "cancelled retry after failed pattern import leaves no failed pattern record",
+    "invalid pattern image import succeeds after failure retry",
   ],
   "pattern-rerun-report": [
     "available pattern exposes a re-recognition action",
@@ -911,6 +912,7 @@ const completionNoticeCoverage = [
       "invalid pattern image shows failure notice and clears busy state",
       "invalid pattern image preserves active account data snapshot",
       "invalid pattern image import button recovers after failure",
+      "invalid pattern image import succeeds after failure retry",
     ],
   },
   {

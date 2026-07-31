@@ -1187,6 +1187,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image shows failure notice and clears busy state" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image import button recovers after failure" },
+      { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image import succeeds after failure retry" },
     ],
     reportEvidence: [
       {
@@ -1204,6 +1205,7 @@ const contracts: FeedbackContract[] = [
           "invalid pattern image shows failure notice and clears busy state",
           "invalid pattern image preserves active account data snapshot",
           "invalid pattern image import button recovers after failure",
+          "invalid pattern image import succeeds after failure retry",
         ],
       },
       {

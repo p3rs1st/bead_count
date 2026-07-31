@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T17:56:22.413Z",
+  "generatedAt": "2026-07-31T18:03:30.406Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "7b24f81a0bd99bd4690c71cbd1af5276d4b6fc10a287872457b9999ab9c46ab5"
+      "sha256": "cb7f671ce2f930548dfa9480f0f16622c95a4b5ce7a821db991d7200e14b7818"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "65ef4ae7c09efd11d87f6a3848a13387d92254fc1e8120ab6746d27d0054e0a5"
+      "sha256": "a2b0e829d96dba5f4aac2130c8247fbf30179dca181122dc191eb4b1646d4060"
     }
   ],
   "contracts": [
@@ -299,7 +299,7 @@
     {
       "id": "pattern-import-feedback",
       "requirement": "Pattern import exposes selection, preparation, and recognition busy phases with success or failure notices without mutating active account data on failures.",
-      "sourceCheckCount": 34,
+      "sourceCheckCount": 35,
       "reportEvidence": [
         {
           "reports": [
@@ -318,7 +318,8 @@
             "pattern import succeeds after save failure retry",
             "invalid pattern image shows failure notice and clears busy state",
             "invalid pattern image preserves active account data snapshot",
-            "invalid pattern image import button recovers after failure"
+            "invalid pattern image import button recovers after failure",
+            "invalid pattern image import succeeds after failure retry"
           ],
           "reportCount": 2
         },
