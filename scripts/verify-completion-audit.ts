@@ -228,10 +228,26 @@ const expectedDisabledStateConsistencyBreakdown = {
   busyOnly: 21,
   dynamicTextColorExceptions: 1,
 } as const;
+const expectedDisabledStateConsistencyAssertions = [
+  "complex Pressable disabled conditions share the same visual disabled style",
+  "complex Pressable disabled conditions share the same disabled text style",
+  "complex Pressable disabled conditions share the same accessibility disabled state",
+  "busy-only Pressable disabled conditions share the same visual, text, and accessibility disabled state",
+  "inventory swatch Pressable controls may keep dynamic readable text color while still sharing visual and accessibility disabled state",
+] as const;
 const expectedTextInputDisabledConsistencyMatrix = {
   checkedInputCount: 12,
   checkedColorCodeInputCount: 4,
 } as const;
+const expectedTextInputDisabledConsistencyAssertions = [
+  "busy-disabled TextInput controls share the same visual disabled style",
+  "busy-disabled TextInput controls become non-editable with the same condition",
+  "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
+  "ColorCodeInput call sites pass busy state through the disabled prop",
+  "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
+  "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
+  "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
+] as const;
 const expectedWebUiRunTitles = [
   "inventory, query, patterns, data, and accounts render without layout regressions",
   "long inventory and pattern lists render in expandable windows",
@@ -5903,23 +5919,10 @@ assert.equal(
   expectedDisabledStateConsistencyBreakdown.dynamicTextColorExceptions,
   "disabled-state consistency report should only allow the inventory swatch dynamic text-color exception",
 );
-assert(
-  disabledStateConsistencyReport.assertions.includes(
-    "complex Pressable disabled conditions share the same visual disabled style",
-  ) &&
-    disabledStateConsistencyReport.assertions.includes(
-      "complex Pressable disabled conditions share the same disabled text style",
-    ) &&
-    disabledStateConsistencyReport.assertions.includes(
-      "complex Pressable disabled conditions share the same accessibility disabled state",
-    ) &&
-    disabledStateConsistencyReport.assertions.includes(
-      "busy-only Pressable disabled conditions share the same visual, text, and accessibility disabled state",
-    ) &&
-    disabledStateConsistencyReport.assertions.includes(
-      "inventory swatch Pressable controls may keep dynamic readable text color while still sharing visual and accessibility disabled state",
-    ),
-  "disabled-state consistency report must keep visual, text, accessibility, busy-only, and swatch-exception assertions",
+assert.deepEqual(
+  disabledStateConsistencyReport.assertions,
+  [...expectedDisabledStateConsistencyAssertions],
+  "disabled-state consistency assertion list changed unexpectedly",
 );
 assert(
   /does not execute native touch handling or replace device accessibility review/.test(
@@ -5970,29 +5973,10 @@ assert.deepEqual(
   },
   "TextInput disabled-state consistency report must pin signed numeric input keyboard ergonomics",
 );
-assert(
-  textInputDisabledConsistencyReport.assertions.includes(
-    "busy-disabled TextInput controls share the same visual disabled style",
-  ) &&
-    textInputDisabledConsistencyReport.assertions.includes(
-      "busy-disabled TextInput controls become non-editable with the same condition",
-    ) &&
-    textInputDisabledConsistencyReport.assertions.includes(
-      "busy-disabled TextInput controls expose matching accessibility disabled and busy states",
-    ) &&
-    textInputDisabledConsistencyReport.assertions.includes(
-      "ColorCodeInput call sites pass busy state through the disabled prop",
-    ) &&
-    textInputDisabledConsistencyReport.assertions.includes(
-      "ColorCodeInput internal inputs keep visual, editable, focus, dropdown, and accessibility disabled states aligned",
-    ) &&
-    textInputDisabledConsistencyReport.assertions.includes(
-      "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
-    ) &&
-    textInputDisabledConsistencyReport.assertions.includes(
-      "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
-    ),
-  "TextInput disabled-state consistency report must keep visual, editable, accessibility, keyboard, and ColorCodeInput assertions",
+assert.deepEqual(
+  textInputDisabledConsistencyReport.assertions,
+  [...expectedTextInputDisabledConsistencyAssertions],
+  "TextInput disabled-state consistency assertion list changed unexpectedly",
 );
 assert(
   /does not execute native keyboard focus or device accessibility review/.test(
