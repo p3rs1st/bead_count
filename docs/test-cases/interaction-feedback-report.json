@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T17:21:13.564Z",
+  "generatedAt": "2026-07-31T17:31:32.714Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "1cf8663a27882fcd19afc87149b51ad5f7b5a936f1f0b9e7fa4164ebde5e77e3"
+      "sha256": "0a8d69a9e2e98726eb713013079a61eb38a0599e882e6fa78b971a411007a339"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c40211f88823fceb6b96704578ccb1520d40445c1c5daa21b03bde7f3e5720cb"
+      "sha256": "dd06d6465329c2523c57eda8398f3379588029627025cdc12e76d1dddd55221e"
     }
   ],
   "contracts": [
@@ -422,7 +422,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 166,
+      "sourceCheckCount": 168,
       "reportEvidence": [
         {
           "reports": [
@@ -550,6 +550,7 @@
             "account rename save failure keeps editable name and restores account list",
             "account rename save failure preserves active account data snapshot",
             "account rename save button recovers after save failure",
+            "account rename succeeds after save failure retry",
             "account rename clear notice confirms cleared pending name",
             "account rename clear button explains save busy state",
             "account rename save button is disabled while local persistence is pending",
@@ -562,6 +563,7 @@
             "account delete save failure keeps confirmation open and restores account list",
             "account delete save failure preserves active account data snapshot",
             "account delete cancel works after save failure",
+            "account delete succeeds after save failure retry",
             "account delete shows busy state while local persistence is pending",
             "account delete confirm button is disabled while local persistence is pending",
             "account delete confirm button explains save busy state",
@@ -1068,6 +1070,7 @@
             "account rename save button is disabled while local persistence is pending",
             "account rename cancel button is disabled while local persistence is pending",
             "account rename clear button is disabled while local persistence is pending",
+            "account rename succeeds after save failure retry",
             "account rename completion summarizes old and new names"
           ],
           "reportCount": 2
@@ -1090,6 +1093,7 @@
             "account delete confirm button explains save busy state",
             "account delete controls recover after save failure",
             "account delete cancel works after save failure",
+            "account delete succeeds after save failure retry",
             "account delete completion summarizes removed account impact"
           ],
           "reportCount": 2

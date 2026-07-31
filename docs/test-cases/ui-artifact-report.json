@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T17:21:11.848Z",
+  "generatedAt": "2026-07-31T17:31:30.991Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "963c487d187b548e8c2b5a6b4e641f8492898dd3762872c1110a98ba615cff86"
+      "sha256": "563c76cf608587f12ca85060fb7931fef8cbc15fea1d05e8e070f448c25b9d35"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c40211f88823fceb6b96704578ccb1520d40445c1c5daa21b03bde7f3e5720cb"
+      "sha256": "dd06d6465329c2523c57eda8398f3379588029627025cdc12e76d1dddd55221e"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27205,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -215,7 +215,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 58,
+      "checkedCount": 60,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -323,7 +323,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 58,
+      "checkedCount": 60,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -613,7 +613,8 @@
         "checkedItems": [
           "account rename save failure keeps editable name and restores account list",
           "account rename save failure preserves active account data snapshot",
-          "account rename save button recovers after save failure"
+          "account rename save button recovers after save failure",
+          "account rename succeeds after save failure retry"
         ]
       },
       {
@@ -641,7 +642,8 @@
           "account delete save failure keeps confirmation open and restores account list",
           "account delete save failure preserves active account data snapshot",
           "account delete controls recover after save failure",
-          "account delete cancel works after save failure"
+          "account delete cancel works after save failure",
+          "account delete succeeds after save failure retry"
         ]
       },
       {
@@ -1608,6 +1610,7 @@
           "account rename save failure keeps editable name and restores account list",
           "account rename save failure preserves active account data snapshot",
           "account rename save button recovers after save failure",
+          "account rename succeeds after save failure retry",
           "account rename name input can be cleared after save failure",
           "blank account rename keeps save action disabled with a reason label",
           "account rename clear notice confirms cleared pending name",
@@ -1627,6 +1630,7 @@
           "account delete save failure preserves active account data snapshot",
           "account delete controls recover after save failure",
           "account delete cancel works after save failure",
+          "account delete succeeds after save failure retry",
           "active account delete switches to a remaining account",
           "last remaining account delete explains why it is disabled and labels the retained account",
           "account delete shows busy state while local persistence is pending",
