@@ -718,6 +718,8 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "accessibilityLabel={busyProgressAccessibilityLabel}" },
       { file: "App.tsx", snippet: "{busyStatusText}" },
       { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByLabel(\"填入MARD/COCO 221色到批量输入\")).toContainText(\"处理中\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: \"显示缺货颜色\" })).toContainText(\"处理中\");" },
+      { file: "tests/web-ui.spec.ts", snippet: "await expect(page.getByRole(\"button\", { name: \"显示识别异常图纸\" })).toContainText(\"处理中\");" },
       { file: "App.tsx", snippet: 'accessibilityLiveRegion="polite"' },
       { file: "App.tsx", snippet: 'accessibilityRole="progressbar"' },
       { file: "App.tsx", snippet: '<ActivityIndicator size="small" color="#0F766E" accessibilityLabel="处理进度指示器" />' },

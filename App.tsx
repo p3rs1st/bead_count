@@ -1820,6 +1820,7 @@ export default function App() {
   const collapseInventoryText = `收起到 ${inventoryListInitialVisibleCount} 色`;
   const showMoreInventoryActionText = isBusy ? '处理中' : showMoreInventoryText;
   const collapseInventoryActionText = isBusy ? '处理中' : collapseInventoryText;
+  const inventoryFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
   const showMoreInventoryAccessibilityLabel = `显示更多库存，剩余 ${hiddenFilteredInventoryCount} 色`;
   const collapseInventoryAccessibilityLabel = `收起库存列表，当前显示 ${visibleInventory.length} 色，收起到 ${inventoryListInitialVisibleCount} 色`;
   const activeInventoryFilterLabel = INVENTORY_FILTERS.find((filter) => filter.key === inventoryFilter)?.label ?? '全部';
@@ -1958,6 +1959,7 @@ export default function App() {
   const collapsePatternsText = `收起到 ${patternListInitialVisibleCount} 张`;
   const showMorePatternsActionText = isBusy ? '处理中' : showMorePatternsText;
   const collapsePatternsActionText = isBusy ? '处理中' : collapsePatternsText;
+  const patternFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;
   const showMorePatternsAccessibilityLabel = `显示更多图纸，剩余 ${hiddenFilteredPatternCount} 张`;
   const collapsePatternsAccessibilityLabel = `收起图纸列表，当前显示 ${visiblePatterns.length} 张，收起到 ${patternListInitialVisibleCount} 张`;
   const filteredPatternCombinedShortage = useMemo(() => {
@@ -4261,7 +4263,7 @@ export default function App() {
                       onPress={() => switchInventoryFilter(filter.key)}
                     >
                       <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}>
-                        {filter.label} {inventoryFilterCounts[filter.key]}
+                        {inventoryFilterActionText(filter.label, inventoryFilterCounts[filter.key])}
                       </Text>
                     </Pressable>
                   );
@@ -4441,7 +4443,7 @@ export default function App() {
                       onPress={() => switchPatternFilter(filter.key)}
                     >
                       <Text style={[styles.collectionChipText, selected && styles.collectionChipActiveText, isBusy && styles.disabledButtonText]}>
-                        {filter.label} {patternFilterCounts[filter.key]}
+                        {patternFilterActionText(filter.label, patternFilterCounts[filter.key])}
                       </Text>
                     </Pressable>
                   );

@@ -1255,12 +1255,12 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "inventory-filter-labels",
     requirement: "inventory filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 5,
+    sourceCheckCount: 7,
   },
   {
     id: "pattern-filter-labels",
     requirement: "pattern filter controls expose natural action labels without repeated wording",
-    sourceCheckCount: 6,
+    sourceCheckCount: 8,
   },
   {
     id: "query-result-live-region",

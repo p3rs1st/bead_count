@@ -1651,6 +1651,8 @@ const accessibilityStateCoverage = [
       "accessibilityLabel: '显示低库存颜色'",
       "accessibilityLabel: '显示库存充足颜色'",
       "accessibilityLabel={filter.accessibilityLabel}",
+      "const inventoryFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;",
+      "{inventoryFilterActionText(filter.label, inventoryFilterCounts[filter.key])}",
     ],
   },
   {
@@ -1663,6 +1665,8 @@ const accessibilityStateCoverage = [
       "accessibilityLabel: '显示已扣减图纸'",
       "accessibilityLabel: '显示识别异常图纸'",
       "accessibilityLabel={filter.accessibilityLabel}",
+      "const patternFilterActionText = (label: string, count: number) => isBusy ? '处理中' : `${label} ${count}`;",
+      "{patternFilterActionText(filter.label, patternFilterCounts[filter.key])}",
     ],
   },
   {

@@ -3260,6 +3260,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toContainText("处理中");
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "显示缺货颜色" })).toContainText("处理中");
   await page.getByRole("button", { name: "显示缺货颜色" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /切换到图纸页/ })).toHaveAttribute("aria-disabled", "true");
@@ -3346,6 +3347,7 @@ test("busy states disable long-action controls before file selection completes",
   await page.getByLabel("关闭操作通知").click({ force: true });
   await expect(operationNotice(page)).toBeVisible();
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toContainText("处理中");
   await page.getByRole("button", { name: "显示识别异常图纸" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有图纸。")).toHaveCount(0);
   await (await patternChooserPromise).setFiles(GENERATED_LEGEND_PATTERN_PATH);
