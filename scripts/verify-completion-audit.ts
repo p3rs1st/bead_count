@@ -176,6 +176,33 @@ const expectedVisualReviewAssertions = [
   "screenshots contain enough color variation to catch flat or empty renders",
   "desktop and mobile screenshot matrices cover the same required views",
 ] as const;
+const expectedUiArtifactAssertions = [
+  "all expected desktop and mobile screenshots exist",
+  "all screenshots are valid non-empty PNG files",
+  "all expected JSON reports exist and contain the exact required checked coverage lists",
+  "reports with consoleErrors have no errors",
+  "reports with dialogMessages have no unexpected dialogs",
+  "layout audit reports have no text overflow, low contrast text, small touch target, or overlap issues",
+  "completion notice coverage is pinned for mutating and long-running Web UI actions",
+  "busy state and disabled controls are observed during Web file-picker interactions",
+  "Web persistence and account-isolation behavior is observed after page reload",
+  "transient inputs and filters reset after account switch",
+  "busy-protected long action controls are pinned to App.tsx source checks",
+  "busy and notice accessible live-region states are pinned to App.tsx source checks",
+  "operation notices avoid blocking system dialogs",
+  "heavy file import/export work is pinned to cooperative UI-yield source checks",
+  "fractional low-stock target input shows an inline default-value hint",
+  "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
+  "web Excel import fixture exists and is non-empty",
+  "web Excel missing-amount fixture exists and is non-empty",
+  "web backup import ZIP fixture exists and is non-empty",
+  "web missing-pattern-image backup fixture exists and is non-empty",
+  "web corrupt manifest backup fixture exists and is non-empty",
+  "web missing manifest backup fixture exists and is non-empty",
+  "web incompatible backup fixture exists and is non-empty",
+  "web incomplete backup fixture exists and is non-empty",
+  "web invalid pattern fixture exists and is non-empty",
+] as const;
 const expectedUiFixtureMatrix = [
   { file: "docs/test-cases/ui/web-import-deltas.xlsx", bytes: 16224 },
   { file: "docs/test-cases/ui/web-missing-amount-deltas.xlsx", bytes: 16333 },
@@ -6215,27 +6242,10 @@ assert.deepEqual(
   expectedFeatureEntryEvidence,
   "UI feature-entry evidence matrix changed unexpectedly",
 );
-assert(
-  uiArtifactReport.assertions.includes("completion notice coverage is pinned for mutating and long-running Web UI actions") &&
-    uiArtifactReport.assertions.includes("busy state and disabled controls are observed during Web file-picker interactions") &&
-    uiArtifactReport.assertions.includes("Web persistence and account-isolation behavior is observed after page reload") &&
-    uiArtifactReport.assertions.includes("transient inputs and filters reset after account switch") &&
-    uiArtifactReport.assertions.includes("busy-protected long action controls are pinned to App.tsx source checks") &&
-    uiArtifactReport.assertions.includes("busy and notice accessible live-region states are pinned to App.tsx source checks") &&
-    uiArtifactReport.assertions.includes("operation notices avoid blocking system dialogs") &&
-    uiArtifactReport.assertions.includes("heavy file import/export work is pinned to cooperative UI-yield source checks") &&
-    uiArtifactReport.assertions.includes("fractional low-stock target input shows an inline default-value hint") &&
-    uiArtifactReport.assertions.includes(
-      "feature-entry coverage maps primary user requirements to saved screenshots and checked report items",
-    ) &&
-    uiArtifactReport.assertions.includes("web Excel missing-amount fixture exists and is non-empty") &&
-    uiArtifactReport.assertions.includes("web corrupt manifest backup fixture exists and is non-empty") &&
-    uiArtifactReport.assertions.includes("web missing manifest backup fixture exists and is non-empty") &&
-    uiArtifactReport.assertions.includes("web incompatible backup fixture exists and is non-empty") &&
-    uiArtifactReport.assertions.includes("web incomplete backup fixture exists and is non-empty") &&
-    uiArtifactReport.assertions.includes("web missing-pattern-image backup fixture exists and is non-empty") &&
-    uiArtifactReport.assertions.includes("web invalid pattern fixture exists and is non-empty"),
-  "UI artifact report must keep structured interaction assertions",
+assert.deepEqual(
+  uiArtifactReport.assertions,
+  [...expectedUiArtifactAssertions],
+  "UI artifact report assertion list changed unexpectedly",
 );
 assert.deepEqual(
   uiArtifactReport.fixtures,
