@@ -1141,6 +1141,7 @@ const expectedBusyInteractionReportEvidence = [
       "inventory edit and query inputs expose explicit purpose labels",
       "inventory mutating controls are disabled while a file action is pending",
       "inventory mutating controls explain global busy state",
+      "query action controls explain global busy state",
       "inventory edit inputs are read-only while a file action is pending",
       "query inputs and clear action are disabled while a file action is pending",
       "batch inventory inputs expose explicit purpose labels",

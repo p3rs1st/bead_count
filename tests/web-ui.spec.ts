@@ -3147,10 +3147,15 @@ test("busy states disable long-action controls before file selection completes",
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await page.getByRole("textbox", { name: "单色 MARD 色号" }).fill("F2");
   await page.getByRole("textbox", { name: "单色增删数量" }).fill("2");
+  await page.getByRole("textbox", { name: "查询 MARD 色号" }).fill("F3");
   await batchCodesInput(page).fill("B2 F08 1");
   await batchDeltaInput(page).fill("1");
   await expect(page.getByLabel("应用单色库存")).toContainText("应用");
   await expect(page.getByLabel("清空单色编辑")).toContainText("清空");
+  await expect(page.getByLabel("编辑查询颜色")).toContainText("编辑");
+  await expect(page.getByLabel("补齐查询颜色")).toContainText("补齐");
+  await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("补图纸");
+  await expect(page.getByLabel("清空查询颜色")).toContainText("清空");
   await expect(page.getByLabel("应用批量库存")).toContainText("批量应用");
   await expect(page.getByLabel("重置批量输入")).toContainText("重置");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
@@ -3174,6 +3179,13 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("应用批量库存")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("应用批量库存")).toContainText("处理中");
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("编辑查询颜色")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("编辑查询颜色")).toContainText("处理中");
+  await expect(page.getByLabel("补齐查询颜色")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("补齐查询颜色")).toContainText("处理中");
+  await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("处理中");
+  await expect(page.getByLabel("清空查询颜色")).toContainText("处理中");
   await expect(page.getByLabel("填入MARD/COCO 221色到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toContainText("处理中");
@@ -3295,6 +3307,7 @@ test("busy states disable long-action controls before file selection completes",
         "inventory edit and query inputs expose explicit purpose labels",
         "inventory mutating controls are disabled while a file action is pending",
         "inventory mutating controls explain global busy state",
+        "query action controls explain global busy state",
         "inventory edit inputs are read-only while a file action is pending",
         "query inputs and clear action are disabled while a file action is pending",
         "batch inventory inputs expose explicit purpose labels",

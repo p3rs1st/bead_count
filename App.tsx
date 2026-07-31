@@ -2586,10 +2586,10 @@ export default function App() {
   const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;
   const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;
   const isQueryClearDisabled = !hasQueryInput || isBusy;
-  const queryEditActionText = queryColor ? '编辑' : '待查询';
-  const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : '补齐';
-  const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';
-  const queryClearActionText = hasQueryInput ? '清空' : '无内容';
+  const queryEditActionText = queryColor ? isBusy ? '处理中' : '编辑' : '待查询';
+  const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';
+  const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? '处理中' : '补图纸';
+  const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';
   const isBatchActionDisabled = !hasBatchInput || isBusy;
   const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
   const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';

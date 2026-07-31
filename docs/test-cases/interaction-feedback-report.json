@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T02:42:55.742Z",
+  "generatedAt": "2026-07-31T02:49:16.020Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "33acdd4a54e7f16ecbce0f809c8bb5a479868ae51bf349dc228cd4a04fbd899d"
+      "sha256": "a1d6f3d6b54b9e0e9ac5b9b0ee7fbe7659ccbddd9986146897c6bcad378027b3"
     },
     {
       "file": "App.tsx",
-      "sha256": "a6ea1d3ff341b106a0b026bebaa5e815bc20ea312d48a6c1dc648b240ad79455"
+      "sha256": "d1162f33a2835ea86d264964ff361ff4afe24c02d7414e937e43f7c06f46b632"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b4190a02383588f47cc08abd6b00d50f28708e1f9416d0bee72f7d95196415dd"
+      "sha256": "c2cdedd58cee9d9c17155313427de170e61533bdb706579a7b8eab9a1dfb3c99"
     }
   ],
   "contracts": [
@@ -193,7 +193,8 @@
           "checkedItems": [
             "single inventory save disables edit controls while local persistence is pending",
             "inventory mutating controls are disabled while a file action is pending",
-            "inventory mutating controls explain global busy state"
+            "inventory mutating controls explain global busy state",
+            "query action controls explain global busy state"
           ],
           "reportCount": 2
         }

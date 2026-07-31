@@ -207,10 +207,10 @@ assertIncludes(appSource, "const isQueryEditDisabled = !queryColor || isBusy;", 
 assertIncludes(appSource, "const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryClearDisabled = !hasQueryInput || isBusy;", "precomputed inventory disabled states");
-assertIncludes(appSource, "const queryEditActionText = queryColor ? '编辑' : '待查询';", "empty query action labels");
-assertIncludes(appSource, "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : '补齐';", "empty query action labels");
-assertIncludes(appSource, "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';", "empty query action labels");
-assertIncludes(appSource, "const queryClearActionText = hasQueryInput ? '清空' : '无内容';", "empty query action labels");
+assertIncludes(appSource, "const queryEditActionText = queryColor ? isBusy ? '处理中' : '编辑' : '待查询';", "empty query action labels");
+assertIncludes(appSource, "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : isBusy ? '处理中' : '补齐';", "empty query action labels");
+assertIncludes(appSource, "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : isBusy ? '处理中' : '补图纸';", "empty query action labels");
+assertIncludes(appSource, "const queryClearActionText = hasQueryInput ? isBusy ? '处理中' : '清空' : '无内容';", "empty query action labels");
 assertIncludes(appSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';", "empty inventory action labels");

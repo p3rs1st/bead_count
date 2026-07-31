@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T02:42:54.043Z",
+  "generatedAt": "2026-07-31T02:49:14.242Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "bf0dcd5f56d55a62c7787888bf99c5dff270bbd1b09ba5526a7e263c8145ccf6"
+      "sha256": "bcf929900509ecce3a59a68a29ef26ae9a93918aa89f206dc1b2f14367241c77"
     },
     {
       "file": "App.tsx",
-      "sha256": "a6ea1d3ff341b106a0b026bebaa5e815bc20ea312d48a6c1dc648b240ad79455"
+      "sha256": "d1162f33a2835ea86d264964ff361ff4afe24c02d7414e937e43f7c06f46b632"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b4190a02383588f47cc08abd6b00d50f28708e1f9416d0bee72f7d95196415dd"
+      "sha256": "c2cdedd58cee9d9c17155313427de170e61533bdb706579a7b8eab9a1dfb3c99"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 44,
+      "checkedCount": 45,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 44,
+      "checkedCount": 45,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1068,6 +1068,7 @@
           "inventory edit and query inputs expose explicit purpose labels",
           "inventory mutating controls are disabled while a file action is pending",
           "inventory mutating controls explain global busy state",
+          "query action controls explain global busy state",
           "inventory edit inputs are read-only while a file action is pending",
           "query inputs and clear action are disabled while a file action is pending",
           "batch inventory inputs expose explicit purpose labels",
