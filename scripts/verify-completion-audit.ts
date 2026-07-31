@@ -1752,6 +1752,7 @@ const expectedFeatureEntryEvidence = [
       "shortage can be copied into batch inventory input",
       "shortage copy notice summarizes pattern name and total missing bead count",
       "shortage copy notice shows inventory total after filling shortage",
+      "force pattern deduct button is disabled while local persistence is pending",
       "force pattern deduct dialog explains save busy state",
       "pattern list shows forced deduct impact summary",
       "forced pattern rollback restores only the actually deducted inventory",

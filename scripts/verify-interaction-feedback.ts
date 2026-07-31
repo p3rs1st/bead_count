@@ -1470,6 +1470,7 @@ const contracts: FeedbackContract[] = [
           "pattern deduct dialog labels disabled normal deduct while shortages remain",
           "pattern deduct save failure keeps action dialog and restores inventory",
           "pattern deduct save failure preserves active account data snapshot",
+          "force pattern deduct button is disabled while local persistence is pending",
           "force pattern deduct dialog explains save busy state",
           "pattern rollback completion summarizes restored colors and bead totals",
           "pattern rollback save failure keeps deducted state and inventory",

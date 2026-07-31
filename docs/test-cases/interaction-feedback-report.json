@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T13:49:51.920Z",
+  "generatedAt": "2026-07-31T13:57:37.831Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "0e98b3fd02e7d85afaece68b1c882d81308260769e4a6b45c81f8537d8e01a6e"
+      "sha256": "35d75ba9da7ae0c0dbd7a7e4347490695c6ca44d637dde1d3bfeabbbdf22ee8a"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "ed3b89ba06c788f0bb2f521d58f49adc3cead79e46aa9542f92f9d7ec6a505d8"
+      "sha256": "2d436d9561aa1f7f7d2d021667e48f38ea84119c37952f99115acda93a479246"
     }
   ],
   "contracts": [
@@ -442,6 +442,7 @@
             "pattern deduct dialog labels disabled normal deduct while shortages remain",
             "pattern deduct save failure keeps action dialog and restores inventory",
             "pattern deduct save failure preserves active account data snapshot",
+            "force pattern deduct button is disabled while local persistence is pending",
             "force pattern deduct dialog explains save busy state",
             "pattern rollback completion summarizes restored colors and bead totals",
             "pattern rollback save failure keeps deducted state and inventory",
