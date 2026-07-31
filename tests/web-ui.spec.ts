@@ -2199,6 +2199,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation exposes an explicit create-and-switch label",
         "account creation completion summarizes empty account totals",
         "account creation controls explain save busy state",
+        "new account name input is disabled during account creation save",
         "new account name clear button explains save busy state",
         "blank account creation keeps create action disabled with a reason label",
         "account switch save failure keeps active account and transient inputs",

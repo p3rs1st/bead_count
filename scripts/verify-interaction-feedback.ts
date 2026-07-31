@@ -1437,6 +1437,7 @@ const contracts: FeedbackContract[] = [
           "new account name clear notice confirms cleared pending name",
           "account creation completion summarizes empty account totals",
           "account creation controls explain save busy state",
+          "new account name input is disabled during account creation save",
           "new account name clear button explains save busy state",
           "account switch save failure keeps active account and transient inputs",
           "account switch save failure preserves active account data snapshot",
