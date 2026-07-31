@@ -168,6 +168,29 @@ const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
   expectedUiReportKinds.map((reportKind) => `${project}-${reportKind}`),
 );
 const uiArtifactMatrixEvidence = `docs/test-cases/ui-artifact-report.json validates ${expectedUiScreenshotIds.length} desktop/mobile screenshots and ${expectedUiReportIds.length} reports`;
+const expectedInteractiveAccessibilityCounts = {
+  Pressable: 67,
+  TextInput: 12,
+  Image: 2,
+  ActivityIndicator: 2,
+  progressbar: 2,
+} as const;
+const expectedInteractiveAccessibilityMatrix = {
+  checkedElementCount: 85,
+  checkedDisabledPressableCount: 66,
+  checkedEnabledPressableExceptionCount: 1,
+  checkedModalCount: 6,
+  checkedLiveRegionCount: 6,
+} as const;
+const expectedDisabledStateConsistencyBreakdown = {
+  complex: 45,
+  busyOnly: 21,
+  dynamicTextColorExceptions: 1,
+} as const;
+const expectedTextInputDisabledConsistencyMatrix = {
+  checkedInputCount: 12,
+  checkedColorCodeInputCount: 4,
+} as const;
 const expectedWebUiRunTitles = [
   "inventory, query, patterns, data, and accounts render without layout regressions",
   "long inventory and pattern lists render in expandable windows",
@@ -5207,19 +5230,36 @@ assert(
   interactiveAccessibilityReport.checkedElementCount === interactiveAccessibilityReport.checkedElements.length,
   "interactive accessibility report count must match checked elements",
 );
+assert.deepEqual(
+  {
+    Pressable: interactiveAccessibilityReport.counts.Pressable,
+    TextInput: interactiveAccessibilityReport.counts.TextInput,
+    Image: interactiveAccessibilityReport.counts.Image,
+    ActivityIndicator: interactiveAccessibilityReport.counts.ActivityIndicator,
+    progressbar: interactiveAccessibilityReport.counts.progressbar,
+  },
+  expectedInteractiveAccessibilityCounts,
+  "interactive accessibility element type counts changed unexpectedly",
+);
+assert.deepEqual(
+  {
+    checkedElementCount: interactiveAccessibilityReport.checkedElementCount,
+    checkedDisabledPressableCount: interactiveAccessibilityReport.checkedDisabledPressableCount,
+    checkedEnabledPressableExceptionCount: interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
+    checkedModalCount: interactiveAccessibilityReport.checkedModalCount,
+    checkedLiveRegionCount: interactiveAccessibilityReport.checkedLiveRegionCount,
+  },
+  expectedInteractiveAccessibilityMatrix,
+  "interactive accessibility coverage matrix changed unexpectedly",
+);
 assert(
   interactiveAccessibilityReport.checkedDisabledPressableCount ===
     interactiveAccessibilityReport.checkedDisabledPressables.length,
   "interactive accessibility report disabled Pressable count must match checked disabled controls",
 );
-assert((interactiveAccessibilityReport.counts.Pressable ?? 0) >= 50, "interactive accessibility report must cover Pressable controls");
-assert(
-  interactiveAccessibilityReport.checkedDisabledPressableCount >= 60,
-  "interactive accessibility report must cover disabled Pressable accessibility state",
-);
 assert.equal(
   interactiveAccessibilityReport.checkedEnabledPressableExceptionCount,
-  1,
+  expectedInteractiveAccessibilityMatrix.checkedEnabledPressableExceptionCount,
   "interactive accessibility report must keep the enabled-only Pressable exception explicit",
 );
 assert.equal(
@@ -5235,17 +5275,13 @@ assert(
 );
 assert.equal(
   interactiveAccessibilityReport.checkedModalCount,
-  6,
+  expectedInteractiveAccessibilityMatrix.checkedModalCount,
   "interactive accessibility report must cover every app modal",
 );
 assert.equal(
   interactiveAccessibilityReport.checkedModalCount,
   interactiveAccessibilityReport.checkedModals.length,
   "interactive accessibility report modal count must match checked modals",
-);
-assert(
-  interactiveAccessibilityReport.checkedLiveRegionCount >= 5,
-  "interactive accessibility report must cover dynamic polite live regions",
 );
 assert.equal(
   interactiveAccessibilityReport.checkedLiveRegionCount,
@@ -5258,13 +5294,6 @@ assert(
   ),
   "interactive accessibility report must include dynamic preview, query, low-stock, and notice live regions",
 );
-assert((interactiveAccessibilityReport.counts.TextInput ?? 0) >= 12, "interactive accessibility report must cover TextInput controls");
-assert((interactiveAccessibilityReport.counts.Image ?? 0) >= 2, "interactive accessibility report must cover pattern image labels");
-assert(
-  (interactiveAccessibilityReport.counts.ActivityIndicator ?? 0) >= 2,
-  "interactive accessibility report must cover visible progress indicators",
-);
-assert((interactiveAccessibilityReport.counts.progressbar ?? 0) >= 2, "interactive accessibility report must cover progressbar containers");
 assert(
   interactiveAccessibilityReport.assertions.includes("all Pressable controls expose accessibility labels and button roles") &&
     interactiveAccessibilityReport.assertions.includes("all disabled Pressable controls expose accessibility disabled state") &&
@@ -5366,9 +5395,10 @@ assertSourceSnapshotsCurrent(
   disabledStateConsistencyReport.sourceSnapshots,
   expectedDisabledStateConsistencySourceSnapshotFiles,
 );
-assert(
-  disabledStateConsistencyReport.checkedControlCount >= 60,
-  "disabled-state consistency report must check enough complex and busy-only Pressable controls",
+assert.equal(
+  disabledStateConsistencyReport.checkedControlCount,
+  expectedDisabledStateConsistencyBreakdown.complex + expectedDisabledStateConsistencyBreakdown.busyOnly,
+  "disabled-state consistency report checked control count changed unexpectedly",
 );
 assert.equal(
   disabledStateConsistencyReport.checkedControlCount,
@@ -5381,13 +5411,10 @@ assert.equal(
   disabledStateConsistencyReport.checkedControlCount,
   "disabled-state consistency report breakdown must add up to checked controls",
 );
-assert(
-  disabledStateConsistencyReport.checkedControlBreakdown.complex >= 40,
-  "disabled-state consistency report must retain complex disabled-control coverage",
-);
-assert(
-  disabledStateConsistencyReport.checkedControlBreakdown.busyOnly >= 20,
-  "disabled-state consistency report must retain busy-only disabled-control coverage",
+assert.deepEqual(
+  disabledStateConsistencyReport.checkedControlBreakdown,
+  expectedDisabledStateConsistencyBreakdown,
+  "disabled-state consistency report control breakdown changed unexpectedly",
 );
 assert.equal(
   disabledStateConsistencyReport.checkedControlBreakdown.dynamicTextColorExceptions,
@@ -5396,7 +5423,7 @@ assert.equal(
 );
 assert.equal(
   disabledStateConsistencyReport.checkedControlBreakdown.dynamicTextColorExceptions,
-  1,
+  expectedDisabledStateConsistencyBreakdown.dynamicTextColorExceptions,
   "disabled-state consistency report should only allow the inventory swatch dynamic text-color exception",
 );
 assert(
@@ -5429,9 +5456,13 @@ assertSourceSnapshotsCurrent(
   textInputDisabledConsistencyReport.sourceSnapshots,
   expectedTextInputDisabledConsistencySourceSnapshotFiles,
 );
-assert(
-  textInputDisabledConsistencyReport.checkedInputCount >= 12,
-  "TextInput disabled-state consistency report must check enough busy-disabled inputs",
+assert.deepEqual(
+  {
+    checkedInputCount: textInputDisabledConsistencyReport.checkedInputCount,
+    checkedColorCodeInputCount: textInputDisabledConsistencyReport.checkedColorCodeInputCount,
+  },
+  expectedTextInputDisabledConsistencyMatrix,
+  "TextInput disabled-state consistency coverage matrix changed unexpectedly",
 );
 assert.equal(
   textInputDisabledConsistencyReport.checkedInputCount,
@@ -5440,7 +5471,7 @@ assert.equal(
 );
 assert.equal(
   textInputDisabledConsistencyReport.checkedColorCodeInputCount,
-  4,
+  expectedTextInputDisabledConsistencyMatrix.checkedColorCodeInputCount,
   "TextInput disabled-state consistency report must check all ColorCodeInput call sites",
 );
 assert.equal(

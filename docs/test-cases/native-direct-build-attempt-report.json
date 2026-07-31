@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-31T20:13:05.280Z",
+  "generatedAt": "2026-07-31T20:16:59.002Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -134,14 +134,14 @@
           "signal": null,
           "stdoutTail": [
             "HTTP/1.1 307 Temporary Redirect",
-            "Date: Fri, 31 Jul 2026 20:12:44 GMT",
+            "Date: Fri, 31 Jul 2026 20:16:38 GMT",
             "Content-Type: text/html; charset=UTF-8",
             "Content-Length: 169",
             "Connection: keep-alive",
             "Location: https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
             "Server: cloudflare",
-            "CF-RAY: a23f42795c3dfb84-LAX"
+            "CF-RAY: a23f482e0f6253cb-LAX"
           ],
           "stderrTail": []
         },
@@ -154,10 +154,10 @@
             "http_code=307",
             "url_effective=https://github.com/gradle/gradle-distributions/releases/download/v9.3.1/gradle-9.3.1-bin.zip",
             "remote_ip=104.16.72.101",
-            "time_total=10.775215"
+            "time_total=10.781197"
           ],
           "stderrTail": [
-            "curl: (28) Failed to connect to github.com port 443 after 10000 ms: Timeout was reached"
+            "curl: (28) Failed to connect to github.com port 443 after 10001 ms: Timeout was reached"
           ]
         },
         "githubReleaseProbe": {
