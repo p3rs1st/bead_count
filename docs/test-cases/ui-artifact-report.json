@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T16:00:28.877Z",
+  "generatedAt": "2026-07-31T16:07:46.772Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "251925537643115101b90305899cad00d6bc8de78d48f0a1bbfe166ffaff5c94"
+      "sha256": "8078d32b9ff6857d6f40174f3530b8d212ac1a626124c572aed3922cd1577e8c"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2a1638668b62585be50c3ebaba83c381385665226ecef1a537bb068b70594e74"
+      "sha256": "a4af86b19a0e3f363615f6ab82a92b300004d6ae26c610f542f53b15e5718f20"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34197,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35160,
+      "bytes": 35164,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 72386,
+      "bytes": 70298,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 85,
+      "checkedCount": 88,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 85,
+      "checkedCount": 88,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1150,8 +1150,11 @@
           "busy notice dismissal does not hide the existing operation notice",
           "pattern import shows an in-list recognition progress row while image recognition is pending",
           "file picker cancellation shows a completion notice and clears busy state",
+          "Excel picker cancellation restores the import button",
           "Excel picker cancellation preserves active account data snapshot",
+          "backup picker cancellation restores the import button",
           "backup picker cancellation preserves active account data snapshot",
+          "pattern picker cancellation restores the import button",
           "pattern picker cancellation preserves active account data snapshot",
           "long file-based actions still show completion notices after fixture selection",
           "Excel import shows parsing and save busy phases after fixture selection",

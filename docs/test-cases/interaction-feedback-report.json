@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T16:00:30.610Z",
+  "generatedAt": "2026-07-31T16:07:48.485Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "2c23178a50176e91ba46168185106fa091fa5f05243c20fd99ba759f3ea5bf85"
+      "sha256": "8f16652593b3263b1204c36767bdf008958af9d292cbe8f025265f05c88f59c9"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2a1638668b62585be50c3ebaba83c381385665226ecef1a537bb068b70594e74"
+      "sha256": "a4af86b19a0e3f363615f6ab82a92b300004d6ae26c610f542f53b15e5718f20"
     }
   ],
   "contracts": [
@@ -160,7 +160,7 @@
     {
       "id": "file-picker-cancel-feedback",
       "requirement": "File-picker cancellation produces a visible non-mutating notice, preserves active account data, and clears the busy state.",
-      "sourceCheckCount": 9,
+      "sourceCheckCount": 12,
       "reportEvidence": [
         {
           "reports": [
@@ -169,8 +169,11 @@
           ],
           "checkedItems": [
             "file picker cancellation shows a completion notice and clears busy state",
+            "Excel picker cancellation restores the import button",
             "Excel picker cancellation preserves active account data snapshot",
+            "backup picker cancellation restores the import button",
             "backup picker cancellation preserves active account data snapshot",
+            "pattern picker cancellation restores the import button",
             "pattern picker cancellation preserves active account data snapshot"
           ],
           "reportCount": 2

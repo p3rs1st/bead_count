@@ -3352,6 +3352,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(operationNotice(page)).toContainText("已取消选择文件");
   await expect(operationNotice(page)).toContainText("Excel 导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择 Excel")).toHaveCount(0);
+  await expect(excelImportButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("主账号 · 4 色 · 212 个")).toBeVisible();
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeExcelCancel);
 
@@ -3399,6 +3400,7 @@ test("busy states disable long-action controls before file selection completes",
   await (await backupCancelChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("完整备份导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择备份")).toHaveCount(0);
+  await expect(backupImportButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("主账号 · 4 色 · 232 个")).toBeVisible();
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeBackupCancel);
 
@@ -3448,6 +3450,7 @@ test("busy states disable long-action controls before file selection completes",
   await (await patternCancelChooserPromise).setFiles([]);
   await expect(operationNotice(page)).toContainText("图纸导入未执行，数据未改变。");
   await expect(page.getByLabel("正在处理：选择图纸")).toHaveCount(0);
+  await expect(patternImportButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("取消图纸")).toHaveCount(0);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternCancel);
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
@@ -3535,8 +3538,11 @@ test("busy states disable long-action controls before file selection completes",
         "busy notice dismissal does not hide the existing operation notice",
         "pattern import shows an in-list recognition progress row while image recognition is pending",
         "file picker cancellation shows a completion notice and clears busy state",
+        "Excel picker cancellation restores the import button",
         "Excel picker cancellation preserves active account data snapshot",
+        "backup picker cancellation restores the import button",
         "backup picker cancellation preserves active account data snapshot",
+        "pattern picker cancellation restores the import button",
         "pattern picker cancellation preserves active account data snapshot",
         "long file-based actions still show completion notices after fixture selection",
         "Excel import shows parsing and save busy phases after fixture selection",

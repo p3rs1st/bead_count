@@ -911,8 +911,11 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('图纸导入');" },
       { file: "App.tsx", snippet: "notifyFileSelectionCanceled('完整备份导入');" },
       { file: "tests/web-ui.spec.ts", snippet: "file picker cancellation shows a completion notice and clears busy state" },
+      { file: "tests/web-ui.spec.ts", snippet: "Excel picker cancellation restores the import button" },
       { file: "tests/web-ui.spec.ts", snippet: "Excel picker cancellation preserves active account data snapshot" },
+      { file: "tests/web-ui.spec.ts", snippet: "backup picker cancellation restores the import button" },
       { file: "tests/web-ui.spec.ts", snippet: "backup picker cancellation preserves active account data snapshot" },
+      { file: "tests/web-ui.spec.ts", snippet: "pattern picker cancellation restores the import button" },
       { file: "tests/web-ui.spec.ts", snippet: "pattern picker cancellation preserves active account data snapshot" },
     ],
     reportEvidence: [
@@ -920,8 +923,11 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],
         checkedItems: [
           "file picker cancellation shows a completion notice and clears busy state",
+          "Excel picker cancellation restores the import button",
           "Excel picker cancellation preserves active account data snapshot",
+          "backup picker cancellation restores the import button",
           "backup picker cancellation preserves active account data snapshot",
+          "pattern picker cancellation restores the import button",
           "pattern picker cancellation preserves active account data snapshot",
         ],
       },
