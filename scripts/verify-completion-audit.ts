@@ -1961,6 +1961,53 @@ const expectedLongActionEntryPointIds = [
   "account-rename-save",
   "account-delete-confirm",
 ] as const;
+const expectedLongActionEntryPointEvidence = [
+  { id: "single-inventory-apply", label: "应用单色库存", sourceCheckCount: 6, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 4 },
+  { id: "batch-inventory-apply", label: "应用批量库存", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
+  { id: "batch-palette-fill", label: "填入常用色卡到批量输入", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
+  { id: "low-stock-replenishment-fill", label: "填入低库存补货到批量输入", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
+  {
+    id: "data-overview-low-stock-fill",
+    label: "从数据概览填入低库存补货到批量输入",
+    sourceCheckCount: 8,
+    reportEvidenceCount: 2,
+    reportCount: 4,
+    checkedItemCount: 4,
+  },
+  {
+    id: "account-card-low-stock-fill",
+    label: "从账号卡片填入低库存补货到批量输入",
+    sourceCheckCount: 12,
+    reportEvidenceCount: 1,
+    reportCount: 2,
+    checkedItemCount: 3,
+  },
+  { id: "excel-import", label: "导入 Excel 库存增删记录", sourceCheckCount: 8, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
+  { id: "pattern-import", label: "选择图纸图片并识别", sourceCheckCount: 8, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
+  {
+    id: "filtered-pattern-shortage-fill",
+    label: "填入当前筛选图纸合并缺口到批量输入",
+    sourceCheckCount: 12,
+    reportEvidenceCount: 1,
+    reportCount: 2,
+    checkedItemCount: 4,
+  },
+  { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 19, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
+  { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 9 },
+  { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 13, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
+  { id: "pattern-export", label: "图纸导出", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
+  { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 6, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
+  { id: "pattern-delete-confirm", label: "确认删除图纸", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "inventory-export", label: "导出当前账号库存 Excel", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
+  { id: "backup-export", label: "导出当前账号完整数据备份", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
+  { id: "backup-import", label: "导入完整数据备份到当前账号", sourceCheckCount: 11, reportEvidenceCount: 2, reportCount: 4, checkedItemCount: 3 },
+  { id: "account-create", label: "创建账号并切换", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
+  { id: "account-switch", label: "切换账号", sourceCheckCount: 6, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 5 },
+  { id: "account-rename-save", label: "保存重命名账号", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
+  { id: "account-delete-confirm", label: "确认删除账号", sourceCheckCount: 10, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 7 },
+] as const;
 
 const requiredFiles = [
   "App.tsx",
@@ -4814,6 +4861,18 @@ assert.deepEqual(
   interactionFeedbackReport.longActionEntryPoints.map((entryPoint) => entryPoint.id),
   [...expectedLongActionEntryPointIds],
   "interaction feedback long-action entry point list changed unexpectedly",
+);
+assert.deepEqual(
+  interactionFeedbackReport.longActionEntryPoints.map((entryPoint) => ({
+    id: entryPoint.id,
+    label: entryPoint.label,
+    sourceCheckCount: entryPoint.sourceCheckCount,
+    reportEvidenceCount: entryPoint.reportEvidence.length,
+    reportCount: entryPoint.reportEvidence.reduce((total, evidence) => total + evidence.reportCount, 0),
+    checkedItemCount: entryPoint.reportEvidence.reduce((total, evidence) => total + evidence.checkedItems.length, 0),
+  })),
+  [...expectedLongActionEntryPointEvidence],
+  "interaction feedback long-action entry point evidence matrix changed unexpectedly",
 );
 for (const entryPoint of interactionFeedbackReport.longActionEntryPoints) {
   assert(entryPoint.label.length > 0, `${entryPoint.id} must describe the long-action control label`);
