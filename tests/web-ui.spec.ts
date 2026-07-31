@@ -2408,6 +2408,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("确认删除账号")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("确认删除账号")).toContainText("保存中");
   await expect(page.getByLabel("取消删除账号")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消删除账号")).toContainText("处理中");
   await expect(operationNotice(page)).toContainText("账号已删除");
   await expect(operationNotice(page)).toContainText("旅行备用 · 将删除 1 色库存、7 个拼豆、0 张图纸和 0 个图纸用量。");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
@@ -2487,7 +2488,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account delete confirmation dialog exposes a stable label",
         "account delete shows busy state while local persistence is pending",
         "account delete confirm button explains save busy state",
-        "account delete cancel is disabled while local persistence is pending",
+        "account delete cancel explains save busy state",
         "active account delete switches to a remaining account",
         "active account delete notice names the next active account",
         "deleted account inventory is no longer visible",
@@ -3733,6 +3734,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deductButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消图纸扣减")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消图纸扣减")).toContainText("处理中");
   await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 明细")).toContainText("处理中");
   await expect(page.getByLabel("库存充足图纸 放大")).toHaveAttribute("aria-disabled", "true");
@@ -3816,6 +3818,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(confirmRollbackPatternButton).toHaveAttribute("aria-disabled", "true");
   await expect(confirmRollbackPatternButton).toContainText("保存中");
   await expect(page.getByLabel("取消回退图纸")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消回退图纸")).toContainText("处理中");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
   await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
@@ -3962,6 +3965,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(deletePatternButton).toHaveAttribute("aria-disabled", "true");
   await expect(deletePatternButton).toContainText("保存中");
   await expect(page.getByLabel("取消删除图纸")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消删除图纸")).toContainText("处理中");
   await expect(operationNotice(page)).toContainText("图纸已删除");
   await expect(operationNotice(page)).toContainText("库存不足图纸 · 已删除 1 色、10 个图纸用量，库存未改变。");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
@@ -4075,7 +4079,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern deduct save failure keeps action dialog and restores inventory",
         "pattern deduct save failure preserves active account data snapshot",
         "pattern deduct shows busy state while local persistence is pending",
-        "pattern action cancel is disabled while local persistence is pending",
+        "pattern action cancel explains save busy state",
         "pattern detail and zoom entry points are disabled while local persistence is pending",
         "available pattern action buttons explain global busy state",
         "available pattern action buttons show their active labels",
@@ -4090,6 +4094,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern rollback save failure preserves active account data snapshot",
         "pattern rollback shows busy state while local persistence is pending",
         "pattern rollback confirm button explains save busy state",
+        "pattern rollback cancel explains save busy state",
         "rolled back pattern re-enables deduct and disables rollback",
         "shortage explanation through UI",
         "pattern action dialog previews deduction totals",
@@ -4121,7 +4126,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete save failure preserves active account data snapshot",
         "pattern delete shows busy state while local persistence is pending",
         "pattern delete confirm button explains save busy state",
-        "pattern delete cancel is disabled while local persistence is pending",
+        "pattern delete cancel explains save busy state",
         "pattern delete completion summarizes removed usage and unchanged inventory",
         "visible completion notices after pattern actions",
       ],

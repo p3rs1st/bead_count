@@ -2235,6 +2235,7 @@ export default function App() {
   const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
+  const dialogCancelActionText = isBusy ? '处理中' : '取消';
   const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';
   const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
@@ -5253,7 +5254,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closePatternActionDialog}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
               </Pressable>
               {patternActionShortageCount ? (
                 <Pressable
@@ -5309,7 +5310,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeRollbackPatternDialog}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
               </Pressable>
               <Pressable
                 style={[styles.primaryButton, isPatternRollbackConfirmDisabled && styles.disabledButton]}
@@ -5341,7 +5342,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeDeletePatternDialog}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
               </Pressable>
               <Pressable
                 style={[styles.dangerButton, isPatternDeleteConfirmDisabled && styles.disabledButton]}
@@ -5373,7 +5374,7 @@ export default function App() {
                 accessibilityState={{ disabled: isBusy, busy: isBusy }}
                 onPress={closeDeleteAccountDialog}
               >
-                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
+                <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{dialogCancelActionText}</Text>
               </Pressable>
               <Pressable
                 style={[styles.dangerButton, isAccountDeleteConfirmDisabled && styles.disabledButton]}
