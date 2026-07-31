@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T08:30:30.159Z",
+  "generatedAt": "2026-07-31T08:37:59.676Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "0b8c6190b7f165d9ff55eea620e97e9e483063f2f23792baad183b8fb86f62c9"
+      "sha256": "7185f6f04fe65c258ee043a1edfa2be168ab043f89e1062c064576eea3cd97c0"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1cf254b9fc6618cda8f0dce07888b7897411d3b33da4e0f0afcde6fe5b13f84e"
+      "sha256": "bb074fede8b59e1743a4557725e8be32d33b10be54b6ba298226ca896df3486b"
     }
   ],
   "contracts": [
@@ -507,7 +507,8 @@
           ],
           "checkedItems": [
             "single inventory save disables edit controls while local persistence is pending",
-            "single inventory code input is disabled during inventory save"
+            "single inventory code input is disabled during inventory save",
+            "single inventory amount input is disabled during inventory save"
           ],
           "reportCount": 2
         }

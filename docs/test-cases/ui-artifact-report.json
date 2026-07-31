@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T08:30:28.460Z",
+  "generatedAt": "2026-07-31T08:37:57.985Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "09ce176e2fd11619b63188eb324b6a9fe084fae7b5f631d60b80c4e6d2f4feab"
+      "sha256": "ea41645ff3152ebac6d65ba44565cc0247a94e78b862567c10b3eaf4db026747"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1cf254b9fc6618cda8f0dce07888b7897411d3b33da4e0f0afcde6fe5b13f84e"
+      "sha256": "bb074fede8b59e1743a4557725e8be32d33b10be54b6ba298226ca896df3486b"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34197,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35164,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30995,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27205,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 77509,
+      "bytes": 78559,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 50,
+      "checkedCount": 51,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 50,
+      "checkedCount": 51,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1063,6 +1063,7 @@
           "busy live region includes a visible progress indicator",
           "single inventory save disables edit controls while local persistence is pending",
           "single inventory code input is disabled during inventory save",
+          "single inventory amount input is disabled during inventory save",
           "Excel import button is disabled while the file picker is pending",
           "Excel import button explains selection and import busy phases",
           "Excel import busy state is checked through the explicit inventory-delta action label",

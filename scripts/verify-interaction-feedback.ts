@@ -107,6 +107,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         checkedItems: [
           "single inventory save disables edit controls while local persistence is pending",
           "single inventory code input is disabled during inventory save",
+          "single inventory amount input is disabled during inventory save",
         ],
       },
     ],
