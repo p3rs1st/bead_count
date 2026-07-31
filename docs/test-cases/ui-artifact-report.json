@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T13:41:31.761Z",
+  "generatedAt": "2026-07-31T13:49:50.239Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2b6bb0e528339c29899482dab6529cfd905a30de75c6ecaa81bd0baef9775140"
+      "sha256": "89898446b4961a92f04910922d44e40b5917c8ee2b3ddff0c5a7afc9a585b3f7"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "5ac08f00e5409dccf71b36abd32a327bf374ff6fb6a5f968aa2d709cbd572055"
+      "sha256": "ed3b89ba06c788f0bb2f521d58f49adc3cead79e46aa9542f92f9d7ec6a505d8"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34754,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35164,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30997,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29350,
+      "bytes": 29316,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126842,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78358,
+      "bytes": 77509,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 121,
+      "checkedCount": 123,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 121,
+      "checkedCount": 123,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1707,7 +1707,9 @@
           "pattern detail shortage fill button explains generation busy state during pattern save",
           "pattern rollback button is disabled while local persistence is pending",
           "pattern rollback button explains global busy state during pattern save",
+          "pattern export button is disabled while local persistence is pending",
           "pattern export button explains global busy state during pattern save",
+          "pattern delete button is disabled while local persistence is pending",
           "pattern delete button explains global busy state during pattern save",
           "pattern detail shortage fill explains global busy state",
           "available pattern action buttons show their active labels",

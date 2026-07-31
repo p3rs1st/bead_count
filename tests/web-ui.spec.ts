@@ -3906,7 +3906,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 放大")).toContainText("处理中");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 回退")).toContainText("处理中");
+  await expect(page.getByLabel("库存充足图纸 导出")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 导出")).toContainText("处理中");
+  await expect(page.getByLabel("库存充足图纸 删除")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 删除")).toContainText("处理中");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
@@ -4274,7 +4276,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern detail shortage fill button explains generation busy state during pattern save",
         "pattern rollback button is disabled while local persistence is pending",
         "pattern rollback button explains global busy state during pattern save",
+        "pattern export button is disabled while local persistence is pending",
         "pattern export button explains global busy state during pattern save",
+        "pattern delete button is disabled while local persistence is pending",
         "pattern delete button explains global busy state during pattern save",
         "pattern detail shortage fill explains global busy state",
         "available pattern action buttons explain global busy state",
