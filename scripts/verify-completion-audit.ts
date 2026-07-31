@@ -167,6 +167,7 @@ const expectedUiScreenshotIds = expectedUiProjects.flatMap((project) => expected
 const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
   expectedUiReportKinds.map((reportKind) => `${project}-${reportKind}`),
 );
+const uiArtifactMatrixEvidence = `docs/test-cases/ui-artifact-report.json validates ${expectedUiScreenshotIds.length} desktop/mobile screenshots and ${expectedUiReportIds.length} reports`;
 const expectedWebUiRunTitles = [
   "inventory, query, patterns, data, and accounts render without layout regressions",
   "long inventory and pattern lists render in expandable windows",
@@ -10368,7 +10369,7 @@ const checklist: ChecklistItem[] = [
       "tests/web-ui.spec.ts layout audit checks text overflow, touch targets, overlap, and text contrast",
       "docs/test-cases/web-ui-run-report.json records a fresh desktop/mobile Playwright UI run",
       "docs/test-cases/ui/desktop-layout-audit-report.json and mobile counterpart have empty issues arrays",
-      "docs/test-cases/ui-artifact-report.json validates 18 desktop/mobile screenshots and 22 reports",
+      uiArtifactMatrixEvidence,
       "docs/test-cases/visual-review-report.json verifies saved screenshots are non-blank and visually varied",
       "docs/test-cases/web-visual-review-report.json records Web screenshot visual review as passed with no unresolved issues",
       "docs/test-cases/design-system-report.json verifies source guardrails for radius, typography, palette variety, stable dimensions, touch targets, and readable inventory swatches",
@@ -10818,6 +10819,20 @@ for (const item of checklist) {
     assert.equal(step.passed, true, `${item.requirement} checklist command did not pass in local audit: ${command}`);
   }
 }
+const checklistEvidenceText = checklist.flatMap((item) => item.evidence);
+assert(
+  checklistEvidenceText.includes(uiArtifactMatrixEvidence),
+  "completion checklist must describe the current UI artifact screenshot/report matrix size",
+);
+assert(
+  !checklistEvidenceText.some(
+    (evidence) =>
+      /docs\/test-cases\/ui-artifact-report\.json validates \d+ desktop\/mobile screenshots and \d+ reports/.test(
+        evidence,
+      ) && evidence !== uiArtifactMatrixEvidence,
+  ),
+  "completion checklist must not keep stale UI artifact screenshot/report matrix counts",
+);
 
 const blockers = checklist
   .filter((item) => item.status !== "covered")
