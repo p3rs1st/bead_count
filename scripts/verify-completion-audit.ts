@@ -7517,26 +7517,38 @@ assert.equal(
   true,
   "native manual evidence gap report must keep manual cases required",
 );
-assert(nativeManualEvidenceGapsReport.totals.draftEvidence > 0, "native manual evidence gap report must inspect draft evidence");
-assert(
-  nativeManualEvidenceGapsReport.totals.missingEvidence > 0,
-  "native manual evidence gap report must expose missing evidence until native/manual execution completes",
+const expectedNativeManualEvidenceGapTotals = Object.values(expectedNativeManualExecutionQueueCaseMatrix).reduce(
+  (totals, matrix) => ({
+    draftEvidence: totals.draftEvidence + matrix.draftEvidenceCount,
+    presentEvidence: totals.presentEvidence + matrix.presentEvidenceCount,
+    missingEvidence: totals.missingEvidence + matrix.missingEvidenceCount,
+    missingRequiredEvidence: totals.missingRequiredEvidence + matrix.missingRequiredEvidenceCount,
+    missingRequiredSteps: totals.missingRequiredSteps + matrix.missingRequiredStepCount,
+    missingExpectedResults: totals.missingExpectedResults + matrix.missingExpectedResultCount,
+    missingRequiredOutcomeNotes: totals.missingRequiredOutcomeNotes + matrix.missingRequiredOutcomeNoteCount,
+  }),
+  {
+    draftEvidence: 0,
+    presentEvidence: 0,
+    missingEvidence: 0,
+    missingRequiredEvidence: 0,
+    missingRequiredSteps: 0,
+    missingExpectedResults: 0,
+    missingRequiredOutcomeNotes: 0,
+  },
 );
-assert(
-  nativeManualEvidenceGapsReport.totals.missingRequiredEvidence > 0,
-  "native manual evidence gap report must expose missing E prompts until native/manual execution completes",
-);
-assert(
-  nativeManualEvidenceGapsReport.totals.missingRequiredSteps > 0,
-  "native manual evidence gap report must expose missing S prompts until native/manual execution completes",
-);
-assert(
-  nativeManualEvidenceGapsReport.totals.missingExpectedResults > 0,
-  "native manual evidence gap report must expose missing R prompts until native/manual execution completes",
-);
-assert(
-  nativeManualEvidenceGapsReport.totals.missingRequiredOutcomeNotes > 0,
-  "native manual evidence gap report must expose missing Q prompts until native/manual execution completes",
+assert.deepEqual(
+  {
+    draftEvidence: nativeManualEvidenceGapsReport.totals.draftEvidence,
+    presentEvidence: nativeManualEvidenceGapsReport.totals.presentEvidence,
+    missingEvidence: nativeManualEvidenceGapsReport.totals.missingEvidence,
+    missingRequiredEvidence: nativeManualEvidenceGapsReport.totals.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualEvidenceGapsReport.totals.missingRequiredSteps,
+    missingExpectedResults: nativeManualEvidenceGapsReport.totals.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualEvidenceGapsReport.totals.missingRequiredOutcomeNotes,
+  },
+  expectedNativeManualEvidenceGapTotals,
+  "native manual evidence gap totals changed unexpectedly",
 );
 assert.equal(
   nativeManualEvidenceGapsReport.fixtureStaging.result,
@@ -7566,13 +7578,30 @@ assert.deepEqual(
 for (const caseGap of nativeManualEvidenceGapsReport.caseGaps) {
   const requiredCase = nativeManualRunbookReport.caseCoverage.find((manualCase) => manualCase.id === caseGap.id);
   assert(requiredCase, `${caseGap.id} evidence gap entry must match manual plan`);
+  const expectedCaseMatrix =
+    expectedNativeManualExecutionQueueCaseMatrix[caseGap.id as keyof typeof expectedNativeManualExecutionQueueCaseMatrix];
+  assert(expectedCaseMatrix, `${caseGap.id} evidence gap must have an expected case matrix`);
+  assert.equal(caseGap.category, expectedCaseMatrix.category, `${caseGap.id} evidence gap category changed unexpectedly`);
   assert.equal(
     caseGap.requiredEvidenceCount,
-    requiredCase.requiredEvidenceCount,
-    `${caseGap.id} evidence gap required evidence count mismatch`,
+    expectedCaseMatrix.requiredEvidenceCount,
+    `${caseGap.id} evidence gap required evidence count changed unexpectedly`,
   );
-  assert(caseGap.draftEvidenceCount >= caseGap.requiredEvidenceCount, `${caseGap.id} evidence gap draft evidence count is too low`);
-  assert(caseGap.missingEvidenceCount > 0, `${caseGap.id} evidence gap must show missing native/manual evidence`);
+  assert.equal(
+    caseGap.draftEvidenceCount,
+    expectedCaseMatrix.draftEvidenceCount,
+    `${caseGap.id} evidence gap draft evidence count changed unexpectedly`,
+  );
+  assert.equal(
+    caseGap.presentEvidenceCount,
+    expectedCaseMatrix.presentEvidenceCount,
+    `${caseGap.id} evidence gap present evidence count changed unexpectedly`,
+  );
+  assert.equal(
+    caseGap.missingEvidenceCount,
+    expectedCaseMatrix.missingEvidenceCount,
+    `${caseGap.id} evidence gap missing evidence count changed unexpectedly`,
+  );
   assert.equal(caseGap.resultDraftStatus, "pending", `${caseGap.id} evidence gap draft status must remain pending`);
   assert(
     caseGap.nextCaptureCommand.includes(`CASE_ID=${caseGap.id}`) &&
@@ -7586,11 +7615,31 @@ for (const caseGap of nativeManualEvidenceGapsReport.caseGaps) {
   );
   assert.equal(
     caseGap.missingRequiredEvidence.length,
-    requiredCase.requiredEvidenceCount,
-    `${caseGap.id} evidence gap must expose every required evidence prompt`,
+    expectedCaseMatrix.missingRequiredEvidenceCount,
+    `${caseGap.id} evidence gap missing required evidence count changed unexpectedly`,
   );
   const planCase = manualNativePlan.cases.find((manualCase) => manualCase.id === caseGap.id);
   assert(planCase, `${caseGap.id} evidence gap entry must match manual plan`);
+  assert.equal(
+    caseGap.missingRequiredSteps.length,
+    expectedCaseMatrix.missingRequiredStepCount,
+    `${caseGap.id} evidence gap missing required step count changed unexpectedly`,
+  );
+  assert.equal(
+    caseGap.missingExpectedResults.length,
+    expectedCaseMatrix.missingExpectedResultCount,
+    `${caseGap.id} evidence gap missing expected result count changed unexpectedly`,
+  );
+  assert.equal(
+    caseGap.missingRequiredOutcomeNotes.length,
+    expectedCaseMatrix.missingRequiredOutcomeNoteCount,
+    `${caseGap.id} evidence gap missing required outcome-note count changed unexpectedly`,
+  );
+  assert.equal(
+    caseGap.missingRequiredEvidence.length,
+    requiredCase.requiredEvidenceCount,
+    `${caseGap.id} evidence gap must expose every required evidence prompt`,
+  );
   assert.equal(
     caseGap.missingRequiredSteps.length,
     planCase.steps.length,
