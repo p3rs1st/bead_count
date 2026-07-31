@@ -549,6 +549,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern search clear button is disabled while image selection is pending",
     "pattern import button is disabled while the file picker is pending",
     "pattern import button explains selection, preparation, and recognition busy phases",
+    "pattern import button is disabled during image preparation",
     "pattern import busy state is checked through the explicit image-recognition action label",
     "pattern setup controls explain global busy state",
     "pattern filters are disabled while image selection is pending",

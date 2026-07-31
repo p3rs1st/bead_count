@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T11:19:19.432Z",
+  "generatedAt": "2026-07-31T11:26:47.390Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "5a5b880587a7b90c557c5539a836648a8310dc4c9de960d3e284ea4daf68c89f"
+      "sha256": "5445dfd547664186814e9ca25d371f1b093dbbb70881d2ef6ce04b1ba08a86d6"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4e895f6dd108e83ccdf72ef59c861a8350d041c0b08e58e6892d28abdfb64cd7"
+      "sha256": "3a2c66ddb4f2687b6dec4702a1bb736b20cb124cb4e788a17cfea462955fe871"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35164,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27205,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78358,
+      "bytes": 77509,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 83,
+      "checkedCount": 84,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 83,
+      "checkedCount": 84,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1122,6 +1122,7 @@
           "pattern search clear button is disabled while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
           "pattern import button explains selection, preparation, and recognition busy phases",
+          "pattern import button is disabled during image preparation",
           "pattern import busy state is checked through the explicit image-recognition action label",
           "pattern setup controls explain global busy state",
           "pattern filters are disabled while image selection is pending",
