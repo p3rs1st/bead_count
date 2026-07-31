@@ -880,6 +880,13 @@ const expectedTestEvidenceCountsByExtension = {
   ".xlsx": 3,
   ".zip": 8,
 } as const;
+const expectedTestEvidenceIntegrityAssertions = [
+  "all saved test evidence files are non-empty except known zero-output native command captures",
+  "all JSON evidence files parse successfully",
+  "all text evidence files are valid UTF-8",
+  "all image and archive evidence files have expected signatures except named negative fixtures",
+  "saved evidence covers Web UI screenshots, generated pattern fixtures, backup ZIP fixtures, Excel fixtures, native attempt logs, and verifier reports",
+] as const;
 const expectedAllowedEmptyEvidenceFiles = [
   "docs/test-cases/native-runtime-headless-direct-start/android-api35-headless-direct-start-adb-start-server.txt",
   "docs/test-cases/native-runtime-headless-persisted-ui-probe/android-api35-headless-persisted-ui-probe-adb-start-server.txt",
@@ -6015,16 +6022,10 @@ assert.deepEqual(
   ["docs/test-cases/ui/web-invalid-backup.zip"],
   "test evidence integrity report must only allow the intentional invalid backup negative fixture to skip ZIP signature validation",
 );
-assert(
-  testEvidenceIntegrityReport.assertions.includes(
-    "all saved test evidence files are non-empty except known zero-output native command captures",
-  ) &&
-    testEvidenceIntegrityReport.assertions.includes("all JSON evidence files parse successfully") &&
-    testEvidenceIntegrityReport.assertions.includes("all text evidence files are valid UTF-8") &&
-    testEvidenceIntegrityReport.assertions.includes(
-      "all image and archive evidence files have expected signatures except named negative fixtures",
-    ),
-  "test evidence integrity report must keep non-empty, parseability, UTF-8, and signature assertions",
+assert.deepEqual(
+  testEvidenceIntegrityReport.assertions,
+  [...expectedTestEvidenceIntegrityAssertions],
+  "test evidence integrity report assertion list changed unexpectedly",
 );
 assert(
   /does not execute native\/manual workflows/.test(testEvidenceIntegrityReport.limitation),
