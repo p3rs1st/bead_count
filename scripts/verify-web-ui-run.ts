@@ -52,6 +52,7 @@ const expectedTitles = [
   "pattern image import recognizes a local file from the web picker",
   "real downloaded WebP pattern imports through the web picker",
   "pattern recognition can be rerun without deleting the pattern",
+  "failed pattern recognition can recover through re-recognition",
   "full backup import merges inventory and patterns into the active web account",
   "busy states disable long-action controls before file selection completes",
   "UI changes persist across reloads and stay account-isolated",

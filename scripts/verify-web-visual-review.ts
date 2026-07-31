@@ -65,6 +65,7 @@ const reportKinds = [
   "pattern-actions-report",
   "pattern-import-report",
   "pattern-rerun-report",
+  "failed-pattern-rerun-report",
   "real-pattern-import-report",
   "backup-import-report",
   "busy-interactions-report",

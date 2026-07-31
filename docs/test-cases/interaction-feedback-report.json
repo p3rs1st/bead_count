@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T23:30:56.430Z",
+  "generatedAt": "2026-07-31T23:53:23.540Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "fa6b4d88cfa040a029addfc22dda53782159e1d66bd8828bd7fada01ed9a5892"
+      "sha256": "db46d1206fce874b89849d6a05db0c16c7b5ca263e7d58c0e559ed147c1fd8c4"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "eae5d42c889f13e5f96f8afab49b7eef798e1f5cd5e826a4559fde13c91bc1ca"
+      "sha256": "9958fd90f8f9f516d201dce756ad55bab4624756c382252bd64314b6a1110350"
     }
   ],
   "contracts": [
@@ -893,6 +893,27 @@
             "pattern re-recognition completion notice shows recognition method",
             "pattern re-recognition updates the method label, bead count, and detail note",
             "deducted pattern disables re-recognition until rollback and labels it as already deducted"
+          ],
+          "reportCount": 2
+        },
+        {
+          "reports": [
+            "desktop-failed-pattern-rerun-report.json",
+            "mobile-failed-pattern-rerun-report.json"
+          ],
+          "checkedItems": [
+            "failed pattern keeps detail and deduct disabled before recovery",
+            "failed pattern exposes a re-recognition recovery action",
+            "failed pattern re-recognition shows busy progress and an in-list recognition progress row",
+            "failed pattern recovery completion notice shows recognition method",
+            "failed pattern recovery completion notice summarizes recognized color and bead totals",
+            "failed pattern recovery removes the pattern from the recognition anomaly filter",
+            "failed pattern recovery clears the stale failure reason",
+            "failed pattern recovery re-enables detail and deduct actions",
+            "failed pattern recovery persists the recognized bead total",
+            "failed pattern recovery detail note states the successful recognition method",
+            "failed pattern appears in the recognition anomaly filter",
+            "failed pattern shows the recognition failure reason in the pattern card"
           ],
           "reportCount": 2
         }

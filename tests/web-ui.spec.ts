@@ -346,6 +346,39 @@ const patternRerunState = {
   },
 };
 
+const failedPatternRecoveryState = {
+  activeAccountId: "acct_failed_pattern",
+  accounts: [
+    { id: "acct_failed_pattern", name: "失败图纸账号", createdAt: "2026-07-27T00:00:00.000Z" },
+  ],
+  dataByAccount: {
+    acct_failed_pattern: {
+      inventory: [
+        { id: "F2", mard: "F2", coco: "C02", count: 40, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "F3", mard: "F3", coco: "C03", count: 20, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "F4", mard: "F4", coco: "C06", count: 20, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "G1", mard: "G1", coco: "Z02", count: 20, updatedAt: "2026-07-27T00:00:00.000Z" },
+        { id: "H7", mard: "H7", coco: "B09", count: 20, updatedAt: "2026-07-27T00:00:00.000Z" },
+      ],
+      patterns: [
+        {
+          id: "pattern_failed_recovery",
+          name: "待恢复失败图纸",
+          imageUri: TEST_PATTERN_IMAGE_URI,
+          importedAt: "2026-07-27T00:00:00.000Z",
+          beads: [],
+          status: "available",
+          recognitionStatus: "failed",
+          recognition: {
+            confidence: "low",
+            note: "待恢复失败图纸 识别失败。图片加载失败，请重新识别。",
+          },
+        },
+      ],
+    },
+  },
+};
+
 const windowedListState = {
   activeAccountId: "acct_windowed_lists",
   accounts: [
@@ -3141,6 +3174,84 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
         "pattern re-recognition updates the method label, bead count, and detail note",
         "pattern re-recognition keeps the pattern available for normal deduct",
         "deducted pattern disables re-recognition until rollback and labels it as already deducted",
+      ],
+      dialogMessages,
+    }, null, 2)}\n`,
+  );
+});
+
+test("failed pattern recognition can recover through re-recognition", async ({ page }, testInfo) => {
+  await seedPageState(page, failedPatternRecoveryState);
+  const dialogMessages: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogMessages.push(`${dialog.message()}`);
+    await dialog.accept();
+  });
+
+  await page.goto("/");
+  await page.getByText("图纸", { exact: true }).click();
+  await expect(page.getByText("待恢复失败图纸", { exact: true })).toBeVisible();
+  await expect(page.getByText("识别失败 · 0 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("待恢复失败图纸 识别失败。图片加载失败，请重新识别。")).toBeVisible();
+  await expect(page.getByLabel("待恢复失败图纸 明细")).toContainText("待识别");
+  await expect(page.getByLabel("待恢复失败图纸 扣减")).toContainText("待识别");
+  await expect(page.getByLabel("待恢复失败图纸 重新识别")).toContainText("重识别");
+  await page.getByRole("button", { name: "显示识别异常图纸" }).click();
+  await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 1 张 · 总用量 0 个");
+
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
+  await page.getByLabel("待恢复失败图纸 重新识别").click();
+  await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
+  await expect(page.getByLabel("待恢复失败图纸 正在识别色号用量")).toBeVisible();
+  await expect(page.getByLabel("待恢复失败图纸 明细")).toContainText("待识别");
+  await expect(page.getByLabel("待恢复失败图纸 扣减")).toContainText("待识别");
+  await expect(operationNotice(page)).toContainText("待恢复失败图纸 重新识别成功");
+  await expect(operationNotice(page)).toContainText("识别方式：色号栏");
+  await expect(operationNotice(page)).toContainText("识别到 5 种颜色、32 个图纸用量。");
+  await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：识别异常 · 0 张 · 总用量 0 个");
+  await page.getByRole("button", { name: "显示全部图纸" }).click();
+  await expect(page.getByText("识别成功 · 色号栏 · 5 色 · 未扣减")).toBeVisible();
+  await expect(page.getByText("待恢复失败图纸 识别失败。图片加载失败，请重新识别。")).toHaveCount(0);
+  await expect(page.getByLabel("待恢复失败图纸 明细")).toContainText("明细");
+  await expect(page.getByLabel("待恢复失败图纸 扣减")).toContainText("扣减");
+  await expect(snapshotActiveAccountData(page)).resolves.toMatchObject({
+    activeAccountName: "失败图纸账号",
+    patterns: [
+      {
+        name: "待恢复失败图纸",
+        status: "available",
+        beadTotal: 32,
+      },
+    ],
+  });
+  await page.getByLabel("待恢复失败图纸 明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
+  await expect(page.getByText("待恢复失败图纸 重新识别成功。已优先读取图纸色号用量栏；未使用豆子颜色估算。")).toBeVisible();
+  await page.getByLabel("关闭图纸明细").click();
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-file-stage-delay-ms"));
+
+  await page.screenshot({
+    path: path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-failed-pattern-rerun.png`),
+    fullPage: true,
+  });
+
+  writeFileSync(
+    path.join(UI_ARTIFACT_DIR, `${testInfo.project.name}-failed-pattern-rerun-report.json`),
+    `${JSON.stringify({
+      project: testInfo.project.name,
+      checked: [
+        "failed pattern shows the recognition failure reason in the pattern card",
+        "failed pattern appears in the recognition anomaly filter",
+        "failed pattern keeps detail and deduct disabled before recovery",
+        "failed pattern exposes a re-recognition recovery action",
+        "failed pattern re-recognition shows busy progress and an in-list recognition progress row",
+        "failed pattern recovery completion notice shows recognition method",
+        "failed pattern recovery completion notice summarizes recognized color and bead totals",
+        "failed pattern recovery removes the pattern from the recognition anomaly filter",
+        "failed pattern recovery clears the stale failure reason",
+        "failed pattern recovery re-enables detail and deduct actions",
+        "failed pattern recovery persists the recognized bead total",
+        "failed pattern recovery detail note states the successful recognition method",
       ],
       dialogMessages,
     }, null, 2)}\n`,

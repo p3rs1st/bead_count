@@ -422,6 +422,23 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "deducted pattern disables re-recognition until rollback and labels it as already deducted",
         ],
       },
+      {
+        reports: ["desktop-failed-pattern-rerun-report.json", "mobile-failed-pattern-rerun-report.json"],
+        checkedItems: [
+          "failed pattern keeps detail and deduct disabled before recovery",
+          "failed pattern exposes a re-recognition recovery action",
+          "failed pattern re-recognition shows busy progress and an in-list recognition progress row",
+          "failed pattern recovery completion notice shows recognition method",
+          "failed pattern recovery completion notice summarizes recognized color and bead totals",
+          "failed pattern recovery removes the pattern from the recognition anomaly filter",
+          "failed pattern recovery clears the stale failure reason",
+          "failed pattern recovery re-enables detail and deduct actions",
+          "failed pattern recovery persists the recognized bead total",
+          "failed pattern recovery detail note states the successful recognition method",
+          "failed pattern appears in the recognition anomaly filter",
+          "failed pattern shows the recognition failure reason in the pattern card",
+        ],
+      },
     ],
   },
   {
