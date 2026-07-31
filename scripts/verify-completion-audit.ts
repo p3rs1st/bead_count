@@ -760,6 +760,98 @@ const expectedManualNativeCategories = [
   "native-pattern-import",
   "native-responsiveness",
 ] as const;
+const expectedNativeManualRunbookCaseCoverage = {
+  "native-pattern-generated-grid": {
+    category: "native-pattern-import",
+    fixtureCount: 1,
+    requiredEvidenceCount: 4,
+    runbookOccurrences: 20,
+  },
+  "native-pattern-downloaded-webp": {
+    category: "native-pattern-import",
+    fixtureCount: 1,
+    requiredEvidenceCount: 5,
+    runbookOccurrences: 10,
+  },
+  "native-excel-import": {
+    category: "native-inventory-import",
+    fixtureCount: 3,
+    requiredEvidenceCount: 6,
+    runbookOccurrences: 16,
+  },
+  "native-backup-import": {
+    category: "native-backup",
+    fixtureCount: 8,
+    requiredEvidenceCount: 11,
+    runbookOccurrences: 31,
+  },
+  "native-export-share-sheets": {
+    category: "native-export",
+    fixtureCount: 0,
+    requiredEvidenceCount: 6,
+    runbookOccurrences: 16,
+  },
+  "native-runtime-responsiveness": {
+    category: "native-responsiveness",
+    fixtureCount: 2,
+    requiredEvidenceCount: 8,
+    runbookOccurrences: 18,
+  },
+  "native-zoom-gesture": {
+    category: "native-gesture",
+    fixtureCount: 1,
+    requiredEvidenceCount: 6,
+    runbookOccurrences: 16,
+  },
+  "human-visual-review": {
+    category: "manual-visual-review",
+    fixtureCount: 1,
+    requiredEvidenceCount: 8,
+    runbookOccurrences: 9,
+  },
+} as const;
+const expectedNativeManualRunbookDraftEvidenceCoverage = {
+  "native-pattern-generated-grid": {
+    evidenceCount: 15,
+    baseEvidencePresent: true,
+    caseSpecificEvidenceCount: 9,
+  },
+  "native-pattern-downloaded-webp": {
+    evidenceCount: 15,
+    baseEvidencePresent: true,
+    caseSpecificEvidenceCount: 9,
+  },
+  "native-excel-import": {
+    evidenceCount: 23,
+    baseEvidencePresent: true,
+    caseSpecificEvidenceCount: 17,
+  },
+  "native-backup-import": {
+    evidenceCount: 43,
+    baseEvidencePresent: true,
+    caseSpecificEvidenceCount: 37,
+  },
+  "native-export-share-sheets": {
+    evidenceCount: 23,
+    baseEvidencePresent: true,
+    caseSpecificEvidenceCount: 17,
+  },
+  "native-runtime-responsiveness": {
+    evidenceCount: 22,
+    baseEvidencePresent: true,
+    caseSpecificEvidenceCount: 16,
+  },
+  "native-zoom-gesture": {
+    evidenceCount: 23,
+    baseEvidencePresent: true,
+    caseSpecificEvidenceCount: 17,
+  },
+  "human-visual-review": {
+    evidenceCount: 23,
+    baseEvidencePresent: true,
+    caseSpecificEvidenceCount: 1,
+  },
+} as const;
 const expectedNativeManualExecutionQueueCaseMatrix = {
   "native-pattern-generated-grid": {
     category: "native-pattern-import",
@@ -7454,25 +7546,40 @@ assert.equal(
   manualPlanReport.plan.requiredCaseCount,
   "native manual runbook must include every required manual case",
 );
-for (const manualCase of nativeManualRunbookReport.caseCoverage) {
-  assert(manualCase.runbookOccurrences >= 2, `${manualCase.id} must be documented in runbook table and checklist`);
-  assert(manualCase.requiredEvidenceCount >= 3, `${manualCase.id} must keep concrete evidence requirements`);
-}
+assert.deepEqual(
+  Object.fromEntries(
+    nativeManualRunbookReport.caseCoverage.map((manualCase) => [
+      manualCase.id,
+      {
+        category: manualCase.category,
+        fixtureCount: manualCase.fixtureCount,
+        requiredEvidenceCount: manualCase.requiredEvidenceCount,
+        runbookOccurrences: manualCase.runbookOccurrences,
+      },
+    ]),
+  ),
+  expectedNativeManualRunbookCaseCoverage,
+  "native manual runbook case coverage matrix changed unexpectedly",
+);
 assert.equal(
   nativeManualRunbookReport.draft.evidenceCoverage.length,
   manualPlanReport.plan.requiredCaseCount,
   "native manual draft evidence coverage must include every required manual case",
 );
-for (const draftCase of nativeManualRunbookReport.draft.evidenceCoverage) {
-  assert(draftCase.evidenceCount >= 4, `${draftCase.id} draft evidence must include enough suggested entries`);
-  assert.equal(draftCase.baseEvidencePresent, true, `${draftCase.id} draft evidence must include base device evidence`);
-  if (draftCase.id !== "human-visual-review") {
-    assert(
-      draftCase.caseSpecificEvidenceCount >= 1,
-      `${draftCase.id} draft evidence must include case-specific evidence paths`,
-    );
-  }
-}
+assert.deepEqual(
+  Object.fromEntries(
+    nativeManualRunbookReport.draft.evidenceCoverage.map((draftCase) => [
+      draftCase.id,
+      {
+        evidenceCount: draftCase.evidenceCount,
+        baseEvidencePresent: draftCase.baseEvidencePresent,
+        caseSpecificEvidenceCount: draftCase.caseSpecificEvidenceCount,
+      },
+    ]),
+  ),
+  expectedNativeManualRunbookDraftEvidenceCoverage,
+  "native manual draft evidence coverage matrix changed unexpectedly",
+);
 assert(
   nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-device-evidence") &&
     nativeManualRunbookReport.verifiedReferences.commands.includes("npm run test:native-fixture-staging") &&
@@ -7585,7 +7692,11 @@ assert.equal(
   "docs/test-cases/native-manual-result-apply-negative-report.json",
   "native manual runbook must expose result apply negative report",
 );
-assert(nativeManualRunbookReport.apply.negativeCaseCount >= 10, "native manual runbook must expose result apply negative and rollback coverage");
+assert.equal(
+  nativeManualRunbookReport.apply.negativeCaseCount,
+  23,
+  "native manual runbook result apply negative coverage count changed unexpectedly",
+);
 assert.equal(nativeManualRunbookReport.apply.status, nativeManualResultApplyReport.status, "native manual runbook apply status mismatch");
 assert.equal(
   nativeManualRunbookReport.apply.applied,
