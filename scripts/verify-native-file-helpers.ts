@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -11,6 +11,7 @@ import {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const UI_DIR = path.join(ARTIFACT_DIR, "ui");
+const NATIVE_URI_FIXTURE_DIR = path.join(ARTIFACT_DIR, "native-file-uri-fixtures");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-file-helper-report.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-file-helpers.ts",
@@ -26,6 +27,8 @@ const sourceSnapshotPaths = [
   "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
   "docs/test-cases/ui/web-missing-manifest-backup.zip",
   "docs/test-cases/ui/web-incompatible-backup.zip",
+  "docs/test-cases/native-file-uri-fixtures/拼豆 库存 导入 测试.xlsx",
+  "docs/test-cases/native-file-uri-fixtures/拼豆 完整备份 导入 测试.zip",
 ] as const;
 
 const sha256File = (relativePath: string) =>
@@ -53,6 +56,8 @@ const invalidBackupFixturePath = path.join(UI_DIR, "web-invalid-backup.zip");
 const corruptManifestBackupFixturePath = path.join(UI_DIR, "web-corrupt-manifest-backup.zip");
 const missingManifestBackupFixturePath = path.join(UI_DIR, "web-missing-manifest-backup.zip");
 const incompatibleBackupFixturePath = path.join(UI_DIR, "web-incompatible-backup.zip");
+const encodedExcelFixturePath = path.join(NATIVE_URI_FIXTURE_DIR, "拼豆 库存 导入 测试.xlsx");
+const encodedBackupFixturePath = path.join(NATIVE_URI_FIXTURE_DIR, "拼豆 完整备份 导入 测试.zip");
 const excelUri = pathToFileURL(excelFixturePath).toString();
 const missingAmountExcelUri = pathToFileURL(missingAmountExcelFixturePath).toString();
 const emptyExcelUri = pathToFileURL(emptyExcelFixturePath).toString();
@@ -64,6 +69,8 @@ const invalidBackupUri = pathToFileURL(invalidBackupFixturePath).toString();
 const corruptManifestBackupUri = pathToFileURL(corruptManifestBackupFixturePath).toString();
 const missingManifestBackupUri = pathToFileURL(missingManifestBackupFixturePath).toString();
 const incompatibleBackupUri = pathToFileURL(incompatibleBackupFixturePath).toString();
+const encodedExcelUri = pathToFileURL(encodedExcelFixturePath).toString();
+const encodedBackupUri = pathToFileURL(encodedBackupFixturePath).toString();
 
 const expectBackupParseError = async (uri: string, expectedMessage: string) => {
   let message = "";
@@ -77,6 +84,18 @@ const expectBackupParseError = async (uri: string, expectedMessage: string) => {
 };
 
 const main = async () => {
+  mkdirSync(NATIVE_URI_FIXTURE_DIR, { recursive: true });
+  copyFileSync(excelFixturePath, encodedExcelFixturePath);
+  copyFileSync(backupFixturePath, encodedBackupFixturePath);
+  assert(
+    encodedExcelUri.includes("%20") && encodedExcelUri.includes("%E6%8B%BC%E8%B1%86"),
+    "encoded Excel fixture URI should preserve native-style spaces and non-ASCII path encoding",
+  );
+  assert(
+    encodedBackupUri.includes("%20") && encodedBackupUri.includes("%E6%8B%BC%E8%B1%86"),
+    "encoded backup fixture URI should preserve native-style spaces and non-ASCII path encoding",
+  );
+
   const excelDeltas = await parseExcelDeltasFromReader(excelUri, readNodeFileAsBase64);
   assert.equal(excelDeltas.length, 3, "Excel file URI import should parse three deltas");
   assert.deepEqual(
@@ -96,6 +115,12 @@ const main = async () => {
   );
   const emptyExcelDeltas = await parseExcelDeltasFromReader(emptyExcelUri, readNodeFileAsBase64);
   assert.equal(emptyExcelDeltas.length, 0, "empty Excel file URI fixture should parse zero deltas");
+  const encodedExcelDeltas = await parseExcelDeltasFromReader(encodedExcelUri, readNodeFileAsBase64);
+  assert.deepEqual(
+    encodedExcelDeltas.map((delta) => [delta.mard, delta.coco, delta.delta]),
+    excelDeltas.map((delta) => [delta.mard, delta.coco, delta.delta]),
+    "Excel parser should read percent-encoded file:// URIs with spaces and non-ASCII names",
+  );
 
   const { manifest, zip } = await parseBackupZipFromReader(backupUri, readNodeFileAsBase64);
   assert.equal(manifest.schema, "bead-count-backup", "backup file URI schema mismatch");
@@ -105,6 +130,14 @@ const main = async () => {
   const imagePath = manifest.patternImages?.pattern_backup;
   assert(imagePath, "backup file URI missing pattern image mapping");
   assert(await zip.file(imagePath)?.async("base64"), "backup file URI missing stored pattern image");
+  const encodedBackup = await parseBackupZipFromReader(encodedBackupUri, readNodeFileAsBase64);
+  assert.equal(encodedBackup.manifest.schema, manifest.schema, "encoded backup file URI schema mismatch");
+  assert.equal(encodedBackup.manifest.version, manifest.version, "encoded backup file URI version mismatch");
+  assert.equal(
+    encodedBackup.manifest.data.inventory.length,
+    manifest.data.inventory.length,
+    "backup parser should read percent-encoded file:// URIs with spaces and non-ASCII names",
+  );
 
   const missingImageBackup = await parseBackupZipFromReader(missingPatternImageBackupUri, readNodeFileAsBase64);
   const missingImagePath = missingImageBackup.manifest.patternImages?.pattern_missing_image;
@@ -175,14 +208,18 @@ const main = async () => {
       corruptManifestBackupUri,
       missingManifestBackupUri,
       incompatibleBackupUri,
+      encodedExcelUri,
+      encodedBackupUri,
     },
     checks: [
       "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
       "parsed Excel deltas match the Web picker fixture used by UI tests",
       "parseExcelDeltasFromReader ignores missing, zero, and fractional rows in the file:// Excel fixture",
       "parseExcelDeltasFromReader returns zero rows for an empty file:// Excel fixture",
+      "parseExcelDeltasFromReader reads a percent-encoded native-style file:// workbook path with spaces and non-ASCII characters",
       "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
       "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
+      "parseBackupZipFromReader reads a percent-encoded native-style file:// backup path with spaces and non-ASCII characters",
       "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
       "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
       "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
@@ -204,12 +241,23 @@ const main = async () => {
         delta: delta.delta,
       })),
       emptyExcelDeltaCount: emptyExcelDeltas.length,
+      encodedExcelDeltas: encodedExcelDeltas.map((delta) => ({
+        mard: delta.mard,
+        coco: delta.coco,
+        delta: delta.delta,
+      })),
       backup: {
         schema: manifest.schema,
         version: manifest.version,
         inventoryCount: manifest.data.inventory.length,
         patternCount: manifest.data.patterns.length,
         patternImagePath: imagePath,
+      },
+      encodedBackup: {
+        schema: encodedBackup.manifest.schema,
+        version: encodedBackup.manifest.version,
+        inventoryCount: encodedBackup.manifest.data.inventory.length,
+        patternCount: encodedBackup.manifest.data.patterns.length,
       },
       missingPatternImageBackup: {
         schema: missingImageBackup.manifest.schema,

@@ -691,14 +691,18 @@ const expectedNativeFileHelperSourceSnapshotFiles = [
   "docs/test-cases/ui/web-corrupt-manifest-backup.zip",
   "docs/test-cases/ui/web-missing-manifest-backup.zip",
   "docs/test-cases/ui/web-incompatible-backup.zip",
+  "docs/test-cases/native-file-uri-fixtures/拼豆 库存 导入 测试.xlsx",
+  "docs/test-cases/native-file-uri-fixtures/拼豆 完整备份 导入 测试.zip",
 ] as const;
 const expectedNativeFileHelperChecks = [
   "parseExcelDeltasFromReader reads a file:// workbook through an injected base64 reader",
   "parsed Excel deltas match the Web picker fixture used by UI tests",
   "parseExcelDeltasFromReader ignores missing, zero, and fractional rows in the file:// Excel fixture",
   "parseExcelDeltasFromReader returns zero rows for an empty file:// Excel fixture",
+  "parseExcelDeltasFromReader reads a percent-encoded native-style file:// workbook path with spaces and non-ASCII characters",
   "parseBackupZipFromReader reads a file:// backup ZIP through an injected base64 reader",
   "parsed backup manifest includes account data, inventory, patterns, and pattern image mapping",
+  "parseBackupZipFromReader reads a percent-encoded native-style file:// backup path with spaces and non-ASCII characters",
   "parseBackupZipFromReader preserves a missing pattern-image manifest mapping for app-level partial restore handling",
   "parseBackupZipFromReader reads a raw dirty backup file:// fixture",
   "sanitizeImportedData cleans dirty backup inventory and pattern rows after parsing",
@@ -877,8 +881,8 @@ const expectedTestEvidenceCountsByExtension = {
   ".sh": 1,
   ".txt": 180,
   ".webp": 1,
-  ".xlsx": 3,
-  ".zip": 8,
+  ".xlsx": 4,
+  ".zip": 9,
 } as const;
 const expectedTestEvidenceIntegrityAssertions = [
   "all saved test evidence files are non-empty except known zero-output native command captures",
@@ -3621,12 +3625,19 @@ const nativeFileHelperReport = JSON.parse(readText("docs/test-cases/native-file-
     excelDeltas: Array<{ mard: string; coco: string; delta: number }>;
     missingAmountExcelDeltas: Array<{ mard: string; coco: string; delta: number }>;
     emptyExcelDeltaCount: number;
+    encodedExcelDeltas: Array<{ mard: string; coco: string; delta: number }>;
     backup: {
       schema: string;
       version: number;
       inventoryCount: number;
       patternCount: number;
       patternImagePath: string;
+    };
+    encodedBackup: {
+      schema: string;
+      version: number;
+      inventoryCount: number;
+      patternCount: number;
     };
     missingPatternImageBackup: {
       schema: string;
@@ -6410,9 +6421,24 @@ assert.deepEqual(
   "native file helper missing-amount Excel deltas changed unexpectedly",
 );
 assert.equal(nativeFileHelperReport.results.emptyExcelDeltaCount, 0, "native file helper empty Excel fixture should parse no rows");
+assert.deepEqual(
+  nativeFileHelperReport.results.encodedExcelDeltas,
+  nativeFileHelperReport.results.excelDeltas,
+  "native file helper encoded Excel URI should parse the same deltas as the base fixture",
+);
 assert.equal(nativeFileHelperReport.results.backup.schema, "bead-count-backup", "native file helper backup schema mismatch");
 assert.equal(nativeFileHelperReport.results.backup.inventoryCount, 2, "native file helper backup inventory mismatch");
 assert.equal(nativeFileHelperReport.results.backup.patternCount, 1, "native file helper backup pattern mismatch");
+assert.deepEqual(
+  nativeFileHelperReport.results.encodedBackup,
+  {
+    schema: "bead-count-backup",
+    version: nativeFileHelperReport.results.backup.version,
+    inventoryCount: nativeFileHelperReport.results.backup.inventoryCount,
+    patternCount: nativeFileHelperReport.results.backup.patternCount,
+  },
+  "native file helper encoded backup URI should parse the same manifest shape as the base fixture",
+);
 assert.equal(
   nativeFileHelperReport.results.missingPatternImageBackup.schema,
   "bead-count-backup",

@@ -48,8 +48,8 @@ const expectedCountsByExtension = {
   ".sh": 1,
   ".txt": 180,
   ".webp": 1,
-  ".xlsx": 3,
-  ".zip": 8,
+  ".xlsx": 4,
+  ".zip": 9,
 } as const;
 const textDecoder = new TextDecoder("utf-8", { fatal: true });
 
