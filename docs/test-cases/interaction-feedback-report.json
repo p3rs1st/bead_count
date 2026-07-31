@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T12:04:51.702Z",
+  "generatedAt": "2026-07-31T12:11:54.607Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "93a76160fc2fce290471b9d86b5dc8847db78d6c83f86eb091546eef6ba45eb4"
+      "sha256": "54c2db2ea02980544d1b4784d817da3c17bdbc160dc94ed0ea858c0f9b5264c2"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b6e90d1f8c72c6d3b554e6f474c09d40c7c2f2c9299db3800080ed1660e5e685"
+      "sha256": "7886f67793e2b7bc988fd91ae2f5cbbab13d08f391726f4ffa7e563e8b5c2342"
     }
   ],
   "contracts": [
@@ -502,6 +502,7 @@
             "account rename save failure preserves active account data snapshot",
             "account rename clear notice confirms cleared pending name",
             "account rename clear button explains save busy state",
+            "account rename save button is disabled while local persistence is pending",
             "account rename name input is disabled during account rename save",
             "unchanged account rename exits edit mode without saving",
             "account search input is disabled during account save",
@@ -1006,6 +1007,7 @@
           ],
           "checkedItems": [
             "account rename shows busy state while local persistence is pending",
+            "account rename save button is disabled while local persistence is pending",
             "account rename completion summarizes old and new names"
           ],
           "reportCount": 2

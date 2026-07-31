@@ -640,6 +640,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-account-management-report.json", "mobile-account-management-report.json"],
         checkedItems: [
           "account rename shows busy state while local persistence is pending",
+          "account rename save button is disabled while local persistence is pending",
           "account rename completion summarizes old and new names",
         ],
       },
@@ -1515,6 +1516,7 @@ const contracts: FeedbackContract[] = [
           "account rename save failure preserves active account data snapshot",
           "account rename clear notice confirms cleared pending name",
           "account rename clear button explains save busy state",
+          "account rename save button is disabled while local persistence is pending",
           "account rename name input is disabled during account rename save",
           "unchanged account rename exits edit mode without saving",
           "account search input is disabled during account save",

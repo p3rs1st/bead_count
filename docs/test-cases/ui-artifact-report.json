@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T12:04:50.014Z",
+  "generatedAt": "2026-07-31T12:11:52.876Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "0fa86cdd7245c781d4adf037c27f1c0c2b6d89cd7ef251856782a95ce49525f5"
+      "sha256": "c9dd48248bf39679751e2057208ab7de43eea05ec9568f47454d49461313b8af"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b6e90d1f8c72c6d3b554e6f474c09d40c7c2f2c9299db3800080ed1660e5e685"
+      "sha256": "7886f67793e2b7bc988fd91ae2f5cbbab13d08f391726f4ffa7e563e8b5c2342"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 127218,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27214,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 77509,
+      "bytes": 78358,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -215,7 +215,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 51,
+      "checkedCount": 52,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -323,7 +323,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 51,
+      "checkedCount": 52,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1571,6 +1571,7 @@
           "account rename inline controls expose explicit cancel and save labels",
           "account rename cancel closes inline editor without renaming the account",
           "account rename shows busy state while local persistence is pending",
+          "account rename save button is disabled while local persistence is pending",
           "account rename name input is disabled during account rename save",
           "account rename clear button explains save busy state",
           "account search input is disabled during account save",
