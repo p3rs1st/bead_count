@@ -2440,6 +2440,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("取消重命名账号")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消重命名账号")).toContainText("处理中");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(renameAccountClearButton).toContainText("处理中");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await expect(operationNotice(page)).toContainText("备用账号 → 旅行备用");
@@ -2569,6 +2570,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename inline controls expose explicit cancel and save labels",
         "account rename cancel closes inline editor without renaming the account",
         "account rename shows busy state while local persistence is pending",
+        "account rename clear button explains save busy state",
         "account search controls explain global busy state during account save",
         "non-active account delete uses in-app confirmation",
         "account delete confirmation summarizes inventory and pattern impact",

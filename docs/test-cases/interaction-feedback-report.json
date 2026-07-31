@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T06:43:05.425Z",
+  "generatedAt": "2026-07-31T06:50:53.785Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f6b5c94ffcd0926eb46092415e5e0b74e03113f68d0825f18ad696733164cff9"
+      "sha256": "7547257829a403281e40afcfcab371c2e8de5e20555a35889c20db185ef8f703"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1a20485c54f7f301f5d7024d9da23408b9d0c984127a7fd643317f99f29a9b68"
+      "sha256": "2d2c6a28438b180c91327172eeaf9eb5e477a75d7252245b741c2ca50cdadf4d"
     }
   ],
   "contracts": [
@@ -361,7 +361,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 153,
+      "sourceCheckCount": 154,
       "reportEvidence": [
         {
           "reports": [
@@ -448,6 +448,7 @@
             "account rename save failure keeps editable name and restores account list",
             "account rename save failure preserves active account data snapshot",
             "account rename clear notice confirms cleared pending name",
+            "account rename clear button explains save busy state",
             "unchanged account rename exits edit mode without saving",
             "account search controls explain global busy state during account save",
             "account delete save failure keeps confirmation open and restores account list",
