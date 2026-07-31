@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T13:01:07.447Z",
+  "generatedAt": "2026-07-31T13:07:21.526Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "8e29bd20693f82148dcc7c0ffa839e9bb680eb287a4198655f7fd335e1523267"
+      "sha256": "a84d06da06f4ad7ae8acd9e4f745f46f9e477f60f534fe8448e793ccc3a6da7f"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "8ffeabd35f56e89feb32f717b8d6256d036150306e05a7a4206a16313562db0b"
+      "sha256": "afd214d4a4b7d6fe926ef0f06a0ce02a639d01cefe3e07133e64707c05329239"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 115,
+      "checkedCount": 116,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 115,
+      "checkedCount": 116,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1712,6 +1712,7 @@
           "account list shows deducted pattern totals after pattern deduct",
           "deducted pattern disables repeat deduct and rerun while enabling rollback",
           "pattern deduct confirm button is disabled while local persistence is pending",
+          "pattern action cancel button is disabled while local persistence is pending",
           "pattern rollback confirmation previews restored inventory",
           "pattern rollback confirm button is disabled while local persistence is pending",
           "pattern rollback cancel closes confirmation without changing inventory",
