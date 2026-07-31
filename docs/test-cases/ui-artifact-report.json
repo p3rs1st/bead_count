@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T17:05:14.240Z",
+  "generatedAt": "2026-07-31T17:12:31.412Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "d06e6f63251dbea7f12d52621f5957d4977254d66341f147a1788fbd823cc1ab"
+      "sha256": "c658369aee6bb1c2dfb6a902289dd0e7f662a181e83e1e0fe8fb355d73fcd50b"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d9a021637c333b0e862f18792d4274266cfcb0d2260a20b5e7d86204a9bfea5e"
+      "sha256": "bd51ef7634fbba57daa95394053f5862f60d7517ea29c501bba01157a32f8d85"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31458,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27205,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78358,
+      "bytes": 78559,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 131,
+      "checkedCount": 133,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 131,
+      "checkedCount": 133,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -493,7 +493,8 @@
         "checkedItems": [
           "single inventory save failure keeps typed amount and restores inventory",
           "single inventory save failure preserves active account data snapshot",
-          "single inventory apply button recovers after save failure"
+          "single inventory apply button recovers after save failure",
+          "single inventory apply succeeds after save failure retry"
         ]
       },
       {
@@ -507,7 +508,8 @@
         "checkedItems": [
           "batch inventory save failure keeps rows and restores inventory",
           "batch inventory save failure preserves active account data snapshot",
-          "batch inventory apply button recovers after save failure"
+          "batch inventory apply button recovers after save failure",
+          "batch inventory apply succeeds after save failure retry"
         ]
       },
       {
@@ -1459,12 +1461,14 @@
           "operation notice can be dismissed after feedback is read",
           "single inventory save failure keeps typed amount and restores inventory",
           "single inventory apply button recovers after save failure",
+          "single inventory apply succeeds after save failure retry",
           "single inventory unmatched MARD clears stale COCO code",
           "single inventory unmatched COCO clears stale MARD code",
           "batch inventory format hint explains per-row and shared quantities",
           "successful batch inventory apply clears rows and shared amount",
           "batch inventory save failure keeps rows and restores inventory",
           "batch inventory apply button recovers after save failure",
+          "batch inventory apply succeeds after save failure retry",
           "batch preview summarizes valid rows before applying",
           "batch preview shows ignored invalid rows before applying",
           "batch apply notice reports ignored invalid rows",

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T17:05:15.958Z",
+  "generatedAt": "2026-07-31T17:12:33.132Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ab7c515f2a0b56b11e785563cb7ddfcac3fd734c7d77d69e88d0a8a54777c13d"
+      "sha256": "bfee111f38f3bc795d25bb6d8e5bd4bde55eeba910f542f09cb9cf490a873d8b"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "d9a021637c333b0e862f18792d4274266cfcb0d2260a20b5e7d86204a9bfea5e"
+      "sha256": "bd51ef7634fbba57daa95394053f5862f60d7517ea29c501bba01157a32f8d85"
     }
   ],
   "contracts": [
@@ -183,7 +183,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 83,
+      "sourceCheckCount": 85,
       "reportEvidence": [
         {
           "reports": [
@@ -195,11 +195,13 @@
             "single inventory save failure keeps typed amount and restores inventory",
             "single inventory save failure preserves active account data snapshot",
             "single inventory apply button recovers after save failure",
+            "single inventory apply succeeds after save failure retry",
             "single inventory edit inputs can be cleared",
             "single inventory clear closes pending color suggestions",
             "batch inventory save failure keeps rows and restores inventory",
             "batch inventory save failure preserves active account data snapshot",
             "batch inventory apply button recovers after save failure",
+            "batch inventory apply succeeds after save failure retry",
             "single inventory unmatched MARD clears stale COCO code",
             "single inventory unmatched COCO clears stale MARD code",
             "successful batch inventory apply clears rows and shared amount",
