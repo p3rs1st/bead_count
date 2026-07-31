@@ -1057,7 +1057,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["选择 Excel", "解析 Excel", "保存库存"],
     disabledControl: "从 Excel 导入增删记录",
     completionFeedback: "Excel 已导入",
-    sourceCheckCount: 33,
+    sourceCheckCount: 34,
   },
   {
     id: "pattern-import",
@@ -1235,7 +1235,7 @@ const expectedAccessibilityStateEvidence = [
   {
     id: "windowed-list-busy-action-labels",
     requirement: "windowed inventory, pattern, pattern-detail, and account list controls replace static paging text with visible busy text while global actions are running",
-    sourceCheckCount: 16,
+    sourceCheckCount: 17,
   },
   {
     id: "notice-live-region",

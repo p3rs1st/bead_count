@@ -1747,7 +1747,7 @@ export default function App() {
     return {
       ...item,
       selected,
-      metaLabel: summary.label,
+      metaLabel: isBusy ? '处理中' : summary.label,
       accessibilityLabel: `切换到${item.label}页，${summary.accessibilityLabel}`,
     };
   });
