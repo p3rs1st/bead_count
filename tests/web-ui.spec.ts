@@ -1752,6 +1752,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("输入：MARD Z999");
   await expect(queryResult).toContainText("无法判断库存状态");
   await expect(queryResult).toContainText("-");
+  await expect(page.getByLabel("编辑查询颜色")).toContainText("待查询");
+  await expect(page.getByLabel("补齐查询颜色")).toContainText("待查询");
+  await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("待查询");
+  await expect(page.getByLabel("清空查询颜色")).toContainText("清空");
   await expect(page.getByLabel("查询颜色图纸需求")).toHaveCount(0);
 
   await page.getByPlaceholder("mard").nth(1).fill("");
@@ -1762,6 +1766,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("查询颜色图纸需求")).toContainText("当前未被未扣减图纸使用");
   const queryReplenishButton = page.getByLabel("补齐查询颜色");
   const queryPatternDemandFillButton = page.getByLabel("填入查询颜色图纸缺口到批量输入");
+  await expect(page.getByLabel("编辑查询颜色")).toContainText("编辑");
   await expect(queryReplenishButton).toHaveAttribute("aria-disabled", "true");
   await expect(queryReplenishButton).toContainText("无需补货");
   await expect(queryPatternDemandFillButton).toHaveAttribute("aria-disabled", "true");
@@ -1802,6 +1807,10 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(queryResult).toContainText("请选择或输入 MARD/COCO 色号");
   await expect(page.getByText("无法判断库存状态")).toHaveCount(0);
   await expect(page.getByText("mard 色号")).toHaveCount(0);
+  await expect(page.getByLabel("编辑查询颜色")).toContainText("待查询");
+  await expect(page.getByLabel("补齐查询颜色")).toContainText("待查询");
+  await expect(page.getByLabel("填入查询颜色图纸缺口到批量输入")).toContainText("待查询");
+  await expect(page.getByLabel("清空查询颜色")).toContainText("无内容");
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
 
   await page.getByLabel(/^M F2 \/ C C02 当前库存 \d+，选择编辑$/).click();

@@ -207,6 +207,10 @@ assertIncludes(appSource, "const isQueryEditDisabled = !queryColor || isBusy;", 
 assertIncludes(appSource, "const isQueryReplenishDisabled = !queryColor || queryReplenishAmount <= 0 || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryPatternDemandFillDisabled = !queryColor || !queryPatternDemand?.combinedMissing || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isQueryClearDisabled = !hasQueryInput || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const queryEditActionText = queryColor ? '编辑' : '待查询';", "empty query action labels");
+assertIncludes(appSource, "const queryReplenishFillText = !queryColor ? '待查询' : queryReplenishAmount <= 0 ? '无需补货' : '补齐';", "empty query action labels");
+assertIncludes(appSource, "const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';", "empty query action labels");
+assertIncludes(appSource, "const queryClearActionText = hasQueryInput ? '清空' : '无内容';", "empty query action labels");
 assertIncludes(appSource, "const isBatchActionDisabled = !hasBatchInput || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const singleApplyActionText = hasSingleEditInput ? '应用' : '待输入';", "empty inventory action labels");
 assertIncludes(appSource, "const singleClearActionText = hasSingleEditInput ? '清空' : '无内容';", "empty inventory action labels");
@@ -233,9 +237,13 @@ assertIncludes(appSource, "accessibilityState={{ disabled: isSingleEditActionDis
 assertIncludes(appSource, "{singleApplyActionText}", "empty inventory action labels");
 assertIncludes(appSource, "{singleClearActionText}", "empty inventory action labels");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isQueryEditDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
+assertIncludes(appSource, "{queryEditActionText}", "empty query action labels");
 assertIncludes(appSource, "disabled={isQueryReplenishDisabled}", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isQueryPatternDemandFillDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "disabled={isQueryClearDisabled}", "precomputed inventory disabled states");
+assertIncludes(appSource, "{queryReplenishFillText}", "empty query action labels");
+assertIncludes(appSource, "{queryPatternDemandFillText}", "empty query action labels");
+assertIncludes(appSource, "{queryClearActionText}", "empty query action labels");
 assertIncludes(appSource, "style={[styles.primaryButton, isBatchActionDisabled && styles.disabledButton]}", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isBatchActionDisabled, busy: isBusy }}", "precomputed inventory disabled states");
 assertIncludes(appSource, "{batchApplyActionText}", "empty inventory action labels");
