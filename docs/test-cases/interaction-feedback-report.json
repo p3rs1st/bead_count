@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T06:04:43.330Z",
+  "generatedAt": "2026-07-31T06:11:35.829Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "6bd53ee3d3a386d018fbfb3c2540704bd3ff044ff07df6c50f32c389b4b57154"
+      "sha256": "e50c3aec046f2c066f8df7a1b69399c9cd593cf099769470e587c7f53b3c5b0f"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b5b28362889134d54e6966187efd86f56741b59f718572e58cfe9bb19c2ed56e"
+      "sha256": "08910e8a7ddfaaaf3265db9efe8d9c14b73e99c866b3a017fcb7666eb57f7d4e"
     }
   ],
   "contracts": [
@@ -361,7 +361,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 145,
+      "sourceCheckCount": 148,
       "reportEvidence": [
         {
           "reports": [
@@ -425,6 +425,7 @@
             "account creation save failure preserves active account data snapshot",
             "new account name clear notice confirms cleared pending name",
             "account creation completion summarizes empty account totals",
+            "account creation controls explain save busy state",
             "account switch save failure keeps active account and transient inputs",
             "account switch save failure preserves active account data snapshot",
             "account switch completion summarizes inventory and pattern totals",

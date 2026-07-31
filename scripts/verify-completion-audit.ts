@@ -1498,6 +1498,7 @@ const expectedFeatureEntryEvidence = [
       "account creation save failure keeps typed name and active account",
       "account creation exposes an explicit create-and-switch label",
       "account creation completion summarizes empty account totals",
+      "account creation controls explain save busy state",
       "blank account creation keeps create action disabled with a reason label",
       "new account name input can be cleared after save failure",
       "new account name clear notice confirms cleared pending name",

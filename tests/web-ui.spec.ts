@@ -1942,9 +1942,18 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("新账号");
   await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await createAndSwitchAccountButton.click();
+  await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(newAccountNameInput).not.toBeEditable();
+  await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(newAccountNameClearButton).toContainText("处理中");
+  await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
+  await expect(createAndSwitchAccountButton).toContainText("保存中");
   await expect(operationNotice(page)).toContainText("账号已创建");
   await expect(operationNotice(page)).toContainText("新账号 · 0 色、0 个拼豆、0 张图纸、0 个图纸用量");
+  await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
   await expect(singleMardInput).toHaveValue("");
   await expect(singleCocoInput).toHaveValue("");
@@ -2179,6 +2188,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account creation and switch through UI",
         "account creation exposes an explicit create-and-switch label",
         "account creation completion summarizes empty account totals",
+        "account creation controls explain save busy state",
         "blank account creation keeps create action disabled with a reason label",
         "account switch save failure keeps active account and transient inputs",
         "account switch save failure preserves active account data snapshot",

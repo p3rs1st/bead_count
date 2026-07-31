@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T06:04:41.643Z",
+  "generatedAt": "2026-07-31T06:11:34.121Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "fdff2e838e05756e9b0c90c424c8d58c6ba2a93030d30bfa94565b14fb610f3b"
+      "sha256": "40d538415184a101308afe831d0f8edcc0d09cb87ada9c1e6a0a60ec41cd9fd4"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b5b28362889134d54e6966187efd86f56741b59f718572e58cfe9bb19c2ed56e"
+      "sha256": "08910e8a7ddfaaaf3265db9efe8d9c14b73e99c866b3a017fcb7666eb57f7d4e"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -67,7 +67,7 @@
       "file": "docs/test-cases/ui/desktop-excel-import.png",
       "project": "desktop",
       "view": "excel-import",
-      "bytes": 35164,
+      "bytes": 35160,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31458,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126842,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27214,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 121,
+      "checkedCount": 122,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 121,
+      "checkedCount": 122,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1459,6 +1459,7 @@
           "account creation save failure keeps typed name and active account",
           "account creation exposes an explicit create-and-switch label",
           "account creation completion summarizes empty account totals",
+          "account creation controls explain save busy state",
           "blank account creation keeps create action disabled with a reason label",
           "new account name input can be cleared after save failure",
           "new account name clear notice confirms cleared pending name",
