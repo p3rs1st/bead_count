@@ -837,6 +837,28 @@ const expectedNativeManualExecutionQueueTotals = Object.values(expectedNativeMan
     captureManifestMissingArtifactCount: 0,
   },
 );
+const expectedNativeManualResultCandidateInitDisallowedTargets = [
+  {
+    id: "reject-live-target",
+    candidate: "docs/test-cases/manual-native-results.json",
+    exitCode: 1,
+  },
+  {
+    id: "reject-template-target",
+    candidate: "docs/test-cases/manual-native-results.template.json",
+    exitCode: 1,
+  },
+  {
+    id: "reject-draft-target",
+    candidate: "docs/test-cases/manual-native-results.device-draft.json",
+    exitCode: 1,
+  },
+  {
+    id: "reject-skeleton-target",
+    candidate: "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+    exitCode: 1,
+  },
+] as const;
 const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDeviceCaseIds)[number], RegExp[]> = {
   "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
   "native-pattern-downloaded-webp": [/WebP/, /picker/i, /success or failure/i, /no silent hang/i, /responsiveness/i],
@@ -8961,8 +8983,12 @@ assert.equal(
   "native manual result candidate init temp candidate hash must match the skeleton",
 );
 assert.deepEqual(
-  nativeManualResultCandidateInitReport.disallowedTargetCases.map((testCase) => testCase.id),
-  ["reject-live-target", "reject-template-target", "reject-draft-target", "reject-skeleton-target"],
+  nativeManualResultCandidateInitReport.disallowedTargetCases.map(({ id, candidate, exitCode }) => ({
+    id,
+    candidate,
+    exitCode,
+  })),
+  [...expectedNativeManualResultCandidateInitDisallowedTargets],
   "native manual result candidate init verifier must cover every unsafe target path",
 );
 assert(
@@ -9007,6 +9033,39 @@ assert.equal(
   nativeManualResultReadinessReport.queue.status,
   nativeManualExecutionQueueReport.status,
   "native manual result readiness queue status must match execution queue",
+);
+assert.deepEqual(
+  {
+    caseCount: nativeManualResultReadinessReport.queue.caseCount,
+    missingEvidence: nativeManualResultReadinessReport.queue.missingEvidence,
+    missingRequiredEvidence: nativeManualResultReadinessReport.queue.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualResultReadinessReport.queue.missingRequiredSteps,
+    missingExpectedResults: nativeManualResultReadinessReport.queue.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualResultReadinessReport.queue.missingRequiredOutcomeNotes,
+    captureCommandCount: nativeManualResultReadinessReport.queue.captureCommandCount,
+    nextActionCount: nativeManualResultReadinessReport.queue.nextActionCount,
+    captureManifestReadyCommandCount: nativeManualResultReadinessReport.queue.captureManifestReadyCommandCount,
+    captureManifestNotReadyCommandCount: nativeManualResultReadinessReport.queue.captureManifestNotReadyCommandCount,
+    captureManifestExpectedArtifactCount: nativeManualResultReadinessReport.queue.captureManifestExpectedArtifactCount,
+    captureManifestPresentArtifactCount: nativeManualResultReadinessReport.queue.captureManifestPresentArtifactCount,
+    captureManifestMissingArtifactCount: nativeManualResultReadinessReport.queue.captureManifestMissingArtifactCount,
+  },
+  {
+    caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    missingEvidence: expectedNativeManualExecutionQueueTotals.missingEvidence,
+    missingRequiredEvidence: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
+    missingRequiredSteps: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
+    missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
+    missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
+    captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
+    nextActionCount: expectedNativeManualExecutionQueueTotals.nextActionCount,
+    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
+    captureManifestNotReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestNotReadyCommandCount,
+    captureManifestExpectedArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestExpectedArtifactCount,
+    captureManifestPresentArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestPresentArtifactCount,
+    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
+  },
+  "native manual result readiness queue matrix changed unexpectedly",
 );
 assert.equal(
   nativeManualResultReadinessReport.queue.caseCount,
@@ -9526,6 +9585,39 @@ assert.equal(
   nativeManualResultApplyReport.queue.status,
   nativeManualExecutionQueueReport.status,
   "native manual result apply report queue status must match execution queue",
+);
+assert.deepEqual(
+  {
+    caseCount: nativeManualResultApplyReport.queue.caseCount,
+    missingEvidence: nativeManualResultApplyReport.queue.missingEvidence,
+    missingRequiredEvidence: nativeManualResultApplyReport.queue.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualResultApplyReport.queue.missingRequiredSteps,
+    missingExpectedResults: nativeManualResultApplyReport.queue.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualResultApplyReport.queue.missingRequiredOutcomeNotes,
+    captureCommandCount: nativeManualResultApplyReport.queue.captureCommandCount,
+    nextActionCount: nativeManualResultApplyReport.queue.nextActionCount,
+    captureManifestReadyCommandCount: nativeManualResultApplyReport.queue.captureManifestReadyCommandCount,
+    captureManifestNotReadyCommandCount: nativeManualResultApplyReport.queue.captureManifestNotReadyCommandCount,
+    captureManifestExpectedArtifactCount: nativeManualResultApplyReport.queue.captureManifestExpectedArtifactCount,
+    captureManifestPresentArtifactCount: nativeManualResultApplyReport.queue.captureManifestPresentArtifactCount,
+    captureManifestMissingArtifactCount: nativeManualResultApplyReport.queue.captureManifestMissingArtifactCount,
+  },
+  {
+    caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    missingEvidence: expectedNativeManualExecutionQueueTotals.missingEvidence,
+    missingRequiredEvidence: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
+    missingRequiredSteps: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
+    missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
+    missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
+    captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
+    nextActionCount: expectedNativeManualExecutionQueueTotals.nextActionCount,
+    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
+    captureManifestNotReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestNotReadyCommandCount,
+    captureManifestExpectedArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestExpectedArtifactCount,
+    captureManifestPresentArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestPresentArtifactCount,
+    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
+  },
+  "native manual result apply queue matrix changed unexpectedly",
 );
 assert.equal(
   nativeManualResultApplyReport.queue.missingEvidence,
