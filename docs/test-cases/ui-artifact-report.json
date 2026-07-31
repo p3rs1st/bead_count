@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T17:12:31.412Z",
+  "generatedAt": "2026-07-31T17:21:11.848Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c658369aee6bb1c2dfb6a902289dd0e7f662a181e83e1e0fe8fb355d73fcd50b"
+      "sha256": "963c487d187b548e8c2b5a6b4e641f8492898dd3762872c1110a98ba615cff86"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bd51ef7634fbba57daa95394053f5862f60d7517ea29c501bba01157a32f8d85"
+      "sha256": "c40211f88823fceb6b96704578ccb1520d40445c1c5daa21b03bde7f3e5720cb"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 128304,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78559,
+      "bytes": 78358,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 133,
+      "checkedCount": 135,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 133,
+      "checkedCount": 135,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -583,7 +583,8 @@
         "checkedItems": [
           "account creation save failure keeps typed name and active account",
           "account creation save failure preserves active account data snapshot",
-          "account creation button recovers after save failure"
+          "account creation button recovers after save failure",
+          "account creation succeeds after save failure retry"
         ]
       },
       {
@@ -597,7 +598,8 @@
         "checkedItems": [
           "account switch save failure keeps active account and transient inputs",
           "account switch save failure preserves active account data snapshot",
-          "account switch button recovers after save failure"
+          "account switch button recovers after save failure",
+          "account switch succeeds after save failure retry"
         ]
       },
       {
@@ -1529,6 +1531,7 @@
           "reselecting the active account preserves transient inventory inputs",
           "account creation save failure keeps typed name and active account",
           "account creation button recovers after save failure",
+          "account creation succeeds after save failure retry",
           "account creation exposes an explicit create-and-switch label",
           "account creation completion summarizes empty account totals",
           "account creation controls explain save busy state",
@@ -1541,6 +1544,7 @@
           "new account name clear notice confirms cleared pending name",
           "account switch save failure keeps active account and transient inputs",
           "account switch button recovers after save failure",
+          "account switch succeeds after save failure retry",
           "account switch controls expose current-account selected state",
           "account switch controls explain save busy state",
           "account switch completion summarizes inventory and pattern totals",

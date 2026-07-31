@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T17:12:33.132Z",
+  "generatedAt": "2026-07-31T17:21:13.564Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "bfee111f38f3bc795d25bb6d8e5bd4bde55eeba910f542f09cb9cf490a873d8b"
+      "sha256": "1cf8663a27882fcd19afc87149b51ad5f7b5a936f1f0b9e7fa4164ebde5e77e3"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "bd51ef7634fbba57daa95394053f5862f60d7517ea29c501bba01157a32f8d85"
+      "sha256": "c40211f88823fceb6b96704578ccb1520d40445c1c5daa21b03bde7f3e5720cb"
     }
   ],
   "contracts": [
@@ -422,7 +422,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 164,
+      "sourceCheckCount": 166,
       "reportEvidence": [
         {
           "reports": [
@@ -520,6 +520,7 @@
             "account creation save failure keeps typed name and active account",
             "account creation save failure preserves active account data snapshot",
             "account creation button recovers after save failure",
+            "account creation succeeds after save failure retry",
             "new account name clear notice confirms cleared pending name",
             "account creation completion summarizes empty account totals",
             "account creation controls explain save busy state",
@@ -530,6 +531,7 @@
             "account switch save failure keeps active account and transient inputs",
             "account switch save failure preserves active account data snapshot",
             "account switch button recovers after save failure",
+            "account switch succeeds after save failure retry",
             "account switch controls explain save busy state",
             "account switch completion summarizes inventory and pattern totals",
             "account switch clears pending account rename editor",
