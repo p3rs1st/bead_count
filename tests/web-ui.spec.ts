@@ -3692,18 +3692,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("取消图纸扣减").click();
   await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
-  await expect(page.evaluate((storageKey: string) => {
-    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
-      activeAccountId?: string;
-      dataByAccount?: Record<string, { inventory?: Array<{ mard?: string; count?: number }>; patterns?: Array<{ name?: string; status?: string }> }>;
-    };
-    const data = saved.dataByAccount?.[saved.activeAccountId as string];
-    return {
-      f2: data?.inventory?.find((item) => item.mard === "F2")?.count,
-      patternStatus: data?.patterns?.find((item) => item.name === "库存充足图纸")?.status,
-    };
-  }, STORAGE_KEY)).resolves.toEqual({ f2: 40, patternStatus: "available" });
-  await page.getByLabel("库存充足图纸 扣减").click();
+  await page.getByLabel("库存充足图纸 明细").click();
+  await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
+  await expect(page.getByLabel("关闭图纸明细")).toContainText("关闭");
+  await expect(page.getByLabel("库存充足图纸 打开全屏")).toContainText("打开全屏");
+  await expect(page.getByLabel("M B2 / C F08 编辑库存")).toContainText("编辑");
+  await page.getByLabel("库存充足图纸 扣减").click({ force: true });
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   const deductButton = page.getByRole("button", { name: "确认扣减图纸库存" });
@@ -3733,6 +3727,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await deductButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deductButton).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("关闭图纸明细")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("关闭图纸明细")).toContainText("处理中");
+  await expect(page.getByLabel("库存充足图纸 打开全屏")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存充足图纸 打开全屏")).toContainText("处理中");
+  await expect(page.getByLabel("M B2 / C F08 编辑库存")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("M B2 / C F08 编辑库存")).toContainText("处理中");
   await expect(page.getByLabel("取消图纸扣减")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消图纸扣减")).toContainText("处理中");
   await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
@@ -3744,8 +3744,19 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("库存充足图纸 导出")).toContainText("处理中");
   await expect(page.getByLabel("库存充足图纸 删除")).toContainText("处理中");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
-  await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toContainText("已扣 20 个 · M B2 / C F08 扣 8、M F2 / C C02 扣 12");
   await expect(page.getByLabel("正在处理：保存图纸")).toHaveCount(0);
+  await expect(page.evaluate((storageKey: string) => {
+    const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
+      activeAccountId?: string;
+      dataByAccount?: Record<string, { inventory?: Array<{ mard?: string; count?: number }>; patterns?: Array<{ name?: string; status?: string }> }>;
+    };
+    const data = saved.dataByAccount?.[saved.activeAccountId as string];
+    return {
+      f2: data?.inventory?.find((item) => item.mard === "F2")?.count,
+      patternStatus: data?.patterns?.find((item) => item.name === "库存充足图纸")?.status,
+    };
+  }, STORAGE_KEY)).resolves.toEqual({ f2: 28, patternStatus: "deducted" });
+  await expect(page.getByLabel("库存充足图纸 已扣影响摘要")).toContainText("已扣 20 个 · M B2 / C F08 扣 8、M F2 / C C02 扣 12");
   await expect(page.getByLabel("库存充足图纸 扣减")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 扣减")).toContainText("已扣减");
   await expect(page.getByLabel("库存充足图纸 回退")).not.toHaveAttribute("aria-disabled", "true");

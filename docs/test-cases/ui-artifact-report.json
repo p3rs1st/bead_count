@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T03:09:33.743Z",
+  "generatedAt": "2026-07-31T03:19:33.264Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "b284659ef36d39ce2c458d3cd93b2bb1f399aadad71e44fe9e1521fcc40ded64"
+      "sha256": "7627bb3e3c11856f2abc5f727dadd0a1023bfa31afe4ebf80fc2ca6f449d9dae"
     },
     {
       "file": "App.tsx",
-      "sha256": "c14d09e6f311b530606fbd0c9a0c3606658f256c02e320d9be3f5d2f8a36a8ec"
+      "sha256": "12a14eec72bd18abedea65495450b566e87c041a9334cb18640c2a275e6cbfe5"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "3552adab0949250f7ade7a767704b0ae7724468051be00d93a08ed64445f8f0b"
+      "sha256": "cfe1c626c5fe42185dbe8422b7ec12a3d628963f9d04af420919476494e2b890"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34197,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31003,
+      "bytes": 31009,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27483,
+      "bytes": 26993,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81838,
+      "bytes": 82563,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -1030,7 +1030,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 206
+        "sourceCheckCount": 214
       },
       {
         "id": "account-mutating-actions",

@@ -2215,6 +2215,10 @@ export default function App() {
   const selectedPatternNoteText = selectedPattern?.recognition.note ?? '';
   const selectedPatternShortageFillLabel = `${selectedPatternName} 从明细填入缺口到批量输入`;
   const selectedPatternZoomLabel = `${selectedPatternName} 打开全屏`;
+  const selectedPatternCloseActionText = isBusy ? '处理中' : '关闭';
+  const selectedPatternShortageFillActionText = isBusy ? '生成中' : '补齐该图纸缺口';
+  const selectedPatternZoomActionText = isBusy ? '处理中' : '打开全屏';
+  const selectedPatternEditActionText = isBusy ? '处理中' : '编辑';
   const zoomedPatternTitleText = zoomedPattern?.name ?? '';
   const zoomedPatternSubtitleText = zoomedPattern
     ? `${recognitionStatusLabel(zoomedPattern.recognitionStatus)}${zoomedPattern.recognitionStatus === 'success' ? ` · ${recognitionMethodLabel(zoomedPattern.recognition.method)}` : ''} · ${zoomedPattern.beads.length} 色 / ${totalPatternBeads(zoomedPattern)} 个 · ${zoomedPattern.status === 'deducted' ? '已扣减' : '未扣减'}`
@@ -5059,7 +5063,7 @@ export default function App() {
               accessibilityLabel="关闭图纸明细"
               onPress={closeSelectedPattern}
             >
-              <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>关闭</Text>
+              <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>{selectedPatternCloseActionText}</Text>
             </Pressable>
           </View>
           <ScrollView style={styles.content} contentContainerStyle={styles.contentInner} accessibilityLabel="图纸明细内容">
@@ -5097,7 +5101,7 @@ export default function App() {
                     onPress={() => fillShortageToBatch(selectedPattern, selectedPatternDetail.shortage)}
                   >
                     <Text style={[styles.secondaryButtonText, isBusy && styles.disabledButtonText]}>
-                      补齐该图纸缺口
+                      {selectedPatternShortageFillActionText}
                     </Text>
                   </Pressable>
                 ) : null}
@@ -5120,7 +5124,7 @@ export default function App() {
                   accessibilityLabel={selectedPatternZoomLabel}
                   onPress={() => openZoomedPattern(selectedPattern)}
                 >
-                  <Text style={[styles.imageHint, isBusy && styles.disabledButtonText]}>打开全屏</Text>
+                  <Text style={[styles.imageHint, isBusy && styles.disabledButtonText]}>{selectedPatternZoomActionText}</Text>
                 </Pressable>
               </View>
             ) : null}
@@ -5145,7 +5149,7 @@ export default function App() {
                       accessibilityLabel={bead.editAccessibilityLabel}
                       onPress={() => editPatternBeadInventory(bead.mard, bead.coco)}
                     >
-                      <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>编辑</Text>
+                      <Text style={[styles.smallButtonText, isBusy && styles.disabledButtonText]}>{selectedPatternEditActionText}</Text>
                     </Pressable>
                   </View>
                 </View>
