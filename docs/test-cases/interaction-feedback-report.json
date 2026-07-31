@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T11:26:49.125Z",
+  "generatedAt": "2026-07-31T11:34:58.311Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "c5c9b137444f62b975025df776bcf9405b8e44679eb2ede907bdf631c8012295"
+      "sha256": "18000e4801b154413223785ee13dc34923e702a38fa5e5294f4b8d621d5c5e47"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "3a2c66ddb4f2687b6dec4702a1bb736b20cb124cb4e788a17cfea462955fe871"
+      "sha256": "51930ad811ce3d201213388dce34585e4dfabf5b1fda657c6b792b6e5e8a0c9d"
     }
   ],
   "contracts": [
@@ -330,6 +330,7 @@
             "pattern import button is disabled while the file picker is pending",
             "pattern import button explains selection, preparation, and recognition busy phases",
             "pattern import button is disabled during image preparation",
+            "pattern import shows recognition busy live region after fixture selection",
             "filtered pattern shortage fill button is disabled while image selection is pending",
             "pattern anomaly filter button is disabled while image selection is pending",
             "busy pattern anomaly filter does not change the active pattern list",
