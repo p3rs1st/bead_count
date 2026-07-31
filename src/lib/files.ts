@@ -65,7 +65,8 @@ const dataUriImageBase64 = (uri: string) => {
 const safeBackupPatternImageFileName = (fileName: string, fallbackId: string) => {
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]+/g, "_");
   if (!safeName || !/[a-zA-Z0-9]/.test(safeName)) {
-    return `${fallbackId.replace(/[^a-zA-Z0-9._-]+/g, "_") || "pattern"}.jpg`;
+    const safeFallbackId = fallbackId.replace(/[^a-zA-Z0-9._-]+/g, "_");
+    return `${safeFallbackId && /[a-zA-Z0-9]/.test(safeFallbackId) ? safeFallbackId : "pattern"}.jpg`;
   }
   return safeName;
 };

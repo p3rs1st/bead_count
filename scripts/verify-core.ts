@@ -989,10 +989,11 @@ const runFileChecks = async () => {
       patterns: [
         { ...pattern, id: "pattern_empty_name", imageUri: "file:///empty-name.jpg" },
         { ...pattern, id: "pattern_dot_name", imageUri: "file:///dot-name.jpg" },
+        { ...pattern, id: "...", imageUri: "file:///dot-id-empty-name.jpg" },
       ],
     },
     async (sourcePattern) => ({
-      fileName: sourcePattern.id === "pattern_empty_name" ? "" : "...",
+      fileName: sourcePattern.id === "pattern_dot_name" ? "..." : "",
       base64: buildGridPattern(),
     }),
   );
@@ -1003,6 +1004,7 @@ const runFileChecks = async () => {
     {
       pattern_empty_name: "patterns/pattern_empty_name.jpg",
       pattern_dot_name: "patterns/pattern_dot_name.jpg",
+      "...": "patterns/pattern.jpg",
     },
     "backup export falls back from unsafe image names to restorable pattern image file names",
   );
@@ -1015,6 +1017,11 @@ const runFileChecks = async () => {
     Boolean(await backupWithUnsafeImageNamesZip.file("patterns/pattern_dot_name.jpg")?.async("base64")),
     true,
     "backup export stores dot-only image under the fallback file name",
+  );
+  assert.equal(
+    Boolean(await backupWithUnsafeImageNamesZip.file("patterns/pattern.jpg")?.async("base64")),
+    true,
+    "backup export stores images with unsafe fallback ids under the default pattern file name",
   );
 
   const backupErrors = {

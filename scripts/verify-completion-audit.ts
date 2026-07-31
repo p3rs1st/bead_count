@@ -5477,6 +5477,7 @@ assert.deepEqual(
     unsafeImageNameExport: {
       pattern_empty_name: "patterns/pattern_empty_name.jpg",
       pattern_dot_name: "patterns/pattern_dot_name.jpg",
+      "...": "patterns/pattern.jpg",
     },
   },
   "core backup result changed unexpectedly",
