@@ -1170,6 +1170,7 @@ const contracts: FeedbackContract[] = [
           "pattern name input is read-only while image selection is pending",
           "pattern search input is read-only while image selection is pending",
           "pattern name clear button is disabled while image selection is pending",
+          "pattern search clear button is disabled while image selection is pending",
           "pattern import button is disabled while the file picker is pending",
           "pattern import button explains selection, preparation, and recognition busy phases",
           "pattern import shows an in-list recognition progress row while image recognition is pending",
