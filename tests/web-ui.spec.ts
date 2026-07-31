@@ -4177,6 +4177,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   }, STORAGE_KEY)).resolves.toEqual(["库存不足图纸", "库存充足图纸"]);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternDeleteFailure);
   await restoreStateSave(page);
+  await page.getByLabel("取消删除图纸").click();
+  await expect(page.getByLabel("删除图纸确认对话框")).toHaveCount(0);
+  await expect(page.getByLabel("库存不足图纸 删除")).toBeVisible();
+  await page.getByLabel("库存不足图纸 删除").click();
+  await expect(page.getByLabel("删除图纸确认对话框")).toBeVisible();
   await deletePatternButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(deletePatternButton).toHaveAttribute("aria-disabled", "true");
@@ -4366,6 +4371,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern delete save failure keeps confirmation open and restores pattern list",
         "pattern delete save failure preserves active account data snapshot",
         "pattern delete controls recover after save failure",
+        "pattern delete cancel works after save failure",
         "pattern delete shows busy state while local persistence is pending",
         "pattern delete confirm button is disabled while local persistence is pending",
         "pattern delete confirm button explains save busy state",

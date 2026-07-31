@@ -435,6 +435,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern delete save failure keeps confirmation open and restores pattern list",
     "pattern delete save failure preserves active account data snapshot",
     "pattern delete controls recover after save failure",
+    "pattern delete cancel works after save failure",
     "pattern delete shows busy state while local persistence is pending",
     "pattern delete confirm button is disabled while local persistence is pending",
     "pattern delete confirm button explains save busy state",
@@ -816,6 +817,7 @@ const completionNoticeCoverage = [
       "pattern delete save failure keeps confirmation open and restores pattern list",
       "pattern delete save failure preserves active account data snapshot",
       "pattern delete controls recover after save failure",
+      "pattern delete cancel works after save failure",
     ],
   },
   {
@@ -2496,6 +2498,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "forced pattern rollback restores only the actually deducted inventory",
       "pattern delete confirmation previews removed usage and unchanged inventory",
       "pattern delete controls recover after save failure",
+      "pattern delete cancel works after save failure",
       "available pattern exposes a re-recognition action",
       "pattern re-recognition reuses the saved image without opening the file picker",
       "pattern re-recognition shows busy progress and an in-list recognition progress row",

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T16:19:40.725Z",
+  "generatedAt": "2026-07-31T16:26:37.860Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "782bdab9e02254a205b131c0de5a35d121abc48200d82591cabc5fbee2de64be"
+      "sha256": "7ca674a31cba1d698a5fea980b1f2b2a9430f2d4cc8119816cbfa265ce541f97"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "c91ad07ce094d0073487d26da8212352d3a1662d023bb54f562ef473c6ff7dab"
+      "sha256": "08e286837a88daf73e11825ffcf91412cce93c0c9c17bfdf58bd3d39eef33411"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27214,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 461626,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 128,
+      "checkedCount": 129,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 128,
+      "checkedCount": 129,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -728,7 +728,8 @@
         "checkedItems": [
           "pattern delete save failure keeps confirmation open and restores pattern list",
           "pattern delete save failure preserves active account data snapshot",
-          "pattern delete controls recover after save failure"
+          "pattern delete controls recover after save failure",
+          "pattern delete cancel works after save failure"
         ]
       },
       {
@@ -1773,6 +1774,7 @@
           "forced pattern rollback restores only the actually deducted inventory",
           "pattern delete confirmation previews removed usage and unchanged inventory",
           "pattern delete controls recover after save failure",
+          "pattern delete cancel works after save failure",
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
           "pattern re-recognition shows busy progress and an in-list recognition progress row",
