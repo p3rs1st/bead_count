@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T06:22:11.196Z",
+  "generatedAt": "2026-07-31T06:32:55.438Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "26e2b22b84d2f5e0e89fd0092d695b1eca2fda80c0ab7b66708760eca7758682"
+      "sha256": "452cdc044da3818b5060f35702898b71496f1001bd0c568b79ca2a2e8e07c67b"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "198eb641c1f73c170591556f33a1e4983ef5d4154185e111710ba4002eecc6cf"
+      "sha256": "2f78a248a88b1fa0e9466898c04d8afe9c1397e48cbcc772a8bea0248ed6c917"
     }
   ],
   "contracts": [
@@ -361,7 +361,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 150,
+      "sourceCheckCount": 152,
       "reportEvidence": [
         {
           "reports": [
@@ -394,6 +394,7 @@
             "pattern deduct dialog labels disabled normal deduct while shortages remain",
             "pattern deduct save failure keeps action dialog and restores inventory",
             "pattern deduct save failure preserves active account data snapshot",
+            "force pattern deduct dialog explains save busy state",
             "pattern rollback completion summarizes restored colors and bead totals",
             "pattern rollback save failure keeps deducted state and inventory",
             "pattern rollback save failure preserves active account data snapshot",

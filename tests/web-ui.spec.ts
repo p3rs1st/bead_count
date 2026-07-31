@@ -3982,6 +3982,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByRole("button", { name: "强制扣减图纸库存到零" })).toContainText("数量强制扣减");
   await page.getByRole("button", { name: "强制扣减图纸库存到零" }).click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
+  await expect(page.getByRole("button", { name: "强制扣减图纸库存到零" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "强制扣减图纸库存到零" })).toContainText("保存中");
+  await expect(page.getByRole("button", { name: "填入图纸缺口到批量输入" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "填入图纸缺口到批量输入" })).toContainText("生成中");
+  await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
   await expect(page.getByLabel("库存不足图纸 已扣影响摘要")).toContainText("已扣 6 个 · M C5 / C H07 扣 6");
   await expect(operationNotice(page)).toContainText("已强制扣减");
@@ -4235,6 +4240,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "shortage copy notice summarizes pattern name and total missing bead count",
         "shortage copy notice shows inventory total after filling shortage",
         "force pattern deduct clamps missing inventory through UI",
+        "force pattern deduct dialog explains save busy state",
         "pattern list shows forced deduct impact summary",
         "forced pattern rollback restores only the actually deducted inventory",
         "pattern workbook download through UI",
