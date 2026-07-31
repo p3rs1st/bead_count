@@ -181,14 +181,14 @@ Capture manifest missing artifacts: 129
      - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
      - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
    - Device fixture targets:
-     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ab53232abebb9c1fc86d035deb850531f5af070dc95a56553904af5a4dc7286f)
-     - web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 2f8fab050af90c368c4ee7448c2b13d65f454f8962ff78836bbc1f4f9237a040)
-     - web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 60ce8979126fe6bd373932192bb8401940d1a82a0210a4bb21d094d6dc6a55fd)
-     - web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (225035 bytes, sha256 8acb352041634464468699e2d5d997714095c4cb58ab53cc64914b99640e15b3)
+     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ceaa41d80e3d3c326dfa09b3c4b0ed602963221a41c09386cde6205d04d778b4)
+     - web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 396cb7d51c82ddf6c4775206f3f33b4e830ad6443dd09d1bfba050e61cda7a35)
+     - web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 5a750465524f24104b974af623d9eac0b0a3d49aa33a5020c1154af3682f0386)
+     - web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (225035 bytes, sha256 7bfa08167b28901b2847db5772a3d31052e8f3b9dbd9a78824de34f58087818f)
      - web-invalid-backup: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip (16 bytes, sha256 30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb)
-     - web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 714ae550df8d323d425ed6c44473cfc313a3747b5318f7f4115d6e43f936eb1a)
-     - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 320c1d5be9d5c6c4d3c04061a25f2d3f9481ddfc2cd6685f5ffa71161b216812)
-     - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 dae10831a8bb311300a6ff6e19f3e27805e70590cee0ea8b8dec70ee3bfbe39a)
+     - web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 d98e0818a9589bde821da8346664f6c30d5032047e6e56950f328bac906d16cb)
+     - web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 f13fc4c59b28dbdec56d1370d41d71463bfedac87e81473adab48c99aea9ca23)
+     - web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 b5ff2b6d1758a08e5b042135cca3631f8a064b7b202ce7beef29440b418274dc)
    - Missing evidence: 42
    - Missing E prompts: 11
    - Missing S prompts: 12
@@ -331,7 +331,7 @@ Capture manifest missing artifacts: 129
      - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
    - Device fixture targets:
      - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ab53232abebb9c1fc86d035deb850531f5af070dc95a56553904af5a4dc7286f)
+     - web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ceaa41d80e3d3c326dfa09b3c4b0ed602963221a41c09386cde6205d04d778b4)
    - Missing evidence: 21
    - Missing E prompts: 8
    - Missing S prompts: 4
@@ -572,22 +572,22 @@ Fixtures ready on device: no
   - Local: docs/test-cases/ui/web-import-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip
   - Bytes: 112594
-  - SHA-256: ab53232abebb9c1fc86d035deb850531f5af070dc95a56553904af5a4dc7286f
+  - SHA-256: ceaa41d80e3d3c326dfa09b3c4b0ed602963221a41c09386cde6205d04d778b4
 - web-incomplete-backup
   - Local: docs/test-cases/ui/web-incomplete-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip
   - Bytes: 239
-  - SHA-256: 2f8fab050af90c368c4ee7448c2b13d65f454f8962ff78836bbc1f4f9237a040
+  - SHA-256: 396cb7d51c82ddf6c4775206f3f33b4e830ad6443dd09d1bfba050e61cda7a35
 - web-missing-pattern-image-backup
   - Local: docs/test-cases/ui/web-missing-pattern-image-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip
   - Bytes: 1298
-  - SHA-256: 60ce8979126fe6bd373932192bb8401940d1a82a0210a4bb21d094d6dc6a55fd
+  - SHA-256: 5a750465524f24104b974af623d9eac0b0a3d49aa33a5020c1154af3682f0386
 - web-dirty-backup
   - Local: docs/test-cases/ui/web-dirty-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip
   - Bytes: 225035
-  - SHA-256: 8acb352041634464468699e2d5d997714095c4cb58ab53cc64914b99640e15b3
+  - SHA-256: 7bfa08167b28901b2847db5772a3d31052e8f3b9dbd9a78824de34f58087818f
 - web-invalid-backup
   - Local: docs/test-cases/ui/web-invalid-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip
@@ -597,17 +597,17 @@ Fixtures ready on device: no
   - Local: docs/test-cases/ui/web-corrupt-manifest-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip
   - Bytes: 157
-  - SHA-256: 714ae550df8d323d425ed6c44473cfc313a3747b5318f7f4115d6e43f936eb1a
+  - SHA-256: d98e0818a9589bde821da8346664f6c30d5032047e6e56950f328bac906d16cb
 - web-missing-manifest-backup
   - Local: docs/test-cases/ui/web-missing-manifest-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip
   - Bytes: 141
-  - SHA-256: 320c1d5be9d5c6c4d3c04061a25f2d3f9481ddfc2cd6685f5ffa71161b216812
+  - SHA-256: f13fc4c59b28dbdec56d1370d41d71463bfedac87e81473adab48c99aea9ca23
 - web-incompatible-backup
   - Local: docs/test-cases/ui/web-incompatible-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip
   - Bytes: 236
-  - SHA-256: dae10831a8bb311300a6ff6e19f3e27805e70590cee0ea8b8dec70ee3bfbe39a
+  - SHA-256: b5ff2b6d1758a08e5b042135cca3631f8a064b7b202ce7beef29440b418274dc
 
 ### native-export-share-sheets
 
@@ -624,7 +624,7 @@ Fixtures ready on device: no
   - Local: docs/test-cases/ui/web-import-backup.zip
   - Device: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip
   - Bytes: 112594
-  - SHA-256: ab53232abebb9c1fc86d035deb850531f5af070dc95a56553904af5a4dc7286f
+  - SHA-256: ceaa41d80e3d3c326dfa09b3c4b0ed602963221a41c09386cde6205d04d778b4
 
 ### native-zoom-gesture
 
@@ -1549,14 +1549,14 @@ Fixture files:
 - web-missing-manifest-backup: docs/test-cases/ui/web-missing-manifest-backup.zip (Generated backup ZIP fixture without bead-count-backup.json for native DocumentPicker missing-manifest validation.)
 - web-incompatible-backup: docs/test-cases/ui/web-incompatible-backup.zip (Generated backup ZIP fixture with incompatible backup version for native DocumentPicker compatibility-error validation.)
 Fixture staging targets:
-- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ab53232abebb9c1fc86d035deb850531f5af070dc95a56553904af5a4dc7286f)
-- web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 2f8fab050af90c368c4ee7448c2b13d65f454f8962ff78836bbc1f4f9237a040)
-- web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 60ce8979126fe6bd373932192bb8401940d1a82a0210a4bb21d094d6dc6a55fd)
-- web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (225035 bytes, sha256 8acb352041634464468699e2d5d997714095c4cb58ab53cc64914b99640e15b3)
+- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ceaa41d80e3d3c326dfa09b3c4b0ed602963221a41c09386cde6205d04d778b4)
+- web-incomplete-backup: /sdcard/Download/bead-count-test-fixtures/web-incomplete-backup.zip (239 bytes, sha256 396cb7d51c82ddf6c4775206f3f33b4e830ad6443dd09d1bfba050e61cda7a35)
+- web-missing-pattern-image-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-pattern-image-backup.zip (1298 bytes, sha256 5a750465524f24104b974af623d9eac0b0a3d49aa33a5020c1154af3682f0386)
+- web-dirty-backup: /sdcard/Download/bead-count-test-fixtures/web-dirty-backup.zip (225035 bytes, sha256 7bfa08167b28901b2847db5772a3d31052e8f3b9dbd9a78824de34f58087818f)
 - web-invalid-backup: /sdcard/Download/bead-count-test-fixtures/web-invalid-backup.zip (16 bytes, sha256 30465ac646eb6e290ae838d4575f74a408f32f4992ba89e5af3388ab3573bacb)
-- web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 714ae550df8d323d425ed6c44473cfc313a3747b5318f7f4115d6e43f936eb1a)
-- web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 320c1d5be9d5c6c4d3c04061a25f2d3f9481ddfc2cd6685f5ffa71161b216812)
-- web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 dae10831a8bb311300a6ff6e19f3e27805e70590cee0ea8b8dec70ee3bfbe39a)
+- web-corrupt-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-corrupt-manifest-backup.zip (157 bytes, sha256 d98e0818a9589bde821da8346664f6c30d5032047e6e56950f328bac906d16cb)
+- web-missing-manifest-backup: /sdcard/Download/bead-count-test-fixtures/web-missing-manifest-backup.zip (141 bytes, sha256 f13fc4c59b28dbdec56d1370d41d71463bfedac87e81473adab48c99aea9ca23)
+- web-incompatible-backup: /sdcard/Download/bead-count-test-fixtures/web-incompatible-backup.zip (236 bytes, sha256 b5ff2b6d1758a08e5b042135cca3631f8a064b7b202ce7beef29440b418274dc)
 Missing evidence: 42
 Capture manifest ready: 0/9
 Capture manifest missing artifacts: 36
@@ -1709,7 +1709,7 @@ Fixture files:
 - web-import-backup: docs/test-cases/ui/web-import-backup.zip (Generated backup ZIP fixture for native restore into another account.)
 Fixture staging targets:
 - generated-grid-pattern: /sdcard/Download/bead-count-test-fixtures/generated-grid-pattern.jpg (47482 bytes, sha256 b0520f2d6d7e29c93dda124c479c075fde361a62f444cc439df7ca7f25b80dc0)
-- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ab53232abebb9c1fc86d035deb850531f5af070dc95a56553904af5a4dc7286f)
+- web-import-backup: /sdcard/Download/bead-count-test-fixtures/web-import-backup.zip (112594 bytes, sha256 ceaa41d80e3d3c326dfa09b3c4b0ed602963221a41c09386cde6205d04d778b4)
 Missing evidence: 21
 Capture manifest ready: 0/3
 Capture manifest missing artifacts: 15

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T06:50:53.785Z",
+  "generatedAt": "2026-07-31T06:59:00.693Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "7547257829a403281e40afcfcab371c2e8de5e20555a35889c20db185ef8f703"
+      "sha256": "9ee419dd63eb6f10cae5467fa20c84f54a6f412643a3e09b0dc2ac4fbc5d8e6d"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2d2c6a28438b180c91327172eeaf9eb5e477a75d7252245b741c2ca50cdadf4d"
+      "sha256": "af080ca73d2eb7364d41c174d7b457c5e47ba121500742f84504ec47abacbf2b"
     }
   ],
   "contracts": [
@@ -450,6 +450,7 @@
             "account rename clear notice confirms cleared pending name",
             "account rename clear button explains save busy state",
             "unchanged account rename exits edit mode without saving",
+            "account search input is disabled during account save",
             "account search controls explain global busy state during account save",
             "account delete save failure keeps confirmation open and restores account list",
             "account delete save failure preserves active account data snapshot",
