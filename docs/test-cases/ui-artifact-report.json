@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T14:17:32.288Z",
+  "generatedAt": "2026-07-31T14:26:08.546Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2ab1666728184db21d705c5a2ceafd2e125eab253f065945d98566688205c1af"
+      "sha256": "d4c3018d8f2e0a06d1c7111af30726d93b25fc403e2728c796448ff50e0e9f48"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "94baad102ebc2397b7020f65ec16d80b214ca6556cb716502d77a1827f8a8a7a"
+      "sha256": "5dd0883ae55ca3db38bc3b50f24470516dba405d910560b096fe20463a79b24d"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34754,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30997,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 128304,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -187,7 +187,7 @@
       "file": "docs/test-cases/ui/mobile-backup-import.png",
       "project": "mobile",
       "view": "backup-import",
-      "bytes": 61125,
+      "bytes": 62986,
       "width": 1081,
       "height": 1999
     }
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 124,
+      "checkedCount": 125,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 124,
+      "checkedCount": 125,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -691,7 +691,8 @@
         "reportCount": 2,
         "checkedItems": [
           "pattern deduct save failure keeps action dialog and restores inventory",
-          "pattern deduct save failure preserves active account data snapshot"
+          "pattern deduct save failure preserves active account data snapshot",
+          "pattern deduct controls recover after save failure"
         ]
       },
       {
@@ -1720,6 +1721,7 @@
           "pattern list shows deducted impact summary after normal deduct",
           "account list shows deducted pattern totals after pattern deduct",
           "deducted pattern disables repeat deduct and rerun while enabling rollback",
+          "pattern deduct controls recover after save failure",
           "pattern deduct confirm button is disabled while local persistence is pending",
           "pattern action cancel button is disabled while local persistence is pending",
           "pattern rollback confirmation previews restored inventory",

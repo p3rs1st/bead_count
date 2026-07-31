@@ -355,6 +355,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern action cancel closes dialog without deducting inventory",
     "pattern deduct save failure keeps action dialog and restores inventory",
     "pattern deduct save failure preserves active account data snapshot",
+    "pattern deduct controls recover after save failure",
     "pattern deduct shows busy state while local persistence is pending",
     "pattern deduct confirm button is disabled while local persistence is pending",
     "pattern action cancel button is disabled while local persistence is pending",
@@ -769,6 +770,7 @@ const completionNoticeCoverage = [
     checkedItems: [
       "pattern deduct save failure keeps action dialog and restores inventory",
       "pattern deduct save failure preserves active account data snapshot",
+      "pattern deduct controls recover after save failure",
     ],
   },
   {
@@ -2428,6 +2430,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "pattern list shows deducted impact summary after normal deduct",
       "account list shows deducted pattern totals after pattern deduct",
       "deducted pattern disables repeat deduct and rerun while enabling rollback",
+      "pattern deduct controls recover after save failure",
       "pattern deduct confirm button is disabled while local persistence is pending",
       "pattern action cancel button is disabled while local persistence is pending",
       "pattern rollback confirmation previews restored inventory",

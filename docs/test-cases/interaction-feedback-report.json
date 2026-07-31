@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T14:17:33.983Z",
+  "generatedAt": "2026-07-31T14:26:10.249Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "b507a64fc534fe54bc60df6fc0ca1360e2743c641118fc0f30b7a5d2c363e25f"
+      "sha256": "56e03483f2f940a6e8e04bf0f32f7186027987c99bb7b3667dffda8a19422137"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "94baad102ebc2397b7020f65ec16d80b214ca6556cb716502d77a1827f8a8a7a"
+      "sha256": "5dd0883ae55ca3db38bc3b50f24470516dba405d910560b096fe20463a79b24d"
     }
   ],
   "contracts": [
@@ -410,7 +410,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 154,
+      "sourceCheckCount": 155,
       "reportEvidence": [
         {
           "reports": [
@@ -443,6 +443,7 @@
             "pattern deduct dialog labels disabled normal deduct while shortages remain",
             "pattern deduct save failure keeps action dialog and restores inventory",
             "pattern deduct save failure preserves active account data snapshot",
+            "pattern deduct controls recover after save failure",
             "force pattern deduct button is disabled while local persistence is pending",
             "force pattern deduct dialog explains save busy state",
             "pattern rollback completion summarizes restored colors and bead totals",

@@ -3876,6 +3876,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await expect(page.getByLabel("图纸扣减预览")).toContainText("将扣减 20 个 · 实扣 20 个 · 扣后库存 56 个");
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
+  await expect(deductButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消图纸扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.evaluate((storageKey: string) => {
     const saved = JSON.parse(window.localStorage.getItem(storageKey) ?? "{}") as {
@@ -4264,6 +4266,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern action cancel closes dialog without deducting inventory",
         "pattern deduct save failure keeps action dialog and restores inventory",
         "pattern deduct save failure preserves active account data snapshot",
+        "pattern deduct controls recover after save failure",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern deduct confirm button is disabled while local persistence is pending",
         "pattern action cancel button is disabled while local persistence is pending",
