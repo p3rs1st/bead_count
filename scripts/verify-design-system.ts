@@ -70,6 +70,28 @@ const numericValues = (property: string) =>
   Array.from(styleBlock.matchAll(new RegExp(`${property}:\\s*(-?\\d+(?:\\.\\d+)?)`, "g"))).map((match) => Number(match[1]));
 const borderRadii = numericValues("borderRadius");
 const fontSizes = numericValues("fontSize");
+const expectedRadius = {
+  count: 39,
+  max: 8,
+} as const;
+const expectedTypography = {
+  count: 87,
+  max: 28,
+  viewportScaledFontSize: false,
+  letterSpacingUsed: false,
+} as const;
+const expectedPalette = {
+  uniqueHexColors: 62,
+  familyCounts: {
+    neutral: 28,
+    green: 6,
+    blue: 16,
+    red: 3,
+    amber: 7,
+    mixed: 2,
+  },
+  accentFamilies: ["green", "blue", "red", "amber", "mixed"],
+} as const;
 
 const requiredStyleSnippets = [
   {
@@ -126,15 +148,33 @@ for (const check of requiredStyleSnippets) {
 
 assert.equal(appSource.includes("letterSpacing"), false, "UI must not use negative or viewport-sensitive letter spacing");
 assert.equal(/fontSize:\s*windowSize|fontSize:\s*window\.innerWidth|fontSize:\s*Dimensions/.test(appSource), false, "font sizes must not scale with viewport width");
-assert(borderRadii.length > 20, "style sheet must expose enough rounded controls to verify radius policy");
-assert(Math.max(...borderRadii) <= 8, "rounded UI elements must stay at 8px radius or less");
-assert(fontSizes.length > 20, "style sheet must expose enough text styles to verify typography policy");
-assert(Math.max(...fontSizes) <= 28, "compact app UI must not use oversized hero typography");
-assert(accentFamilies.length >= 4, "palette must use multiple accent families instead of a one-note hue");
-assert((familyCounts.blue ?? 0) > 0, "palette must retain the primary blue action family");
-assert((familyCounts.green ?? 0) > 0, "palette must retain the inventory-success green family");
-assert((familyCounts.red ?? 0) > 0, "palette must retain the destructive/error red family");
-assert((familyCounts.amber ?? 0) > 0, "palette must retain the low-stock amber warning family");
+assert.deepEqual(
+  {
+    count: borderRadii.length,
+    max: Math.max(...borderRadii),
+  },
+  expectedRadius,
+  "design radius matrix changed unexpectedly",
+);
+assert.deepEqual(
+  {
+    count: fontSizes.length,
+    max: Math.max(...fontSizes),
+    viewportScaledFontSize: false,
+    letterSpacingUsed: false,
+  },
+  expectedTypography,
+  "design typography matrix changed unexpectedly",
+);
+assert.deepEqual(
+  {
+    uniqueHexColors: hexColors.length,
+    familyCounts,
+    accentFamilies,
+  },
+  expectedPalette,
+  "design palette matrix changed unexpectedly",
+);
 
 const layoutReports = ["desktop-layout-audit-report.json", "mobile-layout-audit-report.json"].map((file) => {
   const report = JSON.parse(readFileSync(path.join(UI_DIR, file), "utf8")) as LayoutReport;

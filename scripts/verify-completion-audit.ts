@@ -2769,6 +2769,28 @@ const designSystemReport = JSON.parse(readText("docs/test-cases/design-system-re
   };
   limitation: string;
 };
+const expectedDesignSystemRadius = {
+  count: 39,
+  max: 8,
+} as const;
+const expectedDesignSystemTypography = {
+  count: 87,
+  max: 28,
+  viewportScaledFontSize: false,
+  letterSpacingUsed: false,
+} as const;
+const expectedDesignSystemPalette = {
+  uniqueHexColors: 62,
+  familyCounts: {
+    neutral: 28,
+    green: 6,
+    blue: 16,
+    red: 3,
+    amber: 7,
+    mixed: 2,
+  },
+  accentFamilies: ["green", "blue", "red", "amber", "mixed"],
+} as const;
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   checkedCount: number;
@@ -5384,18 +5406,21 @@ assertSourceSnapshotsCurrent(
   designSystemReport.sourceSnapshots,
   expectedDesignSystemSourceSnapshotFiles,
 );
-assert(designSystemReport.checks.radius.count > 20, "design system report must verify enough rounded elements");
-assert(designSystemReport.checks.radius.max <= 8, "design system radius guardrail changed unexpectedly");
-assert(designSystemReport.checks.typography.count > 20, "design system report must verify enough text styles");
-assert(designSystemReport.checks.typography.max <= 28, "design system typography guardrail changed unexpectedly");
-assert.equal(designSystemReport.checks.typography.viewportScaledFontSize, false, "font sizes must not scale with viewport width");
-assert.equal(designSystemReport.checks.typography.letterSpacingUsed, false, "letter spacing must stay unused");
-assert(designSystemReport.checks.palette.uniqueHexColors >= 20, "design system report must verify a varied color palette");
-assert(designSystemReport.checks.palette.accentFamilies.length >= 4, "design palette must keep multiple accent families");
-assert((designSystemReport.checks.palette.familyCounts.blue ?? 0) > 0, "design palette must keep blue actions");
-assert((designSystemReport.checks.palette.familyCounts.green ?? 0) > 0, "design palette must keep green inventory states");
-assert((designSystemReport.checks.palette.familyCounts.red ?? 0) > 0, "design palette must keep red destructive/error states");
-assert((designSystemReport.checks.palette.familyCounts.amber ?? 0) > 0, "design palette must keep amber warning states");
+assert.deepEqual(
+  designSystemReport.checks.radius,
+  expectedDesignSystemRadius,
+  "design system radius matrix changed unexpectedly",
+);
+assert.deepEqual(
+  designSystemReport.checks.typography,
+  expectedDesignSystemTypography,
+  "design system typography matrix changed unexpectedly",
+);
+assert.deepEqual(
+  designSystemReport.checks.palette,
+  expectedDesignSystemPalette,
+  "design system palette matrix changed unexpectedly",
+);
 assert(
   designSystemReport.checks.stableDimensions.includes("inventory grid uses width, minWidth, and aspectRatio") &&
     designSystemReport.checks.stableDimensions.includes("buttons and tabs keep explicit minHeight touch targets"),
