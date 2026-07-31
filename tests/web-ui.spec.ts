@@ -2244,12 +2244,18 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   const activeAccountLowStockFillButton = page.getByLabel("临时账号 从账号卡片填入低库存补货到批量输入");
   await expect(activeAccountLowStockFillButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountLowStockFillButton).toContainText("补货");
+  await accountSearchInput.fill("账号");
+  await expect(clearAccountSearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(clearAccountSearchButton).toContainText("清空");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("备用账号 重命名").click();
   const saveRenameAccountButton = page.getByRole("button", { name: "保存重命名账号" });
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("忙碌备用");
   await saveRenameAccountButton.click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(accountSearchInput).not.toBeEditable();
+  await expect(clearAccountSearchButton).toHaveAttribute("aria-disabled", "true");
+  await expect(clearAccountSearchButton).toContainText("处理中");
   await expect(activeAccountCard).toHaveAttribute("aria-disabled", "true");
   await expect(activeAccountCard).toContainText("处理中");
   await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
@@ -2257,6 +2263,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("账号已重命名");
   await expect(operationNotice(page)).toContainText("备用账号 → 忙碌备用");
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await clearAccountSearchButton.click();
+  await expect(accountSearchInput).toHaveValue("");
   await page.getByLabel("忙碌备用 重命名").click();
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("备用账号");
   await saveRenameAccountButton.click();
@@ -2540,6 +2548,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account rename inline controls expose explicit cancel and save labels",
         "account rename cancel closes inline editor without renaming the account",
         "account rename shows busy state while local persistence is pending",
+        "account search controls explain global busy state during account save",
         "non-active account delete uses in-app confirmation",
         "account delete confirmation summarizes inventory and pattern impact",
         "account delete cancel closes confirmation without deleting the account",

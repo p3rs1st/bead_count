@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T05:52:48.096Z",
+  "generatedAt": "2026-07-31T06:04:43.330Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "5d0512b1349324c1cd191c30529a49fa67a4eab8e9b43f244ff589c059abfccf"
+      "sha256": "6bd53ee3d3a386d018fbfb3c2540704bd3ff044ff07df6c50f32c389b4b57154"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9b450625159f37b5615415c5ccfd66ea651d64484b104633dea0e857fe9fdc8f"
+      "sha256": "b5b28362889134d54e6966187efd86f56741b59f718572e58cfe9bb19c2ed56e"
     }
   ],
   "contracts": [
@@ -361,7 +361,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 140,
+      "sourceCheckCount": 145,
       "reportEvidence": [
         {
           "reports": [
@@ -445,6 +445,7 @@
             "account rename save failure preserves active account data snapshot",
             "account rename clear notice confirms cleared pending name",
             "unchanged account rename exits edit mode without saving",
+            "account search controls explain global busy state during account save",
             "account delete save failure keeps confirmation open and restores account list",
             "account delete save failure preserves active account data snapshot",
             "account delete shows busy state while local persistence is pending",
