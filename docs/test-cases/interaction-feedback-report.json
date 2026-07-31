@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T01:56:10.232Z",
+  "generatedAt": "2026-07-31T02:05:59.166Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "4aa83953ccea5aa4ac011cb17603c2868043124e37e999f75123445738d6e03c"
+      "sha256": "8df674faf787e0929fad797f0346c86c2422ed63f79768f87d17eed322bd85c7"
     },
     {
       "file": "App.tsx",
-      "sha256": "5401861796e3230a1596d6b3d8f8cb912a7c7b79e10566527e5de981f84a5370"
+      "sha256": "f14811649475c2a4f635f4215625ea4eb1eb8540186b1157955785fd7144294b"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2d4aecd6f2405ce46b4aa7dffcbdb3388634d0da264f1dce1df4b2f3e8299490"
+      "sha256": "6be16a3745f72ce1cd2c5850c02da0bf980706d9478c31ca00f155c0133b387d"
     }
   ],
   "contracts": [
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 132,
+      "sourceCheckCount": 138,
       "reportEvidence": [
         {
           "reports": [
@@ -338,7 +338,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 115,
+      "sourceCheckCount": 121,
       "reportEvidence": [
         {
           "reports": [
@@ -374,12 +374,14 @@
             "pattern rollback completion summarizes restored colors and bead totals",
             "pattern rollback save failure keeps deducted state and inventory",
             "pattern rollback save failure preserves active account data snapshot",
+            "pattern rollback confirm button explains save busy state",
             "pattern delete save failure keeps confirmation open and restores pattern list",
             "pattern delete save failure preserves active account data snapshot",
             "pattern deduct shows busy state while local persistence is pending",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
             "pattern rollback shows busy state while local persistence is pending",
             "pattern delete shows busy state while local persistence is pending",
+            "pattern delete confirm button explains save busy state",
             "pattern delete completion summarizes removed usage and unchanged inventory",
             "visible completion notices after pattern actions"
           ],
@@ -419,6 +421,7 @@
             "account delete save failure keeps confirmation open and restores account list",
             "account delete save failure preserves active account data snapshot",
             "account delete shows busy state while local persistence is pending",
+            "account delete confirm button explains save busy state",
             "account rename completion summarizes old and new names",
             "account delete completion summarizes removed account impact",
             "active account delete notice names the next active account",
@@ -709,7 +712,7 @@
     {
       "id": "pattern-rollback",
       "label": "图纸回退",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 13,
       "reportEvidence": [
         {
           "reports": [
@@ -720,6 +723,7 @@
             "pattern rollback confirmation previews restored inventory",
             "pattern rollback cancel closes confirmation without changing inventory",
             "pattern rollback shows busy state while local persistence is pending",
+            "pattern rollback confirm button explains save busy state",
             "pattern rollback completion summarizes restored colors and bead totals"
           ],
           "reportCount": 2
@@ -765,7 +769,7 @@
     {
       "id": "pattern-delete-confirm",
       "label": "确认删除图纸",
-      "sourceCheckCount": 6,
+      "sourceCheckCount": 8,
       "reportEvidence": [
         {
           "reports": [
@@ -774,6 +778,7 @@
           ],
           "checkedItems": [
             "pattern delete shows busy state while local persistence is pending",
+            "pattern delete confirm button explains save busy state",
             "pattern delete completion summarizes removed usage and unchanged inventory"
           ],
           "reportCount": 2
@@ -904,7 +909,7 @@
     {
       "id": "account-delete-confirm",
       "label": "确认删除账号",
-      "sourceCheckCount": 6,
+      "sourceCheckCount": 8,
       "reportEvidence": [
         {
           "reports": [
@@ -913,6 +918,7 @@
           ],
           "checkedItems": [
             "account delete shows busy state while local persistence is pending",
+            "account delete confirm button explains save busy state",
             "account delete completion summarizes removed account impact"
           ],
           "reportCount": 2

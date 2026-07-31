@@ -2233,6 +2233,8 @@ export default function App() {
   const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
+  const patternRollbackConfirmActionText = isBusy ? '保存中' : '回退';
+  const patternDeleteConfirmActionText = isBusy ? '保存中' : '删除';
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
   const patternNameClearActionText = patternName.trim() ? '清空' : '无内容';
   const patternSearchClearActionText = hasPatternSearch ? '清空' : '无内容';
@@ -2258,6 +2260,7 @@ export default function App() {
     [deleteAccountData, lowStockTarget],
   );
   const isAccountDeleteConfirmDisabled = !deleteAccountTarget || isBusy;
+  const accountDeleteConfirmActionText = isBusy ? '保存中' : '删除账号';
   const deleteAccountImpactText = deleteAccountData && deleteAccountSummary
     ? `将删除 ${deleteAccountData.inventory.length} 色库存、${deleteAccountSummary.totalBeads} 个拼豆、${deleteAccountData.patterns.length} 张图纸和 ${deleteAccountSummary.patternSummary.beadTotal} 个图纸用量。`
     : '';
@@ -5313,7 +5316,7 @@ export default function App() {
                 accessibilityState={{ disabled: isPatternRollbackConfirmDisabled, busy: isBusy }}
                 onPress={() => rollbackPatternTarget && rollbackPattern(rollbackPatternTarget)}
               >
-                <Text style={[styles.primaryButtonText, isPatternRollbackConfirmDisabled && styles.disabledButtonText]}>回退</Text>
+                <Text style={[styles.primaryButtonText, isPatternRollbackConfirmDisabled && styles.disabledButtonText]}>{patternRollbackConfirmActionText}</Text>
               </Pressable>
             </View>
           </View>
@@ -5345,7 +5348,7 @@ export default function App() {
                 accessibilityState={{ disabled: isPatternDeleteConfirmDisabled, busy: isBusy }}
                 onPress={() => deletePatternTarget && confirmDeletePattern(deletePatternTarget)}
               >
-                <Text style={[styles.dangerButtonText, isPatternDeleteConfirmDisabled && styles.disabledButtonText]}>删除</Text>
+                <Text style={[styles.dangerButtonText, isPatternDeleteConfirmDisabled && styles.disabledButtonText]}>{patternDeleteConfirmActionText}</Text>
               </Pressable>
             </View>
           </View>
@@ -5377,7 +5380,7 @@ export default function App() {
                 accessibilityState={{ disabled: isAccountDeleteConfirmDisabled, busy: isBusy }}
                 onPress={confirmDeleteAccount}
               >
-                <Text style={[styles.dangerButtonText, isAccountDeleteConfirmDisabled && styles.disabledButtonText]}>删除账号</Text>
+                <Text style={[styles.dangerButtonText, isAccountDeleteConfirmDisabled && styles.disabledButtonText]}>{accountDeleteConfirmActionText}</Text>
               </Pressable>
             </View>
           </View>
