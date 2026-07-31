@@ -1622,6 +1622,7 @@ export default function App() {
   const isBusy = Boolean(busy);
   const busyStatusText = busy ? `正在处理：${busy}` : '';
   const busyProgressAccessibilityLabel = busyStatusText;
+  const noticeCloseActionText = isBusy ? '处理中' : '关闭';
   const isActionBusy = () => Boolean(busyRef.current || busy);
   const resetPatternDetailWindow = () => {
     setVisiblePatternDetailCount(patternDetailInitialVisibleCount);
@@ -3849,7 +3850,7 @@ export default function App() {
             accessibilityState={{ disabled: isBusy, busy: isBusy }}
             onPress={dismissNotice}
           >
-            <Text style={[styles.noticeCloseText, isBusy && styles.disabledButtonText]}>关闭</Text>
+            <Text style={[styles.noticeCloseText, isBusy && styles.disabledButtonText]}>{noticeCloseActionText}</Text>
           </Pressable>
         </View>
       ) : null}
@@ -4831,6 +4832,7 @@ export default function App() {
               const isRenameClearDisabled = !editingAccountName.trim() || isBusy;
               const isRenameSaveDisabled = isRenameClearDisabled;
               const renameClearActionText = editingAccountName.trim() ? isBusy ? '处理中' : '清空' : '无内容';
+              const renameCancelActionText = isBusy ? '处理中' : '取消';
               const renameSaveActionText = isBusy ? '保存中' : editingAccountName.trim() ? '保存' : '待名称';
               return (
                 <View
@@ -4871,7 +4873,7 @@ export default function App() {
                           accessibilityState={{ disabled: isBusy, busy: isBusy }}
                           onPress={cancelRenameAccount}
                         >
-                          <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>取消</Text>
+                          <Text style={[styles.compactSecondaryButtonText, isBusy && styles.disabledButtonText]}>{renameCancelActionText}</Text>
                         </Pressable>
                         <Pressable
                           style={[styles.primaryButton, isRenameSaveDisabled && styles.disabledButton]}

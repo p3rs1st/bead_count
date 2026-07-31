@@ -2350,6 +2350,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
   await expect(saveRenameAccountButton).toContainText("保存中");
+  await expect(page.getByLabel("取消重命名账号")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("取消重命名账号")).toContainText("处理中");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).not.toBeEditable();
   await expect(operationNotice(page)).toContainText("账号已重命名");
@@ -3281,6 +3283,7 @@ test("busy states disable long-action controls before file selection completes",
   await expect(patternImportButton).toHaveAttribute("aria-disabled", "true");
   await expect(patternImportButton).toContainText("选择中");
   await expect(page.getByLabel("关闭操作通知")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("关闭操作通知")).toContainText("处理中");
   await page.getByLabel("关闭操作通知").click({ force: true });
   await expect(operationNotice(page)).toBeVisible();
   await expect(page.getByRole("button", { name: "显示识别异常图纸" })).toHaveAttribute("aria-disabled", "true");

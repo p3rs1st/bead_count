@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T03:19:33.264Z",
+  "generatedAt": "2026-07-31T03:29:15.169Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "7627bb3e3c11856f2abc5f727dadd0a1023bfa31afe4ebf80fc2ca6f449d9dae"
+      "sha256": "59e2102d6af82d66b4f5668815b9ee75f9bf3dd2fb4de41370312bd3da85c2a3"
     },
     {
       "file": "App.tsx",
-      "sha256": "12a14eec72bd18abedea65495450b566e87c041a9334cb18640c2a275e6cbfe5"
+      "sha256": "03f72af2dfdac4db8631def6b90b96d9c82ab5ec32496c3cc79d254342000ed2"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cfe1c626c5fe42185dbe8422b7ec12a3d628963f9d04af420919476494e2b890"
+      "sha256": "cbd671a7a57cc9ef9606539209d71d853b5dc7aee551b035eed975557b627aaa"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29330,
+      "bytes": 29329,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 127218,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 26993,
+      "bytes": 27494,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -1045,7 +1045,7 @@
         ],
         "disabledControl": "创建并切换",
         "completionFeedback": "账号已创建",
-        "sourceCheckCount": 119
+        "sourceCheckCount": 121
       }
     ],
     "busyInteractionReports": [
@@ -1168,7 +1168,7 @@
       {
         "id": "notice-live-region",
         "requirement": "operation notices are announced and dismissible",
-        "sourceCheckCount": 6
+        "sourceCheckCount": 8
       },
       {
         "id": "color-suggestion-menu",

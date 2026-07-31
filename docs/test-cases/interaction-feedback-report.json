@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T03:19:34.958Z",
+  "generatedAt": "2026-07-31T03:29:16.866Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "af7c74a4d488f26a645834f50503863b980af5f372ea1c799fff9c0d394f60c5"
+      "sha256": "5d83c2da68b3adf40c2a08d900cc9abb444373cd74bc9ca02588119937d27a89"
     },
     {
       "file": "App.tsx",
-      "sha256": "12a14eec72bd18abedea65495450b566e87c041a9334cb18640c2a275e6cbfe5"
+      "sha256": "03f72af2dfdac4db8631def6b90b96d9c82ab5ec32496c3cc79d254342000ed2"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "cfe1c626c5fe42185dbe8422b7ec12a3d628963f9d04af420919476494e2b890"
+      "sha256": "cbd671a7a57cc9ef9606539209d71d853b5dc7aee551b035eed975557b627aaa"
     }
   ],
   "contracts": [
@@ -68,7 +68,7 @@
     {
       "id": "notice-dismiss-feedback",
       "requirement": "Operation notices can be dismissed after the user reads feedback, while long-running actions keep the current notice visible until the action finishes.",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 13,
       "reportEvidence": [
         {
           "reports": [
@@ -343,7 +343,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 135,
+      "sourceCheckCount": 137,
       "reportEvidence": [
         {
           "reports": [
