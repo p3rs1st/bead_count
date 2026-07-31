@@ -4034,6 +4034,11 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   }, STORAGE_KEY)).resolves.toEqual({ f2: 28, patternStatus: "deducted" });
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternRollbackFailure);
   await restoreStateSave(page);
+  await page.getByLabel("取消回退图纸").click();
+  await expect(page.getByLabel("回退图纸确认对话框")).toHaveCount(0);
+  await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 已扣减")).toBeVisible();
+  await enoughPatternRollbackButton.click();
+  await expect(page.getByLabel("回退图纸确认对话框")).toBeVisible();
   await confirmRollbackPatternButton.click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(confirmRollbackPatternButton).toHaveAttribute("aria-disabled", "true");
@@ -4343,6 +4348,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern rollback save failure keeps deducted state and inventory",
         "pattern rollback save failure preserves active account data snapshot",
         "pattern rollback controls recover after save failure",
+        "pattern rollback cancel works after save failure",
         "pattern rollback shows busy state while local persistence is pending",
         "pattern rollback confirm button is disabled while local persistence is pending",
         "pattern rollback confirm button explains save busy state",
