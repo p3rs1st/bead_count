@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T09:23:25.706Z",
+  "generatedAt": "2026-07-31T09:32:19.444Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "636c6d68cba3430695e70486cf4b93e62a3cce1ff3b8d083d28244bc68f2569d"
+      "sha256": "ca817df1322436e41976856e54f0e4203d331c6b9688bd6e21f9b8c7ad68c420"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "add68f6769eb0b73244c3cf233d732fd12975940a5f06aaf324796046c12800d"
+      "sha256": "3714cb71709232fa0c179d2b0d88fc9903f6fd8c12359a65e9ba9db8e8e08ac2"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34197,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 129879,
+      "bytes": 126842,
       "width": 1280,
       "height": 900
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 69,
+      "checkedCount": 71,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 69,
+      "checkedCount": 71,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1097,6 +1097,8 @@
           "inventory shortage filter button is disabled while a file action is pending",
           "busy inventory filters do not change the active inventory list",
           "bottom tabs are disabled while a long action is pending",
+          "pattern tab is disabled while a long action is pending",
+          "account tab is disabled while a long action is pending",
           "bottom tabs expose explicit destination labels",
           "bottom tabs expose inventory, pattern, data, and account summary labels",
           "busy bottom tabs do not switch the active screen",

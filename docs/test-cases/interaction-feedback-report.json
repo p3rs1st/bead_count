@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T09:23:27.417Z",
+  "generatedAt": "2026-07-31T09:32:21.158Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "c0add8cd6d75392351cc03609372c6007e3f2e60c0de9f5a04aa74dbcf1a0752"
+      "sha256": "d6510cebe066f6079f4b38cae34ac59d6c42a4b3d048198182d7a13e2b589924"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "add68f6769eb0b73244c3cf233d732fd12975940a5f06aaf324796046c12800d"
+      "sha256": "3714cb71709232fa0c179d2b0d88fc9903f6fd8c12359a65e9ba9db8e8e08ac2"
     }
   ],
   "contracts": [
@@ -59,6 +59,8 @@
             "busy live region is exposed as a progressbar",
             "busy live region includes a visible progress indicator",
             "bottom tabs are disabled while a long action is pending",
+            "pattern tab is disabled while a long action is pending",
+            "account tab is disabled while a long action is pending",
             "busy bottom tabs do not switch the active screen"
           ],
           "reportCount": 2

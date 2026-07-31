@@ -1170,6 +1170,8 @@ const expectedBusyInteractionReportEvidence = [
       "inventory shortage filter button is disabled while a file action is pending",
       "busy inventory filters do not change the active inventory list",
       "bottom tabs are disabled while a long action is pending",
+      "pattern tab is disabled while a long action is pending",
+      "account tab is disabled while a long action is pending",
       "bottom tabs expose explicit destination labels",
       "bottom tabs expose inventory, pattern, data, and account summary labels",
       "busy bottom tabs do not switch the active screen",

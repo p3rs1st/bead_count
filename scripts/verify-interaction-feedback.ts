@@ -750,6 +750,8 @@ const contracts: FeedbackContract[] = [
           "busy live region is exposed as a progressbar",
           "busy live region includes a visible progress indicator",
           "bottom tabs are disabled while a long action is pending",
+          "pattern tab is disabled while a long action is pending",
+          "account tab is disabled while a long action is pending",
           "busy bottom tabs do not switch the active screen",
         ],
       },
