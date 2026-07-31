@@ -552,6 +552,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "pattern import busy state is checked through the explicit image-recognition action label",
     "pattern setup controls explain global busy state",
     "pattern filters are disabled while image selection is pending",
+    "filtered pattern shortage fill button is disabled while image selection is pending",
     "busy pattern filters do not change the active pattern list",
     "notice dismissal is disabled while a long action is pending",
     "busy notice dismissal does not hide the existing operation notice",
