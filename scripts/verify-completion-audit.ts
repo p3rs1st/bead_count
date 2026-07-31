@@ -168,6 +168,14 @@ const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
   expectedUiReportKinds.map((reportKind) => `${project}-${reportKind}`),
 );
 const uiArtifactMatrixEvidence = `docs/test-cases/ui-artifact-report.json validates ${expectedUiScreenshotIds.length} desktop/mobile screenshots and ${expectedUiReportIds.length} reports`;
+const expectedVisualReviewAssertions = [
+  "all required desktop and mobile screenshots are decoded from PNG pixel data",
+  "all screenshots match the expected saved viewport dimensions for their project",
+  "screenshots are not mostly blank white space",
+  "screenshots contain visible dark detail or text",
+  "screenshots contain enough color variation to catch flat or empty renders",
+  "desktop and mobile screenshot matrices cover the same required views",
+] as const;
 const expectedUiFixtureMatrix = [
   { file: "docs/test-cases/ui/web-import-deltas.xlsx", bytes: 16224 },
   { file: "docs/test-cases/ui/web-missing-amount-deltas.xlsx", bytes: 16333 },
@@ -6149,17 +6157,10 @@ assert.deepEqual(
   ),
   "visual review screenshot dimensions changed unexpectedly",
 );
-assert(
-  visualReviewReport.assertions.includes("all screenshots match the expected saved viewport dimensions for their project"),
-  "visual review report must assert saved viewport dimensions",
-);
-assert(
-  visualReviewReport.assertions.includes("all required desktop and mobile screenshots are decoded from PNG pixel data") &&
-    visualReviewReport.assertions.includes("screenshots are not mostly blank white space") &&
-    visualReviewReport.assertions.includes("screenshots contain visible dark detail or text") &&
-    visualReviewReport.assertions.includes("screenshots contain enough color variation to catch flat or empty renders") &&
-    visualReviewReport.assertions.includes("desktop and mobile screenshot matrices cover the same required views"),
-  "visual review report must keep pixel-substance and matrix-parity assertions",
+assert.deepEqual(
+  visualReviewReport.assertions,
+  [...expectedVisualReviewAssertions],
+  "visual review assertion list changed unexpectedly",
 );
 assert.deepEqual(
   visualReviewReport.screenshots.map((screenshot) => ({
