@@ -248,6 +248,127 @@ const expectedTextInputDisabledConsistencyAssertions = [
   "ColorCodeInput main and dropdown inputs use a numbers-and-punctuation keyboard for MARD and COCO codes",
   "single amount, batch shared amount, and low-stock target inputs use a numbers-and-punctuation keyboard for signed counts",
 ] as const;
+const expectedVerificationDocSnippets = [
+  {
+    id: "unfinished-native-manual-plan",
+    snippet: "These items still need a device, simulator, or direct manual run before final completion",
+  },
+  {
+    id: "convenient-workflows",
+    snippet: "Convenient common workflows",
+  },
+  {
+    id: "query-to-edit-handoff",
+    snippet: "query-to-edit handoff",
+  },
+  {
+    id: "interactive-accessibility-command",
+    snippet: "npm run test:interactive-accessibility",
+  },
+  {
+    id: "interactive-accessibility-script",
+    snippet: "verify-interactive-accessibility.ts",
+  },
+  {
+    id: "interactive-accessibility-report",
+    snippet: "interactive-accessibility-report.json",
+  },
+  {
+    id: "test-evidence-integrity-command",
+    snippet: "npm run test:test-evidence-integrity",
+  },
+  {
+    id: "test-evidence-integrity-report",
+    snippet: "test-evidence-integrity-report.json",
+  },
+  {
+    id: "pattern-sufficiency-workflow",
+    snippet: "Check whether inventory is sufficient for a pattern",
+  },
+  {
+    id: "pattern-missing-total",
+    snippet: "total missing bead count",
+  },
+  {
+    id: "disabled-state-command",
+    snippet: "npm run test:disabled-state-consistency",
+  },
+  {
+    id: "disabled-state-label",
+    snippet: "disabled-state consistency",
+  },
+  {
+    id: "disabled-state-report",
+    snippet: "disabled-state-consistency-report.json",
+  },
+  {
+    id: "text-input-disabled-command",
+    snippet: "npm run test:text-input-disabled-consistency",
+  },
+  {
+    id: "text-input-disabled-script",
+    snippet: "verify-text-input-disabled-consistency.ts",
+  },
+  {
+    id: "text-input-disabled-report",
+    snippet: "text-input-disabled-consistency-report.json",
+  },
+  {
+    id: "web-ui-run-size",
+    snippet: "24 total passed tests",
+  },
+  {
+    id: "downloaded-pattern-coverage",
+    snippet: "Use downloaded pattern test cases",
+  },
+  {
+    id: "downloaded-pattern-fixture",
+    snippet: "pixelbeads-cute-cat.webp",
+  },
+  {
+    id: "native-picker-pending",
+    snippet: "native picker device test pending",
+  },
+  {
+    id: "native-screen-review-pending",
+    snippet: "native screen review is still pending",
+  },
+  {
+    id: "readiness-negative-candidate-guardrails",
+    snippet: "candidate-skeleton, apply/queue/readiness report path, copied-placeholder, invalid-JSON, symlink, directory",
+  },
+  {
+    id: "capture-manifest-guardrails",
+    snippet: "capture-manifest-incomplete, capture-artifact-file-missing",
+  },
+  {
+    id: "apply-rejection-guardrails",
+    snippet: "rejects the template, generated draft, candidate skeleton, live result file, symlink or directory candidates",
+  },
+  {
+    id: "initializer-overwrite-guardrails",
+    snippet: "initializer refuses to overwrite files, symlinks, or directories",
+  },
+  {
+    id: "invalid-apply-candidate-guardrails",
+    snippet: "invalid apply candidates, including symlink or directory paths",
+  },
+] as const;
+const expectedVerificationDocCommandSequences = [
+  {
+    id: "local-before-completion-audit",
+    snippet: "npm run test:local-audit\nnpm run test:completion-audit",
+  },
+] as const;
+const expectedVerificationDocStagedFixtures = [
+  "web-incomplete-backup.zip",
+  "web-missing-pattern-image-backup.zip",
+  "web-dirty-backup.zip",
+  "web-invalid-backup.zip",
+  "web-corrupt-manifest-backup.zip",
+  "web-missing-manifest-backup.zip",
+  "web-incompatible-backup.zip",
+] as const;
 const expectedWebUiRunTitles = [
   "inventory, query, patterns, data, and accounts render without layout regressions",
   "long inventory and pattern lists render in expandable windows",
@@ -12127,105 +12248,22 @@ assert(checklistSummary.commandCount >= checklistSummary.total, "completion chec
 assert.equal(localAuditReport.passed, true, "completion report local audit summary must stay green");
 assert.equal(localAuditReport.steps.length, expectedLocalAuditSteps.length, "completion report local audit step count must stay complete");
 
-assert(
-  /These items still need a device, simulator, or direct manual run before final completion/.test(verificationDoc),
-  "verification doc must keep explicit unfinished native/manual plan",
-);
-assert(/Convenient common workflows/.test(verificationDoc), "verification doc must include convenient workflow coverage");
-assert(/query-to-edit handoff/.test(verificationDoc), "verification doc must describe query-to-edit workflow evidence");
-assert(
-  /npm run test:interactive-accessibility/.test(verificationDoc) &&
-    /verify-interactive-accessibility\.ts/.test(verificationDoc) &&
-    /interactive-accessibility-report\.json/.test(verificationDoc),
-  "verification doc must include interactive accessibility coverage",
-);
-assert(
-  /npm run test:test-evidence-integrity/.test(verificationDoc) &&
-    /test-evidence-integrity-report\.json/.test(verificationDoc),
-  "verification doc must include test evidence integrity coverage",
-);
-assert(/Check whether inventory is sufficient for a pattern/.test(verificationDoc), "verification doc must include pattern sufficiency coverage");
-assert(/total missing bead count/.test(verificationDoc), "verification doc must describe pattern missing-count evidence");
-assert(
-  /npm run test:disabled-state-consistency/.test(verificationDoc) &&
-    /disabled-state consistency/.test(verificationDoc) &&
-    /disabled-state-consistency-report\.json/.test(verificationDoc),
-  "verification doc must include disabled-state consistency coverage",
-);
-assert(
-  /npm run test:text-input-disabled-consistency/.test(verificationDoc) &&
-    /verify-text-input-disabled-consistency\.ts/.test(verificationDoc) &&
-    /text-input-disabled-consistency-report\.json/.test(verificationDoc),
-  "verification doc must include TextInput disabled-state consistency coverage",
-);
-assert(/24 total passed tests/.test(verificationDoc), "verification doc must describe the current Web UI run matrix size");
-assert(/Use downloaded pattern test cases/.test(verificationDoc), "verification doc must include downloaded pattern fixture coverage");
-assert(/pixelbeads-cute-cat\.webp/.test(verificationDoc), "verification doc must name the downloaded Pixelbeads fixture");
-assert(
-  /npm run test:local-audit\s+npm run test:completion-audit/.test(verificationDoc),
-  "verification doc must run local audit before the final completion audit",
-);
-assert(/native picker device test pending/.test(verificationDoc), "native picker pending status is missing");
-assert(/native screen review is still pending/.test(verificationDoc), "native screen review status is missing");
-assert(
-  /candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory/.test(
-    verificationDoc,
-  ) &&
-    /capture-manifest-incomplete, capture-artifact-file-missing/.test(verificationDoc) &&
-    /rejects the template, generated draft, candidate skeleton, live result file, symlink or directory candidates/.test(
-      verificationDoc,
-    ) &&
-    /initializer refuses to overwrite files, symlinks, or directories/.test(verificationDoc) &&
-    /invalid apply candidates, including symlink or directory paths/.test(verificationDoc),
-  "verification doc must describe current native manual result guardrail coverage",
-);
-assert(/docs\/test-cases\/ui\/web-incomplete-backup\.zip/.test(verificationDoc), "verification doc must list incomplete backup fixture");
-assert(
-  /web-incomplete-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
-  "verification doc must describe staging incomplete backup fixture",
-);
-assert(
-  /docs\/test-cases\/ui\/web-missing-pattern-image-backup\.zip/.test(verificationDoc),
-  "verification doc must list missing-pattern-image backup fixture",
-);
-assert(
-  /web-missing-pattern-image-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
-  "verification doc must describe staging missing-pattern-image backup fixture",
-);
-assert(/docs\/test-cases\/ui\/web-dirty-backup\.zip/.test(verificationDoc), "verification doc must list dirty backup fixture");
-assert(
-  /web-dirty-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
-  "verification doc must describe staging dirty backup fixture",
-);
-assert(/docs\/test-cases\/ui\/web-invalid-backup\.zip/.test(verificationDoc), "verification doc must list invalid backup fixture");
-assert(
-  /web-invalid-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
-  "verification doc must describe staging invalid backup fixture",
-);
-assert(
-  /docs\/test-cases\/ui\/web-corrupt-manifest-backup\.zip/.test(verificationDoc),
-  "verification doc must list corrupt-manifest backup fixture",
-);
-assert(
-  /web-corrupt-manifest-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
-  "verification doc must describe staging corrupt-manifest backup fixture",
-);
-assert(
-  /docs\/test-cases\/ui\/web-missing-manifest-backup\.zip/.test(verificationDoc),
-  "verification doc must list missing-manifest backup fixture",
-);
-assert(
-  /web-missing-manifest-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
-  "verification doc must describe staging missing-manifest backup fixture",
-);
-assert(
-  /docs\/test-cases\/ui\/web-incompatible-backup\.zip/.test(verificationDoc),
-  "verification doc must list incompatible backup fixture",
-);
-assert(
-  /web-incompatible-backup\.zip/.test(verificationDoc) && /\/sdcard\/Download\/bead-count-test-fixtures\//.test(verificationDoc),
-  "verification doc must describe staging incompatible backup fixture",
-);
+for (const { id, snippet } of expectedVerificationDocSnippets) {
+  assert(verificationDoc.includes(snippet), `verification doc is missing required snippet ${id}: ${snippet}`);
+}
+for (const { id, snippet } of expectedVerificationDocCommandSequences) {
+  assert(verificationDoc.includes(snippet), `verification doc is missing required command sequence ${id}`);
+}
+for (const fixture of expectedVerificationDocStagedFixtures) {
+  assert(
+    verificationDoc.includes(`docs/test-cases/ui/${fixture}`),
+    `verification doc must list staged native backup fixture: ${fixture}`,
+  );
+  assert(
+    verificationDoc.includes(fixture) && verificationDoc.includes("/sdcard/Download/bead-count-test-fixtures/"),
+    `verification doc must describe device staging for fixture: ${fixture}`,
+  );
+}
 assert(/busy/.test(appSource), "App busy labels are not discoverable in source");
 assert(/real downloaded WebP pattern imports/.test(webTestSource), "real WebP Web UI test is missing");
 assert(
