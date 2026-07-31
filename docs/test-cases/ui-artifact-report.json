@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T12:25:40.704Z",
+  "generatedAt": "2026-07-31T12:33:13.941Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "9a04caec419dd2af0ad725f64f99d4aea9909cb1b83d35c956f02ae119f267cd"
+      "sha256": "463fc90738e3ce2e38db497f776e509b9d78b7ddcc602a5a1f2d9d6dc26f7b15"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "9013127b4209f3deb69c2663446ea1868d91bbce80da5f43e7cc1e49eef25716"
+      "sha256": "bb2e41aa02e186cf3c35bf274cb3b03a5499dad132c1c40fa98284c5cac0cc4f"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 30987,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78358,
+      "bytes": 77509,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 125,
+      "checkedCount": 126,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 125,
+      "checkedCount": 126,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1497,6 +1497,7 @@
           "account creation exposes an explicit create-and-switch label",
           "account creation completion summarizes empty account totals",
           "account creation controls explain save busy state",
+          "account creation button is disabled while local persistence is pending",
           "new account name input is disabled during account creation save",
           "new account name clear button explains save busy state",
           "blank account creation keeps create action disabled with a reason label",

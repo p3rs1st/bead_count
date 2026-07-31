@@ -1536,6 +1536,7 @@ const expectedFeatureEntryEvidence = [
       "account creation exposes an explicit create-and-switch label",
       "account creation completion summarizes empty account totals",
       "account creation controls explain save busy state",
+      "account creation button is disabled while local persistence is pending",
       "new account name input is disabled during account creation save",
       "new account name clear button explains save busy state",
       "blank account creation keeps create action disabled with a reason label",

@@ -598,6 +598,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         reports: ["desktop-direct-actions-report.json", "mobile-direct-actions-report.json"],
         checkedItems: [
           "account creation and switch through UI",
+          "account creation button is disabled while local persistence is pending",
           "account creation completion summarizes empty account totals",
         ],
       },
@@ -1499,6 +1500,7 @@ const contracts: FeedbackContract[] = [
           "new account name clear notice confirms cleared pending name",
           "account creation completion summarizes empty account totals",
           "account creation controls explain save busy state",
+          "account creation button is disabled while local persistence is pending",
           "new account name input is disabled during account creation save",
           "new account name clear button explains save busy state",
           "account switch save failure keeps active account and transient inputs",
