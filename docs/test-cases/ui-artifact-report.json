@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T02:22:17.845Z",
+  "generatedAt": "2026-07-31T02:32:57.822Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "997e33be55d0fdacd55ffad43e10d5c025d2ab615ff837dc5abe82006d5fae13"
+      "sha256": "0d03693b3ff53b5b7ce9f65f58ec1fd1f270538ae6a1d8c4556beb26c8df6091"
     },
     {
       "file": "App.tsx",
-      "sha256": "cb8350d372370aec74caee6abc7b531d4860fbf37bbcd339fd673039a354ac92"
+      "sha256": "1c856b3dab9b723583caa440fbe7b99b62ddab0f8f4e9f800abf21204da49166"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e22e087d497b9d0fe1fc5bf13e77c936fbd3f77d1c2cf2aaf8ae876a763d07b4"
+      "sha256": "4b27a7b34890583e9f3d37435b0c7a69d2ea87c265891d6e7e93bd72097965f8"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31478,
+      "bytes": 31009,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126842,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81838,
+      "bytes": 83007,
       "width": 1081,
       "height": 1999
     },
@@ -215,7 +215,7 @@
       "file": "docs/test-cases/ui/desktop-account-management-report.json",
       "project": "desktop",
       "kind": "account-management-report",
-      "checkedCount": 45,
+      "checkedCount": 46,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -323,7 +323,7 @@
       "file": "docs/test-cases/ui/mobile-account-management-report.json",
       "project": "mobile",
       "kind": "account-management-report",
-      "checkedCount": 45,
+      "checkedCount": 46,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1499,6 +1499,7 @@
           "account list shows low-stock replenishment needs before account management",
           "account list shows target-reached low-stock accounts without zero replenishment copy",
           "active account card low-stock fill returns to inventory batch input",
+          "active account card low-stock fill explains global busy state",
           "account search narrows list by account name",
           "account search narrows list by inventory color",
           "account search narrows list by pattern name",

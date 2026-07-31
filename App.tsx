@@ -2337,7 +2337,7 @@ export default function App() {
           ? `低库存 ${accountLowStock.count} 色 · 补到 ${lowStockTarget} 个还需 ${accountLowStock.replenish} 个`
           : `低库存 ${accountLowStock.count} 色 · 均已达到补货目标`
         : '';
-      const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';
+      const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';
       const isAccountMainDisabled = isBusy;
       const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;
       const isAccountRenameDisabled = isBusy;

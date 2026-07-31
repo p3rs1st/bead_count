@@ -2185,6 +2185,27 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await page.getByLabel("临时账号 切换账号").click();
   await expect(operationNotice(page)).toContainText("账号已切换");
   await expect(page.getByText("临时账号 · 2 色 · 11 个")).toBeVisible();
+  const activeAccountLowStockFillButton = page.getByLabel("临时账号 从账号卡片填入低库存补货到批量输入");
+  await expect(activeAccountLowStockFillButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(activeAccountLowStockFillButton).toContainText("补货");
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
+  await page.getByLabel("备用账号 重命名").click();
+  const saveRenameAccountButton = page.getByRole("button", { name: "保存重命名账号" });
+  await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("忙碌备用");
+  await saveRenameAccountButton.click();
+  await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(activeAccountLowStockFillButton).toHaveAttribute("aria-disabled", "true");
+  await expect(activeAccountLowStockFillButton).toContainText("处理中");
+  await expect(operationNotice(page)).toContainText("账号已重命名");
+  await expect(operationNotice(page)).toContainText("备用账号 → 忙碌备用");
+  await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await page.getByLabel("忙碌备用 重命名").click();
+  await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("备用账号");
+  await saveRenameAccountButton.click();
+  await expect(operationNotice(page)).toContainText("账号已重命名");
+  await expect(operationNotice(page)).toContainText("忙碌备用 → 备用账号");
+  await expect(activeAccountLowStockFillButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(activeAccountLowStockFillButton).toContainText("补货");
   await page.getByLabel("临时账号 从账号卡片填入低库存补货到批量输入").click();
   await expect(page.getByText("拼豆库存", { exact: true })).toBeVisible();
   await expect(operationNotice(page)).toContainText("已生成补库存记录");
@@ -2241,10 +2262,8 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByText("主账号 · 2 色 · 180 个")).toBeVisible();
   await expect(page.getByLabel("备用账号 切换账号")).toHaveCount(1);
 
-  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("临时账号 重命名").click();
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("主账号");
-  const saveRenameAccountButton = page.getByRole("button", { name: "保存重命名账号" });
   await saveRenameAccountButton.click();
   await expect(operationNotice(page)).toContainText("无法重命名");
   await expect(operationNotice(page)).toContainText("已存在同名账号。");
@@ -2440,6 +2459,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account list shows low-stock replenishment needs before account management",
         "account list shows target-reached low-stock accounts without zero replenishment copy",
         "active account card low-stock fill returns to inventory batch input",
+        "active account card low-stock fill explains global busy state",
         "account search narrows list by account name",
         "account search narrows list by inventory color",
         "account search narrows list by pattern name",

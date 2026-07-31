@@ -1528,6 +1528,7 @@ const expectedFeatureEntryEvidence = [
       "account list shows low-stock replenishment needs before account management",
       "account list shows target-reached low-stock accounts without zero replenishment copy",
       "active account card low-stock fill returns to inventory batch input",
+      "active account card low-stock fill explains global busy state",
       "account search narrows list by account name",
       "account search narrows list by inventory color",
       "account search narrows list by pattern name",

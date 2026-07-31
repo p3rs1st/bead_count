@@ -234,6 +234,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account list shows low-stock replenishment needs before account management",
     "account list shows target-reached low-stock accounts without zero replenishment copy",
     "active account card low-stock fill returns to inventory batch input",
+    "active account card low-stock fill explains global busy state",
     "account search narrows list by account name",
     "account search narrows list by inventory color",
     "account search narrows list by pattern name",
@@ -1393,7 +1394,7 @@ const busyProtectedActionCoverage = [
     completionFeedback: "账号已创建",
     sourceChecks: [
       "const isAccountMainDisabled = isBusy;",
-      "const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';",
+      "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
       "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
       "const isAccountRenameDisabled = isBusy;",
       "const isAccountDeleteDisabled = isOnlyAccount || isBusy;",
@@ -1863,7 +1864,7 @@ const accountLowStockSummaryCoverage = {
   sourceChecks: [
     "accountLowStock.replenish > 0",
     "const accountLowStockText = accountLowStock.count",
-    "const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';",
+    "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
     "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
     "{accountLowStockText}",
     "{accountLowStockFillText}",
@@ -2129,6 +2130,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "account list shows low-stock replenishment needs before account management",
       "account list shows target-reached low-stock accounts without zero replenishment copy",
       "active account card low-stock fill returns to inventory batch input",
+      "active account card low-stock fill explains global busy state",
       "account search narrows list by account name",
       "account search narrows list by inventory color",
       "account search narrows list by pattern name",

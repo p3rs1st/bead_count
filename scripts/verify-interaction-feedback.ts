@@ -200,7 +200,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
     anchorSnippet: "accessibilityLabel={`${account.name} 从账号卡片填入低库存补货到批量输入`}",
     onPressSnippet: "onPress={fillLowStockToBatch}",
     handlerSnippets: [
-      "const accountLowStockFillText = accountLowStock.replenish > 0 ? '补货' : '无需补货';",
+      "const accountLowStockFillText = accountLowStock.replenish > 0 ? isBusy ? '处理中' : '补货' : '无需补货';",
       "const isAccountLowStockFillDisabled = accountLowStock.replenish <= 0 || isBusy;",
       "isActiveAccount && accountLowStock.count",
       "{accountLowStockFillText}",
@@ -215,6 +215,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
         checkedItems: [
           "account list shows low-stock replenishment needs before account management",
           "active account card low-stock fill returns to inventory batch input",
+          "active account card low-stock fill explains global busy state",
         ],
       },
     ],
