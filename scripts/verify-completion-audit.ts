@@ -226,18 +226,54 @@ const expectedPatternSummaryPerformanceSourceSnapshotFiles = [
   "App.tsx",
   "tests/web-ui.spec.ts",
 ] as const;
+const expectedPatternSummaryPerformanceMatrix = {
+  checkedSnippetCount: 250,
+  evidenceCounts: {
+    "inventory-count-map": 3,
+    "single-pattern-summary-pass": 4,
+    "active-account-summary-reuse": 4,
+    "active-pattern-filter-map-reuse": 18,
+    "account-list-summary-reuse": 5,
+    "behavior-pinned-by-web-tests": 4,
+    "precomputed-pattern-disabled-states": 3,
+    "synchronous-pattern-window-reset": 4,
+  },
+} as const;
 const expectedInventorySummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-inventory-summary-performance.ts",
   "App.tsx",
   "scripts/verify-ui-artifacts.ts",
   "scripts/verify-interaction-feedback.ts",
 ] as const;
+const expectedInventorySummaryPerformanceMatrix = {
+  checkedSnippetCount: 200,
+  evidenceCounts: {
+    "single-inventory-summary-pass": 7,
+    "mapped-inventory-preview-counts": 11,
+    "low-stock-action-reuse": 4,
+    "export-total-reuse": 3,
+    "verifier-contracts-updated": 2,
+    "precomputed-inventory-disabled-states": 3,
+    "synchronous-inventory-window-reset": 4,
+  },
+} as const;
 const expectedAccountSummaryPerformanceSourceSnapshotFiles = [
   "scripts/verify-account-summary-performance.ts",
   "App.tsx",
   "scripts/verify-pattern-summary-performance.ts",
   "tests/web-ui.spec.ts",
 ] as const;
+const expectedAccountSummaryPerformanceMatrix = {
+  checkedSnippetCount: 113,
+  evidenceCounts: {
+    "single-account-card-summary-helper": 3,
+    "memoized-account-card-summaries": 6,
+    "render-scan-regression-removed": 3,
+    "account-list-windowing": 7,
+    "pattern-verifier-updated": 2,
+    "synchronous-account-window-reset": 4,
+  },
+} as const;
 const expectedUiArtifactSourceSnapshotFiles = [
   "scripts/verify-ui-artifacts.ts",
   "App.tsx",
@@ -5032,9 +5068,15 @@ assert(
   patternSummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
   "pattern summary performance checks must include requirement text and evidence",
 );
-assert(
-  patternSummaryPerformanceReport.checkedSnippetCount >= 50,
-  "pattern summary performance report must pin the summary implementation with source snippets",
+assert.deepEqual(
+  {
+    checkedSnippetCount: patternSummaryPerformanceReport.checkedSnippetCount,
+    evidenceCounts: Object.fromEntries(
+      patternSummaryPerformanceReport.checks.map((check) => [check.id, check.evidence.length]),
+    ),
+  },
+  expectedPatternSummaryPerformanceMatrix,
+  "pattern summary performance matrix changed unexpectedly",
 );
 assert(
   /does not measure native frame timing or replace real-device responsiveness observation/.test(
@@ -5065,9 +5107,15 @@ assert(
   inventorySummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
   "inventory summary performance checks must include requirement text and evidence",
 );
-assert(
-  inventorySummaryPerformanceReport.checkedSnippetCount >= 30,
-  "inventory summary performance report must pin the inventory summary implementation with source snippets",
+assert.deepEqual(
+  {
+    checkedSnippetCount: inventorySummaryPerformanceReport.checkedSnippetCount,
+    evidenceCounts: Object.fromEntries(
+      inventorySummaryPerformanceReport.checks.map((check) => [check.id, check.evidence.length]),
+    ),
+  },
+  expectedInventorySummaryPerformanceMatrix,
+  "inventory summary performance matrix changed unexpectedly",
 );
 assert(
   /does not measure native frame timing or replace real-device responsiveness observation/.test(
@@ -5097,9 +5145,15 @@ assert(
   accountSummaryPerformanceReport.checks.every((check) => check.requirement.length > 0 && check.evidence.length > 0),
   "account summary performance checks must include requirement text and evidence",
 );
-assert(
-  accountSummaryPerformanceReport.checkedSnippetCount >= 20,
-  "account summary performance report must pin the account summary implementation with source snippets",
+assert.deepEqual(
+  {
+    checkedSnippetCount: accountSummaryPerformanceReport.checkedSnippetCount,
+    evidenceCounts: Object.fromEntries(
+      accountSummaryPerformanceReport.checks.map((check) => [check.id, check.evidence.length]),
+    ),
+  },
+  expectedAccountSummaryPerformanceMatrix,
+  "account summary performance matrix changed unexpectedly",
 );
 assert(
   /does not measure native frame timing or replace real-device responsiveness observation/.test(
