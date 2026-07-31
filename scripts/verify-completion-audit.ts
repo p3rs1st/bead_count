@@ -9858,8 +9858,25 @@ for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
   );
   const planCase = manualNativePlan.cases.find((manualCase) => manualCase.id === caseHandoff.id);
   assert(planCase, `${caseHandoff.id} handoff must match a manual plan case`);
-  assert(caseHandoff.requiredEvidenceCount >= 3, `${caseHandoff.id} handoff must keep concrete evidence requirements`);
-  assert(caseHandoff.draftEvidenceCount >= 4, `${caseHandoff.id} handoff must expose suggested draft evidence`);
+  const expectedCaseMatrix =
+    expectedNativeManualExecutionQueueCaseMatrix[caseHandoff.id as keyof typeof expectedNativeManualExecutionQueueCaseMatrix];
+  assert(expectedCaseMatrix, `${caseHandoff.id} handoff must have an expected case matrix`);
+  assert.equal(caseHandoff.category, expectedCaseMatrix.category, `${caseHandoff.id} handoff category changed unexpectedly`);
+  assert.equal(
+    caseHandoff.fixtureCount,
+    planCase.fixtures.length,
+    `${caseHandoff.id} handoff fixture count must match plan fixtures`,
+  );
+  assert.equal(
+    caseHandoff.requiredEvidenceCount,
+    expectedCaseMatrix.requiredEvidenceCount,
+    `${caseHandoff.id} handoff required evidence count changed unexpectedly`,
+  );
+  assert.equal(
+    caseHandoff.draftEvidenceCount,
+    expectedCaseMatrix.draftEvidenceCount,
+    `${caseHandoff.id} handoff draft evidence count changed unexpectedly`,
+  );
   assert.equal(
     caseHandoff.requiredEvidenceCount,
     planCase.requiredEvidence.length,
@@ -9886,9 +9903,15 @@ for (const caseHandoff of nativeManualHandoffReport.caseHandoff) {
     nativeCaseEvidenceCaptureReport.captureCommands[caseHandoff.id],
     `${caseHandoff.id} handoff capture commands must match case evidence capture report`,
   );
-  assert(
-    caseHandoff.draftCaptureCommands.length > 0,
-    `${caseHandoff.id} handoff must expose draft capture commands`,
+  assert.equal(
+    caseHandoff.captureCommands.length,
+    expectedCaseMatrix.captureCommandCount,
+    `${caseHandoff.id} handoff capture command count changed unexpectedly`,
+  );
+  assert.equal(
+    caseHandoff.draftCaptureCommands.length,
+    expectedCaseMatrix.captureCommandCount,
+    `${caseHandoff.id} handoff draft capture command count changed unexpectedly`,
   );
   assert.deepEqual(
     caseHandoff.captureCommands,
