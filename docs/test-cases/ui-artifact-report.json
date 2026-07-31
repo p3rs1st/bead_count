@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T06:32:53.755Z",
+  "generatedAt": "2026-07-31T06:43:03.727Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "6649630f3b0362313b8afe8f441a2ea04b50fd8b051ffd6691b65615a0fcb307"
+      "sha256": "a07a6c81b27cf205db0e6c0beda5443da6dbc958441ed075c7e5c1d90e44664c"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2f78a248a88b1fa0e9466898c04d8afe9c1397e48cbcc772a8bea0248ed6c917"
+      "sha256": "1a20485c54f7f301f5d7024d9da23408b9d0c984127a7fd643317f99f29a9b68"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31458,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 102,
+      "checkedCount": 103,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 102,
+      "checkedCount": 103,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1649,6 +1649,7 @@
           "pattern action and delete confirmation dialogs expose stable labels",
           "pattern detail modal exposes a stable label",
           "pattern detail and zoom entry points are disabled while local persistence is pending",
+          "pattern detail shortage fill explains global busy state",
           "available pattern action buttons show their active labels",
           "available pattern enables deduct and disables rollback",
           "pattern deduct completion summarizes affected colors and bead totals",

@@ -3805,11 +3805,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByLabel("取消图纸扣减").click();
   await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
   await expect(page.getByText("识别成功 · 色号栏 · 2 色 · 未扣减")).toBeVisible();
-  await page.getByLabel("库存充足图纸 明细").click();
+  await page.getByLabel("库存不足图纸 明细").click();
   await expect(page.getByLabel("图纸明细对话框")).toBeVisible();
   await expect(page.getByLabel("关闭图纸明细")).toContainText("关闭");
-  await expect(page.getByLabel("库存充足图纸 打开全屏")).toContainText("打开全屏");
-  await expect(page.getByLabel("M B2 / C F08 编辑库存")).toContainText("编辑");
+  await expect(page.getByLabel("库存不足图纸 从明细填入缺口到批量输入")).toContainText("补齐该图纸缺口");
+  await expect(page.getByLabel("库存不足图纸 打开全屏")).toContainText("打开全屏");
+  await expect(page.getByLabel("M C5 / C H07 编辑库存")).toContainText("编辑");
   await page.getByLabel("库存充足图纸 扣减").click({ force: true });
   await expect(page.getByLabel("图纸扣减对话框")).toBeVisible();
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
@@ -3842,10 +3843,12 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(deductButton).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("关闭图纸明细")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("关闭图纸明细")).toContainText("处理中");
-  await expect(page.getByLabel("库存充足图纸 打开全屏")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("库存充足图纸 打开全屏")).toContainText("处理中");
-  await expect(page.getByLabel("M B2 / C F08 编辑库存")).toHaveAttribute("aria-disabled", "true");
-  await expect(page.getByLabel("M B2 / C F08 编辑库存")).toContainText("处理中");
+  await expect(page.getByLabel("库存不足图纸 从明细填入缺口到批量输入")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存不足图纸 从明细填入缺口到批量输入")).toContainText("生成中");
+  await expect(page.getByLabel("库存不足图纸 打开全屏")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("库存不足图纸 打开全屏")).toContainText("处理中");
+  await expect(page.getByLabel("M C5 / C H07 编辑库存")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("M C5 / C H07 编辑库存")).toContainText("处理中");
   await expect(page.getByLabel("取消图纸扣减")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("取消图纸扣减")).toContainText("处理中");
   await expect(page.getByLabel("库存充足图纸 明细")).toHaveAttribute("aria-disabled", "true");
@@ -4210,6 +4213,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern deduct shows busy state while local persistence is pending",
         "pattern action cancel explains save busy state",
         "pattern detail and zoom entry points are disabled while local persistence is pending",
+        "pattern detail shortage fill explains global busy state",
         "available pattern action buttons explain global busy state",
         "available pattern action buttons show their active labels",
         "deducted pattern disables repeat deduct and rerun while enabling rollback",

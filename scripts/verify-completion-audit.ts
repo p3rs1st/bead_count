@@ -1663,6 +1663,7 @@ const expectedFeatureEntryEvidence = [
       "pattern action and delete confirmation dialogs expose stable labels",
       "pattern detail modal exposes a stable label",
       "pattern detail and zoom entry points are disabled while local persistence is pending",
+      "pattern detail shortage fill explains global busy state",
       "available pattern action buttons show their active labels",
       "available pattern enables deduct and disables rollback",
       "pattern deduct completion summarizes affected colors and bead totals",

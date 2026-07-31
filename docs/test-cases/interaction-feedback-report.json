@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T06:32:55.438Z",
+  "generatedAt": "2026-07-31T06:43:05.425Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "452cdc044da3818b5060f35702898b71496f1001bd0c568b79ca2a2e8e07c67b"
+      "sha256": "f6b5c94ffcd0926eb46092415e5e0b74e03113f68d0825f18ad696733164cff9"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "2f78a248a88b1fa0e9466898c04d8afe9c1397e48cbcc772a8bea0248ed6c917"
+      "sha256": "1a20485c54f7f301f5d7024d9da23408b9d0c984127a7fd643317f99f29a9b68"
     }
   ],
   "contracts": [
@@ -361,7 +361,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 152,
+      "sourceCheckCount": 153,
       "reportEvidence": [
         {
           "reports": [
@@ -404,6 +404,7 @@
             "pattern deduct shows busy state while local persistence is pending",
             "pattern action cancel explains save busy state",
             "pattern detail and zoom entry points are disabled while local persistence is pending",
+            "pattern detail shortage fill explains global busy state",
             "available pattern action buttons explain global busy state",
             "pattern rollback shows busy state while local persistence is pending",
             "pattern rollback cancel explains save busy state",
