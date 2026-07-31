@@ -3530,6 +3530,16 @@ const expectedDesignSystemPalette = {
   },
   accentFamilies: ["green", "blue", "red", "amber", "mixed"],
 } as const;
+const expectedDesignSystemStableDimensions = [
+  "inventory grid uses width, minWidth, and aspectRatio",
+  "pattern thumbnails use fixed width and height",
+  "buttons and tabs keep explicit minHeight touch targets",
+] as const;
+const expectedDesignSystemReadability = [
+  "inventory swatch text uses luminance-based text color",
+  "inventory swatch labels use one-line fitting text",
+  "desktop and mobile layout audit reports contain no issues",
+] as const;
 const nativeContractReport = JSON.parse(readText("docs/test-cases/native-contract-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   checkedCount: number;
@@ -6154,14 +6164,14 @@ assert.deepEqual(
   expectedDesignSystemPalette,
   "design system palette matrix changed unexpectedly",
 );
-assert(
-  designSystemReport.checks.stableDimensions.includes("inventory grid uses width, minWidth, and aspectRatio") &&
-    designSystemReport.checks.stableDimensions.includes("buttons and tabs keep explicit minHeight touch targets"),
+assert.deepEqual(
+  designSystemReport.checks.stableDimensions,
+  [...expectedDesignSystemStableDimensions],
   "design system stable-dimension checks changed unexpectedly",
 );
-assert(
-  designSystemReport.checks.readability.includes("inventory swatch text uses luminance-based text color") &&
-    designSystemReport.checks.readability.includes("desktop and mobile layout audit reports contain no issues"),
+assert.deepEqual(
+  designSystemReport.checks.readability,
+  [...expectedDesignSystemReadability],
   "design system readability checks changed unexpectedly",
 );
 assert.deepEqual(
