@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-31T22:03:24.080Z",
+  "generatedAt": "2026-07-31T22:10:56.603Z",
   "passed": true,
   "sourceSnapshots": [
     {
@@ -48,7 +48,7 @@
     },
     {
       "file": "src/lib/storage.ts",
-      "sha256": "821bee53a4b5c0a09107a055ff903f3018176eecf0dc1fb0319c971c84e6e34e"
+      "sha256": "0c6967e9d6065abdc6b078883f34772cb75bbe5069c2a08a73399e92adfb2067"
     },
     {
       "file": "src/lib/types.ts",
@@ -58,61 +58,61 @@
   "exports": [
     {
       "platform": "android",
-      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-HoK8Bn",
-      "startedAt": "2026-07-31T22:03:09.728Z",
-      "finishedAt": "2026-07-31T22:03:16.896Z",
+      "command": "npx expo export --platform android --output-dir /tmp/bead-count-native-android-bundle-9yaVCG",
+      "startedAt": "2026-07-31T22:10:42.181Z",
+      "finishedAt": "2026-07-31T22:10:49.327Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-android-bundle-HoK8Bn",
+      "outputDir": "/tmp/bead-count-native-android-bundle-9yaVCG",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/android/index-f30ce913c63d9ef42a854f147ac460e7.hbc",
+        "bundle": "_expo/static/js/android/index-49b0d8f9bf3c710065dfba68cd990cf5.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/android/index-f30ce913c63d9ef42a854f147ac460e7.hbc",
-        "bytes": 3335524
+        "file": "_expo/static/js/android/index-49b0d8f9bf3c710065dfba68cd990cf5.hbc",
+        "bytes": 3335722
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "Android Bundled 6060ms index.ts (620 modules)",
+        "Android Bundled 6032ms index.ts (620 modules)",
         "› android bundles (1):",
-        "_expo/static/js/android/index-f30ce913c63d9ef42a854f147ac460e7.hbc (3.3MB)",
+        "_expo/static/js/android/index-49b0d8f9bf3c710065dfba68cd990cf5.hbc (3.3MB)",
         "› Files (1):",
         "metadata.json (150B)",
-        "Exported: /tmp/bead-count-native-android-bundle-HoK8Bn"
+        "Exported: /tmp/bead-count-native-android-bundle-9yaVCG"
       ],
       "stderrTail": []
     },
     {
       "platform": "ios",
-      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-xYrgjL",
-      "startedAt": "2026-07-31T22:03:16.897Z",
-      "finishedAt": "2026-07-31T22:03:24.079Z",
+      "command": "npx expo export --platform ios --output-dir /tmp/bead-count-native-ios-bundle-pqaAoI",
+      "startedAt": "2026-07-31T22:10:49.329Z",
+      "finishedAt": "2026-07-31T22:10:56.602Z",
       "exitCode": 0,
       "signal": null,
-      "outputDir": "/tmp/bead-count-native-ios-bundle-xYrgjL",
+      "outputDir": "/tmp/bead-count-native-ios-bundle-pqaAoI",
       "outputDirRemovedAfterVerification": true,
       "metadata": {
         "version": 0,
         "bundler": "metro",
-        "bundle": "_expo/static/js/ios/index-9e348db488f35dd6b45ffa4b012ff3e6.hbc",
+        "bundle": "_expo/static/js/ios/index-4e1f9d4ae97a78826f95591d6f6cf683.hbc",
         "assetCount": 0
       },
       "bundle": {
-        "file": "_expo/static/js/ios/index-9e348db488f35dd6b45ffa4b012ff3e6.hbc",
-        "bytes": 3329717
+        "file": "_expo/static/js/ios/index-4e1f9d4ae97a78826f95591d6f6cf683.hbc",
+        "bytes": 3329906
       },
       "stdoutTail": [
         "Starting Metro Bundler",
-        "iOS Bundled 6046ms index.ts (622 modules)",
+        "iOS Bundled 6184ms index.ts (622 modules)",
         "› ios bundles (1):",
-        "_expo/static/js/ios/index-9e348db488f35dd6b45ffa4b012ff3e6.hbc (3.3MB)",
+        "_expo/static/js/ios/index-4e1f9d4ae97a78826f95591d6f6cf683.hbc (3.3MB)",
         "› Files (1):",
         "metadata.json (142B)",
-        "Exported: /tmp/bead-count-native-ios-bundle-xYrgjL"
+        "Exported: /tmp/bead-count-native-ios-bundle-pqaAoI"
       ],
       "stderrTail": []
     }

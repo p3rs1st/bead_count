@@ -7,6 +7,13 @@ const storageNormalizeYieldInterval = 10;
 const waitForStorageNormalizeYield = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const loadFileSystem = () => import("expo-file-system/legacy");
+const writableFileRoot = (FileSystem: Awaited<ReturnType<typeof loadFileSystem>>) => {
+  const root = FileSystem.cacheDirectory ?? FileSystem.documentDirectory;
+  if (!root) {
+    throw new Error("当前设备没有可写文件目录，请稍后重试或换用支持文件存储的设备。");
+  }
+  return root;
+};
 type LoadStateOptions = {
   onRecover?: (error: unknown) => void;
 };
@@ -148,7 +155,7 @@ export const readFileAsBase64 = async (uri: string) => {
 
 export const writeTextFile = async (fileName: string, text: string) => {
   const FileSystem = await loadFileSystem();
-  const target = `${FileSystem.cacheDirectory ?? FileSystem.documentDirectory}${fileName}`;
+  const target = `${writableFileRoot(FileSystem)}${fileName}`;
   await FileSystem.writeAsStringAsync(target, text, {
     encoding: FileSystem.EncodingType.UTF8,
   });
@@ -157,7 +164,7 @@ export const writeTextFile = async (fileName: string, text: string) => {
 
 export const writeBase64File = async (fileName: string, base64: string) => {
   const FileSystem = await loadFileSystem();
-  const target = `${FileSystem.cacheDirectory ?? FileSystem.documentDirectory}${fileName}`;
+  const target = `${writableFileRoot(FileSystem)}${fileName}`;
   await FileSystem.writeAsStringAsync(target, base64, {
     encoding: FileSystem.EncodingType.Base64,
   });

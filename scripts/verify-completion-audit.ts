@@ -601,7 +601,7 @@ const expectedNativeContractChecks = [
   {
     name: "startup defers Expo FileSystem",
     file: "src/lib/storage.ts",
-    assertion: "Account state helpers can load without a top-level expo-file-system import and normalize large persisted state with cooperative yields",
+    assertion: "Account state helpers can load without a top-level expo-file-system import, normalize large persisted state with cooperative yields, and fail clearly when no writable native file directory exists",
     pass: true,
   },
   {
@@ -846,6 +846,7 @@ const expectedLocalAuditSteps = [
   { id: "native-manual-handoff", command: "npm run test:native-manual-handoff" },
   { id: "native-manual-execution-queue", command: "npm run test:native-manual-execution-queue" },
   { id: "native-result-apply-final-noop", command: "npm run test:native-result-apply" },
+  { id: "native-result-apply-final-negative", command: "npm run test:native-result-apply-negative" },
   { id: "native-result-readiness-negative", command: "npm run test:native-result-readiness-negative" },
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },

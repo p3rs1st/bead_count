@@ -46,9 +46,13 @@ const checks = [
   {
     name: "startup defers Expo FileSystem",
     file: "src/lib/storage.ts",
-    assertion: "Account state helpers can load without a top-level expo-file-system import and normalize large persisted state with cooperative yields",
+    assertion: "Account state helpers can load without a top-level expo-file-system import, normalize large persisted state with cooperative yields, and fail clearly when no writable native file directory exists",
     pass: !/import \* as FileSystem from ['"]expo-file-system\/legacy['"]/.test(storageSource) &&
       /const loadFileSystem = \(\) => import\(['"]expo-file-system\/legacy['"]\)/.test(storageSource) &&
+      /const writableFileRoot = \(FileSystem: Awaited<ReturnType<typeof loadFileSystem>>\) =>/.test(storageSource) &&
+      /throw new Error\("当前设备没有可写文件目录，请稍后重试或换用支持文件存储的设备。"\)/.test(storageSource) &&
+      /writeTextFile[\s\S]*?const target = `\$\{writableFileRoot\(FileSystem\)\}\$\{fileName\}`/.test(storageSource) &&
+      /writeBase64File[\s\S]*?const target = `\$\{writableFileRoot\(FileSystem\)\}\$\{fileName\}`/.test(storageSource) &&
       /const waitForStorageNormalizeYield = \(\) => new Promise<void>\(\(resolve\) => setTimeout\(resolve, 0\)\)/.test(storageSource) &&
       /normalizeAppStateResponsive[\s\S]*?storageNormalizeYieldInterval[\s\S]*?await waitForStorageNormalizeYield\(\)/.test(storageSource) &&
       /inventory: await sanitizeInventoryResponsive\(rawInventory\)/.test(storageSource) &&
