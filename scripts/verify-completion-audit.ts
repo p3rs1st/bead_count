@@ -405,6 +405,20 @@ const expectedInteractiveAccessibilitySourceSnapshotFiles = [
 const expectedTestEvidenceIntegritySourceSnapshotFiles = [
   "scripts/verify-test-evidence-integrity.ts",
 ] as const;
+const expectedTestEvidenceCountsByExtension = {
+  ".err": 10,
+  ".jpg": 7,
+  ".json": 77,
+  ".log": 8,
+  ".md": 2,
+  ".pid": 8,
+  ".png": 28,
+  ".sh": 1,
+  ".txt": 180,
+  ".webp": 1,
+  ".xlsx": 3,
+  ".zip": 8,
+} as const;
 const expectedDisabledStateConsistencySourceSnapshotFiles = [
   "scripts/verify-disabled-state-consistency.ts",
   "App.tsx",
@@ -5009,19 +5023,22 @@ assertSourceSnapshotsCurrent(
   testEvidenceIntegrityReport.sourceSnapshots,
   expectedTestEvidenceIntegritySourceSnapshotFiles,
 );
-assert(testEvidenceIntegrityReport.fileCount >= 300, "test evidence integrity report must cover broad saved evidence");
+assert.equal(
+  testEvidenceIntegrityReport.fileCount,
+  Object.values(expectedTestEvidenceCountsByExtension).reduce((total, count) => total + count, 0),
+  "test evidence integrity report file count changed unexpectedly",
+);
 assert.equal(
   testEvidenceIntegrityReport.fileCount,
   testEvidenceIntegrityReport.files.length,
   "test evidence integrity report file count must match listed files",
 );
 assert(testEvidenceIntegrityReport.totalBytes > 0, "test evidence integrity report must include total bytes");
-assert((testEvidenceIntegrityReport.countsByExtension[".json"] ?? 0) >= 60, "test evidence integrity report must cover JSON reports");
-assert((testEvidenceIntegrityReport.countsByExtension[".png"] ?? 0) >= 20, "test evidence integrity report must cover screenshots");
-assert((testEvidenceIntegrityReport.countsByExtension[".zip"] ?? 0) >= 8, "test evidence integrity report must cover backup ZIP fixtures");
-assert((testEvidenceIntegrityReport.countsByExtension[".xlsx"] ?? 0) >= 3, "test evidence integrity report must cover Excel fixtures");
-assert((testEvidenceIntegrityReport.countsByExtension[".jpg"] ?? 0) >= 6, "test evidence integrity report must cover generated JPG pattern fixtures");
-assert((testEvidenceIntegrityReport.countsByExtension[".webp"] ?? 0) >= 1, "test evidence integrity report must cover downloaded WebP fixture");
+assert.deepEqual(
+  testEvidenceIntegrityReport.countsByExtension,
+  expectedTestEvidenceCountsByExtension,
+  "test evidence integrity report extension matrix changed unexpectedly",
+);
 const actualAllowedEmptyEvidenceFiles = testEvidenceIntegrityReport.files
   .filter((file) => file.allowedEmpty)
   .map((file) => file.file)
