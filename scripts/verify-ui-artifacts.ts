@@ -280,6 +280,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "account delete save failure keeps confirmation open and restores account list",
     "account delete save failure preserves active account data snapshot",
     "account delete controls recover after save failure",
+    "account delete cancel works after save failure",
     "account delete confirmation dialog exposes a stable label",
     "account delete shows busy state while local persistence is pending",
     "account delete confirm button is disabled while local persistence is pending",
@@ -751,6 +752,7 @@ const completionNoticeCoverage = [
       "account delete save failure keeps confirmation open and restores account list",
       "account delete save failure preserves active account data snapshot",
       "account delete controls recover after save failure",
+      "account delete cancel works after save failure",
     ],
   },
   {
@@ -2350,6 +2352,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "account delete save failure keeps confirmation open and restores account list",
       "account delete save failure preserves active account data snapshot",
       "account delete controls recover after save failure",
+      "account delete cancel works after save failure",
       "active account delete switches to a remaining account",
       "last remaining account delete explains why it is disabled and labels the retained account",
       "account delete shows busy state while local persistence is pending",

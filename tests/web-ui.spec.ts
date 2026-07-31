@@ -2507,6 +2507,11 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
     (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem?.();
     delete (window as typeof window & { __restoreBeadCountSetItem?: () => void }).__restoreBeadCountSetItem;
   });
+  await page.getByLabel("取消删除账号").click();
+  await expect(page.getByLabel("删除账号确认对话框")).toHaveCount(0);
+  await expect(page.getByLabel("旅行备用 切换账号")).toBeVisible();
+  await page.getByLabel("旅行备用 删除").click();
+  await expect(page.getByLabel("删除账号确认对话框")).toBeVisible();
   await page.getByLabel("确认删除账号").click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
   await expect(page.getByLabel("确认删除账号")).toHaveAttribute("aria-disabled", "true");
@@ -2598,6 +2603,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account delete save failure keeps confirmation open and restores account list",
         "account delete save failure preserves active account data snapshot",
         "account delete controls recover after save failure",
+        "account delete cancel works after save failure",
         "account delete confirmation dialog exposes a stable label",
         "account delete shows busy state while local persistence is pending",
         "account delete confirm button is disabled while local persistence is pending",
