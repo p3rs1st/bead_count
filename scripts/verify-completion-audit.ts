@@ -168,6 +168,20 @@ const expectedUiReportIds = expectedUiProjects.flatMap((project) =>
   expectedUiReportKinds.map((reportKind) => `${project}-${reportKind}`),
 );
 const uiArtifactMatrixEvidence = `docs/test-cases/ui-artifact-report.json validates ${expectedUiScreenshotIds.length} desktop/mobile screenshots and ${expectedUiReportIds.length} reports`;
+const expectedUiFixtureMatrix = [
+  { file: "docs/test-cases/ui/web-import-deltas.xlsx", bytes: 16224 },
+  { file: "docs/test-cases/ui/web-missing-amount-deltas.xlsx", bytes: 16333 },
+  { file: "docs/test-cases/ui/web-empty-deltas.xlsx", bytes: 15909 },
+  { file: "docs/test-cases/ui/web-import-backup.zip", bytes: 112594 },
+  { file: "docs/test-cases/ui/web-dirty-backup.zip", bytes: 225035 },
+  { file: "docs/test-cases/ui/web-missing-pattern-image-backup.zip", bytes: 1298 },
+  { file: "docs/test-cases/ui/web-invalid-backup.zip", bytes: 16 },
+  { file: "docs/test-cases/ui/web-corrupt-manifest-backup.zip", bytes: 157 },
+  { file: "docs/test-cases/ui/web-missing-manifest-backup.zip", bytes: 141 },
+  { file: "docs/test-cases/ui/web-incompatible-backup.zip", bytes: 236 },
+  { file: "docs/test-cases/ui/web-incomplete-backup.zip", bytes: 239 },
+  { file: "docs/test-cases/ui/invalid-pattern.txt", bytes: 12 },
+] as const;
 const expectedInteractiveAccessibilityCounts = {
   Pressable: 67,
   TextInput: 12,
@@ -5744,57 +5758,10 @@ assert(
     uiArtifactReport.assertions.includes("web invalid pattern fixture exists and is non-empty"),
   "UI artifact report must keep structured interaction assertions",
 );
-assert(
-  uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/invalid-pattern.txt" && fixture.bytes > 0),
-  "UI artifact report must record invalid pattern fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-empty-deltas.xlsx" && fixture.bytes > 0),
-  "UI artifact report must record empty Excel fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some(
-    (fixture) => fixture.file === "docs/test-cases/ui/web-missing-amount-deltas.xlsx" && fixture.bytes > 0,
-  ),
-  "UI artifact report must record missing-amount Excel fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-invalid-backup.zip" && fixture.bytes > 0),
-  "UI artifact report must record invalid backup fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some(
-    (fixture) => fixture.file === "docs/test-cases/ui/web-corrupt-manifest-backup.zip" && fixture.bytes > 0,
-  ),
-  "UI artifact report must record corrupt manifest backup fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some(
-    (fixture) => fixture.file === "docs/test-cases/ui/web-missing-manifest-backup.zip" && fixture.bytes > 0,
-  ),
-  "UI artifact report must record missing manifest backup fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some(
-    (fixture) => fixture.file === "docs/test-cases/ui/web-incompatible-backup.zip" && fixture.bytes > 0,
-  ),
-  "UI artifact report must record incompatible backup fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some(
-    (fixture) => fixture.file === "docs/test-cases/ui/web-incomplete-backup.zip" && fixture.bytes > 0,
-  ),
-  "UI artifact report must record incomplete backup fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some((fixture) => fixture.file === "docs/test-cases/ui/web-dirty-backup.zip" && fixture.bytes > 0),
-  "UI artifact report must record dirty backup fixture",
-);
-assert(
-  uiArtifactReport.fixtures.some(
-    (fixture) => fixture.file === "docs/test-cases/ui/web-missing-pattern-image-backup.zip" && fixture.bytes > 0,
-  ),
-  "UI artifact report must record missing-pattern-image backup fixture",
+assert.deepEqual(
+  uiArtifactReport.fixtures,
+  [...expectedUiFixtureMatrix],
+  "UI artifact fixture matrix changed unexpectedly",
 );
 assert.deepEqual(
   actualVisualReviewScreenshotIds,
