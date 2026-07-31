@@ -44,6 +44,19 @@ const views = [
 ] as const;
 
 const expectedScreenshots = projects.flatMap((project) => views.map((view) => `${project}-${view}`));
+const expectedReviewEvidence = [
+  "docs/test-cases/ui-artifact-report.json",
+  "docs/test-cases/visual-review-report.json",
+  "docs/test-cases/ui/desktop-layout-audit-report.json",
+  "docs/test-cases/ui/mobile-layout-audit-report.json",
+] as const;
+const expectedReviewChecks = [
+  "visual hierarchy",
+  "desktop and mobile coverage",
+  "text fit and overlap",
+  "visual substance",
+  "workflow feedback",
+] as const;
 const reportKinds = [
   "report",
   "direct-actions-report",
@@ -79,8 +92,13 @@ assert(review.reviewedBy.length > 0, "web visual review is missing reviewedBy");
 assert(/Web-only visual review/.test(review.limitation), "web visual review limitation must stay explicit");
 assert(/does not replace native screen review/.test(review.limitation), "web visual review must not replace native review");
 assert.deepEqual([...review.screenshotsReviewed].sort(), [...expectedScreenshots].sort(), "web visual review screenshot matrix is incomplete");
+assert.deepEqual(review.evidence, [...expectedReviewEvidence], "web visual review evidence list changed unexpectedly");
+assert.deepEqual(
+  review.checks.map((check) => check.name),
+  [...expectedReviewChecks],
+  "web visual review check matrix changed unexpectedly",
+);
 assert.deepEqual(review.issues, [], "web visual review has unresolved issues");
-assert(review.checks.length >= 5, "web visual review must include review dimensions");
 assert.deepEqual(review.checks.filter((check) => check.status !== "passed"), [], "web visual review has failed checks");
 
 for (const screenshot of expectedScreenshots) {
@@ -135,7 +153,9 @@ const report = {
     reviewedAt: review.reviewedAt,
     reviewedBy: review.reviewedBy,
     screenshotCount: review.screenshotsReviewed.length,
+    evidenceCount: review.evidence.length,
     checkCount: review.checks.length,
+    checkNames: review.checks.map((check) => check.name),
     issueCount: review.issues.length,
   },
   verifiedEvidence: {

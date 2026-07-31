@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T19:41:43.677Z",
+  "generatedAt": "2026-07-31T19:45:56.912Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-web-visual-review.ts",
-      "sha256": "cb1d3455d0a892a34d46b97575335eb7b78a021cf4087a8b5b5d0e177d575a19"
+      "sha256": "96fc02825e21eeeeb2b0e7f039f256aa785b043c108c9713ab88e674e1dcb963"
     },
     {
       "file": "docs/test-cases/web-visual-review.json",
@@ -12,11 +12,11 @@
     },
     {
       "file": "docs/test-cases/ui-artifact-report.json",
-      "sha256": "d561169a1a7bd2cf2822c3be4236a09675a6779cbcbe2ab902b7f321a162cb7b"
+      "sha256": "74c2de8fe39e76eb48dbfc4293c94d7d6e5feccc86abe3b0b7276242dd2de7a3"
     },
     {
       "file": "docs/test-cases/visual-review-report.json",
-      "sha256": "9b148924aef6df170751387c43564615f936f15dbc8fe5ca74192065df4bda82"
+      "sha256": "9fe153c594189a139c1e60f9e23ffc8ff5872c02e31f07f6fda62b9079c528c7"
     },
     {
       "file": "docs/test-cases/ui/desktop-layout-audit-report.json",
@@ -33,7 +33,15 @@
     "reviewedAt": "2026-07-27T11:51:00Z",
     "reviewedBy": "TRAE CLI",
     "screenshotCount": 20,
+    "evidenceCount": 4,
     "checkCount": 5,
+    "checkNames": [
+      "visual hierarchy",
+      "desktop and mobile coverage",
+      "text fit and overlap",
+      "visual substance",
+      "workflow feedback"
+    ],
     "issueCount": 0
   },
   "verifiedEvidence": {

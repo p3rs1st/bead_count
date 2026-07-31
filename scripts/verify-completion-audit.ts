@@ -2599,7 +2599,9 @@ const webVisualReviewReport = JSON.parse(readText("docs/test-cases/web-visual-re
   review: {
     status: string;
     screenshotCount: number;
+    evidenceCount: number;
     checkCount: number;
+    checkNames: string[];
     issueCount: number;
   };
   verifiedEvidence: {
@@ -2610,6 +2612,13 @@ const webVisualReviewReport = JSON.parse(readText("docs/test-cases/web-visual-re
   };
   limitation: string;
 };
+const expectedWebVisualReviewChecks = [
+  "visual hierarchy",
+  "desktop and mobile coverage",
+  "text fit and overlap",
+  "visual substance",
+  "workflow feedback",
+] as const;
 const interactionFeedbackReport = JSON.parse(readText("docs/test-cases/interaction-feedback-report.json")) as {
   passed: boolean;
   sourceSnapshots: SourceSnapshot[];
@@ -5653,7 +5662,17 @@ assert.equal(
   expectedUiScreenshotIds.length,
   "web visual review must cover all saved screenshots",
 );
-assert(webVisualReviewReport.review.checkCount >= 5, "web visual review must cover review dimensions");
+assert.equal(webVisualReviewReport.review.evidenceCount, 4, "web visual review evidence count changed unexpectedly");
+assert.equal(
+  webVisualReviewReport.review.checkCount,
+  expectedWebVisualReviewChecks.length,
+  "web visual review check count changed unexpectedly",
+);
+assert.deepEqual(
+  webVisualReviewReport.review.checkNames,
+  [...expectedWebVisualReviewChecks],
+  "web visual review check matrix changed unexpectedly",
+);
 assert.equal(webVisualReviewReport.review.issueCount, 0, "web visual review must not have unresolved issues");
 assert.equal(webVisualReviewReport.verifiedEvidence.desktopLayoutIssues, 0, "desktop layout issues remain");
 assert.equal(webVisualReviewReport.verifiedEvidence.mobileLayoutIssues, 0, "mobile layout issues remain");
