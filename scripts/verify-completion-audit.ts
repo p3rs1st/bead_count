@@ -803,6 +803,40 @@ const expectedNativeManualExecutionQueueCaseMatrix = {
     captureManifestMissingArtifactCount: 14,
   },
 } as const;
+const expectedNativeManualExecutionQueueTotals = Object.values(expectedNativeManualExecutionQueueCaseMatrix).reduce(
+  (totals, matrix) => ({
+    caseCount: totals.caseCount + 1,
+    missingEvidence: totals.missingEvidence + matrix.missingEvidenceCount,
+    missingRequiredEvidence: totals.missingRequiredEvidence + matrix.missingRequiredEvidenceCount,
+    missingRequiredSteps: totals.missingRequiredSteps + matrix.missingRequiredStepCount,
+    missingExpectedResults: totals.missingExpectedResults + matrix.missingExpectedResultCount,
+    missingRequiredOutcomeNotes: totals.missingRequiredOutcomeNotes + matrix.missingRequiredOutcomeNoteCount,
+    captureCommandCount: totals.captureCommandCount + matrix.captureCommandCount,
+    nextActionCount: totals.nextActionCount + 1,
+    captureManifestCommandCount: totals.captureManifestCommandCount + matrix.captureManifestCommandCount,
+    captureManifestReadyCommandCount: totals.captureManifestReadyCommandCount + matrix.captureManifestReadyCommandCount,
+    captureManifestNotReadyCommandCount: totals.captureManifestNotReadyCommandCount + matrix.captureManifestNotReadyCommandCount,
+    captureManifestExpectedArtifactCount: totals.captureManifestExpectedArtifactCount + matrix.captureManifestExpectedArtifactCount,
+    captureManifestPresentArtifactCount: totals.captureManifestPresentArtifactCount + matrix.captureManifestPresentArtifactCount,
+    captureManifestMissingArtifactCount: totals.captureManifestMissingArtifactCount + matrix.captureManifestMissingArtifactCount,
+  }),
+  {
+    caseCount: 0,
+    missingEvidence: 0,
+    missingRequiredEvidence: 0,
+    missingRequiredSteps: 0,
+    missingExpectedResults: 0,
+    missingRequiredOutcomeNotes: 0,
+    captureCommandCount: 0,
+    nextActionCount: 0,
+    captureManifestCommandCount: 0,
+    captureManifestReadyCommandCount: 0,
+    captureManifestNotReadyCommandCount: 0,
+    captureManifestExpectedArtifactCount: 0,
+    captureManifestPresentArtifactCount: 0,
+    captureManifestMissingArtifactCount: 0,
+  },
+);
 const expectedNativeDraftOutcomePromptPatterns: Record<(typeof expectedNativeDeviceCaseIds)[number], RegExp[]> = {
   "native-pattern-generated-grid": [/grid-color-count/i, /F2=40/, /B2=30/, /C5=15/, /busy state/i, /responsiveness/i],
   "native-pattern-downloaded-webp": [/WebP/, /picker/i, /success or failure/i, /no silent hang/i, /responsiveness/i],
@@ -7760,6 +7794,20 @@ assert.deepEqual(
   [...expectedNativeDeviceCaseIds],
   "native manual execution queue must preserve required case order",
 );
+assert.deepEqual(
+  nativeManualExecutionQueueReport.totals,
+  {
+    caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    missingEvidence: expectedNativeManualExecutionQueueTotals.missingEvidence,
+    missingRequiredEvidence: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
+    missingRequiredSteps: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
+    missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
+    missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
+    captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
+    nextActionCount: expectedNativeManualExecutionQueueTotals.nextActionCount,
+  },
+  "native manual execution queue totals changed unexpectedly",
+);
 assert.equal(
   nativeManualExecutionQueueReport.totals.caseCount,
   nativeManualEvidenceGapsReport.caseCount,
@@ -7830,6 +7878,27 @@ assert.equal(
   nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
   nativeManualCaptureManifestEntries.length,
   "native manual execution queue capture manifest summary command count must match manifest entries",
+);
+assert.deepEqual(
+  {
+    commandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
+    readyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.readyCommandCount,
+    notReadyCommandCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.notReadyCommandCount,
+    expectedArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.expectedArtifactCount,
+    presentArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.presentArtifactCount,
+    missingArtifactCount: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
+    allCommandsReady: nativeManualExecutionQueueReport.captureEvidenceManifestSummary.allCommandsReady,
+  },
+  {
+    commandCount: expectedNativeManualExecutionQueueTotals.captureManifestCommandCount,
+    readyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
+    notReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestNotReadyCommandCount,
+    expectedArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestExpectedArtifactCount,
+    presentArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestPresentArtifactCount,
+    missingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
+    allCommandsReady: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount === 0,
+  },
+  "native manual execution queue capture manifest summary changed unexpectedly",
 );
 assert.equal(
   nativeManualExecutionQueueReport.captureEvidenceManifestSummary.commandCount,
@@ -7907,7 +7976,11 @@ assert.deepEqual(
   nativeManualNextCaseActions,
   "native manual execution queue next actions must match evidence gap next-case actions",
 );
-assert(nativeManualExecutionQueueReport.totals.captureCommandCount >= nativeManualExecutionQueueReport.caseQueue.length, "native manual execution queue must include capture commands");
+assert.equal(
+  nativeManualExecutionQueueReport.totals.captureCommandCount,
+  expectedNativeManualExecutionQueueTotals.captureCommandCount,
+  "native manual execution queue capture command total changed unexpectedly",
+);
 assert(
   nativeManualExecutionQueueReport.preparationCommands.includes("npm run test:native-device-evidence") &&
     nativeManualExecutionQueueReport.preparationCommands.includes("npm run test:native-manual-evidence-gaps"),
@@ -7967,6 +8040,31 @@ assert.equal(
   nativeManualExecutionQueueReport.executionChecklist.captureManifestMissingArtifactCount,
   nativeManualExecutionQueueReport.captureEvidenceManifestSummary.missingArtifactCount,
   "native manual execution queue checklist missing artifact count must match manifest summary",
+);
+assert.deepEqual(
+  {
+    caseCount: nativeManualExecutionQueueReport.executionChecklist.caseCount,
+    missingEvidence: nativeManualExecutionQueueReport.executionChecklist.missingEvidence,
+    missingRequiredEvidence: nativeManualExecutionQueueReport.executionChecklist.missingRequiredEvidence,
+    missingRequiredSteps: nativeManualExecutionQueueReport.executionChecklist.missingRequiredSteps,
+    missingExpectedResults: nativeManualExecutionQueueReport.executionChecklist.missingExpectedResults,
+    missingRequiredOutcomeNotes: nativeManualExecutionQueueReport.executionChecklist.missingRequiredOutcomeNotes,
+    captureCommandCount: nativeManualExecutionQueueReport.executionChecklist.captureCommandCount,
+    captureManifestReadyCommandCount: nativeManualExecutionQueueReport.executionChecklist.captureManifestReadyCommandCount,
+    captureManifestMissingArtifactCount: nativeManualExecutionQueueReport.executionChecklist.captureManifestMissingArtifactCount,
+  },
+  {
+    caseCount: expectedNativeManualExecutionQueueTotals.caseCount,
+    missingEvidence: expectedNativeManualExecutionQueueTotals.missingEvidence,
+    missingRequiredEvidence: expectedNativeManualExecutionQueueTotals.missingRequiredEvidence,
+    missingRequiredSteps: expectedNativeManualExecutionQueueTotals.missingRequiredSteps,
+    missingExpectedResults: expectedNativeManualExecutionQueueTotals.missingExpectedResults,
+    missingRequiredOutcomeNotes: expectedNativeManualExecutionQueueTotals.missingRequiredOutcomeNotes,
+    captureCommandCount: expectedNativeManualExecutionQueueTotals.captureCommandCount,
+    captureManifestReadyCommandCount: expectedNativeManualExecutionQueueTotals.captureManifestReadyCommandCount,
+    captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
+  },
+  "native manual execution queue checklist summary changed unexpectedly",
 );
 assert.equal(
   nativeManualExecutionQueueReport.executionChecklist.lineCount,
