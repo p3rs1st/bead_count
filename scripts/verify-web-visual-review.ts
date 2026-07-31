@@ -44,6 +44,21 @@ const views = [
 ] as const;
 
 const expectedScreenshots = projects.flatMap((project) => views.map((view) => `${project}-${view}`));
+const reportKinds = [
+  "report",
+  "direct-actions-report",
+  "account-management-report",
+  "excel-import-report",
+  "pattern-actions-report",
+  "pattern-import-report",
+  "pattern-rerun-report",
+  "real-pattern-import-report",
+  "backup-import-report",
+  "busy-interactions-report",
+  "persistence-report",
+  "layout-audit-report",
+] as const;
+const expectedReports = projects.flatMap((project) => reportKinds.map((reportKind) => `${project}-${reportKind}`));
 const sha256File = (relativePath: string) =>
   createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
 const buildSourceSnapshots = () =>
@@ -76,21 +91,33 @@ for (const evidence of review.evidence) {
 }
 
 const uiArtifactReport = readJson<{
-  screenshots: unknown[];
-  reports: unknown[];
+  screenshots: Array<{ project: string; view: string }>;
+  reports: Array<{ project: string; kind: string }>;
 }>(
   path.join(ARTIFACT_DIR, "ui-artifact-report.json"),
 );
 const visualReviewReport = readJson<{
-  screenshots: unknown[];
+  screenshots: Array<{ project: string; view: string }>;
   limitation: string;
 }>(path.join(ARTIFACT_DIR, "visual-review-report.json"));
 const desktopLayoutReport = readJson<{ issues: unknown[] }>(path.join(UI_DIR, "desktop-layout-audit-report.json"));
 const mobileLayoutReport = readJson<{ issues: unknown[] }>(path.join(UI_DIR, "mobile-layout-audit-report.json"));
 
-assert(uiArtifactReport.screenshots.length >= expectedScreenshots.length, "UI artifact report is missing screenshots");
-assert(uiArtifactReport.reports.length >= expectedScreenshots.length, "UI artifact report is missing reports");
-assert(visualReviewReport.screenshots.length >= expectedScreenshots.length, "automated visual review is missing screenshots");
+assert.deepEqual(
+  uiArtifactReport.screenshots.map((screenshot) => `${screenshot.project}-${screenshot.view}`).sort(),
+  [...expectedScreenshots].sort(),
+  "UI artifact report screenshot matrix changed unexpectedly",
+);
+assert.deepEqual(
+  uiArtifactReport.reports.map((reportArtifact) => `${reportArtifact.project}-${reportArtifact.kind}`).sort(),
+  [...expectedReports].sort(),
+  "UI artifact report matrix changed unexpectedly",
+);
+assert.deepEqual(
+  visualReviewReport.screenshots.map((screenshot) => `${screenshot.project}-${screenshot.view}`).sort(),
+  [...expectedScreenshots].sort(),
+  "automated visual review screenshot matrix changed unexpectedly",
+);
 assert(
   /does not replace final human visual judgment/.test(visualReviewReport.limitation),
   "automated visual review limitation must stay explicit",
