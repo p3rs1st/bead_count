@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T13:26:54.030Z",
+  "generatedAt": "2026-07-31T13:33:50.880Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "f984597dcb549318a284fba9660613b4be918264f587b06eb7c1cd10e9b1f625"
+      "sha256": "004d06855c0a5a7e680fc0c78f39bb11438ba09673995c7dad300317c0874fbf"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "b29f9204425aa0dd2fcf5c1d055534f2002fccde8cf316a98c9a904301338315"
+      "sha256": "ebbe9abc37acd9348c023342440b5aca75034e011c74629ca934a1019aa7c582"
     }
   ],
   "contracts": [
@@ -130,6 +130,7 @@
             "pattern detail close button explains global busy state during pattern save",
             "pattern detail inventory edit button is disabled while local persistence is pending",
             "pattern detail inventory edit button explains global busy state during pattern save",
+            "pattern detail shortage fill button is disabled while local persistence is pending",
             "pattern detail shortage fill button explains generation busy state during pattern save",
             "pattern rollback button explains global busy state during pattern save",
             "pattern export button explains global busy state during pattern save",
@@ -456,6 +457,7 @@
             "pattern detail close button explains global busy state during pattern save",
             "pattern detail inventory edit button is disabled while local persistence is pending",
             "pattern detail inventory edit button explains global busy state during pattern save",
+            "pattern detail shortage fill button is disabled while local persistence is pending",
             "pattern detail shortage fill button explains generation busy state during pattern save",
             "pattern rollback button explains global busy state during pattern save",
             "pattern export button explains global busy state during pattern save",
