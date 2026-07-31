@@ -1475,6 +1475,7 @@ const contracts: FeedbackContract[] = [
           "full backup export completion summarizes inventory and pattern totals",
           "full backup export download failure shows error notice and clears busy state",
           "full backup export download failure preserves active account data snapshot",
+          "full backup export button recovers after download failure",
         ],
       },
       {

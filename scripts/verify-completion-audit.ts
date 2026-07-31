@@ -997,6 +997,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "full backup export download failure shows error notice and clears busy state",
       "full backup export download failure preserves active account data snapshot",
+      "full backup export button recovers after download failure",
     ],
     reportCount: 2,
   },
@@ -1824,6 +1825,7 @@ const expectedFeatureEntryEvidence = [
       "full backup downloaded content contains account, inventory, pattern, and image",
       "full backup export completion summarizes inventory and pattern totals",
       "full backup export download failure shows error notice and clears busy state",
+      "full backup export button recovers after download failure",
       "pattern workbook downloaded content matches selected pattern beads",
       "pattern export completion summarizes exported colors and bead totals",
       "pattern export download failure shows error notice and clears busy state",
