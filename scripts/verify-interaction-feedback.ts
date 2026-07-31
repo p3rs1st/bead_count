@@ -672,6 +672,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
           "account delete shows busy state while local persistence is pending",
           "account delete confirm button is disabled while local persistence is pending",
           "account delete confirm button explains save busy state",
+          "account delete controls recover after save failure",
           "account delete completion summarizes removed account impact",
         ],
       },

@@ -2586,6 +2586,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
         "account delete cancel closes confirmation without deleting the account",
         "account delete save failure keeps confirmation open and restores account list",
         "account delete save failure preserves active account data snapshot",
+        "account delete controls recover after save failure",
         "account delete confirmation dialog exposes a stable label",
         "account delete shows busy state while local persistence is pending",
         "account delete confirm button is disabled while local persistence is pending",
