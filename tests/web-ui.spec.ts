@@ -1385,6 +1385,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(singleDeltaInput).toHaveValue("5");
   await expect(singleDeltaInput).toBeEditable();
+  await expect(page.getByLabel("应用单色库存")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("默认账号 · 1 色 · 25 个")).toBeVisible();
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeSingleInventorySaveFailure);
   await page.evaluate(() => {
@@ -2103,6 +2104,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "visible completion notice after inventory edit",
         "single inventory save failure keeps typed amount and restores inventory",
         "single inventory save failure preserves active account data snapshot",
+        "single inventory apply button recovers after save failure",
         "single inventory unmatched MARD clears stale COCO code",
         "single inventory unmatched COCO clears stale MARD code",
         "COCO-only single inventory add through UI",

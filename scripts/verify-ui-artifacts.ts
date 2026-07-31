@@ -115,6 +115,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
     "visible completion notice after inventory edit",
     "single inventory save failure keeps typed amount and restores inventory",
     "single inventory save failure preserves active account data snapshot",
+    "single inventory apply button recovers after save failure",
     "single inventory unmatched MARD clears stale COCO code",
     "single inventory unmatched COCO clears stale MARD code",
     "COCO-only single inventory add through UI",
@@ -642,6 +643,7 @@ const completionNoticeCoverage = [
     checkedItems: [
       "single inventory save failure keeps typed amount and restores inventory",
       "single inventory save failure preserves active account data snapshot",
+      "single inventory apply button recovers after save failure",
     ],
   },
   {
@@ -2178,6 +2180,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "single inventory clear closes pending color suggestions",
       "operation notice can be dismissed after feedback is read",
       "single inventory save failure keeps typed amount and restores inventory",
+      "single inventory apply button recovers after save failure",
       "single inventory unmatched MARD clears stale COCO code",
       "single inventory unmatched COCO clears stale MARD code",
       "batch inventory format hint explains per-row and shared quantities",

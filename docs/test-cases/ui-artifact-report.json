@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T14:49:09.794Z",
+  "generatedAt": "2026-07-31T14:56:04.370Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "98566c9a5896d71b596ce2a14a7ee9584272c0da9e8dea2d8301eea779434060"
+      "sha256": "e918e2e6bfc9ecd76823c33457170f6b17ff3aceb1fc9ab8be6c93341c8c8038"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "28fef5e6c89bcab99bae905f6c32ab58425793c57a19a851abb308608ce8bbe9"
+      "sha256": "f75056823e64e2b348930e757c17cdcf23d09141d13649e4a8156ce7d233ef72"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34197,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31458,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27205,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78358,
+      "bytes": 77509,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 127,
+      "checkedCount": 128,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 127,
+      "checkedCount": 128,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -492,7 +492,8 @@
         "reportCount": 2,
         "checkedItems": [
           "single inventory save failure keeps typed amount and restores inventory",
-          "single inventory save failure preserves active account data snapshot"
+          "single inventory save failure preserves active account data snapshot",
+          "single inventory apply button recovers after save failure"
         ]
       },
       {
@@ -1435,6 +1436,7 @@
           "single inventory clear closes pending color suggestions",
           "operation notice can be dismissed after feedback is read",
           "single inventory save failure keeps typed amount and restores inventory",
+          "single inventory apply button recovers after save failure",
           "single inventory unmatched MARD clears stale COCO code",
           "single inventory unmatched COCO clears stale MARD code",
           "batch inventory format hint explains per-row and shared quantities",

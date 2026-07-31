@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T14:49:11.500Z",
+  "generatedAt": "2026-07-31T14:56:06.073Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "b51f6c507287f08f7eb44bdfc5a0b8aef2554c3d985f95d25bfc822ae24ddd94"
+      "sha256": "fd7514c7de28f948def756c80051b51befc17215946b3adfdecd3009566edeba"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "28fef5e6c89bcab99bae905f6c32ab58425793c57a19a851abb308608ce8bbe9"
+      "sha256": "f75056823e64e2b348930e757c17cdcf23d09141d13649e4a8156ce7d233ef72"
     }
   ],
   "contracts": [
@@ -180,7 +180,7 @@
     {
       "id": "inventory-feedback",
       "requirement": "Single and batch inventory edits validate input, run under busy state, disable controls, and show success or error notices without mutating active account data on failed saves.",
-      "sourceCheckCount": 81,
+      "sourceCheckCount": 82,
       "reportEvidence": [
         {
           "reports": [
@@ -191,6 +191,7 @@
             "visible completion notice after inventory edit",
             "single inventory save failure keeps typed amount and restores inventory",
             "single inventory save failure preserves active account data snapshot",
+            "single inventory apply button recovers after save failure",
             "single inventory edit inputs can be cleared",
             "single inventory clear closes pending color suggestions",
             "batch inventory save failure keeps rows and restores inventory",
