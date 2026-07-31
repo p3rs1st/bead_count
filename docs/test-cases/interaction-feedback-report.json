@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T06:11:35.829Z",
+  "generatedAt": "2026-07-31T06:22:11.196Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "e50c3aec046f2c066f8df7a1b69399c9cd593cf099769470e587c7f53b3c5b0f"
+      "sha256": "26e2b22b84d2f5e0e89fd0092d695b1eca2fda80c0ab7b66708760eca7758682"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "08910e8a7ddfaaaf3265db9efe8d9c14b73e99c866b3a017fcb7666eb57f7d4e"
+      "sha256": "198eb641c1f73c170591556f33a1e4983ef5d4154185e111710ba4002eecc6cf"
     }
   ],
   "contracts": [
@@ -361,7 +361,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 148,
+      "sourceCheckCount": 150,
       "reportEvidence": [
         {
           "reports": [
@@ -428,6 +428,7 @@
             "account creation controls explain save busy state",
             "account switch save failure keeps active account and transient inputs",
             "account switch save failure preserves active account data snapshot",
+            "account switch controls explain save busy state",
             "account switch completion summarizes inventory and pattern totals",
             "account switch clears pending account rename editor",
             "account switch clears pending new-account name",

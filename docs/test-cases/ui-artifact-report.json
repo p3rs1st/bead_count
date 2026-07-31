@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T06:11:34.121Z",
+  "generatedAt": "2026-07-31T06:22:09.497Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "40d538415184a101308afe831d0f8edcc0d09cb87ada9c1e6a0a60ec41cd9fd4"
+      "sha256": "344ece0eade26ae41c5ba19921fe7933e1d7cb8e20c8598337493e33a213a375"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "08910e8a7ddfaaaf3265db9efe8d9c14b73e99c866b3a017fcb7666eb57f7d4e"
+      "sha256": "198eb641c1f73c170591556f33a1e4983ef5d4154185e111710ba4002eecc6cf"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31460,
+      "bytes": 31458,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27707,
+      "bytes": 27205,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 72386,
+      "bytes": 70298,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 464077,
+      "bytes": 456475,
       "width": 1081,
       "height": 1999
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 122,
+      "checkedCount": 123,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 122,
+      "checkedCount": 123,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1144,6 +1144,7 @@
           "reselecting the active account preserves transient inventory inputs",
           "account switch save failure keeps active account and transient inputs",
           "account switch controls expose current-account selected state",
+          "account switch controls explain save busy state",
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
           "account switch clears pending new-account name",
@@ -1465,6 +1466,7 @@
           "new account name clear notice confirms cleared pending name",
           "account switch save failure keeps active account and transient inputs",
           "account switch controls expose current-account selected state",
+          "account switch controls explain save busy state",
           "account switch completion summarizes inventory and pattern totals",
           "account switch clears pending account rename editor",
           "account switch clears pending new-account name",

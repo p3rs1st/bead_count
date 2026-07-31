@@ -2028,7 +2028,17 @@ test("single and batch inventory edits plus account creation work from UI contro
   await page.getByLabel("新账号 切换账号").click();
   await expect(page.getByText("新账号 · 0 色 · 0 个")).toBeVisible();
   await page.getByText("账号", { exact: true }).click();
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-save-delay-ms", "600"));
   await page.getByLabel("默认账号 切换账号").click();
+  await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("默认账号 当前账号，重新选择")).toContainText("处理中");
+  await expect(page.getByLabel("新账号 切换账号")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("新账号 切换账号")).toContainText("处理中");
+  await expect(operationNotice(page)).toContainText("账号已切换");
+  await expect(operationNotice(page)).toContainText("默认账号 · 3 色、45 个拼豆、1 张图纸、85 个图纸用量");
+  await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
+  await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
   await page.getByText("图纸", { exact: true }).click();
   await expect(page.getByRole("textbox", { name: "搜索图纸或色号" })).toHaveValue("");
   await expect(page.getByLabel("当前图纸筛选摘要")).toContainText("当前筛选：全部 · 1 张 · 总用量 85 个");
@@ -2193,6 +2203,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "account switch save failure keeps active account and transient inputs",
         "account switch save failure preserves active account data snapshot",
         "account switch controls expose current-account selected state",
+        "account switch controls explain save busy state",
         "account switch completion summarizes inventory and pattern totals",
         "account switch clears pending account rename editor",
         "account switch clears pending new-account name",
