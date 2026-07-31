@@ -2386,6 +2386,85 @@ const expectedInteractionFeedbackContractIds = [
   "account-backup-feedback",
   "export-and-pattern-action-feedback",
 ] as const;
+const expectedInteractionFeedbackContractEvidence = [
+  {
+    id: "startup-load-failure-feedback",
+    sourceCheckCount: 22,
+    reportEvidenceCount: 1,
+    reportCount: 2,
+    checkedItemCount: 7,
+  },
+  {
+    id: "busy-runner-contract",
+    sourceCheckCount: 158,
+    reportEvidenceCount: 1,
+    reportCount: 2,
+    checkedItemCount: 7,
+  },
+  {
+    id: "windowed-list-busy-label-feedback",
+    sourceCheckCount: 22,
+    reportEvidenceCount: 1,
+    reportCount: 2,
+    checkedItemCount: 1,
+  },
+  {
+    id: "notice-dismiss-feedback",
+    sourceCheckCount: 13,
+    reportEvidenceCount: 2,
+    reportCount: 4,
+    checkedItemCount: 3,
+  },
+  {
+    id: "modal-close-busy-guards",
+    sourceCheckCount: 12,
+    reportEvidenceCount: 2,
+    reportCount: 4,
+    checkedItemCount: 20,
+  },
+  {
+    id: "file-picker-cancel-feedback",
+    sourceCheckCount: 12,
+    reportEvidenceCount: 1,
+    reportCount: 2,
+    checkedItemCount: 7,
+  },
+  {
+    id: "inventory-feedback",
+    sourceCheckCount: 88,
+    reportEvidenceCount: 2,
+    reportCount: 4,
+    checkedItemCount: 58,
+  },
+  {
+    id: "excel-import-feedback",
+    sourceCheckCount: 20,
+    reportEvidenceCount: 2,
+    reportCount: 4,
+    checkedItemCount: 11,
+  },
+  {
+    id: "pattern-import-feedback",
+    sourceCheckCount: 35,
+    reportEvidenceCount: 3,
+    reportCount: 6,
+    checkedItemCount: 36,
+  },
+  {
+    id: "account-backup-feedback",
+    sourceCheckCount: 46,
+    reportEvidenceCount: 3,
+    reportCount: 6,
+    checkedItemCount: 32,
+  },
+  {
+    id: "export-and-pattern-action-feedback",
+    sourceCheckCount: 171,
+    reportEvidenceCount: 4,
+    reportCount: 8,
+    checkedItemCount: 119,
+  },
+] as const;
 const expectedLongActionEntryPointIds = [
   "single-inventory-apply",
   "batch-inventory-apply",
@@ -5359,14 +5438,21 @@ assert.deepEqual(
   [...expectedInteractionFeedbackContractIds],
   "interaction feedback contract list changed unexpectedly",
 );
+assert.deepEqual(
+  interactionFeedbackReport.contracts.map((contract) => ({
+    id: contract.id,
+    sourceCheckCount: contract.sourceCheckCount,
+    reportEvidenceCount: contract.reportEvidence.length,
+    reportCount: contract.reportEvidence.reduce((total, evidence) => total + evidence.reportCount, 0),
+    checkedItemCount: contract.reportEvidence.reduce((total, evidence) => total + evidence.checkedItems.length, 0),
+  })),
+  [...expectedInteractionFeedbackContractEvidence],
+  "interaction feedback contract evidence matrix changed unexpectedly",
+);
 for (const contract of interactionFeedbackReport.contracts) {
   assert(contract.requirement.length > 0, `${contract.id} must describe its feedback requirement`);
-  assert(contract.sourceCheckCount > 0, `${contract.id} must include source checks`);
-  assert(contract.reportEvidence.length > 0, `${contract.id} must include saved UI report evidence`);
   for (const evidence of contract.reportEvidence) {
     assert.equal(evidence.reportCount, evidence.reports.length, `${contract.id} report evidence count changed unexpectedly`);
-    assert(evidence.reports.length > 0, `${contract.id} must reference saved UI reports`);
-    assert(evidence.checkedItems.length > 0, `${contract.id} must reference checked report items`);
     for (const report of evidence.reports) {
       assert(fileExists(path.join("docs/test-cases/ui", report)), `${contract.id} saved UI report is missing: ${report}`);
     }
