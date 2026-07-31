@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T08:12:46.724Z",
+  "generatedAt": "2026-07-31T08:20:53.365Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "2d82794eb48c00078857e0035f977776fa6b85c222598cefcdab5c70297f9f78"
+      "sha256": "9fd61253cd1102244ca58bd173484f9a434574e729516d799385ef0b21bc30de"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "1c824a314943bc4527603ea62e7414991f91e0a2298177b5f0315141697bffdb"
+      "sha256": "e67d97eb0d17c9b4f29241a3cf94578b1262be7c08c65f1eface889d3226117b"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30994,
+      "bytes": 31460,
       "width": 1280,
       "height": 900
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 70298,
+      "bytes": 72386,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 109,
+      "checkedCount": 110,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 109,
+      "checkedCount": 110,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1660,6 +1660,7 @@
           "pattern detail shortage fill button explains generation busy state during pattern save",
           "pattern rollback button explains global busy state during pattern save",
           "pattern export button explains global busy state during pattern save",
+          "pattern delete button explains global busy state during pattern save",
           "pattern detail shortage fill explains global busy state",
           "available pattern action buttons show their active labels",
           "available pattern enables deduct and disables rollback",
