@@ -2824,6 +2824,7 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(page.getByText("图片加载失败")).toHaveCount(2);
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforeInvalidPatternImport);
+  await expect(page.getByRole("button", { name: "选择图纸图片并识别" })).not.toHaveAttribute("aria-disabled", "true");
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
@@ -2867,6 +2868,7 @@ test("pattern image import recognizes a local file from the web picker", async (
         "pattern import button recovers after save failure",
         "invalid pattern image shows failure notice and clears busy state",
         "invalid pattern image preserves active account data snapshot",
+        "invalid pattern image import button recovers after failure",
         "pattern import retry clears stale failure panel",
         "pattern name clear also clears stale failure panel",
         "cancelled retry after failed pattern import leaves no failed pattern record",

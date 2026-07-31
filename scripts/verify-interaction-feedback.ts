@@ -1164,6 +1164,7 @@ const contracts: FeedbackContract[] = [
       { file: "tests/web-ui.spec.ts", snippet: "pattern import button explains selection, preparation, and recognition busy phases" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image shows failure notice and clears busy state" },
       { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image preserves active account data snapshot" },
+      { file: "tests/web-ui.spec.ts", snippet: "invalid pattern image import button recovers after failure" },
     ],
     reportEvidence: [
       {
@@ -1179,6 +1180,7 @@ const contracts: FeedbackContract[] = [
           "pattern import button recovers after save failure",
           "invalid pattern image shows failure notice and clears busy state",
           "invalid pattern image preserves active account data snapshot",
+          "invalid pattern image import button recovers after failure",
         ],
       },
       {
