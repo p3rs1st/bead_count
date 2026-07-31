@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T09:40:58.395Z",
+  "generatedAt": "2026-07-31T09:49:02.690Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "691697372c632e869ed707b7368aedc17d2c138aa64afa643a17345487d2b44d"
+      "sha256": "0b7d7c2bc448154603276e49e72d6d17cdc48b65675b78a2e5d08e8c14fce524"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "4cb39335b7f342efaeb3b9cecb7762cd1f209b4c6c3a2a77ea42a453915be0e3"
+      "sha256": "76be71212697c32a6aec33b2efa803e646624fb3cc811019a3ffe08af0db0818"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34197,
       "width": 1280,
       "height": 900
     },
@@ -83,7 +83,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-import.png",
       "project": "desktop",
       "view": "pattern-import",
-      "bytes": 29316,
+      "bytes": 29350,
       "width": 1280,
       "height": 900
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 78358,
+      "bytes": 77509,
       "width": 1081,
       "height": 1999
     },
@@ -278,7 +278,7 @@
       "file": "docs/test-cases/ui/desktop-busy-interactions-report.json",
       "project": "desktop",
       "kind": "busy-interactions-report",
-      "checkedCount": 74,
+      "checkedCount": 75,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -386,7 +386,7 @@
       "file": "docs/test-cases/ui/mobile-busy-interactions-report.json",
       "project": "mobile",
       "kind": "busy-interactions-report",
-      "checkedCount": 74,
+      "checkedCount": 75,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1105,6 +1105,7 @@
           "backup import shows busy live region before file selection completes",
           "backup import disables data action buttons while the file picker is pending",
           "backup import and export buttons explain selection, import, and blocked busy phases",
+          "backup import button is disabled during backup import selection",
           "inventory export button is disabled during backup import selection",
           "backup export button is disabled during backup import selection",
           "backup export button explains global busy state during backup import",
