@@ -2591,10 +2591,10 @@ export default function App() {
   const queryPatternDemandFillText = !queryColor ? '待查询' : !queryPatternDemand?.combinedMissing ? '无需补图纸' : '补图纸';
   const queryClearActionText = hasQueryInput ? '清空' : '无内容';
   const isBatchActionDisabled = !hasBatchInput || isBusy;
-  const singleApplyActionText = hasSingleEditInput ? '应用' : '待输入';
-  const singleClearActionText = hasSingleEditInput ? '清空' : '无内容';
-  const batchApplyActionText = hasBatchInput ? '批量应用' : '待输入';
-  const batchResetActionText = hasBatchInput ? '重置' : '无内容';
+  const singleApplyActionText = hasSingleEditInput ? isBusy ? '处理中' : '应用' : '待输入';
+  const singleClearActionText = hasSingleEditInput ? isBusy ? '处理中' : '清空' : '无内容';
+  const batchApplyActionText = hasBatchInput ? isBusy ? '处理中' : '批量应用' : '待输入';
+  const batchResetActionText = hasBatchInput ? isBusy ? '处理中' : '重置' : '无内容';
   const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;

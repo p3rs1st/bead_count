@@ -3145,6 +3145,14 @@ test("busy states disable long-action controls before file selection completes",
   await expect(page.getByLabel("正在处理：保存库存")).toHaveCount(0);
   await expect(page.getByText("主账号 · 4 色 · 199 个")).toBeVisible();
   await page.evaluate(() => window.localStorage.removeItem("bead-count/test-save-delay-ms"));
+  await page.getByRole("textbox", { name: "单色 MARD 色号" }).fill("F2");
+  await page.getByRole("textbox", { name: "单色增删数量" }).fill("2");
+  await batchCodesInput(page).fill("B2 F08 1");
+  await batchDeltaInput(page).fill("1");
+  await expect(page.getByLabel("应用单色库存")).toContainText("应用");
+  await expect(page.getByLabel("清空单色编辑")).toContainText("清空");
+  await expect(page.getByLabel("应用批量库存")).toContainText("批量应用");
+  await expect(page.getByLabel("重置批量输入")).toContainText("重置");
   await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
 
   const excelChooserPromise = page.waitForEvent("filechooser");
@@ -3160,10 +3168,15 @@ test("busy states disable long-action controls before file selection completes",
   await expect(batchCodesInput(page)).not.toBeEditable();
   await expect(batchDeltaInput(page)).not.toBeEditable();
   await expect(page.getByLabel("应用单色库存")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用单色库存")).toContainText("处理中");
+  await expect(page.getByLabel("清空单色编辑")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("清空单色编辑")).toContainText("处理中");
   await expect(page.getByLabel("应用批量库存")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("应用批量库存")).toContainText("处理中");
   await expect(page.getByLabel("清空查询颜色")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("填入MARD/COCO 221色到批量输入")).toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("重置批量输入")).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByLabel("重置批量输入")).toContainText("处理中");
   await expect(page.getByRole("button", { name: "显示缺货颜色" })).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("button", { name: "显示缺货颜色" }).click({ force: true });
   await expect(page.getByText("当前筛选下没有库存。")).toHaveCount(0);
@@ -3281,6 +3294,7 @@ test("busy states disable long-action controls before file selection completes",
         "Excel import busy state is checked through the explicit inventory-delta action label",
         "inventory edit and query inputs expose explicit purpose labels",
         "inventory mutating controls are disabled while a file action is pending",
+        "inventory mutating controls explain global busy state",
         "inventory edit inputs are read-only while a file action is pending",
         "query inputs and clear action are disabled while a file action is pending",
         "batch inventory inputs expose explicit purpose labels",
