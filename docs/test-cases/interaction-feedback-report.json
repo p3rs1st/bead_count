@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T18:35:29.784Z",
+  "generatedAt": "2026-07-31T18:43:35.190Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "ab85ed8ecc97c8f7d8fba99268c87a1e8f98e6607e54252ff1d4971a4d23c512"
+      "sha256": "f530c9b66d2ac7ff4e7f7bf99bda416dd292da40849e326767a97ba703554d3e"
     },
     {
       "file": "App.tsx",
@@ -372,7 +372,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 41,
+      "sourceCheckCount": 46,
       "reportEvidence": [
         {
           "reports": [
@@ -381,6 +381,9 @@
           ],
           "checkedItems": [
             "visible completion notice after backup import",
+            "backup zip fixture imports into the active account",
+            "imported inventory merges with existing active-account inventory",
+            "imported pattern and image record appear in pattern management",
             "backup import completion names target account and merged totals",
             "backup import save failure restores account data and clears busy state",
             "backup import save failure preserves active account data snapshot",
@@ -394,7 +397,8 @@
             "invalid backup imports preserve active account data snapshot",
             "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
             "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
-            "dirty backup import filters invalid pattern beads and empty patterns"
+            "dirty backup import filters invalid pattern beads and empty patterns",
+            "source account remains isolated after importing into the backup account"
           ],
           "reportCount": 2
         },
@@ -404,6 +408,7 @@
             "mobile-report.json"
           ],
           "checkedItems": [
+            "full backup downloaded content contains account, inventory, pattern, and image",
             "full backup export completion summarizes inventory and pattern totals"
           ],
           "reportCount": 2

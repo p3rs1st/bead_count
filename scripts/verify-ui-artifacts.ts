@@ -2636,6 +2636,9 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "data screen explains backup import merge behavior before file selection",
       "data screen explains export file use cases before backup import",
       "data screen explains full backup ZIP versus inventory Excel import files",
+      "backup zip fixture imports into the active account",
+      "imported inventory merges with existing active-account inventory",
+      "imported pattern and image record appear in pattern management",
       "backup import completion summarizes imported inventory and pattern totals",
       "backup import completion names target account and merged totals",
       "backup import save failure restores account data and clears busy state",
@@ -2644,6 +2647,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
       "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
       "dirty backup import filters invalid pattern beads and empty patterns",
+      "source account remains isolated after importing into the backup account",
     ],
   },
 ] as const;

@@ -1289,6 +1289,11 @@ const contracts: FeedbackContract[] = [
       { file: "App.tsx", snippet: "const mergedInventoryTotal = await totalInventoryBeadsResponsive(mergedInventory);" },
       { file: "App.tsx", snippet: "const backupImportMergedSummary = `已合并到 ${backupImportTargetName}，当前账号共 ${mergedInventory.length} 色、${mergedInventoryTotal} 个拼豆、${mergedPatterns.length} 张图纸、${patternMerge.mergedPatternTotal} 个图纸用量。`;" },
       { file: "App.tsx", snippet: "张图纸图片未恢复，可重新导入图片。" },
+      { file: "tests/web-ui.spec.ts", snippet: "full backup downloaded content contains account, inventory, pattern, and image" },
+      { file: "tests/web-ui.spec.ts", snippet: "backup zip fixture imports into the active account" },
+      { file: "tests/web-ui.spec.ts", snippet: "imported inventory merges with existing active-account inventory" },
+      { file: "tests/web-ui.spec.ts", snippet: "imported pattern and image record appear in pattern management" },
+      { file: "tests/web-ui.spec.ts", snippet: "source account remains isolated after importing into the backup account" },
       { file: "tests/web-ui.spec.ts", snippet: "backup import save failure restores account data and clears busy state" },
       { file: "tests/web-ui.spec.ts", snippet: "backup import save failure preserves active account data snapshot" },
       { file: "tests/web-ui.spec.ts", snippet: "backup import button recovers after save failure" },
@@ -1303,6 +1308,9 @@ const contracts: FeedbackContract[] = [
         reports: ["desktop-backup-import-report.json", "mobile-backup-import-report.json"],
         checkedItems: [
           "visible completion notice after backup import",
+          "backup zip fixture imports into the active account",
+          "imported inventory merges with existing active-account inventory",
+          "imported pattern and image record appear in pattern management",
           "backup import completion names target account and merged totals",
           "backup import save failure restores account data and clears busy state",
           "backup import save failure preserves active account data snapshot",
@@ -1317,11 +1325,15 @@ const contracts: FeedbackContract[] = [
           "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
           "dirty backup import filters invalid pattern beads and empty patterns",
+          "source account remains isolated after importing into the backup account",
         ],
       },
       {
         reports: ["desktop-report.json", "mobile-report.json"],
-        checkedItems: ["full backup export completion summarizes inventory and pattern totals"],
+        checkedItems: [
+          "full backup downloaded content contains account, inventory, pattern, and image",
+          "full backup export completion summarizes inventory and pattern totals",
+        ],
       },
       {
         reports: ["desktop-busy-interactions-report.json", "mobile-busy-interactions-report.json"],

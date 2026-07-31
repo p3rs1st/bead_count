@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T18:35:28.077Z",
+  "generatedAt": "2026-07-31T18:43:33.487Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "c75f401c33826760f2fb4c5725ffb00cefefa2723a402d704a481d00057fd57d"
+      "sha256": "7897e225c1e6640952264e48214dd25985bc21076b2dac7f68700e5d55050cc4"
     },
     {
       "file": "App.tsx",
@@ -1893,6 +1893,9 @@
           "data screen explains backup import merge behavior before file selection",
           "data screen explains export file use cases before backup import",
           "data screen explains full backup ZIP versus inventory Excel import files",
+          "backup zip fixture imports into the active account",
+          "imported inventory merges with existing active-account inventory",
+          "imported pattern and image record appear in pattern management",
           "backup import completion summarizes imported inventory and pattern totals",
           "backup import completion names target account and merged totals",
           "backup import save failure restores account data and clears busy state",
@@ -1900,7 +1903,8 @@
           "backup import succeeds after save failure retry",
           "backup import with missing pattern image keeps pattern, reports image recovery warning, and labels unavailable image actions",
           "dirty backup import sanitizes fractional, negative, and unknown inventory rows",
-          "dirty backup import filters invalid pattern beads and empty patterns"
+          "dirty backup import filters invalid pattern beads and empty patterns",
+          "source account remains isolated after importing into the backup account"
         ],
         "screenshotCount": 4,
         "reportCount": 8
