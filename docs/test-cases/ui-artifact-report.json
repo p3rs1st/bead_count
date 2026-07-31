@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T01:26:13.529Z",
+  "generatedAt": "2026-07-31T01:34:42.484Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "53100f9b5ef4df3e4e00d13dce2ae8c1cd8763309ce58a95b028d772a7ba8bb0"
+      "sha256": "129204afab1eb6cd53845bc60dbe1f485301639a19f09a242c196a4a9a09f621"
     },
     {
       "file": "App.tsx",
-      "sha256": "cd206c1ea4e129679d12e2042387b7180e9b357c86e066cd70d05a655f033f3e"
+      "sha256": "ab56e62269e85838804f929e865f387c0fe8f3c023ae65ea5583fbdf9eaedd3a"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e5dbd03245b8ca04759390b45529c64414792f7a203d60c5ffdad722cd3acf65"
+      "sha256": "e43098b0580f958d3f42f03c53df93f737ea287dc31d48c92137db8638203367"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -35,7 +35,7 @@
       "file": "docs/test-cases/ui/desktop-inventory.png",
       "project": "desktop",
       "view": "inventory",
-      "bytes": 34043,
+      "bytes": 35298,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34197,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 31010,
+      "bytes": 31009,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 126842,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -115,7 +115,7 @@
       "file": "docs/test-cases/ui/mobile-inventory.png",
       "project": "mobile",
       "view": "inventory",
-      "bytes": 71506,
+      "bytes": 76866,
       "width": 1081,
       "height": 1999
     },
@@ -139,7 +139,7 @@
       "file": "docs/test-cases/ui/mobile-account-management.png",
       "project": "mobile",
       "view": "account-management",
-      "bytes": 81838,
+      "bytes": 82563,
       "width": 1081,
       "height": 1999
     },
@@ -233,7 +233,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions-report.json",
       "project": "desktop",
       "kind": "pattern-actions-report",
-      "checkedCount": 96,
+      "checkedCount": 97,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -341,7 +341,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions-report.json",
       "project": "mobile",
       "kind": "pattern-actions-report",
-      "checkedCount": 96,
+      "checkedCount": 97,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -1030,7 +1030,7 @@
         ],
         "disabledControl": "accessibilityLabel={`${pattern.name} 删除`}",
         "completionFeedback": "图纸已删除",
-        "sourceCheckCount": 190
+        "sourceCheckCount": 196
       },
       {
         "id": "account-mutating-actions",
@@ -1648,6 +1648,7 @@
           "pattern action dialog previews deduction totals",
           "pattern action dialog caps long deduction previews and summarizes hidden colors",
           "pattern deduct dialog explains confirmation will update inventory and mark deducted",
+          "pattern deduct dialog labels disabled normal deduct while shortages remain",
           "shortage can be copied into batch inventory input",
           "shortage copy notice summarizes pattern name and total missing bead count",
           "shortage copy notice shows inventory total after filling shortage",

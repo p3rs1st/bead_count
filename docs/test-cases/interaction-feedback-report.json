@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T01:26:15.232Z",
+  "generatedAt": "2026-07-31T01:34:44.184Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "912782df9c9d576ad41286fbd5e996b949b7ef596ce48da8931d3dfcd8a30ba3"
+      "sha256": "9c44922d25b4191304321dcff93aefccdac1eb7eb4fbebbdb52a7a5f041f7fec"
     },
     {
       "file": "App.tsx",
-      "sha256": "cd206c1ea4e129679d12e2042387b7180e9b357c86e066cd70d05a655f033f3e"
+      "sha256": "ab56e62269e85838804f929e865f387c0fe8f3c023ae65ea5583fbdf9eaedd3a"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "e5dbd03245b8ca04759390b45529c64414792f7a203d60c5ffdad722cd3acf65"
+      "sha256": "e43098b0580f958d3f42f03c53df93f737ea287dc31d48c92137db8638203367"
     }
   ],
   "contracts": [
@@ -47,7 +47,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 126,
+      "sourceCheckCount": 132,
       "reportEvidence": [
         {
           "reports": [
@@ -335,7 +335,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 108,
+      "sourceCheckCount": 115,
       "reportEvidence": [
         {
           "reports": [
@@ -365,6 +365,7 @@
             "pattern export download failure shows error notice and clears busy state",
             "pattern export download failure preserves active account data snapshot",
             "pattern deduct completion summarizes affected colors and bead totals",
+            "pattern deduct dialog labels disabled normal deduct while shortages remain",
             "pattern deduct save failure keeps action dialog and restores inventory",
             "pattern deduct save failure preserves active account data snapshot",
             "pattern rollback completion summarizes restored colors and bead totals",
@@ -644,7 +645,7 @@
     {
       "id": "pattern-deduct-entry",
       "label": "图纸扣减入口",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 17,
       "reportEvidence": [
         {
           "reports": [
@@ -653,7 +654,8 @@
           ],
           "checkedItems": [
             "pattern deduct shows busy state while local persistence is pending",
-            "pattern deduct completion summarizes affected colors and bead totals"
+            "pattern deduct completion summarizes affected colors and bead totals",
+            "pattern deduct dialog labels disabled normal deduct while shortages remain"
           ],
           "reportCount": 2
         }

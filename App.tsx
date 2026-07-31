@@ -2225,6 +2225,9 @@ export default function App() {
   const isPatternShortageFillDisabled = !patternAction || isBusy;
   const isPatternDeductConfirmDisabled = patternActionShortageCount > 0 || !patternAction || isBusy;
   const isPatternForceDeductDisabled = !patternAction || isBusy;
+  const patternShortageFillActionText = isBusy ? '生成中' : '补齐缺口';
+  const patternDeductConfirmActionText = isBusy ? '保存中' : patternActionShortageCount ? '先补缺口' : '数量扣减';
+  const patternForceDeductActionText = isBusy ? '保存中' : '数量强制扣减';
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
@@ -5246,7 +5249,7 @@ export default function App() {
                   accessibilityState={{ disabled: isPatternShortageFillDisabled, busy: isBusy }}
                   onPress={() => patternAction && fillShortageToBatch(patternAction, patternActionShortage)}
                 >
-                  <Text style={[styles.secondaryButtonText, isPatternShortageFillDisabled && styles.disabledButtonText]}>补齐缺口</Text>
+                  <Text style={[styles.secondaryButtonText, isPatternShortageFillDisabled && styles.disabledButtonText]}>{patternShortageFillActionText}</Text>
                 </Pressable>
               ) : null}
               <Pressable
@@ -5257,7 +5260,7 @@ export default function App() {
                 accessibilityState={{ disabled: isPatternDeductConfirmDisabled, busy: isBusy }}
                 onPress={() => patternAction && deductPattern(patternAction, false)}
               >
-                <Text style={[styles.primaryButtonText, isPatternDeductConfirmDisabled && styles.disabledButtonText]}>数量扣减</Text>
+                <Text style={[styles.primaryButtonText, isPatternDeductConfirmDisabled && styles.disabledButtonText]}>{patternDeductConfirmActionText}</Text>
               </Pressable>
               {patternActionShortageCount ? (
                 <Pressable
@@ -5268,7 +5271,7 @@ export default function App() {
                   accessibilityState={{ disabled: isPatternForceDeductDisabled, busy: isBusy }}
                   onPress={() => patternAction && deductPattern(patternAction, true)}
                 >
-                  <Text style={[styles.dangerButtonText, isPatternForceDeductDisabled && styles.disabledButtonText]}>数量强制扣减</Text>
+                  <Text style={[styles.dangerButtonText, isPatternForceDeductDisabled && styles.disabledButtonText]}>{patternForceDeductActionText}</Text>
                 </Pressable>
               ) : null}
             </View>

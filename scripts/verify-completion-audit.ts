@@ -1113,7 +1113,7 @@ const expectedBusyProtectedActionEvidence = [
     busyLabels: ["准备明细", "准备扣减", "保存图纸", "选择 Excel", "选择备份", "选择图纸", "识别图纸"],
     disabledControl: "accessibilityLabel={`${pattern.name} 删除`}",
     completionFeedback: "图纸已删除",
-    sourceCheckCount: 190,
+    sourceCheckCount: 196,
   },
   {
     id: "account-mutating-actions",
@@ -1662,6 +1662,7 @@ const expectedFeatureEntryEvidence = [
       "pattern action dialog previews deduction totals",
       "pattern action dialog caps long deduction previews and summarizes hidden colors",
       "pattern deduct dialog explains confirmation will update inventory and mark deducted",
+      "pattern deduct dialog labels disabled normal deduct while shortages remain",
       "shortage can be copied into batch inventory input",
       "shortage copy notice summarizes pattern name and total missing bead count",
       "shortage copy notice shows inventory total after filling shortage",

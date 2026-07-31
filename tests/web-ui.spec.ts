@@ -3751,6 +3751,9 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
   await expect(page.getByText("补齐后库存 80 个。")).toBeVisible();
   await expect(page.getByText("M C5 / C H07 缺 4", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toContainText("先补缺口");
+  await expect(page.getByRole("button", { name: "填入图纸缺口到批量输入" })).toContainText("补齐缺口");
   await page.getByRole("button", { name: "填入图纸缺口到批量输入" }).click();
   await expect(page.getByLabel("图纸扣减对话框")).toHaveCount(0);
   await expect(operationNotice(page)).toContainText("已填入缺口");
@@ -3763,6 +3766,8 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await page.getByText("图纸", { exact: true }).click();
   await page.getByLabel("库存不足图纸 扣减").click();
   await expect(page.getByText("库存不足 1 种 · 共缺 4 个，可强制扣减到 0。")).toBeVisible();
+  await expect(page.getByRole("button", { name: "确认扣减图纸库存" })).toContainText("先补缺口");
+  await expect(page.getByRole("button", { name: "强制扣减图纸库存到零" })).toContainText("数量强制扣减");
   await page.getByRole("button", { name: "强制扣减图纸库存到零" }).click();
   await expect(page.getByLabel("正在处理：保存图纸")).toBeVisible();
   await expect(page.getByText("识别成功 · 按格取色 · 1 色 · 已扣减")).toBeVisible();
@@ -4002,6 +4007,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
         "pattern action dialog previews deduction totals",
         "pattern action dialog caps long deduction previews and summarizes hidden colors",
         "pattern deduct dialog explains confirmation will update inventory and mark deducted",
+        "pattern deduct dialog labels disabled normal deduct while shortages remain",
         "pattern action dialog rows use natural MARD sorting",
         "pattern workbook rows use natural MARD sorting",
         "shortage dialog shows total missing bead count",
