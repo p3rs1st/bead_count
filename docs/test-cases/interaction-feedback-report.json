@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T16:44:00.688Z",
+  "generatedAt": "2026-07-31T16:51:20.451Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "d9b4e3dd84105a714a0f5d857a7b298f7b25ea262c583c4931da30130ddee523"
+      "sha256": "d97481f96d770fba4b310d3a19c28633084006138e9bb61d2eee15bab399890d"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "67bd8957833bf5aa02fd9e17eb6fd22113925bb7cd48d4bd947e94e3dd945237"
+      "sha256": "b7deb96a9f3dcefbcc58b1762ef8fa365280c9b3516355f0918043170589a63a"
     }
   ],
   "contracts": [
@@ -261,7 +261,7 @@
     {
       "id": "excel-import-feedback",
       "requirement": "Excel import exposes selection, parsing, and save busy phases with success, cancellation, or parse failure feedback.",
-      "sourceCheckCount": 19,
+      "sourceCheckCount": 20,
       "reportEvidence": [
         {
           "reports": [
@@ -273,6 +273,7 @@
             "Excel import save failure restores inventory and clears busy state",
             "Excel import save failure preserves active account data snapshot",
             "Excel import button recovers after save failure",
+            "Excel import succeeds after save failure retry",
             "empty Excel import shows actionable failure notice and preserves inventory",
             "empty Excel import preserves active account data snapshot"
           ],
@@ -358,7 +359,7 @@
     {
       "id": "account-backup-feedback",
       "requirement": "Full-account backup import and export expose staged busy phases with visible completion or friendly failure notices.",
-      "sourceCheckCount": 40,
+      "sourceCheckCount": 41,
       "reportEvidence": [
         {
           "reports": [
@@ -371,6 +372,7 @@
             "backup import save failure restores account data and clears busy state",
             "backup import save failure preserves active account data snapshot",
             "backup import button recovers after save failure",
+            "backup import succeeds after save failure retry",
             "invalid backup import shows friendly failure notice and preserves account data",
             "corrupt backup manifest shows friendly failure notice and preserves account data",
             "missing backup manifest shows failure notice and preserves account data",
