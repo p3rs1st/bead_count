@@ -218,6 +218,7 @@ assertIncludes(appSource, "const batchApplyActionText = hasBatchInput ? '批量�
 assertIncludes(appSource, "const batchResetActionText = hasBatchInput ? '重置' : '无内容';", "empty inventory action labels");
 assertIncludes(appSource, "const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;", "precomputed inventory disabled states");
 assertIncludes(appSource, "const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;", "precomputed inventory disabled states");
+assertIncludes(appSource, "const inventorySearchClearActionText = hasInventorySearch ? '清空' : '无内容';", "empty inventory search action labels");
 assertIncludes(appSource, "const isShowMoreInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const isCollapseInventoryDisabled = isBusy;", "precomputed inventory window disabled states");
 assertIncludes(appSource, "const showMoreInventoryText = `显示更多 ${Math.min(inventoryListVisibleBatchSize, hiddenFilteredInventoryCount)} 色`;", "inventory window show-more label");
@@ -250,6 +251,7 @@ assertIncludes(appSource, "{batchApplyActionText}", "empty inventory action labe
 assertIncludes(appSource, "{batchResetActionText}", "empty inventory action labels");
 assertIncludes(appSource, "disabled={isLowStockTargetResetDisabled}", "precomputed inventory disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}", "precomputed inventory disabled states");
+assertIncludes(appSource, "{inventorySearchClearActionText}", "empty inventory search action labels");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isShowMoreInventoryDisabled && styles.disabledButton]}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "disabled={isShowMoreInventoryDisabled}", "precomputed inventory window disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isShowMoreInventoryDisabled, busy: isBusy }}", "precomputed inventory window disabled states");

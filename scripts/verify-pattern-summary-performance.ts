@@ -203,6 +203,8 @@ assertIncludes(appSource, "setBatchCodes(shortageBatch.batchCodes);", "responsiv
 assertIncludes(appSource, "已生成 ${shortageBatch.colorCount} 色、共 ${shortageBatch.shortageTotal} 个缺少拼豆", "responsive combined shortage action");
 assertIncludes(appSource, "const isPatternNameClearDisabled = !patternName.trim() || isBusy;", "precomputed pattern disabled states");
 assertIncludes(appSource, "const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;", "precomputed pattern disabled states");
+assertIncludes(appSource, "const patternNameClearActionText = patternName.trim() ? '清空' : '无内容';", "empty pattern clear action labels");
+assertIncludes(appSource, "const patternSearchClearActionText = hasPatternSearch ? '清空' : '无内容';", "empty pattern clear action labels");
 assertIncludes(appSource, "const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;", "precomputed pattern disabled states");
 assertIncludes(appSource, "const isShowMorePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
 assertIncludes(appSource, "const isCollapsePatternsDisabled = isBusy;", "precomputed pattern window disabled states");
@@ -218,9 +220,11 @@ assertExcludes(appSource, "() => filteredPatterns.slice(0, visiblePatternCount)"
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isPatternNameClearDisabled && styles.disabledButton]}", "precomputed pattern disabled states");
 assertIncludes(appSource, "disabled={isPatternNameClearDisabled}", "precomputed pattern disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isPatternNameClearDisabled, busy: isBusy }}", "precomputed pattern disabled states");
+assertIncludes(appSource, "{patternNameClearActionText}", "empty pattern clear action labels");
 assertIncludes(appSource, "style={[styles.compactSecondaryButton, isPatternSearchClearDisabled && styles.disabledButton]}", "precomputed pattern disabled states");
 assertIncludes(appSource, "disabled={isPatternSearchClearDisabled}", "precomputed pattern disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isPatternSearchClearDisabled, busy: isBusy }}", "precomputed pattern disabled states");
+assertIncludes(appSource, "{patternSearchClearActionText}", "empty pattern clear action labels");
 assertIncludes(appSource, "style={[styles.secondaryButton, isFilteredPatternShortageFillDisabled && styles.disabledButton]}", "precomputed pattern disabled states");
 assertIncludes(appSource, "disabled={isFilteredPatternShortageFillDisabled}", "precomputed pattern disabled states");
 assertIncludes(appSource, "accessibilityState={{ disabled: isFilteredPatternShortageFillDisabled, busy: isBusy }}", "precomputed pattern disabled states");

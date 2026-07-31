@@ -2219,6 +2219,8 @@ export default function App() {
   const isPatternRollbackConfirmDisabled = !rollbackPatternTarget || isBusy;
   const isPatternDeleteConfirmDisabled = !deletePatternTarget || isBusy;
   const isPatternSearchClearDisabled = !hasPatternSearch || isBusy;
+  const patternNameClearActionText = patternName.trim() ? '清空' : '无内容';
+  const patternSearchClearActionText = hasPatternSearch ? '清空' : '无内容';
   const isFilteredPatternShortageFillDisabled = !filteredPatternCombinedShortage.colorCount || isBusy;
   const filteredPatternShortageFillText = filteredPatternCombinedShortage.colorCount
     ? '补齐当前筛选缺口'
@@ -2249,6 +2251,8 @@ export default function App() {
   const hasAccountSearch = Boolean(normalizedAccountNameSearch || normalizedAccountMardSearch || normalizedAccountCocoSearch);
   const isAccountSearchClearDisabled = !hasAccountSearch || isBusy;
   const isAccountNameClearDisabled = !accountName.trim() || isBusy;
+  const accountSearchClearActionText = hasAccountSearch ? '清空' : '无内容';
+  const accountNameClearActionText = accountName.trim() ? '清空' : '无内容';
   const isAccountCreateDisabled = !accountName.trim() || isBusy;
   const filteredAccounts = useMemo(
     () => buildFilteredAccountRows(
@@ -2563,6 +2567,7 @@ export default function App() {
   const isLowStockReplenishmentDisabled = lowStockReplenishTotal <= 0 || isBusy;
   const isLowStockTargetResetDisabled = !canResetLowStockTarget || isBusy;
   const isInventorySearchClearDisabled = !hasInventorySearch || isBusy;
+  const inventorySearchClearActionText = hasInventorySearch ? '清空' : '无内容';
 
   const onBatchApply = async () => {
     if (isActionBlockedByBusy()) {
@@ -4236,7 +4241,7 @@ export default function App() {
                   accessibilityState={{ disabled: isInventorySearchClearDisabled, busy: isBusy }}
                   onPress={clearInventorySearch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isInventorySearchClearDisabled && styles.disabledButtonText]}>清空</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isInventorySearchClearDisabled && styles.disabledButtonText]}>{inventorySearchClearActionText}</Text>
                 </Pressable>
               </View>
             ) : null}
@@ -4342,7 +4347,7 @@ export default function App() {
                 accessibilityState={{ disabled: isPatternNameClearDisabled, busy: isBusy }}
                 onPress={clearPatternNameInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isPatternNameClearDisabled && styles.disabledButtonText]}>清空</Text>
+                <Text style={[styles.compactSecondaryButtonText, isPatternNameClearDisabled && styles.disabledButtonText]}>{patternNameClearActionText}</Text>
               </Pressable>
             </View>
             <Text style={styles.note}>可留空，导入后默认使用图片文件名。</Text>
@@ -4416,7 +4421,7 @@ export default function App() {
                   accessibilityState={{ disabled: isPatternSearchClearDisabled, busy: isBusy }}
                   onPress={clearPatternSearch}
                 >
-                  <Text style={[styles.compactSecondaryButtonText, isPatternSearchClearDisabled && styles.disabledButtonText]}>清空</Text>
+                  <Text style={[styles.compactSecondaryButtonText, isPatternSearchClearDisabled && styles.disabledButtonText]}>{patternSearchClearActionText}</Text>
                 </Pressable>
               </View>
             ) : null}
@@ -4750,7 +4755,7 @@ export default function App() {
                 accessibilityState={{ disabled: isAccountSearchClearDisabled, busy: isBusy }}
                 onPress={clearAccountSearch}
               >
-                <Text style={[styles.compactSecondaryButtonText, isAccountSearchClearDisabled && styles.disabledButtonText]}>清空</Text>
+                <Text style={[styles.compactSecondaryButtonText, isAccountSearchClearDisabled && styles.disabledButtonText]}>{accountSearchClearActionText}</Text>
               </Pressable>
             </View>
             <Text style={styles.inventorySummaryText} accessibilityLabel="当前账号搜索摘要">
@@ -4782,6 +4787,7 @@ export default function App() {
               const isEditing = editingAccountId === account.id;
               const isRenameClearDisabled = !editingAccountName.trim() || isBusy;
               const isRenameSaveDisabled = isRenameClearDisabled;
+              const renameClearActionText = editingAccountName.trim() ? '清空' : '无内容';
               return (
                 <View
                   key={account.id}
@@ -4809,7 +4815,7 @@ export default function App() {
                           accessibilityState={{ disabled: isRenameClearDisabled, busy: isBusy }}
                           onPress={clearRenameAccountInput}
                         >
-                          <Text style={[styles.compactSecondaryButtonText, isRenameClearDisabled && styles.disabledButtonText]}>清空</Text>
+                          <Text style={[styles.compactSecondaryButtonText, isRenameClearDisabled && styles.disabledButtonText]}>{renameClearActionText}</Text>
                         </Pressable>
                       </View>
                       <View style={styles.accountActions}>
@@ -4963,7 +4969,7 @@ export default function App() {
                 accessibilityState={{ disabled: isAccountNameClearDisabled, busy: isBusy }}
                 onPress={clearAccountNameInput}
               >
-                <Text style={[styles.compactSecondaryButtonText, isAccountNameClearDisabled && styles.disabledButtonText]}>清空</Text>
+                <Text style={[styles.compactSecondaryButtonText, isAccountNameClearDisabled && styles.disabledButtonText]}>{accountNameClearActionText}</Text>
               </Pressable>
             </View>
             <Pressable

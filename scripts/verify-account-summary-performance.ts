@@ -157,6 +157,8 @@ assertIncludes(appSource, "const canShowMoreAccounts = hiddenFilteredAccountCoun
 assertIncludes(appSource, "const canCollapseAccounts = visibleAccounts.length > accountListInitialVisibleCount;", "account list windowing");
 assertIncludes(appSource, "const isShowMoreAccountsDisabled = isBusy;", "account list windowing disabled states");
 assertIncludes(appSource, "const isCollapseAccountsDisabled = isBusy;", "account list windowing disabled states");
+assertIncludes(appSource, "const accountSearchClearActionText = hasAccountSearch ? '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "const accountNameClearActionText = accountName.trim() ? '清空' : '无内容';", "empty account clear action labels");
 assertIncludes(appSource, "const showMoreAccountsText = `显示更多 ${Math.min(accountListVisibleBatchSize, hiddenFilteredAccountCount)} 个`;", "account list show-more label");
 assertIncludes(appSource, "const collapseAccountsText = `收起到 ${accountListInitialVisibleCount} 个`;", "account list collapse label");
 assertIncludes(appSource, "setVisibleAccountCount((current) => Math.min(filteredAccounts.length, current + accountListVisibleBatchSize));", "account list windowing");
@@ -187,6 +189,8 @@ assertIncludes(appSource, "disabled={isCollapseAccountsDisabled}", "account list
 assertIncludes(appSource, "accessibilityState={{ disabled: isCollapseAccountsDisabled, busy: isBusy }}", "account list windowing disabled states");
 assertIncludes(appSource, "isShowMoreAccountsDisabled && styles.disabledButtonText", "account list windowing disabled states");
 assertIncludes(appSource, "isCollapseAccountsDisabled && styles.disabledButtonText", "account list windowing disabled states");
+assertIncludes(appSource, "{accountSearchClearActionText}", "empty account clear action labels");
+assertIncludes(appSource, "{accountNameClearActionText}", "empty account clear action labels");
 assertIncludes(appSource, "searchMatchText: accountSearchMatchText,", "precomputed account search rows");
 assertIncludes(appSource, "accountTotalBeads,", "account row summary reuse");
 assertIncludes(appSource, "accountPatternSummary,", "account row summary reuse");
@@ -204,6 +208,8 @@ assertIncludes(appSource, "accessibilityLabel={accountMainAccessibilityLabel}", 
 assertIncludes(appSource, "{accountMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountPatternMetaText}", "account row summary reuse");
 assertIncludes(appSource, "{accountLowStockText}", "account row summary reuse");
+assertIncludes(appSource, "const renameClearActionText = editingAccountName.trim() ? '清空' : '无内容';", "empty account clear action labels");
+assertIncludes(appSource, "{renameClearActionText}", "empty account clear action labels");
 assertExcludes(appSource, "const summarizeLowStock = (inventory: AccountData['inventory'], lowStockTarget: number)", "old low-stock helper");
 assertExcludes(appSource, "const accountTotalBeads = accountData.inventory.reduce((sum, item) => sum + item.count, 0);", "account render inventory total scan");
 assertExcludes(appSource, "const accountPatternSummary = summarizePatterns(accountData.patterns, accountData.inventory);", "account render pattern summary scan");
@@ -239,7 +245,7 @@ const report = {
   sourceSnapshots: buildSourceSnapshots(),
   passed: true,
   checks,
-  checkedSnippetCount: 107,
+  checkedSnippetCount: 113,
   limitation:
     "This is a static source-contract verifier for account card summary reuse. It does not measure native frame timing or replace real-device responsiveness observation.",
 };

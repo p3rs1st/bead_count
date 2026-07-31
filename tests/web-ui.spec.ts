@@ -1416,6 +1416,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   const clearInventorySearchButton = page.getByLabel("清空库存搜索");
   const currentInventoryList = page.getByLabel("当前库存列表");
   await expect(clearInventorySearchButton).toHaveAttribute("aria-disabled", "true");
+  await expect(clearInventorySearchButton).toContainText("无内容");
   await inventorySearchInput.fill("f8");
   await expect(inventoryFilterSummary).toContainText("当前筛选：全部 · 搜索：F08 · 1 色 · 10 个");
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
@@ -1423,6 +1424,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(currentInventoryList.getByText("F2", { exact: true })).toHaveCount(0);
   await expect(currentInventoryList.getByText("C5", { exact: true })).toHaveCount(0);
   await expect(clearInventorySearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(clearInventorySearchButton).toContainText("清空");
   await singleDeltaInput.click();
   await singleMardInput.click();
   await singleMardInput.fill("F");
@@ -1436,6 +1438,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已恢复当前库存列表。");
   await expect(inventorySearchInput).toHaveValue("");
   await expect(inventoryFilterSummary).toContainText("当前筛选：低库存 · 2 色 · 20 个");
+  await expect(clearInventorySearchButton).toContainText("无内容");
   await expect(currentInventoryList.getByText("B2", { exact: true })).toBeVisible();
   await expect(currentInventoryList.getByText("C5", { exact: true })).toBeVisible();
   await inventorySearchInput.fill("ZZ");
@@ -1842,9 +1845,11 @@ test("single and batch inventory edits plus account creation work from UI contro
   const newAccountNameClearButton = page.getByLabel("清空新账号名称");
   const createAndSwitchAccountButton = page.getByRole("button", { name: "创建账号并切换" });
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(newAccountNameClearButton).toContainText("无内容");
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("失败账号");
   await expect(newAccountNameClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(newAccountNameClearButton).toContainText("清空");
   await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
   const beforeAccountCreateFailure = await snapshotActiveAccountData(page);
   await failNextStateSave(page, "模拟账号创建保存失败");
@@ -1873,6 +1878,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(operationNotice(page)).toContainText("已清空待创建账号名称。");
   await expect(newAccountNameInput).toHaveValue("");
   await expect(newAccountNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(newAccountNameClearButton).toContainText("无内容");
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
   await newAccountNameInput.fill("新账号");
   await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
@@ -2147,6 +2153,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   const currentAccountList = page.getByLabel("当前账号列表");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
   await expect(clearAccountSearchButton).toHaveAttribute("aria-disabled", "true");
+  await expect(clearAccountSearchButton).toContainText("无内容");
   await expect(page.getByText("主账号", { exact: true })).toBeVisible();
   await expect(page.getByText("备用账号", { exact: true })).toBeVisible();
   await expect(page.getByText("临时账号", { exact: true })).toBeVisible();
@@ -2190,6 +2197,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(currentAccountList.getByText("匹配：账号名 备用账号", { exact: true })).toBeVisible();
   await expect(currentAccountList.getByText("主账号", { exact: true })).toHaveCount(0);
   await expect(clearAccountSearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(clearAccountSearchButton).toContainText("清空");
   await accountSearchInput.fill("B2");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("当前搜索：B2 · 2 / 4 个账号");
   await expect(currentAccountList.getByText("主账号", { exact: true })).toBeVisible();
@@ -2210,6 +2218,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("已恢复账号列表。");
   await expect(accountSearchInput).toHaveValue("");
   await expect(page.getByLabel("当前账号搜索摘要")).toContainText("共 4 个账号");
+  await expect(clearAccountSearchButton).toContainText("无内容");
   const createAndSwitchAccountButton = page.getByRole("button", { name: "创建账号并切换" });
   await page.getByPlaceholder("新账号名称").fill("   ");
   await expect(createAndSwitchAccountButton).toHaveAttribute("aria-disabled", "true");
@@ -2282,6 +2291,7 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toBeEditable();
   const renameAccountClearButton = page.getByLabel("清空重命名账号名称");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(renameAccountClearButton).toContainText("清空");
   await expect(page.getByText("2 色 · 11 个 · 0 张图纸", { exact: true })).toBeVisible();
   await expect(page.getByLabel("旅行备用 切换账号")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
@@ -2300,9 +2310,11 @@ test("account rename and safe delete work from UI controls", async ({ page }, te
   await expect(operationNotice(page)).toContainText("已清空待重命名账号名称。");
   await expect(page.getByRole("textbox", { name: "重命名账号名称", exact: true })).toHaveValue("");
   await expect(renameAccountClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(renameAccountClearButton).toContainText("无内容");
   await expect(saveRenameAccountButton).toHaveAttribute("aria-disabled", "true");
   await page.getByRole("textbox", { name: "重命名账号名称", exact: true }).fill("旅行备用");
   await expect(renameAccountClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(renameAccountClearButton).toContainText("清空");
   await expect(saveRenameAccountButton).not.toHaveAttribute("aria-disabled", "true");
   await saveRenameAccountButton.click();
   await expect(page.getByLabel("正在处理：保存账号")).toBeVisible();
@@ -2597,13 +2609,16 @@ test("pattern image import recognizes a local file from the web picker", async (
   await expect(patternImportFlowHint).toContainText("选择图片后会先加入图纸列表并显示识别中");
   await expect(patternImportFlowHint).toContainText("识别在后台继续；完成或失败都会提示");
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(patternNameClearButton).toContainText("无内容");
   await patternNameInput.fill("临时图纸名称");
   await expect(patternNameClearButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(patternNameClearButton).toContainText("清空");
   await patternNameClearButton.click();
   await expect(operationNotice(page)).toContainText("图纸名称已清空");
   await expect(operationNotice(page)).toContainText("已清空待导入图纸名称。");
   await expect(patternNameInput).toHaveValue("");
   await expect(patternNameClearButton).toHaveAttribute("aria-disabled", "true");
+  await expect(patternNameClearButton).toContainText("无内容");
 
   await patternNameInput.fill("Web 导入图纸");
   const beforePatternSaveFailure = await snapshotActiveAccountData(page);
@@ -3443,6 +3458,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(patternFilterSummary).toContainText("补齐后库存 80 个");
   await expect(fillFilteredPatternShortageButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(clearPatternSearchButton).toHaveAttribute("aria-disabled", "true");
+  await expect(clearPatternSearchButton).toContainText("无内容");
   await expect(page.getByLabel("库存充足图纸 扣减")).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByLabel("库存充足图纸 扣减")).toContainText("扣减");
   await expect(page.getByLabel("库存充足图纸 回退")).toHaveAttribute("aria-disabled", "true");
@@ -3469,6 +3485,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(currentPatternList.getByText("匹配：图纸名 库存不足图纸", { exact: true })).toBeVisible();
   await expect(currentPatternList.getByText("库存充足图纸")).toHaveCount(0);
   await expect(clearPatternSearchButton).not.toHaveAttribute("aria-disabled", "true");
+  await expect(clearPatternSearchButton).toContainText("清空");
   await patternSearchInput.fill("h7");
   await expect(patternFilterSummary).toContainText("当前筛选：全部 · 搜索：H07 · 1 张 · 总用量 10 个");
   await expect(patternFilterSummary).toContainText("合并制作缺 1 色 / 4 个 · M C5 / C H07 缺 4");
@@ -3486,6 +3503,7 @@ test("pattern deduct, rollback, force deduct, and delete work from UI controls",
   await expect(operationNotice(page)).toContainText("已恢复当前图纸列表。");
   await expect(patternSearchInput).toHaveValue("");
   await expect(patternFilterSummary).toContainText("当前筛选：可开工 · 1 张 · 总用量 20 个");
+  await expect(clearPatternSearchButton).toContainText("无内容");
   await expect(patternFilterSummary).toContainText("合并制作库存充足");
   await expect(fillFilteredPatternShortageButton).toHaveAttribute("aria-disabled", "true");
   await expect(currentPatternList.getByText("库存充足图纸", { exact: true })).toBeVisible();
