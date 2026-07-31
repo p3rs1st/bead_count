@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-31T15:03:19.249Z",
+  "generatedAt": "2026-07-31T15:10:28.686Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "a6fd8ed42b0e7a459c5ef23478db2034a18de3e584d86ea394e36be2764f8abf"
+      "sha256": "8c82e7d1d59c09f2e57f72ec493e490c41203b27e0366654c05fe5633dc24be2"
     },
     {
       "file": "App.tsx",
@@ -11,7 +11,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "158949fd19556201a972699f325955836a9340a594f0d0e916a258fa7ce7850c"
+      "sha256": "d74629c99af5072119066f0d3c632a2f3d94a080e6b4836b202aaa322b1d6816"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34289,
+      "bytes": 34324,
       "width": 1280,
       "height": 900
     },
@@ -75,7 +75,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-actions.png",
       "project": "desktop",
       "view": "pattern-actions",
-      "bytes": 30997,
+      "bytes": 30994,
       "width": 1280,
       "height": 900
     },
@@ -99,7 +99,7 @@
       "file": "docs/test-cases/ui/desktop-real-pattern-import.png",
       "project": "desktop",
       "view": "real-pattern-import",
-      "bytes": 128304,
+      "bytes": 129879,
       "width": 1280,
       "height": 900
     },
@@ -206,7 +206,7 @@
       "file": "docs/test-cases/ui/desktop-direct-actions-report.json",
       "project": "desktop",
       "kind": "direct-actions-report",
-      "checkedCount": 129,
+      "checkedCount": 130,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -314,7 +314,7 @@
       "file": "docs/test-cases/ui/mobile-direct-actions-report.json",
       "project": "mobile",
       "kind": "direct-actions-report",
-      "checkedCount": 129,
+      "checkedCount": 130,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -580,7 +580,8 @@
         "reportCount": 2,
         "checkedItems": [
           "account creation save failure keeps typed name and active account",
-          "account creation save failure preserves active account data snapshot"
+          "account creation save failure preserves active account data snapshot",
+          "account creation button recovers after save failure"
         ]
       },
       {
@@ -1503,6 +1504,7 @@
           "invalid batch inventory edit preserves editable input without entering save busy state",
           "reselecting the active account preserves transient inventory inputs",
           "account creation save failure keeps typed name and active account",
+          "account creation button recovers after save failure",
           "account creation exposes an explicit create-and-switch label",
           "account creation completion summarizes empty account totals",
           "account creation controls explain save busy state",

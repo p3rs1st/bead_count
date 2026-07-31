@@ -786,6 +786,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "account creation save failure keeps typed name and active account",
       "account creation save failure preserves active account data snapshot",
+      "account creation button recovers after save failure",
     ],
     reportCount: 2,
   },
@@ -1542,6 +1543,7 @@ const expectedFeatureEntryEvidence = [
       "invalid batch inventory edit preserves editable input without entering save busy state",
       "reselecting the active account preserves transient inventory inputs",
       "account creation save failure keeps typed name and active account",
+      "account creation button recovers after save failure",
       "account creation exposes an explicit create-and-switch label",
       "account creation completion summarizes empty account totals",
       "account creation controls explain save busy state",

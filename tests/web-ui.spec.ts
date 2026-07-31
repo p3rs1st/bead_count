@@ -1921,6 +1921,7 @@ test("single and batch inventory edits plus account creation work from UI contro
   await expect(page.getByLabel("正在处理：保存账号")).toHaveCount(0);
   await expect(newAccountNameInput).toHaveValue("失败账号");
   await expect(newAccountNameInput).toBeEditable();
+  await expect(createAndSwitchAccountButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(page.getByText("默认账号 · 3 色 · 45 个")).toBeVisible();
   await expect(page.getByLabel("失败账号 切换账号")).toHaveCount(0);
   await expect(page.evaluate((storageKey: string) => {
@@ -2199,6 +2200,7 @@ test("single and batch inventory edits plus account creation work from UI contro
         "reselecting the active account preserves transient inventory inputs",
         "account creation save failure keeps typed name and active account",
         "account creation save failure preserves active account data snapshot",
+        "account creation button recovers after save failure",
         "account creation and switch through UI",
         "account creation exposes an explicit create-and-switch label",
         "account creation completion summarizes empty account totals",

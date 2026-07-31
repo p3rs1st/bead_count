@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-31T15:03:20.960Z",
+  "generatedAt": "2026-07-31T15:10:30.407Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "9a6e056aeb7b4e5d0ff8894b3d73061d83d1970dbd559c66d61626dbaeac0c3d"
+      "sha256": "9c30467d2a21f7e584d533a18968c03b581af0b789fc5d79da43372abf202ae8"
     },
     {
       "file": "App.tsx",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "158949fd19556201a972699f325955836a9340a594f0d0e916a258fa7ce7850c"
+      "sha256": "d74629c99af5072119066f0d3c632a2f3d94a080e6b4836b202aaa322b1d6816"
     }
   ],
   "contracts": [
@@ -413,7 +413,7 @@
     {
       "id": "export-and-pattern-action-feedback",
       "requirement": "Inventory export, pattern export, pattern deduct/rollback/delete, and account mutations show busy and completion feedback without mutating active account data on failed saves or downloads.",
-      "sourceCheckCount": 157,
+      "sourceCheckCount": 158,
       "reportEvidence": [
         {
           "reports": [
@@ -501,6 +501,7 @@
             "reselecting the active account preserves transient inventory inputs",
             "account creation save failure keeps typed name and active account",
             "account creation save failure preserves active account data snapshot",
+            "account creation button recovers after save failure",
             "new account name clear notice confirms cleared pending name",
             "account creation completion summarizes empty account totals",
             "account creation controls explain save busy state",
