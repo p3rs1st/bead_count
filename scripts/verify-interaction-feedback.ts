@@ -398,8 +398,11 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       "const rerunPatternRecognition = async (pattern: Pattern) => {\n    if (isActionBlockedByBusy())",
       "busyRef.current = '识别图纸';\n      setBusy('识别图纸');",
       "const recognizingPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id",
+      "replaceAccountPatternsLocally(accountId, recognizingPatterns);",
       "const successPatterns = await replacePatternByIdResponsive(latestAccountData.patterns, pattern.id",
+      "await replaceAccountPatternsAndSave(accountId, successPatterns);",
       "const restoredPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, () => pattern);",
+      "replaceAccountPatternsLocally(accountId, restoredPatterns);",
       "recognitionStatus: 'recognizing'",
       "notify(`${pattern.name} 重新识别成功`",
     ],
@@ -407,6 +410,7 @@ const longActionEntryPoints: LongActionEntryPoint[] = [
       {
         reports: ["desktop-pattern-rerun-report.json", "mobile-pattern-rerun-report.json"],
         checkedItems: [
+          "pattern re-recognition keeps the transient recognizing state out of saved data",
           "pattern re-recognition save failure restores previous recognition result",
           "pattern re-recognition button recovers after save failure",
           "pattern re-recognition succeeds after save failure retry",

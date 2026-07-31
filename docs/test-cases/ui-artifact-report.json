@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-07-31T23:12:55.870Z",
+  "generatedAt": "2026-07-31T23:30:54.676Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-ui-artifacts.ts",
-      "sha256": "4edd774e6c14b95d81784092063f831b9ba2a46b37f9fcb7eed558cf9e96c7b4"
+      "sha256": "48bd47c0ec4fe128de53207373613e19692353668320551af5e296483c16b247"
     },
     {
       "file": "App.tsx",
-      "sha256": "afcd26317fa5682aa07100fd590d7f028f0159da5436460a73d1b3ff3dee5a76"
+      "sha256": "7d2f816a133df918b9dcc76895ec21185222d5dfdf51a8d6dec3d9f19098079c"
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "79d88ece4b639128cc2cbfdca73639b39ea0d574c3b424e27c6c05c2be8da3ea"
+      "sha256": "eae5d42c889f13e5f96f8afab49b7eef798e1f5cd5e826a4559fde13c91bc1ca"
     },
     {
       "file": "src/lib/inventory.ts",
@@ -43,7 +43,7 @@
       "file": "docs/test-cases/ui/desktop-accounts.png",
       "project": "desktop",
       "view": "accounts",
-      "bytes": 31703,
+      "bytes": 32804,
       "width": 1280,
       "height": 900
     },
@@ -59,7 +59,7 @@
       "file": "docs/test-cases/ui/desktop-account-management.png",
       "project": "desktop",
       "view": "account-management",
-      "bytes": 34324,
+      "bytes": 34289,
       "width": 1280,
       "height": 900
     },
@@ -107,7 +107,7 @@
       "file": "docs/test-cases/ui/desktop-backup-import.png",
       "project": "desktop",
       "view": "backup-import",
-      "bytes": 27205,
+      "bytes": 27707,
       "width": 1280,
       "height": 900
     },
@@ -123,7 +123,7 @@
       "file": "docs/test-cases/ui/mobile-accounts.png",
       "project": "mobile",
       "view": "accounts",
-      "bytes": 78477,
+      "bytes": 81911,
       "width": 1081,
       "height": 1999
     },
@@ -155,7 +155,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-actions.png",
       "project": "mobile",
       "view": "pattern-actions",
-      "bytes": 72386,
+      "bytes": 73929,
       "width": 1081,
       "height": 1999
     },
@@ -179,7 +179,7 @@
       "file": "docs/test-cases/ui/mobile-real-pattern-import.png",
       "project": "mobile",
       "view": "real-pattern-import",
-      "bytes": 456475,
+      "bytes": 464077,
       "width": 1081,
       "height": 1999
     },
@@ -251,7 +251,7 @@
       "file": "docs/test-cases/ui/desktop-pattern-rerun-report.json",
       "project": "desktop",
       "kind": "pattern-rerun-report",
-      "checkedCount": 13,
+      "checkedCount": 14,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -359,7 +359,7 @@
       "file": "docs/test-cases/ui/mobile-pattern-rerun-report.json",
       "project": "mobile",
       "kind": "pattern-rerun-report",
-      "checkedCount": 13,
+      "checkedCount": 14,
       "hasConsoleErrorsField": false,
       "hasDialogMessagesField": true,
       "hasIssuesField": false
@@ -770,6 +770,7 @@
         "checkedItems": [
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
+          "pattern re-recognition keeps the transient recognizing state out of saved data",
           "pattern re-recognition save failure restores previous recognition result",
           "pattern re-recognition button recovers after save failure",
           "pattern re-recognition succeeds after save failure retry",
@@ -1825,6 +1826,7 @@
           "pattern delete succeeds after save failure retry",
           "available pattern exposes a re-recognition action",
           "pattern re-recognition reuses the saved image without opening the file picker",
+          "pattern re-recognition keeps the transient recognizing state out of saved data",
           "pattern re-recognition save failure restores previous recognition result",
           "pattern re-recognition button recovers after save failure",
           "pattern re-recognition succeeds after save failure retry",

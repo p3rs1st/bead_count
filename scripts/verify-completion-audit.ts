@@ -1784,6 +1784,7 @@ const expectedCompletionNoticeEvidence = [
     checkedItems: [
       "available pattern exposes a re-recognition action",
       "pattern re-recognition reuses the saved image without opening the file picker",
+      "pattern re-recognition keeps the transient recognizing state out of saved data",
       "pattern re-recognition save failure restores previous recognition result",
       "pattern re-recognition button recovers after save failure",
       "pattern re-recognition succeeds after save failure retry",
@@ -2687,6 +2688,7 @@ const expectedFeatureEntryEvidence = [
       "pattern delete succeeds after save failure retry",
       "available pattern exposes a re-recognition action",
       "pattern re-recognition reuses the saved image without opening the file picker",
+      "pattern re-recognition keeps the transient recognizing state out of saved data",
       "pattern re-recognition save failure restores previous recognition result",
       "pattern re-recognition button recovers after save failure",
       "pattern re-recognition succeeds after save failure retry",
@@ -2795,7 +2797,7 @@ const expectedInteractionFeedbackContractEvidence = [
   },
   {
     id: "busy-runner-contract",
-    sourceCheckCount: 158,
+    sourceCheckCount: 161,
     reportEvidenceCount: 1,
     reportCount: 2,
     checkedItemCount: 7,
@@ -2924,7 +2926,7 @@ const expectedLongActionEntryPointEvidence = [
   { id: "pattern-detail-open", label: "打开图纸明细", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 3 },
   { id: "pattern-deduct-entry", label: "图纸扣减入口", sourceCheckCount: 19, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 6 },
   { id: "pattern-shortage-fill", label: "填入图纸缺口到批量输入", sourceCheckCount: 8, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 4 },
-  { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 11, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 9 },
+  { id: "pattern-rerun-recognition", label: "图纸重新识别", sourceCheckCount: 14, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 10 },
   { id: "pattern-rollback", label: "图纸回退", sourceCheckCount: 13, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 8 },
   { id: "pattern-export", label: "图纸导出", sourceCheckCount: 7, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },
   { id: "pattern-delete-entry", label: "图纸删除入口", sourceCheckCount: 6, reportEvidenceCount: 1, reportCount: 2, checkedItemCount: 2 },

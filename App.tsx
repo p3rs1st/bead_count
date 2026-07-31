@@ -2475,6 +2475,41 @@ export default function App() {
     }
   };
 
+  const replaceAccountPatternsAndSave = async (accountId: string, patterns: Pattern[]) => {
+    await updateState((current) => {
+      const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
+      return {
+        ...current,
+        dataByAccount: {
+          ...current.dataByAccount,
+          [accountId]: {
+            ...accountData,
+            patterns,
+          },
+        },
+      };
+    });
+  };
+
+  const replaceAccountPatternsLocally = (accountId: string, patterns: Pattern[]) => {
+    const current = stateRef.current;
+    if (!current) {
+      return;
+    }
+    const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
+    stateRef.current = {
+      ...current,
+      dataByAccount: {
+        ...current.dataByAccount,
+        [accountId]: {
+          ...accountData,
+          patterns,
+        },
+      },
+    };
+    setState(stateRef.current);
+  };
+
   const runBusy = async (label: string, action: () => Promise<void>, success?: Notice) => {
     if (busyRef.current) {
       notifyActionBusy();
@@ -3286,19 +3321,7 @@ export default function App() {
           note: '正在重新识别色号用量，原结果会在失败时保留。',
         },
       }));
-      await updateState((current) => {
-        const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
-        return {
-          ...current,
-          dataByAccount: {
-            ...current.dataByAccount,
-            [accountId]: {
-              ...accountData,
-              patterns: recognizingPatterns,
-            },
-          },
-        };
-      });
+      replaceAccountPatternsLocally(accountId, recognizingPatterns);
       markedRecognizing = true;
       await waitForUiPaint();
       await waitForFileStageDelayForTesting();
@@ -3316,19 +3339,7 @@ export default function App() {
           note: `${item.name} 重新识别成功。${recognition.note}`,
         },
       }));
-      await updateState((current) => {
-        const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
-        return {
-          ...current,
-          dataByAccount: {
-            ...current.dataByAccount,
-            [accountId]: {
-              ...accountData,
-              patterns: successPatterns,
-            },
-          },
-        };
-      });
+      await replaceAccountPatternsAndSave(accountId, successPatterns);
       notify(`${pattern.name} 重新识别成功`, `识别方式：${recognitionMethod} · 识别到 ${recognition.beads.length} 种颜色、${recognizedBeadTotal} 个图纸用量。`);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -3337,19 +3348,7 @@ export default function App() {
       if (markedRecognizing) {
         const currentAccountData = stateRef.current?.dataByAccount[accountId] ?? emptyAccountData();
         const restoredPatterns = await replacePatternByIdResponsive(currentAccountData.patterns, pattern.id, () => pattern);
-        await updateState((current) => {
-          const accountData = current.dataByAccount[accountId] ?? emptyAccountData();
-          return {
-            ...current,
-            dataByAccount: {
-              ...current.dataByAccount,
-              [accountId]: {
-                ...accountData,
-                patterns: restoredPatterns,
-              },
-            },
-          };
-        }).catch(() => undefined);
+        replaceAccountPatternsLocally(accountId, restoredPatterns);
       }
     } finally {
       busyRef.current = '';

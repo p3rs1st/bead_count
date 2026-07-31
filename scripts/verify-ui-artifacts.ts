@@ -495,6 +495,7 @@ const expectedCheckedByReport: Record<(typeof requiredReports)[number], string[]
   "pattern-rerun-report": [
     "available pattern exposes a re-recognition action",
     "pattern re-recognition reuses the saved image without opening the file picker",
+    "pattern re-recognition keeps the transient recognizing state out of saved data",
     "pattern re-recognition save failure restores previous recognition result",
     "pattern re-recognition button recovers after save failure",
     "pattern re-recognition succeeds after save failure retry",
@@ -881,6 +882,7 @@ const completionNoticeCoverage = [
     checkedItems: [
       "available pattern exposes a re-recognition action",
       "pattern re-recognition reuses the saved image without opening the file picker",
+      "pattern re-recognition keeps the transient recognizing state out of saved data",
       "pattern re-recognition save failure restores previous recognition result",
       "pattern re-recognition button recovers after save failure",
       "pattern re-recognition succeeds after save failure retry",
@@ -2583,6 +2585,7 @@ const featureEntryCoverage: FeatureEntryCoverage[] = [
       "pattern delete succeeds after save failure retry",
       "available pattern exposes a re-recognition action",
       "pattern re-recognition reuses the saved image without opening the file picker",
+      "pattern re-recognition keeps the transient recognizing state out of saved data",
       "pattern re-recognition save failure restores previous recognition result",
       "pattern re-recognition button recovers after save failure",
       "pattern re-recognition succeeds after save failure retry",

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-07-31T23:12:57.599Z",
+  "generatedAt": "2026-07-31T23:30:56.430Z",
   "passed": true,
   "sourceSnapshots": [
     {
       "file": "scripts/verify-interaction-feedback.ts",
-      "sha256": "bc476fb14a9cc2ab39a3b1b8703bcd738e110e136ec956e65d0da578fb80e3ca"
+      "sha256": "fa6b4d88cfa040a029addfc22dda53782159e1d66bd8828bd7fada01ed9a5892"
     },
     {
       "file": "App.tsx",
-      "sha256": "afcd26317fa5682aa07100fd590d7f028f0159da5436460a73d1b3ff3dee5a76"
+      "sha256": "7d2f816a133df918b9dcc76895ec21185222d5dfdf51a8d6dec3d9f19098079c"
     },
     {
       "file": "src/lib/files.ts",
@@ -20,7 +20,7 @@
     },
     {
       "file": "tests/web-ui.spec.ts",
-      "sha256": "79d88ece4b639128cc2cbfdca73639b39ea0d574c3b424e27c6c05c2be8da3ea"
+      "sha256": "eae5d42c889f13e5f96f8afab49b7eef798e1f5cd5e826a4559fde13c91bc1ca"
     }
   ],
   "contracts": [
@@ -50,7 +50,7 @@
     {
       "id": "busy-runner-contract",
       "requirement": "All long actions share a guarded busy runner with visible busy text, UI paint yield, error notice, and cleanup.",
-      "sourceCheckCount": 158,
+      "sourceCheckCount": 161,
       "reportEvidence": [
         {
           "reports": [
@@ -875,7 +875,7 @@
     {
       "id": "pattern-rerun-recognition",
       "label": "图纸重新识别",
-      "sourceCheckCount": 11,
+      "sourceCheckCount": 14,
       "reportEvidence": [
         {
           "reports": [
@@ -883,6 +883,7 @@
             "mobile-pattern-rerun-report.json"
           ],
           "checkedItems": [
+            "pattern re-recognition keeps the transient recognizing state out of saved data",
             "pattern re-recognition save failure restores previous recognition result",
             "pattern re-recognition button recovers after save failure",
             "pattern re-recognition succeeds after save failure retry",

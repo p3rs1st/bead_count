@@ -3074,8 +3074,11 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   const rerunRecognitionButton = page.getByLabel("库存充足图纸 重新识别");
   await expect(rerunRecognitionButton).not.toHaveAttribute("aria-disabled", "true");
   const beforePatternRerunFailure = await snapshotActiveAccountData(page);
+  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await failNextStateSave(page, "模拟图纸重新识别保存失败");
   await rerunRecognitionButton.click();
+  await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
+  await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternRerunFailure);
   await expect(operationNotice(page)).toContainText("图纸重新识别失败");
   await expect(operationNotice(page)).toContainText("模拟图纸重新识别保存失败");
   await expect(page.getByLabel("正在处理：识别图纸")).toHaveCount(0);
@@ -3084,7 +3087,6 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
   await expect(rerunRecognitionButton).not.toHaveAttribute("aria-disabled", "true");
   await expect(snapshotActiveAccountData(page)).resolves.toEqual(beforePatternRerunFailure);
   await restoreStateSave(page);
-  await page.evaluate(() => window.localStorage.setItem("bead-count/test-file-stage-delay-ms", "450"));
   await rerunRecognitionButton.click();
   await expect(page.getByLabel("正在处理：识别图纸")).toBeVisible();
   await expect(page.getByLabel("库存充足图纸 正在识别色号用量")).toBeVisible();
@@ -3127,6 +3129,7 @@ test("pattern recognition can be rerun without deleting the pattern", async ({ p
       checked: [
         "available pattern exposes a re-recognition action",
         "pattern re-recognition reuses the saved image without opening the file picker",
+        "pattern re-recognition keeps the transient recognizing state out of saved data",
         "pattern re-recognition save failure restores previous recognition result",
         "pattern re-recognition button recovers after save failure",
         "pattern re-recognition succeeds after save failure retry",
