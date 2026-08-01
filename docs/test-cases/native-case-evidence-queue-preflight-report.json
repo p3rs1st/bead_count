@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T19:05:12.949Z",
+  "generatedAt": "2026-08-01T19:10:54.342Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "1663907f7e353ce124904181a04029615ee27b52f3a2a6c878d8fb055febace2"
+      "sha256": "b14f138795db6a981475ca3cbc4900a2b66279129bf8fe7d6bbab0a5f5ab6e9a"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "8162a5367681c65bf4f79599af94f14034a3e69e99c9d4c0f198a9cb90732060"
+      "sha256": "7c6f87aae6ad13e90c94677efd18dc667468953940a83499be052c0cce1f61eb"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "87ad29126378dfe1eaec6660a8c09480517c0870bd73a6ff4b0c4a9000137b7c"
+      "sha256": "63ebae99080f5cbd17c2bc83c320cc0ea3e8d1bb19e200b9fc79f6dd75bc688a"
     }
   ],
   "passed": true,
@@ -537,6 +537,11 @@
       "matchedError": "capture command env assignment is duplicated: CASE_ID"
     },
     {
+      "name": "unsupported-command-body",
+      "command": "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:local-audit",
+      "matchedError": "unexpected capture command body: CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:local-audit\n+ actual - expected\n\n  [\n    'npm',\n    'run',\n+   'test:local-audit'\n-   'test:native-case-evidence'\n  ]\n"
+    },
+    {
       "name": "missing-capture-label",
       "command": "CASE_ID=native-pattern-generated-grid npm run test:native-case-evidence",
       "matchedError": "capture command must include CAPTURE_LABEL: CASE_ID=native-pattern-generated-grid npm run test:native-case-evidence"
@@ -549,7 +554,7 @@
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "87ad29126378dfe1eaec6660a8c09480517c0870bd73a6ff4b0c4a9000137b7c"
+    "sha256": "63ebae99080f5cbd17c2bc83c320cc0ea3e8d1bb19e200b9fc79f6dd75bc688a"
   },
   "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
 }

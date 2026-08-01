@@ -9078,7 +9078,13 @@ for (const result of nativeCaseEvidenceQueuePreflightReport.missingVideoResults)
 }
 assert.deepEqual(
   nativeCaseEvidenceQueuePreflightReport.rejectedCommandResults.map((result) => result.name),
-  ["unknown-env-assignment", "duplicate-env-assignment", "missing-capture-label", "missing-case-id"],
+  [
+    "unknown-env-assignment",
+    "duplicate-env-assignment",
+    "unsupported-command-body",
+    "missing-capture-label",
+    "missing-case-id",
+  ],
   "native case evidence queue preflight rejected command checks changed unexpectedly",
 );
 const rejectedCaptureCommandByName = new Map(
@@ -9103,6 +9109,16 @@ assert(
     "capture command env assignment is duplicated: CASE_ID",
   ),
   "native case evidence queue preflight must reject duplicated env assignments before execution",
+);
+assert(
+  rejectedCaptureCommandByName.get("unsupported-command-body")?.command.includes(" npm run test:local-audit"),
+  "native case evidence queue preflight must exercise an unsupported command body",
+);
+assert(
+  rejectedCaptureCommandByName
+    .get("unsupported-command-body")
+    ?.matchedError.includes("unexpected capture command body:"),
+  "native case evidence queue preflight must reject unsupported command bodies before execution",
 );
 assert(
   !rejectedCaptureCommandByName.get("missing-capture-label")?.command.includes("CAPTURE_LABEL="),

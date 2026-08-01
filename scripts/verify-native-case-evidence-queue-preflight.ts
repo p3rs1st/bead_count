@@ -149,6 +149,11 @@ const rejectedCommandInputs = [
     expectedError: "capture command env assignment is duplicated: CASE_ID",
   },
   {
+    name: "unsupported-command-body",
+    command: queueReport.allCaptureCommands[0].replace("test:native-case-evidence", "test:local-audit"),
+    expectedError: "unexpected capture command body:",
+  },
+  {
     name: "missing-capture-label",
     command: queueReport.allCaptureCommands[0]
       .split(/\s+/)
