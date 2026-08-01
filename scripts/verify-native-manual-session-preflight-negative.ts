@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 type SourceSnapshot = {
@@ -28,6 +28,7 @@ const NEXT_ACTIONS_REPORT = path.join(ARTIFACT_DIR, "native-manual-next-actions-
 const FIXTURE_STAGING_REPORT = path.join(ARTIFACT_DIR, "native-fixture-staging-report.json");
 const CLEAN_STATE_REPORT = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
 const PREFLIGHT_REPORT = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
+const DEFAULT_CANDIDATE = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const sourceSnapshotPaths = [
   "scripts/verify-native-manual-session-preflight-negative.ts",
   "scripts/verify-native-manual-session-preflight.ts",
@@ -46,6 +47,7 @@ const assertions = [
   "session preflight negative verifier rejects a stale next-actions session command sequence",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
+  "session preflight negative verifier rejects an accidentally created default completed-candidate file",
   "session preflight negative verifier restores every mutated dependency report and generated shell",
   "session preflight negative verifier refreshes the normal no-device preflight report after negative cases",
   "session preflight negative verifier does not create native/manual completion evidence",
@@ -86,6 +88,7 @@ const restoreInputs = () => {
   writeFileSync(FIXTURE_STAGING_REPORT, originalTexts.fixtureStagingReport);
   writeFileSync(CLEAN_STATE_REPORT, originalTexts.cleanStateReport);
   writeFileSync(PREFLIGHT_REPORT, originalTexts.preflightReport);
+  rmSync(DEFAULT_CANDIDATE, { force: true });
 };
 const runPreflight = () =>
   spawnSync("npm", ["run", "test:native-manual-session-preflight"], {
@@ -229,6 +232,18 @@ try {
       },
     ),
   );
+
+  negativeCases.push(
+    runNegativeCase(
+      "reject-created-default-candidate-file",
+      "docs/test-cases/manual-native-results.completed-candidate.json",
+      "default completed candidate file must remain absent until real execution",
+      () => {
+        assert(!existsSync(DEFAULT_CANDIDATE), "default candidate must be absent before mutation");
+        writeFileSync(DEFAULT_CANDIDATE, "{}\n");
+      },
+    ),
+  );
 } finally {
   restoreInputs();
 }
@@ -240,6 +255,7 @@ assert.deepEqual(
     nextActionsReport: sha256Path(NEXT_ACTIONS_REPORT),
     fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT),
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT),
+    defaultCandidateAbsent: !existsSync(DEFAULT_CANDIDATE),
   },
   {
     sessionScript: originalHashes.sessionScript,
@@ -247,8 +263,9 @@ assert.deepEqual(
     nextActionsReport: originalHashes.nextActionsReport,
     fixtureStagingReport: originalHashes.fixtureStagingReport,
     cleanStateReport: originalHashes.cleanStateReport,
+    defaultCandidateAbsent: true,
   },
-  "session preflight negative verifier must restore mutated dependency reports and generated shell",
+  "session preflight negative verifier must restore mutated dependency reports, generated shell, and default candidate state",
 );
 
 const positiveReset = runPreflight();
@@ -271,6 +288,7 @@ const report = {
     nextActionsReport: sha256Path(NEXT_ACTIONS_REPORT) === originalHashes.nextActionsReport,
     fixtureStagingReport: sha256Path(FIXTURE_STAGING_REPORT) === originalHashes.fixtureStagingReport,
     cleanStateReport: sha256Path(CLEAN_STATE_REPORT) === originalHashes.cleanStateReport,
+    defaultCandidateAbsent: !existsSync(DEFAULT_CANDIDATE),
   },
   finalPreflight: {
     exitCode: positiveReset.status,
@@ -283,10 +301,10 @@ const report = {
 };
 
 assert.equal(report.passed, true, "session preflight negative report must pass");
-assert.equal(report.caseCount, 6, "session preflight negative verifier must cover every planned negative case");
+assert.equal(report.caseCount, 7, "session preflight negative verifier must cover every planned negative case");
 assert.deepEqual(
   report.cases.map((negativeCase) => negativeCase.passed),
-  [true, true, true, true, true, true],
+  [true, true, true, true, true, true, true],
   "session preflight negative cases must all pass",
 );
 assert.deepEqual(
@@ -297,6 +315,7 @@ assert.deepEqual(
     nextActionsReport: true,
     fixtureStagingReport: true,
     cleanStateReport: true,
+    defaultCandidateAbsent: true,
   },
   "session preflight negative verifier must restore dependency reports and generated shell",
 );

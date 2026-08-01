@@ -181,6 +181,8 @@ type DirectBuildReport = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-session-preflight-report.json");
+const CANDIDATE_SKELETON_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.skeleton.json");
+const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
 const SDK_ROOT = "/data00/home/liucaiyu/Android/Sdk";
 const ADB = path.join(SDK_ROOT, "platform-tools", "adb");
 const sourceSnapshotPaths = [
@@ -399,6 +401,11 @@ assert.equal(cleanStateReport.guardrailReports.readiness.readyForApply, false, "
 assert.equal(cleanStateReport.guardrailReports.apply.applied, false, "apply must remain a no-op before real execution");
 assert.deepEqual(cleanStateReport.knownTempEntries.filter((entry) => entry.exists), [], "known native/manual temp entries must be absent");
 assert.deepEqual(cleanStateReport.residualTempEntries, [], "residual native/manual temp entries must be absent");
+const candidateSkeletonExists = existsSync(CANDIDATE_SKELETON_PATH);
+const candidateSkeletonBytes = candidateSkeletonExists ? statSync(CANDIDATE_SKELETON_PATH).size : 0;
+const defaultCandidateExistsNow = existsSync(DEFAULT_CANDIDATE_PATH);
+assert(candidateSkeletonExists && candidateSkeletonBytes > 0, "completed-candidate skeleton must exist for later result entry");
+assert.equal(defaultCandidateExistsNow, false, "default completed candidate file must remain absent until real execution");
 
 const directBuildApk = directBuildReport.observedAttempt?.gradleBuild?.apk;
 assert(directBuildApk?.path, "direct build report must expose an APK path");
@@ -485,6 +492,31 @@ const report = {
     captureConfirmationGate: captureCommandsReport.script.perCaptureConfirmationGate,
   },
   sessionCommands: nextActionsReport.recommendedSession,
+  resultCandidateSafety: {
+    skeleton: {
+      path: path.relative(process.cwd(), CANDIDATE_SKELETON_PATH),
+      exists: candidateSkeletonExists,
+      bytes: candidateSkeletonBytes,
+      sha256: sha256File("docs/test-cases/manual-native-results.completed-candidate.skeleton.json"),
+      status: "template_only",
+    },
+    defaultCandidate: {
+      path: path.relative(process.cwd(), DEFAULT_CANDIDATE_PATH),
+      existsInCleanStateReport: cleanStateReport.defaultCandidate.exists,
+      existsNow: defaultCandidateExistsNow,
+      mustRemainAbsentBeforeRealExecution: true,
+    },
+    commands: {
+      initCommand:
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
+      applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+    },
+    requiresRealNativeExecution: true,
+    requiresSeparateCompletedCandidate: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+  },
   inputs: {
     apk: {
       path: directBuildApk.path,
@@ -558,6 +590,29 @@ assert.equal(report.dependencyReports.nextActions.captureCommandCount, 31, "sess
 assert.equal(report.dependencyReports.nextActions.missingEvidence, 239, "session preflight must preserve current missing evidence count");
 assert.equal(report.dependencyReports.cleanState.defaultCandidateExists, false, "session preflight must keep default candidate absent");
 assert.deepEqual(report.dependencyReports.cleanState.topLevelTempEntries, [], "session preflight must keep temp files absent");
+assert.equal(report.resultCandidateSafety.skeleton.exists, true, "session preflight must expose the candidate skeleton");
+assert(report.resultCandidateSafety.skeleton.bytes > 0, "session preflight candidate skeleton must be non-empty");
+assert.equal(report.resultCandidateSafety.defaultCandidate.existsNow, false, "session preflight must verify the default candidate is absent now");
+assert.equal(
+  report.resultCandidateSafety.defaultCandidate.existsInCleanStateReport,
+  false,
+  "session preflight must verify the clean-state report keeps the default candidate absent",
+);
+assert.deepEqual(
+  {
+    requiresRealNativeExecution: report.resultCandidateSafety.requiresRealNativeExecution,
+    requiresSeparateCompletedCandidate: report.resultCandidateSafety.requiresSeparateCompletedCandidate,
+    requiresReadinessBeforeApply: report.resultCandidateSafety.requiresReadinessBeforeApply,
+    notCompletionEvidence: report.resultCandidateSafety.notCompletionEvidence,
+  },
+  {
+    requiresRealNativeExecution: true,
+    requiresSeparateCompletedCandidate: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+  },
+  "session preflight must keep result candidate safety boundaries explicit",
+);
 assert.equal(report.inputs.apk.presentNow, true, "session preflight must keep APK input available");
 assert(report.inputs.localFixtures.every((fixture) => fixture.presentNow), "session preflight must keep fixture inputs available");
 assert.equal(report.adb.reportCountsAligned, true, "session preflight adb count must match current dependency reports");

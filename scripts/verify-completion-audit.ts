@@ -1222,6 +1222,7 @@ const expectedNativeManualSessionPreflightNegativeCaseIds = [
   "reject-stale-next-actions-session-sequence",
   "reject-stale-fixture-hash",
   "reject-dirty-clean-state-report",
+  "reject-created-default-candidate-file",
 ] as const;
 const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a mutated RUN_NATIVE_SESSION gate",
@@ -1230,6 +1231,7 @@ const expectedNativeManualSessionPreflightNegativeAssertions = [
   "session preflight negative verifier rejects a stale next-actions session command sequence",
   "session preflight negative verifier rejects stale fixture hashes",
   "session preflight negative verifier rejects a dirty completed-candidate clean-state report",
+  "session preflight negative verifier rejects an accidentally created default completed-candidate file",
   "session preflight negative verifier restores every mutated dependency report and generated shell",
   "session preflight negative verifier refreshes the normal no-device preflight report after negative cases",
   "session preflight negative verifier does not create native/manual completion evidence",
@@ -5121,6 +5123,30 @@ const nativeManualSessionPreflightReport = JSON.parse(
     };
     limitation: string;
   };
+  resultCandidateSafety: {
+    skeleton: {
+      path: string;
+      exists: boolean;
+      bytes: number;
+      sha256: string;
+      status: string;
+    };
+    defaultCandidate: {
+      path: string;
+      existsInCleanStateReport: boolean;
+      existsNow: boolean;
+      mustRemainAbsentBeforeRealExecution: boolean;
+    };
+    commands: {
+      initCommand: string;
+      readinessCommand: string;
+      applyCommand: string;
+    };
+    requiresRealNativeExecution: boolean;
+    requiresSeparateCompletedCandidate: boolean;
+    requiresReadinessBeforeApply: boolean;
+    notCompletionEvidence: boolean;
+  };
   inputs: {
     apk: {
       path: string;
@@ -5212,6 +5238,7 @@ const nativeManualSessionPreflightNegativeReport = JSON.parse(
     nextActionsReport: boolean;
     fixtureStagingReport: boolean;
     cleanStateReport: boolean;
+    defaultCandidateAbsent: boolean;
   };
   finalPreflight: {
     exitCode: number | null;
@@ -10879,6 +10906,35 @@ assert.deepEqual(
   nativeManualNextActionsReport.recommendedSession.resultEntryChecklist,
   "native manual session preflight must expose result-entry checklist artifacts from next-actions",
 );
+assert.deepEqual(
+  nativeManualSessionPreflightReport.resultCandidateSafety,
+  {
+    skeleton: {
+      path: "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+      exists: true,
+      bytes: statSync(path.join(process.cwd(), "docs/test-cases/manual-native-results.completed-candidate.skeleton.json")).size,
+      sha256: sha256File("docs/test-cases/manual-native-results.completed-candidate.skeleton.json"),
+      status: "template_only",
+    },
+    defaultCandidate: {
+      path: "docs/test-cases/manual-native-results.completed-candidate.json",
+      existsInCleanStateReport: false,
+      existsNow: false,
+      mustRemainAbsentBeforeRealExecution: true,
+    },
+    commands: {
+      initCommand:
+        "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-candidate-init",
+      readinessCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness",
+      applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
+    },
+    requiresRealNativeExecution: true,
+    requiresSeparateCompletedCandidate: true,
+    requiresReadinessBeforeApply: true,
+    notCompletionEvidence: true,
+  },
+  "native manual session preflight must expose result candidate safety boundaries",
+);
 assert.equal(nativeManualSessionPreflightReport.inputs.apk.presentNow, true, "native manual session preflight must keep APK input available");
 assert(nativeManualSessionPreflightReport.inputs.apk.bytesNow > 0, "native manual session preflight APK input must be non-empty");
 assert.equal(
@@ -10983,6 +11039,7 @@ assert.deepEqual(
     nextActionsReport: true,
     fixtureStagingReport: true,
     cleanStateReport: true,
+    defaultCandidateAbsent: true,
   },
   "native manual session preflight negative verifier must restore every mutated report and generated shell",
 );
@@ -16379,6 +16436,7 @@ const report = {
       apkPresentNow: nativeManualSessionPreflightReport.inputs.apk.presentNow,
       localFixtureCount: nativeManualSessionPreflightReport.inputs.localFixtureCount,
       cleanState: nativeManualSessionPreflightReport.dependencyReports.cleanState,
+      resultCandidateSafety: nativeManualSessionPreflightReport.resultCandidateSafety,
       nextAction: nativeManualSessionPreflightReport.nextAction,
     },
     nativeManualSessionPreflightLimitation: nativeManualSessionPreflightReport.limitation,
