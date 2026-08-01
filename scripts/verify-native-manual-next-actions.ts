@@ -151,9 +151,53 @@ const assertions = [
   "every capture command in the next action report comes from the generated queue",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
+  "phase-gated native/manual session helper commands are exposed for connected-device execution",
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
   "default completed result candidate and temporary result artifacts remain absent",
   "this report is a device-execution handoff aid and not native/manual completion evidence",
+] as const;
+const sessionHelperFile = "docs/test-cases/native-manual-device-session.sh";
+const sessionCommands = [
+  {
+    phase: "plan",
+    command: `bash ${sessionHelperFile}`,
+    requiresConnectedDevice: false,
+    purpose: "Print the current native/manual status, session phases, and capture filters without executing device commands.",
+  },
+  {
+    phase: "prepare",
+    command: `NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash ${sessionHelperFile}`,
+    requiresConnectedDevice: true,
+    purpose: "Refresh device evidence, stage fixtures, launch the app, and refresh native/manual blocker reports after a device is connected.",
+  },
+  {
+    phase: "capture-preflight",
+    command: `NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash ${sessionHelperFile}`,
+    requiresConnectedDevice: true,
+    purpose: "Run adb-backed capture preflight without collecting the full evidence set.",
+  },
+  {
+    phase: "capture-interactive",
+    command: `NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash ${sessionHelperFile}`,
+    requiresConnectedDevice: true,
+    purpose: "Collect native/manual evidence with per-capture confirmation prompts.",
+  },
+  {
+    phase: "finalize",
+    command:
+      `NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 ` +
+      `MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash ${sessionHelperFile}`,
+    requiresConnectedDevice: false,
+    purpose: "Validate and apply a completed native/manual result candidate after real device execution.",
+  },
+  {
+    phase: "all",
+    command:
+      `NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 ` +
+      `MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash ${sessionHelperFile}`,
+    requiresConnectedDevice: true,
+    purpose: "Run prepare, interactive capture, and guarded finalization in one connected-device session.",
+  },
 ] as const;
 
 const sha256File = (relativePath: string) =>
@@ -252,6 +296,16 @@ assert.equal(cleanStateReport.guardrailReports.apply.applied, false, "next-actio
 assertCommandsHavePackageScripts("preparation", queueReport.preparationCommands, packageJson);
 assertCommandsHavePackageScripts("capture", queueReport.allCaptureCommands, packageJson);
 assertCommandsHavePackageScripts("finalization", queueReport.finalizationCommands, packageJson);
+assert.equal(
+  packageJson.scripts["test:native-manual-session-script"],
+  "tsx scripts/verify-native-manual-session-script.ts",
+  "next-action report requires the phase-gated session helper generator script",
+);
+assert.equal(
+  packageJson.scripts["test:native-manual-session-preflight"],
+  "tsx scripts/verify-native-manual-session-preflight.ts",
+  "next-action report requires the phase-gated session preflight script",
+);
 assert(
   queueReport.preparationCommands.every((command) => npmRunScriptNames(command).length > 0) &&
     queueReport.allCaptureCommands.every((command) => npmRunScriptNames(command).length > 0) &&
@@ -313,6 +367,31 @@ const recommendedSequence = [
     finalizationCommands: queueReport.finalizationCommands,
   },
 ] as const;
+const recommendedSession = {
+  helper: {
+    file: sessionHelperFile,
+    generatorCommand: "npm run test:native-manual-session-script",
+    preflightCommand: "npm run test:native-manual-session-preflight",
+    executionGate: "RUN_NATIVE_SESSION=1",
+    phaseVariable: "NATIVE_SESSION_PHASE",
+    resultCandidateVariable: "MANUAL_NATIVE_RESULTS_PATH",
+    allPhaseFinalizationGate: "RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1",
+  },
+  commands: sessionCommands,
+  recommendedConnectedDeviceSequence: [
+    "npm run test:native-manual-session-script",
+    "npm run test:native-manual-session-preflight",
+    sessionCommands[1].command,
+    sessionCommands[2].command,
+    sessionCommands[3].command,
+    sessionCommands[4].command,
+  ],
+  guardedAllInOneCommand: sessionCommands[5].command,
+  dryRunCommands: ["npm run test:native-manual-session-script", sessionCommands[0].command],
+  preflightCommand: "npm run test:native-manual-session-preflight",
+  limitation:
+    "These commands require a real connected native device or stable simulator for execution phases. They do not replace the required native/manual evidence files or completed result candidate.",
+} as const;
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -342,6 +421,7 @@ const report = {
     captureManifestReadyCommandCount: queueReport.captureEvidenceManifestSummary.readyCommandCount,
     captureManifestMissingArtifactCount: queueReport.captureEvidenceManifestSummary.missingArtifactCount,
   },
+  recommendedSession,
   recommendedSequence,
   assertions,
   limitation:

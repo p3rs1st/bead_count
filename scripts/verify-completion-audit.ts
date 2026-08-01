@@ -1325,9 +1325,44 @@ const expectedNativeManualNextActionsAssertions = [
   "every capture command in the next action report comes from the generated queue",
   "preparation, capture, and finalization npm scripts exist in package.json",
   "capture command shell helper remains dry-run gated before adb-backed execution",
+  "phase-gated native/manual session helper commands are exposed for connected-device execution",
   "current local native execution remains blocked by the no-device/no-local-unblocker state",
   "default completed result candidate and temporary result artifacts remain absent",
   "this report is a device-execution handoff aid and not native/manual completion evidence",
+] as const;
+const expectedNativeManualSessionCommandSummaries = [
+  {
+    phase: "plan",
+    command: "bash docs/test-cases/native-manual-device-session.sh",
+    requiresConnectedDevice: false,
+  },
+  {
+    phase: "prepare",
+    command: "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    requiresConnectedDevice: true,
+  },
+  {
+    phase: "capture-preflight",
+    command: "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    requiresConnectedDevice: true,
+  },
+  {
+    phase: "capture-interactive",
+    command: "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    requiresConnectedDevice: true,
+  },
+  {
+    phase: "finalize",
+    command:
+      "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    requiresConnectedDevice: false,
+  },
+  {
+    phase: "all",
+    command:
+      "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+    requiresConnectedDevice: true,
+  },
 ] as const;
 const expectedManualPlanNegativeSourceSnapshotFiles = [
   "scripts/verify-manual-plan-negative.ts",
@@ -5386,6 +5421,28 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
     captureCommandCount: number;
     captureManifestReadyCommandCount: number;
     captureManifestMissingArtifactCount: number;
+  };
+  recommendedSession: {
+    helper: {
+      file: string;
+      generatorCommand: string;
+      preflightCommand: string;
+      executionGate: string;
+      phaseVariable: string;
+      resultCandidateVariable: string;
+      allPhaseFinalizationGate: string;
+    };
+    commands: Array<{
+      phase: string;
+      command: string;
+      requiresConnectedDevice: boolean;
+      purpose: string;
+    }>;
+    recommendedConnectedDeviceSequence: string[];
+    guardedAllInOneCommand: string;
+    dryRunCommands: string[];
+    preflightCommand: string;
+    limitation: string;
   };
   recommendedSequence: [
     {
@@ -12600,6 +12657,67 @@ assert.deepEqual(
     captureManifestMissingArtifactCount: expectedNativeManualExecutionQueueTotals.captureManifestMissingArtifactCount,
   },
   "native manual next-actions totals must mirror the execution queue totals",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSession.helper,
+  {
+    file: "docs/test-cases/native-manual-device-session.sh",
+    generatorCommand: "npm run test:native-manual-session-script",
+    preflightCommand: "npm run test:native-manual-session-preflight",
+    executionGate: "RUN_NATIVE_SESSION=1",
+    phaseVariable: "NATIVE_SESSION_PHASE",
+    resultCandidateVariable: "MANUAL_NATIVE_RESULTS_PATH",
+    allPhaseFinalizationGate: "RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1",
+  },
+  "native manual next-actions session helper summary must expose phase-gated execution controls",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSession.commands.map(({ phase, command, requiresConnectedDevice }) => ({
+    phase,
+    command,
+    requiresConnectedDevice,
+  })),
+  [...expectedNativeManualSessionCommandSummaries],
+  "native manual next-actions session commands must expose the connected-device session phases",
+);
+assert(
+  nativeManualNextActionsReport.recommendedSession.commands.every((command) => command.purpose.length > 0),
+  "native manual next-actions session commands must include purpose text",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSession.recommendedConnectedDeviceSequence,
+  [
+    "npm run test:native-manual-session-script",
+    "npm run test:native-manual-session-preflight",
+    "NATIVE_SESSION_PHASE=prepare RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-preflight RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=capture-interactive RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
+    "NATIVE_SESSION_PHASE=finalize RUN_NATIVE_SESSION=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  ],
+  "native manual next-actions session sequence must provide copy-pasteable phase-by-phase commands",
+);
+assert.equal(
+  nativeManualNextActionsReport.recommendedSession.guardedAllInOneCommand,
+  "NATIVE_SESSION_PHASE=all RUN_NATIVE_SESSION=1 RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json bash docs/test-cases/native-manual-device-session.sh",
+  "native manual next-actions must expose guarded all-in-one session command",
+);
+assert.deepEqual(
+  nativeManualNextActionsReport.recommendedSession.dryRunCommands,
+  ["npm run test:native-manual-session-script", "bash docs/test-cases/native-manual-device-session.sh"],
+  "native manual next-actions session dry-run commands must remain explicit",
+);
+assert.equal(
+  nativeManualNextActionsReport.recommendedSession.preflightCommand,
+  "npm run test:native-manual-session-preflight",
+  "native manual next-actions session preflight command must remain explicit",
+);
+assert(
+  /real connected native device or stable simulator/.test(nativeManualNextActionsReport.recommendedSession.limitation) &&
+    /do not replace the required native\/manual evidence files/.test(
+      nativeManualNextActionsReport.recommendedSession.limitation,
+    ) &&
+    /completed result candidate/.test(nativeManualNextActionsReport.recommendedSession.limitation),
+  "native manual next-actions session limitation must keep native evidence boundaries explicit",
 );
 assert.deepEqual(
   nativeManualNextActionsReport.recommendedSequence.map((phase) => phase.phase),
