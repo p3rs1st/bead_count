@@ -7964,6 +7964,24 @@ assert.deepEqual(
   [false, false, false, false, false],
   "native case evidence negative report must reject every invalid parameter case",
 );
+for (const result of nativeCaseEvidenceNegativeReport.results) {
+  assert.equal(result.exitCode, 1, `${result.id} native case evidence negative case must exit with code 1`);
+  assert.equal(result.signal, null, `${result.id} native case evidence negative case must exit without a signal`);
+  assert(
+    result.stdoutTail.some((line) => line.includes("test:native-case-evidence")),
+    `${result.id} native case evidence negative case must record native-case-evidence command stdout`,
+  );
+  assert(result.expectedError.length > 0, `${result.id} native case evidence negative case must record its expected error`);
+  const expectedErrorPattern = new RegExp(result.expectedError.replace(/^\/|\/$/g, ""));
+  assert(
+    result.stderrTail.some((line) => expectedErrorPattern.test(line)),
+    `${result.id} native case evidence negative case must record the expected rejection stderr`,
+  );
+  assert(
+    result.stderrTail.some((line) => line.includes("Node.js")),
+    `${result.id} native case evidence negative case must record rejecting process stderr`,
+  );
+}
 assert(
   nativeCaseEvidenceNegativeReport.results.some((result) =>
     result.stderrTail.some((line) => /unknown CASE_ID: unknown-native-case/.test(line)),
