@@ -960,6 +960,7 @@ const expectedLocalAuditSourceSnapshotFiles = [
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
+  "scripts/verify-native-manual-clean-state.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
   "scripts/verify-android-emulator-probe.ts",
@@ -1008,6 +1009,7 @@ const expectedLocalAuditSteps = [
   { id: "native-result-apply-final-negative", command: "npm run test:native-result-apply-negative" },
   { id: "native-result-readiness-negative", command: "npm run test:native-result-readiness-negative" },
   { id: "native-result-readiness-noop", command: "npm run test:native-result-readiness" },
+  { id: "native-manual-clean-state", command: "npm run test:native-manual-clean-state" },
   { id: "native-manual-execution-queue-negative", command: "npm run test:native-manual-execution-queue-negative" },
   { id: "native-manual-capture-commands", command: "npm run test:native-manual-capture-commands" },
   { id: "native-case-evidence-queue-preflight", command: "npm run test:native-case-evidence-queue-preflight" },
@@ -1038,7 +1040,7 @@ const expectedTestEvidenceIntegritySourceSnapshotFiles = [
 const expectedTestEvidenceCountsByExtension = {
   ".err": 10,
   ".jpg": 8,
-  ".json": 80,
+  ".json": 81,
   ".log": 8,
   ".md": 2,
   ".pid": 8,
@@ -1212,6 +1214,28 @@ const expectedNativeManualApplyNegativeSourceSnapshotFiles = [
   "docs/test-cases/manual-native-results.template.json",
   "docs/test-cases/manual-native-results.device-draft.json",
   "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
+] as const;
+const expectedNativeManualCleanStateSourceSnapshotFiles = [
+  "scripts/verify-native-manual-clean-state.ts",
+  "scripts/verify-native-manual-result-candidate-init.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/verify-native-manual-result-readiness-negative.ts",
+  "scripts/apply-native-manual-results.ts",
+  "scripts/verify-native-manual-result-apply-negative.ts",
+  "docs/test-cases/native-manual-result-candidate-init-report.json",
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "docs/test-cases/native-manual-result-readiness-negative-report.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
+  "docs/test-cases/native-manual-result-apply-negative-report.json",
+] as const;
+const expectedNativeManualCleanStateAssertions = [
+  "the default completed native/manual result candidate is absent",
+  "known native/manual negative-verifier temporary directories are absent",
+  "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
+  "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+  "readiness remains a no-op and not ready for apply without a tester candidate",
+  "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
+  "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
 ] as const;
 const expectedManualPlanNegativeSourceSnapshotFiles = [
   "scripts/verify-manual-plan-negative.ts",
@@ -3193,6 +3217,7 @@ const requiredFiles = [
   "scripts/generate-native-manual-result-draft.ts",
   "scripts/apply-native-manual-results.ts",
   "scripts/verify-native-manual-result-apply-negative.ts",
+  "scripts/verify-native-manual-clean-state.ts",
   "scripts/verify-native-direct-build-attempt.ts",
   "scripts/verify-android-emulator-probe.ts",
   "scripts/verify-manual-plan.ts",
@@ -3242,6 +3267,7 @@ const requiredFiles = [
   "docs/test-cases/native-manual-result-draft-report.json",
   "docs/test-cases/native-manual-result-apply-report.json",
   "docs/test-cases/native-manual-result-apply-negative-report.json",
+  "docs/test-cases/native-manual-clean-state-report.json",
   "docs/test-cases/native-direct-build-attempt-report.json",
   "docs/test-cases/android-emulator-probe-report.json",
   "docs/test-cases/manual-native-plan.json",
@@ -5041,6 +5067,53 @@ const nativeManualResultApplyNegativeReport = JSON.parse(readText("docs/test-cas
   finalApplyReport: string;
   limitation: string;
 };
+const nativeManualCleanStateReport = JSON.parse(readText("docs/test-cases/native-manual-clean-state-report.json")) as {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  defaultCandidate: {
+    path: string;
+    exists: boolean;
+  };
+  knownTempEntries: Array<{ path: string; exists: boolean }>;
+  residualTempEntries: Array<{ path: string; type: string; bytes: number | null }>;
+  guardrailReports: {
+    candidateInit: {
+      passed: boolean;
+      suggestedCandidate: string;
+      defaultCandidateExists: boolean;
+    };
+    readiness: {
+      passed: boolean;
+      status: "not_requested" | "candidate_rejected" | "blocked_missing_queue_evidence" | "ready_for_apply";
+      readyForApply: boolean;
+      candidate: string | null;
+      queueEvidenceComplete: boolean;
+      missingEvidence: number;
+      captureManifestMissingArtifactCount: number;
+      manualCasesStillRequired: boolean;
+    };
+    readinessNegative: {
+      passed: boolean;
+      caseCount: number;
+    };
+    apply: {
+      passed: boolean;
+      status: "not_requested" | "rejected" | "applied";
+      applied: boolean;
+      candidate: string | null;
+      queueEvidenceComplete: boolean;
+      missingEvidence: number;
+      captureManifestMissingArtifactCount: number;
+      manualCasesStillRequired: boolean;
+    };
+    applyNegative: {
+      passed: boolean;
+      caseCount: number;
+    };
+  };
+  assertions: string[];
+  limitation: string;
+};
 const nativeFixtureStagingReport = JSON.parse(readText("docs/test-cases/native-fixture-staging-report.json")) as {
   sourceSnapshots: SourceSnapshot[];
   passed: boolean;
@@ -5605,6 +5678,13 @@ assert.equal(
   localNativeManualExecutionQueueNegativeStep.passed,
   true,
   "local audit native manual execution queue negative verification must pass",
+);
+const localNativeManualCleanStateStep = localAuditReport.steps.find((step) => step.id === "native-manual-clean-state");
+assert(localNativeManualCleanStateStep, "local audit must include native manual clean-state verification");
+assert.equal(
+  localNativeManualCleanStateStep.passed,
+  true,
+  "local audit native manual clean-state verification must pass",
 );
 assert(
   localAuditReport.intentionallyExcluded.some((item) => item.command === "npm run test:web") &&
@@ -11738,6 +11818,100 @@ assert(
   "native manual result apply negative limitation must keep invalid-candidate boundary explicit",
 );
 assertSourceSnapshotsCurrent(
+  "native manual clean-state report",
+  nativeManualCleanStateReport.sourceSnapshots,
+  expectedNativeManualCleanStateSourceSnapshotFiles,
+);
+assert.equal(nativeManualCleanStateReport.passed, true, "native manual clean-state report must pass");
+assert.deepEqual(
+  nativeManualCleanStateReport.defaultCandidate,
+  {
+    path: "docs/test-cases/manual-native-results.completed-candidate.json",
+    exists: false,
+  },
+  "native manual clean-state report must keep the default completed candidate absent",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.knownTempEntries,
+  [
+    { path: "docs/test-cases/.tmp-native-result-candidate-init", exists: false },
+    { path: "docs/test-cases/.tmp-native-result-readiness-negative", exists: false },
+    { path: "docs/test-cases/.tmp-native-result-apply-negative", exists: false },
+    { path: "docs/test-cases/.tmp-manual-negative", exists: false },
+  ],
+  "native manual clean-state report must verify known temp directories are absent",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.residualTempEntries,
+  [],
+  "native manual clean-state report must reject residual top-level temp entries",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.guardrailReports.candidateInit,
+  {
+    passed: nativeManualResultCandidateInitReport.passed,
+    suggestedCandidate: nativeManualResultCandidateInitReport.suggestedCandidate,
+    defaultCandidateExists: nativeManualResultCandidateInitReport.defaultCandidateExists,
+  },
+  "native manual clean-state candidate-init status must mirror the candidate-init report",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.guardrailReports.readiness,
+  {
+    passed: nativeManualResultReadinessReport.passed,
+    status: nativeManualResultReadinessReport.status,
+    readyForApply: nativeManualResultReadinessReport.readyForApply,
+    candidate: nativeManualResultReadinessReport.candidate,
+    queueEvidenceComplete: nativeManualResultReadinessReport.queue.queueEvidenceComplete,
+    missingEvidence: nativeManualResultReadinessReport.queue.missingEvidence,
+    captureManifestMissingArtifactCount: nativeManualResultReadinessReport.queue.captureManifestMissingArtifactCount,
+    manualCasesStillRequired: nativeManualResultReadinessReport.queue.manualCasesStillRequired,
+  },
+  "native manual clean-state readiness status must mirror the no-op readiness report",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.guardrailReports.readinessNegative,
+  {
+    passed: nativeManualResultReadinessNegativeReport.passed,
+    caseCount: nativeManualResultReadinessNegativeReport.caseCount,
+  },
+  "native manual clean-state readiness-negative status must mirror the readiness negative report",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.guardrailReports.apply,
+  {
+    passed: nativeManualResultApplyReport.passed,
+    status: nativeManualResultApplyReport.status,
+    applied: nativeManualResultApplyReport.applied,
+    candidate: nativeManualResultApplyReport.candidate,
+    queueEvidenceComplete: nativeManualResultApplyReport.queue.queueEvidenceComplete,
+    missingEvidence: nativeManualResultApplyReport.queue.missingEvidence,
+    captureManifestMissingArtifactCount: nativeManualResultApplyReport.queue.captureManifestMissingArtifactCount,
+    manualCasesStillRequired: nativeManualResultApplyReport.queue.manualCasesStillRequired,
+  },
+  "native manual clean-state apply status must mirror the no-op apply report",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.guardrailReports.applyNegative,
+  {
+    passed: nativeManualResultApplyNegativeReport.passed,
+    caseCount: nativeManualResultApplyNegativeReport.caseCount,
+  },
+  "native manual clean-state apply-negative status must mirror the apply negative report",
+);
+assert.deepEqual(
+  nativeManualCleanStateReport.assertions,
+  [...expectedNativeManualCleanStateAssertions],
+  "native manual clean-state assertion list changed unexpectedly",
+);
+assert(
+  /no default completed candidate/.test(nativeManualCleanStateReport.limitation) &&
+    /no temporary native\/manual result directories or apply files/.test(nativeManualCleanStateReport.limitation) &&
+    /does not execute native\/manual workflows/.test(nativeManualCleanStateReport.limitation) &&
+    /must not be treated as native\/manual completion evidence/.test(nativeManualCleanStateReport.limitation),
+  "native manual clean-state limitation must keep cleanup and completion boundaries explicit",
+);
+assertSourceSnapshotsCurrent(
   "native manual handoff report",
   nativeManualHandoffReport.sourceSnapshots,
   expectedNativeManualHandoffSourceSnapshotFiles,
@@ -14390,6 +14564,7 @@ const requiredExportedSourceSnapshotKeys = [
   "nativeManualResultReadiness",
   "nativeManualResultReadinessNegative",
   "nativeManualResultApplyNegative",
+  "nativeManualCleanState",
   "nativeContract",
   "nativeUnblocker",
   "nativeDeviceEvidence",
@@ -14482,6 +14657,7 @@ const report = {
       nativeManualResultReadiness: nativeManualResultReadinessReport.sourceSnapshots,
       nativeManualResultReadinessNegative: nativeManualResultReadinessNegativeReport.sourceSnapshots,
       nativeManualResultApplyNegative: nativeManualResultApplyNegativeReport.sourceSnapshots,
+      nativeManualCleanState: nativeManualCleanStateReport.sourceSnapshots,
       nativeContract: nativeContractReport.sourceSnapshots,
       nativeUnblocker: nativeUnblockerReport.sourceSnapshots,
       nativeDeviceEvidence: nativeDeviceEvidenceReport.sourceSnapshots,
@@ -14757,6 +14933,17 @@ const report = {
       finalApplyReport: nativeManualResultApplyNegativeReport.finalApplyReport,
     },
     nativeManualResultApplyNegativeLimitation: nativeManualResultApplyNegativeReport.limitation,
+    nativeManualCleanStateStatus: {
+      passed: nativeManualCleanStateReport.passed,
+      defaultCandidateExists: nativeManualCleanStateReport.defaultCandidate.exists,
+      knownTempEntryCount: nativeManualCleanStateReport.knownTempEntries.length,
+      residualTempEntryCount: nativeManualCleanStateReport.residualTempEntries.length,
+      readinessStatus: nativeManualCleanStateReport.guardrailReports.readiness.status,
+      readyForApply: nativeManualCleanStateReport.guardrailReports.readiness.readyForApply,
+      applyStatus: nativeManualCleanStateReport.guardrailReports.apply.status,
+      applied: nativeManualCleanStateReport.guardrailReports.apply.applied,
+    },
+    nativeManualCleanStateLimitation: nativeManualCleanStateReport.limitation,
     nativeManualHandoffStatus: {
       passed: nativeManualHandoffReport.passed,
       caseCount: nativeManualHandoffReport.plan.caseCount,

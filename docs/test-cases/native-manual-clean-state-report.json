@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-08-01T11:38:20.924Z",
+  "sourceSnapshots": [
+    {
+      "file": "scripts/verify-native-manual-clean-state.ts",
+      "sha256": "6fe925a8e3a90b84663df0088940d73ebc6331fd435b1ae34d875e844dcfc86b"
+    },
+    {
+      "file": "scripts/verify-native-manual-result-candidate-init.ts",
+      "sha256": "d12d65fadbc27849389978be48f30cb21f4b18620b958fccef3d48a7551b6d8f"
+    },
+    {
+      "file": "scripts/verify-native-manual-result-readiness.ts",
+      "sha256": "71759aee6921143e533514cb414edaf1f0f0dcd77b6db9646a676c19efc9d2f4"
+    },
+    {
+      "file": "scripts/verify-native-manual-result-readiness-negative.ts",
+      "sha256": "5145bd13609187b22503a57bb72678b3d406b2236d632978d54649104526dcaf"
+    },
+    {
+      "file": "scripts/apply-native-manual-results.ts",
+      "sha256": "d7a113b4d5fccd6c428901f49a93a30e4ab8dd0d958b35816b94531ece0cf376"
+    },
+    {
+      "file": "scripts/verify-native-manual-result-apply-negative.ts",
+      "sha256": "0a9dad272fc1f9357056d8a03196e051d091b2e68765379d8505c9512a71192c"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-candidate-init-report.json",
+      "sha256": "9950c816da1182653798986704ba15bb998b6e731ff7ebedeca6888b39c1de45"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-readiness-report.json",
+      "sha256": "9017d11904ab35b4bfb1a6fceb190bfd9ca32a1153d82ac8f1aa75243d4c0e9a"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-readiness-negative-report.json",
+      "sha256": "9f1aae84cc690f9493170a5c149d9ba0507f76a2dc12378ade51437ad87a95fc"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-apply-report.json",
+      "sha256": "fcb76f1b542a9ebc0957db4748a42ad30ac95f72ff5dae12ed13c0281dc7c9a5"
+    },
+    {
+      "file": "docs/test-cases/native-manual-result-apply-negative-report.json",
+      "sha256": "35520c1734fd833bb1d8aed2a504616328f1dcb88023de6f2f27a95bebe69d28"
+    }
+  ],
+  "passed": true,
+  "defaultCandidate": {
+    "path": "docs/test-cases/manual-native-results.completed-candidate.json",
+    "exists": false
+  },
+  "knownTempEntries": [
+    {
+      "path": "docs/test-cases/.tmp-native-result-candidate-init",
+      "exists": false
+    },
+    {
+      "path": "docs/test-cases/.tmp-native-result-readiness-negative",
+      "exists": false
+    },
+    {
+      "path": "docs/test-cases/.tmp-native-result-apply-negative",
+      "exists": false
+    },
+    {
+      "path": "docs/test-cases/.tmp-manual-negative",
+      "exists": false
+    }
+  ],
+  "residualTempEntries": [],
+  "guardrailReports": {
+    "candidateInit": {
+      "passed": true,
+      "suggestedCandidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+      "defaultCandidateExists": false
+    },
+    "readiness": {
+      "passed": true,
+      "status": "not_requested",
+      "readyForApply": false,
+      "candidate": null,
+      "queueEvidenceComplete": false,
+      "missingEvidence": 239,
+      "captureManifestMissingArtifactCount": 191,
+      "manualCasesStillRequired": true
+    },
+    "readinessNegative": {
+      "passed": true,
+      "caseCount": 58
+    },
+    "apply": {
+      "passed": true,
+      "status": "not_requested",
+      "applied": false,
+      "candidate": null,
+      "queueEvidenceComplete": false,
+      "missingEvidence": 239,
+      "captureManifestMissingArtifactCount": 191,
+      "manualCasesStillRequired": true
+    },
+    "applyNegative": {
+      "passed": true,
+      "caseCount": 59
+    }
+  },
+  "assertions": [
+    "the default completed native/manual result candidate is absent",
+    "known native/manual negative-verifier temporary directories are absent",
+    "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
+    "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+    "readiness remains a no-op and not ready for apply without a tester candidate",
+    "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
+    "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report"
+  ],
+  "limitation": "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence."
+}

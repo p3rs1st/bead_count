@@ -1,0 +1,213 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import path from "node:path";
+
+type SourceSnapshot = {
+  file: string;
+  sha256: string;
+};
+
+type ReadinessReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "not_requested" | "candidate_rejected" | "blocked_missing_queue_evidence" | "ready_for_apply";
+  readyForApply: boolean;
+  candidate: string | null;
+  target: string;
+  queue: {
+    missingEvidence: number;
+    captureManifestMissingArtifactCount: number;
+    queueEvidenceComplete: boolean;
+    manualCasesStillRequired: boolean;
+  };
+  limitation: string;
+};
+
+type ApplyReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  status: "not_requested" | "rejected" | "applied";
+  applied: boolean;
+  candidate: string | null;
+  target: string;
+  queue: {
+    missingEvidence: number;
+    captureManifestMissingArtifactCount: number;
+    queueEvidenceComplete: boolean;
+    manualCasesStillRequired: boolean;
+  };
+  limitation: string;
+};
+
+type CandidateInitReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  suggestedCandidate: string;
+  defaultCandidateExists: boolean;
+  limitation: string;
+};
+
+type NegativeReport = {
+  sourceSnapshots: SourceSnapshot[];
+  passed: boolean;
+  caseCount: number;
+  limitation: string;
+};
+
+const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
+const OUTPUT_PATH = path.join(ARTIFACT_DIR, "native-manual-clean-state-report.json");
+const DEFAULT_CANDIDATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.completed-candidate.json");
+const sourceSnapshotPaths = [
+  "scripts/verify-native-manual-clean-state.ts",
+  "scripts/verify-native-manual-result-candidate-init.ts",
+  "scripts/verify-native-manual-result-readiness.ts",
+  "scripts/verify-native-manual-result-readiness-negative.ts",
+  "scripts/apply-native-manual-results.ts",
+  "scripts/verify-native-manual-result-apply-negative.ts",
+  "docs/test-cases/native-manual-result-candidate-init-report.json",
+  "docs/test-cases/native-manual-result-readiness-report.json",
+  "docs/test-cases/native-manual-result-readiness-negative-report.json",
+  "docs/test-cases/native-manual-result-apply-report.json",
+  "docs/test-cases/native-manual-result-apply-negative-report.json",
+] as const;
+const knownNativeManualTempEntries = [
+  "docs/test-cases/.tmp-native-result-candidate-init",
+  "docs/test-cases/.tmp-native-result-readiness-negative",
+  "docs/test-cases/.tmp-native-result-apply-negative",
+  "docs/test-cases/.tmp-manual-negative",
+] as const;
+const assertions = [
+  "the default completed native/manual result candidate is absent",
+  "known native/manual negative-verifier temporary directories are absent",
+  "no top-level docs/test-cases .tmp-* entries remain after guardrail runs",
+  "no transient manual-native-results.json.tmp-* apply files remain after guardrail runs",
+  "readiness remains a no-op and not ready for apply without a tester candidate",
+  "apply remains a no-op and does not update manual-native-results.json without a tester candidate",
+  "candidate init, readiness negative, and apply negative guardrail reports passed before this clean-state report",
+] as const;
+
+const sha256RepoFile = (relativePath: string) =>
+  createHash("sha256").update(readFileSync(path.join(process.cwd(), relativePath))).digest("hex");
+const repoRelative = (absolutePath: string) => path.relative(process.cwd(), absolutePath);
+const readJson = <T>(relativePath: string) => JSON.parse(readFileSync(path.join(process.cwd(), relativePath), "utf8")) as T;
+const buildSourceSnapshots = () =>
+  sourceSnapshotPaths.map((relativePath) => ({
+    file: relativePath,
+    sha256: sha256RepoFile(relativePath),
+  }));
+const entryIsResidualTemp = (entryName: string) =>
+  entryName.startsWith(".tmp-") || /^manual-native-results\.json\.tmp-\d+$/.test(entryName);
+
+const candidateInitReport = readJson<CandidateInitReport>("docs/test-cases/native-manual-result-candidate-init-report.json");
+const readinessReport = readJson<ReadinessReport>("docs/test-cases/native-manual-result-readiness-report.json");
+const readinessNegativeReport = readJson<NegativeReport>("docs/test-cases/native-manual-result-readiness-negative-report.json");
+const applyReport = readJson<ApplyReport>("docs/test-cases/native-manual-result-apply-report.json");
+const applyNegativeReport = readJson<NegativeReport>("docs/test-cases/native-manual-result-apply-negative-report.json");
+
+const defaultCandidateExists = existsSync(DEFAULT_CANDIDATE_PATH);
+const knownTempEntries = knownNativeManualTempEntries.map((relativePath) => ({
+  path: relativePath,
+  exists: existsSync(path.join(process.cwd(), relativePath)),
+}));
+const residualTempEntries = readdirSync(ARTIFACT_DIR, { withFileTypes: true })
+  .filter((entry) => entryIsResidualTemp(entry.name))
+  .map((entry) => {
+    const absolutePath = path.join(ARTIFACT_DIR, entry.name);
+    return {
+      path: repoRelative(absolutePath),
+      type: entry.isDirectory() ? "directory" : entry.isFile() ? "file" : "other",
+      bytes: entry.isFile() ? statSync(absolutePath).size : null,
+    };
+  })
+  .sort((left, right) => left.path.localeCompare(right.path));
+
+assert.equal(defaultCandidateExists, false, "default completed candidate must remain absent until real native/manual execution");
+assert.deepEqual(
+  knownTempEntries.filter((entry) => entry.exists),
+  [],
+  "known native/manual temporary directories must not remain after guardrail runs",
+);
+assert.deepEqual(residualTempEntries, [], "native/manual clean state must not leave top-level temp entries");
+assert.equal(candidateInitReport.passed, true, "candidate init report must pass before clean-state verification");
+assert.equal(candidateInitReport.defaultCandidateExists, false, "candidate init report must record absent default candidate");
+assert.equal(
+  candidateInitReport.suggestedCandidate,
+  "docs/test-cases/manual-native-results.completed-candidate.json",
+  "candidate init report suggested candidate changed unexpectedly",
+);
+assert.equal(readinessNegativeReport.passed, true, "readiness negative guardrail report must pass before clean-state verification");
+assert.equal(applyNegativeReport.passed, true, "apply negative guardrail report must pass before clean-state verification");
+assert.equal(readinessReport.passed, true, "readiness report must pass in no-op mode");
+assert.equal(readinessReport.status, "not_requested", "readiness clean state must be no-op without a candidate");
+assert.equal(readinessReport.readyForApply, false, "readiness clean state must not be ready for apply");
+assert.equal(readinessReport.candidate, null, "readiness clean state must not retain a candidate path");
+assert.equal(readinessReport.queue.queueEvidenceComplete, false, "readiness clean state must preserve incomplete queue evidence");
+assert(readinessReport.queue.missingEvidence > 0, "readiness clean state must keep missing native/manual evidence visible");
+assert.equal(readinessReport.queue.manualCasesStillRequired, true, "readiness clean state must keep manual cases required");
+assert(
+  /must not be treated as completion evidence/.test(readinessReport.limitation),
+  "readiness limitation must preserve completion-evidence boundary",
+);
+assert.equal(applyReport.passed, true, "apply report must pass in no-op mode");
+assert.equal(applyReport.status, "not_requested", "apply clean state must be no-op without a candidate");
+assert.equal(applyReport.applied, false, "apply clean state must not apply native/manual results");
+assert.equal(applyReport.candidate, null, "apply clean state must not retain a candidate path");
+assert.equal(applyReport.queue.queueEvidenceComplete, false, "apply clean state must preserve incomplete queue evidence");
+assert(applyReport.queue.missingEvidence > 0, "apply clean state must keep missing native/manual evidence visible");
+assert.equal(applyReport.queue.manualCasesStillRequired, true, "apply clean state must keep manual cases required");
+assert(/does not execute native picker/.test(applyReport.limitation), "apply limitation must preserve native execution boundary");
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  sourceSnapshots: buildSourceSnapshots(),
+  passed: true,
+  defaultCandidate: {
+    path: repoRelative(DEFAULT_CANDIDATE_PATH),
+    exists: defaultCandidateExists,
+  },
+  knownTempEntries,
+  residualTempEntries,
+  guardrailReports: {
+    candidateInit: {
+      passed: candidateInitReport.passed,
+      suggestedCandidate: candidateInitReport.suggestedCandidate,
+      defaultCandidateExists: candidateInitReport.defaultCandidateExists,
+    },
+    readiness: {
+      passed: readinessReport.passed,
+      status: readinessReport.status,
+      readyForApply: readinessReport.readyForApply,
+      candidate: readinessReport.candidate,
+      queueEvidenceComplete: readinessReport.queue.queueEvidenceComplete,
+      missingEvidence: readinessReport.queue.missingEvidence,
+      captureManifestMissingArtifactCount: readinessReport.queue.captureManifestMissingArtifactCount,
+      manualCasesStillRequired: readinessReport.queue.manualCasesStillRequired,
+    },
+    readinessNegative: {
+      passed: readinessNegativeReport.passed,
+      caseCount: readinessNegativeReport.caseCount,
+    },
+    apply: {
+      passed: applyReport.passed,
+      status: applyReport.status,
+      applied: applyReport.applied,
+      candidate: applyReport.candidate,
+      queueEvidenceComplete: applyReport.queue.queueEvidenceComplete,
+      missingEvidence: applyReport.queue.missingEvidence,
+      captureManifestMissingArtifactCount: applyReport.queue.captureManifestMissingArtifactCount,
+      manualCasesStillRequired: applyReport.queue.manualCasesStillRequired,
+    },
+    applyNegative: {
+      passed: applyNegativeReport.passed,
+      caseCount: applyNegativeReport.caseCount,
+    },
+  },
+  assertions,
+  limitation:
+    "This verifier checks that native/manual result guardrails leave a clean local state: no default completed candidate, no temporary native/manual result directories or apply files, no readiness candidate, and no applied result. It does not execute native/manual workflows and must not be treated as native/manual completion evidence.",
+};
+
+mkdirSync(ARTIFACT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
+console.log("Native manual clean-state verification passed: no candidate or temporary result artifacts remain.");

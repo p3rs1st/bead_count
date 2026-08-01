@@ -66,6 +66,7 @@ const sourceSnapshotPaths = [
   "scripts/verify-native-manual-result-candidate-init.ts",
   "scripts/verify-native-manual-result-readiness.ts",
   "scripts/verify-native-manual-result-readiness-negative.ts",
+  "scripts/verify-native-manual-clean-state.ts",
   "scripts/verify-native-manual-runbook.ts",
   "scripts/verify-native-manual-handoff.ts",
   "scripts/verify-android-emulator-probe.ts",
@@ -399,6 +400,13 @@ const steps: Step[] = [
     command: "npm run test:native-result-readiness",
     purpose: "Verify the manual/native result readiness preflight stays a no-op unless a candidate file is supplied.",
     requiredArtifacts: ["docs/test-cases/native-manual-result-readiness-report.json"],
+  },
+  {
+    id: "native-manual-clean-state",
+    command: "npm run test:native-manual-clean-state",
+    purpose:
+      "Verify native/manual result guardrails leave no default completed candidate, temporary result directories, or apply temp files behind.",
+    requiredArtifacts: ["docs/test-cases/native-manual-clean-state-report.json"],
   },
   {
     id: "native-manual-execution-queue-negative",
