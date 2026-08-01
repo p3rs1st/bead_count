@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T21:57:33.402Z",
+  "generatedAt": "2026-08-01T22:05:14.070Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-next-actions.ts",
@@ -11,31 +11,31 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "09f162f2b44563aaa0963cd43fac0990ca6d75204ebaf5206f87b617a7ed78da"
+      "sha256": "4006037c68e1e7e437b2ae562b783c74a46b33f5cf7f349f42d82c99c9f7186c"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "15cd6a7348ac5f55f9883f53df71bc05df597d11b9fb5833cbf14b0f105123cb"
+      "sha256": "117841d2f00d609e91f71efb0ced96e0b68f5a52c36af4ba1e6e227346bf6474"
     },
     {
       "file": "docs/test-cases/native-unblocker-report.json",
-      "sha256": "6d749c6aaf10465fb86473f8d80ac4227650bf37874b073eaa6d133d21c76a45"
+      "sha256": "9d15d0d0da0b00c7531cab4daffbed80a8c4a38d5d76c7885738c5ba697b5a14"
     },
     {
       "file": "docs/test-cases/native-device-evidence-report.json",
-      "sha256": "8516f72ac2c53f64738d76b8022da477dba2481ea488953a08172b2b36f8d0fe"
+      "sha256": "3b1f17fd2815050218092a257c99de812619fb62fb674054633150af0f0c3a29"
     },
     {
       "file": "docs/test-cases/native-fixture-staging-report.json",
-      "sha256": "f7827547bd57480b824ad586c6540a8490f9e1ebe0710010394e803db7e9d35b"
+      "sha256": "fe4ca2cbdace9f915d8db147259d5f6b964b9c104d1fc8b582b64be2e0d4cdc6"
     },
     {
       "file": "docs/test-cases/native-app-launch-prep-report.json",
-      "sha256": "1fb71c79ade25dac1d9174b3fd213a1d72b09019ab6494e4646e0647943331e1"
+      "sha256": "b7525c11f0b849b8ef011205432550aff482b2def04456bddaab3508df340d44"
     },
     {
       "file": "docs/test-cases/native-manual-clean-state-report.json",
-      "sha256": "c7abf864572eddd7fd78ac9f63e781b32f20d23eaa0e51248ae441d9577c5e59"
+      "sha256": "7cd3de714f640c5becee2ca80952f9898e82d2a9068f52b022107f730ed3dd2c"
     }
   ],
   "passed": true,
@@ -344,6 +344,7 @@
       },
       "finalizationCommands": [
         "npm run test:native-manual-evidence-gaps",
+        "npm run test:native-manual-result-entry-checklist",
         "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
         "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
         "npm run test:native-manual-handoff",

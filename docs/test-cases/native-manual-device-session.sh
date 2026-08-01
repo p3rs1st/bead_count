@@ -204,6 +204,7 @@ run_finalize() {
   echo "Refreshing native/manual reports and applying only a validated completed candidate."
   require_finalization_candidate
   run_command 'npm run test:native-manual-evidence-gaps'
+  run_command 'npm run test:native-manual-result-entry-checklist'
   run_candidate_command 'npm run test:native-result-readiness'
   run_candidate_command 'npm run test:native-result-apply'
   run_command 'npm run test:native-manual-handoff'

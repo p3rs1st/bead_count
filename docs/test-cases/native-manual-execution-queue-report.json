@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T21:56:46.595Z",
+  "generatedAt": "2026-08-01T22:04:27.358Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-execution-queue.ts",
-      "sha256": "d476dd09abb5110b5be5dd0297b1bf454b74674da525cb305f139d036dc73bf9"
+      "sha256": "130ea15e521e206e8af32ab3513afed6e366312408b9a7bade9ef46c9c230b67"
     },
     {
       "file": "docs/test-cases/manual-native-plan.json",
@@ -2937,7 +2937,7 @@
   "executionChecklist": {
     "file": "docs/test-cases/native-manual-execution-queue.md",
     "captureCommandScript": "docs/test-cases/native-manual-capture-commands.sh",
-    "lineCount": 2081,
+    "lineCount": 2082,
     "caseCount": 8,
     "missingEvidence": 239,
     "missingRequiredEvidence": 54,
@@ -5344,6 +5344,7 @@
   ],
   "finalizationCommands": [
     "npm run test:native-manual-evidence-gaps",
+    "npm run test:native-manual-result-entry-checklist",
     "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness",
     "MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply",
     "npm run test:native-manual-handoff",

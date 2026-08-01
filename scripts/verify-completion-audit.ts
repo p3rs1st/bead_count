@@ -11245,11 +11245,14 @@ assert(
 assert(
   nativeManualSessionScriptReport.dryRunChecks
     .find((check) => check.name === "finalize-dry-run")
-    ?.stdoutTail.some((line) => line.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness")) &&
+    ?.stdoutTail.some((line) => line.includes("[dry-run] npm run test:native-manual-result-entry-checklist")) &&
+    nativeManualSessionScriptReport.dryRunChecks
+      .find((check) => check.name === "finalize-dry-run")
+      ?.stdoutTail.some((line) => line.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-readiness")) &&
     nativeManualSessionScriptReport.dryRunChecks
       .find((check) => check.name === "finalize-dry-run")
       ?.stdoutTail.some((line) => line.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply")),
-  "native manual session script finalize dry-run must keep result candidate path explicit",
+  "native manual session script finalize dry-run must refresh the result-entry checklist and keep result candidate path explicit",
 );
 assert(
   nativeManualSessionScriptReport.dryRunChecks
@@ -11263,8 +11266,11 @@ assert(
     ?.stdoutTail.some((line) => line.includes("[dry-run] RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1")) &&
     nativeManualSessionScriptReport.dryRunChecks
       .find((check) => check.name === "all-dry-run")
+      ?.stdoutTail.some((line) => line.includes("[dry-run] npm run test:native-manual-result-entry-checklist")) &&
+    nativeManualSessionScriptReport.dryRunChecks
+      .find((check) => check.name === "all-dry-run")
       ?.stdoutTail.some((line) => line.includes("[dry-run] MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply")),
-  "native manual session script all dry-run must show capture and finalization commands without execution",
+  "native manual session script all dry-run must show capture, result-entry checklist, and finalization commands without execution",
 );
 assert(
   nativeManualSessionScriptReport.dryRunChecks

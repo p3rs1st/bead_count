@@ -2069,6 +2069,7 @@ CASE_ID=human-visual-review CAPTURE_LABEL=native-visual-review-account-export CA
 
 ```bash
 npm run test:native-manual-evidence-gaps
+npm run test:native-manual-result-entry-checklist
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-readiness
 MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json npm run test:native-result-apply
 npm run test:native-manual-handoff
