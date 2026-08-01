@@ -9078,18 +9078,31 @@ for (const result of nativeCaseEvidenceQueuePreflightReport.missingVideoResults)
 }
 assert.deepEqual(
   nativeCaseEvidenceQueuePreflightReport.rejectedCommandResults.map((result) => result.name),
-  ["unknown-env-assignment"],
+  ["unknown-env-assignment", "duplicate-env-assignment"],
   "native case evidence queue preflight rejected command checks changed unexpectedly",
 );
+const rejectedCaptureCommandByName = new Map(
+  nativeCaseEvidenceQueuePreflightReport.rejectedCommandResults.map((result) => [result.name, result]),
+);
 assert(
-  nativeCaseEvidenceQueuePreflightReport.rejectedCommandResults[0]?.command.startsWith("UNEXPECTED_ENV=1 "),
+  rejectedCaptureCommandByName.get("unknown-env-assignment")?.command.startsWith("UNEXPECTED_ENV=1 "),
   "native case evidence queue preflight must exercise an unknown env assignment",
 );
 assert(
-  nativeCaseEvidenceQueuePreflightReport.rejectedCommandResults[0]?.matchedError.includes(
+  rejectedCaptureCommandByName.get("unknown-env-assignment")?.matchedError.includes(
     "capture command env assignment is not allowed: UNEXPECTED_ENV",
   ),
   "native case evidence queue preflight must reject unknown env assignments before execution",
+);
+assert(
+  rejectedCaptureCommandByName.get("duplicate-env-assignment")?.command.includes("CASE_ID=duplicate CASE_ID="),
+  "native case evidence queue preflight must exercise a duplicate env assignment",
+);
+assert(
+  rejectedCaptureCommandByName.get("duplicate-env-assignment")?.matchedError.includes(
+    "capture command env assignment is duplicated: CASE_ID",
+  ),
+  "native case evidence queue preflight must reject duplicated env assignments before execution",
 );
 assert.equal(
   nativeCaseEvidenceQueuePreflightReport.preservedReport.file,

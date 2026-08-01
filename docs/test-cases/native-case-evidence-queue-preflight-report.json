@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T18:47:16.542Z",
+  "generatedAt": "2026-08-01T18:53:12.681Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "995b1b4781d62b9d7fc6a4fc4644a766bd4ba8d7d2b22fa3eaa587baca60e58e"
+      "sha256": "47d4bfe65d73fbd07d853cf121350a92ed0fb1ea8253c0dd20b2ff5e6639ec37"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "478e8f8f5b16abf00a3335c0c7848d1a11f435bf289a3001c917eb19196b506d"
+      "sha256": "f74663edf0f009696fababc9f3b1ada3566f5cddab7552b61b89ca1968a78c7a"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "935af5a3a2252a999544cbd034fd2fb90d25331be39462997ae6ea5ef3ad2c11"
+      "sha256": "dc73565c55a8da85837a884db1d5d49ba9cba98ce2ae18ff95200d04d68f8a7b"
     }
   ],
   "passed": true,
@@ -530,11 +530,16 @@
       "name": "unknown-env-assignment",
       "command": "UNEXPECTED_ENV=1 CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
       "matchedError": "capture command env assignment is not allowed: UNEXPECTED_ENV"
+    },
+    {
+      "name": "duplicate-env-assignment",
+      "command": "CASE_ID=duplicate CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "matchedError": "capture command env assignment is duplicated: CASE_ID"
     }
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "935af5a3a2252a999544cbd034fd2fb90d25331be39462997ae6ea5ef3ad2c11"
+    "sha256": "dc73565c55a8da85837a884db1d5d49ba9cba98ce2ae18ff95200d04d68f8a7b"
   },
   "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
 }

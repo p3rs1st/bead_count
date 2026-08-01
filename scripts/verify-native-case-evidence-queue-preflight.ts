@@ -143,6 +143,11 @@ const rejectedCommandInputs = [
     command: `UNEXPECTED_ENV=1 ${queueReport.allCaptureCommands[0]}`,
     expectedError: "capture command env assignment is not allowed: UNEXPECTED_ENV",
   },
+  {
+    name: "duplicate-env-assignment",
+    command: queueReport.allCaptureCommands[0].replace("CASE_ID=", "CASE_ID=duplicate CASE_ID="),
+    expectedError: "capture command env assignment is duplicated: CASE_ID",
+  },
 ] as const;
 const rejectedCommandResults = rejectedCommandInputs.map((input) => {
   let matchedError = "";
