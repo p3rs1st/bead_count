@@ -114,6 +114,7 @@ type SourceSnapshot = {
 
 const ARTIFACT_DIR = path.join(process.cwd(), "docs", "test-cases");
 const OUTPUT_PATH = path.join(ARTIFACT_DIR, "completion-audit-report.json");
+const COMPLETION_AUDIT_REPORT_ARTIFACT = "docs/test-cases/completion-audit-report.json";
 
 const isRepoRelativePath = (relativePath: string) =>
   relativePath.trim() === relativePath && !path.isAbsolute(relativePath) && !relativePath.split(/[\\/]+/).includes("..");
@@ -13695,7 +13696,7 @@ const promptToArtifactChecklist: PromptToArtifactChecklistItem[] = objectiveTrac
     gates.push({
       name: "completion-audit",
       status: "blocked",
-      artifact: "docs/test-cases/completion-audit-report.json",
+      artifact: COMPLETION_AUDIT_REPORT_ARTIFACT,
       command: "npm run test:completion-audit",
       detail: "completionAchieved remains false until every mapped requirement is covered",
     });
@@ -13703,7 +13704,7 @@ const promptToArtifactChecklist: PromptToArtifactChecklistItem[] = objectiveTrac
     gates.push({
       name: "completion-audit",
       status: "passed",
-      artifact: "docs/test-cases/completion-audit-report.json",
+      artifact: COMPLETION_AUDIT_REPORT_ARTIFACT,
       command: "npm run test:completion-audit",
       detail: "mapped requirements are covered by current repo evidence",
     });
@@ -13765,7 +13766,10 @@ for (const promptItem of promptToArtifactChecklist) {
   }
   for (const gate of promptItem.gates) {
     assert(gate.name.length > 0, `${promptItem.id} gate name must not be empty`);
-    assert(artifactReadyInRepo(gate.artifact), `${promptItem.id} gate artifact must exist and be non-empty: ${gate.artifact}`);
+    assert(isRepoRelativePath(gate.artifact), `${promptItem.id} gate artifact must be repo-relative: ${gate.artifact}`);
+    if (gate.artifact !== COMPLETION_AUDIT_REPORT_ARTIFACT) {
+      assert(artifactReadyInRepo(gate.artifact), `${promptItem.id} gate artifact must exist and be non-empty: ${gate.artifact}`);
+    }
     const scriptName = npmRunScriptName(gate.command);
     assert(scriptName && packageJson.scripts[scriptName], `${promptItem.id} gate command must be a package script: ${gate.command}`);
     assert(gate.detail.length > 0, `${promptItem.id} gate detail must not be empty`);
