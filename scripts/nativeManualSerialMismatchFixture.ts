@@ -61,6 +61,7 @@ type NegativeFixtureOptions = {
   sourceRevision: string;
   build: string;
   omittedReviewedEvidencePath?: string;
+  narrativeOnlyReviewedEvidencePath?: string;
   extraReviewedEvidencePath?: string;
   duplicateReviewedEvidenceSection?: boolean;
   omitEvidenceReviewedSummary?: boolean;
@@ -300,6 +301,7 @@ const writeBaseEvidence = () => {
 const writeCaseNotes = (
   fingerprint: string,
   omittedReviewedEvidencePath?: string,
+  narrativeOnlyReviewedEvidencePath?: string,
   extraReviewedEvidencePath?: string,
   duplicateReviewedEvidenceSection?: boolean,
   omitEvidenceReviewedSummary?: boolean,
@@ -332,8 +334,11 @@ const writeCaseNotes = (
         ]),
     "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible and the detail screen matched expected totals.",
     "Reviewed evidence files:",
-    ...evidence.filter((evidencePath) => evidencePath !== omittedReviewedEvidencePath),
+    ...evidence.filter(
+      (evidencePath) => evidencePath !== omittedReviewedEvidencePath && evidencePath !== narrativeOnlyReviewedEvidencePath,
+    ),
     ...(extraReviewedEvidencePath ? [extraReviewedEvidencePath] : []),
+    ...(narrativeOnlyReviewedEvidencePath ? [`Reviewed but not as a list item: ${narrativeOnlyReviewedEvidencePath}`] : []),
     ...(duplicateReviewedEvidenceSection ? ["Reviewed evidence files:", `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail.png`] : []),
     "E1: Device or simulator platform and OS version",
     "E2: Screenshot and UI hierarchy of busy/import state during generated grid recognition",
@@ -391,6 +396,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
   writeCaseNotes(
     options.fingerprint,
     options.omittedReviewedEvidencePath,
+    options.narrativeOnlyReviewedEvidencePath,
     options.extraReviewedEvidencePath,
     options.duplicateReviewedEvidenceSection,
     options.omitEvidenceReviewedSummary,
@@ -509,6 +515,20 @@ export const writeNativeManualMissingReviewedBaseDeviceEvidenceFixture = (candid
     sourceRevision: "missing-reviewed-base-device-evidence-negative-fixture",
     build: "debug missing-reviewed-base-device-evidence-negative-fixture",
     omittedReviewedEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
+  });
+};
+
+export const writeNativeManualNarrativeOnlyReviewedEvidenceFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its notes mention a reviewed evidence file only in prose.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the notes mention detail evidence without listing it as reviewed.",
+    sourceRevision: "narrative-only-reviewed-evidence-negative-fixture",
+    build: "debug narrative-only-reviewed-evidence-negative-fixture",
+    narrativeOnlyReviewedEvidencePath: `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-detail.png`,
   });
 };
 
