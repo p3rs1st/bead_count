@@ -342,6 +342,31 @@ const writeForegroundEvidence = (relativeMediaPath: string, serial = FOREGROUND_
     "stderr:",
   ]);
 };
+const writeWrongAppForegroundEvidence = (relativeMediaPath: string, serial = MEDIA_SERIAL) => {
+  const stem = relativeMediaPath.slice(0, -path.extname(relativeMediaPath).length);
+  writeTextEvidence(`${stem}-focus.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "mCurrentFocus=Window{123 u0 com.android.launcher/com.android.launcher.Launcher}",
+    "mFocusedApp=ActivityRecord{456 u0 com.android.launcher/.Launcher t1}",
+    "",
+    "stderr:",
+  ]);
+  writeTextEvidence(`${stem}-activity-top.txt`, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys activity top | head -120`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "ACTIVITY com.android.launcher/.Launcher 123 pid=456",
+    "mResumedActivity: ActivityRecord{456 u0 com.android.launcher/.Launcher t1}",
+    "",
+    "stderr:",
+  ]);
+};
 const writeCaseCaptureEvidence = (label: string, foregroundSerial = FOREGROUND_SERIAL) => {
   const mediaPath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}.png`;
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-${label}-ui.xml`;
@@ -1087,4 +1112,18 @@ export const writeNativeManualStaleCaseScreenshotStatusFixture = (candidatePath:
     build: "debug stale-case-screenshot-status-negative-fixture",
   });
   writeStaleCaseScreenshotStatusEvidence("busy");
+};
+
+export const writeNativeManualWrongAppForegroundFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its foreground evidence shows the wrong app.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the busy foreground evidence shows a different app package.",
+    sourceRevision: "wrong-app-foreground-negative-fixture",
+    build: "debug wrong-app-foreground-negative-fixture",
+  });
+  writeWrongAppForegroundEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${CASE_ID}-busy.png`);
 };
