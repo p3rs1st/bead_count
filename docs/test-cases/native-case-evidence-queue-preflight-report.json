@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T18:59:40.170Z",
+  "generatedAt": "2026-08-01T19:05:12.949Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-case-evidence-queue-preflight.ts",
-      "sha256": "95e6b9a80f94bfac56f16fdc9d470378c69f9609a2ba5a7a33f42149ca726ca2"
+      "sha256": "1663907f7e353ce124904181a04029615ee27b52f3a2a6c878d8fb055febace2"
     },
     {
       "file": "scripts/capture-native-case-evidence.ts",
@@ -23,11 +23,11 @@
     },
     {
       "file": "docs/test-cases/native-manual-execution-queue-report.json",
-      "sha256": "efbc06cb1e18a36532578bcf50047e67982c6a9309dae992fb6814a67bc0ceaa"
+      "sha256": "8162a5367681c65bf4f79599af94f14034a3e69e99c9d4c0f198a9cb90732060"
     },
     {
       "file": "docs/test-cases/native-case-evidence-capture-report.json",
-      "sha256": "dfaff18d8eabc4a6dc254449519b75035873744201affeb3a851f862a518e5a0"
+      "sha256": "87ad29126378dfe1eaec6660a8c09480517c0870bd73a6ff4b0c4a9000137b7c"
     }
   ],
   "passed": true,
@@ -540,11 +540,16 @@
       "name": "missing-capture-label",
       "command": "CASE_ID=native-pattern-generated-grid npm run test:native-case-evidence",
       "matchedError": "capture command must include CAPTURE_LABEL: CASE_ID=native-pattern-generated-grid npm run test:native-case-evidence"
+    },
+    {
+      "name": "missing-case-id",
+      "command": "CAPTURE_LABEL=busy npm run test:native-case-evidence",
+      "matchedError": "capture command must include CASE_ID: CAPTURE_LABEL=busy npm run test:native-case-evidence"
     }
   ],
   "preservedReport": {
     "file": "docs/test-cases/native-case-evidence-capture-report.json",
-    "sha256": "dfaff18d8eabc4a6dc254449519b75035873744201affeb3a851f862a518e5a0"
+    "sha256": "87ad29126378dfe1eaec6660a8c09480517c0870bd73a6ff4b0c4a9000137b7c"
   },
   "limitation": "This preflight only validates native case capture command parameters with CAPTURE_VALIDATE_ONLY=1. It does not execute adb capture, native picker, document-picker, share-sheet, gesture, responsiveness, or visual-review workflows."
 }

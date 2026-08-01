@@ -156,6 +156,14 @@ const rejectedCommandInputs = [
       .join(" "),
     expectedError: "capture command must include CAPTURE_LABEL:",
   },
+  {
+    name: "missing-case-id",
+    command: queueReport.allCaptureCommands[0]
+      .split(/\s+/)
+      .filter((token) => !token.startsWith("CASE_ID="))
+      .join(" "),
+    expectedError: "capture command must include CASE_ID:",
+  },
 ] as const;
 const rejectedCommandResults = rejectedCommandInputs.map((input) => {
   let matchedError = "";
