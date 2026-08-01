@@ -1186,6 +1186,7 @@ const expectedNativeManualSessionScriptSourceSnapshotFiles = [
 const expectedNativeManualSessionScriptAssertions = [
   "generated session shell defaults to plan-only dry-run mode",
   "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
+  "generated session shell executes parsed session commands directly without bash -lc",
   "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
   "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
   "generated session shell delegates capture execution to the existing dry-run-gated capture helper",
@@ -5075,6 +5076,7 @@ const nativeManualSessionScriptReport = JSON.parse(
     defaultMode: string;
     executionGate: string;
     phaseVariable: string;
+    commandExecution: string;
     phases: string[];
   };
   commandSummary: {
@@ -10876,6 +10878,11 @@ assert(
   nativeManualSessionScript.includes("RUN_NATIVE_SESSION:-0") &&
     nativeManualSessionScript.includes("NATIVE_SESSION_PHASE") &&
     nativeManualSessionScript.includes("run_command") &&
+    nativeManualSessionScript.includes("run_parsed_command") &&
+    nativeManualSessionScript.includes("allowed_session_env_name") &&
+    nativeManualSessionScript.includes("parse_session_env_assignment") &&
+    nativeManualSessionScript.includes('env "${env_args[@]}" npm run') &&
+    !nativeManualSessionScript.includes('bash -lc "$command"') &&
     nativeManualSessionScript.includes("manual-native-results.json") &&
     nativeManualSessionScript.includes("npm run test:native-manual-result-entry-checklist") &&
     nativeManualSessionScript.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&

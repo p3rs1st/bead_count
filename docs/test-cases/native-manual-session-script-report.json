@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T18:20:55.526Z",
+  "generatedAt": "2026-08-01T18:27:36.867Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "5ca454257b18da795c0baaac8be78ac872e727d398d03bf849eca196ecbe22ef"
+      "sha256": "e7749fe806337669e6e9788c49c7f4e60ea3162251b42b07ab89be2052c7ca30"
     },
     {
       "file": "package.json",
@@ -11,22 +11,23 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "43becf35ef43f7fd0c4f023c8ca738cb7c4029729a7e00c4e2a0b33b943dff05"
+      "sha256": "b1a4e00024c8d991c62381d34c3362b6c0aaf1cdab74423fe0b3daca9453d6db"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "d357df06d2ecfa27474e1131c91b218ecaeaaa913cacfe7d9f57790833e278f2"
+      "sha256": "f8eab9ca9e4709772104dc531c68656e2812ed186331ec8f6e966c1df31d5302"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "a40a68069ff9ef2b4f1ee3761ed07c12141770fc1bce4caaddbea1fe45173b69",
-    "lineCount": 146,
+    "sha256": "f569ecc54d00669e4939918e37e3f0e290cba656de2ee06a045189213950116c",
+    "lineCount": 225,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
     "phaseVariable": "NATIVE_SESSION_PHASE",
+    "commandExecution": "parse session commands and run npm/bash/git directly without bash -lc",
     "phases": [
       "plan",
       "prepare",
@@ -182,6 +183,7 @@
   "assertions": [
     "generated session shell defaults to plan-only dry-run mode",
     "generated session shell requires RUN_NATIVE_SESSION=1 before executing preparation, capture, or finalization commands",
+    "generated session shell executes parsed session commands directly without bash -lc",
     "generated session shell requires MANUAL_NATIVE_RESULTS_PATH before executing result readiness or apply finalization commands",
     "generated session shell requires RUN_NATIVE_SESSION_FINALIZE_AFTER_CAPTURE=1 before all-phase finalization",
     "generated session shell delegates capture execution to the existing dry-run-gated capture helper",

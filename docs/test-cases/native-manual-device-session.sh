@@ -12,11 +12,92 @@ PHASE="${NATIVE_SESSION_PHASE:-plan}"
 
 run_command() {
   local command="$1"
+  shift || true
   if [[ "${RUN_NATIVE_SESSION:-0}" != "1" ]]; then
     printf '[dry-run] %s\n' "$command"
     return 0
   fi
-  bash -lc "$command"
+  run_parsed_command "$command" "$@"
+}
+
+allowed_session_env_name() {
+  case "$1" in
+    RUN_NATIVE_CAPTURE_COMMANDS|RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY|RUN_NATIVE_CAPTURE_CONFIRM_EACH|MANUAL_NATIVE_RESULTS_PATH)
+      return 0
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+}
+
+parse_session_env_assignment() {
+  local token="$1"
+  if [[ "$token" != *=* ]]; then
+    return 1
+  fi
+  local name="${token%%=*}"
+  local value="${token#*=}"
+  if [[ ! "$name" =~ ^[A-Z_][A-Z0-9_]*$ || -z "$value" ]]; then
+    return 1
+  fi
+  if ! allowed_session_env_name "$name"; then
+    return 1
+  fi
+  return 0
+}
+
+run_parsed_command() {
+  local command="$1"
+  shift || true
+  local tokens=()
+  read -r -a tokens <<< "$command"
+  local env_args=("$@")
+  local body_start=0
+  local token
+  local name
+  declare -A seen_env=()
+  for token in "${env_args[@]}"; do
+    if ! parse_session_env_assignment "$token"; then
+      echo "Session command extra env assignment is not allowed: $token" >&2
+      return 1
+    fi
+    name="${token%%=*}"
+    seen_env["$name"]=1
+  done
+  while [[ "$body_start" -lt "${#tokens[@]}" ]]; do
+    token="${tokens[$body_start]}"
+    if [[ "$token" != *=* ]]; then
+      break
+    fi
+    if ! parse_session_env_assignment "$token"; then
+      echo "Session command env assignment is not allowed: $command" >&2
+      return 1
+    fi
+    name="${token%%=*}"
+    if [[ -n "${seen_env[$name]:-}" ]]; then
+      echo "Session command env assignment is duplicated: $name" >&2
+      return 1
+    fi
+    seen_env["$name"]=1
+    env_args+=("$token")
+    body_start=$((body_start + 1))
+  done
+  local body=("${tokens[@]:$body_start}")
+  if [[ "${#body[@]}" -eq 3 && "${body[0]}" == "npm" && "${body[1]}" == "run" ]]; then
+    env "${env_args[@]}" npm run "${body[2]}"
+    return $?
+  fi
+  if [[ "${#body[@]}" -eq 2 && "${body[0]}" == "bash" && "${body[1]}" == "docs/test-cases/native-manual-capture-commands.sh" ]]; then
+    env "${env_args[@]}" bash "${body[1]}"
+    return $?
+  fi
+  if [[ "${#body[@]}" -eq 3 && "${body[0]}" == "git" && "${body[1]}" == "diff" && "${body[2]}" == "--check" ]]; then
+    env "${env_args[@]}" git diff --check
+    return $?
+  fi
+  echo "Unsupported session command body: $command" >&2
+  return 1
 }
 
 run_candidate_command() {
@@ -29,9 +110,7 @@ run_candidate_command() {
     echo "Set MANUAL_NATIVE_RESULTS_PATH to the completed native/manual result candidate before finalization." >&2
     return 1
   fi
-  local quoted_candidate
-  printf -v quoted_candidate '%q' "$MANUAL_NATIVE_RESULTS_PATH"
-  run_command "MANUAL_NATIVE_RESULTS_PATH=$quoted_candidate $command"
+  run_command "$command" "MANUAL_NATIVE_RESULTS_PATH=$MANUAL_NATIVE_RESULTS_PATH"
 }
 
 require_finalization_candidate() {
