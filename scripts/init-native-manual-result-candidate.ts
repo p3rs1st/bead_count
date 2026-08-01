@@ -10,7 +10,8 @@ const TEMPLATE_PATH = path.join(ARTIFACT_DIR, "manual-native-results.template.js
 const DRAFT_PATH = path.join(ARTIFACT_DIR, "manual-native-results.device-draft.json");
 const REPORT_PATH = path.join(ARTIFACT_DIR, "native-manual-result-candidate-init-report.json");
 const requestedCandidatePath = process.env.MANUAL_NATIVE_RESULTS_PATH;
-const candidatePath = path.resolve(process.cwd(), requestedCandidatePath ?? DEFAULT_CANDIDATE_PATH);
+const explicitCandidatePath = requestedCandidatePath?.trim();
+const candidatePath = explicitCandidatePath ? path.resolve(process.cwd(), explicitCandidatePath) : DEFAULT_CANDIDATE_PATH;
 const reportPath = process.env.MANUAL_NATIVE_RESULT_CANDIDATE_INIT_REPORT_PATH
   ? path.resolve(process.cwd(), process.env.MANUAL_NATIVE_RESULT_CANDIDATE_INIT_REPORT_PATH)
   : REPORT_PATH;
@@ -51,7 +52,7 @@ const writeReport = (
       applyCommand: "MANUAL_NATIVE_RESULTS_PATH=<candidate> npm run test:native-result-apply",
     },
     limitation:
-      "This helper only initializes a separate completed-candidate JSON from the generated skeleton when the target file does not already exist. It refuses to overwrite files, symlinks, or directories, and rejects the live result, template, draft, and skeleton paths. It does not execute native workflows, remove TODO placeholders, validate manual completion, or edit manual-native-results.json.",
+      "This helper only initializes a separate completed-candidate JSON from the generated skeleton when MANUAL_NATIVE_RESULTS_PATH explicitly names a target file that does not already exist. It refuses to create the default suggested candidate implicitly, refuses to overwrite files, symlinks, or directories, and rejects the live result, template, draft, and skeleton paths. It does not execute native workflows, remove TODO placeholders, validate manual completion, or edit manual-native-results.json.",
   };
   writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 };
@@ -64,6 +65,11 @@ const reject = (reason: string): never => {
   throw new Error(reason);
 };
 
+if (!explicitCandidatePath) {
+  reject(
+    "MANUAL_NATIVE_RESULTS_PATH must be set to an explicit completed-candidate target; refusing to create docs/test-cases/manual-native-results.completed-candidate.json implicitly",
+  );
+}
 if (!existsSync(SKELETON_PATH) || !statSync(SKELETON_PATH).isFile() || statSync(SKELETON_PATH).size === 0) {
   reject("candidate skeleton is missing or empty; run npm run test:native-manual-execution-queue first");
 }

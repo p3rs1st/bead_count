@@ -69,6 +69,19 @@ const runInit = (candidatePath: string, reportPath: string) =>
     },
     timeout: 30000,
   });
+const runInitWithoutCandidatePath = (reportPath: string) => {
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    MANUAL_NATIVE_RESULT_CANDIDATE_INIT_REPORT_PATH: reportPath,
+  };
+  delete env.MANUAL_NATIVE_RESULTS_PATH;
+  return spawnSync("npm", ["run", "test:native-result-candidate-init"], {
+    cwd: process.cwd(),
+    encoding: "utf8",
+    env,
+    timeout: 30000,
+  });
+};
 
 assert(existsSync(SKELETON_PATH), "candidate skeleton is missing");
 assert(statSync(SKELETON_PATH).isFile(), "candidate skeleton must be a file");
@@ -97,6 +110,36 @@ assert(skeletonTodoCount > 0, "candidate skeleton must contain TODO placeholders
 
 rmSync(TEMP_DIR, { recursive: true, force: true });
 mkdirSync(TEMP_DIR, { recursive: true });
+const missingPathReportPath = path.join(TEMP_DIR, "missing-path-report.json");
+const missingPathResult = runInitWithoutCandidatePath(missingPathReportPath);
+assert.notEqual(missingPathResult.status, 0, "candidate init must reject when MANUAL_NATIVE_RESULTS_PATH is missing");
+assert(
+  /MANUAL_NATIVE_RESULTS_PATH must be set to an explicit completed-candidate target/.test(
+    `${missingPathResult.stdout}\n${missingPathResult.stderr}`,
+  ),
+  "candidate init missing-path rejection reason mismatch",
+);
+assert(!existsSync(DEFAULT_CANDIDATE_PATH), "missing MANUAL_NATIVE_RESULTS_PATH must not create the default completed candidate");
+const missingPathReport = JSON.parse(readFileSync(missingPathReportPath, "utf8")) as {
+  passed: boolean;
+  status: string;
+  candidate: string;
+  rejectionReason: string;
+};
+assert.equal(missingPathReport.passed, false, "missing-path candidate init report must fail");
+assert.equal(missingPathReport.status, "rejected", "missing-path candidate init report must record rejection");
+assert.equal(
+  missingPathReport.candidate,
+  repoRelative(DEFAULT_CANDIDATE_PATH),
+  "missing-path candidate init report must identify the refused default candidate",
+);
+assert(
+  /refusing to create docs\/test-cases\/manual-native-results\.completed-candidate\.json implicitly/.test(
+    missingPathReport.rejectionReason,
+  ),
+  "missing-path candidate init report rejection reason mismatch",
+);
+
 const tempCandidatePath = path.join(TEMP_DIR, "manual-native-results.completed-candidate.json");
 const tempReportPath = path.join(TEMP_DIR, "candidate-init-report.json");
 const createResult = runInit(tempCandidatePath, tempReportPath);
@@ -124,6 +167,7 @@ assert(
 );
 assert(
   /refuses to overwrite files/.test(tempReport.limitation) &&
+    /refuses to create the default suggested candidate implicitly/.test(tempReport.limitation) &&
     /symlinks, or directories/.test(tempReport.limitation) &&
     /does not execute native workflows/.test(tempReport.limitation) &&
     /does not.*edit manual-native-results\.json/.test(tempReport.limitation),
@@ -207,6 +251,11 @@ const report = {
   defaultCandidateExists: existsSync(DEFAULT_CANDIDATE_PATH),
   createdTempCandidate: repoRelative(tempCandidatePath),
   createdTempCandidateSha256: sha256Path(SKELETON_PATH),
+  missingExplicitPathRejected: missingPathResult.status !== 0,
+  missingExplicitPathReport: {
+    candidate: missingPathReport.candidate,
+    rejectionReason: missingPathReport.rejectionReason,
+  },
   overwriteRejected: overwriteResult.status !== 0,
   symlinkRejected: symlinkRejectResult.status !== 0,
   directoryRejected: directoryRejectResult.status !== 0,
@@ -229,9 +278,11 @@ const report = {
     applyCommand: "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply",
   },
   limitation:
-    "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the pending TODO skeleton, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native execution.",
+    "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native execution.",
 };
 
 mkdirSync(ARTIFACT_DIR, { recursive: true });
 writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`);
-console.log("Native manual result candidate init verification passed: temp candidate created and unsafe targets rejected.");
+console.log(
+  "Native manual result candidate init verification passed: explicit path required, temp candidate created, and unsafe targets rejected.",
+);

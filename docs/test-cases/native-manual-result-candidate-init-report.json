@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-01T20:31:06.570Z",
+  "generatedAt": "2026-08-01T20:38:27.500Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-result-candidate-init.ts",
-      "sha256": "488cf6e520061220d4754cee932c8bb52c8e186018e7e33768cd81cb9c068776"
+      "sha256": "b6ebfb42c8a78de898ec20339df14e42211bda7971d90f7e2a300f0353c2c228"
     },
     {
       "file": "scripts/init-native-manual-result-candidate.ts",
-      "sha256": "e4b959c51ddd71906a6e4397deb900de6e84c0e209baa95679abe5cc225a2daf"
+      "sha256": "35d65aefa10c54d2d748179262cdc6dfa0478ee5e64742978eace48da4c4dde4"
     },
     {
       "file": "docs/test-cases/manual-native-results.completed-candidate.skeleton.json",
@@ -20,6 +20,11 @@
   "defaultCandidateExists": false,
   "createdTempCandidate": "docs/test-cases/.tmp-native-result-candidate-init/manual-native-results.completed-candidate.json",
   "createdTempCandidateSha256": "839131ad6fa589c4114bfc26c98f562816086152fd07782e0bdb5771d23f21a2",
+  "missingExplicitPathRejected": true,
+  "missingExplicitPathReport": {
+    "candidate": "docs/test-cases/manual-native-results.completed-candidate.json",
+    "rejectionReason": "MANUAL_NATIVE_RESULTS_PATH must be set to an explicit completed-candidate target; refusing to create docs/test-cases/manual-native-results.completed-candidate.json implicitly"
+  },
   "overwriteRejected": true,
   "symlinkRejected": true,
   "directoryRejected": true,
@@ -122,5 +127,5 @@
     "readinessCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-readiness",
     "applyCommand": "MANUAL_NATIVE_RESULTS_PATH=docs/test-cases/manual-native-results.completed-candidate.json npm run test:native-result-apply"
   },
-  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper copies the pending TODO skeleton, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native execution."
+  "limitation": "This verifier tests candidate initialization with temporary files only. It confirms the helper requires an explicit MANUAL_NATIVE_RESULTS_PATH, copies the pending TODO skeleton only for an explicit temporary target, refuses to overwrite existing files, symlinks, or directories, rejects live/template/draft/skeleton targets, and leaves the real suggested completed-candidate file absent until a tester intentionally initializes it after real native execution."
 }
