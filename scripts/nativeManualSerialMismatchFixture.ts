@@ -64,6 +64,7 @@ type NegativeFixtureOptions = {
   extraReviewedEvidencePath?: string;
   duplicateReviewedEvidenceSection?: boolean;
   omitEvidenceReviewedSummary?: boolean;
+  thinEvidenceReviewedSummary?: boolean;
 };
 const BASE_DEVICE_EVIDENCE = [
   `${DEVICE_EVIDENCE_REPO_DIR}/adb-devices.txt`,
@@ -301,6 +302,7 @@ const writeCaseNotes = (
   extraReviewedEvidencePath?: string,
   duplicateReviewedEvidenceSection?: boolean,
   omitEvidenceReviewedSummary?: boolean,
+  thinEvidenceReviewedSummary?: boolean,
 ) => {
   const evidence = [
     ...BASE_DEVICE_EVIDENCE,
@@ -311,7 +313,13 @@ const writeCaseNotes = (
     "Tester: negative verifier",
     "Executed at: 2026-07-30T00:00:00Z",
     `Environment: Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision negative-fixture-sha, build debug negative-fixture, App source fingerprint: ${fingerprint}`,
-    ...(omitEvidenceReviewedSummary ? [] : ["Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence."]),
+    ...(omitEvidenceReviewedSummary
+      ? []
+      : [
+          thinEvidenceReviewedSummary
+            ? "Evidence reviewed: done"
+            : "Evidence reviewed: base adb/device screenshots plus case-specific native screenshot evidence.",
+        ]),
     "grid-color-count recognition completed on native. Counts confirmed: F2=40, B2=30, C5=15. Busy state was visible and the detail screen matched expected totals.",
     "Reviewed evidence files:",
     ...evidence.filter((evidencePath) => evidencePath !== omittedReviewedEvidencePath),
@@ -376,6 +384,7 @@ const writeNativeManualNegativeFixture = (candidatePath: string, options: Negati
     options.extraReviewedEvidencePath,
     options.duplicateReviewedEvidenceSection,
     options.omitEvidenceReviewedSummary,
+    options.thinEvidenceReviewedSummary,
   );
 
   const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
@@ -503,5 +512,19 @@ export const writeNativeManualMissingEvidenceReviewSummaryFixture = (candidatePa
     sourceRevision: "missing-evidence-review-summary-negative-fixture",
     build: "debug missing-evidence-review-summary-negative-fixture",
     omitEvidenceReviewedSummary: true,
+  });
+};
+
+export const writeNativeManualThinEvidenceReviewSummaryFixture = (candidatePath: string) => {
+  writeNativeManualNegativeFixture(candidatePath, {
+    fingerprint: buildAppSourceFingerprint(),
+    foregroundSerial: MEDIA_SERIAL,
+    completionClaim:
+      "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its notes keep a too-thin Evidence reviewed summary.",
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. grid-color-count completed with F2=40, B2=30, and C5=15; this candidate must still be rejected because the notes did not substantively summarize reviewed evidence.",
+    sourceRevision: "thin-evidence-review-summary-negative-fixture",
+    build: "debug thin-evidence-review-summary-negative-fixture",
+    thinEvidenceReviewedSummary: true,
   });
 };

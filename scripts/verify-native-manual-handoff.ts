@@ -114,6 +114,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
   "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
   "reject-passed-candidate-with-missing-evidence-review-summary",
+  "reject-passed-candidate-with-thin-evidence-review-summary",
   "reject-missing-candidate",
 ] as const;
 const REQUIRED_READINESS_NEGATIVE_CASES = [
@@ -145,6 +146,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-undeclared-reviewed-evidence-path",
   "reject-passed-candidate-with-duplicate-reviewed-evidence-section",
   "reject-passed-candidate-with-missing-evidence-review-summary",
+  "reject-passed-candidate-with-thin-evidence-review-summary",
   "reject-missing-candidate",
 ] as const;
 const sourceSnapshotPaths = [
@@ -1096,6 +1098,7 @@ assert(
     /passed evidence with undeclared reviewed evidence files/.test(applyNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(applyNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(applyNegativeReport.limitation) &&
+    /passed evidence with thin evidence review summary/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );
@@ -1130,6 +1133,7 @@ assert(
     /passed evidence with undeclared reviewed evidence files/.test(readinessNegativeReport.limitation) &&
     /passed evidence with duplicate reviewed evidence sections/.test(readinessNegativeReport.limitation) &&
     /passed evidence with missing evidence review summary/.test(readinessNegativeReport.limitation) &&
+    /passed evidence with thin evidence review summary/.test(readinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
   "readiness negative report limitation must document rejected report-path candidates",
 );
