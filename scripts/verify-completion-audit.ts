@@ -21,6 +21,16 @@ type NativeManualNextCaseAction = {
   missingRequiredStepCount: number;
   missingExpectedResultCount: number;
   missingRequiredOutcomeNoteCount: number;
+  allCaptureCommands?: string[];
+  captureEvidenceManifestSummary?: {
+    commandCount: number;
+    readyCommandCount: number;
+    notReadyCommandCount: number;
+    expectedArtifactCount: number;
+    presentArtifactCount: number;
+    missingArtifactCount: number;
+    allCommandsReady: boolean;
+  };
   nextCaptureCommand: string;
   notesTemplate: string;
   readyForResultEntry: string;
@@ -13340,23 +13350,45 @@ const blockerNativeCaseIdsByRequirement: Record<string, string[]> = {
 const nativeManualActionByCaseId = new Map<string, NativeManualNextCaseAction>(
   nativeManualNextCaseActions.map((action) => [action.id, action]),
 );
+const nativeManualExecutionQueueActionByCaseId = new Map(
+  nativeManualExecutionQueueReport.nextActions.map((action) => [action.id, action]),
+);
+const nativeManualCompletionActionFor = (caseId: string, context: string): NativeManualNextCaseAction => {
+  const action = nativeManualActionByCaseId.get(caseId);
+  const queueAction = nativeManualExecutionQueueActionByCaseId.get(caseId);
+  assert(action, `${context} references unknown native/manual case: ${caseId}`);
+  assert(queueAction, `${context} references unknown native/manual execution queue case: ${caseId}`);
+  assert.deepEqual(queueAction.allCaptureCommands, nativeManualExecutionQueueReport.captureEvidenceManifest[caseId]?.map((entry) => entry.command), `${context} ${caseId} queue action commands must match capture manifest`);
+  assert.equal(
+    queueAction.captureEvidenceManifestSummary.commandCount,
+    queueAction.allCaptureCommands.length,
+    `${context} ${caseId} queue action must expose every capture command`,
+  );
+  assert(
+    queueAction.captureEvidenceManifestSummary.commandCount > 1 || queueAction.allCaptureCommands[0] === action.nextCaptureCommand,
+    `${context} ${caseId} single-command action must match evidence gap command`,
+  );
+  assert(
+    queueAction.allCaptureCommands.includes(action.nextCaptureCommand),
+    `${context} ${caseId} full capture command list must include the evidence gap next command`,
+  );
+  return {
+    id: action.id,
+    category: action.category,
+    missingEvidenceCount: action.missingEvidenceCount,
+    missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
+    missingRequiredStepCount: action.missingRequiredStepCount,
+    missingExpectedResultCount: action.missingExpectedResultCount,
+    missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
+    allCaptureCommands: queueAction.allCaptureCommands,
+    captureEvidenceManifestSummary: queueAction.captureEvidenceManifestSummary,
+    nextCaptureCommand: action.nextCaptureCommand,
+    notesTemplate: action.notesTemplate,
+    readyForResultEntry: action.readyForResultEntry,
+  };
+};
 const nativeBlockerActionsFor = (requirement: string): NativeManualNextCaseAction[] =>
-  (blockerNativeCaseIdsByRequirement[requirement] ?? []).map((caseId) => {
-    const action = nativeManualActionByCaseId.get(caseId);
-    assert(action, `${requirement} blocker references unknown native/manual case: ${caseId}`);
-    return {
-      id: action.id,
-      category: action.category,
-      missingEvidenceCount: action.missingEvidenceCount,
-      missingRequiredEvidenceCount: action.missingRequiredEvidenceCount,
-      missingRequiredStepCount: action.missingRequiredStepCount,
-      missingExpectedResultCount: action.missingExpectedResultCount,
-      missingRequiredOutcomeNoteCount: action.missingRequiredOutcomeNoteCount,
-      nextCaptureCommand: action.nextCaptureCommand,
-      notesTemplate: action.notesTemplate,
-      readyForResultEntry: action.readyForResultEntry,
-    };
-  });
+  (blockerNativeCaseIdsByRequirement[requirement] ?? []).map((caseId) => nativeManualCompletionActionFor(caseId, `${requirement} blocker`));
 assert.equal(
   new Set(objectiveTraceabilitySource.map((item) => item.sourceText)).size,
   objectiveTraceabilitySource.length,
@@ -13377,11 +13409,7 @@ const objectiveTraceability: ObjectiveTraceabilityItem[] = objectiveTraceability
   const mappedItems = sourceItem.mappedRequirements.map((requirement) => checklistByRequirement.get(requirement) as ChecklistItem);
   const gaps = uniqueStrings(mappedItems.flatMap((item) => (item.gap ? [item.gap] : [])));
   const nativeCaseIds = uniqueStrings(sourceItem.mappedRequirements.flatMap((requirement) => blockerNativeCaseIdsByRequirement[requirement] ?? []));
-  const nextActions = nativeCaseIds.map((caseId) => {
-    const action = nativeManualActionByCaseId.get(caseId);
-    assert(action, `${sourceItem.sourceText} objective traceability references unknown native/manual case: ${caseId}`);
-    return action;
-  });
+  const nextActions = nativeCaseIds.map((caseId) => nativeManualCompletionActionFor(caseId, `${sourceItem.sourceText} objective traceability`));
   const status = combinedChecklistStatus(mappedItems);
   assert(
     status === "covered" || gaps.length > 0,
@@ -13442,6 +13470,15 @@ for (const traceabilityItem of objectiveTraceability) {
       action.readyForResultEntry,
       "missing_evidence_files",
       `${traceabilityItem.sourceText} traceability next action must remain blocked by missing evidence for ${caseId}`,
+    );
+    assert(
+      action.allCaptureCommands && action.allCaptureCommands.length >= 1,
+      `${traceabilityItem.sourceText} traceability next action must expose all capture commands for ${caseId}`,
+    );
+    assert(
+      action.captureEvidenceManifestSummary &&
+        action.captureEvidenceManifestSummary.commandCount === action.allCaptureCommands.length,
+      `${traceabilityItem.sourceText} traceability next action must expose full capture manifest summary for ${caseId}`,
     );
   }
 }
@@ -13548,11 +13585,7 @@ const objectiveDeliverables: ObjectiveDeliverable[] = objectiveDeliverableSource
   const mappedItems = deliverableSource.mappedRequirements.map((requirement) => checklistByRequirement.get(requirement) as ChecklistItem);
   const gaps = uniqueStrings(mappedItems.flatMap((item) => (item.gap ? [item.gap] : [])));
   const nativeCaseIds = uniqueStrings(deliverableSource.mappedRequirements.flatMap((requirement) => blockerNativeCaseIdsByRequirement[requirement] ?? []));
-  const nextActions = nativeCaseIds.map((caseId) => {
-    const action = nativeManualActionByCaseId.get(caseId);
-    assert(action, `${deliverableSource.id} objective deliverable references unknown native/manual case: ${caseId}`);
-    return action;
-  });
+  const nextActions = nativeCaseIds.map((caseId) => nativeManualCompletionActionFor(caseId, `${deliverableSource.id} objective deliverable`));
   const status = combinedChecklistStatus(mappedItems);
   assert(
     status === "covered" || gaps.length > 0,
@@ -13593,6 +13626,14 @@ for (const deliverable of objectiveDeliverables) {
       deliverable.nativeCaseIds?.length,
       `${deliverable.id} objective deliverable must expose one next action per native/manual case`,
     );
+    for (const action of deliverable.nextActions ?? []) {
+      assert(action.allCaptureCommands && action.allCaptureCommands.length >= 1, `${deliverable.id} deliverable action must expose all capture commands for ${action.id}`);
+      assert(
+        action.captureEvidenceManifestSummary &&
+          action.captureEvidenceManifestSummary.commandCount === action.allCaptureCommands.length,
+        `${deliverable.id} deliverable action must expose full capture manifest summary for ${action.id}`,
+      );
+    }
   }
 }
 const concreteDeliverables = objectiveDeliverables.map((deliverable) => deliverable.successCriterion);
@@ -13765,8 +13806,10 @@ if (!manualNativeCovered) {
     for (const [index, caseId] of requiredBlocker.nativeCaseIds.entries()) {
       const action = blockerNextActions[index];
       const expectedAction = nativeManualActionByCaseId.get(caseId);
+      const expectedQueueAction = nativeManualExecutionQueueActionByCaseId.get(caseId);
       assert(action, `${requiredBlocker.requirement} blocker is missing next action for ${caseId}`);
       assert(expectedAction, `${requiredBlocker.requirement} blocker references unknown action case ${caseId}`);
+      assert(expectedQueueAction, `${requiredBlocker.requirement} blocker references unknown queue action case ${caseId}`);
       assert.equal(action.id, caseId, `${requiredBlocker.requirement} blocker next action order changed for ${caseId}`);
       assert.equal(
         action.nextCaptureCommand,
@@ -13782,6 +13825,16 @@ if (!manualNativeCovered) {
         action.readyForResultEntry,
         expectedAction.readyForResultEntry,
         `${requiredBlocker.requirement} blocker result-entry readiness mismatch for ${caseId}`,
+      );
+      assert.deepEqual(
+        action.allCaptureCommands,
+        expectedQueueAction.allCaptureCommands,
+        `${requiredBlocker.requirement} blocker must expose the full capture command list for ${caseId}`,
+      );
+      assert.deepEqual(
+        action.captureEvidenceManifestSummary,
+        expectedQueueAction.captureEvidenceManifestSummary,
+        `${requiredBlocker.requirement} blocker must expose the full capture manifest summary for ${caseId}`,
       );
     }
   }
