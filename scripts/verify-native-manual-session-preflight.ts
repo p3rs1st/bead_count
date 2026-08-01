@@ -84,6 +84,8 @@ type CaptureCommandsReport = {
     executionGate: string;
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
+    deviceEvidenceGate: string;
+    deviceEvidenceReadyCheck: string;
   };
   commandCount: number;
 };
@@ -393,6 +395,11 @@ assert.equal(captureCommandsReport.script.defaultMode, "dry-run");
 assert.equal(captureCommandsReport.script.executionGate, "RUN_NATIVE_CAPTURE_COMMANDS=1");
 assert.equal(captureCommandsReport.script.executionPreflightOnlyGate, "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_PREFLIGHT_ONLY=1");
 assert.equal(captureCommandsReport.script.perCaptureConfirmationGate, "RUN_NATIVE_CAPTURE_COMMANDS=1 RUN_NATIVE_CAPTURE_CONFIRM_EACH=1");
+assert.equal(captureCommandsReport.script.deviceEvidenceGate, "npm run test:native-device-evidence");
+assert.equal(
+  captureCommandsReport.script.deviceEvidenceReadyCheck,
+  "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
+);
 assert.equal(sessionScriptReport.commandSummary.caseCount, nextActionsReport.totals.caseCount);
 assert.equal(sessionScriptReport.commandSummary.captureCommandCount, captureCommandsReport.commandCount);
 assert.equal(nextActionsReport.currentBlockers.manualCasesStillRequired, true);
@@ -490,6 +497,8 @@ const report = {
     captureExecutionGate: captureCommandsReport.script.executionGate,
     capturePreflightGate: captureCommandsReport.script.executionPreflightOnlyGate,
     captureConfirmationGate: captureCommandsReport.script.perCaptureConfirmationGate,
+    captureDeviceEvidenceGate: captureCommandsReport.script.deviceEvidenceGate,
+    captureDeviceEvidenceReadyCheck: captureCommandsReport.script.deviceEvidenceReadyCheck,
   },
   sessionCommands: nextActionsReport.recommendedSession,
   resultCandidateSafety: {

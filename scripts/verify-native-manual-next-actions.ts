@@ -70,6 +70,8 @@ type CaptureCommandsReport = {
     executionGate: string;
     executionPreflightOnlyGate: string;
     perCaptureConfirmationGate: string;
+    deviceEvidenceGate: string;
+    deviceEvidenceReadyCheck: string;
     filters: string[];
   };
   caseCount: number;
@@ -275,6 +277,16 @@ assert.equal(
 );
 assert.equal(captureCommandsReport.script.defaultMode, "dry-run", "capture helper must default to dry-run");
 assert.equal(captureCommandsReport.script.executionGate, "RUN_NATIVE_CAPTURE_COMMANDS=1", "capture helper execution gate changed");
+assert.equal(
+  captureCommandsReport.script.deviceEvidenceGate,
+  "npm run test:native-device-evidence",
+  "capture helper device evidence gate changed",
+);
+assert.equal(
+  captureCommandsReport.script.deviceEvidenceReadyCheck,
+  "docs/test-cases/native-device-evidence-report.json assessment.deviceEvidenceReady",
+  "capture helper device evidence readiness check changed",
+);
 assert.deepEqual(
   captureCommandsReport.script.filters,
   ["CAPTURE_CASE_ID", "CAPTURE_LABEL_FILTER"],
@@ -369,6 +381,8 @@ const recommendedSequence = [
     executionPreflightCommand: `${captureCommandsReport.script.executionPreflightOnlyGate} bash ${captureCommandsReport.script.file}`,
     interactiveExecutionCommand: `${captureCommandsReport.script.perCaptureConfirmationGate} bash ${captureCommandsReport.script.file}`,
     continuousExecutionCommand: `${captureCommandsReport.script.executionGate} bash ${captureCommandsReport.script.file}`,
+    deviceEvidenceGate: captureCommandsReport.script.deviceEvidenceGate,
+    deviceEvidenceReadyCheck: captureCommandsReport.script.deviceEvidenceReadyCheck,
     filters: captureCommandsReport.script.filters,
     commandCount: captureCommandsReport.commandCount,
     cases,
@@ -381,6 +395,16 @@ const recommendedSequence = [
     finalizationCommands: queueReport.finalizationCommands,
   },
 ] as const;
+assert.equal(
+  recommendedSequence[2].deviceEvidenceGate,
+  captureCommandsReport.script.deviceEvidenceGate,
+  "capture phase must expose the capture helper device evidence gate",
+);
+assert.equal(
+  recommendedSequence[2].deviceEvidenceReadyCheck,
+  captureCommandsReport.script.deviceEvidenceReadyCheck,
+  "capture phase must expose the capture helper device evidence readiness check",
+);
 const recommendedSession = {
   helper: {
     file: sessionHelperFile,

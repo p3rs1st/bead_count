@@ -5595,6 +5595,8 @@ const nativeManualNextActionsReport = JSON.parse(readText("docs/test-cases/nativ
       executionPreflightCommand: string;
       interactiveExecutionCommand: string;
       continuousExecutionCommand: string;
+      deviceEvidenceGate: string;
+      deviceEvidenceReadyCheck: string;
       filters: string[];
       commandCount: number;
       cases: Array<{
@@ -10926,6 +10928,8 @@ assert.deepEqual(
     captureExecutionGate: nativeManualCaptureCommandsReport.script.executionGate,
     capturePreflightGate: nativeManualCaptureCommandsReport.script.executionPreflightOnlyGate,
     captureConfirmationGate: nativeManualCaptureCommandsReport.script.perCaptureConfirmationGate,
+    captureDeviceEvidenceGate: nativeManualCaptureCommandsReport.script.deviceEvidenceGate,
+    captureDeviceEvidenceReadyCheck: nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck,
   },
   "native manual session preflight gates must mirror session and capture helper reports",
 );
@@ -13171,6 +13175,16 @@ assert.equal(
   nextActionCapturePhase.continuousExecutionCommand,
   `${nativeManualCaptureCommandsReport.script.executionGate} bash ${nativeManualCaptureCommandsReport.script.file}`,
   "native manual next-actions continuous capture command mismatch",
+);
+assert.equal(
+  nextActionCapturePhase.deviceEvidenceGate,
+  nativeManualCaptureCommandsReport.script.deviceEvidenceGate,
+  "native manual next-actions capture phase must expose the device evidence gate",
+);
+assert.equal(
+  nextActionCapturePhase.deviceEvidenceReadyCheck,
+  nativeManualCaptureCommandsReport.script.deviceEvidenceReadyCheck,
+  "native manual next-actions capture phase must expose the device evidence readiness check",
 );
 assert.deepEqual(
   nextActionCapturePhase.filters,
