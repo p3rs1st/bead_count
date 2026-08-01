@@ -123,6 +123,13 @@ const fileIsRegularFile = (relativePath: string) => statSync(path.join(process.c
 const fileHasContent = (relativePath: string) => statSync(path.join(process.cwd(), relativePath)).size > 0;
 const artifactReadyInRepo = (relativePath: string) =>
   isRepoRelativePath(relativePath) && fileExists(relativePath) && fileIsRegularFile(relativePath) && fileHasContent(relativePath);
+const assertArtifactReadyOrGeneratedByCompletionAudit = (relativePath: string, context: string) => {
+  assert(isRepoRelativePath(relativePath), `${context} artifact must be repo-relative: ${relativePath}`);
+  if (relativePath === COMPLETION_AUDIT_REPORT_ARTIFACT) {
+    return;
+  }
+  assert(artifactReadyInRepo(relativePath), `${context} artifact must exist and be non-empty: ${relativePath}`);
+};
 const readText = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath), "utf8");
 const readBytes = (relativePath: string) => readFileSync(path.join(process.cwd(), relativePath));
 const parseJsonArtifact = (relativePath: string) => JSON.parse(readText(relativePath)) as unknown;
@@ -12251,7 +12258,9 @@ if (!manualPlanReport.manualCompletionAchieved) {
     );
     for (const evidencePath of blocker.evidence) {
       assert(isRepoRelativePath(evidencePath), `${caseId} manual/native blocker evidence path must be repo-relative`);
-      assert(fileExists(evidencePath), `${caseId} manual/native blocker evidence is missing: ${evidencePath}`);
+      if (evidencePath !== COMPLETION_AUDIT_REPORT_ARTIFACT) {
+        assert(fileExists(evidencePath), `${caseId} manual/native blocker evidence is missing: ${evidencePath}`);
+      }
     }
   }
 }
@@ -13757,8 +13766,7 @@ for (const promptItem of promptToArtifactChecklist) {
     assert(checklistByRequirement.has(requirement), `${promptItem.id} references unknown requirement ${requirement}`);
   }
   for (const artifact of promptItem.evidenceArtifacts) {
-    assert(isRepoRelativePath(artifact), `${promptItem.id} evidence artifact must be repo-relative: ${artifact}`);
-    assert(artifactReadyInRepo(artifact), `${promptItem.id} evidence artifact must exist and be non-empty: ${artifact}`);
+    assertArtifactReadyOrGeneratedByCompletionAudit(artifact, `${promptItem.id} evidence`);
   }
   for (const command of promptItem.verificationCommands) {
     const scriptName = npmRunScriptName(command);
@@ -13766,10 +13774,7 @@ for (const promptItem of promptToArtifactChecklist) {
   }
   for (const gate of promptItem.gates) {
     assert(gate.name.length > 0, `${promptItem.id} gate name must not be empty`);
-    assert(isRepoRelativePath(gate.artifact), `${promptItem.id} gate artifact must be repo-relative: ${gate.artifact}`);
-    if (gate.artifact !== COMPLETION_AUDIT_REPORT_ARTIFACT) {
-      assert(artifactReadyInRepo(gate.artifact), `${promptItem.id} gate artifact must exist and be non-empty: ${gate.artifact}`);
-    }
+    assertArtifactReadyOrGeneratedByCompletionAudit(gate.artifact, `${promptItem.id} gate`);
     const scriptName = npmRunScriptName(gate.command);
     assert(scriptName && packageJson.scripts[scriptName], `${promptItem.id} gate command must be a package script: ${gate.command}`);
     assert(gate.detail.length > 0, `${promptItem.id} gate detail must not be empty`);
@@ -13803,10 +13808,10 @@ for (const item of checklist) {
   assert(item.artifacts.length > 0, `${item.requirement} checklist item must map to concrete artifacts`);
   assert(item.commands.length > 0, `${item.requirement} checklist item must map to verification commands`);
   for (const artifact of item.artifacts) {
-    assert(isRepoRelativePath(artifact), `${item.requirement} checklist artifact must be a repo-relative path: ${artifact}`);
-    assert(fileExists(artifact), `${item.requirement} checklist artifact is missing: ${artifact}`);
-    assert(fileIsRegularFile(artifact), `${item.requirement} checklist artifact must be a file: ${artifact}`);
-    assert(fileHasContent(artifact), `${item.requirement} checklist artifact must not be empty: ${artifact}`);
+    assertArtifactReadyOrGeneratedByCompletionAudit(artifact, `${item.requirement} checklist`);
+    if (artifact === COMPLETION_AUDIT_REPORT_ARTIFACT) {
+      continue;
+    }
     if (path.extname(artifact) === ".json") {
       assert.doesNotThrow(() => parseJsonArtifact(artifact), `${item.requirement} checklist JSON artifact must be parseable: ${artifact}`);
     }
