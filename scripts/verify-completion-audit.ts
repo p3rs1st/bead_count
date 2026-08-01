@@ -9963,6 +9963,7 @@ const requiredReadinessNegativeCases = [
   "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
   "reject-passed-candidate-with-flat-screenshot-evidence",
   "reject-passed-candidate-with-invalid-video-evidence",
+  "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-missing-candidate",
 ];
 assert.equal(
@@ -10150,6 +10151,14 @@ assert(
 assert(
   nativeManualResultReadinessNegativeReport.cases.some(
     (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-invalid-gfxinfo-evidence" &&
+      /manual native result candidate failed verification/.test(caseResult.expectedError),
+  ),
+  "native manual result readiness negative report must cover passed evidence with invalid gfxinfo evidence",
+);
+assert(
+  nativeManualResultReadinessNegativeReport.cases.some(
+    (caseResult) =>
       caseResult.id === "block-valid-shaped-candidate-while-queue-has-missing-evidence" &&
       caseResult.readinessStatus === "blocked_missing_queue_evidence",
   ),
@@ -10205,6 +10214,7 @@ assert(
     /passed evidence with missing notes app source fingerprint/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed flat screenshot evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /passed invalid video evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
+    /passed invalid gfxinfo evidence/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(nativeManualResultReadinessNegativeReport.limitation) &&
     /resets the readiness report to no-op/.test(nativeManualResultReadinessNegativeReport.limitation),
   "native manual result readiness negative limitation must keep invalid-candidate boundary explicit",
@@ -10679,6 +10689,7 @@ const requiredApplyNegativeCases = [
   "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
   "reject-passed-candidate-with-flat-screenshot-evidence",
   "reject-passed-candidate-with-invalid-video-evidence",
+  "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-missing-candidate",
 ];
 assert.equal(
@@ -10863,13 +10874,21 @@ assert(
   ),
   "native manual result apply negative report must cover passed evidence with invalid video evidence",
 );
+assert(
+  nativeManualResultApplyNegativeReport.cases.some(
+    (caseResult) =>
+      caseResult.id === "reject-passed-candidate-with-invalid-gfxinfo-evidence" &&
+      /manual native result candidate failed verification/.test(caseResult.expectedError),
+  ),
+  "native manual result apply negative report must cover passed evidence with invalid gfxinfo evidence",
+);
 assert.equal(
   nativeManualResultApplyNegativeReport.finalApplyReport,
   "docs/test-cases/native-manual-result-apply-report.json",
   "native manual result apply negative report must reset apply report",
 );
 assert(
-  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
+  /rejects live, template, generated-draft, candidate-skeleton, apply\/queue\/readiness report path, copied-placeholder, invalid-JSON, symlink, directory, report-shaped, malformed-result, pending-only, duplicate-case, unknown-case, missing-required-case, passed evidence missing required native\/manual execution queue artifacts, passed evidence outside the native\/manual execution queue, passed capture evidence with mismatched adb serials, passed evidence with stale app source fingerprints, passed evidence with blocked runtime language, passed evidence with missing capture commands, passed evidence with environment missing app package, passed evidence with missing reviewed evidence files, passed evidence with missing reviewed base device evidence files, passed evidence with reviewed evidence mentioned only in notes prose, passed evidence with missing reviewed notes evidence files, passed evidence with undeclared reviewed evidence files, passed evidence with duplicate reviewed evidence sections, passed evidence with missing evidence review summary, passed evidence with thin evidence review summary, passed evidence with missing notes app source fingerprint, passed flat screenshot evidence, passed invalid video evidence, passed invalid gfxinfo evidence, queue-incomplete, capture-manifest-incomplete, capture-artifact-file-missing, incomplete, and missing candidates/.test(
     nativeManualResultApplyNegativeReport.limitation,
   ) &&
     /rolls back incomplete candidates plus post-apply verification failures/.test(nativeManualResultApplyNegativeReport.limitation) &&

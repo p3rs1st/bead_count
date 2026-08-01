@@ -172,6 +172,17 @@ const writeInvalidMp4 = (filePath: string) => {
   mkdirSync(path.dirname(filePath), { recursive: true });
   writeFileSync(filePath, Buffer.concat([Buffer.from("not-real-mp4-evidence\n", "ascii"), Buffer.alloc(2048, 2)]));
 };
+const writeValidMp4 = (filePath: string) => {
+  rememberEvidencePath(filePath);
+  mkdirSync(path.dirname(filePath), { recursive: true });
+  const ftypBox = Buffer.concat([
+    Buffer.from([0x00, 0x00, 0x00, 0x18]),
+    Buffer.from("ftypisom", "ascii"),
+    Buffer.from([0x00, 0x00, 0x02, 0x00]),
+    Buffer.from("isomiso2", "ascii"),
+  ]);
+  writeFileSync(filePath, Buffer.concat([ftypBox, Buffer.alloc(2048, 1)]));
+};
 const sha256Path = (filePath: string) => createHash("sha256").update(readFileSync(filePath)).digest("hex");
 const buildAppSourceFingerprint = () => {
   const hash = createHash("sha256");
@@ -261,6 +272,17 @@ const writeGfxinfoEvidence = (relativePath: string, serial = MEDIA_SERIAL) =>
     "",
     "stderr:",
   ]);
+const writeInvalidGfxinfoEvidence = (relativePath: string, serial = MEDIA_SERIAL) =>
+  writeTextEvidence(relativePath, [
+    `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${serial} shell dumpsys gfxinfo com.anonymous.bead_count`,
+    "exitCode=0",
+    "signal=null",
+    "",
+    "stdout:",
+    "No frame timing output captured for this invalid negative fixture.",
+    "",
+    "stderr:",
+  ]);
 const writeBaseScreenshotStatusEvidence = () =>
   writeTextEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/screenshot-status.txt`, [
     `$ /data00/home/liucaiyu/Android/Sdk/platform-tools/adb -s ${MEDIA_SERIAL} exec-out screencap -p > ${DEVICE_EVIDENCE_REPO_DIR}/current-screen.png`,
@@ -337,6 +359,16 @@ const writeRuntimeInvalidVideoEvidence = (label: string, serial = MEDIA_SERIAL) 
   const mediaPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}.mp4`;
   const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
   writeInvalidMp4(path.join(process.cwd(), mediaPath));
+  writeScreenrecordStatusEvidence(mediaPath, serial);
+  writeForegroundEvidence(mediaPath, serial);
+  writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
+  writeUiHierarchyStatusEvidence(uiPath, serial);
+  writeGfxinfoEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-gfxinfo.txt`, serial);
+};
+const writeRuntimeVideoEvidence = (label: string, serial = MEDIA_SERIAL) => {
+  const mediaPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}.mp4`;
+  const uiPath = `${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-${label}-ui.xml`;
+  writeValidMp4(path.join(process.cwd(), mediaPath));
   writeScreenrecordStatusEvidence(mediaPath, serial);
   writeForegroundEvidence(mediaPath, serial);
   writeUiHierarchyEvidence(uiPath, `${RUNTIME_CASE_ID}-${label}`);
@@ -775,6 +807,45 @@ export const writeNativeManualInvalidVideoFixture = (candidatePath: string) => {
     environment: passedEnvironment,
     observations:
       "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the backup-export screenrecord MP4 is invalid.",
+  } satisfies ManualResult);
+  writeRuntimeCaseNotes(targetResult, fingerprint);
+
+  mkdirSync(path.dirname(candidatePath), { recursive: true });
+  writeFileSync(candidatePath, `${JSON.stringify(liveResults, null, 2)}\n`);
+};
+
+export const writeNativeManualInvalidGfxinfoFixture = (candidatePath: string) => {
+  cleanupNativeManualSerialMismatchFixture();
+  mkdirSync(DEVICE_EVIDENCE_DIR, { recursive: true });
+  writeBaseEvidence();
+  writeRuntimeScreenshotEvidence("recognition");
+  writeRuntimeScreenshotEvidence("backup-import");
+  writeRuntimeVideoEvidence("backup-export");
+  writeInvalidGfxinfoEvidence(`${DEVICE_EVIDENCE_REPO_DIR}/${RUNTIME_CASE_ID}-backup-import-gfxinfo.txt`);
+
+  const fingerprint = buildAppSourceFingerprint();
+  const draftResults = JSON.parse(readFileSync(DRAFT_RESULTS_PATH, "utf8")) as ManualResults;
+  const liveResults = JSON.parse(readFileSync(LIVE_RESULTS_PATH, "utf8")) as ManualResults;
+  const draftResult = draftResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  const targetResult = liveResults.results.find((result) => result.caseId === RUNTIME_CASE_ID);
+  assert(draftResult, `${RUNTIME_CASE_ID} draft result is missing`);
+  assert(targetResult, `${RUNTIME_CASE_ID} live result is missing`);
+
+  const passedEnvironment = `Real Android device model Pixel 6, Android 15 SDK 35, app package com.anonymous.bead_count foregrounded, source revision invalid-gfxinfo-negative-fixture, build debug invalid-gfxinfo-negative-fixture, App source fingerprint: ${fingerprint}`;
+  liveResults.summary.overallStatus = "blocked";
+  liveResults.summary.completionClaim =
+    "Invalid candidate fixture: one native/manual case is marked passed with complete queue evidence, but its gfxinfo performance content is invalid.";
+  liveResults.summary.testedBy = "TRAE CLI";
+  liveResults.summary.executionWindow = "2026-07-30T00:03:00Z/2026-07-30T00:04:00Z";
+  liveResults.summary.environments = [passedEnvironment];
+  Object.assign(targetResult, {
+    ...draftResult,
+    status: "passed",
+    tester: "TRAE CLI",
+    executedAt: "2026-07-30T00:03:00Z",
+    environment: passedEnvironment,
+    observations:
+      "Invalid passed candidate fixture with complete native/manual queue artifacts. Recognition, backup import, and backup export responsiveness completed with busy state, disabled conflicting buttons, completion feedback, and observed delay duration under 2 seconds; this candidate must still be rejected because the backup-import gfxinfo artifact lacks Android frame timing output.",
   } satisfies ManualResult);
   writeRuntimeCaseNotes(targetResult, fingerprint);
 

@@ -126,6 +126,7 @@ const REQUIRED_APPLY_NEGATIVE_CASES = [
   "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
   "reject-passed-candidate-with-flat-screenshot-evidence",
   "reject-passed-candidate-with-invalid-video-evidence",
+  "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-missing-candidate",
 ] as const;
 const REQUIRED_READINESS_NEGATIVE_CASES = [
@@ -169,6 +170,7 @@ const REQUIRED_READINESS_NEGATIVE_CASES = [
   "reject-passed-candidate-with-missing-notes-app-source-fingerprint",
   "reject-passed-candidate-with-flat-screenshot-evidence",
   "reject-passed-candidate-with-invalid-video-evidence",
+  "reject-passed-candidate-with-invalid-gfxinfo-evidence",
   "reject-missing-candidate",
 ] as const;
 const sourceSnapshotPaths = [
@@ -1132,6 +1134,7 @@ assert(
     /passed evidence with missing notes app source fingerprint/.test(applyNegativeReport.limitation) &&
     /passed flat screenshot evidence/.test(applyNegativeReport.limitation) &&
     /passed invalid video evidence/.test(applyNegativeReport.limitation) &&
+    /passed invalid gfxinfo evidence/.test(applyNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(applyNegativeReport.limitation),
   "apply negative report limitation must keep rollback boundary explicit",
 );
@@ -1178,6 +1181,7 @@ assert(
     /passed evidence with missing notes app source fingerprint/.test(readinessNegativeReport.limitation) &&
     /passed flat screenshot evidence/.test(readinessNegativeReport.limitation) &&
     /passed invalid video evidence/.test(readinessNegativeReport.limitation) &&
+    /passed invalid gfxinfo evidence/.test(readinessNegativeReport.limitation) &&
     /without modifying manual-native-results\.json/.test(readinessNegativeReport.limitation),
   "readiness negative report limitation must document rejected report-path candidates",
 );
