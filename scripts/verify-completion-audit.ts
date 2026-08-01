@@ -14201,6 +14201,12 @@ assert(
   ),
   "verification doc must describe the current completion blocker grouping",
 );
+assert(
+  verificationDoc.includes(
+    "Exposes a top-level native manual blocker summary with 8 required cases, 239 missing evidence entries, 31 capture commands, 0 ready capture commands, and 191 missing capture artifacts.",
+  ),
+  "verification doc must describe the current native manual blocker summary",
+);
 for (const fixture of expectedVerificationDocStagedFixtures) {
   assert(
     verificationDoc.includes(`docs/test-cases/ui/${fixture}`),
