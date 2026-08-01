@@ -60,6 +60,28 @@ type ObjectiveDeliverable = {
   nextActions?: NativeManualNextCaseAction[];
 };
 
+type PromptArtifactGate = {
+  name: string;
+  status: "passed" | "blocked";
+  artifact: string;
+  command: string;
+  detail: string;
+};
+
+type PromptToArtifactChecklistItem = {
+  id: string;
+  promptItem: string;
+  deliverableIds: string[];
+  mappedRequirements: string[];
+  status: ChecklistItem["status"];
+  evidenceArtifacts: string[];
+  verificationCommands: string[];
+  gates: PromptArtifactGate[];
+  gaps: string[];
+  nativeCaseIds?: string[];
+  nextActions?: NativeManualNextCaseAction[];
+};
+
 type PackageJson = {
   scripts: Record<string, string>;
 };
@@ -13647,6 +13669,131 @@ assert.equal(
   objectiveDeliverables.length,
   "concrete deliverable summary must not contain duplicate success criteria",
 );
+const promptToArtifactChecklist: PromptToArtifactChecklistItem[] = objectiveTraceability.map((traceabilityItem, index) => {
+  const mappedItems = traceabilityItem.mappedRequirements.map((requirement) => checklistByRequirement.get(requirement) as ChecklistItem);
+  const deliverableIds = objectiveDeliverables
+    .filter((deliverable) => deliverable.sourcePhrases.includes(traceabilityItem.sourceText))
+    .map((deliverable) => deliverable.id);
+  assert(deliverableIds.length > 0, `${traceabilityItem.sourceText} prompt artifact checklist item must map to a deliverable`);
+  const gates: PromptArtifactGate[] = [
+    {
+      name: "local-audit",
+      status: localAuditReport.passed ? "passed" : "blocked",
+      artifact: "docs/test-cases/local-audit-report.json",
+      command: "npm run test:local-audit",
+      detail: `${localAuditReport.steps.length} prerequisite verification steps recorded`,
+    },
+  ];
+  if (traceabilityItem.status !== "covered") {
+    gates.push({
+      name: "native-manual-evidence",
+      status: "blocked",
+      artifact: "docs/test-cases/native-manual-execution-queue-report.json",
+      command: "npm run test:native-manual-execution-queue",
+      detail: `${traceabilityItem.nativeCaseIds?.length ?? 0} native/manual case(s) still require device or simulator evidence`,
+    });
+    gates.push({
+      name: "completion-audit",
+      status: "blocked",
+      artifact: "docs/test-cases/completion-audit-report.json",
+      command: "npm run test:completion-audit",
+      detail: "completionAchieved remains false until every mapped requirement is covered",
+    });
+  } else {
+    gates.push({
+      name: "completion-audit",
+      status: "passed",
+      artifact: "docs/test-cases/completion-audit-report.json",
+      command: "npm run test:completion-audit",
+      detail: "mapped requirements are covered by current repo evidence",
+    });
+  }
+  return {
+    id: `prompt-${String(index + 1).padStart(2, "0")}`,
+    promptItem: traceabilityItem.sourceText,
+    deliverableIds,
+    mappedRequirements: traceabilityItem.mappedRequirements,
+    status: traceabilityItem.status,
+    evidenceArtifacts: uniqueStrings(mappedItems.flatMap((item) => item.artifacts)),
+    verificationCommands: uniqueStrings(mappedItems.flatMap((item) => item.commands)),
+    gates,
+    gaps: traceabilityItem.gaps,
+    ...(traceabilityItem.nativeCaseIds
+      ? {
+          nativeCaseIds: traceabilityItem.nativeCaseIds,
+          nextActions: traceabilityItem.nextActions,
+        }
+      : {}),
+  };
+});
+assert.equal(
+  promptToArtifactChecklist.length,
+  objectiveTraceabilitySource.length,
+  "prompt-to-artifact checklist must keep one entry per objective source phrase",
+);
+assert.equal(
+  new Set(promptToArtifactChecklist.map((item) => item.id)).size,
+  promptToArtifactChecklist.length,
+  "prompt-to-artifact checklist ids must be unique",
+);
+assert.deepEqual(
+  promptToArtifactChecklist.map((item) => item.promptItem),
+  objectiveTraceabilitySource.map((item) => item.sourceText),
+  "prompt-to-artifact checklist must preserve objective source phrase order",
+);
+for (const promptItem of promptToArtifactChecklist) {
+  assert(objectiveSourceText.includes(promptItem.promptItem), `${promptItem.id} prompt item must come from objective source text`);
+  assert(promptItem.deliverableIds.length > 0, `${promptItem.id} must map to at least one deliverable`);
+  assert(promptItem.mappedRequirements.length > 0, `${promptItem.id} must map to at least one requirement`);
+  assert(promptItem.evidenceArtifacts.length > 0, `${promptItem.id} must expose concrete evidence artifacts`);
+  assert(promptItem.verificationCommands.length > 0, `${promptItem.id} must expose verification commands`);
+  assert(promptItem.gates.some((gate) => gate.name === "local-audit"), `${promptItem.id} must expose the local audit gate`);
+  assert(promptItem.gates.some((gate) => gate.name === "completion-audit"), `${promptItem.id} must expose the completion audit gate`);
+  for (const deliverableId of promptItem.deliverableIds) {
+    assert(objectiveDeliverables.some((deliverable) => deliverable.id === deliverableId), `${promptItem.id} references unknown deliverable ${deliverableId}`);
+  }
+  for (const requirement of promptItem.mappedRequirements) {
+    assert(checklistByRequirement.has(requirement), `${promptItem.id} references unknown requirement ${requirement}`);
+  }
+  for (const artifact of promptItem.evidenceArtifacts) {
+    assert(isRepoRelativePath(artifact), `${promptItem.id} evidence artifact must be repo-relative: ${artifact}`);
+    assert(artifactReadyInRepo(artifact), `${promptItem.id} evidence artifact must exist and be non-empty: ${artifact}`);
+  }
+  for (const command of promptItem.verificationCommands) {
+    const scriptName = npmRunScriptName(command);
+    assert(scriptName && packageJson.scripts[scriptName], `${promptItem.id} verification command must be a package script: ${command}`);
+  }
+  for (const gate of promptItem.gates) {
+    assert(gate.name.length > 0, `${promptItem.id} gate name must not be empty`);
+    assert(artifactReadyInRepo(gate.artifact), `${promptItem.id} gate artifact must exist and be non-empty: ${gate.artifact}`);
+    const scriptName = npmRunScriptName(gate.command);
+    assert(scriptName && packageJson.scripts[scriptName], `${promptItem.id} gate command must be a package script: ${gate.command}`);
+    assert(gate.detail.length > 0, `${promptItem.id} gate detail must not be empty`);
+  }
+  if (promptItem.status === "covered") {
+    assert.equal(promptItem.nativeCaseIds, undefined, `${promptItem.id} covered prompt item must not expose native cases`);
+    assert.equal(promptItem.nextActions, undefined, `${promptItem.id} covered prompt item must not expose native actions`);
+    assert.equal(promptItem.gaps.length, 0, `${promptItem.id} covered prompt item must not expose gaps`);
+    assert(promptItem.gates.every((gate) => gate.status === "passed"), `${promptItem.id} covered prompt item gates must pass`);
+  } else {
+    assert(promptItem.gaps.length > 0, `${promptItem.id} unfinished prompt item must expose gaps`);
+    assert(promptItem.nativeCaseIds && promptItem.nativeCaseIds.length > 0, `${promptItem.id} unfinished prompt item must expose native cases`);
+    assert.equal(
+      promptItem.nextActions?.length,
+      promptItem.nativeCaseIds?.length,
+      `${promptItem.id} unfinished prompt item must expose one next action per native/manual case`,
+    );
+    assert(promptItem.gates.some((gate) => gate.status === "blocked"), `${promptItem.id} unfinished prompt item must expose a blocked gate`);
+  }
+}
+const promptChecklistRequirements = new Set(promptToArtifactChecklist.flatMap((item) => item.mappedRequirements));
+for (const requirement of requiredChecklistRequirements) {
+  assert(promptChecklistRequirements.has(requirement), `prompt-to-artifact checklist does not cover requirement: ${requirement}`);
+}
+const promptChecklistDeliverables = new Set(promptToArtifactChecklist.flatMap((item) => item.deliverableIds));
+for (const deliverable of objectiveDeliverables) {
+  assert(promptChecklistDeliverables.has(deliverable.id), `prompt-to-artifact checklist does not cover deliverable: ${deliverable.id}`);
+}
 for (const item of checklist) {
   assert(item.evidence.length > 0, `${item.requirement} checklist item must include evidence descriptions`);
   assert(item.artifacts.length > 0, `${item.requirement} checklist item must map to concrete artifacts`);
@@ -13964,6 +14111,7 @@ const report = {
     concreteDeliverables,
     deliverables: objectiveDeliverables,
   },
+  promptToArtifactChecklist,
   objectiveTraceability,
   checklist,
   blockers,
