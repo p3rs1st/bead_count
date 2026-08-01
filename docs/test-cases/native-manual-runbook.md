@@ -305,13 +305,13 @@ For each case, follow the `steps` and `expectedResults` in `manual-native-plan.j
 - Keep the screenshot or video, matching capture status, UI hierarchy XML, and matching UI hierarchy status for native inventory, pattern detail, and account/export screens. Videos must keep matching screenrecord status.
 - Record reviewer, date, reviewed Web screenshot groups, reviewed native inventory, pattern detail, and account/export screen groups, and any visual issues. If it passes, state why there is no material clipping, overlap, hidden control, or confusing long-action state.
 
-## Filling `manual-native-results.json`
+## Filling the completed candidate
 
-Use `docs/test-cases/manual-native-results.template.json` for shape reference, but update `docs/test-cases/manual-native-results.json` directly.
+Use `docs/test-cases/manual-native-results.template.json` for shape reference, but do not update `docs/test-cases/manual-native-results.json` directly. The live file is only written by the apply helper after readiness accepts a separate completed-candidate JSON.
 
-`docs/test-cases/manual-native-results.device-draft.json` can be used as a safer starting point after device execution because it already includes the required case ids and suggested evidence paths. Copy the executed case data into `manual-native-results.json` only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, execution step notes, expected result notes, outcome notes, and observations.
+`docs/test-cases/manual-native-results.device-draft.json` can be used as a shape reference after device execution because it already includes the required case ids and suggested evidence paths. Copy the executed case data into `docs/test-cases/manual-native-results.completed-candidate.json`, not the live result file, only after replacing every TODO with real tester or reviewer, ISO-like timestamp, native environment including app package `com.anonymous.bead_count`, reviewed evidence, required evidence notes, execution step notes, expected result notes, outcome notes, and observations.
 
-The generated draft exposes `requiredEvidenceChecklist`, `requiredStepChecklist`, and `expectedResultChecklist` prompts. Keep the exact `E*`, `S*`, and `R*` prefixes when transferring completed notes into `manual-native-results.json`.
+The generated draft exposes `requiredEvidenceChecklist`, `requiredStepChecklist`, and `expectedResultChecklist` prompts. Keep the exact `E*`, `S*`, and `R*` prefixes when transferring completed notes into the completed candidate.
 
 The draft also includes `requiredEvidenceChecklist` and `requiredOutcomeNotes` for each case. These are prompts for what the real notes or observations must say; they are not execution evidence by themselves.
 
