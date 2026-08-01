@@ -332,7 +332,7 @@ const sessionLines = [
   `  echo "Missing evidence files: ${nextActionsReport.totals.missingEvidence}"`,
   `  echo "Required cases: ${nextActionsReport.totals.caseCount}"`,
   `  echo "Capture commands: ${nextActionsReport.totals.captureCommandCount}"`,
-  `  echo "Recommended adb command: ${nextActionsReport.recommendedSequence[0].recommendedAdbCommand}"`,
+  '  echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"',
   "  echo",
   "  echo \"Phases:\"",
   "  echo \"  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh\"",
@@ -444,12 +444,13 @@ const dryRun = runSessionScript();
 assert.equal(dryRun.status, 0, `session script plan dry-run must pass: ${dryRun.stderr}`);
 assert(
   dryRun.stdout.includes("Native/manual status: missing_native_manual_evidence") &&
+    dryRun.stdout.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
     dryRun.stdout.includes("NATIVE_SESSION_PHASE=prepare") &&
     dryRun.stdout.includes("MANUAL_NATIVE_RESULTS_PATH=/absolute/path/to/completed-manual-native-results.json") &&
     dryRun.stdout.includes("npm run test:native-manual-result-entry-checklist") &&
     dryRun.stdout.includes("docs/test-cases/native-manual-result-entry-checklist.md") &&
     dryRun.stdout.includes("CAPTURE_CASE_ID"),
-  "session script plan dry-run must print status, phase examples, result candidate placeholder, result-entry checklist, and capture filters",
+  "session script plan dry-run must print status, bootstrapped adb guidance, phase examples, result candidate placeholder, result-entry checklist, and capture filters",
 );
 
 const captureDryRun = runSessionScript({ NATIVE_SESSION_PHASE: "capture-dry-run" });
@@ -625,6 +626,8 @@ const report = {
       behavior:
         "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present",
     },
+    recommendedAdbCommand: "adb",
+    recommendedAdbCommandSource: "bootstrapped Android SDK platform-tools PATH",
     phases: ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
     resultEntryChecklist,
   },

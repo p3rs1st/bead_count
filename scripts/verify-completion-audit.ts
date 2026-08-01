@@ -5135,6 +5135,8 @@ const nativeManualSessionScriptReport = JSON.parse(
       defaultPlatformToolsPath: string;
       behavior: string;
     };
+    recommendedAdbCommand: string;
+    recommendedAdbCommandSource: string;
     phases: string[];
   };
   commandSummary: {
@@ -5300,6 +5302,8 @@ const nativeManualSessionPreflightReport = JSON.parse(
         defaultPlatformToolsPath: string;
         behavior: string;
       };
+      recommendedAdbCommand: string;
+      recommendedAdbCommandSource: string;
       prepareCommandCount: number;
       captureCommandCount: number;
       finalizationCommandCount: number;
@@ -11157,6 +11161,17 @@ assert.deepEqual(
   "native manual session script Android SDK PATH bootstrap changed unexpectedly",
 );
 assert.deepEqual(
+  {
+    command: nativeManualSessionScriptReport.script.recommendedAdbCommand,
+    source: nativeManualSessionScriptReport.script.recommendedAdbCommandSource,
+  },
+  {
+    command: "adb",
+    source: "bootstrapped Android SDK platform-tools PATH",
+  },
+  "native manual session script must recommend adb through the bootstrapped Android SDK PATH",
+);
+assert.deepEqual(
   nativeManualSessionScriptReport.script.phases,
   ["plan", "prepare", "capture-dry-run", "capture-preflight", "capture-interactive", "capture-continuous", "finalize", "all"],
   "native manual session script phase list changed unexpectedly",
@@ -11297,6 +11312,7 @@ assert(
     nativeManualSessionScript.includes('ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-/data00/home/liucaiyu/Android/Sdk}"') &&
     nativeManualSessionScript.includes('ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"') &&
     nativeManualSessionScript.includes('export PATH="$ANDROID_SDK_ROOT/platform-tools:${PATH:-}"') &&
+    nativeManualSessionScript.includes("Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)") &&
     nativeManualSessionScript.includes("run_command") &&
     nativeManualSessionScript.includes("run_parsed_command") &&
     nativeManualSessionScript.includes("allowed_session_env_name") &&
@@ -11539,6 +11555,8 @@ assert.deepEqual(
     lineCount: nativeManualSessionScriptReport.script.lineCount,
     defaultMode: nativeManualSessionScriptReport.script.defaultMode,
     androidSdkPathBootstrap: nativeManualSessionScriptReport.script.androidSdkPathBootstrap,
+    recommendedAdbCommand: nativeManualSessionScriptReport.script.recommendedAdbCommand,
+    recommendedAdbCommandSource: nativeManualSessionScriptReport.script.recommendedAdbCommandSource,
     prepareCommandCount: nativeManualSessionScriptReport.commandSummary.prepareCommandCount,
     captureCommandCount: nativeManualSessionScriptReport.commandSummary.captureCommandCount,
     finalizationCommandCount: nativeManualSessionScriptReport.commandSummary.finalizationCommandCount,

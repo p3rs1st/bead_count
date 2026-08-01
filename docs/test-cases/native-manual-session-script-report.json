@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-01T21:16:25.100Z",
+  "generatedAt": "2026-08-01T21:23:38.841Z",
   "sourceSnapshots": [
     {
       "file": "scripts/verify-native-manual-session-script.ts",
-      "sha256": "dacdae677d15223dcff43ab115569a6b4819a6e4199028e39de1882bfd8da26d"
+      "sha256": "4c8a966cf003d4426b53efa8f8a3977246cf4a7c81c3972ba9934259dc54626d"
     },
     {
       "file": "package.json",
@@ -11,18 +11,18 @@
     },
     {
       "file": "docs/test-cases/native-manual-next-actions-report.json",
-      "sha256": "13671c8a51b296d1edee1cb3b4fd052070288f49bf957dd55c3f150bf61a062f"
+      "sha256": "3031fc985d7fe8434253a360b87a3340ceb1d4daa6f3f5bb3788150e8c0826f2"
     },
     {
       "file": "docs/test-cases/native-manual-capture-commands-report.json",
-      "sha256": "8e3c1144a7ed98aec2fb5f299fd7d0d8e5d5b5b088b12aeabf0a7cfeb49aaa45"
+      "sha256": "62e29b788144a463c82203afd944a1880c7ce2bb5666dc0756d7a78d66c19cd7"
     }
   ],
   "passed": true,
   "status": "missing_native_manual_evidence",
   "script": {
     "file": "docs/test-cases/native-manual-device-session.sh",
-    "sha256": "f01d317e45c0e1a0ab8d459da61ae14282251278450187f3588a10ab9c8c6c83",
+    "sha256": "d5861dfc994692e81eacfb2321c7136208bc6e298419a022225b26d1f4234579",
     "lineCount": 251,
     "defaultMode": "plan-only",
     "executionGate": "RUN_NATIVE_SESSION=1",
@@ -33,6 +33,8 @@
       "defaultPlatformToolsPath": "/data00/home/liucaiyu/Android/Sdk/platform-tools",
       "behavior": "preserve caller-provided ANDROID_SDK_ROOT/ANDROID_HOME when set, otherwise default to the local SDK and prepend platform-tools to PATH if present"
     },
+    "recommendedAdbCommand": "adb",
+    "recommendedAdbCommandSource": "bootstrapped Android SDK platform-tools PATH",
     "phases": [
       "plan",
       "prepare",
@@ -64,7 +66,7 @@
         "Missing evidence files: 239",
         "Required cases: 8",
         "Capture commands: 31",
-        "Recommended adb command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb",
+        "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)",
         "Phases:",
         "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh",
         "  NATIVE_SESSION_PHASE=capture-dry-run bash docs/test-cases/native-manual-device-session.sh",

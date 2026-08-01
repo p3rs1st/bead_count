@@ -70,6 +70,8 @@ type SessionScriptReport = {
       defaultPlatformToolsPath: string;
       behavior: string;
     };
+    recommendedAdbCommand: string;
+    recommendedAdbCommandSource: string;
     phases: string[];
   };
   commandSummary: {
@@ -677,6 +679,8 @@ const report = {
       lineCount: sessionScriptReport.script.lineCount,
       defaultMode: sessionScriptReport.script.defaultMode,
       androidSdkPathBootstrap: sessionScriptReport.script.androidSdkPathBootstrap,
+      recommendedAdbCommand: sessionScriptReport.script.recommendedAdbCommand,
+      recommendedAdbCommandSource: sessionScriptReport.script.recommendedAdbCommandSource,
       prepareCommandCount: sessionScriptReport.commandSummary.prepareCommandCount,
       captureCommandCount: sessionScriptReport.commandSummary.captureCommandCount,
       finalizationCommandCount: sessionScriptReport.commandSummary.finalizationCommandCount,

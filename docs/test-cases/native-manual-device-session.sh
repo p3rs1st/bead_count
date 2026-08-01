@@ -157,7 +157,7 @@ print_plan() {
   echo "Missing evidence files: 239"
   echo "Required cases: 8"
   echo "Capture commands: 31"
-  echo "Recommended adb command: /data00/home/liucaiyu/Android/Sdk/platform-tools/adb"
+  echo "Recommended adb command: adb (resolved from bootstrapped Android SDK platform-tools PATH)"
   echo
   echo "Phases:"
   echo "  NATIVE_SESSION_PHASE=prepare  RUN_NATIVE_SESSION=1 bash docs/test-cases/native-manual-device-session.sh"
