@@ -415,6 +415,10 @@ const expectedVerificationDocSnippets = [
     snippet: "interactive-accessibility-report.json",
   },
   {
+    id: "native-case-evidence-representative-command",
+    snippet: "CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=busy npm run test:native-case-evidence",
+  },
+  {
     id: "test-evidence-integrity-command",
     snippet: "npm run test:test-evidence-integrity",
   },
@@ -14108,6 +14112,10 @@ for (const { id, snippet } of expectedVerificationDocSnippets) {
 for (const { id, snippet } of expectedVerificationDocCommandSequences) {
   assert(verificationDoc.includes(snippet), `verification doc is missing required command sequence ${id}`);
 }
+assert(
+  !verificationDoc.includes("CASE_ID=native-pattern-generated-grid CAPTURE_LABEL=snapshot npm run test:native-case-evidence"),
+  "verification doc must not publish the rejected snapshot capture label as a representative command",
+);
 assert(
   verificationDoc.includes(
     "Keeps a 24-item prompt-to-artifact checklist, one entry for each explicit objective phrase, with mapped deliverables, requirements, evidence artifacts, verification commands, gates, gaps, and native/manual next actions.",
