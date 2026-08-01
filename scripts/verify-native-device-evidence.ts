@@ -122,28 +122,7 @@ const buildSourceSnapshots = () =>
 const shellQuote = (value: string) => `'${value.replace(/'/g, `'\\''`)}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
-const runShell = (command: string, timeout = 15000): RunResult => {
-  const result = spawnSync("bash", ["-lc", command], {
-    cwd: process.cwd(),
-    encoding: "utf8",
-    timeout,
-    env: {
-      ...process.env,
-      ANDROID_HOME: SDK_ROOT,
-      ANDROID_SDK_ROOT: SDK_ROOT,
-    },
-  });
-
-  return {
-    command,
-    exitCode: result.status,
-    signal: result.signal,
-    stdout: result.stdout,
-    stderr: result.stderr,
-    stdoutTail: tail(result.stdout),
-    stderrTail: tail(result.stderr),
-  };
-};
+const LOGCAT_FILTER = /bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL/i;
 
 const runCommand = (command: string, args: string[], timeout = 15000): RunResult => {
   const result = spawnSync(command, args, {
@@ -165,6 +144,20 @@ const runCommand = (command: string, args: string[], timeout = 15000): RunResult
     stderr: result.stderr,
     stdoutTail: tail(result.stdout),
     stderrTail: tail(result.stderr),
+  };
+};
+
+const filteredLogcatResult = (args: string[], timeout = 15000): RunResult => {
+  const result = runCommand(ADB, args, timeout);
+  const stdout = result.stdout
+    .split(/\r?\n/)
+    .filter((line) => LOGCAT_FILTER.test(line))
+    .join("\n");
+  return {
+    ...result,
+    command: `${result.command} # filtered by verifier: ${LOGCAT_FILTER}`,
+    stdout,
+    stdoutTail: tail(stdout),
   };
 };
 
@@ -429,7 +422,7 @@ if (selectedSerial) {
   const currentFocus = shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true", 15000);
   const topActivity = shell("dumpsys activity top | head -120", 15000);
   const pidofApp = shell(`pidof ${PACKAGE_NAME} || true`, 10000);
-  const logcat = runShell(`${commandString(ADB, ["-s", selectedSerial, "logcat", "-d", "-t", "200"])} | grep -iE 'bead_count|ReactNativeJS|AndroidRuntime|ANR|FATAL' || true`, 15000);
+  const logcat = filteredLogcatResult(["-s", selectedSerial, "logcat", "-d", "-t", "200"], 15000);
   const screenshotPath = path.join(DEVICE_EVIDENCE_DIR, "current-screen.png");
   const screenshot = runToFile(ADB, ["-s", selectedSerial, "exec-out", "screencap", "-p"], screenshotPath, 20000);
   const packageInstalled = /^package:/m.test(packagePath.stdout);
