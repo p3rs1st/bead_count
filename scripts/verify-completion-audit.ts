@@ -5166,8 +5166,12 @@ const nativeManualSessionPreflightReport = JSON.parse(
   status: "blocked_no_adb_device" | "device_connected_prepare_required" | "ready_for_native_manual_capture";
   adb: {
     command: string;
+    pathPrefix: string;
+    usesBootstrappedPath: boolean;
     exitCode: number | null;
     signal: NodeJS.Signals | null;
+    stdoutTail: string[];
+    stderrTail: string[];
     devices: Array<{ serial: string; state: string; raw: string }>;
     onlineDeviceCount: number;
     reportCountsAligned: boolean;
@@ -11371,6 +11375,25 @@ if (nativeDeviceEvidenceReport.status === "evidence_collected") {
 }
 assert.equal(nativeManualSessionPreflightReport.adb.onlineDeviceCount, 0, "native manual session preflight must record no online adb devices");
 assert.equal(nativeManualSessionPreflightReport.adb.reportCountsAligned, true, "native manual session preflight adb count must match dependency reports");
+assert.deepEqual(
+  {
+    command: nativeManualSessionPreflightReport.adb.command,
+    pathPrefix: nativeManualSessionPreflightReport.adb.pathPrefix,
+    usesBootstrappedPath: nativeManualSessionPreflightReport.adb.usesBootstrappedPath,
+    exitCode: nativeManualSessionPreflightReport.adb.exitCode,
+    signal: nativeManualSessionPreflightReport.adb.signal,
+    stderrTail: nativeManualSessionPreflightReport.adb.stderrTail,
+  },
+  {
+    command: "adb devices -l",
+    pathPrefix: "/data00/home/liucaiyu/Android/Sdk/platform-tools",
+    usesBootstrappedPath: true,
+    exitCode: 0,
+    signal: null,
+    stderrTail: [],
+  },
+  "native manual session preflight adb device probe must use bootstrapped Android SDK PATH",
+);
 assert.deepEqual(
   nativeManualSessionPreflightReport.gates,
   {

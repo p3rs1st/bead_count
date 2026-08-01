@@ -241,6 +241,11 @@ const buildSourceSnapshots = () =>
 const shellQuote = (value: string) => `'${value.replace(/'/g, "'\\''")}'`;
 const commandString = (command: string, args: string[]) =>
   [command, ...args.map((arg) => (/\s|;|\||&|>|<|\(|\)|'|"/.test(arg) ? shellQuote(arg) : arg))].join(" ");
+const bootstrappedAdbEnv = {
+  ANDROID_HOME: SDK_ROOT,
+  ANDROID_SDK_ROOT: SDK_ROOT,
+  PATH: `${PLATFORM_TOOLS}:${process.env.PATH ?? ""}`,
+};
 const runCommand = (command: string, args: string[], timeout = 15000, envOverrides: Record<string, string> = {}) =>
   spawnSync(command, args, {
     cwd: process.cwd(),
@@ -418,11 +423,7 @@ for (const [label, shellText] of [
     `${label} must bootstrap Android SDK platform-tools onto PATH`,
   );
 }
-const adbBootstrapProbe = runCommand("adb", ["version"], 15000, {
-  ANDROID_HOME: SDK_ROOT,
-  ANDROID_SDK_ROOT: SDK_ROOT,
-  PATH: `${PLATFORM_TOOLS}:${process.env.PATH ?? ""}`,
-});
+const adbBootstrapProbe = runCommand("adb", ["version"], 15000, bootstrappedAdbEnv);
 assert.equal(adbBootstrapProbe.status, 0, "bootstrapped adb version probe must succeed");
 assert.equal(adbBootstrapProbe.signal, null, "bootstrapped adb version probe must not be interrupted");
 assert(
@@ -558,7 +559,7 @@ assert(
   "local fixture inputs must match the fixture staging report",
 );
 
-const adbProbe = runCommand(ADB, ["devices", "-l"]);
+const adbProbe = runCommand("adb", ["devices", "-l"], 15000, bootstrappedAdbEnv);
 const adbDevices = parseAdbDevices(adbProbe.stdout);
 const onlineDevices = adbDevices.filter((device) => device.state === "device");
 const adbStateConsistentWithReports =
@@ -589,7 +590,9 @@ const report = {
   passed: true,
   status,
   adb: {
-    command: commandString(ADB, ["devices", "-l"]),
+    command: commandString("adb", ["devices", "-l"]),
+    pathPrefix: PLATFORM_TOOLS,
+    usesBootstrappedPath: true,
     exitCode: adbProbe.status,
     signal: adbProbe.signal,
     stdoutTail: tail(adbProbe.stdout),
